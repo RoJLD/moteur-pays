@@ -1,0 +1,26 @@
+nom = "Impôt sur les sociétés"
+source = "France, code général des impôts, art. 209, 219, 223, 235 ter ZC, 1668 et 1731. Taux et dates : notice 2572-NOT-SD de 2026, entreprendre.service-public.gouv.fr F23575 et BOI-IS-LIQ-20-20 ; date de déclaration d'un exercice clos le 31 décembre, délai supplémentaire en ligne compris"
+procedure = "fr"
+payeur = "S11"
+receveur = "etat"
+operation = "D51O"
+periode = "annee"
+etabli = "spontane"
+declaration = { mois = 5, jour = 20 }
+paiement = { mois = 5, jour = 15 }
+majoration_paiement = 0.05
+assiette = "benefice_imposable"
+tolerance = "1/20"
+champs = [
+    { code = "benefice", nom = "Bénéfice imposable de l'exercice, une perte étant négative", type = "nombre" },
+    { code = "chiffre_affaires", nom = "Chiffre d'affaires hors taxe", type = "nombre", minimum = 0 },
+    { code = "capital_personnes", nom = "Capital entièrement versé et détenu à 75 % au moins par des personnes", type = "oui_non" },
+    { code = "mois", nom = "Durée de l'exercice en mois, 12 sans réponse", type = "nombre", obligatoire = false, minimum = 0.1 },
+]
+
+[calcul]
+regles = ["packs/fr/regles/societes.toml"]
+lu_le = 2026-12-27
+resultat = "impot_societes_total"
+donnees = { benefice = "benefice", chiffre_affaires = "chiffre_affaires", capital_personnes = "capital_personnes", mois_exercice = "mois" }
+a_verifier = ["Déficits des années passées et crédits d'impôt : non comptés", "Contribution exceptionnelle des très grandes entreprises : non comptée"]

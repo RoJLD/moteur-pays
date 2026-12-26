@@ -10,6 +10,8 @@ carries its article and the page where it was read: `python lancer.py cas-types 
 | `impot.toml` | income tax due in 2026: scale, children's shares and their cap, allowances |
 | `prestations.toml` | family benefits, back-to-school allowance, RSA, prime d'activité, minimum pension |
 | `cas_types.toml` | fifteen typical households |
+| `tva.toml` | VAT of a month, mainland rates, credit included |
+| `societes.toml` | corporate tax, reduced rate and social contribution |
 
 A reform is a file of the same shape, holding only what changes: see `reformes/regles/`.
 

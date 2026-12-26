@@ -1,0 +1,21 @@
+nom = "Procédure fiscale française, impôts de l'État"
+source = "France, code général des impôts, art. 1727 à 1731, et livre des procédures fiscales, art. L. 57 à L. 76, L. 169, L. 176, L. 247, L. 257, L. 274, R. 196-1, R. 198-10 et R. 199-1. Lu le 27 décembre 2026 dans le BOFiP, pas dans la loi : BOI-CF-INF-10-10 à 10-30, BOI-CF-IOR-10-50, BOI-CF-IOR-50, BOI-CF-PGR-10, BOI-REC-PREA-10-20, BOI-REC-EVTS-30-10, BOI-CTX-PREA-10 ; plafond des remises : rapport au Parlement sur les remises de 2025"
+interet = 0.002
+majoration_retard = 0.10
+majoration_mise_en_demeure = 0.40
+majorations = { "bonne foi" = 0, "manquement délibéré" = 0.40, "manœuvres frauduleuses" = 0.80 }
+regularisation = 0.5
+mise_en_demeure = { jours = 30 }
+observations = { jours = 30 }
+prorogation = { jours = 30 }
+reponse_observations = { jours = 60 }
+avant_office = { jours = 30 }
+relance = { jours = 30 }
+commandement = { jours = 8 }
+commandement_direct = { jours = 30 }
+prescription = { mois = 48 }
+reprise = 3
+reclamation = 2
+reponse_reclamation = { mois = 6 }
+recours = { mois = 2 }
+plafond_remise = 300000  # above it, the minister decides

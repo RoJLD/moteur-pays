@@ -1,0 +1,29 @@
+# An invented household: it forgets its return, is reminded, pays late, asks for a waiver and pays the rest in three parts.
+nom = "Un foyer inventé"
+jour = 2027-06-30
+impots = { ir = "regles/impots/fr-impot-revenu.toml" }
+
+[[gestes]]
+jour = 2025-12-31
+geste = "payer"  # withheld at source
+avec = { code = "ir", periode = "2025", montant = 1200 }
+[[gestes]]
+jour = 2026-06-30
+geste = "mettre_en_demeure"
+avec = { code = "ir", periode = "2025" }
+[[gestes]]
+jour = 2026-07-20
+geste = "declarer"
+avec = { code = "ir", periode = "2025", reponses = { couple = false, personnes = [{ naissance = 1988-05-02, enfant = false, salaire = 3300 }] } }
+[[gestes]]
+jour = 2026-09-30
+geste = "emettre"
+avec = { code = "ir", periode = "2025" }
+[[gestes]]
+jour = 2026-12-01
+geste = "relancer"
+avec = { creance = "C-1" }
+[[gestes]]
+jour = 2026-12-10
+geste = "remettre"
+avec = { creance = "C-1", montant = 200, motif = "Trois mois sans emploi, premier retard", auteur = "Conciliatrice D" }

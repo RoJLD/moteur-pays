@@ -26,6 +26,7 @@ python lancer.py organisations   # who belongs, pays and decides in the UN, IMF,
 python lancer.py aide_commerce   # development aid, embargoes, tariffs and trade agreements (see modules/aide_commerce/commande.py)
 python lancer.py traites         # who promised what, and who keeps it (see modules/traites/commande.py)
 python lancer.py comptes         # budget and books of a small institution (see modules/comptabilite/README.md)
+python lancer.py fiscalite       # declare, pay, correct and contest a tax, bring goods in (see modules/fiscalite/README.md)
 python lancer.py plans                       # every recovery plan under every school of thought
 python lancer.py plans choc-de-taux          # the same in another world of hypotheses/mondes/
 python lancer.py evaluation      # what a reform promised and what was observed (see modules/evaluation/commande.py)
@@ -176,6 +177,10 @@ def main() -> int:
         from modules.comptabilite.commande import lancer_comptes
 
         return lancer_comptes(options)
+    if demande == "fiscalite":
+        from modules.fiscalite.commande import lancer_fiscalite
+
+        return lancer_fiscalite(options)
     if demande == "dsge":
         from modules.dsge.commande import lancer_dsge
 

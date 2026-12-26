@@ -218,6 +218,11 @@ the shared ledger: see its README.
 
 `association/` ties registers, books and meetings together for an association: see its README.
 
+## Taxes and customs
+
+`fiscalite/` holds the tax account of a person or a firm, from the return to the appeal, the customs duties of an import, and the choice
+of what to check: see its README.
+
 ## Several countries at once
 
 `monde/` is the world layer: it holds what belongs to no country, and links copies of the same country engine. Each country
