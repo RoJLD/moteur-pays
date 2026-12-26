@@ -1,0 +1,84 @@
+nom = "Demande de RSA"
+source = "France, code de l'action sociale et des familles, articles L. 262-2 et L. 262-4 (conditions), L. 262-47 (recours préalable) ; silence : code des relations entre le public et l'administration, article L. 231-4"
+delai = { mois = 2 }
+silence = "rejet"  # the general rule for a request about money; no text on this benefit alone was found
+incomplet = "suspend"
+pieces = [
+    { code = "identite", nom = "Pièce d'identité ou titre de séjour" },
+    { code = "salaires", nom = "Bulletins de salaire des trois derniers mois", obligatoire = false },
+]
+
+[[champs]]
+code = "residence"
+nom = "Vivez-vous en France de façon stable ?"
+type = "oui_non"
+raison = "Condition de résidence"
+
+[[champs]]
+code = "couple"
+nom = "Vivez-vous en couple, marié ou non ?"
+type = "oui_non"
+raison = "Le montant dépend de la taille du foyer"
+
+[[champs]]
+code = "logement"
+nom = "Recevez-vous une aide au logement, ou êtes-vous logé sans loyer ni emprunt ?"
+type = "oui_non"
+raison = "Cet avantage compte comme une ressource"
+
+[[champs]]
+code = "autres_revenus"
+nom = "Autres revenus du foyer sur l'année, en euros"
+type = "nombre"
+minimum = 0
+obligatoire = false
+raison = "Ils comptent comme une ressource"
+
+[[champs]]
+code = "personnes"
+nom = "Personnes du foyer, vous compris"
+type = "liste"
+champs = [
+    { code = "naissance", nom = "Date de naissance", type = "date" },
+    { code = "enfant", nom = "Enfant à charge", type = "oui_non" },
+    { code = "salaire", nom = "Salaire brut par mois, en moyenne sur trois mois", type = "nombre", minimum = 0, obligatoire = false },
+    { code = "retraite", nom = "Retraite par mois", type = "nombre", minimum = 0, obligatoire = false },
+    { code = "etudiant", nom = "Élève, étudiant ou stagiaire", type = "oui_non", obligatoire = false },
+]
+
+[[recours]]
+code = "prealable"
+nom = "Recours préalable, devant le président du conseil départemental"
+delai = { mois = 2 }
+reponse = { mois = 2 }
+
+[[recours]]
+code = "contentieux"
+nom = "Recours devant le tribunal administratif"
+delai = { mois = 2, franc = true, report = true }
+apres = "prealable"
+
+[droit]
+regles = [
+    "packs/fr/regles/commun.toml",
+    "packs/fr/regles/cotisations.toml",
+    "packs/fr/regles/impot.toml",
+    "packs/fr/regles/prestations.toml",
+    "regles/demarches/droits/fr-conditions.toml",
+]
+lu_le = 2026-12-26
+resultat = "rsa"
+unite = "€ par mois"
+donnees = { residence_stable = "residence", couple = "couple", en_concubinage = "couple", aide_ou_sans_loyer = "logement", autres_revenus = "autres_revenus" }
+membres = "personnes"
+donnees_membres = { age = "naissance", enfant = "enfant", salaire_brut = "salaire", pension = "retraite", etudiant = "etudiant" }
+coherence = ["foyer_decrit", "enfants_jeunes"]
+conditions = ["residence", "rsa_age", "rsa_etudes"]
+a_verifier = [
+    "Titre de séjour, pour une personne étrangère",
+    "Conjoint étudiant ou qui ne remplit pas les conditions : il ne devrait pas compter dans le montant",
+    "Ressources non demandées ici : chômage, pension alimentaire, activité indépendante",
+    "Congé parental, sabbatique ou sans solde",
+    "Jeune de moins de 25 ans qui a assez travaillé, ou qui attend un enfant : il peut y avoir droit, ce calcul le refuse",
+    "Autres aides à demander d'abord",
+]
