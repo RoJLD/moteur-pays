@@ -40,6 +40,7 @@ python -m app                                     # the same app for your own gr
 python lancer.py cas-types                        # French taxes and benefits applied to typical households, before and after a reform
 python lancer.py droit                            # what a request for a benefit entitles to, and why (France)
 python -m modules.echanges.exemple                # one institution uses what another knows, and the person sees it
+python -m modules.entreprises.exemple             # an invented restaurant: opening, trademark, inspection, budget
 python -m modules.versements.exemple              # an invented parent is paid each month, then gives back an overpayment
 python -m modules.registres.exemple               # an invented association's registers: a move, a correction, an erasure
 python lancer.py cout                             # what new rules cost, checked against official costings

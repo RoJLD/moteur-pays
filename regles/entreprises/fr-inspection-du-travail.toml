@@ -1,0 +1,19 @@
+nom = "Amende administrative de l'inspection du travail"
+source = "France, code du travail, articles L. 8115-1 à L. 8115-7 et R. 8115-10 : un mois pour répondre, que l'administration peut prolonger d'un mois. L'amende est exclue s'il y a des poursuites pénales. Délai de paiement : notre hypothèse. Aucun juriste ne l'a relu"
+manquements = [
+    "durée maximale du travail",
+    "repos",
+    "décompte de la durée du travail",
+    "salaire minimum",
+    "hygiène et hébergement",
+    "évaluation des risques",
+]
+plafond = 4000
+observations = { mois = 1 }
+prescription = { mois = 24 }
+apres_amende = { mois = 24 }
+facteur_amende = 2
+apres_avertissement = { mois = 12 }
+facteur_avertissement = "3/2"
+# Contested in court only, within the ordinary two months, and this does not stop the time to pay.
+creance = { crediteur = "etat", debiteur = "S11", operation = "D75", paiement = { mois = 2 }, contestation = { mois = 2, franc = true, report = true }, suspensif = false }

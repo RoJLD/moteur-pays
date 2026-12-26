@@ -186,9 +186,14 @@ They take one month's income as unchanged, so the amount is an order of magnitud
 - News learned late corrects the months already paid. The difference is paid on top, or becomes an overpayment.
 - An overpayment can be contested, waived, given back, or held back month by month. The answer and the waiver carry a name and a
   reason. When the law gives no scale that the form can feed, nothing is held back until an amount is agreed.
+- `creance.py` is the other way round: a fee or a fine owed to an institution, paid, contested or waived.
 - `flux` adds up what really moved as ledger entries, by year, payer and budget programme.
 - Not here: the bank transfer, fraud and its penalties, half months, yearly increases of a pension, and the comparison with the
   budget voted, which needs every beneficiary. A correction owed is paid even when an older overpayment remains.
+
+## Trades
+
+`entreprises/`: opening a business, inspections, mergers, trademarks, statistics. See its README.
 
 ## Budget and books
 

@@ -1,0 +1,32 @@
+nom = "Contrôle des concentrations"
+source = "France, code de commerce, article L. 430-2, modifié par l'article 24 de la loi n° 2026-403 : seuils relevés le 1er septembre 2026, lus sur blog.avocats.deloitte.fr. Délais : Autorité de la concurrence"
+phases = [25, 65]
+non_couvert = "Seuils propres à l'outre-mer, opérations de dimension européenne, offres d'engagements qui allongent le délai"
+
+[[seuils]]
+nom = "Seuil général"
+depuis = 2009-01-01  # in force well before; the exact day was not looked for
+jusqua = 2026-08-31
+mondial = 150_000_000
+national = 50_000_000
+
+[[seuils]]
+nom = "Commerce de détail"
+depuis = 2009-01-01
+jusqua = 2026-08-31
+mondial = 75_000_000
+national = 15_000_000
+detail = true
+
+[[seuils]]
+nom = "Seuil général"
+depuis = 2026-09-01
+mondial = 250_000_000
+national = 80_000_000
+
+[[seuils]]
+nom = "Commerce de détail"
+depuis = 2026-09-01
+mondial = 100_000_000
+national = 20_000_000
+detail = true

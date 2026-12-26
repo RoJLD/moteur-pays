@@ -1,0 +1,42 @@
+nom = "Registre des entreprises"
+source = "Exemple, à adapter au droit du pays. Siren : 9 chiffres avec clé, code de commerce, article R. 123-221. La durée de conservation est notre proposition"
+
+[registres.entreprises]
+nom = "Entreprises"
+uniques = ["siren"]
+ressemblance = ["nom", "forme"]
+champs = [
+    { code = "nom", nom = "Nom" },
+    { code = "siren", nom = "Siren", format = "\\d{9}", attendu = "9 chiffres, sans espace", cle = "luhn" },
+    { code = "forme", nom = "Forme" },
+    { code = "activite", nom = "Activité" },
+    { code = "ventes", nom = "Ventes de l'année, en euros", type = "nombre", obligatoire = false, minimum = 0 },
+]
+
+[registres.personnes]
+nom = "Dirigeants"
+personnel = true
+conservation = { mois = 60 }
+ressemblance = ["nom", "prenom"]
+champs = [
+    { code = "nom", nom = "Nom d'usage", raison = "Savoir qui engage l'entreprise" },
+    { code = "prenom", nom = "Prénom", raison = "Savoir qui engage l'entreprise" },
+]
+
+[registres.licences]
+nom = "Licences et autorisations"
+champs = [
+    { code = "nature", nom = "Nature" },
+    { code = "donnee_par", nom = "Donnée par" },
+    { code = "fin", nom = "Dernier jour de validité", type = "date", obligatoire = false },
+]
+
+[liens.dirige]
+nom = "dirige"
+de = ["personnes"]
+vers = ["entreprises"]
+
+[liens.detient]
+nom = "détient"
+de = ["entreprises"]
+vers = ["licences"]

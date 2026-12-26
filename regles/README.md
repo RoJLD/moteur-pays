@@ -111,6 +111,18 @@ One file per benefit: how a granted request is paid. The sources and what they l
 | `formulaire` | field of the form to field read, to fill the form in for the person |
 | `urgence`, `differe` | may be read without a request in an emergency; how long before the person sees it, for an inspection |
 
+## entreprises
+
+| File | What it sets |
+|---|---|
+| `fr-ouvrir` | `questions`, then `formalites`: `quand` (answers that call for it), `avant` (days before opening) or `apres`, `duree`, `demande` (what comes first), `valide`, `cout`; `refus` (what is forbidden); `non_couvert` |
+| `fr-inspection-du-travail` | `manquements`, `plafond` for each worker, `observations`, `prescription`, what raises the ceiling, `creance` |
+| `fr-concentrations` | `seuils` with their dates, `phases` in working days |
+| `fr-propriete-industrielle` | `types.<code>`: `duree`, `depot`, `unite_en_plus`, `examen`, `annuites`, `opposition`, `renouvellement`, each price `normal` and `reduit` |
+
+`creance` says who is owed (`crediteur`), by whom (`debiteur`), the `operation`, the time to pay and to contest, and whether
+contesting stops the time to pay.
+
 ## evaluation
 
 | Field | What it sets |
