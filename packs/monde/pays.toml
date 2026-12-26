@@ -3,24 +3,30 @@
 
 [fr]
 iso = "FRA"
+iso2 = "FR"
 monnaie = "EUR"
 
 [de]
 iso = "DEU"
+iso2 = "DE"
 monnaie = "EUR"
 
 [it]
 iso = "ITA"
+iso2 = "IT"
 monnaie = "EUR"
 
 [us]
 iso = "USA"
+iso2 = "US"
 monnaie = "USD"
 
 [jp]
 iso = "JPN"
+iso2 = "JP"
 monnaie = "JPY"
 
 [kr]
 iso = "KOR"
+iso2 = "KR"
 monnaie = "KRW"

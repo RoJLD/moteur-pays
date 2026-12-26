@@ -6,7 +6,7 @@ from pathlib import Path
 from modules.dette_publique.scenarios import charger_pack, multiplicateurs
 from modules.monde.commerce import RESTE
 from modules.monde.controles import controler, effet
-from modules.monde.essai import CANAUX, DEFAUT, Essai, construire, emprunts, hypotheses, lancer, lire_essai
+from modules.monde.essai import CANAUX, DEFAUT, Essai, construire, creances, emprunts, hypotheses, lancer, lire_essai
 from modules.monde.regles_budgetaires import lire
 from packs.monde import donnees
 
@@ -57,6 +57,7 @@ def afficher_essai(essai: Essai) -> None:
             f"L'union emprunte à {100 * e.taux[0]:.2f} % la première année : la moyenne de ses membres connus, pesés par leur PIB."
         )
     afficher_regles(essai, reference, monde, noms)
+    afficher_creances(essai, reference, monde, noms)
     print(f"\nLes pays s'accordent en {monde.tours} tours, sur {annees[0]} à {annees[-1]}.")
     if r := essai.reference:
         print(f"\nPIB, {noms[r.pays]}, en %, selon l'effet de la dépense sur l'activité et la réaction des importations")
@@ -90,6 +91,36 @@ def afficher_regles(essai: Essai, reference, monde, noms: dict[str, str]) -> Non
                 print(f"{noms[c]:14}{nom:14}{trop:>19}{-100 * x.baisse:+15.2f}{demande}")
         print(f"Dette propre de chaque pays, dette commune exclue. {fiche['regles']['source']}.")
         print("Seules les valeurs de référence sont lues : ni trajectoire de dépenses nettes, ni solde corrigé du cycle.")
+
+
+def afficher_creances(essai: Essai, reference, monde, noms: dict[str, str]) -> None:
+    """Who holds whose public debt, and the interest that moves between countries with the scenario."""
+    c = creances(essai)
+    declarants = [d for d in essai.pays if d in c.parts]
+    tete = f"{'détenteur':14}" + "".join(f"{noms[e][:12]:>13}" for e in essai.pays)
+
+    def tableau(valeur, chiffres: int = 2) -> None:
+        print(tete)
+        for d in declarants:
+            cases = (f"{100 * valeur(d, e) + 0.0:13.{chiffres}f}" if e in c.parts[d] else f"{'':13}" for e in essai.pays)
+            print(f"{noms[d]:14}" + "".join(cases))
+
+    print(f"\nQui détient la dette publique de qui, fin {c.annee} : titres, en % de la dette de l'émetteur (en colonne)")
+    tableau(lambda d, e: c.parts[d][e])
+    if muets := [noms[p] for p in essai.pays if p not in c.parts]:
+        print(f"Sans ligne : {', '.join(muets)}, qui ne disent pas au FMI qui a émis les titres que leurs résidents détiennent.")
+    print("Ce que chaque détenteur y a placé, en % de son propre PIB")
+    tableau(c.exposition)
+
+    def verse(resultat, e: str) -> tuple[float, ...]:
+        return tuple(a.interets / a.pib for a in resultat.rendus[e].detail)
+
+    surcroit = {e: tuple(a - b for a, b in zip(verse(monde, e), verse(reference, e), strict=True)) for e in essai.pays}
+    fin = monde.rendus[essai.pays[0]].detail[-1].annee
+    print(f"Intérêts reçus en plus en {fin} avec le scénario, en % du PIB du détenteur")
+    tableau(lambda d, e: round(c.recu(d, e, surcroit[e])[-1], 6), 4)
+    print("Chaque détenteur garde sa part de la dette et touche son taux moyen ; tailles des pays figées à cette année-là.")
+    print("FMI, enquête CPIS, lue sur DBnomics. Valeur de marché des titres, rapportée à une dette en valeur nominale.")
 
 
 def lancer_monde(options: list[str]) -> int:

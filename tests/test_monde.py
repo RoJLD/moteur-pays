@@ -6,9 +6,10 @@ import pytest
 from modules.dette_publique.dynamique import projeter
 from modules.dette_publique.scenarios import base, multiplicateurs
 from modules.monde.boucle import Emprunt, Recu, Rendu, Union, relier
+from modules.monde.capitaux import Creances
 from modules.monde.commerce import RESTE, Matrice
 from modules.monde.controles import controler, effet, miroirs
-from modules.monde.essai import DEFAUT, calendrier, construire, elasticite, emprunts, hypotheses, lancer, lire_essai
+from modules.monde.essai import DEFAUT, calendrier, construire, creances, elasticite, emprunts, hypotheses, lancer, lire_essai
 from modules.monde.regles_budgetaires import Regles, lire
 from packs.monde import donnees
 
@@ -265,3 +266,38 @@ def test_a_common_loan_must_name_a_union_of_the_scenario(tmp_path):
     faux.write_text(texte.replace('unions = ["zone_euro"]', ""), encoding="utf-8")
     with pytest.raises(ValueError, match="common loan"):
         lire_essai(faux)
+
+
+def test_interest_paid_to_a_holder_follows_its_share_of_the_debt_and_the_two_countries_sizes():
+    c = Creances(2000, {"a": {"b": 0.1}}, {"a": 50.0, "b": 200.0}, {"a": 0.5, "b": 0.8})
+    # b pays 2 % of its GDP in interest; a holds a tenth of b's debt, and b is four times as large.
+    assert c.recu("a", "b", (0.02, 0.0)) == pytest.approx((0.008, 0.0))
+    assert c.exposition("a", "b") == pytest.approx(0.32) and c.de_l_etranger("b") == 0.1 and c.de_l_etranger("a") == 0
+
+
+def test_holdings_of_public_debt_are_known_for_four_holders_and_stay_small_shares():
+    c = creances(lire_essai(DEFAUT.parent / "six-pays.toml"))
+    # Japan and South Korea do not tell the IMF who issued what they hold: they have no line, and no estimate.
+    assert c.annee == 2023 and set(c.parts) == {"fr", "de", "it", "us"}
+    assert all(set(p) == set(c.tailles) - {d} for d, p in c.parts.items())
+    assert all(0 < c.de_l_etranger(e) < 0.1 for e in c.tailles)
+    assert c.parts["de"]["fr"] == pytest.approx(0.0323, abs=1e-4) and c.exposition("it", "fr") == pytest.approx(0.0349, abs=1e-4)
+    assert donnees.change("us", 2023) == 1.0 and donnees.change("fr", 2023) == donnees.change("it", 2023)
+
+
+def test_a_shared_rate_moves_little_interest_between_the_three_and_france_pays_more_than_it_receives():
+    essai = lire_essai(DEFAUT.parent / "qui-detient-la-dette.toml")
+    c = creances(essai)
+    avec = lancer(essai, multiplicateur=CENTRAL)[0]
+    sans = lancer(replace(essai, chocs={}), liens=False, multiplicateur=CENTRAL)[0]
+
+    def surcroit(e: str) -> tuple[float]:
+        return (avec.rendus[e].detail[-1].interets / avec.rendus[e].detail[-1].pib
+                - sans.rendus[e].detail[-1].interets / sans.rendus[e].detail[-1].pib,)  # fmt: skip
+
+    trois = ("fr", "de", "it")
+    recu = {(d, e): c.recu(d, e, surcroit(e))[0] for d in trois for e in trois if d != e}
+    assert 0 < min(recu.values()) and max(recu.values()) < 0.0002  # written before the run: under 0.02 % of GDP
+    argent = {paire: x * c.tailles[paire[0]] for paire, x in recu.items()}
+    assert argent["de", "fr"] > argent["fr", "de"]  # written before: France pays Germany more than it receives
+    assert argent["it", "fr"] > argent["fr", "it"]  # written before: the reverse with Italy. It did not hold.
