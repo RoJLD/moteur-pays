@@ -1,0 +1,51 @@
+[echelons.mondial]
+nom = "Mondial"
+rang = 0
+
+[echelons.etat]
+nom = "État membre"
+rang = 1
+
+[natures.organisation]
+nom = "Organisation internationale"
+
+[natures.organe]
+nom = "Organe"
+
+[natures.etat]
+nom = "État ou territoire douanier"
+
+[acteurs.omc]
+nom = "Organisation mondiale du commerce"
+nature = "organisation"
+echelon = "mondial"
+debut = 1995-01-01
+source = "Accord de Marrakech instituant l'OMC : https://www.wto.org/english/docs_e/legal_e/04-wto_e.htm"
+
+[acteurs.conference_ministerielle]
+nom = "Conférence ministérielle"
+nature = "organe"
+echelon = "mondial"
+debut = 1995-01-01
+source = "Accord de Marrakech instituant l'OMC, article IV"
+
+[[relations]]
+type = "fait_partie_de"
+de = "conference_ministerielle"
+vers = "omc"
+debut = 1995-01-01
+source = "Accord de Marrakech instituant l'OMC, article IV"
+
+[acteurs.conseil_general]
+nom = "Conseil général"
+nature = "organe"
+echelon = "mondial"
+debut = 1995-01-01
+source = "Accord de Marrakech instituant l'OMC, article IV"
+
+[[relations]]
+type = "fait_partie_de"
+de = "conseil_general"
+vers = "omc"
+debut = 1995-01-01
+source = "Accord de Marrakech instituant l'OMC, article IV"

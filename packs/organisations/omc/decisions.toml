@@ -1,0 +1,34 @@
+membres = "Membres et dates d'accession, relues sur Wikipédia ; nombre de membres vérifié sur le tableau des contributions de l'OMC"
+
+[poids.voix]
+nom = "Voix"
+source = "Accord de Marrakech instituant l'OMC, article IX : une voix par membre ; l'Union vote pour ses États, elle n'en ajoute pas"
+defaut = 1
+
+[[decisions]]
+code = "ordinaire"
+nom = "Décision ordinaire, par consensus"
+organe = "conference_ministerielle"
+electeurs = "omc"
+regle = "votes/consensus.toml"
+
+[[decisions]]
+code = "a_defaut"
+nom = "Vote à défaut de consensus"
+organe = "conference_ministerielle"
+electeurs = "omc"
+regle = "votes/majorite-des-votants.toml"
+
+[[decisions]]
+code = "derogation"
+nom = "Interprétation ou dérogation"
+organe = "conference_ministerielle"
+electeurs = "omc"
+regle = "votes/trois-quarts-des-membres.toml"
+
+[[decisions]]
+code = "budget"
+nom = "Budget annuel"
+organe = "conseil_general"
+electeurs = "omc"
+regle = "votes/budget.toml"

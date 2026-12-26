@@ -3,7 +3,7 @@ import pytest
 from modules.dette_publique.scenarios import RACINE, charger_pack
 from modules.regalien.cible import viser
 from modules.regalien.commande import lancer_regalien
-from modules.regalien.extraire import NIVEAUX
+from modules.regalien.extraire import NIVEAUX, OCDE
 from modules.regalien.lecture import (
     ENSEMBLE,
     ORDRE,
@@ -26,8 +26,9 @@ from packs.structure import PAYS, structure
 CODES = pays_couverts()
 
 
-def test_every_country_of_the_packs_is_in():
-    assert set(CODES) == {p.parent.name for p in (RACINE / "packs").glob("*/pack.py")}
+def test_every_country_covered_has_a_pack_and_the_oecd_ones_are_all_in():
+    assert set(CODES) <= {p.parent.name for p in (RACINE / "packs").glob("*/pack.py")}
+    assert set(OCDE) == set(CODES)
 
 
 @pytest.mark.parametrize("pays", sorted(set(CODES) & set(PAYS)))

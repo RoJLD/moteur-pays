@@ -1,0 +1,66 @@
+# Seats held before 1991 by the Soviet Union and before 1971 by the Republic of China are read as those of today's States.
+[echelons.mondial]
+nom = "Mondial"
+rang = 0
+
+[echelons.etat]
+nom = "État membre"
+rang = 1
+
+[natures.organisation]
+nom = "Organisation internationale"
+
+[natures.organe]
+nom = "Organe"
+
+[natures.etat]
+nom = "État ou territoire douanier"
+
+[acteurs.onu]
+nom = "Organisation des Nations unies"
+nature = "organisation"
+echelon = "mondial"
+debut = 1945-10-24
+source = "Charte des Nations unies : https://www.icj-cij.org/charter-of-the-united-nations"
+
+[acteurs.assemblee_generale]
+nom = "Assemblée générale"
+nature = "organe"
+echelon = "mondial"
+debut = 1945-10-24
+source = "Charte des Nations unies, chapitre IV"
+
+[[relations]]
+type = "fait_partie_de"
+de = "assemblee_generale"
+vers = "onu"
+debut = 1945-10-24
+source = "Charte des Nations unies, article 7"
+
+[acteurs.conseil_securite]
+nom = "Conseil de sécurité"
+nature = "organe"
+echelon = "mondial"
+debut = 1945-10-24
+source = "Charte des Nations unies, chapitre V"
+
+[[relations]]
+type = "fait_partie_de"
+de = "conseil_securite"
+vers = "onu"
+debut = 1945-10-24
+source = "Charte des Nations unies, article 7"
+
+[acteurs.secretariat]
+nom = "Secrétariat"
+nature = "organe"
+echelon = "mondial"
+debut = 1945-10-24
+source = "Charte des Nations unies, chapitre XV"
+
+[[relations]]
+type = "fait_partie_de"
+de = "secretariat"
+vers = "onu"
+debut = 1945-10-24
+source = "Charte des Nations unies, article 7"

@@ -1,0 +1,14 @@
+format = 1
+nom = "Organisation des Nations unies"
+monnaie = "$"
+institutions = ["institutions.toml"]
+
+# Computed: each State's share of the scale, times the 3,201.46 M$ found by dividing what Germany, Italy, Japan and South Korea
+# were asked for in 2026 by their share. The four agree to a few dollars. France was asked for 123.69 M$, 0.18 more than here;
+# the reason was not published on the page. Peacekeeping, with its own scale, and voluntary gifts are left out.
+
+[jeux.contributions]
+nom = "Contributions au budget ordinaire de 2026"
+source = "Barème 2025-2027, résolution 79/249 de l'Assemblée générale : https://digitallibrary.un.org/record/4071844 ; montants appelés : https://www.un.org/en/ga/contributions/honourroll.shtml"
+etape = "vote"
+fichier = "contributions.csv"

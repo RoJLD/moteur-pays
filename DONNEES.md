@@ -7,7 +7,8 @@ the code. Each `extraits/manifeste.json` gives the source, licence, address, dat
 |---|---|---|
 | OECD | `ocde/`, `structure/`, `flux/`, `branches/`, `menages/`, `regalien/`, and the extracts of `us`, `jp`, `kr` | CC BY 4.0, source to cite: https://www.oecd.org/en/about/terms-conditions.html |
 | ECB, with Insee, Banque de France, Destatis, Bundesbank, Istat, Banca d'Italia | `extraits/` of `fr`, `de`, `it` | free reuse, source quoted, statistics not modified: https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html |
-| IMF | `fmi.csv` | reuse with attribution; commercial reuse needs the IMF's permission: https://www.imf.org/en/about/copyright-and-terms |
+| IMF | `fmi.csv`, all of `packs/br/`; the Government Finance Statistics are read on DBnomics, which republishes them unchanged | reuse with attribution; commercial reuse needs the IMF's permission: https://www.imf.org/en/about/copyright-and-terms |
+| Tesouro Nacional, Banco Central do Brasil | `packs/br/*.toml` | a few figures quoted, each with its address |
 | BEA and US Treasury | `packs/us/extraits/` | public domain |
 | French ministries, public directory | `packs/fr/budget/`, `local/`, `communes/`, `annuaire/` | Licence Ouverte 2.0 |
 | Official French pages (taxes, benefits, contributions) | `packs/fr/regles/`, `regles/demarches/droits/` | rates and amounts retyped, each with its address; one comes from an unofficial site, one from a press article |
@@ -15,6 +16,9 @@ the code. Each `extraits/manifeste.json` gives the source, licence, address, dat
 | Insee (survey of incomes, published tables), Drees | `packs/fr/foyers/niveaux.toml` | open tables of the survey, rounded as published, and effects quoted with their address; the survey file itself is confidential and is not used |
 | Insee (population projections, distributed accounts, employment, wages), Drees, Depp, social security, Haut-commissariat à la stratégie et au plan | `packs/fr/generations/` | Licence Ouverte 2.0 for Insee, Drees and Depp; the others are a few figures quoted with their address. `profils.toml` says what was drawn between published points |
 | Insee (firms by size and sector), Banque de France, ACPR | `packs/fr/entreprises/` | Licence Ouverte 2.0 for Insee; the others are a few figures quoted with their address |
+| OECD (emissions, development aid), IMF (Fiscal Monitor) | `traites/extraits/` | as for the OECD and the IMF above |
+| NATO (defence spending), read in its 2025 tables, then on two press pages for 2025 and 2026 | `traites/saisies/` | figures retyped, each with its address |
+| UN, WTO, NATO, Council of the EU, IMF (membership, contributions, populations, votes) | `packs/organisations/` | figures retyped, sources in each `pack.toml` and `decisions.toml`; UN and WTO accession dates read on Wikipedia, IMF votes in an arXiv article |
 | Insee (incomes, housing, jobs by department, regional accounts), SDES | `packs/fr/territoires/` | Licence Ouverte 2.0; two figures of SDES and one of Insee are quoted with their address in `territoires.toml` |
 | French budget department, performance reports and State jobs | `packs/fr/performance/`, `packs/fr/regalien/extraits/emplois.csv` | Licence Ouverte 2.0 |
 | Studies and official documents on past reforms | `packs/*/evaluations/` | a few figures quoted, each with its address |

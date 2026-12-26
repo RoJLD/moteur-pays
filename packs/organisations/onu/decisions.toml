@@ -1,0 +1,41 @@
+membres = "États membres : https://www.un.org/en/about-us/growth-in-un-membership, dates relues sur Wikipédia ; Conseil de sécurité : https://press.un.org/en/2026/ga12762.doc.htm"
+
+[poids.permanent]
+nom = "Membre permanent"
+source = "Charte des Nations unies, article 23"
+defaut = 0
+
+[[decisions]]
+code = "question_importante"
+nom = "Question importante à l'Assemblée générale, dont le budget"
+organe = "assemblee_generale"
+electeurs = "onu"
+regle = "votes/deux-tiers-des-votants.toml"
+
+[[decisions]]
+code = "autre_question"
+nom = "Autre question à l'Assemblée générale"
+organe = "assemblee_generale"
+electeurs = "onu"
+regle = "votes/majorite-des-votants.toml"
+
+[[decisions]]
+code = "resolution_conseil"
+nom = "Résolution du Conseil de sécurité, hors procédure"
+organe = "conseil_securite"
+electeurs = "conseil_securite"
+regle = "votes/conseil-de-securite.toml"
+
+[[decisions]]
+code = "procedure_conseil"
+nom = "Procédure au Conseil de sécurité"
+organe = "conseil_securite"
+electeurs = "conseil_securite"
+regle = "votes/conseil-de-securite-procedure.toml"
+
+[[decisions]]
+code = "ratification_charte"
+nom = "Ratification d'un amendement à la Charte"
+organe = "onu"
+electeurs = "onu"
+regle = "votes/amendement-charte.toml"

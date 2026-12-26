@@ -10,7 +10,7 @@ import tomllib
 from pathlib import Path
 
 ICI = Path(__file__).parent
-PAYS = ("de", "it", "jp", "kr", "us")
+PAYS = ("br", "de", "it", "jp", "kr", "us")
 MOIS = r"\w+ \d{4}"
 
 
@@ -29,7 +29,8 @@ def attendu(ocde: dict[str, dict[int, float]], fmi: dict[str, dict[int, float]],
         "taux_long": ocde["IRL"],
         "taux_court": ocde["IRS"],
     }
-    return {nom: {a: v for a, v in sorted(s.items()) if a >= debuts[nom]} for nom, s in series.items()}
+    # A rate the OECD does not forecast for this country is written by people, like France's calibration.
+    return {nom: {a: v for a, v in sorted(s.items()) if a >= debuts[nom]} for nom, s in series.items() if s}
 
 
 def recaler_calibrage(texte: str, ocde: dict, fmi: dict, edition_ocde: str, edition_fmi: str) -> str:

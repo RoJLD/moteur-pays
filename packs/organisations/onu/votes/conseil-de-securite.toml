@@ -1,0 +1,14 @@
+nom = "Neuf voix sur quinze, sans veto d'un membre permanent"
+source = "Charte des Nations unies, article 27 : https://www.icj-cij.org/charter-of-the-united-nations ; dans la pratique, l'abstention d'un membre permanent n'est pas un veto"
+methode = "majorite"
+
+[[conditions]]
+part = "9/15"
+base = "membres"
+strict = false
+
+[[conditions]]
+part = "1"
+base = "exprimes"
+strict = false
+poids = "permanent"

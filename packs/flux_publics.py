@@ -12,12 +12,14 @@ from collections import defaultdict
 from functools import cache
 from pathlib import Path
 
+from packs import flux_fmi
 from packs.commun import Dossier
 from packs.ocde import PackOCDE, table
 from socle.grand_livre import NON_PUBLIE, Ecriture, Jeu
 
 ICI = Path(__file__).parent
 PAYS = {"de": "DEU", "fr": "FRA", "it": "ITA", "jp": "JPN", "kr": "KOR", "us": "USA"}
+DECRITS = (*PAYS, *flux_fmi.PAYS)  # those read from the IMF are in `flux_fmi.py`, and `charger` serves both
 SOUS_SECTEURS = ("S1311", "S1312", "S1313", "S1314")
 NOM = "Comptes nationaux des administrations"
 ECART = "Écart entre ce que déclarent les payeurs et les receveurs"
@@ -68,6 +70,8 @@ def _valeurs(code: str) -> dict[tuple, float]:
 
 @cache
 def charger(code: str) -> Jeu:
+    if code in flux_fmi.PAYS:
+        return flux_fmi.charger(code)
     v = _valeurs(code)
     ecritures = []
 
@@ -107,6 +111,8 @@ def charger(code: str) -> Jeu:
 
 def totaux_publies(code: str) -> dict[tuple[int, str, str], float]:
     """(year, level or S13, C or D) -> total revenue or spending as published."""
+    if code in flux_fmi.PAYS:
+        return flux_fmi.totaux_publies(code)
     noms = {("C", "OTR"), ("D", "OTE")}
     return {(a, s, sens): x for (a, s, autre, sens, op), x in _valeurs(code).items() if autre is None and (sens, op) in noms}
 

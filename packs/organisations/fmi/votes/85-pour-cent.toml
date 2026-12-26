@@ -1,0 +1,9 @@
+nom = "85 % du total des voix"
+source = "Statuts du FMI, article III, section 2 c) : https://www.imf.org/external/pubs/ft/aa/index.htm"
+methode = "majorite"
+
+[[conditions]]
+part = "85/100"
+base = "membres"
+strict = false
+poids = "voix"

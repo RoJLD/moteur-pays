@@ -14,12 +14,13 @@ from socle.institutions import Institutions
 from socle.nomenclature import commune
 
 ICI = Path(__file__).parent
-PAYS = ("fr", "de", "it", "us", "jp", "kr")  # display order
+PAYS = ("fr", "de", "it", "us", "jp", "kr", "br")  # display order
 JEU = "comptes_nationaux"
 ETAPES_BUDGET = ("budget_execute_2024", "budget_vote_2025", "budget_projet_2026")
 NIVEAUX = {
     "fr": {"S1311": "État", "S1313": "Collectivités locales", "S1314": "Sécurité sociale"},
     "us": {"S1311": "État fédéral", "S1312": "États et collectivités"},
+    "br": {"S1311": "État fédéral", "S1312": "États fédérés", "S1313": "Communes"},
 }
 
 
@@ -81,7 +82,7 @@ def _rapprochement(code: str, pack: Pack) -> list[dict]:
 
 def _pays(code: str, pack: Pack) -> dict:
     jeu, operations = pack.jeux[JEU], commune("operations")
-    echelle, unite = (1e3, "Md") if code in ("fr", "de", "it", "us") else (1e6, "mille Md")
+    echelle, unite = (1e3, "Md") if code not in ("jp", "kr") else (1e6, "mille Md")
     flux: dict[int, list] = {a: [] for a in jeu.annees}
     for x in jeu.ecritures:
         flux[x.annee].append([x.de, x.vers, x.operation, round(x.montant / echelle, 4), int(x.detail == ECART)])
