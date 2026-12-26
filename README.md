@@ -26,6 +26,7 @@ python lancer.py circuit                          # what a measure does once hou
 python lancer.py menages tva=-0.5 prestations:modestes=0.5  # who gains, who loses, among 40 kinds of households (France)
 python lancer.py reforme                          # one file per reform: cost, winners and losers, activity, debt (France)
 python -m packs.us.extraire                       # refresh a country's data (fr, de, it, us, jp, kr)
+python -m packs.rafraichir                        # refresh every source, and report what it changes in the results
 python -m packs.fr.budget_etat extraire           # refresh France's State budget; without `extraire`, rebuild from what is frozen
 python -m packs.fr.local extraire                 # the same for the accounts of local authorities
 python -m packs.fr.local commune <SIRET> <code>   # describe one city as a pack of its own, as for Angers
