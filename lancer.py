@@ -12,6 +12,7 @@ python lancer.py branches        # who depends on whom, in 38 branches (see modu
 python lancer.py circuit         # what a measure does once everyone has reacted (see modules/circuit/commande.py)
 python lancer.py dsge            # the same measures when everyone looks ahead (see modules/dsge/commande.py)
 python lancer.py generations     # pensions, care and debt until 2070, and who pays (see modules/generations/commande.py)
+python lancer.py prospective     # France in 2070 under several climates, populations and productivities (see modules/prospective)
 python lancer.py faillites       # which shock makes firms fail, and how far it travels (see modules/faillites/commande.py)
 python lancer.py equilibre       # which branches grow or shrink once prices have moved (see modules/equilibre/commande.py)
 python lancer.py territoires     # which departments win or lose (see modules/territoires/commande.py)
@@ -159,6 +160,10 @@ def main() -> int:
         from modules.territoires.commande import lancer_territoires
 
         return lancer_territoires(options)
+    if demande == "prospective":
+        from modules.prospective.commande import lancer_prospective
+
+        return lancer_prospective(options)
     if demande == "equilibre":
         from modules.equilibre.commande import lancer_equilibre
 
