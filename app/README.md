@@ -6,31 +6,88 @@ A group proposes a text, sees what it costs, amends it, debates it, meets, votes
 python -m app essai            # an invented group, gone when the app stops
 python -m app                  # your group, kept in donnees/groupe.db
 python -m app ailleurs.db --port 8001
+python -m app --copie /media/usb          # also copy the group each day to another disk
+python -m app --restaurer donnees/sauvegardes/groupe-2026-12-26-201500.db
 ```
 
 Open the address it prints. In the trial you may act as any member; elsewhere each person signs in with a passkey (fingerprint,
 face or PIN of their device).
 
 **It listens on this machine only.** Passkeys are tied to `localhost`, so members use the same computer. Putting it online needs
-HTTPS, a domain name, backups and a review: none is done.
+HTTPS, a domain name and a security review: none is done.
 
 ## Who may do what
 
 The group's law is data, in `regles/`: `droits/exemple-groupe.toml` for roles, and the files of the same kind for sittings, votes
 and acts. They are examples to adapt; no lawyer has read them. At least one organiser always remains.
 
+- **Delegation.** Someone who presides, signs or publishes may lend that right to another person until a date. The act then says
+  for whom it was signed. A vote is lent by a proxy, for one sitting.
+- **Organisations.** An association or a company can be a member and vote. People act in its name, and each event keeps who did.
+
+## From the text to the rule
+
+The simulator gives back a file with the figures of the law that a reform changes. Pasted into a proposal, the app checks that the
+text writes each of them, and points out the rates and amounts that no rule takes up. If an amendment changes the text, the costing
+no longer holds until its figures match what was voted. Once the act is in force, its rule can be downloaded as a file the engine
+reads, where each figure cites its article. The app compares figures, not meaning: someone must still read that the right rule changed.
+
+## Between two votes
+
+- **Petition.** Anyone who may take part starts one. Once enough people sign, the group must answer by a date shown to all. Only the
+  number of signatures is shown; the file does keep who signed.
+- **Consultation.** The group knows who answered, not what. Answers to different questions are published apart, and none at all
+  when there are too few of them to stay anonymous.
+- **Participatory budget.** Members table projects, then approve those they like in a secret ballot. The method is in the group's
+  rules. The outcome becomes a decision only if the assembly adopts it.
+
+## Documents
+
+- Each kind of document has a term, given by the group's rules with its source. Until it ends, the app refuses to destroy the file.
+  A freeze, for a dispute, holds it longer. Once destroyed, its title and fingerprint stay.
+- Anyone can check that a copy is, to the byte, a document filed here, and download the proof of the day it was filed. That day is
+  the one this machine gave: no outside authority vouches for it.
+- Reserved documents, such as payslips, are only seen by those who keep the archives, and each opening is logged.
+- The search reads texts, amendments, arguments, minutes, petitions and text files. It does not read inside PDF or Word files.
+
+## The box
+
+Each person has one: what waits for them, what happened since they last looked, and their letters with the group. What waits goes away
+once done. **Nothing is sent**: no email, no text message, so people must open the app to know. Letters are private and stay out of the
+chain, so they can be erased. When someone from the group opens them, the person sees it in their own access log. A letter proves
+nothing: it is not signed or fingerprinted.
+
 ## What is kept
 
 - Everything that happened is a chain of events in one SQLite file. Changing a past event breaks the chain, and the app then
-  refuses to start. Cutting off the end does not show unless someone noted the register's fingerprint elsewhere.
+  refuses to start. Cutting off the end shows only against a copy, or if someone noted the register's fingerprint elsewhere.
 - Events hold a random identifier, never a name. Names and passkeys sit apart: when someone leaves they are erased, and the
   decisions stay valid. What a person wrote in a text or an argument stays.
-- No email, no phone number. An invitation is a link: 30 days, one use, can be revoked, and only its fingerprint is stored.
+- No email address, no phone number. An invitation is a link: 30 days, one use, can be revoked, and only its fingerprint is stored.
 - Accesses are logged. Organisers read the whole log, each member the lines about them.
+
+- `/vie-privee` lists what is kept, why, how long and who sees it, and is open to anyone. It is written by hand in
+  `pages_donnees.py`: a new kind of data needs a new line there. Terms are in `regles/vie_privee/`, and applied every day the app is open.
+- Each person can download what the app holds about them, correct their name and close their account. No lawyer has read any of this.
+
+## Copies
+
+- When the app starts, and each day it stays open, it copies the group to `sauvegardes/`, reads the copy back and checks its chain. The
+  last 14 days are kept. An organiser is told when it fails. Without `--copie`, copies share the disk of the group and its fate.
+- Restoring sets the present file aside and never deletes it. Whoever closed their account since is erased again, and pending links are
+  revoked. Roles, and keys of lost devices, are those of the copy: check them.
+- A copy leaves out secret ballots that are not counted yet, since two copies would show who voted what. People vote again.
+- Copies are not encrypted. If the last one knows events that the group's file lacks, the app refuses to start and says how to restore.
+
+## Accessibility
+
+Every page was run through axe-core (WCAG 2.1 A and AA) in light, dark and phone width, with no error left. This finds part of the
+problems only: nobody using a screen reader has tried it, and the simulator was not checked.
 
 ## Limits
 
 - Whoever holds the machine can read the file. In a secret ballot, who voted and what was voted are stored apart, without a link
   between them, but secrecy still rests on trusting that machine.
-- Votes are for, against or abstain.
-- Costing covers France and amounts only, not reforms that rewrite a rule. It gives orders of magnitude, not an official figure.
+- Votes on a text are for, against or abstain.
+- Costing covers France, for amounts and for figures of tax and benefit law, not for new formulas. It gives orders of magnitude,
+  not an official figure. A change of law takes about five seconds to cost, and everyone waits meanwhile.

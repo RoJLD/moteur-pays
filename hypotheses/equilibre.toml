@@ -1,0 +1,98 @@
+# The choices of modules/equilibre: how easily one thing replaces another when its price rises, and how easily work and machines
+# change branch. Same format as circuit.toml. An elasticity of 1: a price 1 % higher against the other, 1 % less bought.
+
+[energies]
+nom = "Remplacer une énergie par une autre"
+valeur = 0.9
+plage = [0.5, 2.0]
+origine = "étude"
+source = "Devulder et Lisack, Banque de France 2020 (document 760), tableau 1"
+
+[achats]
+nom = "Remplacer un achat courant par un autre, hors énergie, dans une entreprise"
+valeur = 0.4
+plage = [0.1, 0.9]
+origine = "étude"
+source = "Devulder et Lisack 2020 ; 0,2 dans le Focus 96 du CAE, 2023"
+
+[fabrication]
+nom = "Remplacer énergie ou achats par du travail et des machines"
+valeur = 0.8
+plage = [0.3, 1.0]
+origine = "étude"
+source = "Devulder et Lisack 2020 ; 0,5 dans le Focus 96 du CAE, 2023"
+
+[machines]
+nom = "Remplacer du travail par des machines"
+valeur = 0.7
+plage = [0.4, 1.0]
+origine = "choix"
+source = "1 dans le Focus 96 du CAE, 2023 ; plus bas dans la plupart des mesures sur entreprises"
+
+[consommation]
+nom = "Remplacer un produit par un autre, pour les ménages"
+valeur = 0.9
+plage = [0.2, 1.2]
+origine = "étude"
+source = "Devulder et Lisack 2020 ; 0,2 dans le Focus 96 du CAE, 2023"
+
+[importations]
+nom = "Remplacer un produit fait ici par le même venu d'ailleurs"
+valeur = 2.3
+plage = [1.7, 2.9]
+origine = "étude"
+source = "Imbs et Méjean 2010 (Commission européenne, document 432), France : 1,74 si tous les secteurs se ressemblent, 2,87 sinon"
+
+[exportations]
+nom = "Baisse des ventes à l'étranger quand nos prix montent de 1 % (%)"
+valeur = 2.3
+plage = [1.7, 3.0]
+origine = "étude"
+source = "Imbs et Méjean 2010, France : 1,66 si tous les secteurs se ressemblent, 2,98 sinon"
+
+[travail]
+nom = "Mobilité du travail : emplois gagnés par une branche qui paie 1 % de plus que les autres (%)"
+valeur = 3.0
+plage = [1.0, 10.0]
+origine = "choix"
+source = "À long terme. Les études citées supposent une mobilité parfaite"
+
+[capital]
+nom = "Mobilité des machines : capital gagné par une branche qui le rémunère 1 % de plus (%)"
+valeur = 2.0
+plage = [0.5, 10.0]
+origine = "choix"
+source = "À long terme. Les logements, les mines et les carrières, eux, ne changent jamais de branche"
+
+[offre]
+nom = "Travail offert en plus quand le salaire achète 1 % de plus (%)"
+valeur = 0.0
+plage = [0.0, 0.3]
+origine = "choix"
+source = "0, comme dans les études citées : le total des emplois ne bouge pas, seule leur place change"
+
+[combustion]
+nom = "CO2 d'un euro d'électricité et de gaz, comparé à un euro de carburant ou de charbon"
+valeur = 0.4
+plage = [0.2, 0.7]
+origine = "choix"
+source = "Ordre de grandeur des ménages français : environ 30 Mt pour 41 Md€, contre 70 Mt pour 39 Md€"
+
+# Before anybody has moved: values that replace those above, for a first reading "right away".
+[tout_de_suite]
+energies = 0.3
+achats = 0.1
+fabrication = 0.3
+machines = 0.3
+consommation = 0.5
+importations = 1.7  # the low end published for France, for both
+exportations = 1.7
+travail = 0.3
+capital = 0.0
+
+# Share of a branch's CO2 that comes from what it makes, not from fuel it burns: only making less avoids it. Choices, 0 elsewhere.
+[procede]
+CD = 1.0  # refineries burn part of the crude they process
+CG = 0.5  # cement: limestone gives off more than the kiln's fuel
+CH = 0.5  # blast furnaces: coal is also what turns ore into iron
+EZ = 1.0  # waste burnt

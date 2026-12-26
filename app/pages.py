@@ -3,10 +3,16 @@
 import json
 import re
 from datetime import date
-from html import escape
+from decimal import Decimal
 
 from app.groupe import ADOPTEE, DEBAT, INSCRITE, Depot, Groupe, Proposition, Vive, choix_de_regles
+from app.html import ANONYME, e, jour, md, nombre, nommer, paragraphes, pluriel
+from app.pages_boite import PagesBoite
+from app.pages_documents import PagesDocuments
+from app.pages_donnees import PagesDonnees
+from app.pages_participation import PagesParticipation
 from modules.deliberation.assemblees import rediger
+from modules.deliberation.fabrique import PARAMETRES, Changement, ecrire
 from modules.deliberation.textes import (
     INSERER,
     INSERER_ARTICLE,
@@ -17,55 +23,12 @@ from modules.deliberation.textes import (
     comparer,
     souligner,
 )
-from modules.droits.mandats import DROITS, ORGANISER
+from modules.droits.mandats import DROITS, ORGANISER, PERSONNELS
 
-ANONYME = "Compte fermé"
 AIDE_TEXTE = "Séparez les paragraphes par une ligne vide. Pour plusieurs articles, écrivez « ## Article 1 » seul sur sa ligne."
 
 
-def e(x) -> str:
-    return escape(str(x), quote=True)
-
-
-def jour(d: date | str) -> str:
-    return (date.fromisoformat(d[:10]) if isinstance(d, str) else d).strftime("%d/%m/%Y")
-
-
-def nombre(x: float, decimales: int = 1, signe: bool = True) -> str:
-    x = round(x, decimales) + 0.0
-    return ("+" if signe and x > 0 else "−" if x < 0 else "") + f"{abs(x):.{decimales}f}".replace(".", ",")
-
-
-def _compte(n: int, nom: str) -> list[str]:
-    return [f"{n} {nom}{'s' if n > 1 else ''}"] if n else []
-
-
-def nommer(page: str, noms: dict[str, str]) -> str:
-    """Put names where identifiers are read, and leave those inside tags, which forms need."""
-    return re.sub(r"<[^>]*>|p_[0-9a-f]{12}", lambda m: m[0] if m[0][0] == "<" else e(noms.get(m[0], ANONYME)), page)
-
-
-def md(texte: str) -> str:
-    """The little Markdown that minutes and journals use."""
-
-    def ligne(x: str) -> str:
-        return re.sub(r"`([^`]+)`", r"<code>\1</code>", re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", e(x)))
-
-    blocs = []
-    for bloc in texte.strip().split("\n\n"):
-        lignes = bloc.split("\n")
-        while lignes and not lignes[0].startswith("- "):
-            x = lignes.pop(0)
-            titre = re.match(r"(#+) ", x)
-            blocs.append(
-                f"<h{len(titre[1]) + 1}>{ligne(x[titre.end() :])}</h{len(titre[1]) + 1}>" if titre else f"<p>{ligne(x)}</p>"
-            )
-        if lignes:
-            blocs.append("<ul>" + "".join(f"<li>{ligne(x.removeprefix('- '))}</li>" for x in lignes) + "</ul>")
-    return "".join(blocs)
-
-
-class Pages:
+class Pages(PagesBoite, PagesDocuments, PagesDonnees, PagesParticipation):
     def __init__(self, groupe: Groupe, essai: dict[str, str] | None = None):
         self.g = groupe
         self.essai = essai or {}  # invented people one can enter as, in the trial only
@@ -76,6 +39,12 @@ class Pages:
         nom, liens = self.g.etat.nom or "Nouveau groupe", []
         if self.g.peut(compte, "lire"):
             liens = [("/", "Propositions"), ("/seances", "Séances"), ("/journal", "Journal"), ("/membres", "Membres")]
+            if self.g.etat.participation:
+                liens.insert(2, ("/participation", "Participation"))
+            if self.g.etat.conservation:
+                liens.insert(-2, ("/documents", "Documents"))
+            n = self.nombre_boite(compte)
+            liens.append(("/boite", f"Ma boîte ({n})" if n else "Ma boîte"))
         elif self.g.etat.nom:
             liens = [("/journal", "Journal")]
         if self.g.etat.nom:
@@ -83,19 +52,30 @@ class Pages:
         menu = "".join(f'<a href="{u}"{" aria-current=page" if u == ici else ""}>{e(t)}</a>' for u, t in liens)
         avis = f'<p class="message {message[0]}" role="status">{e(message[1])}</p>' if message else ""
         essai = "<p class=\"message\">Essai : ce groupe est inventé, et tout s'efface à l'arrêt.</p>" if self.essai else ""
+        if (compte or "").startswith("o_"):
+            essai += f'<p class="message bon">Vous agissez au nom de {compte}. <a href="/moi">Changer</a></p>'
+        pied = '<a href="/vie-privee">Vie privée</a> <a href="/accessibilite">Accessibilité</a>' if self.g.etat.nom else ""
         page = (
             '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{e(titre)} · {e(nom)}</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>'
-            f'<body data-groupe="{e(nom)}"><header class="haut"><b>{e(nom)}</b>{menu}</header><main>{essai}{avis}{corps}</main></body></html>'
+            f'<body data-groupe="{e(nom)}"><a class="saut" href="#contenu">Aller au contenu</a><header class="haut"><b>{e(nom)}</b><nav aria-label="Menu">{menu}</nav></header><main id="contenu" tabindex="-1">{essai}{avis}{corps}</main><footer class="bas">{pied}</footer></body></html>'
         )
         return nommer(page, self.g.m.noms())
 
     # --- Small pieces
 
     @staticmethod
-    def formulaire(action: str, jeton: str, contenu: str, bouton: str = "", fort: bool = False) -> str:
+    def _hausser(page: str) -> str:
+        """A text shown as a page of its own: its title is the page's, and its parts come right under."""
+        for avant, apres in (("h2", "h1"), ("h3", "h2")):
+            page = page.replace(f"<{avant}>", f"<{apres}>").replace(f"</{avant}>", f"</{apres}>")
+        return page
+
+    @staticmethod
+    def formulaire(action: str, jeton: str, contenu: str, bouton: str = "", fort: bool = False, fichier: bool = False) -> str:
+        genre = ' enctype="multipart/form-data"' if fichier else ""
         envoi = f"<button{' class=fort' if fort else ''}>{e(bouton)}</button>" if bouton else ""
-        return f'<form method="post" action="{e(action)}"><input type="hidden" name="jeton" value="{e(jeton)}">{contenu}{envoi}</form>'
+        return f'<form method="post" action="{e(action)}"{genre}><input type="hidden" name="jeton" value="{e(jeton)}">{contenu}{envoi}</form>'
 
     @staticmethod
     def cache(**valeurs: str) -> str:
@@ -121,10 +101,20 @@ class Pages:
     # --- Coming in
 
     def fonder(self) -> str:
-        defauts = {"assemblee": "exemple-groupe", "vote": "exemple-majorite-simple", "actes": "exemple-association"}
+        defauts = {
+            "assemblee": "exemple-groupe",
+            "vote": "exemple-majorite-simple",
+            "actes": "exemple-association",
+            "participation": "exemple-groupe",
+            "conservation": "exemple-groupe",
+            "vie_privee": "exemple-groupe",
+        }
         titres = {
             "assemblee": "Comment se tient une séance", "vote": "Ce qu'il faut pour adopter un texte",
             "actes": "Comment une décision est publiée", "droits": "Qui a le droit de faire quoi",
+            "participation": "Pétitions, consultations et budgets participatifs",
+            "conservation": "Combien de temps garder les documents",
+            "vie_privee": "Combien de temps garder ce qui concerne les personnes",
         }  # fmt: skip
         choix = choix_de_regles()
         regles = "".join(f'<label for="{g}">{e(t)}</label>{self.liste(g, choix[g], defauts.get(g))}' for g, t in titres.items())
@@ -142,7 +132,7 @@ class Pages:
     def invitation(self) -> str:
         corps = (
             "<h1>Rejoindre le groupe</h1><p>Votre appareil va créer une clé d'accès, protégée par votre empreinte, votre visage ou votre code. "
-            'Ni mot de passe, ni adresse e-mail.</p><p class="message" id="message-cle" role="alert" hidden></p>'
+            'Ni mot de passe, ni adresse e-mail.</p><p>Avant d\'entrer, vous pouvez lire <a href="/vie-privee">ce que le groupe gardera sur vous</a>.</p><p class="message" id="message-cle" role="alert" hidden></p>'
             '<form data-cle action="/invitation"><input type="hidden" name="lien">'
             + self.champ("nom", "Votre nom, tel que le groupe le verra")
             + "<p><button class=fort>Rejoindre avec ma clé d'accès</button></p></form>"
@@ -182,8 +172,8 @@ class Pages:
             corps += f'<h2>{e(titres.get(statut, statut.capitalize() + "s"))}</h2><ul class="liste">'
             for p in propositions:
                 details = [f"par {p.auteur}, le {jour(p.jour)}"]
-                details += _compte(len(p.en_lice()), "amendement")
-                details += _compte(len(p.arguments), "argument")
+                details += pluriel(len(p.en_lice()), "amendement")
+                details += pluriel(len(p.arguments), "argument")
                 details += ["chiffrée"] if p.chiffrage else []
                 corps += (
                     f'<li><a href="/propositions/{p.code}">{e(p.texte.titre)}</a><br><small>{e(", ".join(details))}</small></li>'
@@ -204,7 +194,8 @@ class Pages:
     def nouvelle_proposition(self, compte: str, jeton: str, saisie: dict | None = None, message=None) -> str:
         s = saisie or {}
         contenu = (
-            self.champ("titre", "Titre", s.get("titre", ""))
+            self.cache(origine=s.get("origine", ""))
+            + self.champ("titre", "Titre", s.get("titre", ""))
             + self.champ("corps", "Texte soumis au vote", s.get("corps", ""), AIDE_TEXTE, "grand")
             + self.champ("expose", "Pourquoi, en quelques phrases", s.get("expose", ""), lignes="petit", requis=False)
             + self._chiffrage().replace('class="code">\n', f'class="code">\n{e(s.get("reforme", ""))}')
@@ -255,6 +246,7 @@ class Pages:
             "Équilibrée"
             if abs(c["cout_points"]) < 0.005
             else f"{'Coûte' if cout > 0 else 'Rapporte'} {nombre(abs(cout), 1, False)} milliards d'euros par an"
+            + (f", en euros de {c['euros']}" if "euros" in c else "")
         )
         quintiles = "".join(f"<tr><td>{e(n)}</td><td>{nombre(a)} %</td><td>{nombre(b)} %</td></tr>" for n, a, b in c["quintiles"])
         ecoles = "".join(f"<tr><td>{e(n)}</td><td>{nombre(a)} %</td><td>{nombre(b)}</td></tr>" for n, a, b in c["ecoles"])
@@ -269,6 +261,57 @@ class Pages:
             f"{ecoles}</table></div></details><p><small>Ordre de grandeur pour débattre, pas un chiffrage officiel. Hypothèse écrite avant le calcul : {e(c['hypothese'])}</small></p>"
         )
 
+    @staticmethod
+    def _valeur(c: Changement, x) -> str:
+        def un(v: float, unite: str) -> str:
+            return ecrire(Decimal(repr(round(100 * v if unite == "%" else v, 8))).normalize(), unite)
+
+        if c.genre == PARAMETRES:
+            return un(x, {"part": "%", "€": "€"}.get(c.unite, c.unite or ""))
+        return "<br>".join(f"{un(taux, '%')} au-delà de {un(seuil, '€')}" for seuil, taux in x if seuil or taux)
+
+    def fabrique(self, p: Proposition, texte: Texte, chiffrage: dict | None) -> str:
+        """From the text to the rule: each figure of the law that changes, where the text says it, and who it touches."""
+        x = self.g.concordance(p, texte, chiffrage)
+        if x is None:
+            return ""
+        lignes = ""
+        for c, liens in x.liens:
+            lieux = dict.fromkeys(f"Article {y.lieu[0]}, alinéa {y.lieu[1]}" for y in liens if y.lieu)
+            absents = ", ".join(ecrire(y.chiffre, y.unite) for y in liens if not y.lieu)
+            ou = "<br>".join(map(e, lieux)) + (f"<br><b>Le texte ne dit pas {e(absents)}</b>" if absents else "")
+            lignes += f"<tr><td>{e(c.nom)}</td><td>{self._valeur(c, c.avant)}</td><td>{self._valeur(c, c.apres)}</td><td>{ou.removeprefix('<br>')}</td></tr>"
+        corps = (
+            "<h2>Du texte à la règle</h2><p>Voici les chiffres de la loi qui changent dans le calcul, et l'endroit où le texte les écrit.</p>"
+            f'<div class="defile"><table class="mots"><tr><th>Règle</th><th>Aujourd\'hui</th><th>Proposé</th><th>Dans le texte</th></tr>{lignes}</table></div>'
+        )
+        if x.non_codes:
+            restes = ", ".join(f"{n} (article {a}, alinéa {i})" for a, i, n in x.non_codes)
+            corps += f'<p class="message">Le texte écrit aussi ces chiffres, que le calcul des règles ne reprend pas : {e(restes)}.</p>'
+        gagnants, perdants = chiffrage["foyers"]
+        cas = "".join(f"<tr><td>{e(n)}</td><td>{nombre(g, 0)} €</td></tr>" for n, g in chiffrage["cas_types"])
+        corps += (
+            f"<p>Sur une année pleine, {nombre(gagnants, 1, False)} millions de foyers y gagnent, {nombre(perdants, 1, False)} millions y perdent.</p>"
+            f'<details><summary>Ce que cela change pour des foyers types, par mois</summary><div class="defile"><table><tr><th>Foyer</th><th>Revenu disponible</th></tr>{cas}</table></div></details>'
+            "<p><small>L'app compare des chiffres, pas le sens : relisez que la bonne règle a été changée.</small></p>"
+        )
+        if p.numero and texte == p.final and x.complete and self.g.etat.registre.en_vigueur_le(p.numero):
+            corps += f'<p><a class="bouton" href="/propositions/{p.code}/regle.toml">Télécharger la règle codée</a></p>'
+        return corps
+
+    def _accord(self, compte: str, jeton: str, p: Proposition) -> str:
+        raison = (
+            "Le chiffrage déposé ne dit plus la même chose que le texte adopté."
+            if p.chiffrage_final
+            else "Plusieurs amendements adoptés avaient leur propre chiffrage. Aucun ne vaut pour le texte final."
+        )
+        corps = f"<h2>Chiffrage</h2><p>{raison} Il est à refaire.</p>"
+        if compte == p.auteur or self.g.peut(compte, "signer"):
+            corps += self.formulaire(
+                f"/propositions/{p.code}/regle", jeton, self._chiffrage(), "Joindre le chiffrage du texte adopté"
+            )
+        return corps
+
     def proposition(self, compte: str, jeton: str, p: Proposition, message=None) -> str:
         debat, base = p.statut == DEBAT, f"/propositions/{p.code}"
         accord = {"adoptée": "Adoptée", "rejetée": "Rejetée", "retirée": "Retirée", "signée": "Signée", "publiée": "Publiée"}
@@ -276,18 +319,22 @@ class Pages:
             f"<h1>{e(p.texte.titre)}</h1><p><span class=statut>{e(accord.get(p.statut, p.statut.capitalize()))}</span> "
             f"<small>Déposée par {p.auteur} le {jour(p.jour)}</small></p>"
         )
+        if p.origine:
+            corps += f'<p><a href="{self.chemin_participation(p.origine)}">Née de la participation : {e(self.g.titre_participation(p.origine))}</a></p>'
         if p.expose:
-            corps += "".join(f"<p>{e(x)}</p>" for x in p.expose.split("\n") if x.strip())
+            corps += paragraphes(p.expose)
         if p.seance or p.decision:
             corps += f'<p><a href="/seances/{p.seance or p.decision}">Voir la séance</a></p>'
         corps += self._suite(compte, jeton, p)
         if p.final and p.final != p.texte:
             corps += "<h2>Ce que les amendements ont changé</h2>" + self.differences(p.texte, p.final)
         corps += f"<h2>{'Texte adopté' if p.final else 'Texte'}</h2>" + self._texte(compte, jeton, p, debat)
-        if p.final and p.chiffrage and not p.chiffrage_final:
-            corps += "<h2>Chiffrage</h2><p>Plusieurs amendements adoptés avaient leur propre chiffrage. Aucun ne vaut pour le texte final : il est à refaire.</p>"
-        elif c := (p.chiffrage_final if p.final else p.chiffrage):
+        c = p.chiffrage_final if p.final else p.chiffrage
+        if self.g.regle_a_accorder(p):
+            corps += self._accord(compte, jeton, p)
+        elif c:
             corps += self.chiffres(c)
+        corps += self.fabrique(p, p.final or p.texte, c)
         corps += self._amendements(compte, jeton, p, debat)
         if debat and p.auteur == compte:
             corps += '<div class="rangee">' + self.formulaire(f"{base}/retirer", jeton, "", "Retirer ma proposition") + "</div>"
@@ -311,7 +358,7 @@ class Pages:
                     f'<label class="choix"><input type="checkbox" name="abroge" value="{e(n)}">{e(t)}</label>'
                     for n, t in en_vigueur.items()
                 )
-            return f'<div class="lavis"><h3>Signer la décision</h3>{self.formulaire(f"/propositions/{p.code}/signer", jeton, contenu + "<p>", "Signer", True)}</div>'
+            return f'<div class="lavis"><h2>Signer la décision</h2>{self.formulaire(f"/propositions/{p.code}/signer", jeton, contenu + "<p>", "Signer", True)}</div>'
         if not p.numero:
             return ""
         faites = etat.registre.formalites(p.numero)
@@ -380,9 +427,10 @@ class Pages:
 
     def _amendement(self, p: Proposition, d: Depot) -> str:
         corps = self.differences(p.texte, appliquer(p.texte, [d.amendement]).texte)
-        corps += "".join(f"<p>{e(x)}</p>" for x in d.amendement.expose.split("\n") if x.strip())
+        corps += paragraphes(d.amendement.expose)
         if d.chiffrage:
-            corps += f"<details><summary>Son chiffrage</summary>{self.chiffres(d.chiffrage, 'Chiffrage avec cet amendement')}</details>"
+            regle = self.fabrique(p, appliquer(p.texte, [d.amendement]).texte, d.chiffrage)
+            corps += f"<details><summary>Son chiffrage</summary>{self.chiffres(d.chiffrage, 'Chiffrage avec cet amendement')}{regle}</details>"
         return corps
 
     # --- Sittings
@@ -406,7 +454,7 @@ class Pages:
                         f"<label for=apres>Après une séance sans quorum</label>{self.liste('apres', {'': 'Non'} | manquees)}"
                     )
                 contenu += "<p><small>Une fois la séance convoquée, les amendements ne peuvent plus changer.</small></p>"
-                corps += f'<div class="lavis"><h3>Convoquer une séance</h3>{self.formulaire("/seances", jeton, contenu, "Convoquer", True)}</div>'
+                corps += f'<div class="lavis"><h2>Convoquer une séance</h2>{self.formulaire("/seances", jeton, contenu, "Convoquer", True)}</div>'
             else:
                 corps += "<p>Aucune proposition en débat à mettre à l'ordre du jour.</p>"
         lignes = ""
@@ -429,7 +477,7 @@ class Pages:
             corps = f'<div class="rangee"><a class="bouton" href="{base}/proces-verbal.json">Télécharger les données</a></div>'
             return self.cadre(
                 "Procès-verbal",
-                md(rediger(v.pv)).replace("<h2>", "<h1>", 1).replace("</h2>", "</h1>", 1) + corps,
+                self._hausser(md(rediger(v.pv))) + corps,
                 compte,
                 message,
             )
@@ -508,7 +556,7 @@ class Pages:
             x = v.points[code]
             p = self.g.etat.propositions[x["proposition"]]
             contenu = self._amendement(p, p.amendements[x["amendement"]]) if x["amendement"] else self._ensemble(v, p)
-            corps += f'<div class="lavis"><h3>Vote en cours : {e(objets[code])}</h3>{contenu}'
+            corps += f'<div class="lavis"><h2>Vote en cours : {e(objets[code])}</h2>{contenu}'
             corps += "<p>Bulletin secret : une fois déposé, il ne se reprend pas.</p>" if v.scrutin["secret"] else ""
             for votant in v.voix_de(compte):
                 deja = votant in faits
@@ -550,9 +598,7 @@ class Pages:
         debut = date.fromisoformat(r.entrees[0]["jour"]) if r.entrees else m.aujourdhui()
         vigueur = "".join(f"<li>{n}, {e(r.actes()[n]['objet'])}</li>" for n in r.en_vigueur(m.aujourdhui()))
         texte = r.journal(debut, m.aujourdhui()).replace(f", {r.institution},", "", 1)
-        corps = (
-            md(texte).replace("<h2>", "<h1>", 1).replace("</h2>", "</h1>", 1).replace("<h3>", "<h2>").replace("</h3>", "</h2>")
-        )
+        corps = self._hausser(md(texte))
         corps += f"<h2>En vigueur aujourd'hui</h2><ul>{vigueur}</ul>" if vigueur else ""
         erreurs = [*m.verifier(), *r.verifier()]
         etat = " ".join(erreurs) if erreurs else "Rien n'a été modifié après coup dans l'historique du groupe."
@@ -569,11 +615,11 @@ class Pages:
         corps = "<h1>Membres</h1>"
         if lien:
             corps += (
-                '<div class="lavis"><h3>Le lien est prêt</h3><p>Il sert une seule fois, pendant 30 jours. Il ne sera plus affiché.</p>'
+                '<div class="lavis"><h2>Le lien est prêt</h2><p>Il sert une seule fois, pendant 30 jours. Il ne sera plus affiché.</p>'
                 f'<input type="text" id="a-copier" readonly value="{e(lien)}" aria-label="Lien"><p></p><button id="copier" class=fort>Copier le lien</button></div>'
             )
         corps += '<ul class="liste">'
-        for c, nom in sorted(m.noms().items(), key=lambda x: x[1].casefold()):
+        for c, nom in sorted(m.personnes().items(), key=lambda x: x[1].casefold()):
             corps += f"<li><b>{e(nom)}</b>"
             for x in etat.mandats.de(c):
                 if x.fin is not None and x.fin <= aujourdhui:
@@ -593,7 +639,7 @@ class Pages:
                 )
                 corps += f"<details><summary>Donner un rôle, ou rendre l'accès</summary>{self.formulaire('/roles', jeton, contenu, 'Donner ce rôle')}{retour}</details>"
             corps += "</li>"
-        corps += "</ul>"
+        corps += "</ul>" + self._organisations(jeton, organise, roles)
         if organise:
             cases = "".join(
                 f'<label class="choix"><input type="checkbox" name="role" value="{k}"{" checked" if k == "membre" else ""}>{e(n)}</label>'
@@ -613,6 +659,7 @@ class Pages:
                     + "</ul>"
                 )
             corps += '<h2>Journal des accès</h2><p>Qui est entré, et ce qui a touché aux comptes. Chaque personne voit aussi ce qui la concerne sur sa page.</p><p><a class="bouton" href="/acces.csv">Télécharger le journal des accès</a></p>'
+        corps += self.sauvegardes() if organise else ""
         corps += (
             "<h2>Ce que permet chaque rôle</h2><ul>"
             + "".join(
@@ -623,7 +670,91 @@ class Pages:
         )
         return self.cadre("Membres", corps, compte, message, "/membres")
 
-    def moi(self, compte: str, jeton: str, message=None) -> str:
+    def _dates(self, x) -> str:
+        debut = f"depuis le {jour(x.debut)}" if x.debut <= self.g.m.aujourdhui() else f"à partir du {jour(x.debut)}"
+        return debut + (f", jusqu'au {jour(x.fin)}" if x.fin else "")
+
+    def _en_cours(self, pouvoirs: list) -> list:
+        return [x for x in pouvoirs if x.fin is None or x.fin > max(x.debut, self.g.m.aujourdhui())]
+
+    def _organisations(self, jeton: str, organise: bool, roles: dict[str, str]) -> str:
+        mandats, m = self.g.etat.mandats, self.g.m
+        siennes = {c: n for c, n in m.noms().items() if c in mandats.organisations}
+        if not siennes and not organise:
+            return ""
+        personnes = self.liste("personne", m.personnes()).replace(' id="personne"', "")
+        corps = "<h2>Organisations membres</h2><p>Une association ou une entreprise peut être membre. Des personnes agissent en son nom.</p><ul class=liste>"
+        for c, nom in sorted(siennes.items(), key=lambda x: x[1].casefold()):
+            corps += f"<li><b>{e(nom)}</b>"
+            for x in self._en_cours(mandats.de(c)):
+                retrait = self.formulaire("/roles/retirer", jeton, self.cache(code=x.code), "Retirer") if organise else ""
+                corps += f'<div class="rangee"><span>{e(roles[x.role])}, {self._dates(x)}</span>{retrait}</div>'
+            for x in self._en_cours([x for x in mandats.representations if x.organisation == c]):
+                retrait = (
+                    self.formulaire("/pouvoirs/clore", jeton, self.cache(code=x.code, retour="membres"), "Mettre fin")
+                    if organise
+                    else ""
+                )
+                corps += f'<div class="rangee"><span>Représentée par {x.personne}, {self._dates(x)}</span>{retrait}</div>'
+            if organise:
+                contenu = (
+                    self.cache(organisation=c)
+                    + f"<label>Personne{personnes}</label><label>Jusqu'au, facultatif<input type=date name=fin></label><p>"
+                )
+                corps += f"<details><summary>Ajouter une personne qui la représente</summary>{self.formulaire('/representations', jeton, contenu, 'Ajouter')}</details>"
+            corps += "</li>"
+        corps += "</ul>"
+        if organise:
+            possibles = {k: n for k, n in roles.items() if not PERSONNELS & set(self.g.etat.droits.roles[k]["droits"])}
+            role = self.liste("role", possibles, "membre").replace(' id="role"', "")
+            contenu = (
+                f'<label>Nom<input type="text" name="nom" required></label><label>Rôle{role}</label>'
+                f"<label>Personne qui la représente{personnes}</label><p>"
+            )
+            corps += f"<details><summary>Ajouter une organisation</summary>{self.formulaire('/organisations', jeton, contenu, 'Ajouter')}</details>"
+        return corps
+
+    def _agir_pour(self, compte: str, jeton: str, pour: str | None) -> str:
+        siennes = self.g.representees(compte)
+        if not siennes:
+            return ""
+        boutons = "".join(
+            self.formulaire(
+                "/moi/agir",
+                jeton,
+                self.cache(pour=x or ""),
+                f"Au nom de {self.g.m.noms().get(x, ANONYME)}" if x else "En mon nom",
+            )
+            for x in (None, *siennes)
+            if x != pour
+        )
+        return f"<h2>Au nom de qui j'agis</h2><p>En ce moment : {pour or 'en votre nom'}. Vous restez noté comme la personne qui a agi.</p><div class=rangee>{boutons}</div>"
+
+    def _delegations(self, compte: str, jeton: str) -> str:
+        mandats, aujourdhui = self.g.etat.mandats, self.g.m.aujourdhui()
+        lignes = ""
+        for d in self._en_cours([d for d in mandats.delegations if compte in (d.de, d.a)]):
+            sens = f"À {d.a}" if d.de == compte else f"De {d.de}"
+            quoi = ", ".join(DROITS[x] for x in d.droits)
+            fin = self.formulaire("/pouvoirs/clore", jeton, self.cache(code=d.code), "Mettre fin")
+            lignes += f'<li><div class="rangee"><span>{sens} : {e(quoi)}, {self._dates(d)}</span>{fin}</div></li>'
+        miens = [x for x in mandats.regles.delegables if mandats.detient(compte, x, aujourdhui)]
+        autres = {c: n for c, n in self.g.m.personnes().items() if c != compte}
+        if not lignes and not (miens and autres):
+            return ""
+        corps = f"<h2>Mes délégations</h2>{f'<ul class=liste>{lignes}</ul>' if lignes else ''}"
+        if miens and autres:
+            cases = "".join(
+                f'<label class="choix"><input type="checkbox" name="droit" value="{x}">{e(DROITS[x])}</label>' for x in miens
+            )
+            contenu = (
+                f"<label>À qui{self.liste('personne', autres)}</label><label>Pour quoi</label>{cases}"
+                f"<label>Du<input type=date name=debut value={aujourdhui}></label><label>Jusqu'au, ce jour non compris<input type=date name=fin required></label><p>"
+            )
+            corps += f"<details><summary>Déléguer</summary><p>Vous gardez vos droits et pouvez y mettre fin à tout moment. La personne ne peut pas déléguer à son tour.</p>{self.formulaire('/delegations', jeton, contenu, 'Déléguer')}</details>"
+        return corps
+
+    def moi(self, compte: str, jeton: str, pour: str | None = None, message=None) -> str:
         m = self.g.m
         cles = m.cles_de(compte)
         corps = f'<h1>{compte}</h1><p class="message" id="message-cle" role="alert" hidden></p><h2>Mes clés d\'accès</h2><ul class="liste">'
@@ -631,6 +762,10 @@ class Pages:
             retrait = self.formulaire("/moi/cles/retirer", jeton, self.cache(cle=c["id"]), "Retirer") if len(cles) > 1 else ""
             corps += f'<li><div class="rangee"><span>Clé {i}, créée le {jour(c["creee_le"])}</span>{retrait}</div></li>'
         corps += f'</ul><form data-cle action="/moi/cles"><input type="hidden" name="jeton" value="{e(jeton)}"><button>Ajouter une clé, pour un autre appareil</button></form>'
+        nom = f'<label>Mon nom<input type="text" name="nom" value="{e(m.personnes().get(compte, ""))}" required></label><p>'
+        corps += f"<h2>Mes données</h2>{self.formulaire('/moi/nom', jeton, nom, 'Changer mon nom')}"
+        corps += '<div class="rangee"><a class="bouton" href="/moi/donnees.json">Télécharger mes données</a></div>'
+        corps += self._agir_pour(compte, jeton, pour) + self._delegations(compte, jeton)
         lignes = "".join(
             f"<tr><td>{jour(a['instant'])} {e(a['instant'][11:16])} UTC</td><td>{e(a['genre'])}</td><td>{a['par'] or ''}</td></tr>"
             for a in m.acces(compte)[:50]
@@ -643,7 +778,7 @@ class Pages:
             '<label class="choix"><input type="checkbox" name="certain" value="oui" required>Je ferme mon compte pour toujours</label>',
             "Fermer mon compte",
         )
-        corps += f"<details><summary>Fermer mon compte</summary><p>Votre nom et vos clés sont effacés. Vos votes publics, vos textes et vos signatures restent, sous la mention « {ANONYME} ». Un nom écrit dans un texte n'est pas effacé.</p>{fermer}</details>"
+        corps += f"<details><summary>Fermer mon compte</summary><p>Votre nom, vos clés et votre courrier sont effacés. Vos votes publics, vos textes et vos signatures restent, sous la mention « {ANONYME} ». Un nom écrit dans un texte n'est pas effacé.</p>{fermer}</details>"
         return self.cadre("Mon compte", corps, compte, message, "/moi")
 
     def refus(self, compte: str | None, titre: str, message: str) -> str:

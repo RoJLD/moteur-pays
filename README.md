@@ -41,6 +41,8 @@ python lancer.py cout                             # what new rules cost, checked
 python lancer.py dsge                             # the same measures when households and firms look ahead
 python lancer.py generations                      # pensions, care and debt until 2070, and which generation pays
 python lancer.py faillites                        # which shock makes firms fail, and how far it travels (France)
+python lancer.py equilibre carbone=100            # which branches grow or shrink once prices have moved
+python lancer.py territoires carbone=100 rendu    # which French departments win or lose, in money and jobs
 python lancer.py evaluation                       # what a reform promised, against what was observed since
 python lancer.py transparence                     # declared interests, meetings and lobbying, cross-checked, on an invented example
 python lancer.py regalien                         # defence, police, rescue, justice, prisons, diplomacy, asylum: who pays, and what a target costs
@@ -60,13 +62,13 @@ easy to change; no generator is built.
 | `packs/` | one folder per country: data extracts, calibration, published figures; how to add one is in its README |
 | `modules/` | the models that plug into the base |
 | `hypotheses/` | named sets of assumptions, with sources and ranges |
-| `regles/` | the law of each body: how it votes, meets, publishes, answers requests and keeps registers |
+| `regles/` | the law of each body: how it votes, meets, publishes, takes part, keeps documents and registers, and answers requests |
 | `parametres/` | settings: how debt is defined, and any country assumption to replace |
 | `plans/` | recovery plans: several measures with their calendar |
 | `reformes/` | reforms: the format of a plan, plus who gets or pays |
 | `scenarios/` | one parameter file per trial |
 | `ecran/` | the prototype's screens |
-| `app/` | the app where a group proposes, debates, votes and publishes; how it protects its members is in its README |
+| `app/` | the app where a group proposes, consults, debates, votes, publishes and keeps its documents; how it protects its members is in its README |
 
 ## What is settled
 
