@@ -6,7 +6,9 @@ from pathlib import Path
 from modules.dette_publique.scenarios import charger_pack, multiplicateurs
 from modules.monde.commerce import RESTE
 from modules.monde.controles import controler, effet
-from modules.monde.essai import CANAUX, DEFAUT, Essai, hypotheses, lancer, lire_essai
+from modules.monde.essai import CANAUX, DEFAUT, Essai, construire, emprunts, hypotheses, lancer, lire_essai
+from modules.monde.regles_budgetaires import lire
+from packs.monde import donnees
 
 SIGNES = {"ok": "passe", "echec": "ÉCHOUE", "absent": "à venir", "partiel": "incomplet"}
 
@@ -23,7 +25,7 @@ def afficher_essai(essai: Essai) -> None:
     for c in essai.pays:
         parts = ", ".join(f"{noms[p]} {100 * x:.0f}" for p, x in matrice.debouches(c).items())
         print(f"  {noms[c]:14} {parts}")
-    touchees = sorted({a for choc in essai.chocs.values() for a in choc} & set(annees))
+    touchees = sorted(({a for choc in essai.chocs.values() for a in choc} | {a for e in essai.emprunts.values() for a in e}) & set(annees))
     periode = f"moyenne {touchees[0]} à {touchees[-1]}"
 
     def moyenne(serie) -> float:
@@ -40,11 +42,17 @@ def afficher_essai(essai: Essai) -> None:
         recu = monde.recus[c]
         vendu, taux = 100 * moyenne(recu.exportations), 100 * moyenne(recu.taux)
         print(f"{noms[c]:14}{pib(seul, c):10.3f}{pib(monde, c):11.3f}{vendu:14.3f}{taux:8.3f}")
-    print(f"\nDette publique en {annees[-1]}, en % du PIB")
-    print(f"{'':14}{'seul':>9}{'relié':>9}{'écart':>9}")
+    communs = emprunts(essai, construire(essai, central)[0], annees)
+    part = {c: 100 * sum(e.part(c)[-1] for e in communs if c in e.pib) for c in essai.pays}
+    print(f"\nDette publique en {annees[-1]}, en % du PIB" + (", et part de la dette commune" if communs else ""))
+    print(f"{'':14}{'seul':>9}{'relié':>9}{'écart':>9}" + (f"{'commune':>9}{'total':>9}" if communs else ""))
     for c in essai.pays:
         avant, apres = (100 * r.rendus[c].detail[-1].ratio for r in (seul, monde))
-        print(f"{noms[c]:14}{avant:9.2f}{apres:9.2f}{apres - avant:9.2f}")
+        suite = f"{part[c]:9.2f}{apres + part[c]:9.2f}" if communs else ""
+        print(f"{noms[c]:14}{avant:9.2f}{apres:9.2f}{apres - avant:9.2f}{suite}")
+    for e in communs:
+        print(f"L'union emprunte à {100 * e.taux[0]:.2f} % la première année : la moyenne de ses membres connus, pesés par leur PIB.")
+    afficher_regles(essai, reference, monde, noms)
     print(f"\nLes pays s'accordent en {monde.tours} tours, sur {annees[0]} à {annees[-1]}.")
     if r := essai.reference:
         print(f"\nPIB, {noms[r.pays]}, en %, selon l'effet de la dépense sur l'activité et la réaction des importations")
@@ -57,6 +65,24 @@ def afficher_essai(essai: Essai) -> None:
         print(f"Repère publié : {r.repere} %, au plus {r.haut} %. {r.source}")
         print(f"Réaction des importations : {hypotheses()['elasticite_importations']['source']}")
     print("\nNi prix, ni taux de change, ni effet des taux sur l'activité. Maquette, pas un chiffrage.")
+
+
+def afficher_regles(essai: Essai, reference, monde, noms: dict[str, str]) -> None:
+    """Each member's own debt and deficit against its union's reference values, without the shocks and with them."""
+    for u in essai.unions:
+        fiche = donnees.unions()[u]
+        if not (regles := donnees.regles(u)):
+            continue
+        print(f"\nRègles de {fiche['nom']} : déficit sous {100 * regles.deficit_max:.0f} % du PIB, dette en baisse au-delà de 60 %")
+        print(f"{'':14}{'':14}{'années en déficit':>19}{'dette, pts/an':>15}{'demandé':>9}")
+        for c in (m for m in fiche["membres"] if m in essai.pays):
+            for nom, resultat in (("fil de l'eau", reference), ("scénario", monde)):
+                d = resultat.rendus[c].detail
+                x = lire(regles, tuple(a.annee for a in d), tuple(a.deficit for a in d), tuple(a.ratio for a in d))
+                trop = f"{len(x.annees_en_deficit)} sur {len(d)}"
+                print(f"{noms[c]:14}{nom:14}{trop:>19}{-100 * x.baisse:+15.2f}{-100 * x.baisse_demandee:+9.2f}")
+        print(f"Dette propre de chaque pays, dette commune exclue. {fiche['regles']['source']}.")
+        print("Seules les valeurs de référence sont lues : ni trajectoire de dépenses nettes, ni solde corrigé du cycle.")
 
 
 def lancer_monde(options: list[str]) -> int:
