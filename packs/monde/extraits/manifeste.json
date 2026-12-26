@@ -38,5 +38,15 @@
     "extrait_le": "2026-12-26",
     "observations": 30,
     "sha256": "d4eafbc05c2898e29d46972873c74001d0dd87615ed64337d8465d8c6cd77458"
+  },
+  "emissions": {
+    "titre": "Émissions de CO2 par an, combustibles fossiles et usage des terres, en millions de tonnes",
+    "source": "Our World in Data, d'après le Global Carbon Budget 2026 du Global Carbon Project ; dépôt archivé, dernière mise à jour le 10 novembre 2026",
+    "producteur": "Our World in Data",
+    "licence": "CC BY 4.0, source et auteurs à citer : https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://raw.githubusercontent.com/owid/co2-data/master/owid-co2-data.csv",
+    "extrait_le": "2026-12-26",
+    "observations": 77,
+    "sha256": "eaca4eee3bfb83e047c488f9dc902f43f1da12c0cf57141a924f507f1f6e405e"
   }
 }
