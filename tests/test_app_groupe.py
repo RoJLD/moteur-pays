@@ -7,8 +7,9 @@ from pathlib import Path
 import pytest
 
 from app.chiffrage import chiffrer
-from app.groupe import ADOPTEE, DEBAT, INSCRITE, PUBLIEE, REJETEE, Groupe, choix_de_regles
+from app.groupe import ADOPTEE, DEBAT, INSCRITE, PUBLIEE, REJETEE, Etat, Groupe, choix_de_regles
 from app.magasin import Magasin
+from app.pages import Pages
 from modules.dette_publique.scenarios import RACINE
 from modules.participation.consultations import Question
 from modules.reglement import Irregularite
@@ -23,6 +24,7 @@ REGLES = {
     "conservation": "exemple-groupe",
     "vie_privee": "exemple-groupe",
     "registres": "exemple-petite-institution",
+    "comptabilite": "fr-association",
 }
 CORPS = "## Article 1\n\nLe repas coûte 4 euros.\n\nLe tarif est revu chaque année.\n\n## Article 2\n\nCe texte vaut dès demain."
 REGLE = (RACINE / "reformes" / "regles" / "prime-doublee.toml").read_text(encoding="utf-8")
@@ -535,3 +537,13 @@ def test_the_search_reads_everything_the_group_wrote(monde):
     genres = [t.fiche.genre for t in g.chercher(bob, "LEGUMES")]
     assert genres[0] == "Pétition" and sorted(genres) == ["Amendement", "Argument", "Document", "Proposition", "Pétition"]
     assert g.chercher(bob, "séance")[0].fiche.genre == "Procès-verbal"
+
+
+@pytest.mark.parametrize("classe", [Groupe, Etat, Pages])
+def test_no_part_of_the_app_hides_a_method_of_another(classe):
+    vus = {}
+    for k in classe.__mro__[:-1]:
+        for nom in vars(k):
+            if not nom.startswith("__"):
+                vus.setdefault(nom, []).append(k.__name__)
+    assert {nom: ou for nom, ou in vus.items() if len(ou) > 1} == {}

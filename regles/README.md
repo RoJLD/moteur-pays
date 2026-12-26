@@ -99,6 +99,18 @@ One file per benefit: how a granted request is paid. The sources and what they l
 | `personnel`, `conservation` | about people: every field needs a `raison`, and a closed record has a time after which it is erased |
 | `liens.<code>` | `nom`, `de`, `vers`, `champs`; `un_seul` for one at a time |
 
+## echanges
+
+| Field | What it sets |
+|---|---|
+| `conservation`, `alerte_par_jour` | how long a line of the access log is kept; readings a day by one person from which someone looks into it |
+| `lectures.<code>` | one kind of reading: `nom`, `finalite`, `base` (the law), `detenteur`, `demandeur`, `registre`, `champs` (`<link>.<field>` for a linked record) |
+| `identite` | field of the register to field of the form: what finds the person |
+| `procedures`, `droit` | procedures of which one must be open; what the reader's role must allow |
+| `reponse`, `age_minimum` | `oui ou non` instead of the values, about an age or about values given to be checked |
+| `formulaire` | field of the form to field read, to fill the form in for the person |
+| `urgence`, `differe` | may be read without a request in an emergency; how long before the person sees it, for an inspection |
+
 ## evaluation
 
 | Field | What it sets |
@@ -124,7 +136,7 @@ A rule we did not find is left out, not assumed: the head of each file says what
 ## droits
 
 `roles` gives each role its `nom` and its `droits`: `lire`, `proposer`, `amender`, `debattre`, `participer`, `voter`, `presider`, `signer`,
-`publier`, `archiver`, `correspondre`, `tenir` (registers), `instruire` (requests), `organiser`. `fondateur` lists the roles of whoever creates the group. Someone can always organise: the last
+`publier`, `archiver`, `correspondre`, `tenir` (registers), `instruire` (requests), `budgeter`, `engager`, `ordonner`, `payer`, `ecrire`, `cloturer` (books), `organiser`. `fondateur` lists the roles of whoever creates the group. Someone can always organise: the last
 mandate that allows it cannot be ended. `delegables` lists the rights a holder may lend, never `voter` nor `organiser`, and
 `delegation_max` how long at most.
 
@@ -145,3 +157,21 @@ read it.
 
 `journal_acces` and `courrier` are the time each line of the access log, and each ended exchange of letters, is kept. `sauvegardes` is
 the number of daily copies. `demandes` is the time a request is kept once answered; without it, requests stay. `autorite` says who hears complaints in the country, and `base` why the body may keep these data.
+
+## associations
+
+Statutes, tied to the files above by name: `registres`, `comptabilite` (in `modules/comptabilite/regles/`), `assemblee`, and `votes`,
+one for each kind of decision: `ordinaire`, `election`, and others such as `statuts`. All are majority rules but `election`.
+
+| Field | What it sets |
+|---|---|
+| `comptes` | accounts that receive `cotisations` and `dons`, and the result: `excedent`, `deficit` |
+| `fiches` | what the registers call `personnes`, `organisations`, `lien` (membership) and `naissance`, when they use other words |
+| `periode`, `echeance`, `tolerance`, `relances` | what a fee covers, time to pay, how long one still votes after it, days of the reminders |
+| `appel_comptabilise` | whether a fee counts as income when called (`true`) or when paid |
+| `mandat`, `cumul` | length of a term, and whether one person may hold several offices |
+| `assemblee_annuelle`, `declaration_dirigeants` | last day to approve the accounts, and to declare new officers |
+| `recus` | `habilitee`: may issue receipts for gifts; `cotisations`: fees count in them |
+| `vote` | `a_jour`, `anciennete`, `age_min` |
+| `tarifs.<code>` | `montant`, `age_min`, `age_max`, `organisation`, `libre` (the member may give more) |
+| `fonctions.<code>` | `minimum` and `nombre` of holders, `gestes` they may do |

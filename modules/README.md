@@ -158,6 +158,17 @@ between them. `python -m modules.registres.exemple` runs an invented one.
 - Not here: who may read what, and the log of readings (both in `app/`), encryption of the file, merging two records of the same person.
   It is meant for a few thousand records.
 
+`echanges/` lets institutions ask each other for what a person already told one of them: `python -m modules.echanges.exemple`.
+
+- `regles/echanges/` lists every reading allowed: who, which fields, what for, by which law. The rest is refused. The list can be
+  published.
+- An agent reads for an open request only, and the person is found by what they wrote in it. There is no central file and no
+  common number. A yes or no can replace a date of birth.
+- Each reading, refused ones too, leaves the same line on both sides. The person sees who read what and why, and can have it looked
+  into by someone else than its author. The log never holds what was read.
+- Not here: checking who is asking (password, certificate), the network between two machines, and encryption. `app/` keeps its own
+  log of readings inside a group.
+
 `demarches/droit.py` answers "what am I entitled to?" with the dated rules of the country, on the day of the request.
 
 ```
@@ -183,6 +194,8 @@ They take one month's income as unchanged, so the amount is an order of magnitud
 
 `comptabilite/` keeps the budget and the books of a small institution, from the vote to the closing, and turns them into flows of
 the shared ledger: see its README.
+
+`association/` ties registers, books and meetings together for an association: see its README.
 
 ## Several countries at once
 

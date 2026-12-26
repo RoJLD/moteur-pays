@@ -30,10 +30,19 @@ DROITS = {
     "correspondre": "lire le courrier adressé au groupe et y répondre",
     "tenir": "tenir les registres",
     "instruire": "instruire les demandes faites au groupe, et y répondre",
+    "budgeter": "inscrire au livre un budget voté",
+    "engager": "engager une dépense",
+    "ordonner": "ordonner une dépense ou une recette",
+    "payer": "payer ou encaisser",
+    "ecrire": "passer une écriture dans les comptes",
+    "cloturer": "ouvrir ou clore un exercice",
     ORGANISER: "inviter, donner et retirer des rôles",
 }
 # A person answers for these in their own name: an organisation cannot hold them.
-PERSONNELS = {"presider", "signer", "publier", "archiver", "correspondre", "tenir", "instruire", ORGANISER}
+PERSONNELS = {
+    "presider", "signer", "publier", "archiver", "correspondre", "tenir", "instruire",
+    "budgeter", "engager", "ordonner", "payer", "ecrire", "cloturer", ORGANISER,
+}  # fmt: skip
 # A vote is lent by a proxy for one sitting, and the power to give rights must stay with whoever the group chose.
 JAMAIS_DELEGUES = {"voter", ORGANISER}
 

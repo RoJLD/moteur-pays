@@ -1,0 +1,12 @@
+nom = "Carte de transport à tarif réduit"
+source = "Exemple, à adapter à l'institution qui donne la carte"
+delai = { mois = 1 }
+silence = "acceptation"
+champs = [
+    { code = "nom", nom = "Nom d'usage" },
+    { code = "prenom", nom = "Prénom" },
+    { code = "naissance", nom = "Date de naissance", type = "date" },
+    { code = "voie", nom = "Numéro et voie" },
+    { code = "localite", nom = "Localité" },
+]
+recours = [{ code = "interne", nom = "Réexamen", delai = { mois = 2 }, reponse = { mois = 2 } }]
