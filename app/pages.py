@@ -14,6 +14,7 @@ from app.pages_documents import PagesDocuments
 from app.pages_donnees import PagesDonnees
 from app.pages_participation import PagesParticipation
 from app.pages_registres import PagesRegistres
+from app.pages_versements import PagesVersements
 from modules.deliberation.assemblees import rediger
 from modules.deliberation.fabrique import PARAMETRES, Changement, ecrire
 from modules.deliberation.textes import (
@@ -31,7 +32,9 @@ from modules.droits.mandats import DROITS, ORGANISER, PERSONNELS
 AIDE_TEXTE = "Séparez les paragraphes par une ligne vide. Pour plusieurs articles, écrivez « ## Article 1 » seul sur sa ligne."
 
 
-class Pages(PagesBoite, PagesComptes, PagesDemandes, PagesDocuments, PagesDonnees, PagesParticipation, PagesRegistres):
+class Pages(
+    PagesBoite, PagesComptes, PagesDemandes, PagesDocuments, PagesDonnees, PagesParticipation, PagesRegistres, PagesVersements
+):
     def __init__(self, groupe: Groupe, essai: dict[str, str] | None = None):
         self.g = groupe
         self.essai = essai or {}  # invented people one can enter as, in the trial only
