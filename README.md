@@ -50,6 +50,7 @@ python lancer.py organisations                    # who belongs, pays and decide
 python lancer.py traites                          # who promised what in seven texts, and who keeps it
 python lancer.py faillites                        # which shock makes firms fail, and how far it travels (France)
 python lancer.py comptes                          # the budget and the books of a small institution: two invented examples
+python lancer.py association                      # an invented association over a year: members, fees, general meeting, accounts
 python lancer.py monde                            # countries linked by trade; add `controles` for its five checks
 python lancer.py equilibre carbone=100            # which branches grow or shrink once prices have moved
 python lancer.py territoires carbone=100 rendu    # which French departments win or lose, in money and jobs
@@ -77,7 +78,7 @@ easy to change; no generator is built.
 | `traites/` | treaties and pledges: who is bound, since when, and to what |
 | `scenarios/` | one parameter file per trial |
 | `ecran/` | the prototype's screens |
-| `app/` | the app where a group proposes, consults, debates, votes, publishes, answers requests and keeps its documents and registers; how it protects its members is in its README |
+| `app/` | the app where a group proposes, consults, debates, votes, publishes, answers requests and keeps its documents, registers and books; how it protects its members is in its README |
 
 ## What is settled
 
