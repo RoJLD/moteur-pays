@@ -8,6 +8,7 @@ Add --port 8001 to use another port than 8000.
 
 import argparse
 import secrets
+import threading
 from pathlib import Path
 
 from app.exemple import groupe_invente
@@ -37,6 +38,7 @@ def main() -> None:
         raise SystemExit(f"Le port {options.port} est déjà pris. Essayez --port {options.port + 1}") from e
     print(f"Ouvrez http://localhost:{options.port}/{f'fonder#{fondation}' if fondation else ''}")
     print("Ctrl+C pour arrêter.", flush=True)
+    threading.Thread(target=s.RequestHandlerClass.app.simulateur, daemon=True).start()
     try:
         s.serve_forever()
     except KeyboardInterrupt:

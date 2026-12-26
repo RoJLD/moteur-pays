@@ -8,6 +8,7 @@ import hmac
 import io
 import json
 import re
+import threading
 from datetime import date
 from http import HTTPStatus
 from http.cookies import CookieError, SimpleCookie
@@ -89,13 +90,16 @@ class App:
         self.fondation = fondation  # printed in the terminal: only whoever started the app can create the group
         self.essai = essai or {}
         self._simulateur: str | None = None
+        self._construction = threading.Lock()
 
     def simulateur(self) -> str:
-        if self._simulateur is None:
-            from ecran.construire import construire_simulateur
+        """Built once. It takes several seconds, so the app starts on it before anyone asks."""
+        with self._construction:
+            if self._simulateur is None:
+                from ecran.construire import construire_simulateur
 
-            self._simulateur = construire_simulateur().read_text(encoding="utf-8")
-        return self._simulateur
+                self._simulateur = construire_simulateur().read_text(encoding="utf-8")
+            return self._simulateur
 
 
 def routes(methode: str, motif: str):
