@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Simulateur de réforme</title>
-<meta name="claude:search" content="Simulateur de réforme pour la France. On règle des montants, TVA, impôts, cotisations, prestations, et on lit le coût, l'activité, l'emploi et la dette jusqu'en 2035, puis qui gagne et qui perd parmi quarante groupes de ménages. On change aussi les règles, RSA, prime d'activité, barème de l'impôt, et on lit le revenu de quinze ménages types.">
+<meta name="claude:search" content="Simulateur de réforme pour la France. On règle des montants, TVA, impôts, cotisations, prestations, et on lit le coût, l'activité, l'emploi et la dette jusqu'en 2035, puis qui gagne et qui perd parmi quarante groupes de ménages. On change aussi les règles, RSA, prime d'activité, barème de l'impôt, et on lit le revenu de quinze ménages types, la pauvreté et les inégalités. On lit aussi l'effet par région, département et branche, une taxe carbone, et sept mondes possibles jusqu'en 2070.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#eef2f2);--mute:light-dark(#565d63,#a3afb1);--rule:light-dark(#d5d9da,#2c383b);--teal:light-dark(#0b5d63,#4fb3b9);--teal2:light-dark(#0b5d63,#0a474c);--wash:light-dark(#e9f1f1,#142225);--btn:light-dark(#fff,#0d1416);--a:light-dark(#257de0,#338ced);--b:light-dark(#f47230,#e76624);--neg:light-dark(#b3541e,#e08a52)}
@@ -44,6 +44,7 @@ button.ligne:hover{background:var(--wash)}
 #bareme td input{min-width:6em}#bareme td{padding:5px 6px}
 .compose{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px 20px;margin-bottom:18px;align-items:end}.compose label{font-weight:500}.compose select,.compose input{width:100%;margin-top:4px}
 tr.fort td{font-weight:600}
+.limites{margin:0;padding-left:20px;font-size:15px}.limites li{margin:0 0 8px;max-width:68ch}
 @media(max-width:600px){.ligne{grid-template-columns:minmax(0,1fr) auto;row-gap:4px;padding:8px 0}.ligne>:nth-child(2){grid-row:2;grid-column:1/3}.piste::before{top:-2px;bottom:-2px}}
 </style></head><body><main>
 <header>
@@ -70,6 +71,23 @@ tr.fort td{font-weight:600}
 <section id="s-naissances"><h2 id="t-naissances">Qui gagne, qui perd selon l'année de naissance</h2>
 <p><span>Par personne, sur tout le reste de la vie à partir de 2026, en euros ramenés aux salaires de 2025. On suppose que la réforme dure et que l'activité ne réagit pas.</span></p>
 <div class="duo"><div class="barres" id="b-naissances"></div><div><h3 id="t-reste"></h3><p><span id="n-reste"></span></p><p><small>Moyennes par génération : les écarts entre riches et modestes, femmes et hommes, métiers pénibles ou non n'y sont pas. Le calcul suit la population projetée par l'Insee jusqu'en 2070 et retrouve 23 résultats publiés sur 25, dont le déficit et la dette de 2050 du Haut-commissariat au plan. Il donne trop de retraites en 2070 : 16,2 % du PIB contre 15,3 % pour le Conseil d'orientation des retraites.</small></p></div></div></section>
+<section class="wash" id="s-pauvrete"><h2 id="t-pauvrete">Pauvreté et inégalités</h2>
+<p><span id="n-pauvrete"></span></p>
+<div class="duo"><div id="r-pauvrete"><h3>Personnes sous le seuil de pauvreté, en % de la population</h3><div class="scroll"><table id="t-seuils" style="--bg:var(--wash)"></table></div>
+<h3 style="margin-top:26px">Gain ou perte de niveau de vie par an, du dixième le plus modeste au plus aisé</h3><div class="barres" id="b-dixiemes"></div></div>
+<aside><h3>Ce que vaut ce résultat</h3><ul id="limites-pauvrete" class="limites"><li>7 contrôles sur 14 sont tenus. Une petite réforme donne presque les chiffres de l'Insee pour les plus modestes, mais trop de pertes au milieu. Le calcul part de 15,1 % de pauvres, l'Insee en compte 15,4 %.</li><li>Pour une grande réforme, retenez le sens : sans la prime d'activité, la pauvreté monterait ici de 2,3 points, contre 1,4 selon la Drees.</li><li>Aucun vrai ménage n'est utilisé : des ménages inventés, placés dans les tableaux publics de l'Insee. Les croisements rares sont supposés.</li><li id="l-ailleurs"></li></ul></aside></div></section>
+<section id="s-lieux"><h2 id="t-lieux">Où vont l'argent et le travail</h2>
+<div class="boutons" id="b-choc" role="group" aria-label="Ce qui est lu"></div><div class="boutons"><button type="button" id="rendu">Taxe rendue, le même montant pour chacun</button></div>
+<p><span id="n-lieux"></span></p>
+<div class="duo"><div id="r-argent"><h3>Argent des ménages par région, en % de leur revenu</h3><div class="barres" id="b-regions"></div><p style="margin-top:12px"><small id="n-extremes"></small></p></div>
+<div id="r-branches"><h3>Production des branches qui bougent le plus</h3><div class="barres" id="b-branches"></div><p style="margin-top:12px"><small>Une fois le travail et les machines passés d'une branche à l'autre. Emplois et prix au survol.</small></p></div></div>
+<details style="margin-top:22px" id="d-lieux"><summary>Les 96 départements de métropole en chiffres</summary><div class="scroll"><table id="t-departements"></table></div></details>
+<h3 style="margin-top:26px">Ce que valent ces résultats</h3><div class="duo" style="row-gap:0"><ul id="limites-lieux" class="limites"><li>Argent : le premier jour, avant que chacun réagisse. Dans un même département, des ménages gagnent et d'autres perdent.</li><li>Emplois : lisez un sens, pas un chiffre. Entre 2007 et 2023, les branches présentes annonçaient le bon sens pour 68 à 72 départements sur 96.</li><li>Personne ne déménage. L'outre-mer et les agriculteurs à leur compte ne sont pas comptés.</li></ul>
+<ul id="limites-branches" class="limites"><li>6 contrôles sur 12 sont tenus face à deux modèles publiés. Les autres vont dans le bon sens, avec une mauvaise ampleur.</li><li>Le total des emplois du pays ne change pas ici : ce modèle dit où ils vont, le circuit plus haut dit combien il y en a.</li><li>Impôts et prestations n'y déplacent aucune branche : seuls les achats publics et la taxe carbone comptent.</li></ul></div></section>
+<section class="wash" id="s-mondes"><h2 id="t-mondes">Et si le monde change, jusqu'en 2070 ?</h2>
+<p><span>L'effort est ce qu'il faudrait trouver chaque année, en impôts ou en économies, pour que la dette de 2070 soit celle de 2025. Il monte de 2028 à 2037. Aucun de ces mondes n'est une prévision, ni plus probable qu'un autre.</span></p>
+<div class="scroll"><table id="t-futurs" style="--bg:var(--wash)"></table></div>
+<h3 style="margin-top:26px">Ce que vaut ce résultat</h3><ul id="limites-mondes" class="limites"><li>Un seul des 2 contrôles est tenu. Le solde public de 2050 dans un climat dégradé est celui de la DG Trésor, mais la dette due à la transition est de 16 points en 2040, contre 25 publiés.</li><li>Les taux d'intérêt ne réagissent pas à la dette. Des dettes de 300 % du PIB n'arriveraient donc pas ainsi : elles disent l'ampleur de ce qui devrait changer.</li><li>« Dégâts forts » applique à la France un chiffre mondial. Les chocs soudains, comme une canicule ou une crise, ne sont pas comptés.</li></ul></section>
 <section><h2>Pour chacun : quelles règles</h2>
 <p><span>Changez un chiffre de la loi et lisez ce que quinze ménages types gagnent ou perdent chaque mois. Le coût total est compté sur 4 100 foyers inventés, pondérés pour retrouver les totaux publiés. Il s'ajoute aux montants plus haut dès 2027, donc à l'activité, à la dette et aux gagnants.</span></p>
 <div id="cout-regles" aria-live="polite"></div>
@@ -100,7 +118,7 @@ const CHOIX=['impot_menages','prestations','pensions','patrimoine'];
 const vide=k=>({montant:0,debut:2027,annees:2,fin:null,part:D.correspondances[k][1]});
 const depuis=(code,r)=>({code,nom:r.nom,hypothese:r.hypothese,m:Object.fromEntries(K.map(k=>[k,{...vide(k),...(r.mesures.find(m=>m.levier===k)||{})}])),regles:JSON.parse(JSON.stringify(r.regles))});
 const REF=Object.keys(D.reformes),AISE={nom:'Aucune réforme',hypothese:'',mesures:[],regles:{parametres:{},baremes:{}}};
-let E={...depuis('tva-contre-prime',D.reformes['tva-contre-prime']),quand:'apres',ajoutes:[],cas:'parent_smic',menage:null},R;
+let E={...depuis('tva-contre-prime',D.reformes['tva-contre-prime']),quand:'apres',choc:'reforme',rendu:false,ajoutes:[],cas:'parent_smic',menage:null},R;
 const actives=()=>K.filter(k=>E.m[k].montant).map(k=>({...E.m[k],levier:k}));
 const presse=(id,k)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===String(k)));
 const boutons=(id,o,agir)=>{$(id).innerHTML=o.map(([k,v])=>`<button type="button" data-k="${esc(k)}">${esc(v)}</button>`).join('');$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)agir(b.dataset.k)})};
@@ -153,7 +171,39 @@ function pays(){
   const regles=Object.keys(E.regles.parametres).length+Object.keys(E.regles.baremes).length;
   $('titre').textContent=ms.length?`Cette réforme ${cout} et ${de} en ${FIN}`:regles?'Cette réforme change des règles sans coût mesurable':'Décrivez une réforme, lisez ce qu’elle change';
   $('hypothese').textContent=E.hypothese?'Hypothèse écrite avant le calcul : '+E.hypothese:'';
-  presse('choix',E.code);presse('quand',E.quand);menages(q);generations(ms);
+  presse('choix',E.code);presse('quand',E.quand);menages(q);generations(ms);pauvrete();territoires(ms);futurs(ms);
+}
+function pauvrete(){
+  const N=D.niveaux,g=COUT.gains;$('r-pauvrete').hidden=!g;$('l-ailleurs').hidden=true;
+  if(!g){$('t-pauvrete').textContent='Pauvreté et inégalités';$('n-pauvrete').textContent=`${n(N.publie,1)} % des personnes vivent sous le seuil de pauvreté, selon l’Insee pour ${N.annee}. Changez une règle plus bas pour lire ce qu’elle y change. Les montants réglés plus haut n’entrent pas dans ce calcul : ils ne disent pas quel ménage passe le seuil.`;return}
+  const x=changerNiveaux(D,g),a=x.avant,b=x.apres,f=x.seuil_fixe-a.pauvrete,o=b.pauvrete-a.pauvrete,m=Math.round(f/100*a.pauvres/a.pauvrete*100/10)*10,dire2=(v,d)=>Math.abs(v)<.005?'=':signe(v,d);
+  $('t-pauvrete').textContent=Math.abs(m)<10?'Vos règles ne changent presque pas la pauvreté':`Vos règles ${m<0?'sortent':'font passer'} environ ${n(Math.abs(m))} 000 personnes ${m<0?'de la':'sous le seuil de'} pauvreté`;
+  $('n-pauvrete').textContent=`Avec le seuil d’aujourd’hui. Le taux officiel recalcule ce seuil, 60 % de la médiane, après la réforme${f*o<0&&Math.abs(o)>=.05?' : il bouge ici dans l’autre sens, parce que la médiane change aussi':''}. Seules les règles changées plus bas sont lues, pas les montants.`;
+  $('t-seuils').innerHTML='<thead><tr><th class="name"></th><th>Avant</th><th>Après</th><th>Écart, points</th></tr></thead><tbody>'+[['Seuil d’avant',a.pauvrete,x.seuil_fixe,1],['Seuil recalculé, officiel',a.pauvrete,b.pauvrete,1],...Object.keys(a.par_type).map(t=>['dont '+N.noms[t].toLowerCase(),a.par_type[t],b.par_type[t]])].map(([t,u,v,h])=>`<tr${h?' class="fort"':''}><td class="name">${esc(t)}</td><td>${n(u,1)}</td><td>${n(v,1)}</td><td>${dire2(v-u,2)}</td></tr>`).join('')+`<tr class="fort"><td class="name">Indice de Gini, inégalités</td><td>${n(a.gini,3)}</td><td>${n(b.gini,3)}</td><td>${signe(b.gini-a.gini,3)}</td></tr></tbody>`;
+  barres('b-dixiemes',x.par_dixieme.map((v,i)=>[i,i?i===9?'10, les plus aisés':String(i+1):'1, les plus modestes',v,`Dixième ${i+1}\n${signe(v)} € par an et par unité de consommation`]),{d:0,u:'€',max:x.par_dixieme});
+  const l=$('l-ailleurs');l.hidden=x.ailleurs<.005;l.textContent=`${n(100*x.ailleurs)} % de l’argent touche des adultes hébergés par d’autres. Il est réparti également, faute de savoir chez qui.`;
+}
+function territoires(ms){
+  const T=D.territoires,c=E.choc==='reforme'?0:+E.choc,q=c?T.taxes[c]:achatsPublics(D,ms),ar=c?carboneParDepartement(D,c,E.rendu):argentParDepartement(D,ms),e=q&&q.departements,part=x=>100*x.argent/x.revenu,avec=ar.some(x=>Math.abs(x)>.5);
+  presse('b-choc',E.choc);$('rendu').hidden=!c;$('rendu').setAttribute('aria-pressed',E.rendu);
+  const info=x=>`${x.nom}`+(avec?`\n${signe(1e6*x.argent/x.personnes)} € par habitant et par an`:'')+(e?`\nEmplois : ${signe(100*x.emplois/x.emplois_depart,2)} %, soit ${signe(Math.round(x.emplois/100)*100)}`:'');
+  const tous=lieux(D,ar,e),cle=avec?part:x=>100*x.emplois/x.emplois_depart,rang=[...tous].sort((x,y)=>cle(x)-cle(y)),reg=lieux(D,ar,e,true).sort((x,y)=>cle(x)-cle(y)),rien=!avec&&!e;
+  $('r-argent').hidden=$('d-lieux').hidden=rien;$('r-branches').hidden=!q;
+  $('r-argent').querySelector('h3').textContent=avec?'Argent des ménages par région, en % de leur revenu':'Emplois par région, en %';
+  const firmes=!c&&ms.some(m=>['cotisations_employeurs','impot_societes'].includes(m.levier)&&m.montant),nom=x=>`${x.nom} (${signe(cle(x),2)} %)`,ecart=!rien&&cle(rang.at(-1))-cle(rang[0])>=.05;
+  $('t-lieux').textContent=rien?'Où vont l’argent et le travail':!ecart?'Tous les départements sont touchés à peu près pareil':cle(rang[0])<0&&cle(rang.at(-1))>0?`La plus forte perte : ${rang[0].nom}. Le plus fort gain : ${rang.at(-1).nom}`:cle(rang.at(-1))<=0?`La plus forte perte : ${rang[0].nom}. La plus faible : ${rang.at(-1).nom}`:`Le plus fort gain : ${rang.at(-1).nom}. Le plus faible : ${rang[0].nom}`;
+  $('n-lieux').textContent=(c?`Une taxe de ${c} € par tonne de CO2, lue seule, sans votre réforme. Elle touche ce que les ménages brûlent dans leur voiture et leur chaudière, avant qu’ils en brûlent moins. La hausse des autres prix n’est pas comptée. PIB : ${signe(q.pib,2)} %.`:rien?'Votre réforme ne change ni l’argent des ménages le premier jour, ni les achats publics. Essayez une taxe carbone.':!q?'Votre réforme ne change aucun achat public : elle ne déplace pas de travail d’une branche à l’autre dans ce modèle.':'')+(firmes?' Ce qui passe par les entreprises n’est pas compté ici : cela arrive plus tard aux ménages, par l’emploi et les prix.':'');
+  if(!rien){
+    const v=reg.map(cle);barres('b-regions',reg.map((x,i)=>[i,x.nom,v[i],info(x)]),{d:2,u:'%',max:v});
+    $('n-extremes').textContent=`Aux deux bouts : ${rang.slice(0,3).map(nom).join(', ')} ; ${rang.slice(-3).reverse().map(nom).join(', ')}.`;
+    $('t-departements').innerHTML=`<thead><tr><th class="name">Département</th>${avec?'<th>€ par habitant</th><th>% du revenu</th>':''}${e?'<th>Emplois</th><th>% des emplois</th>':''}</tr></thead><tbody>`+rang.map(x=>`<tr><td class="name">${esc(x.nom)}</td>${avec?`<td>${signe(1e6*x.argent/x.personnes)}</td><td>${signe(part(x),2)}</td>`:''}${e?`<td>${signe(Math.round(x.emplois/10)*10)}</td><td>${signe(100*x.emplois/x.emplois_depart,2)}</td>`:''}</tr>`).join('')+'</tbody>';
+  }
+  if(q){const l=T.branches.map((b,i)=>[i,b,q.production[i],`${b}\nProduction : ${signe(q.production[i],1)} %\nEmplois : ${signe(q.emplois[i],1)} %\nPrix : ${signe(q.prix[i],1)} %`]).sort((x,y)=>x[2]-y[2]),vus=[...l.slice(0,6),...l.slice(-6)];barres('b-branches',vus,{d:1,u:'%',max:vus.map(x=>x[2])})}
+}
+function futurs(ms){
+  const l=dansChaqueMonde(D,parNaissance(D,ms).dette),ef=l.map(x=>x.effort_avec),o=ms.length>0;
+  $('t-mondes').textContent=`Selon le monde de 2070, il faudrait trouver ${n(Math.min(...ef))} à ${n(Math.max(...ef))} points de PIB par an`;
+  $('t-futurs').innerHTML=`<thead><tr><th class="name">Le monde</th><th>PIB par habitant en 2070, % depuis 2025</th><th>Retraites, % du PIB</th><th>Dette${o?' sans réforme':''}, % du PIB</th>${o?'<th>Dette avec</th>':''}<th>Effort${o?' sans réforme':''}, points</th>${o?'<th>Effort avec</th>':''}</tr></thead><tbody>`+l.map(x=>`<tr><td class="name">${esc(x.nom)}</td><td>${signe(x.pib)}</td><td>${n(x.retraites,1)}</td><td>${n(x.dette)}</td>${o?`<td>${n(x.dette_avec)}</td>`:''}<td>${signe(x.effort,1)}</td>${o?`<td><b>${signe(x.effort_avec,1)}</b></td>`:''}</tr>`).join('')+'</tbody>';
 }
 function generations(ms){
   const g=parNaissance(D,ms),l=D.naissances.annees.map((a,i)=>[a,'Nés en '+a,Math.round(g.effets[i]/100)*100,`Personnes nées en ${a}\n${signe(g.effets[i])} € sur le reste de la vie`]),v=l.map(x=>x[2]),S=500;
@@ -222,6 +272,8 @@ const perso=()=>{if(E.code){E.code='';E.nom='Ma réforme';E.hypothese=''}};
 const tout=()=>{clearTimeout(attente);couter();editeur();reglesEditeur();composer();pays();individus()};
 boutons('choix',[...REF.map(k=>[k,D.reformes[k].nom]),['rien','Aucune']],k=>{Object.assign(E,depuis(k,D.reformes[k]||AISE));tout();garder()});
 boutons('quand',[['depart','Le premier jour'],['apres','En '+FIN+', une fois l’économie ajustée']],k=>{E.quand=k;pays();garder()});
+boutons('b-choc',[['reforme','Votre réforme'],...Object.keys(D.territoires.taxes).map(p=>[p,`Taxe carbone de ${p} €`])],k=>{E.choc=k;pays();garder()});
+$('rendu').onclick=()=>{E.rendu=!E.rendu;pays();garder()};
 $('mesures').addEventListener('input',e=>{const d=e.target.dataset,v=e.target.value;perso();if(d.m)E.m[d.m].montant=+v;if(d.deb)E.m[d.deb].debut=+v;if(d.ans)E.m[d.ans].annees=+v;if(d.part)E.m[d.part].part=v;const k=d.m||d.deb||d.ans,m=E.m[k];if(m&&m.fin!=null&&m.fin<m.debut+m.annees-1)m.fin=null;legendes();pays();garder()});
 $('zero').onclick=()=>{perso();K.forEach(k=>E.m[k]=vide(k));editeur();pays();garder()};
 $('regles').addEventListener('input',e=>{const k=e.target.dataset.p;if(!k)return;const p=LOI.parametres[k],x=e.target.value===''?p.valeur:Math.max(0,pct(p)?+(+e.target.value/100).toPrecision(10):+e.target.value);perso();x===p.valeur?delete E.regles.parametres[k]:E.regles.parametres[k]=x;const c=k in E.regles.parametres;if(!E.ajoutes.includes(k))E.ajoutes.push(k);$('r-'+k).classList.toggle('change',c);$('r-'+k).querySelector('button').hidden=!c;individus();plusTard();garder()});
