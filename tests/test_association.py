@@ -228,6 +228,34 @@ def test_leaving_then_being_forgotten():
     assert "Lou" not in str(a.registres.contenus) and "Lou" not in str(a.vie) + str(a.comptes.entrees)
 
 
+def test_entered_later_than_it_happened(tmp_path):
+    a, lou, sacha, noa = fonder()
+    a.encaisser(d(12, 31), appel(a, lou).code, "512", "Virement", sacha, inscrit_le=d(1, 4, 2028))
+    a.donner(d(12, 31), 20, "512", "Virement", sacha, donateur=noa, inscrit_le=d(1, 5, 2028))
+    a.rejeter(d(12, 31), a.dons[-1].piece, "Double", sacha, inscrit_le=d(1, 6, 2028))
+    assert a.comptes.solde("756", 2027) == -4_000 and a.vie[-1]["jour"] == "2028-01-06"
+    assert a.dons[0].jour == d(12, 31) and appel(a, lou).reste(d(12, 31)) == 0 < appel(a, lou).reste(d(12, 30))
+    with pytest.raises(Irregularite, match="avant d'avoir eu lieu"):
+        a.donner(d(1, 9, 2028), 20, "512", "x", sacha, inscrit_le=d(1, 8, 2028))
+    a.ecrire(tmp_path)
+    assert etat(lire_association(tmp_path, a.statuts, a.institution)) == etat(a)
+
+
+def test_an_association_that_joins_existing_books_and_registers():
+    a = Association(STATUTS, "fr/essai")
+    bureau = {f: [(fiche(p), "plein")] for f, p in (("presidence", "Lou"), ("tresorerie", "Sacha"), ("secretariat", "Noa"))}
+    with pytest.raises(Irregularite, match="Aucun exercice ouvert"):
+        a.fonder(d(3), {"nom": "Essai"}, bureau)
+    a.comptes.autorise = None
+    a.comptes.ouvrir(d(1), d(12, 31), "groupe")
+    organisation = a.registres.inscrire(d(1), "organisations", {"nom": "Essai"}, "groupe")
+    lou = a.registres.inscrire(d(1), "personnes", fiche("Lou"), "groupe")
+    with pytest.raises(Irregularite, match="organisation active"):
+        a.fonder(d(3), lou, bureau)
+    codes = a.fonder(d(3), organisation, bureau | {"presidence": [(lou, "plein")]})
+    assert a.organisation == organisation and codes["presidence"] == [lou] and list(a.comptes.exercices) == [2027]
+
+
 # --- Gifts
 
 

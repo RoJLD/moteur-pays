@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from datetime import date
 
 from app.chiffrage import Fiche
+from app.versements import versements_possibles
 from modules.deliberation.textes import empreinte
 from modules.demarches.commande import DEMARCHES
 from modules.demarches.dossier import (
@@ -26,6 +27,7 @@ from modules.demarches.dossier import (
 from modules.demarches.droit import Examen, examiner
 from modules.registres.champs import erreurs
 from modules.reglement import Irregularite, construire, lire_fiche
+from modules.versements.suivi import ReglesVersement, lire_versement
 from modules.vie_privee.regles import passe
 
 INSTRUIRE = "instruire"
@@ -51,13 +53,24 @@ class Envoi:
     contenu: bytes
 
 
-def _coder(objet) -> dict:
-    """As plain JSON, days included."""
-    return json.loads(json.dumps(objet, ensure_ascii=False, default=lambda d: {"$jour": d.isoformat()}))
+def _coder(objet):
+    """As plain JSON, days included, those that name an amount by its month too."""
+    if isinstance(objet, date):
+        return {"$jour": objet.isoformat()}
+    if isinstance(objet, dict):
+        if any(isinstance(k, date) for k in objet):
+            return {"$mois": [[k.isoformat(), _coder(v)] for k, v in objet.items()]}
+        return {k: _coder(v) for k, v in objet.items()}
+    return [_coder(x) for x in objet] if isinstance(objet, list | tuple) else objet
 
 
 def _decoder(texte: str) -> dict:
-    return json.loads(texte, object_hook=lambda o: date.fromisoformat(o["$jour"]) if set(o) == {"$jour"} else o)
+    def lire(o: dict):
+        if set(o) == {"$jour"}:
+            return date.fromisoformat(o["$jour"])
+        return {date.fromisoformat(k): v for k, v in o["$mois"]} if set(o) == {"$mois"} else o
+
+    return json.loads(texte, object_hook=lire)
 
 
 def _relire(code: str, texte: str) -> Demarche:
@@ -75,6 +88,7 @@ class EtatDemandes:
         super().__init__()
         self.demarches: dict[str, Ouverte] = {}
         self.versions: dict[str, Demarche] = {}
+        self.versements: dict[str, ReglesVersement] = {}  # how each version is paid, once granted
         self.demandes: dict[str, str] = {}  # each request to who made it
         self.scelles: dict[str, list[str]] = {}  # the seals of the steps of each request
         self.demandes_effacees: set[str] = set()
@@ -82,6 +96,8 @@ class EtatDemandes:
     def _demarche_ouverte(self, c, auteur, jour) -> None:
         d = self.versions[c["version"]] = _relire(c["code"], c["texte"])
         self.demarches[c["code"]] = Ouverte(c["code"], c["version"], d)
+        if c.get("versement"):
+            self.versements[c["version"]] = lire_versement(Fiche("versement.toml", c["versement"]))
 
     def _demarche_fermee(self, c, auteur, jour) -> None:
         self.demarches[c["code"]].ouverte = False
@@ -113,7 +129,8 @@ class ActionsDemandes:
         if code not in self.demarches_possibles():
             raise Irregularite("Choisissez une démarche dans la liste")
         texte = (DEMARCHES / f"{code}.toml").read_text(encoding="utf-8")
-        self._noter(qui, "demarche.ouverte", code=code, version=f"{code}/{len(self.etat.versions) + 1}", texte=texte)
+        version, versement = f"{code}/{len(self.etat.versions) + 1}", versements_possibles().get(code)
+        self._noter(qui, "demarche.ouverte", code=code, version=version, texte=texte, versement=versement)
 
     def fermer_demarche(self, qui: str, code: str) -> None:
         """No new request. Those already made go on."""
@@ -135,8 +152,19 @@ class ActionsDemandes:
         if x is None:
             raise Irregularite("Demande introuvable")
         d = Dossier(self.etat.versions[x["version"]], self.etat.institution, x["demandeur"])
-        d.evenements = [_decoder(y["contenu"])["evenement"] for y in self.m.etapes(code)]
+        d.evenements = self._evenements_de(code, "evenement")
         return d
+
+    def _evenements_de(self, code: str, genre: str) -> list[dict]:
+        """`evenement` for the request itself, `versement` for the payments that follow it."""
+        lus = (_decoder(x["contenu"]) for x in self.m.etapes(code))
+        return [x[genre] for x in lus if genre in x]
+
+    def _sceller(self, qui: str, code: str, genre: str, etapes: list[dict], fichiers: list[dict] = ()) -> None:
+        for etape in etapes:
+            contenu = _coder({genre: etape, "fichiers": fichiers, "sel": secrets.token_hex(16)})
+            self.m.ajouter_etape(code, contenu)
+            self._noter(qui, "demande.ecrite", demande=code, scelle=empreinte(contenu))
 
     def _ecrire_demande(self, qui: str, code: str, d: Dossier, action: Callable[[Dossier], object], envois=()) -> None:
         """Do one thing to a request, keep the steps it adds and the files that came with it."""
@@ -147,10 +175,7 @@ class ActionsDemandes:
                 {"piece": x.piece, "nom": x.nom, "taille": len(x.contenu), "empreinte": hashlib.sha256(x.contenu).hexdigest()}
                 for x in envois
             ]
-            for etape in d.evenements[rang:]:
-                contenu = _coder({"evenement": etape, "fichiers": fichiers, "sel": secrets.token_hex(16)})
-                self.m.ajouter_etape(code, contenu)
-                self._noter(qui, "demande.ecrite", demande=code, scelle=empreinte(contenu))
+            self._sceller(qui, code, "evenement", d.evenements[rang:], fichiers)
             for x in envois:
                 self.m.ajouter_piece(code, x.piece, x.nom, x.contenu)
 
@@ -314,12 +339,16 @@ class ActionsDemandes:
 
     # --- Keeping no longer than needed
 
-    def fin_demande(self, d: Dossier) -> date | None:
+    def fin_demande(self, code: str, d: Dossier) -> date | None:
         """The day a request was over, or none while something is still awaited."""
         etat = d.etat(self.m.aujourdhui())
         if self.en_attente(d) or etat.depuis is None:
             return None
         reponses = [x["jour"] for r in d.demarche.recours if (x := d._reponse(r.code, self.m.aujourdhui()))]
+        if s := self.suivi(code, d):
+            if not self.versements_finis(s):
+                return None
+            reponses += [x["jour"] for x in s.evenements]
         return max(etat.depuis, d.evenements[-1]["jour"], *reponses)
 
     def purger_demandes(self) -> None:
@@ -327,7 +356,7 @@ class ActionsDemandes:
         if regles is None or regles.demandes is None:
             return
         for code in [c for c in self.etat.demandes if c not in self.etat.demandes_effacees]:
-            fin = self.fin_demande(self._dossier(code))
+            fin = self.fin_demande(code, self._dossier(code))
             if fin and passe(regles.demandes, fin.isoformat(), jour):
                 with self.m.ecriture():
                     self.m.effacer_demande(code)

@@ -134,6 +134,12 @@ to its own targets (`performance`). Promises are in `packs/<country>/evaluations
 missing declarations, a meeting only one side published, a decision taken despite an interest. `texte=` prints who
 was met before a text. `exemple.toml` is invented, people and firms included.
 
+`achats/` follows a purchase from the need to the last payment, and a grant from the accepted request to what must be given back.
+The amount and the day give the procedure; offers stay closed until the last day; whoever has an interest in a bidder (from
+`transparence/`) cannot choose; nothing is signed without credits in `comptabilite/`. `controles.py` looks across purchases: needs cut
+into pieces, the same supplier again and again, late payments. `python lancer.py achats travaux 120000` names the procedure.
+Not done: framework agreements, negotiation, subcontractors, price revision, paying the advance, the guarantee held back.
+
 `regalien/` covers budgets and organisation only, nothing operational. `domaines.toml` ties each mission to the functions of the
 national accounts, `packs/<country>/regalien/` to a country's programmes and ministries. `cible defense 3.5 2035` prices a target.
 
@@ -189,6 +195,21 @@ They take one month's income as unchanged, so the amount is an order of magnitud
 - `flux` adds up what really moved as ledger entries, by year, payer and budget programme.
 - Not here: the bank transfer, fraud and its penalties, half months, yearly increases of a pension, and the comparison with the
   budget voted, which needs every beneficiary. A correction owed is paid even when an older overpayment remains.
+
+## Land and building
+
+`urbanisme/` goes from a plot to the tax on what is built there: `python -m modules.urbanisme.exemple`, or
+`python lancer.py urbanisme tests/urbanisme/maison.toml detail` for one project.
+
+- `cadastre`: plots through time, who holds them and in what shares. A division must cover exactly the plot it replaces.
+- `plan`: zones, their limits, and restrictions laid over them. Each rule is respected, broken, or left to check when the project
+  does not say; built share and distances are measured on the drawings.
+- `autorisation`: which permission to ask and how long the answer takes, by the country's dated rules; then the request, through
+  `demarches/`, and the tax, as ledger entries.
+- The plan and the cadastre are invented examples; the thresholds and the tax are France's. A country is a file like
+  `regles/urbanisme/fr.toml`.
+- Not here: real maps, curved borders, relief, the look of a building, demolition, housing estates, and what councils exempt.
+  Prefer metres in a projected system: degrees would give wrong areas.
 
 ## Budget and books
 
@@ -279,9 +300,12 @@ The ECB's EAGLE model finds under 0.1 % for the rest of the euro area after such
 react, and 0.25 % at most when they are held. That estimate is for the rest of the euro area, not France, and its model has
 prices: the comparison gives an order of magnitude and no more.
 
-Left out: prices and inflation, exchange rates, who holds whose debt, what a higher rate does to activity, and any reaction
+Left out: prices and inflation, exchange rates, what holders of a debt do when it worries them, what a higher rate does to activity, and any reaction
 of the rest of the world. Trade shares are those of one year and do not move. The shared rate ignores inflation, so it is a
 first sketch of a central bank, not the ECB's behaviour.
+
+`aide_commerce/` describes the development aid of six donors, and carries a ban, a tariff or a trade agreement with chosen partners into
+the branches of a country. It uses trade in goods by partner and product, not the matrix of `monde/`: see its README.
 
 ## What no country owns
 

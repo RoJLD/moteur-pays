@@ -1,0 +1,22 @@
+nom = "Les mêmes droits américains, et une riposte égale"
+hypothese = "La France taxe à son tour de 20 % les produits américains, énergie exceptée. La riposte rapporte des recettes mais renchérit nos achats, et ne rend pas les ventes perdues."
+pays = "fr"
+partenaires = ["USA"]
+annee_commerce = 2024
+
+[droits_chez_eux]
+tous = 0.20
+BZ = 0
+CD = 0
+CE = 0.09
+CF = 0
+CH = 0.24
+CI = 0.19
+CJ = 0.185
+CK = 0.21
+CL = 0.22
+
+[droits_chez_nous]
+tous = 0.20
+BZ = 0
+CD = 0

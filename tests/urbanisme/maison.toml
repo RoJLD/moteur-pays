@@ -1,0 +1,20 @@
+# An invented house in an invented village, under French rules. Paths are relative to this file.
+plan = "../../regles/urbanisme/exemple-plan.toml"
+cadastre = "../../regles/urbanisme/exemple-cadastre.toml"
+droit = "../../regles/urbanisme/fr.toml"
+jour = 2026-03-02
+
+[projet]
+nom = "Maison de deux niveaux"
+parcelles = ["A1"]
+usage = "habitation"
+contours = [[[[4, 8], [16, 8], [16, 18], [4, 18]]]]
+mesures = { hauteur = 7.5, pleine_terre = 0.5, places = 2, logements = 1 }
+travaux = { surface_creee = 140, maison = true }
+
+[taxe]  # only the rates are not known elsewhere: each council votes its own
+surface_taxable = 140
+surface_principale = 140
+logements_principaux = 1
+taux_commune = 0.05
+taux_departement = 0.02
