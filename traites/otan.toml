@@ -1,0 +1,57 @@
+nom = "Dépenses de défense des alliés"
+source = "Déclaration du sommet de La Haye, 25 juin 2025 : https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2025/06/25/the-hague-summit-declaration ; engagements de 2014 et 2023 : https://www.nato.int/en/what-we-do/introduction-to-nato/defence-expenditures-and-natos-5-commitment"
+statut = "engagement politique"
+note = "Le traité de l'Atlantique Nord ne fixe aucun montant : ces engagements sont pris par les chefs d'État, sans ratification"
+
+[[parties]]
+etat = "fr"
+debut = 1949-08-24
+
+[[parties]]
+etat = "de"
+debut = 1955-05-06
+
+[[parties]]
+etat = "it"
+debut = 1949-08-24
+
+[[parties]]
+etat = "us"
+debut = 1949-08-24
+
+[[engagements]]
+code = "galles"
+nom = "2 % du PIB pour la défense, dix ans après 2014"
+article = "Déclaration du pays de Galles, 5 septembre 2014, paragraphe 14"
+force = "objectif"
+pris_le = 2014-09-05
+mesure = "defense"
+sens = "au_moins"
+seuil = 2.0
+depart = 2014
+echeance = 2024
+nuance = "Les alliés sous 2 % visaient à s'en rapprocher, sans s'engager à l'atteindre"
+
+[[engagements]]
+code = "vilnius"
+nom = "2 % du PIB au moins, chaque année"
+article = "Communiqué du sommet de Vilnius, 11 juillet 2023"
+force = "objectif"
+pris_le = 2023-07-11
+mesure = "defense"
+sens = "au_moins"
+seuil = 2.0
+debut = 2024
+
+[[engagements]]
+code = "la_haye"
+nom = "3,5 % du PIB pour le cœur de la défense"
+article = "Déclaration du sommet de La Haye, 25 juin 2025"
+force = "objectif"
+pris_le = 2025-06-25
+mesure = "defense"
+sens = "au_moins"
+seuil = 3.5
+depart = 2025
+echeance = 2035
+nuance = "Un point et demi de plus est promis pour la sécurité au sens large. L'OTAN n'en publie pas la mesure par pays. La trajectoire sera revue en 2029"

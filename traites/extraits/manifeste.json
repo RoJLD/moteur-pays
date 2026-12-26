@@ -1,0 +1,32 @@
+{
+  "emissions": {
+    "titre": "Émissions de gaz à effet de serre du territoire, sans (_T) et avec (T_LULU) les forêts et les sols, milliers de tonnes",
+    "source": "OCDE, jeu DF_AIR_GHG",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.ENV.EPI,DSD_AIR_GHG@DF_AIR_GHG,1.0/DEU+FRA+ITA+JPN+KOR+USA+EU27_2020.A.GHG._T+T_LULU.T_CO2E?startPeriod=1990&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 484,
+    "sha256": "3e64d2d3bb26019e9b17ad7f6ad25434976ed17954c18c35f5c9c39a5c9f885a"
+  },
+  "aide": {
+    "titre": "Aide publique au développement, % du revenu national brut : versements nets (2), puis équivalent-don (11002)",
+    "source": "OCDE, jeu DF_DAC1",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC1@DF_DAC1,1.8/DEU+FRA+ITA+JPN+KOR+USA......?startPeriod=2005&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 126,
+    "sha256": "3c80cd07d4957869703b6a4ffe065b6ccd8146f72e63d97899fd96c3c8d6ea40"
+  },
+  "solde_corrige": {
+    "titre": "Solde public corrigé de la conjoncture, % du PIB potentiel, Moniteur des finances publiques d'octobre 2026",
+    "source": "FMI, DataMapper",
+    "producteur": "FMI",
+    "licence": "Réutilisation avec mention de la source : https://www.imf.org/en/about/copyright-and-terms",
+    "url": "https://www.imf.org/external/datamapper/api/v1/GGCB_G01_PGDP_PT",
+    "extrait_le": "2026-12-26",
+    "observations": 135,
+    "sha256": "5c1ed78a835638b8957e1a8fa0e7c7ee02f28f989c013599908d14adc0fbe099"
+  }
+}

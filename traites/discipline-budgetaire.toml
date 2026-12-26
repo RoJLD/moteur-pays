@@ -1,0 +1,39 @@
+# The limits date from the Maastricht treaty, in force since 1 November 1993; judged from 1999, the start of the euro.
+# How the Council judges them, and the spending path of the 2024 rules, belong to the euro area model, not here.
+nom = "Discipline budgétaire de l'Union européenne"
+source = "Traité sur le fonctionnement de l'Union européenne, article 126, et protocole n° 12"
+statut = "traité"
+
+[[parties]]
+etat = "fr"
+debut = 1993-11-01
+
+[[parties]]
+etat = "de"
+debut = 1993-11-01
+
+[[parties]]
+etat = "it"
+debut = 1993-11-01
+
+[[engagements]]
+code = "deficit"
+nom = "Déficit public de 3 % du PIB au plus"
+article = "Article 126 et protocole n° 12, article 1"
+force = "obligation"
+mesure = "deficit"
+sens = "au_plus"
+seuil = 3.0
+debut = 1999
+nuance = "Seul le Conseil constate un déficit excessif. Un dépassement exceptionnel, temporaire et proche de 3 % est admis, et les règles ont été suspendues de 2020 à 2023"
+
+[[engagements]]
+code = "dette"
+nom = "Dette publique de 60 % du PIB au plus"
+article = "Article 126 et protocole n° 12, article 1"
+force = "obligation"
+mesure = "dette"
+sens = "au_plus"
+seuil = 60.0
+debut = 1999
+nuance = "Une dette plus haute est admise si elle diminue assez vite. Cette baisse n'est pas jugée ici"

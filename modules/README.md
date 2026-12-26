@@ -17,6 +17,9 @@ Spending comes within 0.15 point of GDP of both. A VAT cut costs 0.3 point too m
 contributions 0.4: the engine misses what jobs and prices bring back to the budget, so it is too harsh on tax cuts, and too
 kind to tax rises.
 
+`organisations/` says who can stop a decision in the UN, IMF, EU, NATO or WTO, and counts any vote there, with the counting of
+`deliberation/`. `traites/` holds published series against what a treaty promises; its verdicts are not legal findings.
+
 `branches/` tells who depends on whom among 38 branches: suppliers, customers, imports, and what a demand sets in motion. It is
 Leontief's model: fixed recipes, no shortage, income not spent again.
 
@@ -128,7 +131,7 @@ passage), `votes`, `assemblees` (notice, quorum, minutes), `actes` (a register w
 law of each body in `regles/`; `reglement.py` holds what they share. `droits/` says who may do what, through dated roles,
 delegations, and organisations that people act for. `participation/` holds petitions, consultations and participatory budgets.
 `documents/` holds retention schedules and the search. `vie_privee/` says how long what concerns people is kept. `app/` puts
-accounts and screens on all of them but `demarches/`. Not done yet: screens for `registres/` and `demarches/`.
+accounts and screens on all of them.
 
 ## Registers and requests
 
@@ -140,7 +143,7 @@ between them. `python -m modules.registres.exemple` runs an invented one.
 - About people, each field must say why it is kept, and the register for how long. `a_effacer` lists what is due; someone erases.
 - An erased record leaves the journal whole: it holds sealed fingerprints and random codes, never the information. Copies and
   backups are not reached.
-- Not here: who may read what, and the log of readings (lot 5.3), encryption of the file, merging two records of the same person.
+- Not here: who may read what, and the log of readings (both in `app/`), encryption of the file, merging two records of the same person.
   It is meant for a few thousand records.
 
 `demarches/droit.py` answers "what am I entitled to?" with the dated rules of the country, on the day of the request.
@@ -158,3 +161,5 @@ amount is an order of magnitude.
 
 `comptabilite/` keeps the budget and the books of a small institution, from the vote to the closing, and turns them into flows of
 the shared ledger: see its README.
+
+`association/` ties registers, books and meetings together for an association: see its README.

@@ -1,0 +1,37 @@
+[echelons.mondial]
+nom = "Mondial"
+rang = 0
+
+[echelons.etat]
+nom = "État membre"
+rang = 1
+
+[natures.organisation]
+nom = "Organisation internationale"
+
+[natures.organe]
+nom = "Organe"
+
+[natures.etat]
+nom = "État ou territoire douanier"
+
+[acteurs.otan]
+nom = "Organisation du traité de l'Atlantique Nord"
+nature = "organisation"
+echelon = "mondial"
+debut = 1949-08-24
+source = "Traité de l'Atlantique Nord"
+
+[acteurs.conseil_atlantique]
+nom = "Conseil de l'Atlantique Nord"
+nature = "organe"
+echelon = "mondial"
+debut = 1949-08-24
+source = "Traité de l'Atlantique Nord, article 9"
+
+[[relations]]
+type = "fait_partie_de"
+de = "conseil_atlantique"
+vers = "otan"
+debut = 1949-08-24
+source = "Traité de l'Atlantique Nord, article 9"

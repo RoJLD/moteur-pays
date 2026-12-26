@@ -12,7 +12,7 @@ const expliquer=e=>e.name==='NotAllowedError'?"L'appareil n'a pas confirmé. Ré
 const pret=()=>{if(!window.PublicKeyCredential)throw new Error("Ce navigateur ne sait pas utiliser de clé d'accès.")};
 
 // The secret of a link stays after the #: the browser never sends it with the address.
-const secret=document.querySelector('input[name=lien]');
+const secret=document.querySelector('form[data-cle] input[name=lien]');
 if(secret){secret.value=location.hash.slice(1);if(!secret.value)dire('Ce lien est incomplet. Copiez-le en entier.')}
 
 document.querySelectorAll('form[data-cle]').forEach(f=>f.addEventListener('submit',async ev=>{

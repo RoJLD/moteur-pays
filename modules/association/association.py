@@ -177,8 +177,10 @@ class Association:
         return any(geste in self.statuts.fonctions[m.role].gestes for m in self.bureau(jour) if m.personne == personne)
 
     def _exiger(self, personne: str, geste: str, jour: date) -> None:
+        """Only inside `d_un_bloc`. The right to the act covers the entries that the act itself makes in the books."""
         if not self.peut(personne, geste, jour):
             raise Irregularite(f"Votre fonction ne permet pas {de(GESTES[geste])}")
+        self.comptes.autorise = None  # until the end of the block
 
     def bureau(self, jour: date) -> list[Mandat]:
         return [m for m in self.mandats if m.actif(jour)]
@@ -677,10 +679,8 @@ class Association:
 
     def _executer(self, decisions: list[tuple[dict, str]], seance: date, jour: date, auteur: str, code: str) -> list[str]:
         """Carry out decisions, elections last. The assembly has the authority here, whoever writes them down."""
-        self.comptes.autorise = None
         ordonnees = sorted(decisions, key=lambda x: x[0]["genre"] == ELECTION)
         faits = [self._decider(p, issue, seance, jour, auteur, f"{code}, {p['code']}") for p, issue in ordonnees]
-        self.comptes.autorise = self.peut
         return [f for f in faits if f]
 
     def _decider(self, p: dict, issue: str, seance: date, jour: date, auteur: str, acte: str) -> str | None:

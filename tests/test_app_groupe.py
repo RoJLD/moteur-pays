@@ -22,6 +22,7 @@ REGLES = {
     "participation": "exemple-groupe",
     "conservation": "exemple-groupe",
     "vie_privee": "exemple-groupe",
+    "registres": "exemple-petite-institution",
 }
 CORPS = "## Article 1\n\nLe repas coûte 4 euros.\n\nLe tarif est revu chaque année.\n\n## Article 2\n\nCe texte vaut dès demain."
 REGLE = (RACINE / "reformes" / "regles" / "prime-doublee.toml").read_text(encoding="utf-8")

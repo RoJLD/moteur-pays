@@ -1,0 +1,15 @@
+nom = "Deux tiers des voix, et plus de la moitié des membres"
+source = "Accord de Marrakech instituant l'OMC, article VII, paragraphe 3 : https://www.wto.org/english/docs_e/legal_e/04-wto_e.htm"
+methode = "majorite"
+
+[[conditions]]
+part = "2/3"
+base = "exprimes"
+strict = false
+poids = "voix"
+
+[[conditions]]
+part = "1/2"
+base = "membres"
+strict = true
+poids = "voix"

@@ -62,7 +62,8 @@ def main() -> None:
         try:
             magasin = Magasin(chemin)
             magasin.reserver()
-            erreur = next((f"{chemin} a été modifié hors de l'app. {x}" for x in magasin.verifier()), None)
+            groupe = Groupe(magasin)
+            erreur = next((f"{chemin} a été modifié hors de l'app. {x}" for x in groupe.controler()), None)
         except sqlite3.Error as e:
             if "locked" in str(e):
                 raise SystemExit("Ce groupe est déjà ouvert dans une autre fenêtre") from e
@@ -70,7 +71,6 @@ def main() -> None:
         if erreur or copies.manque(magasin):
             debut = erreur or f"Il manque dans {chemin} des événements que la dernière sauvegarde contient."
             raise SystemExit(f"{debut} {copies.reprise()}")
-        groupe = Groupe(magasin)
         groupe.copies = copies
         fondation = None if groupe.etat.nom else secrets.token_urlsafe(16)
     try:

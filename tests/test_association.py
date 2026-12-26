@@ -145,6 +145,22 @@ def test_offices_give_rights():
         a.comptes.comptant(d(2), "depense", "606", 1, "x", "y", "512", noa)
 
 
+def test_the_right_to_an_act_covers_its_entries_and_no_more(tmp_path):
+    statuts = variante(
+        tmp_path,
+        ("appel_comptabilise = false", "appel_comptabilise = true"),
+        ('"encaisser", "budgeter", "engager", "ordonner", "payer", "ecrire", "cloturer"', '"encaisser"'),
+    )
+    a, _, sacha, noa = fonder(statuts)
+    alix = a.adherer(d(2), fiche("Alix"), "plein", noa)  # calls a fee, though Noa cannot bill anyone
+    payer(a, d(2), sacha, alix)
+    a.rejeter(d(2, 3), a.dons[0].piece, "Rejeté", sacha)
+    a.dispenser(d(2, 4), appel(a, alix).code, "Décision du bureau", sacha)
+    for qui in (noa, sacha):
+        with pytest.raises(Irregularite, match="payer ou encaisser"):
+            a.comptes.comptant(d(2, 5), "depense", "606", 1, "x", "y", "512", qui)
+
+
 def test_a_new_season():
     a, lou, sacha, noa = fonder()
     alix = a.adherer(d(2), fiche("Alix", 2009), "jeune", noa)  # 18 on 2 May 2027
@@ -386,33 +402,52 @@ def test_false_minutes_are_refused():
         a.conclure(d(2, 1, 2028), code, pv, qui[0])
 
 
-# --- Another body, without any law
+# --- Another body, without any law, whose registers have their own words
 
+VOISINAGE = """
+nom = "Registres des voisins"
+source = "Exemple"
+[registres.habitants]
+nom = "Habitants"
+personnel = true
+conservation = { mois = 1 }
+champs = [{ code = "surnom", nom = "Surnom", raison = "Se reconnaître" }, { code = "ne", nom = "Né le", type = "date", obligatoire = false, raison = "Âge" }]
+[registres.groupes]
+nom = "Groupes"
+champs = [{ code = "nom", nom = "Nom" }]
+[liens.participe]
+nom = "participe à"
+de = ["habitants", "groupes"]
+vers = ["groupes"]
+"""
 VOISINS = """
 nom = "Caisse des voisins"
 source = "Exemple"
-registres = "exemple-petite-institution"
+registres = "REGISTRES"
+fiches = { personnes = "habitants", organisations = "groupes", lien = "participe", naissance = "ne" }
 comptabilite = "exemple-caisse-commune"
 assemblee = "exemple-groupe"
-votes = { ordinaire = "exemple-consensus", election = "exemple-election-bureau" }
+votes = { ordinaire = "exemple-majorite-simple", election = "exemple-election-bureau" }
 comptes = { cotisations = "R1", dons = "R2", excedent = "F", deficit = "F" }
 periode = { mois = 1 }
 [tarifs]
 foyer = { nom = "Foyer", montant = 500 }
 [fonctions]
-garde = { nom = "Garde de la caisse", minimum = 1, gestes = ["convoquer", "inscrire", "encaisser", "ecrire"] }
+garde = { nom = "Garde de la caisse", minimum = 1, gestes = ["convoquer", "inscrire", "encaisser", "ecrire", "cloturer"] }
 """
 
 
 def test_a_body_without_law_nor_cents(tmp_path):
-    (tmp_path / "voisins.toml").write_text(VOISINS, encoding="utf-8")
+    (tmp_path / "registres.toml").write_text(VOISINAGE, encoding="utf-8")
+    voisins = VOISINS.replace("REGISTRES", (tmp_path / "registres").as_posix())
+    (tmp_path / "voisins.toml").write_text(voisins, encoding="utf-8")
     a = Association(lire_statuts(tmp_path / "voisins.toml"), "xx/voisins")
-    garde = a.fonder(d(1, 11), {"nom": "Voisins"}, {"garde": [(fiche("Mina"), "foyer")]}, d(1), d(12, 31))["garde"][0]
+    garde = a.fonder(d(1, 11), {"nom": "Voisins"}, {"garde": [({"surnom": "Mina"}, "foyer")]}, d(1), d(12, 31))["garde"][0]
     a.encaisser(d(1, 12), appel(a, garde).code, "B2", "Espèces", garde)
     assert a.comptes.solde("B2") == 500 and a.a_jour(garde, d(2, 10)) and not a.a_jour(garde, d(2, 11))
-    autre = a.adherer(d(2, 15), fiche("Ravi"), "foyer", garde)
+    autre = a.adherer(d(2, 15), {"surnom": "Ravi"}, "foyer", garde)
     assert a.empechement(autre, d(2, 15)) is None  # paying is not a condition here
-    with pytest.raises(Irregularite, match="500 ¥|500.¥"):
+    with pytest.raises(Irregularite, match="à régler"):
         a.encaisser(d(2, 15), appel(a, autre).code, "B2", "x", garde, montant=600)
     assert not [x for _, x in a.a_faire(d(12)) if "Déclarer" in x]
 

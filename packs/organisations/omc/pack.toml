@@ -1,0 +1,10 @@
+format = 1
+nom = "Organisation mondiale du commerce"
+monnaie = "CHF"
+institutions = ["institutions.toml"]
+
+[jeux.contributions]
+nom = "Contributions au budget consolidé de 2026"
+source = "OMC, Rapport annuel 2026, chapitre 4, tableau 2 : https://www.wto.org/english/res_e/booksp_e/ar26_chap4_e.pdf"
+etape = "vote"
+fichier = "contributions.csv"

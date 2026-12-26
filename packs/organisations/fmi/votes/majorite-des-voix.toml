@@ -1,0 +1,9 @@
+nom = "Majorité des voix exprimées"
+source = "Statuts du FMI, article XII, section 5 c) : https://www.imf.org/external/pubs/ft/aa/index.htm"
+methode = "majorite"
+
+[[conditions]]
+part = "1/2"
+base = "exprimes"
+strict = true
+poids = "voix"

@@ -2,6 +2,7 @@
 
 from datetime import timedelta
 
+from app.demandes import Envoi
 from app.groupe import Groupe
 from app.magasin import Magasin
 from modules.dette_publique.scenarios import RACINE
@@ -15,6 +16,7 @@ REGLES = {
     "participation": "exemple-groupe",
     "conservation": "exemple-groupe",
     "vie_privee": "exemple-groupe",
+    "registres": "exemple-petite-institution",
 }
 TVA = """## Article 1
 
@@ -58,5 +60,18 @@ def groupe_invente() -> tuple[Groupe, dict[str, tuple[str, str]]]:
     recit = "La réunion de rentrée a réuni 34 personnes. Le four partagé a été demandé trois fois.\n".encode()
     g.verser(alix, "Compte rendu de la réunion de rentrée", "courant", m.aujourdhui(), "rentree.txt", recit)
     g.ecrire(lou, "Accès à la salle", "J'ai besoin d'une rampe pour venir aux séances. Est-ce possible ?")
+    for x in ("exemple-subvention-association", "fr-prime-activite"):
+        g.ouvrir_demarche(alix, x)
+    envois = [Envoi("statuts", "statuts.txt", "Association du Four partagé.\n".encode())]
+    reponses = {"association": "Le Four partagé", "montant": 1500, "objet": "projet"}
+    g.deposer_demande(sacha, "exemple-subvention-association", reponses, envois)
+    fiches = [
+        ("personnes", {"nom": "Exemple", "prenom": "Camille"}),
+        ("adresses", {"voie": "3 rue des Essais", "code_postal": "00000", "localite": "Ville-Modèle", "pays": "FR"}),
+        ("biens", {"nature": "matériel", "designation": "Four à pain", "reference": "M-1", "valeur": 850}),
+    ]
+    camille, adresse, four = (g.ecrire_registre(alix, lambda r, jour, par, x=x: r.inscrire(jour, *x, par)) for x in fiches)
+    g.ecrire_registre(alix, lambda r, jour, par: r.lier(jour, "habite", camille, adresse, par))
+    g.ecrire_registre(alix, lambda r, jour, par: r.lier(jour, "situe", four, adresse, par))
     roles = {alix: "qui organise, préside et publie", noa: "membre", sacha: "membre", lou: "membre"}
     return g, {c: (m.noms()[c], r) for c, r in roles.items()}

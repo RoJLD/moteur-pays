@@ -5,7 +5,7 @@ from modules.dette_publique.dynamique import projeter
 from modules.dette_publique.parametres import ORIGINE, Parametres, lire_parametres
 from modules.dette_publique.scenarios import RACINE, base, charger_pack
 
-PAYS = ["de", "fr", "it", "jp", "kr", "us"]
+PAYS = ["br", "de", "fr", "it", "jp", "kr", "us"]
 FICHIERS = sorted((RACINE / "parametres").glob("*.toml"))
 
 

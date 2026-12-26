@@ -43,6 +43,14 @@ CREATE TABLE IF NOT EXISTS messages (
   rang INTEGER PRIMARY KEY, fil TEXT NOT NULL REFERENCES fils ON DELETE CASCADE, du_groupe INTEGER NOT NULL, auteur TEXT NOT NULL,
   instant TEXT NOT NULL, texte TEXT NOT NULL, lu INTEGER NOT NULL DEFAULT 0);
 CREATE TABLE IF NOT EXISTS pieces (code TEXT PRIMARY KEY, contenu BLOB NOT NULL);
+CREATE TABLE IF NOT EXISTS registre_journal (rang INTEGER PRIMARY KEY, ecriture TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS registre_contenus (rang INTEGER PRIMARY KEY, contenu TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS demandes (code TEXT PRIMARY KEY, version TEXT NOT NULL, demandeur TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS etapes (
+  rang INTEGER PRIMARY KEY, demande TEXT NOT NULL REFERENCES demandes ON DELETE CASCADE, contenu TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS envois (
+  numero INTEGER PRIMARY KEY, demande TEXT NOT NULL REFERENCES demandes ON DELETE CASCADE, piece TEXT NOT NULL, nom TEXT NOT NULL,
+  contenu BLOB NOT NULL);
 CREATE TABLE IF NOT EXISTS emargements (scrutin TEXT, votant TEXT, PRIMARY KEY (scrutin, votant)) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS urne (scrutin TEXT, cle TEXT, bulletin TEXT NOT NULL, PRIMARY KEY (scrutin, cle)) WITHOUT ROWID;
 """
@@ -347,6 +355,54 @@ class Magasin:
     def clore_fil(self, code: str) -> None:
         with self.ecriture():
             self.base.execute("UPDATE fils SET clos_le = ? WHERE code = ?", (self.aujourdhui().isoformat(), code))
+
+    # --- Registers, and what requests say
+
+    def registres(self) -> tuple[list[dict], dict[int, dict]]:
+        journal = [json.loads(x["ecriture"]) for x in self._lire("SELECT ecriture FROM registre_journal ORDER BY rang")]
+        return journal, {x["rang"]: json.loads(x["contenu"]) for x in self._lire("SELECT * FROM registre_contenus ORDER BY rang")}
+
+    def garder_registres(self, ecritures: list[dict], contenus: dict[int, dict], oublies: set[int]) -> None:
+        with self.ecriture():
+            for x in ecritures:
+                rang = x["rang"]
+                self.base.execute("INSERT INTO registre_journal VALUES (?, ?)", (rang, json.dumps(x, ensure_ascii=False)))
+                if rang in contenus:  # an erasure in the same go may have taken it
+                    contenu = json.dumps(contenus[rang], ensure_ascii=False)
+                    self.base.execute("INSERT INTO registre_contenus VALUES (?, ?)", (rang, contenu))
+            self.base.executemany("DELETE FROM registre_contenus WHERE rang = ?", [(x,) for x in oublies])
+
+    def demande(self, code: str) -> sqlite3.Row | None:
+        return self._une("SELECT * FROM demandes WHERE code = ?", code)
+
+    def creer_demande(self, code: str, version: str, demandeur: str) -> None:
+        with self.ecriture():
+            self.base.execute("INSERT INTO demandes VALUES (?, ?, ?)", (code, version, demandeur))
+
+    def etapes(self, demande: str) -> list[sqlite3.Row]:
+        return self._lire("SELECT contenu FROM etapes WHERE demande = ? ORDER BY rang", demande)
+
+    def ajouter_etape(self, demande: str, contenu: dict) -> None:
+        with self.ecriture():
+            valeurs = (demande, json.dumps(contenu, ensure_ascii=False))
+            self.base.execute("INSERT INTO etapes (demande, contenu) VALUES (?, ?)", valeurs)
+
+    def pieces_de(self, demande: str) -> list[sqlite3.Row]:
+        requete = "SELECT numero, piece, nom, length(contenu) AS taille FROM envois WHERE demande = ? ORDER BY numero"
+        return self._lire(requete, demande)
+
+    def contenu_piece(self, numero: int) -> bytes:
+        return self._une("SELECT contenu FROM envois WHERE numero = ?", numero)["contenu"]
+
+    def ajouter_piece(self, demande: str, piece: str, nom: str, contenu: bytes) -> None:
+        with self.ecriture():
+            self.base.execute(
+                "INSERT INTO envois (demande, piece, nom, contenu) VALUES (?, ?, ?, ?)", (demande, piece, nom, contenu)
+            )
+
+    def effacer_demande(self, code: str) -> None:
+        with self.ecriture():
+            self.base.execute("DELETE FROM demandes WHERE code = ?", (code,))
 
     # --- Access log
 

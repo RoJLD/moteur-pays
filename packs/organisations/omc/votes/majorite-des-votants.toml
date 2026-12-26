@@ -1,0 +1,9 @@
+nom = "Majorité des voix exprimées, à défaut de consensus"
+source = "Accord de Marrakech instituant l'OMC, article IX, paragraphe 1 : https://www.wto.org/english/docs_e/legal_e/04-wto_e.htm"
+methode = "majorite"
+
+[[conditions]]
+part = "1/2"
+base = "exprimes"
+strict = true
+poids = "voix"

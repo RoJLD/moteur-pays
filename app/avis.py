@@ -121,6 +121,22 @@ class EtatAvis:
         if not self.serie(d).reserve:  # a reserved document is not even said to exist
             yield None, f"Un document est versé : {d.titre}", f"/documents/{d.code}"
 
+    def _dire_demande_ecrite(self, c, auteur):
+        yield {self.demandes[c["demande"]]}, f"Votre demande {c['demande']} a avancé", f"/demandes/{c['demande']}"
+
+    def _dire_demande_effacee(self, c, auteur):
+        lien = f"/demandes/{c['demande']}"
+        self.avis = [a for a in self.avis if a.lien != lien]
+        return ()
+
+    def _dire_demarche_ouverte(self, c, auteur):
+        yield None, f"Une démarche est ouverte : {self.demarches[c['code']].demarche.nom}", f"/demarches/{c['code']}"
+
+    def _dire_demarche_fermee(self, c, auteur):
+        lien = f"/demarches/{c['code']}"
+        self.avis = [a for a in self.avis if a.lien != lien]
+        return ()
+
     def _dire_mandat_donne(self, c, auteur):
         role = self.droits.roles[c["role"]]["nom"]
         if c["personne"] in self.arrivees:
@@ -175,6 +191,7 @@ class ActionsAvis:
             *self._attentes_seances(personne, droits, jour),
             *self._attentes_participation(personne, droits, jour),
             *self._attentes_actes(personne, droits),
+            *self._attentes_demandes(personne, droits, jour),
         ]
         if "archiver" in droits:
             n = sum(self.eliminable(d) for d in etat.documents.values())
@@ -213,6 +230,23 @@ class ActionsAvis:
         for p in etat.petitions.values():
             if "presider" in droits and p.statut(jour) == A_REPONDRE:
                 yield Tache(f"Répondre à la pétition « {p.titre} »", f"/petitions/{p.code}", p.reponse_avant)
+
+    def _attentes_demandes(self, personne, droits, jour):
+        for code, d in self.mes_demandes(personne).items():
+            attendues = [
+                x for x in d._tous("pièces demandées") if jour <= x["limite"] and set(x["pieces"]) - d._recues()
+            ]  # one that was sent since is no longer awaited
+            if attendues and d.etat(jour).statut in ("incomplet", "instruction", "en retard"):
+                yield Tache(f"Envoyer des pièces pour votre demande {code}", f"/demandes/{code}", attendues[-1]["limite"])
+        if "instruire" in droits:
+            for code, d in self.demandes_a_instruire(personne).items():
+                if self.recours_en_attente(d):
+                    yield Tache(f"Un recours est formé sur la demande {code}", f"/demandes/{code}")
+                elif self.en_attente(d):
+                    yield Tache(f"Répondre à la demande {code} : {d.demarche.nom}", f"/demandes/{code}", d.etat(jour).limite)
+        n = len(self.registres(personne).a_effacer(jour)) if "tenir" in droits and self.etat.regles_registres else 0
+        if n:
+            yield Tache(f"Effacer {n} fiche{'s' if n > 1 else ''} dont le délai est passé", "/registres")
 
     def _attentes_actes(self, personne, droits):
         for p in self.etat.propositions.values():
