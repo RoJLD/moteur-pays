@@ -7,9 +7,10 @@ publish stay absent: they are never filled in here.
 import csv
 import io
 import json
+import re
 import time
 import urllib.request
-from functools import cached_property
+from functools import cache, cached_property
 from pathlib import Path
 
 from packs.commun import Dossier
@@ -58,8 +59,8 @@ TABLES = {
         "A..{pays}..S11+S12+S13+S1M+S2...A+L.LE.F+F1+F2+F3+F4+F5+F511+F52+F6+F7+F8._Z+T.XDC......",
     ),
     "perspectives": (
-        "Perspectives économiques de l'OCDE n° 120, décembre 2026, annuel",
-        "OECD.ECO.MAD,DSD_EO@DF_EO,1.6",
+        "Perspectives économiques de l'OCDE n° {numero}, annuel",  # the edition is asked at each refresh
+        "OECD.ECO.MAD,DSD_EO@DF_EO,{version}",
         "{pays}.GDP+NLGQ+IRL+IRS+GGFLQ.A",
     ),
 }
@@ -69,14 +70,29 @@ FMI = {
     "NGDP_RPCH": "Croissance en volume, %",
     "PCPIPCH": "Inflation, %",
 }
+MOIS_FMI = {"April": "avril", "October": "octobre"}  # the outlook has two full editions a year
 # Columns that qualify an observation without identifying it.
 ATTRIBUTS = {"DATAFLOW", "TIME_PERIOD", "OBS_VALUE", "CONF_STATUS", "DECIMALS", "OBS_STATUS", "UNIT_MULT", "CURRENCY",
              "BASE_PER", "METHODOLOGY", "REF_YEAR_PRICE"}  # fmt: skip
 
 
+# The OECD allows 60 downloads an hour. A single pack stays below; `packs/rafraichir.py`, which asks for them all, sets a
+# pause in seconds between two of them.
+PAUSE_OCDE = 0.0
+_derniere_demande = float("-inf")
+
+
+def _attendre_ocde() -> None:
+    global _derniere_demande
+    time.sleep(max(0.0, _derniere_demande + PAUSE_OCDE - time.monotonic()))
+    _derniere_demande = time.monotonic()
+
+
 def telecharger(url: str, accepte: str = "application/json") -> str:
     demande = urllib.request.Request(url, headers={"Accept": accepte, "User-Agent": "python-urllib"})
     for essai in range(3):
+        if url.startswith("https://sdmx.oecd.org/"):
+            _attendre_ocde()
         try:
             with urllib.request.urlopen(demande, timeout=120) as reponse:
                 return reponse.read().decode("utf-8-sig")
@@ -87,8 +103,33 @@ def telecharger(url: str, accepte: str = "application/json") -> str:
     raise AssertionError
 
 
+@cache
+def edition_ocde() -> tuple[str, str]:
+    """Version and number of the latest Economic Outlook: each edition may come as a new version of the table."""
+    url = "https://sdmx.oecd.org/public/rest/dataflow/OECD.ECO.MAD/DSD_EO@DF_EO/latest?references=none&detail=full"
+    texte = telecharger(url, "application/vnd.sdmx.structure+xml; version=2.1")
+    version = re.search(r'<structure:Dataflow\b[^>]*\bversion="([\d.]+)"', texte)
+    numero = re.search(r"Economic Outlook No\.? ?(\d+)", texte)
+    if not version or not numero:
+        raise RuntimeError("perspectives: the OECD no longer names its latest edition where it did")
+    return version[1], numero[1]
+
+
+def edition_fmi() -> str:
+    """Month and year of the IMF's World Economic Outlook behind the DataMapper."""
+    indicateurs = json.loads(telecharger("https://www.imf.org/external/datamapper/api/v1/indicators"))["indicators"]
+    editions = {re.search(r"\((\w+) (\d{4})\)", indicateurs[code]["source"]).groups() for code in FMI}
+    if len(editions) != 1:
+        raise RuntimeError(f"fmi: the series come from several editions, {editions}")
+    ((mois, annee),) = editions
+    return f"{MOIS_FMI[mois]} {annee}"
+
+
 def table(nom: str, pays: str, debut: str, tables: dict = TABLES) -> tuple[list[tuple[str, str, str]], dict]:
     titre, flux, cle = tables[nom]
+    if "{version}" in flux:
+        version, numero = edition_ocde()
+        titre, flux = titre.format(numero=numero), flux.format(version=version)
     url = f"{API}/{flux}/{cle.format(pays=pays)}?startPeriod={debut}&dimensionAtObservation=AllDimensions"
     lignes = list(csv.DictReader(io.StringIO(telecharger(url, "application/vnd.sdmx.data+csv; charset=utf-8"))))
     if autres := {x["REF_AREA"] for x in lignes} - {pays}:
@@ -110,7 +151,7 @@ def _fmi(pays: str, debut: str) -> tuple[list[tuple[str, str, str]], dict]:
         valeurs = json.loads(telecharger(f"{base}/{code}/{pays}"))["values"][code][pays]
         observations += [(f"MEASURE={code}", a, str(v)) for a, v in valeurs.items() if a >= debut]
     fiche = {
-        "titre": "Perspectives de l'économie mondiale, octobre 2026 : " + " ; ".join(FMI.values()),
+        "titre": f"Perspectives de l'économie mondiale, {edition_fmi()} : " + " ; ".join(FMI.values()),
         "source": "FMI, DataMapper",
         "producteur": "FMI",
         "licence": LICENCES["FMI"],
