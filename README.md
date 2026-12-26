@@ -41,6 +41,7 @@ python lancer.py cout                             # what new rules cost, checked
 python lancer.py dsge                             # the same measures when households and firms look ahead
 python lancer.py generations                      # pensions, care and debt until 2070, and which generation pays
 python lancer.py faillites                        # which shock makes firms fail, and how far it travels (France)
+python lancer.py equilibre carbone=100            # which branches grow or shrink once prices have moved
 python -m pytest                                  # tests (pytest needed, nothing else)
 ```
 
