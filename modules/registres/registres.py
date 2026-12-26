@@ -17,14 +17,13 @@ from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
 
-from modules.deliberation.textes import empreinte
+from modules.registres.chaine import EFFACEMENT, Chaine
 from modules.registres.champs import DATE, Champ, erreurs
 from modules.registres.regles import ReglesRegistres
 from modules.reglement import Irregularite
 
-ORIGINE = "0" * 64
 INSCRIPTION, CHANGEMENT, CLOTURE = "inscription", "changement", "clôture"
-LIEN, FIN_DE_LIEN, EFFACEMENT = "lien", "fin de lien", "effacement"
+LIEN, FIN_DE_LIEN = "lien", "fin de lien"
 A_VENIR, ACTIVE, CLOSE, EFFACEE = "à venir", "active", "close", "effacée"
 
 
@@ -57,38 +56,15 @@ def _decoder(champs: tuple[Champ, ...], valeurs: dict) -> dict:
 
 
 @dataclass
-class Registres:
+class Registres(Chaine):
     regles: ReglesRegistres
     journal: list[dict] = field(default_factory=list)
     contenus: dict[int, dict] = field(default_factory=dict)  # rank of the event to what it says; missing once erased
 
     def __post_init__(self):
-        self._par_code: dict[str, list[dict]] = {}
-        for e in self.journal:
-            self._par_code.setdefault(e["code"], []).append(e)
+        self._classer()
 
     # --- Writing
-
-    def _noter(self, jour: date, genre: str, code: str, auteur: str, **contenu) -> None:
-        if self.journal and jour < date.fromisoformat(self.journal[-1]["jour"]):
-            raise Irregularite("Une écriture ne peut pas être datée avant la précédente")
-        if not auteur.strip():
-            raise Irregularite("Une écriture dit qui l'a faite")
-        rang = len(self.journal) + 1
-        contenu = json.loads(json.dumps(contenu, ensure_ascii=False, allow_nan=False)) | {"sel": secrets.token_hex(16)}
-        corps = {
-            "rang": rang,
-            "jour": jour.isoformat(),
-            "genre": genre,
-            "code": code,
-            "auteur": auteur,
-            "scelle": empreinte(contenu),
-            "precedente": self.tete,
-        }
-        e = corps | {"empreinte": empreinte(corps)}
-        self.journal.append(e)
-        self.contenus[rang] = contenu
-        self._par_code.setdefault(code, []).append(e)
 
     def inscrire(
         self, jour: date, registre: str, valeurs: dict, auteur: str, depuis: date | None = None, distincte: bool = False
@@ -185,18 +161,7 @@ class Registres:
         self._noter(jour, EFFACEMENT, fiche, auteur, codes=codes, raison=raison)
         self._oublier(codes)
 
-    def _oublier(self, codes: list[str]) -> None:
-        for code in codes:
-            for e in self._par_code[code]:
-                if e["genre"] != EFFACEMENT:
-                    self.contenus.pop(e["rang"], None)
-
     # --- Reading
-
-    @property
-    def tete(self) -> str:
-        """The fingerprint to publish elsewhere: it vouches for the whole register."""
-        return self.journal[-1]["empreinte"] if self.journal else ORIGINE
 
     def _registre(self, registre: str):
         if registre not in self.regles.registres:
@@ -263,6 +228,12 @@ class Registres:
         cherche = _aplatir(texte)
         return [c for c, v in self.fiches(registre, jour).items() if any(cherche in _aplatir(x) for x in v.values())]
 
+    def retrouver(self, registre: str, jour: date, valeurs: dict) -> list[str]:
+        """The active records that hold all these values that day, whatever their accents and capitals."""
+        cherche = {c: _aplatir(v) for c, v in valeurs.items()}
+        fiches = self.fiches(registre, jour).items()
+        return [f for f, v in fiches if all(c in v and _aplatir(v[c]) == x for c, x in cherche.items())]
+
     def _connues(self, registre: str) -> list[str]:
         codes = (c for c in self._par_code if c.rpartition("-")[0] == registre)
         return [c for c in codes if any(g == INSCRIPTION for g, _ in self._evenements(c))]
@@ -325,37 +296,6 @@ class Registres:
         """Closed records whose time is over. Nothing is erased by itself: someone has to do it, and it shows."""
         codes = [c for registre in self.regles.registres for c in self._connues(registre)]
         return [c for c in codes if (limite := self._effacable_le(c)) and limite <= jour]
-
-    # --- Checking and keeping
-
-    def verifier(self, tete: str | None = None) -> list[str]:
-        """What shows that the registers were altered. `tete` is the last fingerprint published elsewhere."""
-        fautes, precedente = [], ORIGINE
-        effaces = {c for e in self.journal if e["genre"] == EFFACEMENT for c in self.contenus.get(e["rang"], {}).get("codes", ())}
-        for rang, e in enumerate(self.journal, 1):
-            corps = {k: v for k, v in e.items() if k != "empreinte"}
-            if e.get("rang") != rang or e.get("precedente") != precedente or e.get("empreinte") != empreinte(corps):
-                fautes.append(f"Écriture {rang} : elle a été modifiée, ou ne suit pas la précédente")
-            contenu, oubliee = self.contenus.get(rang), e["genre"] != EFFACEMENT and e["code"] in effaces
-            if contenu is None and not oubliee:
-                fautes.append(f"Écriture {rang} : son contenu a disparu sans avoir été effacé dans les règles")
-            elif contenu is not None and oubliee:
-                fautes.append(f"Écriture {rang} : son contenu devait être effacé")
-            elif contenu is not None and empreinte(contenu) != e["scelle"]:
-                fautes.append(f"Écriture {rang} : son contenu a été modifié")
-            precedente = e.get("empreinte")
-        if self.contenus.keys() - {e["rang"] for e in self.journal}:
-            fautes.append("Des contenus ne correspondent à aucune écriture")
-        if tete is not None and tete != ORIGINE and tete not in {e.get("empreinte") for e in self.journal}:
-            fautes.append("L'empreinte publiée ne figure plus dans le journal : la fin a été coupée ou réécrite")
-        return fautes
-
-    def ecrire(self, chemin: Path) -> None:
-        """Written beside, then swapped in, so that a power cut leaves the old file or the new one."""
-        tout = {"journal": self.journal, "contenus": self.contenus}
-        provisoire = chemin.with_name(chemin.name + ".nouveau")
-        provisoire.write_text(json.dumps(tout, ensure_ascii=False, indent=1), encoding="utf-8")
-        provisoire.replace(chemin)
 
 
 def lire_registres(chemin: Path, regles: ReglesRegistres) -> Registres:
