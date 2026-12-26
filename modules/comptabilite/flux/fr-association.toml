@@ -1,0 +1,31 @@
+# How an association's accounts read as flows of the shared ledger. Same format as packs/fr/local/comptes.toml.
+# The operation and the other party are our reading of each account. `autre` is left out when the account does not say who.
+
+[comptes]
+60 = { nom = "Achats", operation = "P2" }
+61 = { nom = "Services extérieurs", operation = "P2" }
+62 = { nom = "Autres services extérieurs", operation = "P2" }
+63 = { nom = "Impôts et taxes", operation = "D29", autre = "S13" }
+64 = { nom = "Personnel", operation = "D1", autre = "S1M" }
+65 = { nom = "Aides et autres charges", operation = "D7" }
+66 = { nom = "Intérêts", operation = "D41", autre = "S12" }
+67 = { nom = "Charges exceptionnelles", operation = "D7" }
+69 = { nom = "Impôts sur les bénéfices", operation = "D5", autre = "S13" }
+70 = { nom = "Ventes et prestations", operation = "P11" }
+74 = { nom = "Subventions publiques", operation = "D75", autre = "S13" }
+75 = { nom = "Autres produits", operation = "D75" }
+754 = { nom = "Dons et mécénat", operation = "D75" }
+755 = { nom = "Contributions d'autres organismes", operation = "D75" }
+756 = { nom = "Cotisations", operation = "D75", autre = "S1M" }
+76 = { nom = "Intérêts reçus", operation = "D41" }
+77 = { nom = "Produits exceptionnels", operation = "D7" }
+13 = { nom = "Subventions d'équipement", operation = "D9" }
+16 = { nom = "Emprunts", operation = "F4", autre = "S12" }
+20 = { nom = "Logiciels", operation = "P5" }
+21 = { nom = "Équipement", operation = "P5" }
+27 = { nom = "Dépôts et prêts", operation = "F4" }
+
+# Left out: they move no money.
+[hors_flux]
+68 = "Amortissements, provisions et reports en fonds dédiés"
+78 = "Reprises et emploi des fonds dédiés"

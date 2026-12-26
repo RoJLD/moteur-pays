@@ -154,7 +154,10 @@ It also lists what it assumed and what only a person can check. It never decides
 calculation must say why. France has two so far, prime d'activité and RSA. They take one month's income as unchanged, so the
 amount is an order of magnitude.
 
-`droits/`. Not done yet: screens for `demarches/`, entitlement to what is asked.
+## Budget and books
+
+`comptabilite/` keeps the budget and the books of a small institution, from the vote to the closing, and turns them into flows of
+the shared ledger: see its README.
 
 ## Several countries at once
 

@@ -22,6 +22,7 @@ DEPART, FIN = 2025, 2070
 ANNEES = tuple(range(DEPART, FIN + 1))
 AGES = tuple(range(106))
 ADULTE = 18
+CARRIERE = 25  # years of wages behind the first pension
 REFERENCE = 0.007  # productivity for which `decrochage` was fitted
 SANTE_JUSQU_EN = 2035
 MONTEE = (2028, 2037)  # a lever starts the first year and is whole the last
@@ -209,8 +210,12 @@ def projeter(
     population: str = "central",
     leviers: tuple[tuple[str, float], ...] = (),
     ajouts: tuple[tuple[str, tuple[float, ...]], ...] = (),
+    productivite_an: tuple[float, ...] = (),
 ) -> Projection:
-    """`leviers` rise over MONTEE. `ajouts` are points of GDP added to an item each year from DEPART, the last one holding on."""
+    """`leviers` rise over MONTEE. `ajouts` are points of GDP added to an item each year from DEPART, the last one holding on.
+
+    `productivite_an`: points added to the growth of productivity each year from DEPART on, none after the last one given.
+    """
     if inconnus := {k for k, _ in leviers} - set(LEVIERS):
         raise ValueError(f"unknown levers: {', '.join(sorted(inconnus))}, choose among {', '.join(LEVIERS)}")
     if inconnus := {k for k, _ in ajouts} - set(DEPENSES) - set(RECETTES):
@@ -218,10 +223,10 @@ def projeter(
     if population not in lire_population(pays):
         raise ValueError(f"unknown population « {population} », choose among {', '.join(lire_population(pays))}")
     # What 2026 and 2027 must save to meet the balance expected by the debt module is found once, without any lever.
-    effort = [a.effort for a in projeter(pays, c, population).annees] if leviers or ajouts else None
+    effort = [a.effort for a in projeter(pays, c, population).annees] if leviers or ajouts or productivite_an else None
     levier, pop = dict(leviers), lire_population(pays)[population]
-    monde = _travailler(pays, c, pop, levier)
-    pensions = _pensions(c, monde.retraites, levier)
+    monde = _travailler(pays, c, pop, levier, productivite_an)
+    pensions = _pensions(c, monde.retraites, levier, monde.prod)
     comptes = _Comptes(pays, c, pop, monde, pensions)
     depart, trajectoire = base(pays)
     dette, interets = 100 * depart.dette / depart.pib, 100 * depart.interets / depart.pib
@@ -294,7 +299,9 @@ class _Monde:
     salaire0: float
 
 
-def _travailler(pays: str, c: Choix, pop: list[list[float]], levier: dict[str, float]) -> _Monde:
+def _travailler(
+    pays: str, c: Choix, pop: list[list[float]], levier: dict[str, float], productivite_an: tuple[float, ...] = ()
+) -> _Monde:
     p, chomage0 = lire_profils(pays), _fiche(pays)["emploi"]["chomage"]
     prod, emploi, retraites, reculs, chomage = [], [], [], [], []
     for i, annee in enumerate(ANNEES):
@@ -302,7 +309,8 @@ def _travailler(pays: str, c: Choix, pop: list[list[float]], levier: dict[str, f
         u = chomage0 + (c.chomage - chomage0) * _vers(annee, 2040)
         decale = _decaler(p["emploi"], recul)
         taux = [e + c.emploi_reporte * (d - e) for e, d in zip(p["emploi"], decale, strict=True)]
-        prod.append((1 + c.productivite / 100) ** i)
+        en_plus = productivite_an[i] if i < len(productivite_an) else 0.0
+        prod.append(prod[-1] * (1 + (c.productivite + en_plus) / 100) if i else 1.0)
         emploi.append([x / 100 * (100 - u) / (100 - chomage0) for x in taux])
         retraites.append([x / 100 for x in _decaler(p["retraites"], recul)])
         reculs.append(recul)
@@ -313,14 +321,18 @@ def _travailler(pays: str, c: Choix, pop: list[list[float]], levier: dict[str, f
     return _Monde(tuple(prod), emploi, retraites, reculs, chomage, travail, heures, pib, heures[0] / _somme(pop[0], emploi[0]))
 
 
-def _pensions(c: Choix, retraites: list[list[float]], levier: dict[str, float]) -> list[list[float]]:
+def _pensions(
+    c: Choix, retraites: list[list[float]], levier: dict[str, float], prod: tuple[float, ...] | None = None
+) -> list[list[float]]:
     """Pension of each age over the wage of the year, 1 for every retiree of 2025. Each generation keeps what it was granted."""
-    g = c.productivite / 100
-    suivi = (1 + g * c.indexation) / (1 + g)
+    prod = prod or tuple((1 + c.productivite / 100) ** i for i in range(len(ANNEES)))
     lignes = [[1.0] * len(AGES)]
     for i, annee in enumerate(ANNEES[1:], 1):
+        suivi = 1 - (1 - c.indexation) * (1 - prod[i - 1] / prod[i])
         # Wages of the past are worth less beside today's when wages rise faster; it takes a career for this to be full.
-        passe = ((1 + g) / (1 + REFERENCE)) ** (-c.salaires_de_reference * min(1.0, i / 25))
+        carriere = min(i, CARRIERE)
+        moyenne = (prod[i] / prod[i - carriere]) ** (1 / carriere)
+        passe = (moyenne / (1 + REFERENCE)) ** (-c.salaires_de_reference * carriere / CARRIERE)
         neuve = (1 - c.decrochage / 100) ** i * passe * (1 - levier.get("nouvelles_pensions", 0.0) / 100 * (annee >= MONTEE[0]))
         ligne = [neuve] * len(AGES)
         for a in AGES[1:]:

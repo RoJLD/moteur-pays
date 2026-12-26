@@ -12,12 +12,15 @@ python lancer.py branches        # who depends on whom, in 38 branches (see modu
 python lancer.py circuit         # what a measure does once everyone has reacted (see modules/circuit/commande.py)
 python lancer.py dsge            # the same measures when everyone looks ahead (see modules/dsge/commande.py)
 python lancer.py generations     # pensions, care and debt until 2070, and who pays (see modules/generations/commande.py)
+python lancer.py pauvrete        # who is poor, and what new rules do to poverty and inequality (see modules/foyers)
+python lancer.py prospective     # France in 2070 under several climates, populations and productivities (see modules/prospective)
 python lancer.py faillites       # which shock makes firms fail, and how far it travels (see modules/faillites/commande.py)
 python lancer.py monde           # several countries linked by trade (see modules/monde/commande.py)
 python lancer.py equilibre       # which branches grow or shrink once prices have moved (see modules/equilibre/commande.py)
 python lancer.py territoires     # which departments win or lose (see modules/territoires/commande.py)
 python lancer.py menages         # who gains and who loses, by income and family (see modules/menages/commande.py)
 python lancer.py reforme         # one file for a reform: cost, winners and losers, activity, debt (see reformes/README.md)
+python lancer.py comptes         # budget and books of a small institution (see modules/comptabilite/README.md)
 python lancer.py plans                       # every recovery plan under every school of thought
 python lancer.py plans choc-de-taux          # the same in another world of hypotheses/mondes/
 python lancer.py modeles                     # the same shocks as the official models
@@ -156,6 +159,10 @@ def main() -> int:
         from modules.regles.cas_types import lancer_cas_types
 
         return lancer_cas_types(options)
+    if demande == "comptes":
+        from modules.comptabilite.commande import lancer_comptes
+
+        return lancer_comptes(options)
     if demande == "dsge":
         from modules.dsge.commande import lancer_dsge
 
@@ -164,6 +171,10 @@ def main() -> int:
         from modules.territoires.commande import lancer_territoires
 
         return lancer_territoires(options)
+    if demande == "prospective":
+        from modules.prospective.commande import lancer_prospective
+
+        return lancer_prospective(options)
     if demande == "equilibre":
         from modules.equilibre.commande import lancer_equilibre
 
@@ -184,6 +195,10 @@ def main() -> int:
         from modules.foyers.cout import lancer_cout
 
         return lancer_cout(options)
+    if demande == "pauvrete":
+        from modules.foyers.pauvrete import lancer_pauvrete
+
+        return lancer_pauvrete(options)
     if demande == "reforme":
         from modules.reformes.commande import lancer_reforme
 

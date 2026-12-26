@@ -38,12 +38,15 @@ python lancer.py cas-types                        # French taxes and benefits ap
 python lancer.py droit                            # what a request for a benefit entitles to, and why (France)
 python -m modules.registres.exemple               # an invented association's registers: a move, a correction, an erasure
 python lancer.py cout                             # what new rules cost, checked against official costings
+python lancer.py pauvrete                         # who is poor, and what new rules do to poverty and inequality
 python lancer.py dsge                             # the same measures when households and firms look ahead
 python lancer.py generations                      # pensions, care and debt until 2070, and which generation pays
 python lancer.py faillites                        # which shock makes firms fail, and how far it travels (France)
+python lancer.py comptes                          # the budget and the books of a small institution: two invented examples
 python lancer.py monde                            # countries linked by trade; add `controles` for its five checks
 python lancer.py equilibre carbone=100            # which branches grow or shrink once prices have moved
 python lancer.py territoires carbone=100 rendu    # which French departments win or lose, in money and jobs
+python lancer.py prospective                      # France in 2070 under several climates, populations and productivities
 python -m pytest                                  # tests (pytest needed, nothing else)
 ```
 

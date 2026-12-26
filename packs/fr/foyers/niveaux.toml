@@ -1,0 +1,90 @@
+# What Insee publishes of its survey of incomes (ERFS), in tables open to all. No household is in it.
+# Standard of living: income of the household after direct taxes and benefits, over its consumption units, EUR a year.
+
+annee = 2024
+source = "Insee, enquête Revenus fiscaux et sociaux 2024, tableaux « individus », France métropolitaine, hors ménages d'étudiants"
+lien = "https://catalogue-donnees.insee.fr/fr/catalogue/recherche/DS_ERFS_INDIVIDU"
+
+# The whole population. `moyenne_basse`, `moyenne_haute`: means of the first and last tenths.
+# `pauvrete` (%) and `gini` are not used to place households: they judge the result.
+[ensemble]
+centiles = { 5 = 11150, 10 = 13970, 15 = 15910, 20 = 17700, 25 = 19440, 30 = 20980, 35 = 22420, 40 = 23880, 45 = 25340, 50 = 26740, 55 = 28240, 60 = 29880, 65 = 31620, 70 = 33680, 75 = 35900, 80 = 38780, 85 = 42650, 90 = 48580, 95 = 61220 }
+moyenne_basse = 9960
+moyenne_haute = 76970
+pauvrete = 15.4
+gini = 0.302
+
+# `sous_50`, `sous_60`: % of people under 50 and 60 % of the median of all. `personnes` in thousands, from the numbers and rates of poverty.
+[types.seul]
+nom = "Personne seule de moins de 65 ans"
+personnes = 6569
+mediane = 24980
+moyenne = 28450
+sous_50 = 12.6
+sous_60 = 20.2
+
+[types.seul_65]
+nom = "Personne seule de 65 ans ou plus"
+personnes = 5135
+mediane = 23970
+moyenne = 28740
+sous_50 = 6.8
+sous_60 = 17.0
+
+[types.parent_seul]
+nom = "Parent seul"
+personnes = 5835
+mediane = 19040
+moyenne = 21770
+sous_50 = 19.9
+sous_60 = 34.0
+
+[types.couple]
+nom = "Couple sans enfant de moins de 65 ans"
+personnes = 7812
+mediane = 33890
+moyenne = 39070
+sous_50 = 4.4
+sous_60 = 6.9
+
+[types.couple_65]
+nom = "Couple de 65 ans ou plus"
+personnes = 8776
+mediane = 28640
+moyenne = 33670
+sous_50 = 3.0
+sous_60 = 6.7
+
+[types.couple_enfants]
+nom = "Couple avec enfants"
+personnes = 26615
+mediane = 27520
+moyenne = 31250
+sous_50 = 8.1
+sous_60 = 14.3
+
+[types.plusieurs_familles]
+nom = "Plusieurs familles ensemble"
+personnes = 2960
+mediane = 23880
+moyenne = 25650
+sous_50 = 15.9
+sous_60 = 22.4
+
+# Effects published by those who hold the survey itself. None is used to build the sample.
+[epreuves.prime_2025]
+nom = "Prime d'activité, part des revenus gardée ramenée de 61 à 59,85 % (avril 2025)"
+depuis = ["epreuves/prime-61.toml"]
+pauvrete = 0.1
+gini = 0.0
+par_dixieme = [-20, -50, -50, -50, -20, -10, -10, -10, 0, 0]  # EUR a year of standard of living, rounded to ten
+source = "Insee Analyses 129, décembre 2026, figure 1 (modèle Ines, année 2025 pleine)"
+lien = "https://www.insee.fr/fr/statistiques/9186060"
+
+[epreuves.sans_prime]
+nom = "Sans la prime d'activité"
+retirer = ["prime_activite"]
+depuis = ["prime_2024.toml"]
+pauvrete = 1.4
+source = "Drees, Minima sociaux 2025, fiche 3, année 2022 : ajoutée après les autres prestations, elle enlève 1,4 point"
+lien = "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2003%20-%20Les%20effets%20des%20transferts%20sociaux%20et%20fiscaux%20sur%20la%20r%C3%A9duction%20de%20la%20pauvret%C3%A9%20mon%C3%A9taire.pdf"
