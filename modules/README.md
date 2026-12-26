@@ -127,3 +127,6 @@ passage), `votes`, `assemblees` (notice, quorum, minutes) and `actes` (a registe
 `demarches/` follows a request from its form to the appeal. Both read the law of each body in `regles/`; `reglement.py` holds
 what they share. `droits/` says who may do what, through dated roles. `app/` puts accounts and screens on `deliberation/` and
 `droits/`. Not done yet: screens for `demarches/`, entitlement to what is asked.
+
+`comptabilite/` keeps the budget and the books of a small institution, from the vote to the closing, and turns them into flows of
+the shared ledger: see its README.

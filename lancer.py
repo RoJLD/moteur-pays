@@ -14,6 +14,7 @@ python lancer.py generations     # pensions, care and debt until 2070, and who p
 python lancer.py faillites       # which shock makes firms fail, and how far it travels (see modules/faillites/commande.py)
 python lancer.py menages         # who gains and who loses, by income and family (see modules/menages/commande.py)
 python lancer.py reforme         # one file for a reform: cost, winners and losers, activity, debt (see reformes/README.md)
+python lancer.py comptes         # budget and books of a small institution (see modules/comptabilite/README.md)
 python lancer.py plans                       # every recovery plan under every school of thought
 python lancer.py plans choc-de-taux          # the same in another world of hypotheses/mondes/
 python lancer.py modeles                     # the same shocks as the official models
@@ -148,6 +149,10 @@ def main() -> int:
         from modules.regles.cas_types import lancer_cas_types
 
         return lancer_cas_types(options)
+    if demande == "comptes":
+        from modules.comptabilite.commande import lancer_comptes
+
+        return lancer_comptes(options)
     if demande == "dsge":
         from modules.dsge.commande import lancer_dsge
 

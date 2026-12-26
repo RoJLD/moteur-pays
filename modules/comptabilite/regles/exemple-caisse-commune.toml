@@ -1,0 +1,18 @@
+nom = "Caisse commune d'un quartier"
+source = "Exemple : aucune loi, une monnaie sans centimes et des comptes désignés par des lettres"
+monnaie = "¥"
+decimales = 0
+limitatif = true
+decouvert = false
+tresorerie = ["B"]
+resultat = { excedent = "F", deficit = "F" }
+natures = { B = "actif", F = "passif", T = "tiers", D = "charge", R = "produit" }
+comptes = { B1 = "Banque", B2 = "Espèces", F = "Fonds commun", T1 = "À payer", T2 = "À recevoir", D1 = "Entretien", D2 = "Fêtes", R1 = "Contributions", R2 = "Dons" }
+sections = { caisse = { nom = "Caisse", excedent = "libre", report = "avant" } }
+contreparties = { depense = { D = "T1" }, recette = { R = "T2" } }
+
+[chapitres]
+entretien = { nom = "Entretien", section = "caisse", sens = "depense", comptes = ["D1"] }
+fetes = { nom = "Fêtes", section = "caisse", sens = "depense", comptes = ["D2"] }
+ressources = { nom = "Ressources", section = "caisse", sens = "recette", comptes = ["R"] }
+avant = { nom = "Reste des années passées", section = "caisse", execute = false }
