@@ -1,0 +1,8 @@
+nom = "Évaluation d'une réforme"
+source = "Exemple : seuils et rendez-vous à fixer avant de voter la réforme, pas après"
+tolerance = "1/10"
+partielle = "1/2"
+rendez_vous = [
+    { code = "premier", nom = "Premier bilan", delai = { mois = 12 } },
+    { code = "complet", nom = "Évaluation complète", delai = { mois = 36 } },
+]

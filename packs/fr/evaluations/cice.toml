@@ -1,0 +1,73 @@
+# What the French government announced for the tax credit for competitiveness and employment, and what evaluators found.
+nom = "Crédit d'impôt pour la compétitivité et l'emploi (CICE)"
+source = "Loi de finances rectificative du 29 décembre 2012 ; bilans réunis par France Stratégie en 2020"
+pays = "fr"
+decidee_le = 2012-12-29
+en_vigueur_le = 2013-01-01
+responsable = "Gouvernement français"
+empreinte = "72aba930c3570d2732c6b7a91312b287e83259a12ea17b3a0af135355ea8d9ad"
+limites = [
+    "Les 160 000 emplois comptent les impôts et les économies qui ont payé la mesure ; les 100 000, tirés des données d'entreprises, ne les comptent pas.",
+    "France Stratégie prévient que les estimations macroéconomiques ne sont pas à prendre au pied de la lettre.",
+    "L'annonce est lue dans une réponse ministérielle de 2014, pas dans le dossier de 2012.",
+]
+
+[[promesses]]
+code = "emploi"
+nom = "Emplois créés"
+unite = "emplois"
+portee = "effet"
+echeance = 2017-12-31
+cible = 300000
+source = "Réponse ministérielle, Journal officiel du 26 août 2014, page 7195"
+lien = "https://www.assemblee-nationale.fr/dyn/14/questions/QANR5L14QE39229.pdf"
+
+[[promesses]]
+code = "pib"
+nom = "PIB"
+unite = "%"
+portee = "effet"
+echeance = 2017-12-31
+cible = 0.5
+source = "Réponse ministérielle, Journal officiel du 26 août 2014, page 7195"
+lien = "https://www.assemblee-nationale.fr/dyn/14/questions/QANR5L14QE39229.pdf"
+
+[[promesses]]
+code = "cout"
+nom = "Coût en année pleine"
+unite = "Md€ par an"
+portee = "cout"
+echeance = 2016-12-31
+cible = 20
+source = "Pacte pour la croissance, la compétitivité et l'emploi, novembre 2012, présenté par La finance pour tous"
+lien = "https://www.lafinancepourtous.com/2012/11/15/le-pacte-pour-la-croissance-la-competitivite-et-lemploi/"
+
+[[constats]]
+promesse = "emploi"
+portee = "effet"
+jour = 2017-12-31
+valeur = 100000
+methode = "Comparaison d'entreprises plus ou moins aidées"
+auteur = "TEPP, pour France Stratégie"
+source = "France Stratégie, communiqué du 1er septembre 2020"
+lien = "https://www.vie-publique.fr/en-bref/276413-credit-dimpot-le-cice-t-il-atteint-ses-objectifs"
+
+[[constats]]
+promesse = "emploi"
+portee = "effet"
+jour = 2017-12-31
+valeur = 160000
+methode = "Modèle de l'économie entière, financement compris"
+auteur = "OFCE, pour France Stratégie"
+source = "France Stratégie, communiqué du 1er septembre 2020"
+lien = "https://www.vie-publique.fr/en-bref/276413-credit-dimpot-le-cice-t-il-atteint-ses-objectifs"
+
+[[constats]]
+promesse = "cout"
+portee = "cout"
+jour = 2016-12-31
+valeur = 18
+methode = "Créances de l'année 2016"
+auteur = "France Stratégie"
+source = "Vie publique, Le CICE a-t-il atteint ses objectifs ?"
+lien = "https://www.vie-publique.fr/en-bref/276413-credit-dimpot-le-cice-t-il-atteint-ses-objectifs"
