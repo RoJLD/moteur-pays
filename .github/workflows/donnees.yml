@@ -1,0 +1,67 @@
+# Asks every source again twice a month and opens a pull request when a figure moved. Never writes to main.
+name: donnees
+
+on:
+  schedule:
+    - cron: "23 3 1,15 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write  # to start the tests: a pull request opened by a workflow does not start them by itself
+
+concurrency: donnees
+
+jobs:
+  rafraichir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240  # the OECD allows 60 downloads an hour, and there are about a hundred
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - id: donnees
+        run: |
+          python -m packs.rafraichir && echo "complet=oui" >> "$GITHUB_OUTPUT" || echo "complet=non" >> "$GITHUB_OUTPUT"
+          cat sorties/rafraichissement.md >> "$GITHUB_STEP_SUMMARY"
+          test -z "$(git status --porcelain packs)" || echo "change=oui" >> "$GITHUB_OUTPUT"
+      - name: Build the screens with the new figures
+        if: steps.donnees.outputs.change == 'oui'
+        run: |
+          python lancer.py ecran || echo "Les écrans ne se construisent pas avec ces données." >> sorties/rafraichissement.md
+          python lancer.py atlas || echo "L'atlas ne se construit pas avec ces données." >> sorties/rafraichissement.md
+          echo "Les écrans à jour sont [joints à cette exécution]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)." >> sorties/rafraichissement.md
+      - uses: actions/upload-artifact@v7
+        if: steps.donnees.outputs.change == 'oui'
+        with:
+          name: ecrans
+          path: sorties/
+      - name: Open the pull request
+        if: steps.donnees.outputs.change == 'oui'
+        run: |
+          branche="donnees/$(date -u +%Y-%m-%d)-$GITHUB_RUN_ID"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branche"
+          git add packs
+          git commit -m "Refresh the data from its sources"
+          git push origin "$branche"
+          anciennes=$(gh pr list --state open --json number,headRefName --jq '.[] | select(.headRefName | startswith("donnees/")) | .number')
+          head -c 60000 sorties/rafraichissement.md > corps.md
+          if ! gh pr create --base main --head "$branche" --title "Refresh the data ($(date -u +%Y-%m-%d))" --body-file corps.md; then
+            echo "::error::Ouvrir la pull request à la main : $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branche"
+            exit 1
+          fi
+          gh workflow run tests.yml --ref "$branche"
+          for n in $anciennes; do gh pr close "$n" --comment "Remplacée par un rafraîchissement plus récent."; done
+      - name: Say when a source could not be read
+        if: steps.donnees.outputs.complet == 'non'
+        run: |
+          echo "::error::Au moins une source n'a pas répondu : voir le résumé de cette exécution."
+          exit 1
