@@ -1,0 +1,143 @@
+# An invented association: a youth sports club with one project paid by a subsidy, over one year.
+titre = "Un club sportif inventé, exercice 2027"
+institution = "fr/association_exemple"
+regles = "fr-association"
+
+[[operations]]
+geste = "ouvrir"
+debut = 2027-01-01
+fin = 2027-12-31
+auteur = "tresorerie"
+
+[[operations]]
+geste = "reprendre"
+jour = 2027-01-01
+soldes = { 512 = 4200, 53 = 150, 106 = -4350 }
+piece = "Comptes 2026"
+auteur = "tresorerie"
+
+[[operations]]
+geste = "voter"
+annee = 2027
+jour = 2027-01-20
+acte = "RES-2027-001"
+auteur = "presidence"
+lignes = [
+    ["depense", "606", 3000],
+    ["depense", "613", 2400],
+    ["depense", "616", 450],
+    ["depense", "64", 6500],
+    ["recette", "706", 2350],
+    ["recette", "741", 6000],
+    ["recette", "756", 4000],
+]
+
+[[operations]]
+geste = "comptant"
+jour = 2027-02-01
+sens = "recette"
+compte = "756"
+montant = 4120
+libelle = "Cotisations de 103 adhérents"
+piece = "Remise 1"
+par = "512"
+auteur = "tresorerie"
+
+[[operations]]
+nom = "assurance"
+geste = "ordonner"
+jour = 2027-02-10
+sens = "depense"
+compte = "616"
+montant = "462.40"
+tiers = "assureur"
+libelle = "Assurance de l'année"
+piece = "Facture A-88"
+auteur = "tresorerie"
+
+[[operations]]
+geste = "regler"
+jour = 2027-03-05
+numero = "assurance"
+compte = "512"
+auteur = "tresorerie"
+
+[[operations]]
+nom = "subvention"
+geste = "ordonner"
+jour = 2027-04-15
+sens = "recette"
+compte = "741"
+montant = 6000
+tiers = "ville"
+libelle = "Subvention pour le projet Natation pour tous"
+piece = "Convention 12"
+projet = "natation"
+auteur = "tresorerie"
+
+[[operations]]
+geste = "regler"
+jour = 2027-05-20
+numero = "subvention"
+compte = "512"
+auteur = "tresorerie"
+
+[[operations]]
+geste = "comptant"
+jour = 2027-09-30
+sens = "depense"
+compte = "64"
+montant = 3800
+libelle = "Maître-nageur, avril à septembre"
+piece = "Bulletins"
+par = "512"
+projet = "natation"
+auteur = "tresorerie"
+
+[[operations]]
+geste = "comptant"
+jour = 2027-10-12
+sens = "depense"
+compte = "606"
+montant = "2310.75"
+libelle = "Matériel"
+piece = "Facture M-7"
+par = "512"
+auteur = "tresorerie"
+
+[[operations]]
+geste = "ecrire"
+jour = 2027-12-31
+inscrit_le = 2028-01-10
+libelle = "Heures des bénévoles, 400 heures à 12 euros"
+piece = "Cahier des bénévoles"
+auteur = "tresorerie"
+lignes = [{ compte = "864", debit = 4800 }, { compte = "875", credit = 4800 }]
+
+[[operations]]
+geste = "mettre_de_cote"
+annee = 2027
+inscrit_le = 2028-01-10
+auteur = "tresorerie"
+
+[[operations]]
+geste = "ouvrir"
+debut = 2028-01-01
+fin = 2028-12-31
+inscrit_le = 2028-01-10
+auteur = "tresorerie"
+
+[[operations]]
+geste = "cloturer"
+annee = 2027
+jour = 2028-03-15
+acte = "RES-2028-001"
+auteur = "presidence"
+
+[[operations]]
+geste = "affecter"
+annee = 2027
+jour = 2028-03-15
+parts = { 110 = "1346.85" }
+acte = "RES-2028-002"
+auteur = "tresorerie"
