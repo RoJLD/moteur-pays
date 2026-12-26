@@ -131,7 +131,7 @@ passage), `votes`, `assemblees` (notice, quorum, minutes), `actes` (a register w
 law of each body in `regles/`; `reglement.py` holds what they share. `droits/` says who may do what, through dated roles,
 delegations, and organisations that people act for. `participation/` holds petitions, consultations and participatory budgets.
 `documents/` holds retention schedules and the search. `vie_privee/` says how long what concerns people is kept. `app/` puts
-accounts and screens on all of them but `demarches/`. Not done yet: screens for `registres/` and `demarches/`.
+accounts and screens on all of them.
 
 ## Registers and requests
 
@@ -143,7 +143,7 @@ between them. `python -m modules.registres.exemple` runs an invented one.
 - About people, each field must say why it is kept, and the register for how long. `a_effacer` lists what is due; someone erases.
 - An erased record leaves the journal whole: it holds sealed fingerprints and random codes, never the information. Copies and
   backups are not reached.
-- Not here: who may read what, and the log of readings (lot 5.3), encryption of the file, merging two records of the same person.
+- Not here: who may read what, and the log of readings (both in `app/`), encryption of the file, merging two records of the same person.
   It is meant for a few thousand records.
 
 `demarches/droit.py` answers "what am I entitled to?" with the dated rules of the country, on the day of the request.

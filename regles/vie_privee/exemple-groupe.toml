@@ -2,6 +2,7 @@ nom = "Vie privée dans un groupe"
 source = "Exemple, à adapter. La Cnil recommande de garder un journal des accès de six mois à un an (recommandation du 14 octobre 2021). Les autres durées sont notre proposition"
 journal_acces = { mois = 12 }
 courrier = { mois = 12 }
+demandes = { mois = 24 }
 sauvegardes = 14
 autorite = "la Cnil, cnil.fr/plaintes"
 base = "Le groupe les garde pour fonctionner : débattre, voter, et pouvoir prouver ses décisions"

@@ -50,6 +50,23 @@ reads, where each figure cites its article. The app compares figures, not meanin
 - Reserved documents, such as payslips, are only seen by those who keep the archives, and each opening is logged.
 - The search reads texts, amendments, arguments, minutes, petitions and text files. It does not read inside PDF or Word files.
 
+## Requests
+
+- Organisers choose which procedures of `regles/demarches/` the group offers. A copy is kept: changing the file later changes nothing here.
+- When dated rules say what the answers entitle to, a member can see the amount before sending anything. Whoever answers sees the
+  same calculation, may decide otherwise, and must then say why.
+- Time counts by itself: a request nobody answers is late, refused or accepted, as its procedure says. The refusal page tells each
+  appeal and its last day. Nobody answers their own request.
+- Only the applicant and those with the right `instruire` see a request, and each opening by the latter is logged. It can be erased:
+  the chain only holds a sealed fingerprint of each step. That happens on the term set in `regles/vie_privee/`.
+
+## Registers
+
+- People, organisations, addresses and goods, as `regles/registres/` describes them, for those with the right `tenir` only. Opening a
+  record about a person is logged.
+- A change says from which day it is true. The page can be read as it was on a day, and as it was known on another.
+- Erasing removes what a record said, from the history too, and again if an older copy is restored.
+
 ## The box
 
 Each person has one: what waits for them, what happened since they last looked, and their letters with the group. What waits goes away
@@ -89,5 +106,9 @@ problems only: nobody using a screen reader has tried it, and the simulator was 
 - Whoever holds the machine can read the file. In a secret ballot, who voted and what was voted are stored apart, without a link
   between them, but secrecy still rests on trusting that machine.
 - Votes on a text are for, against or abstain.
+- Only a member can make a request: nobody can file one for a person who has no account. The day of the decision counts as the day the
+  person learned it. Days off are weekends only, without public holidays.
+- An account and a register record about the same person are not linked: closing one leaves the other.
+- A group founded before requests and registers existed has neither, since its rules were copied that day.
 - Costing covers France, for amounts and for figures of tax and benefit law, not for new formulas. It gives orders of magnitude,
   not an official figure. A change of law takes about five seconds to cost, and everyone waits meanwhile.

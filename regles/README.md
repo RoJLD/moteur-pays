@@ -86,7 +86,7 @@ refusal after two months is the general rule, not one found for these two benefi
 ## droits
 
 `roles` gives each role its `nom` and its `droits`: `lire`, `proposer`, `amender`, `debattre`, `participer`, `voter`, `presider`, `signer`,
-`publier`, `archiver`, `organiser`. `fondateur` lists the roles of whoever creates the group. Someone can always organise: the last
+`publier`, `archiver`, `correspondre`, `tenir` (registers), `instruire` (requests), `organiser`. `fondateur` lists the roles of whoever creates the group. Someone can always organise: the last
 mandate that allows it cannot be ended. `delegables` lists the rights a holder may lend, never `voter` nor `organiser`, and
 `delegation_max` how long at most.
 
@@ -106,4 +106,4 @@ read it.
 ## vie_privee
 
 `journal_acces` and `courrier` are the time each line of the access log, and each ended exchange of letters, is kept. `sauvegardes` is
-the number of daily copies. `autorite` says who hears complaints in the country, and `base` why the body may keep these data.
+the number of daily copies. `demandes` is the time a request is kept once answered; without it, requests stay. `autorite` says who hears complaints in the country, and `base` why the body may keep these data.

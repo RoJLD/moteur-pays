@@ -139,7 +139,7 @@ def test_changing_one_s_name(monde):  # noqa: F811
 def test_the_box_from_the_pages(essai):  # noqa: F811
     g, (alix, noa, sacha, _) = essai
     page = noa.lire("/boite")
-    assert "Ma boîte (9)" in page and "Répondre à la consultation" in page and "Courrier reçu par le groupe" not in page
+    assert "Ma boîte (11)" in page and "Répondre à la consultation" in page and "Courrier reçu par le groupe" not in page
     noa.faire("/boite/lu", rang=g.etat.rang)
     assert "Ma boîte (1)" in noa.lire("/boite") and "Rien de nouveau" in noa.lire("/boite")
     fil = noa.faire("/courrier", objet="<i>Clé</i>", texte="<script>x</script>")
