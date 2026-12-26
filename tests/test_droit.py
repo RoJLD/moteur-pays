@@ -79,6 +79,17 @@ def test_conditions(d, reponses, manque):
     assert (manque in " ".join(e.manque) and e.montant == 0 and len(e.manque) == 1) if manque else not e.manque
 
 
+def test_the_published_thresholds_of_december_2026_are_found():
+    """service-public.gouv.fr: 1 162.80 EUR for a student; a bonus from 738.09 EUR, full at 1 726.38 EUR."""
+    noel = date(2026, 12, 25)
+    lignes = [formulaire(personne(20, salaire=x, etudiant=True)) for x in (1450, 1490)]
+    assert [examiner(PRIME.droit, x, noel).ouvert for x in lignes] == [False, True]  # 1 148 and 1 179 EUR net
+    p = {n: LOI.parametres[n].au(noel).contenu for n in ("smic_horaire", "prime_heures_min", "prime_heures_max")}
+    assert p["prime_heures_min"] * p["smic_horaire"] == pytest.approx(738.09)
+    assert p["prime_heures_max"] * p["smic_horaire"] == pytest.approx(1726.38)
+    assert 0.55 * 169 * p["smic_horaire"] == pytest.approx(1162.80, abs=0.01)
+
+
 def test_age_counts_whole_years_on_the_day_of_the_request():
     reponses = formulaire({"naissance": date(2001, 9, 2), "enfant": False})
     assert not examiner(RSA.droit, reponses, JOUR).ouvert

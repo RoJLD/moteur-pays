@@ -1,6 +1,6 @@
 # French taxes and benefits
 
-The rules in force in September 2026, written as dated formulas for `modules/regles`. Every figure carries its article and the
+The rules in force in September 2026, with the Smic of December, written as dated formulas for `modules/regles`. Every figure carries its article and the
 page where it was read: `python lancer.py cas-types sources`.
 
 | File | What it holds |

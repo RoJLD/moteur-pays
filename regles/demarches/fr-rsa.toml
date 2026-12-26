@@ -81,4 +81,5 @@ a_verifier = [
     "Congé parental, sabbatique ou sans solde",
     "Jeune de moins de 25 ans qui a assez travaillé, ou qui attend un enfant : il peut y avoir droit, ce calcul le refuse",
     "Autres aides à demander d'abord",
+    "Après le recours préalable, médiation du Défenseur des droits avant le tribunal : obligatoire selon service-public.gouv.fr, non comptée dans les délais ici",
 ]

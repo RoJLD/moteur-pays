@@ -72,7 +72,7 @@ A field of type `liste` holds lines, each with its own `champs`. `format` and `a
 | `a_verifier` | what no rule covers, left to a person |
 
 `demarches/droits/fr-conditions.toml` adds the conditions of RSA and prime d'activité that `packs/fr/regles/` leaves out: age,
-studies, residence. They were read in official summaries, some of them old, and no lawyer has checked them. That silence means
+studies, residence. They were read on service-public.gouv.fr, not in the law, and no lawyer has checked them. That silence means
 refusal after two months is the general rule, not one found for these two benefits.
 
 ## registres

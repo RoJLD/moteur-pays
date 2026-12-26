@@ -1,5 +1,6 @@
 # Conditions that the amounts in packs/fr/regles leave out, and what must be asked to check them. Read on 26 December 2026.
 # In a couple, one partner who meets them is enough to claim. The other one, if not, should not count in the amount: a person checks.
+# A student's income is compared as a net wage: the page that gives the threshold does not say net or gross.
 
 [donnees.residence_stable]
 nom = "Réside en France de façon stable et effective"
@@ -11,13 +12,13 @@ entite = "individu"
 defaut = false
 
 [parametres.prime_etudiant]
-nom = "Revenu d'activité du mois au-delà duquel un étudiant a droit à la prime d'activité"
-unite = "€"
+nom = "Revenu à dépasser pour un étudiant, en part du Smic brut de 169 heures"
+unite = "part"
 [[parametres.prime_etudiant.versions]]
 debut = 2026-01-01
-valeur = 1162.80
-source = "CSS, art. L. 842-2 ; comparé ici au salaire net"
-lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F33375?lang=en"
+valeur = 0.55
+source = "CSS, art. L. 842-2 et L. 512-2 ; retrouvé à partir du montant publié, 1 162,80 € en décembre 2026"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F33375"
 
 [regles.foyer_decrit]
 nom = "le foyer compte un adulte, ou deux s'il s'agit d'un couple"
@@ -50,7 +51,7 @@ entite = "foyer"
 debut = 2026-01-01
 formule = "residence_stable"
 source = "CASF, art. L. 262-2 ; CSS, art. L. 842-1"
-lien = "https://sites.service-information-publique.fr/vias/guide-particuliers/F19778.html"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F19778"
 
 # RSA
 
@@ -61,7 +62,7 @@ entite = "individu"
 debut = 2026-01-01
 formule = "not enfant and age >= 25"
 source = "CASF, art. L. 262-4"
-lien = "https://sites.service-information-publique.fr/vias/guide-particuliers/F19778.html"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F19778"
 
 [regles.rsa_age]
 nom = "Avoir 25 ans, ou un enfant à charge"
@@ -70,7 +71,7 @@ entite = "foyer"
 debut = 2026-01-01
 formule = "compte(adulte_de_25_ans) > 0 or enfants > 0"
 source = "CASF, art. L. 262-4"
-lien = "https://sites.service-information-publique.fr/vias/guide-particuliers/F19778.html"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F19778"
 
 [regles.rsa_demandeur]
 nom = "Adulte qui a l'âge du RSA et n'est pas étudiant"
@@ -79,7 +80,7 @@ entite = "individu"
 debut = 2026-01-01
 formule = "not enfant and not etudiant and (age >= 25 or foyer.enfants > 0)"
 source = "CASF, art. L. 262-4"
-lien = "https://sites.service-information-publique.fr/vias/guide-particuliers/F19778.html"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F19778"
 
 [regles.rsa_etudes]
 nom = "Ne pas être élève, étudiant ou stagiaire, sauf parent seul"
@@ -88,7 +89,7 @@ entite = "foyer"
 debut = 2026-01-01
 formule = "compte(rsa_demandeur) > 0 or isole or not rsa_age"
 source = "CASF, art. L. 262-4"
-lien = "https://sites.service-information-publique.fr/vias/guide-particuliers/F19778.html"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F19778"
 
 # Prime d'activité
 
@@ -99,7 +100,7 @@ entite = "individu"
 debut = 2026-01-01
 formule = "not enfant and age >= 18"
 source = "CSS, art. L. 842-2"
-lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F33375?lang=en"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F33375"
 
 [regles.prime_age]
 nom = "Avoir 18 ans"
@@ -108,7 +109,7 @@ entite = "foyer"
 debut = 2026-01-01
 formule = "compte(adulte_majeur) > 0"
 source = "CSS, art. L. 842-2"
-lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F33375?lang=en"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F33375"
 
 [regles.adulte_travaillant]
 nom = "Adulte qui a un salaire"
@@ -117,7 +118,7 @@ entite = "individu"
 debut = 2026-01-01
 formule = "not enfant and salaire_brut > 0"
 source = "CSS, art. L. 842-1"
-lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F33375?lang=en"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F33375"
 
 [regles.prime_travail]
 nom = "Avoir un revenu d'activité"
@@ -126,16 +127,16 @@ entite = "foyer"
 debut = 2026-01-01
 formule = "compte(adulte_travaillant) > 0"
 source = "CSS, art. L. 842-1"
-lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F33375?lang=en"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F33375"
 
 [regles.prime_demandeur]
 nom = "Adulte majeur, non étudiant ou assez rémunéré"
 entite = "individu"
 [[regles.prime_demandeur.versions]]
 debut = 2026-01-01
-formule = "adulte_majeur and (not etudiant or salaire_net > prime_etudiant)"
+formule = "adulte_majeur and (not etudiant or salaire_net > prime_etudiant * 169 * smic_horaire)"
 source = "CSS, art. L. 842-2"
-lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F33375?lang=en"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F33375"
 
 [regles.prime_etudes]
 nom = "Ne pas être élève, étudiant ou stagiaire, sauf parent seul ou revenu suffisant"
@@ -144,4 +145,4 @@ entite = "foyer"
 debut = 2026-01-01
 formule = "compte(prime_demandeur) > 0 or isole or not prime_age"
 source = "CSS, art. L. 842-2"
-lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F33375?lang=en"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F33375"
