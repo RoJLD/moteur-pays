@@ -1,0 +1,60 @@
+# Costings published by the administration, replayed by `python lancer.py cout`. None was used to weight the sample.
+# Tolerance: 25 %, chosen after the first trials had been seen: the years and scales of the costings differ from today's.
+
+[[epreuves]]
+nom = "RSA relevé de 5 %"
+reformes = ["rsa-5.toml"]
+quoi = "total"
+publie = 850
+tolerance = 0.25
+source = "Insee, modèle Ines, législation de 2018"
+lien = "https://www.insee.fr/fr/statistiques/4293656"
+
+[[epreuves]]
+nom = "Prestations familiales relevées de 5 %"
+reformes = ["bmaf-5.toml"]
+quoi = "total"
+publie = 761
+tolerance = 0.25
+source = "Insee, modèle Ines, législation de 2018"
+lien = "https://www.insee.fr/fr/statistiques/4293656"
+
+[[epreuves]]
+nom = "Seuils du barème de l'impôt relevés de 5 %"
+reformes = ["bareme-5.toml"]
+quoi = "total"
+publie = 5000
+tolerance = 0.25
+source = "Insee, modèle Ines, législation de 2017, environ"
+lien = "https://www.insee.fr/fr/statistiques/3952160"
+note = "L'impôt a beaucoup augmenté depuis 2017 : un coût plus élevé aujourd'hui est attendu"
+
+[[epreuves]]
+nom = "Prime d'activité : part des revenus gardée ramenée de 61 à 59,85 %, avril 2025"
+reformes = []
+depuis = ["prime-61.toml"]
+quoi = "total"
+publie = -950
+tolerance = 0.25
+source = "Insee, modèle Ines"
+lien = "https://www.insee.fr/fr/statistiques/9186060"
+
+[[epreuves]]
+nom = "Hausse de la prime d'activité d'avril 2026"
+reformes = []
+depuis = ["prime-2025.toml"]
+quoi = "total"
+publie = 1800
+tolerance = 0.25
+source = "Présidente de la Cour des comptes, citée par le Sénat, rapport n° 728, 2025-2026"
+lien = "https://www.senat.fr/rap/r25-728/r25-7281.pdf"
+
+[[epreuves]]
+nom = "Hausse de la prime d'activité d'avril 2026 : foyers gagnants"
+reformes = []
+depuis = ["prime-2025.toml"]
+quoi = "gagnants"
+publie = 2800
+tolerance = 0.25
+source = "Cour des comptes, citée par le Sénat, rapport n° 728, 2025-2026"
+lien = "https://www.senat.fr/rap/r25-728/r25-7281.pdf"

@@ -175,7 +175,7 @@ nom = "Revenu net global"
 entite = "foyer"
 [[regles.revenu_net_global.versions]]
 debut = 2026-01-01
-formule = "arrondi(somme(salaire_apres_frais) + 12 * somme(pension) - min(pension_max, somme(abattement_pension)))"
+formule = "arrondi(somme(salaire_apres_frais) + 12 * somme(pension) - min(pension_max, somme(abattement_pension)) + autres_revenus)"
 source = "CGI, art. 13 et 158"
 
 [regles.revenu_imposable]
@@ -201,7 +201,7 @@ nom = "Nombre de parts"
 entite = "foyer"
 [[regles.parts.versions]]
 debut = 2026-01-01
-formule = "parts_adultes + min(enfants, 2) * 0.5 + max(0, enfants - 2) + (0.5 if isole else 0)"
+formule = "parts_adultes + min(enfants, 2) * 0.5 + max(0, enfants - 2) + (0.5 if isole else 0) + 0.5 * autres_demi_parts"
 source = "CGI, art. 194"
 lien = "https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/21-calcul_impot_369a382.pdf"
 
@@ -258,3 +258,21 @@ debut = 2026-01-01
 formule = "impot_brut - decote if impot_brut - decote >= impot_minimum else 0"
 source = "CGI, art. 197 et 1657"
 lien = "https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/21-calcul_impot_369a382.pdf"
+
+[parametres.taux_capital]
+nom = "Impôt forfaitaire sur les revenus du capital"
+unite = "part"
+[[parametres.taux_capital.versions]]
+debut = 2026-01-01
+valeur = 0.128
+source = "CGI, art. 200 A"
+lien = "https://www.economie.gouv.fr/particuliers/impots-et-fiscalite/gerer-mes-autres-impots-et-taxes/comment-fonctionne-le-prelevement-forfaitaire-unique-pfu"
+
+[regles.impot_sur_le_capital]
+nom = "Impôt forfaitaire sur les revenus du capital de l'année"
+entite = "foyer"
+[[regles.impot_sur_le_capital.versions]]
+debut = 2026-01-01
+formule = "revenus_du_capital * taux_capital"
+source = "CGI, art. 200 A"
+lien = "https://www.economie.gouv.fr/particuliers/impots-et-fiscalite/gerer-mes-autres-impots-et-taxes/comment-fonctionne-le-prelevement-forfaitaire-unique-pfu"

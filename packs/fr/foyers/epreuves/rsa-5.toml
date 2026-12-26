@@ -1,0 +1,7 @@
+nom = "RSA plus haut de 5 %"
+raison = "Refaire un chiffrage publié"
+
+[[parametres.rsa_base.versions]]
+debut = 2026-04-01
+valeur = 684.2745
+source = "RSA plus haut de 5 %"

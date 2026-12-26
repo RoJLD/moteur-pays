@@ -1,0 +1,52 @@
+nom = "Base des prestations familiales plus haute de 5 %"
+raison = "Refaire un chiffrage publié"
+
+[[parametres.af_deux.versions]]
+debut = 2026-04-01
+valeur = 159.8625
+source = "Base des prestations familiales plus haute de 5 %"
+
+[[parametres.af_suivant.versions]]
+debut = 2026-04-01
+valeur = 204.8235
+source = "Base des prestations familiales plus haute de 5 %"
+
+[[parametres.af_age.versions]]
+debut = 2026-04-01
+valeur = 79.9365
+source = "Base des prestations familiales plus haute de 5 %"
+
+[[parametres.cf_simple.versions]]
+debut = 2026-04-01
+valeur = 208.068
+source = "Base des prestations familiales plus haute de 5 %"
+
+[[parametres.cf_majore.versions]]
+debut = 2026-04-01
+valeur = 312.123
+source = "Base des prestations familiales plus haute de 5 %"
+
+[[parametres.paje_plein.versions]]
+debut = 2026-04-01
+valeur = 208.068
+source = "Base des prestations familiales plus haute de 5 %"
+
+[[parametres.paje_partiel.versions]]
+debut = 2026-04-01
+valeur = 104.0445
+source = "Base des prestations familiales plus haute de 5 %"
+
+[[parametres.ars_petit.versions]]
+debut = 2026-04-01
+valeur = 448.2135
+source = "Base des prestations familiales plus haute de 5 %"
+
+[[parametres.ars_moyen.versions]]
+debut = 2026-04-01
+valeur = 472.9305
+source = "Base des prestations familiales plus haute de 5 %"
+
+[[parametres.ars_grand.versions]]
+debut = 2026-04-01
+valeur = 489.321
+source = "Base des prestations familiales plus haute de 5 %"

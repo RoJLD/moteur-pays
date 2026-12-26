@@ -457,7 +457,7 @@ unite = "€"
 debut = 2026-04-01
 valeur = 638.28
 source = "CSS, art. L. 842-3 et D. 843-1 ; décret n° 2026-222 du 30 mars 2026"
-lien = "https://macalculatriceenligne.com/finance/prestations/calcul-prime-activite/"
+lien = "https://www.service-public.gouv.fr/particuliers/actualites/A18815?lang=fr"
 
 [parametres.prime_part]
 nom = "Part des revenus d'activité gardée par la prime"
@@ -474,8 +474,8 @@ unite = "€"
 [[parametres.prime_bonification.versions]]
 debut = 2026-04-01
 valeur = 240.63
-source = "CSS, art. D. 843-2 ; décret n° 2026-222 du 30 mars 2026, lu dans une source secondaire"
-lien = "https://macalculatriceenligne.com/finance/prestations/calcul-prime-activite/"
+source = "CSS, art. D. 843-2 ; décret n° 2026-222 du 30 mars 2026, cité par MoneyVox d'après le ministère"
+lien = "https://www.moneyvox.fr/votre-argent/actualites/108149/caf-combien-allez-vous-gagner-en-plus-sur-votre-prime-activite-a-partir-avril-2026"
 
 [parametres.prime_heures_min]
 nom = "Bonification : début, en heures de Smic"
@@ -572,7 +572,7 @@ nom = "Ressources du mois comptées pour le RSA et la prime, hors logement"
 entite = "foyer"
 [[regles.ressources_foyer.versions]]
 debut = 2026-01-01
-formule = "revenus_nets + allocations_familiales_base + min(complement_familial, cf_simple) + allocation_jeune_enfant + minimum_vieillesse"
+formule = "revenus_nets + allocations_familiales_base + min(complement_familial, cf_simple) + allocation_jeune_enfant + minimum_vieillesse + (autres_revenus + revenus_du_capital) / 12"
 source = "CASF, art. R. 262-6 et R. 262-11"
 lien = "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2009%20-%20L%27assiette%20des%20ressources%20et%20la%20p%C3%A9riode%20de%20r%C3%A9f%C3%A9rence%20des%20prestations.pdf"
 
@@ -627,5 +627,5 @@ nom = "Revenu disponible du mois, après impôt et prestations"
 entite = "foyer"
 [[regles.revenu_disponible.versions]]
 debut = 2026-01-01
-formule = "revenus_nets + prestations - impot_sur_le_revenu / 12"
+formule = "revenus_nets + (autres_revenus + revenus_du_capital) / 12 + prestations - (impot_sur_le_revenu + impot_sur_le_capital) / 12"
 source = "Définition"
