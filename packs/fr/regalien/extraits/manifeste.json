@@ -1,0 +1,20 @@
+{
+  "niveaux": {
+    "titre": "Dépenses des administrations publiques pour la défense et l'ordre public, par niveau d'administration, annuel",
+    "source": "OCDE, jeu DF_TABLE11",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC10@DF_TABLE11,1.1/A.FRA.S13+S1311+S1312+S1313+S1314..D.OTE..GF02+GF03+GF0301+GF0302+GF0303+GF0304.XDC....?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 384,
+    "sha256": "869ca995649ee16664dae2fabf7b74d8b418374de3e02f690a1be20e3d4e5d4e"
+  },
+  "emplois": {
+    "titre": "etpt-par-ministere-mission-programme-pour-le-bg-et-les-ba-lfi-2023",
+    "source": "https://data.economie.gouv.fr/explore/dataset/etpt-par-ministere-mission-programme-pour-le-bg-et-les-ba-lfi-2023/",
+    "licence": "Licence Ouverte 2.0",
+    "extrait_le": "2026-12-26",
+    "observations": 50,
+    "sha256": "fda56a1bbd5617d2c58e55272b89be891d93bda64a314d7003130208089a127a"
+  }
+}

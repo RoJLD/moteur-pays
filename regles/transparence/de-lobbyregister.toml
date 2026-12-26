@@ -1,0 +1,8 @@
+# "Without delay" is set at 14 days, our reading. The other tests, such as regular or lasting activity, are not modelled.
+nom = "Registre des représentants d'intérêts"
+source = "Allemagne, Lobbyregistergesetz, § 2 (plus de 30 contacts en trois mois, inscription sans délai) et § 3 (mise à jour six mois après l'exercice)"
+seuil_actions = 31
+seuil_mois = 3
+inscription = { jours = 14 }
+bilan_mois = 12
+bilan = { mois = 6 }

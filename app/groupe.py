@@ -14,6 +14,7 @@ from datetime import date
 
 from app.avis import ActionsAvis, EtatAvis
 from app.chiffrage import Fiche, changements, chiffrer
+from app.comptes import ActionsComptes, EtatComptes, lire_regles_comptables
 from app.courrier import ActionsCourrier
 from app.demandes import ActionsDemandes, EtatDemandes
 from app.documents import ActionsDocuments, EtatDocuments
@@ -54,16 +55,18 @@ LECTEURS = {
     "conservation": lire_conservation,
     "vie_privee": lire_vie_privee,
     "registres": lire_regles_registres,
+    "comptabilite": lire_regles_comptables,
 }
 DOSSIERS = {
-    "droits": "droits",
-    "assemblee": "assemblees",
-    "vote": "votes",
-    "actes": "actes",
-    "participation": "participation",
-    "conservation": "conservation",
-    "vie_privee": "vie_privee",
-    "registres": "registres",
+    "droits": "regles/droits",
+    "assemblee": "regles/assemblees",
+    "vote": "regles/votes",
+    "actes": "regles/actes",
+    "participation": "regles/participation",
+    "conservation": "regles/conservation",
+    "vie_privee": "regles/vie_privee",
+    "registres": "regles/registres",
+    "comptabilite": "modules/comptabilite/regles",
 }
 
 
@@ -71,7 +74,7 @@ def choix_de_regles() -> dict[str, dict[str, str]]:
     """The rule files a group can start from: {kind: {file: name}}. A proposal is decided for or against."""
     choix = {}
     for genre, dossier in DOSSIERS.items():
-        lus = {c.stem: LECTEURS[genre](c) for c in sorted((RACINE / "regles" / dossier).glob("*.toml"))}
+        lus = {c.stem: LECTEURS[genre](c) for c in sorted((RACINE / dossier).glob("*.toml"))}
         choix[genre] = {k: r.nom for k, r in lus.items() if genre != "vote" or _convient(r)}
     return choix
 
@@ -156,7 +159,7 @@ class Vive:
         return next((c for c in self.points if c not in self.resultats and c not in self.tombes), None)
 
 
-class Etat(EtatAvis, EtatDemandes, EtatRegistres, EtatDocuments, EtatParticipation):
+class Etat(EtatAvis, EtatComptes, EtatDemandes, EtatRegistres, EtatDocuments, EtatParticipation):
     """Everything the events say, up to the last one read."""
 
     def __init__(self):
@@ -189,6 +192,7 @@ class Etat(EtatAvis, EtatDemandes, EtatRegistres, EtatDocuments, EtatParticipati
         self.assemblee, self.vote, self.actes, self.droits = (lues[g] for g in ("assemblee", "vote", "actes", "droits"))
         self.participation, self.conservation = lues.get("participation"), lues.get("conservation")
         self.vie_privee, self.regles_registres = lues.get("vie_privee"), lues.get("registres")
+        self.regles_comptables = lues.get("comptabilite")
         self.mandats, self.registre = Mandats(self.droits), Registre(self.actes, self.institution)
 
     def _mandat_donne(self, c, auteur, jour) -> None:
@@ -377,7 +381,14 @@ def _chiffrage_final(p: Proposition) -> dict | None:
 
 
 class Groupe(
-    ActionsAvis, ActionsCourrier, ActionsDemandes, ActionsRegistres, ActionsDocuments, ActionsDonnees, ActionsParticipation
+    ActionsAvis,
+    ActionsComptes,
+    ActionsCourrier,
+    ActionsDemandes,
+    ActionsRegistres,
+    ActionsDocuments,
+    ActionsDonnees,
+    ActionsParticipation,
 ):
     """The actions open to people. Each one is tried on the state before it is written."""
 
@@ -418,7 +429,7 @@ class Groupe(
 
     def controler(self) -> list[str]:
         """What shows that something was altered outside the app: the chain, then what is kept apart from it."""
-        return self.m.verifier() or [*self.controler_registres(), *self.controler_demandes()]
+        return self.m.verifier() or [*self.controler_registres(), *self.controler_comptes(), *self.controler_demandes()]
 
     def _exiger(self, personne: str, droit: str) -> None:
         self.etat.mandats.exiger(personne, droit, self.m.aujourdhui())
@@ -440,7 +451,7 @@ class Groupe(
         permis = choix_de_regles()
         if set(regles) != set(permis) or any(regles[g] not in permis[g] for g in permis):
             raise Irregularite("Choisissez une règle dans chaque liste")
-        textes = {g: (RACINE / "regles" / DOSSIERS[g] / f"{regles[g]}.toml").read_text(encoding="utf-8") for g in regles}
+        textes = {g: (RACINE / DOSSIERS[g] / f"{regles[g]}.toml").read_text(encoding="utf-8") for g in regles}
         with self.m.ecriture():
             institution = f"groupe/{secrets.token_hex(4)}"
             self._noter(fondateur, "groupe.cree", nom=nom, institution=institution, organe="Assemblée du groupe", regles=textes)

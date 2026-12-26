@@ -1,0 +1,35 @@
+# A path voted for public finance, read against the accounts: a level, so it judges the forecast, not one reform.
+nom = "Finances publiques, trajectoire 2018-2022"
+source = "Programme de stabilité d'avril 2018, tableau repris par le rapport du Sénat n° 438 (2017-2018)"
+pays = "fr"
+decidee_le = 2018-04-11
+responsable = "Gouvernement français"
+empreinte = "2c0e73c722eed11215a492d31836e3ea8c855182a11204f2a58e95401bf5bd1d"
+limites = [
+    "Le PIB et les administrations comptées ont été révisés depuis : une partie de l'écart vient des révisions.",
+    "La pandémie de 2020 a creusé la dette de tous les pays : elle explique une grande part de l'écart, que rien ici ne mesure.",
+]
+
+[[promesses]]
+code = "dette"
+nom = "Dette publique"
+unite = "% du PIB"
+portee = "niveau"
+echeance = 2022-12-31
+depart = 96.4
+cible = 89.2
+serie = "dette"
+source = "Programme de stabilité d'avril 2018, tableau repris par le rapport du Sénat n° 438 (2017-2018)"
+lien = "https://www.senat.fr/fileadmin/Fichiers/Images/commission/finances/Programme_stabilite/Rapport_438_provisoire_prog_stab_16h.pdf"
+
+[[promesses]]
+code = "solde"
+nom = "Solde public"
+unite = "% du PIB"
+portee = "niveau"
+echeance = 2022-12-31
+depart = -2.3
+cible = 0.3
+serie = "solde"
+source = "Programme de stabilité d'avril 2018, tableau repris par le rapport du Sénat n° 438 (2017-2018)"
+lien = "https://www.senat.fr/fileadmin/Fichiers/Images/commission/finances/Programme_stabilite/Rapport_438_provisoire_prog_stab_16h.pdf"

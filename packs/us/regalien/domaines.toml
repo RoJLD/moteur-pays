@@ -1,0 +1,13 @@
+# Only who is in charge: the federal budget is not described by programme in this pack.
+[domaines.defense]
+competences = ["defense"]
+
+[domaines.securite]
+competences = ["securite_interieure"]
+
+[domaines.justice]
+competences = ["justice"]
+note = "Le département de la Justice dirige aussi le FBI et les prisons fédérales."
+
+[domaines.diplomatie]
+competences = ["diplomatie"]

@@ -1,0 +1,16 @@
+# Members of the government, and those who come to influence them. Read in the compendium of texts published by the Haute
+# Autorité in October 2024 and in its guides; a bill to change them was before the Senate in 2026 (pjl26-163). No rule was found
+# on publishing ministers' diaries, so none is set: the two sides are only compared one way.
+nom = "Transparence du Gouvernement"
+source = "France, loi n° 2013-907 du 11 octobre 2013, articles 4 (déclarations), 5 (publication), 18-2 à 18-3 (représentants d'intérêts) et 23 (après les fonctions) ; décret n° 2017-867 du 9 mai 2017"
+depot = { mois = 2 }
+modification = { mois = 1 }
+fin_de_fonctions = { mois = 2 }
+interets_passes_mois = 60     # the declaration covers five years; that a past interest still counts that long is our choice
+apres_fonctions_mois = 36
+masquer = ["tiers", "adresse"]
+seuil_actions = 10            # the other test, more than half of one's time, is not modelled
+seuil_mois = 12
+inscription = { mois = 2 }
+bilan_mois = 12               # taken as the calendar year, when it is the organisation's own financial year
+bilan = { mois = 3 }

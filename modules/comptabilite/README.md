@@ -1,6 +1,6 @@
 # comptabilite
 
-The budget and the books of a small institution: an association, a municipality, any group with its own rules. No screen yet.
+The budget and the books of a small institution: an association, a municipality, any group with its own rules. Its screens are in `app/`.
 
 ```
 python lancer.py comptes                          # the examples, all invented
@@ -48,7 +48,8 @@ cents and a year from April to March. The code knows no account number and no th
 | `affectation`, `dedies` | where a surplus goes first; money tied to a project |
 | `flux` | how accounts read as flows between sectors |
 
-`Comptes(..., autorise=...)` asks who may do what before each entry. It takes a function, to be tied to `modules/droits`.
+`Comptes(..., autorise=...)` asks who may do what before each entry. It takes a function. `app/` checks the rights of
+`modules/droits` that bear the same names before calling.
 
 ## How far to trust it
 

@@ -1,0 +1,5 @@
+nom = "Élection au bureau d'une association"
+source = "Exemple, à adapter aux statuts"
+methode = "election"
+tours = ["absolue", "relative"]
+departage = ["ordre"]  # the statutes say which order: seniority, age

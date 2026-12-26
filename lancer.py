@@ -20,11 +20,15 @@ python lancer.py equilibre       # which branches grow or shrink once prices hav
 python lancer.py territoires     # which departments win or lose (see modules/territoires/commande.py)
 python lancer.py menages         # who gains and who loses, by income and family (see modules/menages/commande.py)
 python lancer.py reforme         # one file for a reform: cost, winners and losers, activity, debt (see reformes/README.md)
+python lancer.py association     # an invented association over a year (see modules/association/README.md)
 python lancer.py organisations   # who belongs, pays and decides in the UN, IMF, EU, NATO, WTO (see modules/organisations/commande.py)
 python lancer.py traites         # who promised what, and who keeps it (see modules/traites/commande.py)
 python lancer.py comptes         # budget and books of a small institution (see modules/comptabilite/README.md)
 python lancer.py plans                       # every recovery plan under every school of thought
 python lancer.py plans choc-de-taux          # the same in another world of hypotheses/mondes/
+python lancer.py evaluation      # what a reform promised and what was observed (see modules/evaluation/commande.py)
+python lancer.py transparence    # interests, meetings and lobbying, on invented people (see modules/transparence/commande.py)
+python lancer.py regalien        # justice, police, rescue, defence, diplomacy, asylum (see modules/regalien/commande.py)
 python lancer.py modeles                     # the same shocks as the official models
 python lancer.py atlas
 
@@ -161,6 +165,10 @@ def main() -> int:
         from modules.regles.cas_types import lancer_cas_types
 
         return lancer_cas_types(options)
+    if demande == "association":
+        from modules.association.exemple import lancer_association
+
+        return lancer_association(options)
     if demande == "comptes":
         from modules.comptabilite.commande import lancer_comptes
 
@@ -225,6 +233,18 @@ def main() -> int:
         from modules.regles.commande import lancer_regles
 
         return lancer_regles(options)
+    if demande == "evaluation":
+        from modules.evaluation.commande import lancer_evaluation
+
+        return lancer_evaluation(options)
+    if demande == "transparence":
+        from modules.transparence.commande import lancer_transparence
+
+        return lancer_transparence(options)
+    if demande == "regalien":
+        from modules.regalien.commande import lancer_regalien
+
+        return lancer_regalien(options)
     if demande == "plans" and len(options) <= 1:
         return afficher_plans(*(options or ["calme"]))
     if demande == "modeles" and not options:
