@@ -1,0 +1,61 @@
+# Invented criteria. Each one is true or false, so that anyone can be told why their return was read again.
+[entites.entreprise]
+nom = "Entreprise"
+
+[donnees.ventes]
+nom = "Ventes déclarées de l'année"
+entite = "entreprise"
+defaut = 0
+
+[donnees.achats]
+nom = "Achats déclarés de l'année"
+entite = "entreprise"
+defaut = 0
+
+[donnees.encaissements]
+nom = "Sommes reçues selon des tiers"
+entite = "entreprise"
+defaut = 0
+
+[donnees.marge_du_metier]
+nom = "Marge habituelle du métier, en part des ventes"
+entite = "entreprise"
+defaut = 0
+
+[donnees.mois_en_credit]
+nom = "Mois terminés par un crédit de TVA"
+entite = "entreprise"
+defaut = 0
+
+[donnees.declarations_en_retard]
+nom = "Déclarations en retard dans l'année"
+entite = "entreprise"
+defaut = 0
+
+[regles.encaisse_plus]
+nom = "A reçu nettement plus que ses ventes déclarées"
+entite = "entreprise"
+[[regles.encaisse_plus.versions]]
+formule = "encaissements > 1.1 * 1.2 * ventes"
+source = "Exemple inventé"
+
+[regles.credits_repetes]
+nom = "Demande un crédit de TVA presque chaque mois"
+entite = "entreprise"
+[[regles.credits_repetes.versions]]
+formule = "mois_en_credit >= 9"
+source = "Exemple inventé"
+
+[regles.marge_faible]
+nom = "Marge moitié moindre que celle de son métier"
+entite = "entreprise"
+[[regles.marge_faible.versions]]
+formule = "ventes - achats < 0.5 * marge_du_metier * ventes"
+source = "Exemple inventé"
+
+[regles.retards]
+nom = "Au moins trois déclarations en retard"
+entite = "entreprise"
+[[regles.retards.versions]]
+formule = "declarations_en_retard >= 3"
+source = "Exemple inventé"

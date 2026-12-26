@@ -172,6 +172,11 @@ They take one month's income as unchanged, so the amount is an order of magnitud
 `comptabilite/` keeps the budget and the books of a small institution, from the vote to the closing, and turns them into flows of
 the shared ledger: see its README.
 
+## Taxes and customs
+
+`fiscalite/` holds the tax account of a person or a firm, from the return to the appeal, the customs duties of an import, and the choice
+of what to check: see its README.
+
 ## Several countries at once
 
 `monde/` is the world layer: it holds what belongs to no country, and links copies of the same country engine. Each country

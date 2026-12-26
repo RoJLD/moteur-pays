@@ -1,0 +1,35 @@
+nom = "Impôt sur le revenu"
+source = "France, code général des impôts, art. 170, 175, 1658 et 1730. Date de la déclaration papier de 2026 : calendrier d'impots.gouv.fr ; en ligne, du 21 mai au 4 juin selon le département. Paiement : BOI-REC-PART-10-40 ; la retenue à la source est comptée comme un paiement d'avance"
+procedure = "fr"
+payeur = "S1M"
+receveur = "etat"
+operation = "D51M"
+periode = "annee"
+etabli = "avis"
+declaration = { mois = 5, jour = 19 }
+delai_avis = { jours = 45 }
+pas_avant = { mois = 9, jour = 15 }
+majoration_paiement = 0.10
+interets = { mois = 7 }
+loi = "declaration"
+assiette = "revenu_imposable"
+tolerance = "1/20"
+champs = [
+    { code = "couple", nom = "Couple marié ou pacsé", type = "oui_non" },
+    { code = "autres_revenus", nom = "Autres revenus nets de l'année", type = "nombre", obligatoire = false, minimum = 0 },
+    { code = "personnes", nom = "Personnes du foyer", type = "liste", champs = [
+        { code = "naissance", nom = "Date de naissance", type = "date" },
+        { code = "enfant", nom = "Enfant à charge", type = "oui_non" },
+        { code = "salaire", nom = "Salaire brut du mois", type = "nombre", obligatoire = false, minimum = 0 },
+        { code = "retraite", nom = "Retraite du mois", type = "nombre", obligatoire = false, minimum = 0 },
+    ] },
+]
+
+[calcul]
+regles = ["packs/fr/regles/commun.toml", "packs/fr/regles/cotisations.toml", "packs/fr/regles/impot.toml"]
+lu_le = 2026-12-26
+resultat = "impot_sur_le_revenu"
+donnees = { couple = "couple", autres_revenus = "autres_revenus" }
+membres = "personnes"
+donnees_membres = { age = "naissance", enfant = "enfant", salaire_brut = "salaire", pension = "retraite" }
+a_verifier = ["Réductions et crédits d'impôt : non comptés", "Revenus du capital : non comptés"]

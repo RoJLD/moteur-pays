@@ -1,0 +1,17 @@
+# An invented parcel: a T-shirt and a piece of costume jewellery bought on a site outside the European Union.
+nom = "Un colis inventé"
+regles = "regles/douane/fr.toml"
+
+[importation]
+jour = 2026-12-01
+genre = "vente à distance"
+transport_avant = 5
+
+[[importation.marchandises]]
+position = "610910"
+origine = "Chine"
+valeur = 20
+[[importation.marchandises]]
+position = "711790"
+origine = "Chine"
+valeur = 15

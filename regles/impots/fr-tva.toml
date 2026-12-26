@@ -1,0 +1,32 @@
+nom = "TVA, déclaration mensuelle"
+source = "France, code général des impôts, art. 278 à 281, 287 et 1731. Taux et remboursements : notice 3310-NOT-CA3 de 2026 ; date limite entre le 15 et le 24 selon l'entreprise, le 24 est retenu ici ; calcul des intérêts : BOI-CF-INF-10-10-20"
+procedure = "fr"
+payeur = "S11"
+receveur = "etat"  # a share then goes to social security and local authorities
+operation = "D211"
+periode = "mois"
+etabli = "spontane"
+declaration = { mois = 1, jour = 24 }
+paiement = { mois = 1, jour = 24 }
+majoration_paiement = 0.05
+par_exercice = true
+credit = "credit_tva"
+credit_min = { courant = 760, annuel = 150 }
+mise_en_demeure = false
+remise = false
+champs = [
+    { code = "ventes_20", nom = "Ventes taxées à 20 %, hors taxe", type = "nombre", obligatoire = false, minimum = 0 },
+    { code = "ventes_10", nom = "Ventes taxées à 10 %, hors taxe", type = "nombre", obligatoire = false, minimum = 0 },
+    { code = "ventes_5", nom = "Ventes taxées à 5,5 %, hors taxe", type = "nombre", obligatoire = false, minimum = 0 },
+    { code = "ventes_2", nom = "Ventes taxées à 2,1 %, hors taxe", type = "nombre", obligatoire = false, minimum = 0 },
+    { code = "importations", nom = "Importations taxées à 20 %, droits de douane compris", type = "nombre", obligatoire = false, minimum = 0 },
+    { code = "tva_payee", nom = "TVA payée sur les achats et déductible, importations comprises", type = "nombre", obligatoire = false, minimum = 0 },
+    { code = "credit_reporte", nom = "Crédit du mois précédent, s'il n'a pas été remboursé", type = "nombre", obligatoire = false, minimum = 0 },
+]
+
+[calcul]
+regles = ["packs/fr/regles/tva.toml"]
+lu_le = 2026-12-27
+resultat = "tva_due"
+donnees = { ventes_20 = "ventes_20", ventes_10 = "ventes_10", ventes_5 = "ventes_5", ventes_2 = "ventes_2", importations = "importations", tva_payee = "tva_payee", credit_reporte = "credit_reporte" }
+a_verifier = ["Le taux de chaque produit", "Le droit de déduire : dépense utile à l'activité taxée, facture en règle"]
