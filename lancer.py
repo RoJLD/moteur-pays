@@ -13,6 +13,8 @@ python lancer.py circuit         # what a measure does once everyone has reacted
 python lancer.py dsge            # the same measures when everyone looks ahead (see modules/dsge/commande.py)
 python lancer.py generations     # pensions, care and debt until 2070, and who pays (see modules/generations/commande.py)
 python lancer.py faillites       # which shock makes firms fail, and how far it travels (see modules/faillites/commande.py)
+python lancer.py equilibre       # which branches grow or shrink once prices have moved (see modules/equilibre/commande.py)
+python lancer.py territoires     # which departments win or lose (see modules/territoires/commande.py)
 python lancer.py menages         # who gains and who loses, by income and family (see modules/menages/commande.py)
 python lancer.py reforme         # one file for a reform: cost, winners and losers, activity, debt (see reformes/README.md)
 python lancer.py comptes         # budget and books of a small institution (see modules/comptabilite/README.md)
@@ -158,6 +160,14 @@ def main() -> int:
         from modules.dsge.commande import lancer_dsge
 
         return lancer_dsge(options)
+    if demande == "territoires":
+        from modules.territoires.commande import lancer_territoires
+
+        return lancer_territoires(options)
+    if demande == "equilibre":
+        from modules.equilibre.commande import lancer_equilibre
+
+        return lancer_equilibre(options)
     if demande == "faillites":
         from modules.faillites.commande import lancer_faillites
 

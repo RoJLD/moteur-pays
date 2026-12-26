@@ -1,0 +1,38 @@
+{
+  "revenus": {
+    "titre": "Niveau de vie par décile et composition du revenu disponible, par département, 2023",
+    "source": "Insee-DGFiP-Cnaf-Cnav-CCMSA, Filosofi 2023",
+    "url": "https://www.insee.fr/fr/statistiques/8984752",
+    "licence": "Licence Ouverte 2.0",
+    "extrait_le": "2026-12-26",
+    "observations": 96,
+    "sha256": "b8f599a9b39689ac485bf2d450fd188cd8b0f23ef1522218ad7cfee794d5a8dd"
+  },
+  "logements": {
+    "titre": "Résidences principales, personnes, voitures, chauffage au gaz et au fioul, communes additionnées par département et arrondies, 2022",
+    "source": "Insee, recensement de la population 2022, base communale Logement",
+    "url": "https://www.insee.fr/fr/statistiques/8581474",
+    "licence": "Licence Ouverte 2.0",
+    "extrait_le": "2026-12-26",
+    "observations": 96,
+    "sha256": "f8a17d42316517d08d608096ab0842c024ad2adc37bbe853f33d3812cf416a7c"
+  },
+  "emplois": {
+    "titre": "Emploi salarié au lieu de travail, fin d'année, par département et branche",
+    "source": "Insee, estimations d'emploi localisées, novembre 2025",
+    "url": "https://www.insee.fr/fr/statistiques/8671961",
+    "licence": "Licence Ouverte 2.0",
+    "extrait_le": "2026-12-26",
+    "observations": 384,
+    "sha256": "cb95a308df542574908bf21d1c04ca67d6b60340f6da6923cd2f588870a01e60"
+  },
+  "comptes_regionaux": {
+    "titre": "Comptes des ménages par région, 2020, en millions d'euros",
+    "source": "Insee, comptes régionaux des ménages, base 2014",
+    "url": "https://www.insee.fr/fr/statistiques/5404038",
+    "licence": "Licence Ouverte 2.0",
+    "extrait_le": "2026-12-26",
+    "observations": 13,
+    "sha256": "fe7649665a176d466f2e56ae6e84855ccd88c6c48d05d8f37574a3fb0f658642"
+  }
+}
