@@ -1,0 +1,22 @@
+{
+  "commerce": {
+    "titre": "Exportations et importations brutes de biens et services, par partenaire, en millions de dollars",
+    "source": "OCDE, Échanges en valeur ajoutée (TiVA), édition 2026, jeu DF_MAINLV",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/EXGR+IMGR.DEU+FRA+ITA+JPN+KOR+USA._T.DEU+FRA+ITA+JPN+KOR+USA+W..A?startPeriod=2015&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 840,
+    "sha256": "0e21a35ed04718ff2a2787336cc6b3cb660eab59731bf413a8a7097d8e667118"
+  },
+  "echanges": {
+    "titre": "PIB, exportations et importations en valeur, annuel, en millions de monnaie nationale",
+    "source": "OCDE, jeu DF_TABLE1",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE1,2.0/A.DEU+FRA+ITA+JPN+KOR+USA+EA20...B1GQ+P6+P7....XDC.V..T0102?startPeriod=2015&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 231,
+    "sha256": "ffcce90c1d95088e9e344b137be106f53dd194a0d58876c24b4cec6185abfdc5"
+  }
+}

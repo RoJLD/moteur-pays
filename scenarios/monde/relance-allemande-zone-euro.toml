@@ -1,0 +1,11 @@
+nom = "Relance allemande, avec le taux commun de la zone euro"
+hypothese = "Quand le taux commun suit l'activité de la zone, la relance allemande alourdit la dette française de 2035 au lieu de l'alléger : la hausse du taux coûte plus que le commerce ne rapporte."
+ecrite_le = 2026-12-26
+pays = ["fr", "de", "it", "us", "jp", "kr"]
+annee_commerce = 2023
+canaux = ["commerce", "taux"]  # the default is trade alone
+unions = ["zone_euro"]
+
+[choc.de.solde_an]  # points of GDP added to the primary balance; negative when the country spends more
+2027 = -1.0
+2028 = -1.0

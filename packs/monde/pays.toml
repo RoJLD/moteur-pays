@@ -1,0 +1,26 @@
+# The countries the world layer knows: the pack's folder, then ISO 3166 and ISO 4217 codes. A pack's own currency symbol
+# is for display only: ¥ is the yen and the yuan. Adding a country is a line here, then `python -m packs.monde.extraire`.
+
+[fr]
+iso = "FRA"
+monnaie = "EUR"
+
+[de]
+iso = "DEU"
+monnaie = "EUR"
+
+[it]
+iso = "ITA"
+monnaie = "EUR"
+
+[us]
+iso = "USA"
+monnaie = "USD"
+
+[jp]
+iso = "JPN"
+monnaie = "JPY"
+
+[kr]
+iso = "KOR"
+monnaie = "KRW"
