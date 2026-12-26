@@ -42,6 +42,7 @@ python lancer.py dsge                             # the same measures when house
 python lancer.py generations                      # pensions, care and debt until 2070, and which generation pays
 python lancer.py faillites                        # which shock makes firms fail, and how far it travels (France)
 python lancer.py equilibre carbone=100            # which branches grow or shrink once prices have moved
+python lancer.py territoires carbone=100 rendu    # which French departments win or lose, in money and jobs
 python -m pytest                                  # tests (pytest needed, nothing else)
 ```
 
