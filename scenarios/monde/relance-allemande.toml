@@ -1,0 +1,20 @@
+nom = "Relance allemande"
+hypothese = "Une dépense publique allemande de 1 point de PIB pendant deux ans relève le PIB français de moins de 0,1 % en moyenne sur ces deux ans : le commerce seul transmet peu."
+ecrite_le = 2026-12-26
+pays = ["fr", "de", "it"]
+annee_commerce = 2023
+
+[choc.de.solde_an]  # points of GDP added to the primary balance; negative when the country spends more
+2027 = -1.0
+2028 = -1.0
+
+# The outside estimate, chosen before the first run. It measures the rest of the euro area, not France alone, and its
+# model has prices and interest rates, which this trial has not.
+[reference]
+pays = "fr"
+annees = [2027, 2028]
+bas = 0.0  # % of GDP, average over the years: a trade link cannot lower the partner's activity here
+haut = 0.25  # German public investment with interest rates held for two years, the paper's largest case
+repere = 0.1  # "below 0.1 on average" when interest rates react
+source = "BCE, Occasional Paper 240, 2020, modèle EAGLE, section 5 : dépense de 1 % du PIB pendant deux ans dans un pays, effet moyen sur le PIB du reste de la zone euro"
+url = "https://www.ecb.europa.eu/pub/pdf/scpops/ecb.op240~730f9f7f8b.en.pdf"

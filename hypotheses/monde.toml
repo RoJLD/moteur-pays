@@ -1,0 +1,8 @@
+# How strongly one country's activity reaches the others through trade. Each value can be replaced in a scenario file.
+
+[elasticite_importations]
+nom = "Hausse des importations, en %, quand le PIB monte de 1 %"
+valeur = 1.0
+bas = 1.0
+haut = 2.0
+source = "Valeur et fourchette choisies pour l'essai, sans étude lue : à 1, la part des importations dans le PIB ne bouge pas"
