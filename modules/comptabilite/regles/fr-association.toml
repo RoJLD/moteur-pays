@@ -1,0 +1,135 @@
+nom = "Comptes d'une association"
+source = "France, règlements ANC 2014-03 et 2018-06, recueil au 1er janvier 2026 : https://www.anc.gouv.fr/files/anc/files/1_Normes_fran%C3%A7aises/Plans%20comptables/2026/Recueil-non-lucratif-2026.pdf"
+# An extract of the chart, wording shortened. The balance of the budget is a matter for the statutes: nothing is imposed here.
+flux = "modules/comptabilite/flux/fr-association.toml"
+tresorerie = ["51", "53"]
+resultat = { excedent = "120", deficit = "129" }
+delai_paiement = { jours = 30 }  # the usual time without an agreement between the parties
+
+[natures]
+1 = "passif"
+2 = "actif"
+3 = "actif"
+4 = "tiers"
+5 = "actif"
+6 = "charge"
+7 = "produit"
+86 = "pied"
+87 = "pied"
+
+[comptes]
+102 = "Fonds propres sans droit de reprise"
+103 = "Fonds propres avec droit de reprise"
+106 = "Réserves"
+1068 = "Réserves pour projet de l'entité"
+110 = "Report à nouveau excédentaire"
+119 = "Report à nouveau déficitaire"
+120 = "Excédent de l'exercice"
+129 = "Déficit de l'exercice"
+13 = "Subventions d'investissement"
+15 = "Provisions"
+16 = "Emprunts"
+194 = "Fonds dédiés sur subventions d'exploitation"
+195 = "Fonds dédiés sur contributions financières d'autres organismes"
+196 = "Fonds dédiés sur ressources liées à la générosité du public"
+20 = "Immobilisations incorporelles"
+21 = "Immobilisations corporelles"
+27 = "Autres immobilisations financières"
+28 = "Amortissements"
+3 = "Stocks"
+401 = "Fournisseurs"
+404 = "Fournisseurs d'immobilisations"
+41 = "Adhérents, usagers et clients"
+421 = "Personnel, rémunérations dues"
+43 = "Sécurité sociale et autres organismes sociaux"
+441 = "Subventions à recevoir"
+447 = "Impôts et taxes à payer"
+467 = "Autres débiteurs ou créditeurs"
+486 = "Charges constatées d'avance"
+487 = "Produits constatés d'avance"
+512 = "Banque"
+517 = "Livret d'épargne"
+53 = "Caisse"
+60 = "Achats"
+61 = "Services extérieurs"
+62 = "Autres services extérieurs"
+63 = "Impôts et taxes"
+64 = "Charges de personnel"
+65 = "Autres charges de gestion courante"
+66 = "Charges financières"
+67 = "Charges exceptionnelles"
+68 = "Amortissements, provisions et reports en fonds dédiés"
+69 = "Impôts sur les bénéfices"
+70 = "Ventes et prestations"
+74 = "Subventions d'exploitation"
+75 = "Autres produits de gestion courante"
+754 = "Ressources liées à la générosité du public"
+755 = "Contributions financières d'autres organismes"
+756 = "Cotisations"
+76 = "Produits financiers"
+77 = "Produits exceptionnels"
+78 = "Reprises et emploi des fonds dédiés"
+860 = "Secours en nature"
+861 = "Mises à disposition gratuite de biens"
+862 = "Prestations"
+864 = "Personnel bénévole"
+870 = "Dons en nature"
+871 = "Prestations en nature"
+875 = "Bénévolat"
+
+[sections]
+fonctionnement = { nom = "Fonctionnement", deficit = true, excedent = "libre" }
+investissement = { nom = "Investissement", deficit = true, excedent = "libre" }
+
+[chapitres]
+60 = { nom = "Achats", section = "fonctionnement", sens = "depense", comptes = ["60"] }
+61 = { nom = "Services extérieurs", section = "fonctionnement", sens = "depense", comptes = ["61"] }
+62 = { nom = "Autres services extérieurs", section = "fonctionnement", sens = "depense", comptes = ["62"] }
+63 = { nom = "Impôts et taxes", section = "fonctionnement", sens = "depense", comptes = ["63"] }
+64 = { nom = "Charges de personnel", section = "fonctionnement", sens = "depense", comptes = ["64"] }
+65 = { nom = "Autres charges de gestion", section = "fonctionnement", sens = "depense", comptes = ["65"] }
+66 = { nom = "Charges financières", section = "fonctionnement", sens = "depense", comptes = ["66"] }
+67 = { nom = "Charges exceptionnelles", section = "fonctionnement", sens = "depense", comptes = ["67"] }
+68 = { nom = "Amortissements, provisions, fonds dédiés", section = "fonctionnement", sens = "depense", comptes = ["68"] }
+69 = { nom = "Impôts sur les bénéfices", section = "fonctionnement", sens = "depense", comptes = ["69"] }
+70 = { nom = "Ventes et prestations", section = "fonctionnement", sens = "recette", comptes = ["70"] }
+74 = { nom = "Subventions", section = "fonctionnement", sens = "recette", comptes = ["74"] }
+75 = { nom = "Cotisations, dons et autres produits", section = "fonctionnement", sens = "recette", comptes = ["75"] }
+76 = { nom = "Produits financiers", section = "fonctionnement", sens = "recette", comptes = ["76"] }
+77 = { nom = "Produits exceptionnels", section = "fonctionnement", sens = "recette", comptes = ["77"] }
+78 = { nom = "Reprises et fonds dédiés", section = "fonctionnement", sens = "recette", comptes = ["78"] }
+2 = { nom = "Équipement", section = "investissement", comptes = ["20", "21", "27"] }
+1 = { nom = "Emprunts et subventions d'équipement", section = "investissement", comptes = ["13", "16"] }
+
+[contreparties.depense]
+6 = "401"
+63 = "447"
+64 = "421"
+645 = "43"
+2 = "404"
+16 = "467"
+
+[contreparties.recette]
+7 = "41"
+74 = "441"
+13 = "441"
+16 = "467"
+2 = "467"
+
+[[dedies]]
+ressources = ["74"]
+mise_de_cote = "6894"
+bilan = "194"
+reprise = "7894"
+
+[[dedies]]
+ressources = ["755"]
+mise_de_cote = "6895"
+bilan = "195"
+reprise = "7895"
+
+[[dedies]]
+ressources = ["754"]
+mise_de_cote = "6896"
+bilan = "196"
+reprise = "7896"

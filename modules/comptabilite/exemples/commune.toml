@@ -1,0 +1,207 @@
+# An invented municipality: a street rebuilt with a subsidy and a loan, and works that go on into the next year.
+titre = "Une petite commune inventée, exercices 2027 et 2028"
+institution = "fr/commune_exemple"
+regles = "fr-commune-m57"
+
+[[operations]]
+geste = "ouvrir"
+debut = 2027-01-01
+fin = 2027-12-31
+auteur = "mairie"
+
+[[operations]]
+geste = "reprendre"
+jour = 2027-01-01
+soldes = { 515 = 90000, 2151 = 400000, 1641 = -120000, 102 = -370000 }
+piece = "Balance 2026"
+auteur = "comptable"
+
+[[operations]]
+geste = "voter"
+annee = 2027
+jour = 2027-03-22
+acte = "DEL-2027-004"
+delegation = "75/1000"
+auteur = "mairie"
+lignes = [
+    ["depense", "60612", 60000],
+    ["depense", "611", 40000],
+    ["depense", "6411", 180000],
+    ["depense", "65748", 8000],
+    ["depense", "66111", 4000],
+    ["depense", "6811", 10000, "042"],
+    ["depense", "023", 38000],
+    ["recette", "7067", 25000],
+    ["recette", "73111", 235000],
+    ["recette", "7411", 80000],
+    ["depense", "1641", 15000],
+    ["depense", "2151", 150000],
+    ["recette", "021", 38000],
+    ["recette", "28", 10000, "040"],
+    ["recette", "10222", 7000],
+    ["recette", "1321", 50000],
+    ["recette", "1641", 60000],
+]
+
+[[operations]]
+nom = "impots"
+geste = "ordonner"
+jour = 2027-04-01
+sens = "recette"
+compte = "73111"
+montant = 236500
+tiers = "etat"
+libelle = "Impôts locaux de l'année"
+piece = "État 1259"
+auteur = "mairie"
+
+[[operations]]
+geste = "regler"
+jour = 2027-04-20
+numero = "impots"
+compte = "515"
+auteur = "comptable"
+
+[[operations]]
+nom = "dotation"
+geste = "ordonner"
+jour = 2027-04-02
+sens = "recette"
+compte = "7411"
+montant = 80000
+tiers = "etat"
+libelle = "Dotation globale de fonctionnement"
+piece = "Notification"
+auteur = "mairie"
+inscrit_le = 2027-04-21
+
+[[operations]]
+geste = "regler"
+jour = 2027-04-30
+numero = "dotation"
+compte = "515"
+auteur = "comptable"
+
+[[operations]]
+nom = "rue"
+geste = "engager"
+jour = 2027-05-10
+sens = "depense"
+compte = "2151"
+montant = 140000
+tiers = "entreprise_voirie"
+objet = "Réfection de la rue des Lilas"
+auteur = "mairie"
+
+[[operations]]
+nom = "aide_rue"
+geste = "engager"
+jour = 2027-05-12
+sens = "recette"
+compte = "1321"
+montant = 50000
+tiers = "etat"
+objet = "Subvention pour la rue des Lilas"
+auteur = "mairie"
+
+[[operations]]
+nom = "travaux1"
+geste = "ordonner"
+jour = 2027-09-15
+sens = "depense"
+compte = "2151"
+montant = 90000
+tiers = "entreprise_voirie"
+libelle = "Rue des Lilas, première situation"
+piece = "Facture V-31"
+engagement = "rue"
+auteur = "mairie"
+
+[[operations]]
+geste = "regler"
+jour = 2027-10-08
+numero = "travaux1"
+compte = "515"
+auteur = "comptable"
+
+[[operations]]
+nom = "salaires"
+geste = "ordonner"
+jour = 2027-12-20
+sens = "depense"
+compte = "6411"
+montant = 176400
+tiers = "agents"
+libelle = "Rémunérations de l'année"
+piece = "États de paie"
+auteur = "mairie"
+
+[[operations]]
+geste = "regler"
+jour = 2027-12-22
+numero = "salaires"
+compte = "515"
+auteur = "comptable"
+
+[[operations]]
+nom = "energie"
+geste = "ordonner"
+jour = 2027-12-22
+sens = "depense"
+compte = "60612"
+montant = 57300
+tiers = "fournisseur_energie"
+libelle = "Électricité et chauffage de l'année"
+piece = "Facture E-5"
+auteur = "mairie"
+
+[[operations]]
+nom = "emprunt"
+geste = "ordonner"
+jour = 2027-12-23
+sens = "depense"
+compte = "1641"
+montant = 15000
+tiers = "banque"
+libelle = "Emprunt, capital de l'année"
+piece = "Échéancier"
+auteur = "mairie"
+
+[[operations]]
+geste = "regler"
+jour = 2027-12-23
+numero = "emprunt"
+compte = "515"
+auteur = "comptable"
+
+[[operations]]
+geste = "ecrire"
+jour = 2027-12-31
+libelle = "Amortissement de l'année"
+piece = "Tableau des amortissements"
+auteur = "mairie"
+lignes = [
+    { compte = "6811", debit = 10000, chapitre = "042" },
+    { compte = "28", credit = 10000, chapitre = "040" },
+]
+
+[[operations]]
+geste = "ouvrir"
+debut = 2028-01-01
+fin = 2028-12-31
+auteur = "mairie"
+
+[[operations]]
+geste = "cloturer"
+annee = 2027
+jour = 2028-02-20
+acte = "DEL-2028-002"
+auteur = "comptable"
+
+[[operations]]
+geste = "affecter"
+annee = 2027
+jour = 2028-02-20
+parts = { 1068 = 72800 }
+acte = "DEL-2028-003"
+auteur = "comptable"
