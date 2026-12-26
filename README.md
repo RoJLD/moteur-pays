@@ -35,6 +35,8 @@ python -m modules.deliberation.exemple            # an invented reform, amended,
 python -m app essai                               # the debate and voting app, with an invented group
 python -m app                                     # the same app for your own group, kept in donnees/groupe.db
 python lancer.py cas-types                        # French taxes and benefits applied to typical households, before and after a reform
+python lancer.py droit                            # what a request for a benefit entitles to, and why (France)
+python -m modules.registres.exemple               # an invented association's registers: a move, a correction, an erasure
 python lancer.py cout                             # what new rules cost, checked against official costings
 python lancer.py dsge                             # the same measures when households and firms look ahead
 python lancer.py generations                      # pensions, care and debt until 2070, and which generation pays
@@ -56,7 +58,7 @@ easy to change; no generator is built.
 | `packs/` | one folder per country: data extracts, calibration, published figures; how to add one is in its README |
 | `modules/` | the models that plug into the base |
 | `hypotheses/` | named sets of assumptions, with sources and ranges |
-| `regles/` | the law of each body: how it votes, meets, publishes and answers requests |
+| `regles/` | the law of each body: how it votes, meets, publishes, answers requests and keeps registers |
 | `parametres/` | settings: how debt is defined, and any country assumption to replace |
 | `plans/` | recovery plans: several measures with their calendar |
 | `reformes/` | reforms: the format of a plan, plus who gets or pays |

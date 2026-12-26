@@ -1,0 +1,75 @@
+nom = "Registres d'une petite institution"
+source = "Exemple, à adapter à l'institution et au droit de son pays"
+
+[registres.personnes]
+nom = "Personnes"
+personnel = true
+conservation = { mois = 36 }
+ressemblance = ["nom", "prenom"]
+champs = [
+    { code = "nom", nom = "Nom d'usage", raison = "S'adresser à la personne" },
+    { code = "prenom", nom = "Prénom", raison = "S'adresser à la personne" },
+    { code = "naissance", nom = "Date de naissance", type = "date", obligatoire = false, raison = "Seulement si un droit dépend de l'âge" },
+    { code = "contact", nom = "Téléphone ou courriel", obligatoire = false, raison = "La prévenir" },
+]
+
+[registres.organisations]
+nom = "Organisations"
+uniques = ["identifiant"]
+ressemblance = ["nom"]
+champs = [
+    { code = "nom", nom = "Nom" },
+    { code = "identifiant", nom = "Identifiant officiel", obligatoire = false },
+    { code = "pays", nom = "Pays, en deux lettres", obligatoire = false, format = "[A-Z]{2}", attendu = "deux capitales, comme FR ou DE" },
+]
+
+[registres.adresses]
+nom = "Adresses"
+ressemblance = ["voie", "code_postal", "localite", "pays"]
+champs = [
+    { code = "voie", nom = "Numéro et voie" },
+    { code = "code_postal", nom = "Code postal", obligatoire = false },
+    { code = "localite", nom = "Localité" },
+    { code = "pays", nom = "Pays, en deux lettres", format = "[A-Z]{2}", attendu = "deux capitales, comme FR ou DE" },
+]
+
+[registres.biens]
+nom = "Biens"
+uniques = ["reference"]
+champs = [
+    { code = "nature", nom = "Nature", type = "choix", choix = ["bâtiment", "terrain", "véhicule", "matériel"] },
+    { code = "designation", nom = "Désignation" },
+    { code = "reference", nom = "Numéro d'inventaire", obligatoire = false },
+    { code = "valeur", nom = "Valeur d'achat", type = "nombre", obligatoire = false },
+    { code = "acquis_le", nom = "Date d'achat", type = "date", obligatoire = false },
+]
+
+[liens.habite]
+nom = "habite"
+de = ["personnes"]
+vers = ["adresses"]
+un_seul = true
+
+[liens.siege]
+nom = "a son siège à"
+de = ["organisations"]
+vers = ["adresses"]
+un_seul = true
+
+[liens.situe]
+nom = "se trouve à"
+de = ["biens"]
+vers = ["adresses"]
+un_seul = true
+
+[liens.appartient]
+nom = "appartient à"
+de = ["biens"]
+vers = ["personnes", "organisations"]
+champs = [{ code = "part", nom = "Part, en %", type = "nombre", obligatoire = false }]
+
+[liens.fait_partie]
+nom = "fait partie de"
+de = ["personnes", "organisations"]
+vers = ["organisations"]
+champs = [{ code = "fonction", nom = "Fonction", obligatoire = false }]
