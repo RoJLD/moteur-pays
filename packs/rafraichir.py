@@ -42,6 +42,8 @@ TACHES = {
     "structure": ("packs.structure",),
     "menages": ("packs.menages",),
     "branches": ("packs.ocde_branches",),
+    "regalien": ("modules.regalien.extraire",),
+    "performance": ("packs.fr.performance",),
 }
 ETATS = {"ok": "passe", "echec": "échoue", "absent": "pas encore jugé", None: "n'existe pas"}
 

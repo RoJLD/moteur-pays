@@ -125,6 +125,18 @@ source = "Code fictif, art. 5"
 - A rule not in force that day gives 0. A figure or a scale not in force that day is an error.
 - `python lancer.py regles tests/regles/cas.toml` explains each result down to the data, then compares with the reform.
 
+`evaluation/` freezes what a reform promised, with a digest that can be annexed to the published act, then gives a verdict once
+the date has come: kept, partly kept, not kept, went the other way, or cannot tell. A level reached is not an effect: the
+effect needs a study, or a comparison with other countries (`comparer`). It also recomputes the marks the French State gives
+to its own targets (`performance`). Promises are in `packs/<country>/evaluations/`, each figure with its address.
+
+`transparence/` keeps declared interests, meetings and lobbying in one register, then checks them against each other: late or
+missing declarations, a meeting only one side published, a decision taken despite an interest. `texte=` prints who
+was met before a text. `exemple.toml` is invented, people and firms included.
+
+`regalien/` covers budgets and organisation only, nothing operational. `domaines.toml` ties each mission to the functions of the
+national accounts, `packs/<country>/regalien/` to a country's programmes and ministries. `cible defense 3.5 2035` prices a target.
+
 `deliberation/` turns a proposal into a decision that can be checked: `textes` (compare, amend, keep arguments on their
 passage), `votes`, `assemblees` (notice, quorum, minutes), `actes` (a register whose past cannot change unnoticed) and `fabrique`
 (does the coded rule say what the adopted text says?). `demarches/` follows a request from its form to the appeal. Both read the

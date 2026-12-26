@@ -99,6 +99,28 @@ One file per benefit: how a granted request is paid. The sources and what they l
 | `personnel`, `conservation` | about people: every field needs a `raison`, and a closed record has a time after which it is erased |
 | `liens.<code>` | `nom`, `de`, `vers`, `champs`; `un_seul` for one at a time |
 
+## evaluation
+
+| Field | What it sets |
+|---|---|
+| `tolerance` | share of the way that may be missing from a promise still said to be kept |
+| `partielle` | share of the way from which it is kept in part |
+| `rendez_vous` | the reports due, each with its `delai` from the day the reform came into force |
+
+## transparence
+
+| Field | What it sets |
+|---|---|
+| `depot`, `modification`, `fin_de_fonctions` | time to declare one's interests, on arrival, after a change, on leaving |
+| `interets_passes_mois`, `apres_fonctions_mois` | how long a past interest counts, and how long a new job must be cleared first |
+| `cadeau_seuil`, `cadeau` | value from which a gift is declared, and the time to do it |
+| `masquer` | fields of an interest never made public |
+| `publication_rencontre`, `inscription_requise` | time to publish a meeting; whether the visitor must be on the register |
+| `seuil_actions`, `seuil_mois`, `inscription` | contacts that make registration compulsory, over how many months, and the time to register |
+| `bilan_mois`, `bilan` | period each report covers, and the time to file it |
+
+A rule we did not find is left out, not assumed: the head of each file says what is missing.
+
 ## droits
 
 `roles` gives each role its `nom` and its `droits`: `lire`, `proposer`, `amender`, `debattre`, `participer`, `voter`, `presider`, `signer`,

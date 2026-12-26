@@ -25,6 +25,9 @@ python lancer.py traites         # who promised what, and who keeps it (see modu
 python lancer.py comptes         # budget and books of a small institution (see modules/comptabilite/README.md)
 python lancer.py plans                       # every recovery plan under every school of thought
 python lancer.py plans choc-de-taux          # the same in another world of hypotheses/mondes/
+python lancer.py evaluation      # what a reform promised and what was observed (see modules/evaluation/commande.py)
+python lancer.py transparence    # interests, meetings and lobbying, on invented people (see modules/transparence/commande.py)
+python lancer.py regalien        # justice, police, rescue, defence, diplomacy, asylum (see modules/regalien/commande.py)
 python lancer.py modeles                     # the same shocks as the official models
 python lancer.py atlas
 
@@ -225,6 +228,18 @@ def main() -> int:
         from modules.regles.commande import lancer_regles
 
         return lancer_regles(options)
+    if demande == "evaluation":
+        from modules.evaluation.commande import lancer_evaluation
+
+        return lancer_evaluation(options)
+    if demande == "transparence":
+        from modules.transparence.commande import lancer_transparence
+
+        return lancer_transparence(options)
+    if demande == "regalien":
+        from modules.regalien.commande import lancer_regalien
+
+        return lancer_regalien(options)
     if demande == "plans" and len(options) <= 1:
         return afficher_plans(*(options or ["calme"]))
     if demande == "modeles" and not options:

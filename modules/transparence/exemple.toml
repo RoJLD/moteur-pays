@@ -1,0 +1,297 @@
+# Everything here is invented: the country, the people, the bodies and the text. One case of each kind.
+nom = "Gouvernement d'un pays imaginaire"
+source = "Exemple inventé, aucune personne ni organisation réelle"
+
+[[organismes]]
+code = "moulins"
+nom = "Fédération des moulins à vent"
+secteur = "énergie"
+
+[[organismes]]
+code = "bougies"
+nom = "Union des fabricants de bougies"
+secteur = "énergie"
+
+[[organismes]]
+code = "lampes"
+nom = "Lampes Aurore"
+secteur = "énergie"
+
+[[organismes]]
+code = "veilleurs"
+nom = "Association des veilleurs de nuit"
+secteur = "travail"
+
+[[organismes]]
+code = "cerfs"
+nom = "Club des cerfs-volants"
+secteur = "loisirs"
+
+[[responsables]]
+code = "a"
+nom = "Personne A"
+fonction = "ministre de l'Éclairage"
+debut = 2030-01-10
+
+[[responsables]]
+code = "b"
+nom = "Personne B"
+fonction = "ministre du Repos"
+debut = 2030-01-10
+
+[[responsables]]
+code = "c"
+nom = "Personne C"
+fonction = "secrétaire d'État aux Lanternes"
+debut = 2030-01-10
+fin = 2031-02-01
+
+[[declarations]]
+responsable = "a"
+jour = 2030-03-01
+
+[[declarations]]
+responsable = "b"
+jour = 2030-04-02          # due on 10 March
+
+[[declarations]]
+responsable = "c"
+jour = 2030-02-15          # and nothing on leaving
+
+[[interets]]
+responsable = "a"
+organisme = "lampes"
+genre = "participation"
+debut = 2025-01-01
+declare_le = 2030-03-01
+montant = 12000
+adresse = "1 rue Inventée"
+
+[[interets]]
+responsable = "b"
+organisme = "moulins"
+genre = "proche"
+debut = 2030-06-01
+detail = "Conseil juridique"
+tiers = "Personne D"       # started in office, never declared
+
+[[interets]]
+responsable = "c"
+organisme = "cerfs"
+genre = "benevolat"
+debut = 2020-01-01
+fin = 2029-01-01
+declare_le = 2030-02-15
+
+[[decisions]]
+code = "eclairage"
+titre = "Projet de loi sur l'éclairage public"
+jour = 2030-12-05
+organismes = ["bougies", "lampes", "veilleurs"]
+secteurs = ["énergie"]
+participants = ["a", "b", "c"]
+
+[[representants]]
+organisme = "bougies"
+inscrit_le = 2030-05-02
+
+[[representants]]
+organisme = "lampes"
+
+[[rencontres]]
+responsable = "a"
+organisme = "bougies"
+jour = 2030-09-10
+objet = "Part des bougies dans l'éclairage des rues"
+texte = "eclairage"
+publiee_le = 2030-09-12
+
+[[rencontres]]
+responsable = "a"
+organisme = "bougies"
+jour = 2030-10-04
+objet = "Seuils de luminosité"
+texte = "eclairage"
+publiee_le = 2030-10-08
+
+[[rencontres]]
+responsable = "c"
+organisme = "lampes"
+jour = 2030-11-20
+objet = "Calendrier du texte"
+texte = "eclairage"
+publiee_le = 2030-11-21
+
+[[reconversions]]
+responsable = "c"
+organisme = "lampes"
+jour = 2031-03-01
+
+# The candle makers reached ten contacts on 16 October, having registered before, and reported them all.
+
+[[actions]]
+organisme = "bougies"
+responsable = "a"
+jour = 2030-01-20
+objet = "Part des bougies dans l'éclairage des rues"
+texte = "eclairage"
+declaree_le = 2031-03-15
+
+[[actions]]
+organisme = "bougies"
+responsable = "b"
+jour = 2030-02-14
+objet = "Part des bougies dans l'éclairage des rues"
+texte = "eclairage"
+declaree_le = 2031-03-15
+
+[[actions]]
+organisme = "bougies"
+responsable = "a"
+jour = 2030-03-11
+objet = "Part des bougies dans l'éclairage des rues"
+texte = "eclairage"
+declaree_le = 2031-03-15
+
+[[actions]]
+organisme = "bougies"
+responsable = "b"
+jour = 2030-04-09
+objet = "Part des bougies dans l'éclairage des rues"
+texte = "eclairage"
+declaree_le = 2031-03-15
+
+[[actions]]
+organisme = "bougies"
+responsable = "a"
+jour = 2030-05-14
+objet = "Part des bougies dans l'éclairage des rues"
+texte = "eclairage"
+declaree_le = 2031-03-15
+
+[[actions]]
+organisme = "bougies"
+responsable = "b"
+jour = 2030-06-18
+objet = "Part des bougies dans l'éclairage des rues"
+texte = "eclairage"
+declaree_le = 2031-03-15
+
+[[actions]]
+organisme = "bougies"
+responsable = "a"
+jour = 2030-07-02
+objet = "Part des bougies dans l'éclairage des rues"
+texte = "eclairage"
+declaree_le = 2031-03-15
+
+[[actions]]
+organisme = "bougies"
+responsable = "a"
+jour = 2030-09-11
+objet = "Part des bougies dans l'éclairage des rues"
+texte = "eclairage"
+declaree_le = 2031-03-15
+
+[[actions]]
+organisme = "bougies"
+responsable = "a"
+jour = 2030-10-01
+objet = "Part des bougies dans l'éclairage des rues"
+texte = "eclairage"
+declaree_le = 2031-03-15
+
+[[actions]]
+organisme = "bougies"
+responsable = "b"
+jour = 2030-10-16
+objet = "Part des bougies dans l'éclairage des rues"
+texte = "eclairage"
+declaree_le = 2031-03-15
+
+[[actions]]
+organisme = "bougies"
+responsable = "a"
+jour = 2030-11-05
+objet = "Part des bougies dans l'éclairage des rues"
+texte = "eclairage"
+declaree_le = 2031-03-15
+
+# Lampes Aurore reached ten on 25 October, never registered, and reported nothing: these lines come from elsewhere.
+
+[[actions]]
+organisme = "lampes"
+responsable = "c"
+jour = 2030-02-05
+objet = "Marché des lampes"
+texte = "eclairage"
+
+[[actions]]
+organisme = "lampes"
+responsable = "c"
+jour = 2030-03-06
+objet = "Marché des lampes"
+texte = "eclairage"
+
+[[actions]]
+organisme = "lampes"
+responsable = "c"
+jour = 2030-04-03
+objet = "Marché des lampes"
+texte = "eclairage"
+
+[[actions]]
+organisme = "lampes"
+responsable = "c"
+jour = 2030-05-07
+objet = "Marché des lampes"
+texte = "eclairage"
+
+[[actions]]
+organisme = "lampes"
+responsable = "c"
+jour = 2030-06-04
+objet = "Marché des lampes"
+texte = "eclairage"
+
+[[actions]]
+organisme = "lampes"
+responsable = "c"
+jour = 2030-07-09
+objet = "Marché des lampes"
+texte = "eclairage"
+
+[[actions]]
+organisme = "lampes"
+responsable = "c"
+jour = 2030-08-27
+objet = "Marché des lampes"
+texte = "eclairage"
+
+[[actions]]
+organisme = "lampes"
+responsable = "c"
+jour = 2030-09-24
+objet = "Marché des lampes"
+texte = "eclairage"
+
+[[actions]]
+organisme = "lampes"
+responsable = "c"
+jour = 2030-10-15
+objet = "Marché des lampes"
+texte = "eclairage"
+
+[[actions]]
+organisme = "lampes"
+responsable = "c"
+jour = 2030-10-25
+objet = "Marché des lampes"
+texte = "eclairage"
+
+[[actions]]
+organisme = "lampes"
+responsable = "c"
+jour = 2030-11-19
+objet = "Marché des lampes"
+texte = "eclairage"

@@ -17,6 +17,9 @@ python lancer.py atlas                            # build the atlas: institution
 python lancer.py ecran                            # build the screens in sorties/: index.html, every country; plans.html, recovery plans; simulateur.html, a reform for France
 python lancer.py pays                             # the same calculations for every country, side by side
 python lancer.py plans                            # recovery plans for France, under seven schools of thought
+python lancer.py evaluation                       # what a reform promised, against what was observed since
+python lancer.py transparence                     # declared interests, meetings and lobbying, cross-checked, on an invented example
+python lancer.py regalien                         # defence, police, rescue, justice, prisons, diplomacy, asylum: who pays, and what a target costs
 python lancer.py modeles                          # the same shocks as Mésange and ThreeME
 python lancer.py controles us                     # add a country code to any of the above (fr, de, it, us, jp, kr, br)
 python lancer.py pays parametres/base-commune.toml  # same, with a settings file: one definition of debt for all
