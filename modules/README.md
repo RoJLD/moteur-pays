@@ -125,4 +125,5 @@ source = "Code fictif, art. 5"
 `deliberation/` turns a proposal into a decision that can be checked: `textes` (compare, amend, keep arguments on their
 passage), `votes`, `assemblees` (notice, quorum, minutes) and `actes` (a register whose past cannot change unnoticed).
 `demarches/` follows a request from its form to the appeal. Both read the law of each body in `regles/`; `reglement.py` holds
-what they share. Not done yet: accounts and proof of who signed or voted, screens, entitlement to what is asked.
+what they share. `droits/` says who may do what, through dated roles. `app/` puts accounts and screens on `deliberation/` and
+`droits/`. Not done yet: screens for `demarches/`, entitlement to what is asked.

@@ -31,6 +31,8 @@ python -m packs.fr.local extraire                 # the same for the accounts of
 python -m packs.fr.local commune <SIRET> <code>   # describe one city as a pack of its own, as for Angers
 python -m packs.fr.annuaire                       # directorates and independent authorities, from the public directory
 python -m modules.deliberation.exemple            # an invented reform, amended, voted and published
+python -m app essai                               # the debate and voting app, with an invented group
+python -m app                                     # the same app for your own group, kept in donnees/groupe.db
 python lancer.py cas-types                        # French taxes and benefits applied to typical households, before and after a reform
 python -m pytest                                  # tests (pytest needed, nothing else)
 ```
@@ -53,7 +55,8 @@ easy to change; no generator is built.
 | `plans/` | recovery plans: several measures with their calendar |
 | `reformes/` | reforms: the format of a plan, plus who gets or pays |
 | `scenarios/` | one parameter file per trial |
-| `ecran/` | the prototype's screens, until an app replaces them |
+| `ecran/` | the prototype's screens |
+| `app/` | the app where a group proposes, debates, votes and publishes; how it protects its members is in its README |
 
 ## What is settled
 
