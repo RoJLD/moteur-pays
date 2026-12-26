@@ -1,0 +1,86 @@
+# An invented plan, to copy. Nobody's law.
+nom = "Plan d'un village inventé"
+source = "Exemple inventé"
+
+[usages]
+habitation = "Habitation"
+commerce = "Commerce"
+entrepot = "Entrepôt"
+agricole = "Bâtiment agricole"
+
+[zones.UA]
+nom = "Zone urbaine"
+source = "Règlement inventé, zone UA"
+urbaine = true
+interdits = ["entrepot", "agricole"]
+contours = [[[[0, 0], [50, 0], [50, 60], [0, 60]]]]
+
+[[zones.UA.regles]]
+mesure = "emprise"
+nom = "Part du terrain bâtie"
+max = 0.4
+unite = "%"
+source = "Règlement inventé, UA 4"
+fin = 2026-07-01
+[[zones.UA.regles]]
+mesure = "emprise"
+nom = "Part du terrain bâtie"
+max = 0.3
+unite = "%"
+source = "Règlement inventé, UA 4, révisé en 2026"
+debut = 2026-07-01
+[[zones.UA.regles]]
+mesure = "hauteur"
+nom = "Hauteur"
+max = 9
+unite = "m"
+source = "Règlement inventé, UA 5"
+[[zones.UA.regles]]
+mesure = "recul_limites"
+nom = "Distance aux voisins"
+min = 3
+unite = "m"
+source = "Règlement inventé, UA 6"
+[[zones.UA.regles]]
+mesure = "recul_voie"
+nom = "Distance à la rue"
+min = 5
+unite = "m"
+source = "Règlement inventé, UA 7"
+[[zones.UA.regles]]
+mesure = "pleine_terre"
+nom = "Part laissée en pleine terre"
+min = 0.3
+unite = "%"
+source = "Règlement inventé, UA 8"
+[[zones.UA.regles]]
+mesure = "places"
+nom = "Places de stationnement"
+min = 2
+par = "logements"
+usages = ["habitation"]
+source = "Règlement inventé, UA 9"
+
+[zones.A]
+nom = "Zone agricole"
+source = "Règlement inventé, zone A"
+interdits = ["habitation", "commerce", "entrepot"]
+contours = [[[[50, 0], [150, 0], [150, 60], [50, 60]]]]
+
+[servitudes.monument]
+nom = "Abords d'un monument"
+source = "Servitude inventée 1"
+protege = true
+accord = "architecte des monuments"
+contours = [[[[-20, -20], [22, -20], [22, 40], [-20, 40]]]]
+
+[servitudes.inondation]
+nom = "Zone inondable"
+source = "Plan de prévention inventé"
+contours = [[[[40, 0], [70, 0], [70, 60], [40, 60]]]]
+[[servitudes.inondation.regles]]
+mesure = "cote_plancher"
+nom = "Hauteur du premier plancher au-dessus du sol"
+min = 1.2
+unite = "m"
+source = "Plan de prévention inventé, article 2"
