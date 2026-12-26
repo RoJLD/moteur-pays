@@ -125,6 +125,16 @@ class EtatAvis:
         if not self.serie(d).reserve:  # a reserved document is not even said to exist
             yield None, f"Un document est versé : {d.titre}", f"/documents/{d.code}"
 
+    def _dire_association_ecrite(self, c, auteur):
+        for cle, texte in (("convoquee", "est convoquée"), ("tenue", "a son procès-verbal")):
+            if quand := c.get(cle):
+                texte = f"L'assemblée générale du {date.fromisoformat(quand):%d/%m/%Y} {texte}"
+                yield set(self.relies), texte, f"/association/assemblees/AG-{quand}"
+
+    def _dire_membre_relie(self, c, auteur):
+        if c["compte"]:
+            yield {c["compte"]}, "Votre compte est relié à votre adhésion", "/association"
+
     def _dire_demande_ecrite(self, c, auteur):
         yield {self.demandes[c["demande"]]}, f"Votre demande {c['demande']} a avancé", f"/demandes/{c['demande']}"
 
@@ -197,6 +207,7 @@ class ActionsAvis:
             *self._attentes_actes(personne, droits),
             *self._attentes_demandes(personne, droits, jour),
             *self._attentes_comptes(personne, droits, jour),
+            *self._attentes_association(personne, jour),
         ]
         if "archiver" in droits:
             n = sum(self.eliminable(d) for d in etat.documents.values())
@@ -277,6 +288,29 @@ class ActionsAvis:
         if "cloturer" in droits:
             for x in echeances(c, jour):
                 yield Tache(x, "/comptes")
+
+    def _attentes_association(self, personne, jour):
+        if self.etat.statuts is None:
+            return
+        if not self.fondee():
+            if "fondation" in self.actes_possibles(personne):
+                yield Tache("Créer l'association : sa fiche et son premier bureau", "/association/fondation")
+            return
+        if (membre := self.membre_de(personne)) is None:
+            return
+        a = self.association(personne)
+        for x in a.appels.values():
+            if x.membre == membre and (reste := x.reste(jour)) > 0:
+                yield Tache(f"Régler votre cotisation : {a.comptes.regles.ecrire_montant(reste)}", "/association", x.echeance)
+        for r in a.reunions.values():
+            if r.pv is None and r.seance >= jour and a.empechement(membre, r.seance) is None:
+                lien = f"/association/assemblees/{r.code}"
+                yield Tache("Venir à l'assemblée générale, ou donner un pouvoir", lien, r.seance)
+        if self.tient_l_association(personne):
+            livre = set(echeances(a.comptes, jour))  # already said to those who keep the books
+            for limite, texte in a.a_faire(jour):
+                if texte not in livre:
+                    yield Tache(texte, "/association", limite)
 
     def _attentes_actes(self, personne, droits):
         for p in self.etat.propositions.values():

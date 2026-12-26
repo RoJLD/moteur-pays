@@ -32,11 +32,14 @@ class ActionsRegistres:
         self._exiger(qui, TENIR)
         return self._charger_registres()
 
+    def _relire_registres(self) -> Registres:
+        return Registres(self.etat.regles_registres, *self.m.registres())
+
     def _charger_registres(self) -> Registres:
         if self.etat.regles_registres is None:
             raise Irregularite("Ce groupe a été créé avant les registres : ses règles ne les prévoient pas")
         if self._registres is None:
-            r = Registres(self.etat.regles_registres, *self.m.registres())
+            r = self._relire_registres()
             if fautes := r.verifier(self.etat.tete_registres):
                 raise Irregularite(f"Les registres ont été modifiés hors de l'app. {fautes[0]}")
             self._registres = r
@@ -45,7 +48,7 @@ class ActionsRegistres:
     def controler_registres(self) -> list[str]:
         if self.etat.regles_registres is None:
             return []
-        return Registres(self.etat.regles_registres, *self.m.registres()).verifier(self.etat.tete_registres)
+        return self._relire_registres().verifier(self.etat.tete_registres)
 
     def ecrire_registre(self, qui: str, action: Callable[[Registres, date, str], str | None]) -> str | None:
         """Do one thing in the registers, and keep it. All of it is kept, or none."""
@@ -53,7 +56,10 @@ class ActionsRegistres:
         rang, connus = len(r.journal), set(r.contenus)
         try:
             with self.m.ecriture():
+                membres = self._membres_actuels(r)
                 suite = action(r, self.m.aujourdhui(), self._par or qui)
+                if membres - self._membres_actuels(r):
+                    raise Irregularite("C'est un membre de l'association : son départ s'enregistre depuis l'association")
                 self.m.garder_registres(r.journal[rang:], r.contenus, connus - set(r.contenus))
                 self._noter(qui, "registre.ecrit", rang=len(r.journal), empreinte=r.tete)
         except BaseException:

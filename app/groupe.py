@@ -12,6 +12,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import date
 
+from app.association import ActionsAssociation, EtatAssociation
 from app.avis import ActionsAvis, EtatAvis
 from app.chiffrage import Fiche, changements, chiffrer
 from app.comptes import ActionsComptes, EtatComptes, lire_regles_comptables
@@ -22,7 +23,9 @@ from app.donnees import ActionsDonnees
 from app.magasin import Magasin
 from app.participation import ActionsParticipation, EtatParticipation
 from app.registres import ActionsRegistres, EtatRegistres
+from app.statuts import annexes, lire_copie
 from app.versements import ActionsVersements
+from modules.association.statuts import lire_statuts
 from modules.deliberation.actes import PUBLICATION, Acte, Registre, ReglesActes, lire_regles_actes
 from modules.deliberation.assemblees import Assemblee, Convocation, Point, Seance, lire_assemblee
 from modules.deliberation.fabrique import Concordance, coder, confronter
@@ -57,6 +60,7 @@ LECTEURS = {
     "vie_privee": lire_vie_privee,
     "registres": lire_regles_registres,
     "comptabilite": lire_regles_comptables,
+    "association": lire_statuts,
 }
 DOSSIERS = {
     "droits": "regles/droits",
@@ -68,7 +72,9 @@ DOSSIERS = {
     "vie_privee": "regles/vie_privee",
     "registres": "regles/registres",
     "comptabilite": "modules/comptabilite/regles",
+    "association": "regles/associations",
 }
+FACULTATIFS = {"association"}  # what only some groups are
 
 
 def choix_de_regles() -> dict[str, dict[str, str]]:
@@ -160,7 +166,7 @@ class Vive:
         return next((c for c in self.points if c not in self.resultats and c not in self.tombes), None)
 
 
-class Etat(EtatAvis, EtatComptes, EtatDemandes, EtatRegistres, EtatDocuments, EtatParticipation):
+class Etat(EtatAssociation, EtatAvis, EtatComptes, EtatDemandes, EtatRegistres, EtatDocuments, EtatParticipation):
     """Everything the events say, up to the last one read."""
 
     def __init__(self):
@@ -188,12 +194,16 @@ class Etat(EtatAvis, EtatComptes, EtatDemandes, EtatRegistres, EtatDocuments, Et
 
     def _groupe_cree(self, c, auteur, jour) -> None:
         # The rules are copied into the event: changing a file later does not change what the group agreed on.
-        lues = {g: LECTEURS[g](Fiche(f"{g}.toml", texte)) for g, texte in c["regles"].items()}
+        lues = {g: LECTEURS[g](Fiche(f"{g}.toml", texte)) for g, texte in c["regles"].items() if g not in FACULTATIFS}
         self.nom, self.institution, self.organe = c["nom"], c["institution"], c["organe"]
         self.assemblee, self.vote, self.actes, self.droits = (lues[g] for g in ("assemblee", "vote", "actes", "droits"))
         self.participation, self.conservation = lues.get("participation"), lues.get("conservation")
         self.vie_privee, self.regles_registres = lues.get("vie_privee"), lues.get("registres")
         self.regles_comptables = lues.get("comptabilite")
+        if texte := c["regles"].get("association"):
+            copies = {k: Fiche(f"{k}.toml", t) for k, t in c["annexes"].items()}
+            fiche = Fiche("association.toml", texte)
+            self.statuts = lire_copie(fiche, copies, self.regles_registres, self.regles_comptables)
         self.mandats, self.registre = Mandats(self.droits), Registre(self.actes, self.institution)
 
     def _mandat_donne(self, c, auteur, jour) -> None:
@@ -382,6 +392,7 @@ def _chiffrage_final(p: Proposition) -> dict | None:
 
 
 class Groupe(
+    ActionsAssociation,
     ActionsAvis,
     ActionsComptes,
     ActionsCourrier,
@@ -431,7 +442,12 @@ class Groupe(
 
     def controler(self) -> list[str]:
         """What shows that something was altered outside the app: the chain, then what is kept apart from it."""
-        return self.m.verifier() or [*self.controler_registres(), *self.controler_comptes(), *self.controler_demandes()]
+        return self.m.verifier() or [
+            *self.controler_registres(),
+            *self.controler_comptes(),
+            *self.controler_association(),
+            *self.controler_demandes(),
+        ]
 
     def _exiger(self, personne: str, droit: str) -> None:
         self.etat.mandats.exiger(personne, droit, self.m.aujourdhui())
@@ -450,13 +466,20 @@ class Groupe(
             raise Irregularite("Ce groupe existe déjà")
         if not 2 <= len(nom) <= 80:
             raise Irregularite("Donnez au groupe un nom de 2 à 80 caractères")
-        permis = choix_de_regles()
-        if set(regles) != set(permis) or any(regles[g] not in permis[g] for g in permis):
+        permis, regles = choix_de_regles(), {g: x for g, x in regles.items() if x or g not in FACULTATIFS}
+        if set(permis) - set(regles) - FACULTATIFS or any(regles[g] not in permis.get(g, ()) for g in regles):
             raise Irregularite("Choisissez une règle dans chaque liste")
         textes = {g: (RACINE / DOSSIERS[g] / f"{regles[g]}.toml").read_text(encoding="utf-8") for g in regles}
+        plus = {}
+        if x := regles.get("association"):
+            for genre, voulu in (("registres", lire_statuts(x).registres), ("comptabilite", lire_statuts(x).comptabilite)):
+                if regles[genre] != voulu:
+                    raise Irregularite(f"Ces statuts vont avec un autre choix : « {permis[genre][voulu]} »")
+            plus = {"annexes": annexes(x)}
         with self.m.ecriture():
             institution = f"groupe/{secrets.token_hex(4)}"
-            self._noter(fondateur, "groupe.cree", nom=nom, institution=institution, organe="Assemblée du groupe", regles=textes)
+            cree = {"nom": nom, "institution": institution, "organe": "Assemblée du groupe", "regles": textes}
+            self._noter(fondateur, "groupe.cree", **cree, **plus)
             for role in self._etat.droits.fondateur:
                 self._donner(fondateur, fondateur, role, self.m.aujourdhui(), None)
 
