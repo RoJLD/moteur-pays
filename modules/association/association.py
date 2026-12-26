@@ -22,7 +22,7 @@ from modules.deliberation.assemblees import Convocation, Point, Seance, verifier
 from modules.deliberation.textes import empreinte
 from modules.deliberation.votes import ADOPTE
 from modules.droits.mandats import Mandat
-from modules.registres.registres import lire_registres
+from modules.registres.registres import ACTIVE, lire_registres
 from modules.reglement import Delai, Irregularite
 
 ORIGINE = "0" * 64
@@ -81,6 +81,11 @@ class Reunion:
     textes: dict[str, str]  # fingerprint of what each item puts to the vote
     apres: date | None = None
     pv: dict | None = None
+
+
+def _le(c: dict, jour: date) -> date:
+    """The day it happened, when it was written down later."""
+    return date.fromisoformat(c["le"]) if "le" in c else jour
 
 
 def d_un_bloc(methode):
@@ -176,6 +181,14 @@ class Association:
             raise ValueError(f"unknown act: {geste}")
         return any(geste in self.statuts.fonctions[m.role].gestes for m in self.bureau(jour) if m.personne == personne)
 
+    @staticmethod
+    def _inscription(jour: date, inscrit_le: date | None) -> tuple[date, dict]:
+        """The day it is written down, and the day it happened when that is another one."""
+        inscrit_le = inscrit_le or jour
+        if inscrit_le < jour:
+            raise Irregularite("Une opération ne s'inscrit pas avant d'avoir eu lieu")
+        return inscrit_le, {} if inscrit_le == jour else {"le": jour}
+
     def _exiger(self, personne: str, geste: str, jour: date) -> None:
         """Only inside `d_un_bloc`. The right to the act covers the entries that the act itself makes in the books."""
         if not self.peut(personne, geste, jour):
@@ -229,17 +242,31 @@ class Association:
 
     @d_un_bloc
     def fonder(
-        self, jour: date, valeurs: dict, bureau: Mapping[str, Sequence[tuple[dict, str]]], debut: date, fin: date
-    ) -> dict[str, list[str]]:
-        """Start: its own record, the first officers as (record, fee), the first year of accounts. Returns the members' codes."""
+        self, jour: date, valeurs: dict | str, bureau: Mapping[str, Sequence[tuple[dict | str, str]]], debut: date | None = None,
+        fin: date | None = None,
+    ) -> dict[str, list[str]]:  # fmt: skip
+        """Start: its own record, the first officers as (record, fee), the first year of accounts. Returns the members' codes.
+
+        A record already in the registers is given by its code. Without `debut` and `fin`, the years already open are kept.
+        """
         if self.vie:
             raise Irregularite("Cette association existe déjà")
+        if (debut is None) != (fin is None):
+            raise Irregularite("Un exercice a un début et une fin")
+        if debut is None and not any(x.clos is None for x in self.comptes.exercices.values()):
+            raise Irregularite("Aucun exercice ouvert : indiquer les dates du premier")
         if inconnues := set(bureau) - set(self.statuts.fonctions):
             raise Irregularite(f"Fonctions que les statuts ne prévoient pas : {', '.join(sorted(inconnues))}")
         for code, f in self.statuts.fonctions.items():
             if len(bureau.get(code, ())) < f.minimum:
                 raise Irregularite(f"{f.nom} : il faut {f.minimum} personne(s)")
-        organisation = self.registres.inscrire(jour, self.statuts.fiches["organisations"], valeurs, "fondation")
+        registre = self.statuts.fiches["organisations"]
+        if isinstance(valeurs, str):
+            organisation = valeurs
+            if self._genre(valeurs) != registre or self.registres.etat(valeurs, jour) != ACTIVE:
+                raise Irregularite("La fiche de l'association n'est pas celle d'une organisation active")
+        else:
+            organisation = self.registres.inscrire(jour, registre, valeurs, "fondation")
         self._noter(jour, "fondation", "fondation", organisation=organisation)
         codes, tarifs = {}, {}
         for fonction, personnes in bureau.items():
@@ -252,7 +279,8 @@ class Association:
         qui = next((m for f in codes.values() for m in f if self.peut(m, "cloturer", jour)), None)
         if qui is None:
             raise Irregularite("Une fonction pourvue au moins doit pouvoir ouvrir les comptes (geste `cloturer`)")
-        self.comptes.ouvrir(debut, fin, qui, inscrit_le=jour)
+        if debut is not None:
+            self.comptes.ouvrir(debut, fin, qui, inscrit_le=jour)
         for membre, tarif in tarifs.items():
             self._appeler(jour, membre, tarif, self.statuts.periode.contenant(jour), None, qui)
         return codes
@@ -464,37 +492,46 @@ class Association:
         return self.appels[code]
 
     @d_un_bloc
-    def encaisser(self, jour: date, appel: str, compte: str, piece: str, auteur: str, montant=None) -> None:
+    def encaisser(self, jour: date, appel: str, compte: str, piece: str, auteur: str, montant=None, inscrit_le: date | None = None
+    ) -> None:  # fmt: skip
         """A member pays, in full or in part, into an account of cash or bank."""
-        self._exiger(auteur, "encaisser", jour)
+        ecrit, le = self._inscription(jour, inscrit_le)
+        self._exiger(auteur, "encaisser", ecrit)
         a, r = self._appel(appel), self.comptes.regles
         m = a.reste() if montant is None else r.lire_montant(montant)
         if not 0 < m <= a.reste():
             raise Irregularite(f"Il reste {r.ecrire_montant(a.reste())} à régler. Le surplus s'inscrit comme un don")
         if a.piece:
-            entree = self.comptes.regler(jour, a.piece, compte, auteur, montant=self._exact(m), piece=piece)
+            entree = self.comptes.regler(jour, a.piece, compte, auteur, montant=self._exact(m), piece=piece, inscrit_le=ecrit)
         else:
-            entree = self._recevoir(jour, "cotisations", m, "Cotisation", piece, compte, auteur)
-        self._noter(jour, "versement", auteur, appel=appel, membre=a.membre, montant=m, piece=entree)
+            entree = self._recevoir(jour, "cotisations", m, "Cotisation", piece, compte, auteur, ecrit)
+        self._noter(ecrit, "versement", auteur, appel=appel, membre=a.membre, montant=m, piece=entree, **le)
 
-    def _recevoir(self, jour: date, quoi: str, m: int, libelle: str, piece: str, compte: str, auteur: str, projet=None) -> str:
+    def _recevoir(
+        self, jour: date, quoi: str, m: int, libelle: str, piece: str, compte: str, auteur: str, inscrit_le: date, projet=None
+    ) -> str:  # fmt: skip
         code = self.statuts.comptes[quoi]
-        return self.comptes.comptant(jour, RECETTE, code, self._exact(m), libelle, piece, compte, auteur, projet=projet)
+        return self.comptes.comptant(
+            jour, RECETTE, code, self._exact(m), libelle, piece, compte, auteur, projet=projet, inscrit_le=inscrit_le
+        )
 
     def _a_versement(self, c: dict, jour: date) -> None:
+        jour = _le(c, jour)
         self.appels[c["appel"]].versements.append((jour, c["montant"]))
         self.dons.append(Don(jour, c["membre"], c["montant"], c["piece"], c["appel"]))
 
     @d_un_bloc
-    def rejeter(self, jour: date, piece: str, motif: str, auteur: str) -> None:
+    def rejeter(self, jour: date, piece: str, motif: str, auteur: str, inscrit_le: date | None = None) -> None:
         """Undo a payment or a gift that failed, such as a cheque returned by the bank. The fee is due again."""
-        self._exiger(auteur, "encaisser", jour)
+        ecrit, le = self._inscription(jour, inscrit_le)
+        self._exiger(auteur, "encaisser", ecrit)
         if not any(d.piece == piece for d in self.dons):
             raise Irregularite(f"Aucun versement ne porte la référence {piece}")
-        self.comptes.contrepasser(jour, piece, motif, auteur)
-        self._noter(jour, "rejet", auteur, piece=piece)
+        self.comptes.contrepasser(jour, piece, motif, auteur, inscrit_le=ecrit)
+        self._noter(ecrit, "rejet", auteur, piece=piece, **le)
 
     def _a_rejet(self, c: dict, jour: date) -> None:
+        jour = _le(c, jour)
         don = next(d for d in self.dons if d.piece == c["piece"])
         self.dons.remove(don)
         if don.appel:
@@ -514,19 +551,21 @@ class Association:
 
     @d_un_bloc
     def donner(
-        self, jour: date, montant, compte: str, piece: str, auteur: str, donateur: str | None = None, projet: str | None = None
-    ) -> None:
+        self, jour: date, montant, compte: str, piece: str, auteur: str, donateur: str | None = None, projet: str | None = None,
+        inscrit_le: date | None = None,
+    ) -> None:  # fmt: skip
         """A gift of money. `donateur` is the code of a record, a member or not; without it, no receipt is possible."""
-        self._exiger(auteur, "encaisser", jour)
+        ecrit, le = self._inscription(jour, inscrit_le)
+        self._exiger(auteur, "encaisser", ecrit)
         if donateur is not None:
             self.registres.etat(donateur, jour)
         if (m := self.comptes.regles.lire_montant(montant)) <= 0:
             raise Irregularite("Un montant est positif")
-        entree = self._recevoir(jour, "dons", m, "Don", piece, compte, auteur, projet)
-        self._noter(jour, "don", auteur, donateur=donateur, montant=m, piece=entree)
+        entree = self._recevoir(jour, "dons", m, "Don", piece, compte, auteur, ecrit, projet)
+        self._noter(ecrit, "don", auteur, donateur=donateur, montant=m, piece=entree, **le)
 
     def _a_don(self, c: dict, jour: date) -> None:
-        self.dons.append(Don(jour, c["donateur"], c["montant"], c["piece"]))
+        self.dons.append(Don(_le(c, jour), c["donateur"], c["montant"], c["piece"]))
 
     @d_un_bloc
     def etablir_recu(self, jour: date, donateur: str, annee: int, auteur: str) -> dict:
