@@ -1,0 +1,40 @@
+nom = "Demande de chèque énergie"
+source = "France, code de l'énergie, article L. 124-1. Le chèque part seul dans la plupart des cas ; cette demande sert aux foyers oubliés, jusqu'au 31 décembre. Délai et silence : règle générale, code des relations entre le public et l'administration, article L. 231-4"
+delai = { mois = 2 }
+silence = "rejet"
+incomplet = "suspend"
+pieces = [
+    { code = "identite", nom = "Pièce d'identité" },
+    { code = "impot", nom = "Avis d'impôt" },
+    { code = "contrat", nom = "Attestation de contrat d'électricité de moins de trois mois" },
+]
+champs = [
+    { code = "revenu", nom = "Revenu fiscal de référence", type = "nombre", minimum = 0, raison = "Le montant en dépend" },
+    { code = "personnes", nom = "Personnes du foyer fiscal", type = "nombre", minimum = 1, raison = "Le montant en dépend" },
+    { code = "contrat", nom = "Le contrat d'électricité est-il au nom d'une personne du foyer ?", type = "oui_non", raison = "Condition de la demande" },
+]
+
+[[recours]]
+code = "gracieux"
+nom = "Réclamation"
+delai = { mois = 2, franc = true, report = true }
+reponse = { mois = 2 }
+proroge = ["contentieux"]
+
+[[recours]]
+code = "contentieux"
+nom = "Recours devant le tribunal administratif"
+delai = { mois = 2, franc = true, report = true }
+
+[droit]
+regles = ["packs/fr/metiers/cheque_energie.toml"]
+lu_le = 2026-12-26
+resultat = "cheque_energie"
+unite = "€ pour l'année"
+donnees = { revenu_reference = "revenu", personnes = "personnes", contrat = "contrat" }
+conditions = ["contrat_au_nom"]
+a_verifier = [
+    "Enfant en garde alternée : il compte pour moitié, pas ici",
+    "Logement occupé comme résidence principale",
+    "Chèque déjà reçu pour la même année",
+]

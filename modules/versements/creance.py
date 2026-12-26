@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from datetime import date
 
 from modules.reglement import Delai, Irregularite, lire_delai
+from modules.versements.flux import Mouvement, totaliser
 from socle.grand_livre import Ecriture
 
 CENTIME = 0.005
@@ -108,14 +109,9 @@ class Creance:
 
 
 def recettes(creances: list[Creance]) -> list[Ecriture]:
-    """What was really paid, by year and object, in millions. Nobody can be found in it, only totals."""
-    totaux: dict[tuple, float] = {}
-    for c in creances:
-        r = c.regles
-        for jour, montant in c.mouvements():
-            cle = (jour.year, r.debiteur, r.crediteur, r.operation, c.objet, r.programme)
-            totaux[cle] = totaux.get(cle, 0.0) + montant
-    return [
-        Ecriture(annee, de, vers, operation, round(total, 2) / 1e6, detail=objet, programme=programme)
-        for (annee, de, vers, operation, objet, programme), total in sorted(totaux.items(), key=lambda x: str(x[0]))
-    ]
+    """What was really paid, as entries of the ledger."""
+    return totaliser(
+        Mouvement(jour, c.regles.debiteur, c.regles.crediteur, c.regles.operation, montant, c.objet, c.regles.programme)
+        for c in creances
+        for jour, montant in c.mouvements()
+    )

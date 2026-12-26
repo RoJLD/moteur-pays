@@ -1,0 +1,48 @@
+nom = "Demande d'aides de la PAC à la surface"
+source = "France, campagne 2026 : règlement (UE) 2021/2115, code rural, article D. 614-41 (dépôt et retard). Aucun délai de réponse trouvé : sept mois est un choix, du dépôt au solde, et le silence n'y décide rien"
+delai = { mois = 7 }
+silence = "aucun"
+incomplet = "suspend"
+etapes = ["contrôle des surfaces"]
+pieces = [
+    { code = "parcelles", nom = "Dessin des parcelles" },
+    { code = "bio", nom = "Certificat d'agriculture biologique", obligatoire = false },
+]
+champs = [
+    { code = "actif", nom = "Êtes-vous agriculteur actif ?", type = "oui_non", raison = "Condition de toutes ces aides" },
+    { code = "hectares", nom = "Hectares admissibles", type = "nombre", minimum = 0, raison = "Les aides se comptent à l'hectare" },
+    { code = "droits", nom = "Droits à paiement détenus", type = "nombre", minimum = 0, raison = "L'aide de base ne dépasse pas ces droits" },
+    { code = "valeur_droit", nom = "Valeur moyenne d'un droit, en euros", type = "nombre", minimum = 0, raison = "Elle figure dans votre dossier" },
+    { code = "associes", nom = "Associés, pour un Gaec", type = "nombre", minimum = 1, obligatoire = false, raison = "Chacun compte pour le paiement redistributif" },
+    { code = "ecoregime", nom = "Niveau d'écorégime, de 0 à 3", type = "nombre", minimum = 0, obligatoire = false, raison = "0 aucun, 1 base, 2 supérieur, 3 biologique" },
+    { code = "haies", nom = "Demandez-vous le bonus haies ?", type = "oui_non", obligatoire = false, raison = "20 € par hectare" },
+    { code = "jeune", nom = "Jeune agriculteur ?", type = "oui_non", obligatoire = false, raison = "Un forfait s'ajoute" },
+]
+
+[[recours]]
+code = "gracieux"
+nom = "Recours gracieux, devant le préfet"
+delai = { mois = 2, franc = true, report = true }
+reponse = { mois = 2 }
+proroge = ["contentieux"]
+
+[[recours]]
+code = "contentieux"
+nom = "Recours devant le tribunal administratif"
+delai = { mois = 2, franc = true, report = true }
+
+[droit]
+regles = ["packs/fr/metiers/pac.toml"]
+lu_le = 2026-12-26
+resultat = "aides_surface"
+unite = "€ par an"
+donnees = { hectares = "hectares", droits = "droits", valeur_droit = "valeur_droit", associes = "associes", niveau_ecoregime = "ecoregime", haies = "haies", jeune = "jeune", actif = "actif" }
+conditions = ["agriculteur_actif"]
+coherence = ["ecoregime_connu"]
+a_verifier = [
+    "Agriculteur actif : assurance contre les accidents du travail, et pas de retraite touchée après 67 ans",
+    "Règles d'environnement et de droit du travail à respecter, sous peine de réduction",
+    "Pratiques ou certificat que demande le niveau d'écorégime",
+    "Jeune agriculteur : âge, formation, cinq ans au plus",
+    "Montant minimal en dessous duquel rien n'est versé",
+]

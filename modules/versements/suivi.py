@@ -17,12 +17,12 @@ from modules.demarches.dossier import ACCORDE, Dossier
 from modules.demarches.droit import Droit, examiner
 from modules.registres.champs import erreurs
 from modules.reglement import Delai, Irregularite, construire, lire_delai, lire_fiche
+from modules.versements.flux import MENAGES, Mouvement, totaliser
 from socle.grand_livre import Ecriture
 
 DEMANDE, SUIVANT, DATE = "mois de la demande", "mois suivant", "date demandée"
 JOURS_PAR_MOIS = 30
 CENTIME = 0.005
-MENAGES = "S1M"
 
 
 def ajouter(mois: date, n: int) -> date:
@@ -289,17 +289,9 @@ class Suivi:
 
 
 def flux(suivis: list[Suivi]) -> list[Ecriture]:
-    """All these payments as entries of the ledger, in millions, so that they can be set beside the payer's budget.
-
-    Nobody can be found in them, only totals by year, payer and benefit; with very few people a total may still tell.
-    """
-    totaux: dict[tuple, float] = {}
-    for s in suivis:
-        r = s.regles
-        for jour, montant in s.mouvements():
-            cle = (jour.year, r.payeur, r.operation, r.nom, r.programme)
-            totaux[cle] = totaux.get(cle, 0.0) + montant
-    return [
-        Ecriture(annee, payeur, MENAGES, operation, round(total, 2) / 1e6, detail=nom, programme=programme)
-        for (annee, payeur, operation, nom, programme), total in sorted(totaux.items(), key=lambda x: str(x[0]))
-    ]
+    """All these payments as entries of the ledger, so that they can be set beside the payer's budget."""
+    return totaliser(
+        Mouvement(jour, s.regles.payeur, MENAGES, s.regles.operation, montant, s.regles.nom, s.regles.programme)
+        for s in suivis
+        for jour, montant in s.mouvements()
+    )

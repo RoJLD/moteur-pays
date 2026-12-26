@@ -123,6 +123,15 @@ One file per benefit: how a granted request is paid. The sources and what they l
 `creance` says who is owed (`crediteur`), by whom (`debiteur`), the `operation`, the time to pay and to contest, and whether
 contesting stops the time to pay.
 
+## agriculture and energie
+
+| File | What it sets |
+|---|---|
+| `agriculture/fr-pac-2026` | a campaign: `ouverture`, `limite`, `cloture`, `retard_par_jour`, `feries`, `versements` (each with its `part` of what is due, earlier ones included), who pays whom |
+| `energie/fr-cheque` | `bascule` and `fin`: when a voucher runs out |
+| `energie/fr-tarif-reglemente` | `grilles` with their day: yearly and kWh price by power, `accise`, `tva` |
+| `energie/fr-impaye` | `attente`, `premier`, `second` (time left by each letter), winter truce, what is allowed during it |
+
 ## evaluation
 
 | Field | What it sets |
