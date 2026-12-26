@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:  # donnees.yml starts the tests of the pull requests it opens
 
 permissions:
   contents: read

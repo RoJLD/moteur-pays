@@ -38,6 +38,24 @@ What to know before using them:
 - **Public contracts are left out.** Awards give a ceiling over several years, often repeated by each buyer in a group. They
   add up to 415 bn EUR for 2025, one buyer alone to 101, so they are not payments.
 
+## Keeping the data up to date
+
+`python -m packs.rafraichir` asks every source again, copies the new outlook of the OECD and the IMF into
+`calibrage.toml` and `publies.toml` (`calibrage.py`), and writes in `sorties/rafraichissement.md` what changed: the data,
+the projected debts, the checks. An extract whose figures did not move keeps its file and its date. Tolerances never move.
+
+`.github/workflows/donnees.yml` does it on the 1st and the 15th of each month and opens a pull request when a figure
+moved. Three things to know:
+
+- It needs "Allow GitHub Actions to create and approve pull requests", in Settings, Actions, General. Without it, the
+  branch is pushed and the run fails with the link to open the pull request by hand.
+- A test that fails on such a pull request often means that a known mismatch moved. Explain it before changing the test.
+- GitHub stops scheduled runs after 60 days without activity in a public repository.
+
+What stays by hand: France's projection assumptions, read at the Senate and the Government; every figure retyped from a
+page; the population and deaths of `fr/generations/`; the year a projection starts from, which the report points out when
+newer accounts are published; the years frozen in the queries (budgets, local accounts, branches, US maturities).
+
 ## Adding a euro area country
 
 `pack.py` names the country, its government subsectors and its two producers; the queries are in `bce_series.toml`. Then
