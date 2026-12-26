@@ -1,7 +1,7 @@
 import pytest
 
 from modules.dette_publique.scenarios import charger_pack
-from packs.flux_publics import ECART, PAYS, charger, raccords
+from packs.flux_publics import DECRITS, ECART, charger, raccords
 from socle.comptes import SECTEURS
 from socle.grand_livre import Ecriture, Jeu, par, somme
 from socle.institutions import Acteur, Institutions
@@ -64,7 +64,7 @@ def test_entries_that_cannot_be_right_are_reported():
     assert "n'est pas déclaré" not in " ".join(j.erreurs(connu))
 
 
-@pytest.mark.parametrize("pays", PAYS)
+@pytest.mark.parametrize("pays", DECRITS)
 def test_every_level_of_government_adds_up_to_its_published_total(pays):
     assert charger(pays).erreurs() == []
     niveaux = [x for x in raccords(pays) if x["secteur"] != "S13"]

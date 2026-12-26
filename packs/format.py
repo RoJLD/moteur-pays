@@ -120,7 +120,7 @@ def lire_pack(dossier: Path, *reformes: Path) -> Pack:
         code: Jeu(j["nom"], j["source"], j["etape"], lire_ecritures(dossier / j["fichier"]))
         for code, j in x.get("jeux", {}).items()
     }
-    if dossier.parent == ICI and dossier.name in flux_publics.PAYS:
+    if dossier.parent == ICI and dossier.name in flux_publics.DECRITS:
         jeux["comptes_nationaux"] = flux_publics.charger(dossier.name)
     programmes = fonctions = None
     if "programmes" in x:

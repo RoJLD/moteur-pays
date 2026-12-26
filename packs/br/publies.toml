@@ -1,0 +1,46 @@
+# Figures read on the publishers' own pages, to compare with the extracts and with the model. Bn BRL, or % of GDP.
+
+[[chiffres]]
+objet = "Dette publique 2025"
+mesure = "ratio"
+periode = "2025"
+valeur = 93.3
+source = "FMI, octobre 2026 : https://www.imf.org/external/datamapper/GGXWDG_NGDP"
+
+[[chiffres]]
+objet = "Déficit public 2025"
+mesure = "deficit_ratio"
+periode = "2025"
+valeur = 7.4
+note = "Publié par le Trésor brésilien, qui compte comme le FMI"
+source = "Trésor brésilien : https://www.gov.br/tesouronacional/pt-br/noticias/necessidade-liquida-de-financiamento-do-governo-geral-alcanca-7-4-do-pib-em-2025"
+
+[[chiffres]]
+objet = "Déficit public 2024"
+mesure = "deficit_ratio"
+periode = "2024"
+valeur = 6.3
+source = "Trésor brésilien : https://www.gov.br/tesouronacional/pt-br/noticias/necessidade-liquida-de-financiamento-do-governo-geral-alcanca-7-4-do-pib-em-2025"
+
+[[chiffres]]
+objet = "Intérêts payés en 2023"
+mesure = "interets"
+periode = "2023"
+valeur = 890.4
+source = "Trésor brésilien : https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/51902_1633412/Boletim_EFGG_2024_IV.pdf"
+
+[dette_attendue]
+annee = 2031
+ratio = 105.3
+note = "Le déficit visé est celui du FMI ; la croissance et le taux court sont ceux de l'OCDE"
+source = "FMI, octobre 2026 : https://www.imf.org/external/datamapper/GGXWDG_NGDP"
+
+[choc]
+points = 1.0
+debut = 2026
+annee = 2026
+mesure = "dette"
+valeur = 0.45
+perimetre = { dette = 10000.0 }
+note = "Un point de plus sur le taux de la banque centrale pendant douze mois, d'après elle, sur la dette qu'elle compte : 78,7 % du PIB, sans tous les titres d'État qu'elle détient"
+source = "Banque centrale du Brésil, statistiques budgétaires de janvier 2026 : https://www.bcb.gov.br/content/estatisticas/hist_estatisticasfiscais/202602_Texto_de_estatisticas_fiscais.pdf"

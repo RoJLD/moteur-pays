@@ -1,0 +1,80 @@
+# Members are dated from the birth of the Union, 1 November 1993, not from the Communities before it.
+[echelons.mondial]
+nom = "Mondial"
+rang = 0
+
+[echelons.etat]
+nom = "État membre"
+rang = 1
+
+[natures.organisation]
+nom = "Organisation internationale"
+
+[natures.organe]
+nom = "Organe"
+
+[natures.etat]
+nom = "État ou territoire douanier"
+
+[acteurs.ue]
+nom = "Union européenne"
+nature = "organisation"
+echelon = "mondial"
+debut = 1993-11-01
+source = "Traité sur l'Union européenne"
+
+[acteurs.conseil_europeen]
+nom = "Conseil européen"
+nature = "organe"
+echelon = "mondial"
+debut = 2009-12-01
+source = "Traité sur l'Union européenne, article 15"
+
+[[relations]]
+type = "fait_partie_de"
+de = "conseil_europeen"
+vers = "ue"
+debut = 2009-12-01
+source = "Traité sur l'Union européenne, article 13"
+
+[acteurs.conseil]
+nom = "Conseil de l'Union européenne"
+nature = "organe"
+echelon = "mondial"
+debut = 1993-11-01
+source = "Traité sur l'Union européenne, article 16"
+
+[[relations]]
+type = "fait_partie_de"
+de = "conseil"
+vers = "ue"
+debut = 1993-11-01
+source = "Traité sur l'Union européenne, article 13"
+
+[acteurs.commission]
+nom = "Commission européenne"
+nature = "organe"
+echelon = "mondial"
+debut = 1993-11-01
+source = "Traité sur l'Union européenne, article 17"
+
+[[relations]]
+type = "fait_partie_de"
+de = "commission"
+vers = "ue"
+debut = 1993-11-01
+source = "Traité sur l'Union européenne, article 13"
+
+[acteurs.parlement]
+nom = "Parlement européen"
+nature = "organe"
+echelon = "mondial"
+debut = 1993-11-01
+source = "Traité sur l'Union européenne, article 14"
+
+[[relations]]
+type = "fait_partie_de"
+de = "parlement"
+vers = "ue"
+debut = 1993-11-01
+source = "Traité sur l'Union européenne, article 13"

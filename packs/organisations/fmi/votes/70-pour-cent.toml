@@ -1,0 +1,9 @@
+nom = "70 % du total des voix"
+source = "Statuts du FMI, article V, section 9 a) : https://www.imf.org/external/pubs/ft/aa/index.htm ; au Conseil d'administration, les voix sont groupées par administrateur, ce qui n'est pas repris ici"
+methode = "majorite"
+
+[[conditions]]
+part = "70/100"
+base = "membres"
+strict = false
+poids = "voix"

@@ -1,0 +1,5 @@
+nom = "Consensus des membres"
+source = "Accord de Marrakech instituant l'OMC, article IX, paragraphe 1 : https://www.wto.org/english/docs_e/legal_e/04-wto_e.htm"
+methode = "consensus"
+objection_motivee = false
+repli = "majorite-des-votants.toml"

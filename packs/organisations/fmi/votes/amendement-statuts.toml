@@ -1,0 +1,14 @@
+nom = "Trois cinquièmes des membres ayant 85 % des voix"
+source = "Statuts du FMI, article XXVIII a) : https://www.imf.org/external/pubs/ft/aa/index.htm ; quelques articles demandent l'accord de tous"
+methode = "majorite"
+
+[[conditions]]
+part = "3/5"
+base = "membres"
+strict = false
+
+[[conditions]]
+part = "85/100"
+base = "membres"
+strict = false
+poids = "voix"

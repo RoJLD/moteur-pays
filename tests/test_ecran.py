@@ -1,4 +1,5 @@
 import json
+import re
 import shutil
 import subprocess
 import tomllib
@@ -12,7 +13,7 @@ from modules.dette_publique.scenarios import RACINE, base, charger_pack
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="needs Node.js")
-@pytest.mark.parametrize("pays", ["fr", "de", "it", "us", "kr", "jp"])
+@pytest.mark.parametrize("pays", ["fr", "de", "it", "us", "kr", "jp", "br"])
 @pytest.mark.parametrize("x", [Reglages(), Reglages(2027, 0.02, -0.01, 2028, 0.007, 6, 0.9)])
 def test_the_browser_model_matches_python(pays, x):
     depart, trajectoire = base(pays)
@@ -30,6 +31,17 @@ def test_the_page_is_complete():
     assert "/*DONNEES*/" not in page and "/*MOTEUR*/" not in page
 
 
+@pytest.mark.skipif(not shutil.which("node"), reason="needs Node.js")
+@pytest.mark.parametrize("page", ["gabarit.html", "gabarit_atlas.html", "plans.html", "simulateur.html"])
+def test_the_script_of_a_page_can_be_read(page, tmp_path):
+    """One quote out of place leaves the whole page blank, and nothing else here would notice."""
+    script = tmp_path / "page.js"
+    html = (ICI / page).read_text(encoding="utf-8")
+    script.write_text("\n".join(re.findall(r"<script>(.*?)</script>", html, re.DOTALL)), encoding="utf-8")
+    lu = subprocess.run(["node", "--check", str(script)], capture_output=True, text=True, check=False)
+    assert lu.returncode == 0, lu.stderr[-300:]
+
+
 def test_the_screen_holds_every_country_definition_and_settings_file():
     d = donnees()
     assert set(d["pays"]) == {p.parent.name for p in (RACINE / "packs").glob("*/pack.py")}
@@ -40,7 +52,7 @@ def test_the_screen_holds_every_country_definition_and_settings_file():
     for c in d["comparaisons"]:
         absents = {code for code, pays in d["pays"].items() if pays["nom"] in c["absents"]}
         assert set(c["pays"]) == set(d["pays"]) - absents
-    assert {tuple(c["absents"]) for c in d["comparaisons"]} == {("Corée du Sud",), ("Allemagne", "Italie"), ()}
+    assert {tuple(c["absents"]) for c in d["comparaisons"]} == {("Corée du Sud", "Brésil"), ("Allemagne", "Italie"), ()}
 
 
 def test_the_two_definitions_of_the_french_debt_stay_apart():

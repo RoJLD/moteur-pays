@@ -1,0 +1,8 @@
+membres = "Dates de dépôt des instruments d'adhésion auprès des États-Unis"
+
+[[decisions]]
+code = "toute_decision"
+nom = "Toute décision, dont les budgets communs"
+organe = "conseil_atlantique"
+electeurs = "otan"
+regle = "votes/consensus.toml"

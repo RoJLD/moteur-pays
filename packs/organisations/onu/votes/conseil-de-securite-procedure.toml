@@ -1,0 +1,8 @@
+nom = "Neuf voix sur quinze"
+source = "Charte des Nations unies, article 27 : https://www.icj-cij.org/charter-of-the-united-nations"
+methode = "majorite"
+
+[[conditions]]
+part = "9/15"
+base = "membres"
+strict = false

@@ -1,0 +1,164 @@
+nom = "Accord de Paris sur le climat"
+source = "Accord du 12 décembre 2015, état des ratifications : https://treaties.un.org/doc/Publication/MTDSG/Volume II/Chapter XXVII/XXVII-7-d.en.pdf"
+statut = "traité"
+note = "L'accord oblige à déposer un objectif et à en rendre compte. Il n'oblige pas à l'atteindre. Les États-Unis l'ont quitté deux fois"
+
+[[parties]]
+etat = "fr"
+signature = 2016-04-22
+ratification = 2016-10-05
+debut = 2016-11-04
+
+[[parties]]
+etat = "de"
+signature = 2016-04-22
+ratification = 2016-10-05
+debut = 2016-11-04
+
+[[parties]]
+etat = "it"
+signature = 2016-04-22
+ratification = 2016-11-11
+debut = 2016-12-11
+
+[[parties]]
+etat = "jp"
+signature = 2016-04-22
+ratification = 2016-11-08
+debut = 2016-12-08
+
+[[parties]]
+etat = "kr"
+signature = 2016-04-22
+ratification = 2016-11-03
+debut = 2016-12-03
+
+[[parties]]
+etat = "us"
+signature = 2016-04-22
+ratification = 2016-09-03
+debut = 2016-11-04
+fin = 2020-11-04
+
+[[parties]]
+etat = "us"
+ratification = 2021-01-20
+debut = 2021-02-19
+fin = 2026-01-27
+
+[[engagements]]
+code = "ue_2030"
+nom = "Union européenne : émissions nettes, −55 % en 2030"
+article = "Contribution nationale : https://unfccc.int/sites/default/files/2025-11/DK-2025-11-05%20EU%20NDC.pdf"
+parties = ["fr", "de", "it"]
+commun = "ue"
+mesure = "emissions_nettes"
+reduction = 55
+base_annee = 1990
+echeance = 2030
+nuance = "Objectif commun aux 27 : il ne dit pas ce que chaque pays doit faire seul. L'Union plafonne ce que les forêts peuvent y apporter"
+force = "objectif"
+pris_le = 2020-12-11
+sens = "au_plus"
+
+[[engagements]]
+code = "ue_2035"
+nom = "Union européenne : émissions nettes, −66,25 % au moins en 2035"
+article = "Contribution nationale : https://unfccc.int/sites/default/files/2025-11/DK-2025-11-05%20EU%20NDC.pdf"
+parties = ["fr", "de", "it"]
+commun = "ue"
+mesure = "emissions_nettes"
+reduction = 66.25
+base_annee = 1990
+echeance = 2035
+nuance = "Objectif commun aux 27 : il ne dit pas ce que chaque pays doit faire seul. Bas d'une fourchette qui va jusqu'à 72,5 %"
+force = "objectif"
+pris_le = 2025-11-05
+sens = "au_plus"
+
+[[engagements]]
+code = "jp_2030"
+nom = "Japon : −46 % en 2030"
+article = "Contribution nationale : https://unfccc.int/sites/default/files/2025-02/Japans 2035-2040 NDC.pdf"
+parties = ["jp"]
+mesure = "emissions_nettes"
+base_mesure = "emissions_brutes"
+reduction = 46
+base_annee = 2013
+echeance = 2030
+nuance = "Le Japon part de ses émissions sans les forêts et vise des émissions nettes, ce qui rend la baisse plus facile. Ses années vont d'avril à mars"
+force = "objectif"
+pris_le = 2021-04-22
+sens = "au_plus"
+
+[[engagements]]
+code = "jp_2035"
+nom = "Japon : −60 % en 2035"
+article = "Contribution nationale : https://unfccc.int/sites/default/files/2025-02/Japans 2035-2040 NDC.pdf"
+parties = ["jp"]
+mesure = "emissions_nettes"
+base_mesure = "emissions_brutes"
+reduction = 60
+base_annee = 2013
+echeance = 2035
+nuance = "Même façon de compter que pour 2030"
+force = "objectif"
+pris_le = 2025-02-18
+sens = "au_plus"
+
+[[engagements]]
+code = "kr_2030"
+nom = "Corée du Sud : −40 % en 2030"
+article = "Contribution nationale : https://unfccc.int/sites/default/files/2025-12/The%20Republic%20of%20Koreas%202035%20NDC.pdf"
+parties = ["kr"]
+mesure = "emissions_nettes"
+base_mesure = "emissions_brutes"
+reduction = 40
+base_annee = 2018
+echeance = 2030
+nuance = "Part des émissions sans les forêts et vise des émissions nettes : lecture de notre part. Des réductions achetées à l'étranger peuvent compter, et ne sont pas vues ici"
+force = "objectif"
+pris_le = 2021-12-23
+sens = "au_plus"
+
+[[engagements]]
+code = "kr_2035"
+nom = "Corée du Sud : émissions nettes, −53 % au moins en 2035"
+article = "Contribution nationale : https://unfccc.int/sites/default/files/2025-12/The%20Republic%20of%20Koreas%202035%20NDC.pdf"
+parties = ["kr"]
+mesure = "emissions_nettes"
+reduction = 53
+base_annee = 2018
+echeance = 2035
+nuance = "Bas d'une fourchette qui va jusqu'à 61 %"
+force = "objectif"
+pris_le = 2025-11-11
+sens = "au_plus"
+
+[[engagements]]
+code = "us_2030"
+nom = "États-Unis : émissions nettes, −50 % au moins en 2030"
+article = "Contribution nationale, rappelée dans https://unfccc.int/sites/default/files/2024-12/United States 2035 NDC.pdf"
+parties = ["us"]
+mesure = "emissions_nettes"
+reduction = 50
+base_annee = 2005
+echeance = 2030
+nuance = "Bas d'une fourchette qui va jusqu'à 52 %"
+force = "objectif"
+pris_le = 2021-04-22
+sens = "au_plus"
+
+[[engagements]]
+code = "us_2035"
+nom = "États-Unis : émissions nettes, −61 % au moins en 2035"
+article = "Contribution nationale : https://unfccc.int/sites/default/files/2024-12/United States 2035 NDC.pdf"
+parties = ["us"]
+mesure = "emissions_nettes"
+reduction = 61
+base_annee = 2005
+echeance = 2035
+nuance = "Bas d'une fourchette qui va jusqu'à 66 %"
+force = "objectif"
+pris_le = 2024-12-19
+sens = "au_plus"

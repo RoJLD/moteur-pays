@@ -17,6 +17,9 @@ Spending comes within 0.15 point of GDP of both. A VAT cut costs 0.3 point too m
 contributions 0.4: the engine misses what jobs and prices bring back to the budget, so it is too harsh on tax cuts, and too
 kind to tax rises.
 
+`organisations/` says who can stop a decision in the UN, IMF, EU, NATO or WTO, and counts any vote there, with the counting of
+`deliberation/`. `traites/` holds published series against what a treaty promises; its verdicts are not legal findings.
+
 `branches/` tells who depends on whom among 38 branches: suppliers, customers, imports, and what a demand sets in motion. It is
 Leontief's model: fixed recipes, no shortage, income not spent again.
 
