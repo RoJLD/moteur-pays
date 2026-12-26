@@ -1,0 +1,108 @@
+nom = "Demande d'aide au logement, locataire"
+source = "France, code de la construction et de l'habitation, articles L. 821-1 et suivants (aides), L. 825-2 (recours préalable) ; silence : code des relations entre le public et l'administration, article L. 231-4"
+delai = { mois = 2 }
+silence = "rejet"  # the general rule for a request about money
+incomplet = "suspend"
+pieces = [
+    { code = "identite", nom = "Pièce d'identité ou titre de séjour" },
+    { code = "bail", nom = "Bail ou attestation de loyer" },
+]
+
+[[champs]]
+code = "residence"
+nom = "Vivez-vous en France de façon stable ?"
+type = "oui_non"
+raison = "Condition de résidence"
+
+[[champs]]
+code = "couple"
+nom = "Vivez-vous en couple, marié ou non ?"
+type = "oui_non"
+raison = "Le montant dépend de la taille du foyer"
+
+[[champs]]
+code = "loyer"
+nom = "Loyer du mois sans les charges, en euros"
+type = "nombre"
+minimum = 0
+raison = "L'aide couvre une part du loyer"
+
+[[champs]]
+code = "zone"
+nom = "Zone du logement : 1, 2 ou 3"
+type = "nombre"
+raison = "Le loyer plafond dépend de la zone"
+
+[[champs]]
+code = "conventionne"
+nom = "Le logement est-il conventionné, comme la plupart des HLM ?"
+type = "oui_non"
+raison = "L'aide s'appelle alors APL, et n'a pas de minimum"
+
+[[champs]]
+code = "meuble"
+nom = "Le logement est-il meublé ?"
+type = "oui_non"
+raison = "Hors logement conventionné, deux tiers du loyer comptent"
+
+[[champs]]
+code = "colocation"
+nom = "Est-ce une colocation ?"
+type = "oui_non"
+raison = "Le loyer plafond est réduit d'un quart"
+
+[[champs]]
+code = "revenus"
+nom = "Salaires, chômage et retraites imposables du foyer sur douze mois, en euros"
+type = "nombre"
+minimum = 0
+raison = "L'aide baisse quand les ressources montent"
+
+[[champs]]
+code = "autres_revenus"
+nom = "Autres revenus imposables du foyer sur l'année, en euros"
+type = "nombre"
+minimum = 0
+obligatoire = false
+raison = "Ils comptent sans l'abattement de 10 %"
+
+[[champs]]
+code = "personnes"
+nom = "Personnes du foyer, vous compris"
+type = "liste"
+champs = [
+    { code = "naissance", nom = "Date de naissance", type = "date" },
+    { code = "enfant", nom = "Enfant à charge", type = "oui_non" },
+]
+raison = "La taille du foyer change le calcul"
+
+[[recours]]
+code = "prealable"
+nom = "Recours préalable, devant la commission de recours amiable"
+delai = { mois = 2 }
+reponse = { mois = 2 }
+
+[[recours]]
+code = "contentieux"
+nom = "Recours devant le tribunal administratif"
+delai = { mois = 2, franc = true, report = true }
+apres = "prealable"
+
+[droit]
+regles = ["packs/fr/regles/commun.toml", "packs/fr/regles/cotisations.toml", "packs/fr/regles/impot.toml", "packs/fr/regles/prestations.toml", "packs/fr/regles/logement.toml", "regles/demarches/droits/fr-conditions.toml"]
+lu_le = 2026-12-26
+resultat = "aide_au_logement"
+unite = "€ par mois"
+donnees = { residence_stable = "residence", couple = "couple", en_concubinage = "couple", loyer = "loyer", zone = "zone", conventionne = "conventionne", meuble = "meuble", colocation = "colocation", revenus_a_abattre = "revenus", revenus_sans_abattre = "autres_revenus" }
+membres = "personnes"
+donnees_membres = { age = "naissance", enfant = "enfant" }
+coherence = ["foyer_decrit", "zone_connue"]
+conditions = ["residence"]
+a_verifier = [
+    "Titre de séjour, et depuis juillet 2026 conditions propres aux étudiants étrangers",
+    "Résidence principale décente, assez grande, et qui n'appartient pas à la famille",
+    "Étudiant : la caisse retient des ressources forfaitaires, pas celles déclarées ici",
+    "Patrimoine de plus de 30 000 €, qui augmente les ressources comptées",
+    "HLM : la réduction de loyer de solidarité baisse l'aide, elle n'est pas comptée ici",
+    "Logement en métropole : l'outre-mer a son propre barème",
+]

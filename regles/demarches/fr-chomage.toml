@@ -1,0 +1,118 @@
+nom = "Demande d'allocation chômage"
+source = "France, code du travail, articles L. 5422-1 (conditions) et L. 5422-4 (deux ans pour agir). Aucun délai de réponse trouvé : deux mois est un choix, et le silence n'y décide rien"
+delai = { mois = 2 }
+silence = "aucun"
+incomplet = "suspend"
+pieces = [
+    { code = "identite", nom = "Pièce d'identité ou titre de séjour" },
+    { code = "attestation", nom = "Attestation de l'employeur" },
+]
+
+[[champs]]
+code = "inscription"
+nom = "Date d'inscription à France Travail"
+type = "date"
+raison = "L'allocation ne commence pas avant"
+
+[[champs]]
+code = "naissance"
+nom = "Date de naissance"
+type = "date"
+raison = "La durée dépend de l'âge"
+
+[[champs]]
+code = "fin_contrat"
+nom = "Fin du dernier contrat"
+type = "date"
+raison = "L'âge se compte ce jour-là"
+
+[[champs]]
+code = "motif"
+nom = "Contrat perdu sans l'avoir voulu, ou rupture conventionnelle ?"
+type = "oui_non"
+raison = "Une démission ne donne en général pas droit"
+
+[[champs]]
+code = "rupture_conventionnelle"
+nom = "Est-ce une rupture conventionnelle ?"
+type = "oui_non"
+raison = "La durée est plus courte depuis le 1er septembre 2026"
+
+[[champs]]
+code = "premier_droit"
+nom = "Travailleur saisonnier, ou premier droit au chômage ?"
+type = "oui_non"
+raison = "Il faut alors avoir moins travaillé"
+
+[[champs]]
+code = "heures"
+nom = "Heures travaillées sur les 24 derniers mois, 36 à partir de 55 ans"
+type = "nombre"
+minimum = 0
+raison = "Il faut avoir assez travaillé"
+
+[[champs]]
+code = "jours_periode"
+nom = "Jours entre le début du premier contrat et la fin du dernier"
+type = "nombre"
+minimum = 1
+raison = "Ils servent au salaire de référence et à la durée"
+
+[[champs]]
+code = "jours_contrat"
+nom = "Dont jours couverts par un contrat, week-ends compris"
+type = "nombre"
+minimum = 1
+raison = "Les périodes sans contrat comptent en partie"
+
+[[champs]]
+code = "salaires"
+nom = "Salaires bruts de cette période, primes comprises, en euros"
+type = "nombre"
+minimum = 1
+raison = "L'allocation est une part de ce salaire"
+
+[[champs]]
+code = "temps_travail"
+nom = "Temps de travail, de 0 à 1 (1 pour un temps plein)"
+type = "nombre"
+minimum = 0.01
+obligatoire = false
+raison = "Le minimum est réduit à temps partiel"
+
+[[champs]]
+code = "salaire_repris"
+nom = "Salaire brut du mois, si vous avez repris une activité"
+type = "nombre"
+minimum = 0
+obligatoire = false
+raison = "L'allocation se cumule en partie avec un salaire"
+
+[[recours]]
+code = "reclamation"
+nom = "Réclamation auprès de France Travail"
+delai = { mois = 24 }
+reponse = { mois = 2 }
+
+[[recours]]
+code = "contentieux"
+nom = "Recours devant le tribunal judiciaire"
+delai = { mois = 24 }
+
+[droit]
+regles = ["packs/fr/regles/commun.toml", "packs/fr/regles/chomage.toml"]
+lu_le = 2026-12-26
+resultat = "are_mensuelle"
+unite = "€ nets avant impôt pour un mois entier"
+rang = "mois_de_versement"
+donnees = { salaires_reference = "salaires", jours_periode = "jours_periode", jours_contrat = "jours_contrat", heures_travaillees = "heures", naissance_aaaamm = { champ = "naissance", en = "aaaamm" }, fin_contrat_aaaamm = { champ = "fin_contrat", en = "aaaamm" }, perte_involontaire = "motif", rupture_conventionnelle = "rupture_conventionnelle", saisonnier_ou_premier = "premier_droit", quotite = "temps_travail", salaire_repris = "salaire_repris" }
+coherence = ["periode_coherente", "quotite_coherente"]
+conditions = ["are_involontaire", "are_affiliation", "are_contrat_couvert"]
+a_verifier = [
+    "Inscription à France Travail et recherche d'emploi",
+    "Résidence en France et titre de séjour",
+    "Âge de la retraite à taux plein, où l'allocation s'arrête",
+    "Indemnités de départ et congés payés, qui retardent le premier versement, comme les sept jours d'attente",
+    "Démission reconnue légitime ou pour un projet : elle peut donner droit, ce calcul la refuse",
+    "Dossier d'un intermittent, d'un frontalier ou d'outre-mer : d'autres règles s'appliquent",
+]

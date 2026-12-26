@@ -137,9 +137,11 @@ class Dossier:
         if fautes := erreurs(self.demarche.champs, reponses):
             raise Irregularite(". ".join(fautes))
         self._connues(pieces)
-        if self.demarche.droit:
+        if droit := self.demarche.droit:
+            if droit.au and reponses[droit.au] < jour:
+                raise Irregularite("Le droit ne peut pas commencer avant la demande")
             with suppress(HorsRegles):  # answers that contradict each other are refused now, not later
-                examiner(self.demarche.droit, reponses, jour)
+                examiner(droit, reponses, jour)
         self._noter(jour, "dépôt", reponses=dict(reponses), pieces=sorted(set(pieces)))
         return self.etat(jour)
 
