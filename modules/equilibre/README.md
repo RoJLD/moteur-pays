@@ -34,8 +34,8 @@ models of the same family: they check the machine, not that the economy behaves 
 - What work and machines earn in the whole country falls about twice as much as in the Banque de France's study.
 - With the CAE's choices, emissions fall more than published, 9 % against 6 %, and refining less, 11 % against 29 %.
 
-Those studies let the rest of the world share the country's bad luck (`aversion` in `equilibre_publies.toml`). A reform is read here
-with trade that must balance, which changes the answer: when prices rise here, foreigners pay part of the bill, so households may
+The Banque de France's study lets the rest of the world share the country's bad luck (`aversion` in `equilibre_publies.toml`).
+A reform is read here with trade that must balance, which changes the answer: when prices rise here, foreigners pay part of the bill, so households may
 buy more while GDP falls. How much foreigners pay is uncertain.
 
 - Fuel use falls where the tax makes it dearer, whatever the machine at hand: no technology is described, and power plants cannot change fuel.
