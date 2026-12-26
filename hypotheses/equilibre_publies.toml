@@ -1,0 +1,69 @@
+# Published results that modules/equilibre is held against, with the choices of the study that found them. All were found with models
+# of the same family, on other tables (2014 and 2008): they check the machine, not that the economy behaves this way.
+# Kept when the gap is under a quarter of the published figure, the tolerance already used for `branches`.
+
+[reglages.banque_de_france]
+# Devulder and Lisack do not set apart buying abroad: goods of all countries replace each other as inputs do (0.4) and as households'
+# goods do (0.9). 0.6 stands between, and was chosen before any run. No machines in their model, and workers who change freely.
+energies = 0.9
+achats = 0.4
+fabrication = 0.8
+consommation = 0.9
+importations = 0.6
+exportations = 0.6
+travail = 20.0
+capital = 20.0
+aversion = 2.0  # their households share every risk with the rest of the world, and trade need not balance
+
+[reglages.cae]
+energies = 0.2
+achats = 0.2
+fabrication = 0.5
+machines = 1.0
+consommation = 0.2
+travail = 20.0
+capital = 20.0
+
+[[essais]]
+nom = "Taxe de 10 % sur ce que vend l'agriculture"
+reglages = "banque_de_france"
+source = "Banque de France, document 760, tableau 2"
+choc = { production = { AZ = 0.1 } }
+chiffres = [
+    { nom = "Production agricole", mesure = "production", branche = "AZ", publie = -7.92 },
+    { nom = "Revenus de l'agriculture", mesure = "valeur_ajoutee", branche = "AZ", publie = -6.47 },
+    { nom = "Revenus du travail et des machines", mesure = "revenus", publie = -0.29 },
+]
+
+[[essais]]
+nom = "Taxe de 10 % sur le carburant des ménages"
+reglages = "banque_de_france"
+source = "Banque de France, document 760, tableau 4"
+choc = { consommation = { CD = 0.1 } }
+chiffres = [
+    { nom = "Production du raffinage", mesure = "production", branche = "CD", publie = -3.19 },
+    { nom = "Revenus du raffinage", mesure = "valeur_ajoutee", branche = "CD", publie = -3.31 },
+]
+
+[[essais]]
+nom = "Taxe carbone de 100 € par tonne, en France seule"
+reglages = "banque_de_france"
+source = "Banque de France, document 760, tableaux 5 et 7, partie 5.3"
+choc = { carbone = 100.0 }
+chiffres = [
+    { nom = "Revenus du raffinage", mesure = "valeur_ajoutee", branche = "CD", publie = -20.0 },
+    { nom = "Revenus du travail et des machines", mesure = "revenus", publie = -1.18 },
+    { nom = "Consommation des ménages", mesure = "consommation", publie = -0.56 },
+    { nom = "Exportations", mesure = "exportations", publie = -1.07 },
+    { nom = "Importations", mesure = "importations", publie = -2.28 },
+]
+
+[[essais]]
+nom = "Taxe carbone de 100 $ par tonne, en France seule"
+reglages = "cae"
+source = "CAE, Focus 96, 2023"
+choc = { carbone = 90.0 }
+chiffres = [
+    { nom = "Production du raffinage", mesure = "production", branche = "CD", publie = -29.0 },
+    { nom = "Émissions", mesure = "emissions", publie = -5.9 },
+]
