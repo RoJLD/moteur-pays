@@ -19,6 +19,8 @@ the code. Each `extraits/manifeste.json` gives the source, licence, address, dat
 | Insee (population projections, distributed accounts, employment, wages), Drees, Depp, social security, Haut-commissariat à la stratégie et au plan | `packs/fr/generations/` | Licence Ouverte 2.0 for Insee, Drees and Depp; the others are a few figures quoted with their address. `profils.toml` says what was drawn between published points |
 | Insee (firms by size and sector), Banque de France, ACPR | `packs/fr/entreprises/` | Licence Ouverte 2.0 for Insee; the others are a few figures quoted with their address |
 | OECD (emissions, development aid), IMF (Fiscal Monitor) | `traites/extraits/` | as for the OECD and the IMF above |
+| OECD (development aid, balanced trade in goods by partner and product) | `packs/aide_commerce/extraits/` | CC BY 4.0, as above |
+| Oesterreichische Nationalbank, Insee, CAE, European Commission | `hypotheses/aide_commerce_publies.toml`, `scenarios/commerce/` | a few estimates and tariffs quoted, each with its source |
 | NATO (defence spending), read in its 2025 tables, then on two press pages for 2025 and 2026 | `traites/saisies/` | figures retyped, each with its address |
 | UN, WTO, NATO, Council of the EU, IMF (membership, contributions, populations, votes) | `packs/organisations/` | figures retyped, sources in each `pack.toml` and `decisions.toml`; UN and WTO accession dates read on Wikipedia, IMF votes in an arXiv article |
 | Insee (incomes, housing, jobs by department, regional accounts), SDES | `packs/fr/territoires/` | Licence Ouverte 2.0; two figures of SDES and one of Insee are quoted with their address in `territoires.toml` |

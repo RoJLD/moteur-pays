@@ -1,0 +1,11 @@
+nom = "Ne plus rien échanger avec la Russie"
+hypothese = "Tous les biens échangés avec la Russie en 2021 sont interdits, dans les deux sens. Les ventes perdues touchent surtout les avions, les machines et la chimie, et coûtent moins que l'énergie à remplacer. En fait, l'Union a interdit 56 % de ses ventes et 75 % de ses achats d'avant l'invasion (Commission européenne)."
+pays = "fr"
+partenaires = ["RUS"]
+annee_commerce = 2021
+
+[ventes_interdites]
+tous = 1
+
+[achats_interdits]
+tous = 1

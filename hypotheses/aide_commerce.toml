@@ -1,0 +1,15 @@
+# How trade answers a tariff or a ban in modules/aide_commerce. Same format as circuit.toml.
+
+[ventes]
+nom = "Baisse des achats d'un pays quand ses droits de douane renchérissent nos produits de 1 % (%)"
+valeur = 1.24
+plage = [0.76, 2.25]
+origine = "étude"
+source = "Boehm, Levchenko et Pandalai-Nayar, American Economic Review 2023 : 0,76 au bout d'un an, 1,75 à 2,25 à long terme ; 1,24 à cinq ans, repris par la Banque nationale d'Autriche (bulletin T3/25)"
+
+[fournisseurs]
+nom = "Remplacer un fournisseur étranger par un autre quand son prix monte"
+valeur = 2.0
+plage = [1.5, 5.6]
+origine = "étude"
+source = "Long terme de Boehm et al. 2023 ; en haut, la médiane par produit de Fontagné, Guimbard et Orefice 2022 citée par la Banque nationale d'Autriche"
