@@ -1,0 +1,75 @@
+nom = "Registres d'une association française"
+source = "CNIL, guide de sensibilisation au RGPD pour les associations : supprimer trois ans après la fin de l'adhésion, et ne pas demander le numéro de sécurité sociale. Siren et Siret : code de commerce, article R. 123-221. À faire relire avant usage"
+
+[registres.personnes]
+nom = "Membres et bénévoles"
+personnel = true
+conservation = { mois = 36 }
+ressemblance = ["nom", "prenom"]
+champs = [
+    { code = "nom", nom = "Nom d'usage", raison = "Tenir la liste des membres" },
+    { code = "prenom", nom = "Prénom", raison = "Tenir la liste des membres" },
+    { code = "naissance", nom = "Date de naissance", type = "date", obligatoire = false, raison = "Seulement si un tarif ou une activité dépend de l'âge" },
+    { code = "courriel", nom = "Courriel", obligatoire = false, raison = "Convoquer aux assemblées", format = "[^@\\s]+@[^@\\s]+\\.[^@\\s]+", attendu = "une adresse comme nom@exemple.fr" },
+    { code = "telephone", nom = "Téléphone", obligatoire = false, raison = "Prévenir d'un changement de dernière minute" },
+]
+
+[registres.organisations]
+nom = "Organisations"
+uniques = ["siret", "rna"]
+ressemblance = ["nom"]
+champs = [
+    { code = "nom", nom = "Nom" },
+    { code = "siret", nom = "Siret", obligatoire = false, format = "\\d{14}", attendu = "14 chiffres, sans espace", cle = "luhn", cle_sauf = ["356000000"] }, # La Poste numbers its offices another way
+    { code = "rna", nom = "Numéro d'association (RNA)", obligatoire = false, format = "W[0-9A-Z]{9}", attendu = "W suivi de 9 caractères" },
+]
+
+[registres.adresses]
+nom = "Adresses"
+ressemblance = ["voie", "commune"]
+champs = [
+    { code = "voie", nom = "Numéro et voie" },
+    { code = "code_postal", nom = "Code postal", format = "\\d{5}", attendu = "5 chiffres" },
+    { code = "ville", nom = "Ville" },
+    { code = "commune", nom = "Code Insee de la commune", obligatoire = false, format = "(\\d{2}|2[AB])\\d{3}", attendu = "5 caractères, comme 49007 ou 2A004" },
+]
+
+[registres.biens]
+nom = "Biens"
+uniques = ["reference"]
+champs = [
+    { code = "nature", nom = "Nature", type = "choix", choix = ["local", "véhicule", "matériel"] },
+    { code = "designation", nom = "Désignation" },
+    { code = "reference", nom = "Numéro d'inventaire", obligatoire = false },
+    { code = "valeur", nom = "Valeur d'achat, en euros", type = "nombre", obligatoire = false },
+    { code = "acquis_le", nom = "Date d'achat", type = "date", obligatoire = false },
+]
+
+[liens.adhere]
+nom = "adhère à"
+de = ["personnes", "organisations"]
+vers = ["organisations"]
+champs = [{ code = "fonction", nom = "Fonction au bureau", type = "choix", choix = ["présidence", "trésorerie", "secrétariat"], obligatoire = false }]
+
+[liens.habite]
+nom = "habite"
+de = ["personnes"]
+vers = ["adresses"]
+un_seul = true
+
+[liens.siege]
+nom = "a son siège à"
+de = ["organisations"]
+vers = ["adresses"]
+un_seul = true
+
+[liens.situe]
+nom = "se trouve à"
+de = ["biens"]
+vers = ["adresses"]
+un_seul = true
+
+[liens.appartient]
+nom = "appartient à"
+de = ["biens"]
+vers = ["personnes", "organisations"]

@@ -1,0 +1,17 @@
+# An invented household.
+demarche = "fr-prime-activite"
+jour = 2026-10-05
+
+[reponses]
+residence = true
+couple = false
+logement = true
+
+[[reponses.personnes]]
+naissance = 1990-04-12
+enfant = false
+salaire = 1867.02
+
+[[reponses.personnes]]
+naissance = 2021-02-03
+enfant = true
