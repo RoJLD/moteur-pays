@@ -151,5 +151,15 @@ python lancer.py droit tests/demarches/prime-parent-seul.toml detail  # one requ
 ```
 
 It also lists what it assumed and what only a person can check. It never decides: a person does, and one who departs from the
-calculation must say why. France has two so far, prime d'activité and RSA. They take one month's income as unchanged, so the
-amount is an order of magnitude.
+calculation must say why. France has five so far: prime d'activité, RSA, housing aid, unemployment benefit and the basic pension.
+They take one month's income as unchanged, so the amount is an order of magnitude.
+
+`versements/` follows a granted request to the payment, as `regles/versements/` says: `python -m modules.versements.exemple`.
+
+- Each month is paid once, on its day, then waits for a new declaration when the last one is too old.
+- News learned late corrects the months already paid. The difference is paid on top, or becomes an overpayment.
+- An overpayment can be contested, waived, given back, or held back month by month. The answer and the waiver carry a name and a
+  reason. When the law gives no scale that the form can feed, nothing is held back until an amount is agreed.
+- `flux` adds up what really moved as ledger entries, by year, payer and budget programme.
+- Not here: the bank transfer, fraud and its penalties, half months, yearly increases of a pension, and the comparison with the
+  budget voted, which needs every beneficiary. A correction owed is paid even when an older overpayment remains.
