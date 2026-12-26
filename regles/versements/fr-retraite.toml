@@ -1,0 +1,7 @@
+nom = "Retraite de base"
+source = "France, Assurance retraite : versée le 9 du mois suivant ; trop-perçu : code de la sécurité sociale, article L. 355-3 (deux ans). La retenue est à convenir, et la hausse de chaque 1er janvier n'est pas calculée"
+demarche = "fr-retraite"
+payeur = "branche_vieillesse"
+debut = "date demandée"
+jour = 9
+prescription = { mois = 24 }

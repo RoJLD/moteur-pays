@@ -1,0 +1,85 @@
+nom = "Demande de retraite de base, salarié du privé"
+source = "France, code de la sécurité sociale, articles L. 351-1 (pension), R. 351-34 (silence de quatre mois), R. 142-1 et R. 142-6 (recours amiable), lus dans des sources secondaires"
+delai = { mois = 4 }
+silence = "rejet"
+incomplet = "suspend"
+pieces = [
+    { code = "identite", nom = "Pièce d'identité ou titre de séjour" },
+    { code = "releve", nom = "Relevé de carrière" },
+]
+
+[[champs]]
+code = "depart"
+nom = "Date de départ demandée"
+type = "date"
+raison = "La loi et l'âge comptent ce jour-là"
+
+[[champs]]
+code = "naissance"
+nom = "Date de naissance"
+type = "date"
+raison = "L'âge légal et la durée dépendent de l'année"
+
+[[champs]]
+code = "salaire_moyen"
+nom = "Salaire annuel moyen des meilleures années, lu sur le relevé"
+type = "nombre"
+minimum = 0
+raison = "La retraite est une part de ce salaire"
+
+[[champs]]
+code = "trimestres_regime"
+nom = "Trimestres au régime général"
+type = "nombre"
+minimum = 0
+raison = "Le régime paie selon la durée passée chez lui"
+
+[[champs]]
+code = "trimestres_tous"
+nom = "Trimestres dans tous les régimes"
+type = "nombre"
+minimum = 0
+raison = "Ils décident du taux"
+
+[[champs]]
+code = "trimestres_cotises"
+nom = "Dont trimestres cotisés"
+type = "nombre"
+minimum = 0
+obligatoire = false
+raison = "Le minimum est plus haut à partir de 120"
+
+[[champs]]
+code = "autres_pensions"
+nom = "Autres retraites brutes par mois, complémentaire comprise"
+type = "nombre"
+minimum = 0
+raison = "Le minimum ne s'ajoute pas au-delà d'un total"
+
+[[recours]]
+code = "amiable"
+nom = "Recours devant la commission de recours amiable"
+delai = { mois = 2 }
+reponse = { mois = 2 }
+
+[[recours]]
+code = "contentieux"
+nom = "Recours devant le tribunal judiciaire"
+delai = { mois = 2 }
+apres = "amiable"
+
+[droit]
+regles = ["packs/fr/regles/commun.toml", "packs/fr/regles/retraite.toml"]
+lu_le = 2026-12-26
+resultat = "retraite_de_base"
+unite = "€ bruts par mois"
+au = "depart"
+donnees = { naissance_mois = { champ = "naissance", en = "aaaamm" }, age_en_mois = { champ = "naissance", en = "age_en_mois" }, salaire_annuel_moyen = "salaire_moyen", trimestres_regime = "trimestres_regime", trimestres_tous = "trimestres_tous", trimestres_cotises = "trimestres_cotises", autres_pensions = "autres_pensions" }
+coherence = ["trimestres_coherents"]
+conditions = ["retraite_age"]
+a_verifier = [
+    "Carrière longue, handicap, incapacité ou pénibilité : le départ peut être plus tôt, ce calcul le refuse",
+    "Majoration pour trois enfants ou plus, non comptée ici",
+    "Demande de toutes les retraites, nécessaire pour le minimum contributif",
+    "Retraite complémentaire, versée par l'Agirc-Arrco et non calculée ici",
+]

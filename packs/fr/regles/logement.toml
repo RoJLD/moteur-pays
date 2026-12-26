@@ -1,0 +1,742 @@
+# Housing benefit of a tenant in metropolitan France: APL when the dwelling is under agreement, ALF or ALS otherwise.
+# The formula is the one of the ministry's brochure of April 2024. From October 2024 to September 2025 the amounts were not read,
+# so nothing is calculated then. Not covered: overseas, hostels, owners, lodgers' rooms, the social rent reduction (RLS), wealth.
+
+[donnees.loyer]
+nom = "Loyer du mois, sans les charges"
+entite = "foyer"
+defaut = 0
+
+[donnees.zone]
+nom = "Zone du logement : 1, 2 ou 3"
+entite = "foyer"
+defaut = 3
+
+[donnees.conventionne]
+nom = "Logement conventionné, comme la plupart des HLM"
+entite = "foyer"
+defaut = false
+
+[donnees.meuble]
+nom = "Logement meublé"
+entite = "foyer"
+defaut = false
+
+[donnees.colocation]
+nom = "Colocation"
+entite = "foyer"
+defaut = false
+
+[donnees.revenus_a_abattre]
+nom = "Salaires, chômage et retraites imposables des douze derniers mois"
+entite = "foyer"
+defaut = 0
+
+[donnees.revenus_sans_abattre]
+nom = "Autres revenus imposables de l'année"
+entite = "foyer"
+defaut = 0
+
+[parametres.loyer_seul_1]
+nom = "Loyer plafond, zone 1, une personne"
+unite = "€"
+[[parametres.loyer_seul_1.versions]]
+debut = 2024-01-01
+fin = 2024-10-01
+valeur = 319.30
+source = "arrêté du 27 septembre 2019, art. 7"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+[[parametres.loyer_seul_1.versions]]
+debut = 2025-10-01
+valeur = 333.14
+source = "arrêté du 27 septembre 2019, art. 7"
+lien = "https://legifrance.gouv.fr/loda/id/JORFTEXT000039160329/2026-05-12"
+[[parametres.loyer_seul_1.versions]]
+debut = 2026-10-01
+valeur = 336.97
+source = "arrêté du 27 septembre 2019, art. 7, modifié le 28 septembre 2026, lu dans une source secondaire"
+lien = "https://www.fresc.org/apl-1er-octobre-loyers-plafonds-montants/"
+
+[parametres.loyer_couple_1]
+nom = "Loyer plafond, zone 1, un couple"
+unite = "€"
+[[parametres.loyer_couple_1.versions]]
+debut = 2024-01-01
+fin = 2024-10-01
+valeur = 385.09
+source = "arrêté du 27 septembre 2019, art. 7"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+[[parametres.loyer_couple_1.versions]]
+debut = 2025-10-01
+valeur = 401.78
+source = "arrêté du 27 septembre 2019, art. 7"
+lien = "https://legifrance.gouv.fr/loda/id/JORFTEXT000039160329/2026-05-12"
+[[parametres.loyer_couple_1.versions]]
+debut = 2026-10-01
+valeur = 406.40
+source = "arrêté du 27 septembre 2019, art. 7, modifié le 28 septembre 2026, lu dans une source secondaire"
+lien = "https://www.fresc.org/apl-1er-octobre-loyers-plafonds-montants/"
+
+[parametres.loyer_enfant_1]
+nom = "Loyer plafond, zone 1, un enfant"
+unite = "€"
+[[parametres.loyer_enfant_1.versions]]
+debut = 2024-01-01
+fin = 2024-10-01
+valeur = 435.24
+source = "arrêté du 27 septembre 2019, art. 7"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+[[parametres.loyer_enfant_1.versions]]
+debut = 2025-10-01
+valeur = 454.10
+source = "arrêté du 27 septembre 2019, art. 7"
+lien = "https://legifrance.gouv.fr/loda/id/JORFTEXT000039160329/2026-05-12"
+[[parametres.loyer_enfant_1.versions]]
+debut = 2026-10-01
+valeur = 459.32
+source = "arrêté du 27 septembre 2019, art. 7, modifié le 28 septembre 2026, lu dans une source secondaire"
+lien = "https://www.fresc.org/apl-1er-octobre-loyers-plafonds-montants/"
+
+[parametres.loyer_suivant_1]
+nom = "Loyer plafond, zone 1, par enfant suivant"
+unite = "€"
+[[parametres.loyer_suivant_1.versions]]
+debut = 2024-01-01
+fin = 2024-10-01
+valeur = 63.15
+source = "arrêté du 27 septembre 2019, art. 7"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+[[parametres.loyer_suivant_1.versions]]
+debut = 2025-10-01
+valeur = 65.89
+source = "arrêté du 27 septembre 2019, art. 7"
+lien = "https://legifrance.gouv.fr/loda/id/JORFTEXT000039160329/2026-05-12"
+[[parametres.loyer_suivant_1.versions]]
+debut = 2026-10-01
+valeur = 66.65
+source = "arrêté du 27 septembre 2019, art. 7, modifié le 28 septembre 2026, lu dans une source secondaire"
+lien = "https://www.fresc.org/apl-1er-octobre-loyers-plafonds-montants/"
+
+[parametres.loyer_seul_2]
+nom = "Loyer plafond, zone 2, une personne"
+unite = "€"
+[[parametres.loyer_seul_2.versions]]
+debut = 2024-01-01
+fin = 2024-10-01
+valeur = 278.28
+source = "arrêté du 27 septembre 2019, art. 7"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+[[parametres.loyer_seul_2.versions]]
+debut = 2025-10-01
+valeur = 290.34
+source = "arrêté du 27 septembre 2019, art. 7"
+lien = "https://legifrance.gouv.fr/loda/id/JORFTEXT000039160329/2026-05-12"
+[[parametres.loyer_seul_2.versions]]
+debut = 2026-10-01
+valeur = 293.68
+source = "arrêté du 27 septembre 2019, art. 7, modifié le 28 septembre 2026, lu dans une source secondaire"
+lien = "https://www.fresc.org/apl-1er-octobre-loyers-plafonds-montants/"
+
+[parametres.loyer_couple_2]
+nom = "Loyer plafond, zone 2, un couple"
+unite = "€"
+[[parametres.loyer_couple_2.versions]]
+debut = 2024-01-01
+fin = 2024-10-01
+valeur = 340.62
+source = "arrêté du 27 septembre 2019, art. 7"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+[[parametres.loyer_couple_2.versions]]
+debut = 2025-10-01
+valeur = 355.38
+source = "arrêté du 27 septembre 2019, art. 7"
+lien = "https://legifrance.gouv.fr/loda/id/JORFTEXT000039160329/2026-05-12"
+[[parametres.loyer_couple_2.versions]]
+debut = 2026-10-01
+valeur = 359.47
+source = "arrêté du 27 septembre 2019, art. 7, modifié le 28 septembre 2026, lu dans une source secondaire"
+lien = "https://www.fresc.org/apl-1er-octobre-loyers-plafonds-montants/"
+
+[parametres.loyer_enfant_2]
+nom = "Loyer plafond, zone 2, un enfant"
+unite = "€"
+[[parametres.loyer_enfant_2.versions]]
+debut = 2024-01-01
+fin = 2024-10-01
+valeur = 383.28
+source = "arrêté du 27 septembre 2019, art. 7"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+[[parametres.loyer_enfant_2.versions]]
+debut = 2025-10-01
+valeur = 399.89
+source = "arrêté du 27 septembre 2019, art. 7"
+lien = "https://legifrance.gouv.fr/loda/id/JORFTEXT000039160329/2026-05-12"
+[[parametres.loyer_enfant_2.versions]]
+debut = 2026-10-01
+valeur = 404.49
+source = "arrêté du 27 septembre 2019, art. 7, modifié le 28 septembre 2026, lu dans une source secondaire"
+lien = "https://www.fresc.org/apl-1er-octobre-loyers-plafonds-montants/"
+
+[parametres.loyer_suivant_2]
+nom = "Loyer plafond, zone 2, par enfant suivant"
+unite = "€"
+[[parametres.loyer_suivant_2.versions]]
+debut = 2024-01-01
+fin = 2024-10-01
+valeur = 55.79
+source = "arrêté du 27 septembre 2019, art. 7"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+[[parametres.loyer_suivant_2.versions]]
+debut = 2025-10-01
+valeur = 58.21
+source = "arrêté du 27 septembre 2019, art. 7"
+lien = "https://legifrance.gouv.fr/loda/id/JORFTEXT000039160329/2026-05-12"
+[[parametres.loyer_suivant_2.versions]]
+debut = 2026-10-01
+valeur = 58.88
+source = "arrêté du 27 septembre 2019, art. 7, modifié le 28 septembre 2026, lu dans une source secondaire"
+lien = "https://www.fresc.org/apl-1er-octobre-loyers-plafonds-montants/"
+
+[parametres.loyer_seul_3]
+nom = "Loyer plafond, zone 3, une personne"
+unite = "€"
+[[parametres.loyer_seul_3.versions]]
+debut = 2024-01-01
+fin = 2024-10-01
+valeur = 260.82
+source = "arrêté du 27 septembre 2019, art. 7"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+[[parametres.loyer_seul_3.versions]]
+debut = 2025-10-01
+valeur = 272.12
+source = "arrêté du 27 septembre 2019, art. 7"
+lien = "https://legifrance.gouv.fr/loda/id/JORFTEXT000039160329/2026-05-12"
+[[parametres.loyer_seul_3.versions]]
+debut = 2026-10-01
+valeur = 275.25
+source = "arrêté du 27 septembre 2019, art. 7, modifié le 28 septembre 2026, lu dans une source secondaire"
+lien = "https://www.fresc.org/apl-1er-octobre-loyers-plafonds-montants/"
+
+[parametres.loyer_couple_3]
+nom = "Loyer plafond, zone 3, un couple"
+unite = "€"
+[[parametres.loyer_couple_3.versions]]
+debut = 2024-01-01
+fin = 2024-10-01
+valeur = 316.17
+source = "arrêté du 27 septembre 2019, art. 7"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+[[parametres.loyer_couple_3.versions]]
+debut = 2025-10-01
+valeur = 329.88
+source = "arrêté du 27 septembre 2019, art. 7"
+lien = "https://legifrance.gouv.fr/loda/id/JORFTEXT000039160329/2026-05-12"
+[[parametres.loyer_couple_3.versions]]
+debut = 2026-10-01
+valeur = 333.67
+source = "arrêté du 27 septembre 2019, art. 7, modifié le 28 septembre 2026, lu dans une source secondaire"
+lien = "https://www.fresc.org/apl-1er-octobre-loyers-plafonds-montants/"
+
+[parametres.loyer_enfant_3]
+nom = "Loyer plafond, zone 3, un enfant"
+unite = "€"
+[[parametres.loyer_enfant_3.versions]]
+debut = 2024-01-01
+fin = 2024-10-01
+valeur = 354.51
+source = "arrêté du 27 septembre 2019, art. 7"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+[[parametres.loyer_enfant_3.versions]]
+debut = 2025-10-01
+valeur = 369.88
+source = "arrêté du 27 septembre 2019, art. 7"
+lien = "https://legifrance.gouv.fr/loda/id/JORFTEXT000039160329/2026-05-12"
+[[parametres.loyer_enfant_3.versions]]
+debut = 2026-10-01
+valeur = 374.13
+source = "arrêté du 27 septembre 2019, art. 7, modifié le 28 septembre 2026, lu dans une source secondaire"
+lien = "https://www.fresc.org/apl-1er-octobre-loyers-plafonds-montants/"
+
+[parametres.loyer_suivant_3]
+nom = "Loyer plafond, zone 3, par enfant suivant"
+unite = "€"
+[[parametres.loyer_suivant_3.versions]]
+debut = 2024-01-01
+fin = 2024-10-01
+valeur = 50.81
+source = "arrêté du 27 septembre 2019, art. 7"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+[[parametres.loyer_suivant_3.versions]]
+debut = 2025-10-01
+valeur = 53.01
+source = "arrêté du 27 septembre 2019, art. 7"
+lien = "https://legifrance.gouv.fr/loda/id/JORFTEXT000039160329/2026-05-12"
+[[parametres.loyer_suivant_3.versions]]
+debut = 2026-10-01
+valeur = 53.62
+source = "arrêté du 27 septembre 2019, art. 7, modifié le 28 septembre 2026, lu dans une source secondaire"
+lien = "https://www.fresc.org/apl-1er-octobre-loyers-plafonds-montants/"
+
+[parametres.charges_base]
+nom = "Forfait de charges, sans enfant"
+unite = "€"
+[[parametres.charges_base.versions]]
+debut = 2024-01-01
+fin = 2024-10-01
+valeur = 58.08
+source = "arrêté du 27 septembre 2019, art. 9"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+[[parametres.charges_base.versions]]
+debut = 2025-10-01
+valeur = 60.59
+source = "arrêté du 27 septembre 2019, art. 9"
+lien = "https://legifrance.gouv.fr/loda/id/JORFTEXT000039160329/2026-05-12"
+[[parametres.charges_base.versions]]
+debut = 2026-10-01
+valeur = 61.29
+source = "arrêté du 27 septembre 2019, art. 9, modifié le 28 septembre 2026, lu dans une source secondaire"
+lien = "https://www.fresc.org/apl-1er-octobre-loyers-plafonds-montants/"
+
+[parametres.charges_enfant]
+nom = "Forfait de charges, par enfant"
+unite = "€"
+[[parametres.charges_enfant.versions]]
+debut = 2024-01-01
+fin = 2024-10-01
+valeur = 13.17
+source = "arrêté du 27 septembre 2019, art. 9"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+[[parametres.charges_enfant.versions]]
+debut = 2025-10-01
+valeur = 13.74
+source = "arrêté du 27 septembre 2019, art. 9"
+lien = "https://legifrance.gouv.fr/loda/id/JORFTEXT000039160329/2026-05-12"
+[[parametres.charges_enfant.versions]]
+debut = 2026-10-01
+valeur = 13.90
+source = "arrêté du 27 septembre 2019, art. 9, modifié le 28 septembre 2026, lu dans une source secondaire"
+lien = "https://www.fresc.org/apl-1er-octobre-loyers-plafonds-montants/"
+
+[parametres.participation_minimale]
+nom = "Participation minimale du locataire"
+unite = "€"
+[[parametres.participation_minimale.versions]]
+debut = 2024-01-01
+fin = 2024-10-01
+valeur = 37.91
+source = "arrêté du 27 septembre 2019, art. 13"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+[[parametres.participation_minimale.versions]]
+debut = 2025-10-01
+valeur = 39.56
+source = "arrêté du 27 septembre 2019, art. 13"
+lien = "https://legifrance.gouv.fr/loda/id/JORFTEXT000039160329/2026-05-12"
+[[parametres.participation_minimale.versions]]
+debut = 2026-10-01
+valeur = 40.01
+source = "arrêté du 27 septembre 2019, art. 13, modifié le 28 septembre 2026, lu dans une source secondaire"
+lien = "https://www.fresc.org/apl-1er-octobre-loyers-plafonds-montants/"
+
+[parametres.franchise_seul]
+nom = "Ressources sans effet sur l'aide, une personne"
+unite = "€"
+[[parametres.franchise_seul.versions]]
+debut = 2024-01-01
+fin = 2024-10-01
+valeur = 5186
+source = "arrêté du 27 septembre 2019, art. 15"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+[[parametres.franchise_seul.versions]]
+debut = 2025-10-01
+valeur = 5235
+source = "arrêté du 27 septembre 2019, art. 15"
+lien = "https://legifrance.gouv.fr/loda/id/JORFTEXT000039160329/2026-05-12"
+
+[parametres.franchise_couple]
+nom = "Ressources sans effet sur l'aide, un couple"
+unite = "€"
+[[parametres.franchise_couple.versions]]
+debut = 2024-01-01
+fin = 2024-10-01
+valeur = 7430
+source = "arrêté du 27 septembre 2019, art. 15"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+[[parametres.franchise_couple.versions]]
+debut = 2025-10-01
+valeur = 7501
+source = "arrêté du 27 septembre 2019, art. 15"
+lien = "https://legifrance.gouv.fr/loda/id/JORFTEXT000039160329/2026-05-12"
+
+[parametres.franchise_1]
+nom = "Ressources sans effet sur l'aide, un enfant"
+unite = "€"
+[[parametres.franchise_1.versions]]
+debut = 2024-01-01
+fin = 2024-10-01
+valeur = 8862
+source = "arrêté du 27 septembre 2019, art. 15"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+[[parametres.franchise_1.versions]]
+debut = 2025-10-01
+valeur = 8947
+source = "arrêté du 27 septembre 2019, art. 15"
+lien = "https://legifrance.gouv.fr/loda/id/JORFTEXT000039160329/2026-05-12"
+
+[parametres.franchise_2]
+nom = "Ressources sans effet sur l'aide, deux enfants"
+unite = "€"
+[[parametres.franchise_2.versions]]
+debut = 2024-01-01
+fin = 2024-10-01
+valeur = 9061
+source = "arrêté du 27 septembre 2019, art. 15"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+[[parametres.franchise_2.versions]]
+debut = 2025-10-01
+valeur = 9148
+source = "arrêté du 27 septembre 2019, art. 15"
+lien = "https://legifrance.gouv.fr/loda/id/JORFTEXT000039160329/2026-05-12"
+
+[parametres.franchise_3]
+nom = "Ressources sans effet sur l'aide, trois enfants"
+unite = "€"
+[[parametres.franchise_3.versions]]
+debut = 2024-01-01
+fin = 2024-10-01
+valeur = 9408
+source = "arrêté du 27 septembre 2019, art. 15"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+[[parametres.franchise_3.versions]]
+debut = 2025-10-01
+valeur = 9498
+source = "arrêté du 27 septembre 2019, art. 15"
+lien = "https://legifrance.gouv.fr/loda/id/JORFTEXT000039160329/2026-05-12"
+
+[parametres.franchise_4]
+nom = "Ressources sans effet sur l'aide, quatre enfants"
+unite = "€"
+[[parametres.franchise_4.versions]]
+debut = 2024-01-01
+fin = 2024-10-01
+valeur = 9758
+source = "arrêté du 27 septembre 2019, art. 15"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+[[parametres.franchise_4.versions]]
+debut = 2025-10-01
+valeur = 9851
+source = "arrêté du 27 septembre 2019, art. 15"
+lien = "https://legifrance.gouv.fr/loda/id/JORFTEXT000039160329/2026-05-12"
+
+[parametres.franchise_5]
+nom = "Ressources sans effet sur l'aide, cinq enfants"
+unite = "€"
+[[parametres.franchise_5.versions]]
+debut = 2024-01-01
+fin = 2024-10-01
+valeur = 10105
+source = "arrêté du 27 septembre 2019, art. 15"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+[[parametres.franchise_5.versions]]
+debut = 2025-10-01
+valeur = 10202
+source = "arrêté du 27 septembre 2019, art. 15"
+lien = "https://legifrance.gouv.fr/loda/id/JORFTEXT000039160329/2026-05-12"
+
+[parametres.franchise_6]
+nom = "Ressources sans effet sur l'aide, six enfants"
+unite = "€"
+[[parametres.franchise_6.versions]]
+debut = 2024-01-01
+fin = 2024-10-01
+valeur = 10454
+source = "arrêté du 27 septembre 2019, art. 15"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+[[parametres.franchise_6.versions]]
+debut = 2025-10-01
+valeur = 10554
+source = "arrêté du 27 septembre 2019, art. 15"
+lien = "https://legifrance.gouv.fr/loda/id/JORFTEXT000039160329/2026-05-12"
+
+[parametres.franchise_suivant]
+nom = "Ressources sans effet sur l'aide, par enfant suivant"
+unite = "€"
+[[parametres.franchise_suivant.versions]]
+debut = 2024-01-01
+fin = 2024-10-01
+valeur = 343
+source = "arrêté du 27 septembre 2019, art. 15"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+[[parametres.franchise_suivant.versions]]
+debut = 2025-10-01
+valeur = 346
+source = "arrêté du 27 septembre 2019, art. 15"
+lien = "https://legifrance.gouv.fr/loda/id/JORFTEXT000039160329/2026-05-12"
+
+[parametres.taux_famille_seul]
+nom = "Part des ressources laissée au loyer, une personne"
+unite = "part"
+[[parametres.taux_famille_seul.versions]]
+debut = 2024-01-01
+valeur = 0.0283
+source = "arrêté du 27 septembre 2019, art. 14"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+
+[parametres.taux_famille_couple]
+nom = "Part des ressources laissée au loyer, un couple"
+unite = "part"
+[[parametres.taux_famille_couple.versions]]
+debut = 2024-01-01
+valeur = 0.0315
+source = "arrêté du 27 septembre 2019, art. 14"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+
+[parametres.taux_famille_1]
+nom = "Part des ressources laissée au loyer, un enfant"
+unite = "part"
+[[parametres.taux_famille_1.versions]]
+debut = 2024-01-01
+valeur = 0.027
+source = "arrêté du 27 septembre 2019, art. 14"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+
+[parametres.taux_famille_2]
+nom = "Part des ressources laissée au loyer, deux enfants"
+unite = "part"
+[[parametres.taux_famille_2.versions]]
+debut = 2024-01-01
+valeur = 0.0238
+source = "arrêté du 27 septembre 2019, art. 14"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+
+[parametres.taux_famille_3]
+nom = "Part des ressources laissée au loyer, trois enfants"
+unite = "part"
+[[parametres.taux_famille_3.versions]]
+debut = 2024-01-01
+valeur = 0.0201
+source = "arrêté du 27 septembre 2019, art. 14"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+
+[parametres.taux_famille_4]
+nom = "Part des ressources laissée au loyer, quatre enfants"
+unite = "part"
+[[parametres.taux_famille_4.versions]]
+debut = 2024-01-01
+valeur = 0.0185
+source = "arrêté du 27 septembre 2019, art. 14"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+
+[parametres.taux_famille_5]
+nom = "Part des ressources laissée au loyer, cinq enfants"
+unite = "part"
+[[parametres.taux_famille_5.versions]]
+debut = 2024-01-01
+valeur = 0.0179
+source = "arrêté du 27 septembre 2019, art. 14"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+
+[parametres.taux_famille_6]
+nom = "Part des ressources laissée au loyer, six enfants"
+unite = "part"
+[[parametres.taux_famille_6.versions]]
+debut = 2024-01-01
+valeur = 0.0173
+source = "arrêté du 27 septembre 2019, art. 14"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+
+[parametres.taux_famille_suivant]
+nom = "Part des ressources laissée au loyer, en moins par enfant suivant"
+unite = "part"
+[[parametres.taux_famille_suivant.versions]]
+debut = 2024-01-01
+valeur = 0.0006
+source = "arrêté du 27 septembre 2019, art. 14"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+
+[parametres.part_minimale]
+nom = "Participation minimale, en part du loyer et des charges"
+unite = "part"
+[[parametres.part_minimale.versions]]
+debut = 2024-01-01
+valeur = 0.085
+source = "arrêté du 27 septembre 2019, art. 13"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+
+[parametres.minoration]
+nom = "Baisse forfaitaire de l'aide"
+unite = "€"
+[[parametres.minoration.versions]]
+debut = 2024-01-01
+valeur = 5
+source = "arrêté du 27 septembre 2019, art. 11"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+
+[parametres.seuil_allocation]
+nom = "Aide en dessous de laquelle une allocation de logement n'est pas versée"
+unite = "€"
+[[parametres.seuil_allocation.versions]]
+debut = 2024-01-01
+valeur = 10
+source = "arrêté du 27 septembre 2019, art. 12"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+
+[parametres.crds_logement]
+nom = "CRDS sur l'aide au logement"
+unite = "part"
+[[parametres.crds_logement.versions]]
+debut = 2024-01-01
+valeur = 0.005
+source = "CCH, art. D. 823-16 ; arrêté du 27 septembre 2019, art. 12"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+
+[baremes.taux_loyer]
+nom = "Part des ressources laissée au loyer, selon le loyer comparé au loyer de référence"
+[[baremes.taux_loyer.versions]]
+debut = 2024-01-01
+tranches = [[0, 0], [0.45, 0.0045], [0.75, 0.0068]]
+source = "arrêté du 27 septembre 2019, art. 14"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+
+[regles.enfant_logement]
+nom = "Enfant de moins de 21 ans"
+entite = "individu"
+[[regles.enfant_logement.versions]]
+debut = 2024-01-01
+formule = "enfant and age < 21"
+source = "CCH, art. L. 823-2"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+
+[regles.enfants_logement]
+nom = "Enfants comptés pour l'aide au logement"
+entite = "foyer"
+[[regles.enfants_logement.versions]]
+debut = 2024-01-01
+formule = "compte(enfant_logement)"
+source = "CCH, art. L. 823-2"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+
+[regles.loyer_reference]
+nom = "Loyer de référence, celui de la zone 2"
+entite = "foyer"
+[[regles.loyer_reference.versions]]
+debut = 2024-01-01
+formule = "((loyer_couple_2 if couple else loyer_seul_2) if enfants_logement == 0 else loyer_enfant_2 + loyer_suivant_2 * (enfants_logement - 1))"
+source = "arrêté du 27 septembre 2019, art. 14"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+
+[regles.loyer_plafond_entier]
+nom = "Loyer plafond hors colocation"
+entite = "foyer"
+[[regles.loyer_plafond_entier.versions]]
+debut = 2024-01-01
+formule = "((loyer_couple_1 if couple else loyer_seul_1) if enfants_logement == 0 else loyer_enfant_1 + loyer_suivant_1 * (enfants_logement - 1)) if zone == 1 else (loyer_reference if zone == 2 else ((loyer_couple_3 if couple else loyer_seul_3) if enfants_logement == 0 else loyer_enfant_3 + loyer_suivant_3 * (enfants_logement - 1)))"
+source = "arrêté du 27 septembre 2019, art. 7"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+
+[regles.loyer_plafond]
+nom = "Loyer plafond"
+entite = "foyer"
+[[regles.loyer_plafond.versions]]
+debut = 2024-01-01
+formule = "arrondi(loyer_plafond_entier * 0.75, 0.01) if colocation else loyer_plafond_entier"
+source = "arrêté du 27 septembre 2019, art. 7 et 16"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+
+[regles.loyer_compte]
+nom = "Loyer pris en compte avant plafond"
+entite = "foyer"
+[[regles.loyer_compte.versions]]
+debut = 2024-01-01
+formule = "loyer * 2 / 3 if meuble and not conventionne else loyer"
+source = "CCH, art. D. 842-2"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+
+[regles.loyer_retenu]
+nom = "Loyer retenu"
+entite = "foyer"
+[[regles.loyer_retenu.versions]]
+debut = 2024-01-01
+formule = "min(loyer_compte, loyer_plafond)"
+source = "CCH, art. D. 823-16"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+
+[regles.charges_retenues]
+nom = "Forfait de charges"
+entite = "foyer"
+[[regles.charges_retenues.versions]]
+debut = 2024-01-01
+formule = "(tronque(charges_base / 2, 0.01) if colocation and not couple else charges_base) + charges_enfant * enfants_logement"
+source = "arrêté du 27 septembre 2019, art. 9 et 16"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+
+[regles.ressources_logement]
+nom = "Ressources de l'année, arrondies à la centaine supérieure"
+entite = "foyer"
+[[regles.ressources_logement.versions]]
+debut = 2024-01-01
+formule = "0 - tronque(0 - (revenus_a_abattre * 0.9 + revenus_sans_abattre), 100)"
+source = "CCH, art. R. 822-3 et R. 822-4 ; CGI, art. 83"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+
+[regles.franchise]
+nom = "Ressources sans effet sur l'aide"
+entite = "foyer"
+[[regles.franchise.versions]]
+debut = 2024-01-01
+formule = "(franchise_couple if couple else franchise_seul) if enfants_logement == 0 else (franchise_1 if enfants_logement == 1 else (franchise_2 if enfants_logement == 2 else (franchise_3 if enfants_logement == 3 else (franchise_4 if enfants_logement == 4 else (franchise_5 if enfants_logement == 5 else (franchise_6 + franchise_suivant * (enfants_logement - 6)))))))"
+source = "arrêté du 27 septembre 2019, art. 15"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+
+[regles.taux_famille]
+nom = "Part des ressources laissée au loyer, selon la famille"
+entite = "foyer"
+[[regles.taux_famille.versions]]
+debut = 2024-01-01
+formule = "(taux_famille_couple if couple else taux_famille_seul) if enfants_logement == 0 else (taux_famille_1 if enfants_logement == 1 else (taux_famille_2 if enfants_logement == 2 else (taux_famille_3 if enfants_logement == 3 else (taux_famille_4 if enfants_logement == 4 else (taux_famille_5 if enfants_logement == 5 else (taux_famille_6 - taux_famille_suivant * (enfants_logement - 6)))))))"
+source = "arrêté du 27 septembre 2019, art. 14"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+
+[regles.participation]
+nom = "Participation du locataire"
+entite = "foyer"
+[[regles.participation.versions]]
+debut = 2024-01-01
+formule = "max(part_minimale * (loyer_retenu + charges_retenues), participation_minimale) + (taux_famille + arrondi(bareme(taux_loyer, arrondi(loyer_retenu / loyer_reference, 0.0001)), 0.00001)) * max(0, ressources_logement - franchise)"
+source = "CCH, art. D. 823-17"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+
+[regles.reste_loyer_eleve]
+nom = "Part de l'aide gardée malgré un loyer élevé"
+entite = "foyer"
+[[regles.reste_loyer_eleve.versions]]
+debut = 2024-01-01
+formule = "max(0, min(1, (4 - loyer_compte / loyer_plafond) / 0.6 if zone == 1 else (3.1 - loyer_compte / loyer_plafond) / 0.6))"
+source = "arrêté du 27 septembre 2019, art. 10"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+
+[regles.aide_brute]
+nom = "Aide au logement avant CRDS"
+entite = "foyer"
+[[regles.aide_brute.versions]]
+debut = 2024-01-01
+formule = "0 if loyer <= 0 else max(0, (loyer_retenu + charges_retenues - participation) * reste_loyer_eleve - minoration)"
+source = "CCH, art. D. 823-16"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+
+[regles.aide_au_logement]
+nom = "Aide au logement"
+entite = "foyer"
+[[regles.aide_au_logement.versions]]
+debut = 2024-01-01
+formule = "0 if aide_brute < (0 if conventionne else seuil_allocation) else tronque(aide_brute - tronque(aide_brute * crds_logement, 0.01))"
+source = "CCH, art. D. 823-16 ; arrêté du 27 septembre 2019, art. 12"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
+
+[regles.zone_connue]
+nom = "la zone du logement est 1, 2 ou 3"
+entite = "foyer"
+[[regles.zone_connue.versions]]
+debut = 2024-01-01
+formule = "zone == 1 or zone == 2 or zone == 3"
+source = "Définition"
+lien = "https://www.ecologie.gouv.fr/sites/default/files/documents/Brochure-bareme-2024-APL.pdf"
