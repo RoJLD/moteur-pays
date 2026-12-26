@@ -22,6 +22,8 @@ class PagesDonnees:
              "Vous et les personnes qui instruisent"),
             ("Votre fiche dans les registres, si le groupe en tient une", "Tenir les registres du groupe",
              "Selon le registre. La personne peut en demander l'effacement avant", "Les personnes qui tiennent les registres"),
+            ("Les comptes du groupe, où une facture peut citer un nom ou un code", "Suivre l'argent, et en rendre compte",
+             "Toujours : un livre de comptes ne s'efface pas", "Les montants : les membres. Le détail : les personnes qui tiennent les comptes"),
             ("Jusqu'où vous avez lu votre boîte", "Vous montrer ce qui est nouveau", jusque, "Personne d'autre"),
             ("Vos propositions, amendements, arguments, votes publics, présences, signatures d'actes et rôles", "Décider, et prouver comment on a décidé",
              "Toujours. Votre nom disparaît à la fermeture du compte, pas ce que vous avez écrit", "Les membres. Les actes publiés : tout le monde"),
