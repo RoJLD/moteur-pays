@@ -1,0 +1,4 @@
+nom = "Rencontres de l'encadrement de la Commission européenne"
+source = "Union européenne, décision (UE) 2024/3082 : compte rendu publié sous deux semaines, visiteur inscrit au registre de transparence ; lue sur la page de l'agence CINEA"
+publication_rencontre = { jours = 14 }
+inscription_requise = true
