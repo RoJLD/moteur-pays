@@ -10,7 +10,8 @@ the code. Each `extraits/manifeste.json` gives the source, licence, address, dat
 | IMF | `fmi.csv` | reuse with attribution; commercial reuse needs the IMF's permission: https://www.imf.org/en/about/copyright-and-terms |
 | BEA and US Treasury | `packs/us/extraits/` | public domain |
 | French ministries, public directory | `packs/fr/budget/`, `local/`, `communes/`, `annuaire/` | Licence Ouverte 2.0 |
-| Official French pages (taxes, benefits, contributions) | `packs/fr/regles/` | rates and amounts retyped, each with its address; three come from an unofficial site |
+| Official French pages (taxes, benefits, contributions) | `packs/fr/regles/` | rates and amounts retyped, each with its address; one comes from an unofficial site, one from a press article |
+| DGFiP (Ircom, 2042 returns), Insee, Cnaf, Drees | `packs/fr/foyers/` | Licence Ouverte 2.0 for DGFiP; totals retyped from the others, each with its address. `echantillon.csv` is computed here: no real household |
 | OpenFisca-France | `tests/openfisca/resultats.json` | its answers to our test cases only; OpenFisca itself is under the AGPL and is not included |
 
 `extraits/` holds observations as published, reduced to the series used. The files beside them, and every result, are computed or

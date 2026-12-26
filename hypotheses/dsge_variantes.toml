@@ -1,0 +1,79 @@
+# What two published models of the same kind find for France: the first is Insee's, the second was run at the ECB (EAGLE).
+# Each measure costs the public purse 1 point of GDP for ever, except where `duree` gives a number of years. Both papers
+# publish tax rises: signs are turned here. % departures of GDP. Year 0 stands for the long run. Never used to set the model.
+
+[depenses_meleze]
+titre = "Services publics, payés par tous, Mélèze (Insee, 2016), tableau 8"
+url = "https://www.insee.fr/en/statistiques/fichier/2022148/G2016-06.pdf"
+mesure = "fonctionnement"
+annees = [1, 2, 3, 5, 10, 0]
+pib = [0.80, 0.51, 0.44, 0.54, 0.78, 0.77]
+consommation = [-0.12, -0.52, -0.78, -1.02, -0.84, -0.62]
+
+[travail_meleze]
+titre = "Impôt sur le travail payé par les entreprises, Mélèze (Insee, 2016), tableau 5"
+url = "https://www.insee.fr/en/statistiques/fichier/2022148/G2016-06.pdf"
+mesure = "cotisations_employeurs"
+annees = [1, 2, 3, 5, 10, 0]
+pib = [0.95, 1.05, 0.82, 0.62, 0.60, 0.62]
+consommation = [1.47, 1.60, 1.36, 1.23, 1.25, 1.29]
+
+[tva_meleze]
+titre = "TVA, Mélèze (Insee, 2016), tableau 6"
+url = "https://www.insee.fr/en/statistiques/fichier/2022148/G2016-06.pdf"
+mesure = "tva"
+annees = [1, 2, 3, 5, 10, 0]
+pib = [0.76, 0.58, 0.50, 0.53, 0.63, 0.93]
+consommation = [1.41, 1.10, 0.97, 1.03, 1.14, 1.51]
+
+[capital_meleze]
+titre = "Impôt sur les revenus du capital, Mélèze (Insee, 2016), tableau 7"
+url = "https://www.insee.fr/en/statistiques/fichier/2022148/G2016-06.pdf"
+mesure = "impot_societes"
+annees = [1, 2, 3, 5, 10, 0]
+pib = [0.83, 0.82, 0.79, 0.98, 1.27, 2.26]
+consommation = [1.04, 0.69, 0.53, 0.72, 1.07, 2.24]
+
+[depenses_eagle]
+titre = "Services publics, payés par tous, EAGLE (BCE, document de travail 1760)"
+url = "https://ecb.europa.eu/pub/pdf/scpwps/ecbwp1760.da.pdf"
+mesure = "fonctionnement"
+annees = [1, 2, 0]
+pib = [0.97, 0.76, 0.82]
+
+[depenses_travail_eagle]
+titre = "Services publics, payés par un impôt sur le travail, EAGLE (BCE, document de travail 1760)"
+url = "https://ecb.europa.eu/pub/pdf/scpwps/ecbwp1760.da.pdf"
+mesure = "fonctionnement"
+financement = "travail"
+annees = [1, 2, 0]
+pib = [0.82, 0.48, -1.28]
+
+[depenses_deux_ans_eagle]
+titre = "Services publics pendant deux ans, EAGLE (BCE, document de travail 1760)"
+url = "https://ecb.europa.eu/pub/pdf/scpwps/ecbwp1760.da.pdf"
+mesure = "fonctionnement"
+duree = 2
+annees = [1, 2]
+pib = [0.92, 0.71]
+
+[travail_eagle]
+titre = "Impôt sur le travail, EAGLE (BCE, document de travail 1760)"
+url = "https://ecb.europa.eu/pub/pdf/scpwps/ecbwp1760.da.pdf"
+mesure = "impot_menages"
+annees = [1, 2, 0]
+pib = [0.28, 0.63, 1.24]
+
+[tva_eagle]
+titre = "TVA, EAGLE (BCE, document de travail 1760)"
+url = "https://ecb.europa.eu/pub/pdf/scpwps/ecbwp1760.da.pdf"
+mesure = "tva"
+annees = [1, 2, 0]
+pib = [0.18, 0.36, 0.61]
+
+[capital_eagle]
+titre = "Impôt sur les revenus du capital, EAGLE (BCE, document de travail 1760)"
+url = "https://ecb.europa.eu/pub/pdf/scpwps/ecbwp1760.da.pdf"
+mesure = "impot_societes"
+annees = [1, 2, 0]
+pib = [0.36, 0.61, 3.27]

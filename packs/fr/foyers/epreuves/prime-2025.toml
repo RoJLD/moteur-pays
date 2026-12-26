@@ -1,0 +1,17 @@
+nom = "Prime d'activité d'avant avril 2026"
+raison = "Refaire un chiffrage publié"
+
+[[parametres.prime_base.versions]]
+debut = 2026-04-01
+valeur = 633.21
+source = "Prime d'activité d'avant avril 2026"
+
+[[parametres.prime_bonification.versions]]
+debut = 2026-04-01
+valeur = 184.27
+source = "Prime d'activité d'avant avril 2026"
+
+[[parametres.prime_heures_max.versions]]
+debut = 2026-04-01
+valeur = 120
+source = "Prime d'activité d'avant avril 2026"

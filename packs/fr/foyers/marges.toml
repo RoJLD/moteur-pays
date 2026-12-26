@@ -1,0 +1,70 @@
+# Published totals that the sample of households must find again, and others kept aside to judge it.
+# Households in thousands, amounts in millions of EUR.
+
+[impot]
+fichier = "impot_par_revenu.csv"  # amounts in millions
+annee = 2024
+source = "DGFiP, Ircom 2025, revenus de 2024, France entière ; tranche ouverte au-dessus de 300 000 € calculée par différence"
+lien = "https://www.data.gouv.fr/datasets/limpot-sur-le-revenu-par-collectivite-territoriale-ircom/"
+
+[familles]
+annee = 2022
+source = "Insee, recensement 2022, France hors Mayotte : FAM2, FAM3, FAM4 et France, portrait social 2025, fiche 3.3"
+lien = "https://www.insee.fr/fr/statistiques/8613710?sommaire=8613956"
+couples = 15414.3
+concubins = 2929.1
+couples_avec_mineurs = [1932.6, 2665.0, 1027.0, 328.1]  # 1, 2, 3, 4 or more; the last two split like all families
+parents_seuls = [943.0, 704.7, 255.3, 81.5]
+personnes_seules = 11916
+parents_seuls_enfants_majeurs = 1148
+moins_de_3_ans = 1870.0
+part_seules_65 = 0.4325  # OECD, packs/menages
+couples_65 = 3872
+
+[rsa]
+annee = 2024
+source = "Cnaf, RSA Conjoncture, quatrième trimestre 2024"
+lien = "https://caf.fr/sites/default/files/medias/cnaf/Nous_connaitre/Recherche_et_statistiques/Rsa%20Conjoncture/RSA%20Conjoncture_2024T4_def.pdf"
+foyers = { seul = 1028, parent_seul = 595, couple = 42, couple_enfants = 161 }
+depense = { seul = 6308, parent_seul = 4244, couple = 308, couple_enfants = 1352 }  # the quarter, times four
+bareme = 635.71  # one person, that quarter
+
+[prime]
+annee = 2024
+source = "Cnaf, Prime d'activité Conjoncture, quatrième trimestre 2024"
+lien = "https://caf.fr/sites/default/files/medias/cnaf/Nous_connaitre/Recherche_et_statistiques/PPA%20Conjoncture/PA%20Conjoncture_2024T4.pdf"
+foyers = { seul = 2603, parent_seul = 970, couple = 258, couple_enfants = 798 }
+depense = { seul = 4772, parent_seul = 3152, couple = 624, couple_enfants = 2540 }
+
+[prestations_familiales]
+source = "Drees, Minima sociaux 2025, fiche 33 (familles, fin 2023) ; Drees, Protection sociale 2025, fiche 8 (dépenses, 2024)"
+lien = "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2033%20-%20Les%20prestations%20familiales.pdf"
+foyers = { allocations_familiales = 4955, complement_familial = 872, rentree_scolaire = 2962, allocation_jeune_enfant = 1404 }
+depense = { allocations_familiales = 13800, complement_familial = 2500, rentree_scolaire = 2200, allocation_jeune_enfant = 3000 }
+
+[minimum_vieillesse]
+annee = 2024
+source = "Drees, Minima sociaux 2025, fiche 28 : 752 800 allocataires, 77 % vivant seuls"
+lien = "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2028%20-%20Les%20allocations%20du%20minimum%20vieillesse.pdf"
+foyers = 666  # couples counted once, taking both as recipients
+
+[taux_marginal]
+annee = 2024
+source = "DGFiP, Statistiques de l'impôt 2025, cité par MoneyVox"
+lien = "https://www.moneyvox.fr/impot/actualites/108291/0-11-45-combien-de-francais-paient-le-meme-taux-impot-que-vous"
+foyers = [13100, 20900, 6900, 434, 61]  # 0, 11, 30, 41, 45 %
+
+[bareme]
+annee = 2024
+source = "DGFiP Statistiques n° 41, novembre 2025, chiffres provisoires : environ 99 Md€ au barème, 10 Md€ hors barème, 20 Md€ de réductions et crédits"
+lien = "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/0_publications/dgfip_statistiques/2025/num41_11/dgfip_stat_41.pdf"
+impot = 99000
+hors_bareme = 10000
+revenus_du_capital = 78000  # the 10,000 above at 12.8 %
+
+[demi_parts]
+annee = 2024
+source = "DGFiP, déclarations 2042, revenus de 2024 : cases J (enfants majeurs rattachés) et L (enfant élevé seul pendant cinq ans)"
+lien = "https://data.economie.gouv.fr/explore/dataset/ir-declarations-2042-nat/"
+rattaches = 1721
+eleve_seul = 1357

@@ -1,0 +1,39 @@
+# What the published totals do not say about the sample of French households used to cost a change of rules.
+
+[croissance_revenus]
+nom = "Revenus de 2025 et 2026 rapportés à ceux de 2024"
+central = 1.02
+bas = 1.01
+haut = 1.04
+source = "Choix : la hausse des salaires d'une année, le barème de l'impôt et les prestations ayant monté d'environ 1 %"
+
+[recours_rsa]
+nom = "Part des foyers éligibles au RSA qui le demandent"
+central = 0.65
+bas = 0.63
+haut = 0.67
+source = "Drees, non-recours de 33 à 37 % fin 2021 : https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/etudes-et-resultats/260506-non-recours-au-rsa-fin-2021"
+
+# Read in the shares of Drees, Études et Résultats 1379: https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2026-07/ER1379_Non-recours_PA.pdf
+[recours_prime]
+nom = "Part des foyers éligibles à la prime d'activité qui la demandent, fin 2021"
+seul = 0.47
+parent_seul = 0.65
+couple = 0.41
+couple_enfants = 0.45
+petit = 0.83  # times less often below 100 EUR a month per consumption unit
+grand = 1.19  # times more often above
+
+[recours_minimum_vieillesse]
+nom = "Part des ménages éligibles au minimum vieillesse qui le demandent"
+central = 0.5
+bas = 0.4
+haut = 0.7
+source = "Choix, d'après l'estimation de la Drees pour les personnes seules en 2016 : la moitié"
+
+[part_privee]
+nom = "Part des salaires versés par des employeurs privés, seuls soumis aux cotisations écrites ici"
+central = 0.8
+bas = 0.75
+haut = 0.85
+source = "Choix, d'après le poids de la fonction publique dans l'emploi salarié"

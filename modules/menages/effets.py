@@ -6,7 +6,7 @@ from modules.circuit.economie import lire_economie
 from modules.circuit.modele import MESURES, Economie, Etat
 from modules.dette_publique.scenarios import charger_pack
 from modules.menages.population import AGES, Groupe, Population
-from packs.menages import SERVICES
+from packs.menages import QUINTILES, SERVICES, TYPES
 
 # How the amount of a measure is shared. `actuelle` follows who pays or receives today.
 CLES = {
@@ -60,18 +60,28 @@ class Part:
 
     mesure: str
     montant: float
-    cle: str = "actuelle"
+    cle: str | tuple[float, ...] = "actuelle"  # or EUR per consumption unit: 5 fifths, or 5 × 8 kinds of family
 
     def __post_init__(self):
         if self.mesure not in MESURES:
             raise ValueError(f"unknown measure « {self.mesure} », choose among {', '.join(MESURES)}")
-        if self.cle not in CLES:
+        if isinstance(self.cle, tuple):
+            if len(self.cle) not in (len(QUINTILES), len(QUINTILES) * len(TYPES)) or min(self.cle) < 0 or not any(self.cle):
+                raise ValueError(
+                    "a share needs 5 numbers, one per fifth, or 40, one per fifth and kind; none negative, not all 0"
+                )
+        elif self.cle not in CLES:
             raise ValueError(f"unknown share « {self.cle} », choose among {', '.join(CLES)}")
         if self.cle != "actuelle" and self.mesure not in AU_CHOIX:
             raise ValueError(f"{self.mesure}: its share cannot be chosen, only that of {', '.join(AU_CHOIX)}")
 
     @property
     def repartition(self):
+        if isinstance(self.cle, tuple):
+            q, t = list(QUINTILES), list(TYPES)
+            if len(self.cle) == len(q):
+                return lambda g: g.unites * self.cle[q.index(g.quintile)]
+            return lambda g: g.unites * self.cle[q.index(g.quintile) * len(t) + t.index(g.type)]
         return ACTUELLES[self.mesure] if self.cle == "actuelle" else AUTRES[self.cle]
 
 

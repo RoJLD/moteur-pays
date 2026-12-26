@@ -1,0 +1,7 @@
+nom = "Prime d'activité : 61 % des revenus gardés, comme avant avril 2025"
+raison = "Refaire un chiffrage publié"
+
+[[parametres.prime_part.versions]]
+debut = 2026-04-01
+valeur = 0.61
+source = "Prime d'activité : 61 % des revenus gardés, comme avant avril 2025"

@@ -1,0 +1,147 @@
+# The choices of households and firms in modules/dsge. Same format as circuit.toml: `valeur` is used, `plage` is what published
+# work allows. Taken from the studies, not fitted on any result. Mélèze is Insee's model of the same kind (Campagne and Poissonnier, 2016).
+
+[part_contraints]
+nom = "Ménages qui dépensent tout leur revenu, sans épargner ni emprunter (part)"
+valeur = 0.4
+plage = [0.2, 0.47]
+origine = "étude"
+source = "Mélèze, d'après QUEST III ; de 0,2 (Kaplan et al. 2014) à 0,466 (Martin et Philippon 2014)"
+
+[aversion]
+nom = "Refus de voir sa consommation varier d'une année à l'autre"
+valeur = 1.13
+plage = [0.5, 2.0]
+origine = "étude"
+source = "Mélèze, d'après Smets et Wouters 2005"
+
+[habitudes]
+nom = "Poids de la consommation passée dans les goûts (part)"
+valeur = 0.61
+plage = [0.4, 0.8]
+origine = "étude"
+source = "Mélèze, d'après Smets et Wouters 2005 ; plage choisie"
+
+[effort]
+nom = "Hausse de salaire demandée pour travailler 1 % de plus (%)"
+valeur = 2.0
+plage = [1.0, 7.0]
+origine = "étude"
+source = "Mélèze ; de 1 (Trabandt et Uhlig 2011) à 7 (GEM)"
+
+[escompte]
+nom = "Valeur d'un euro reçu le trimestre suivant"
+valeur = 0.995
+plage = [0.99, 0.998]
+origine = "choix"
+
+[prix_figes]
+nom = "Prix qui ne sont pas revus dans le trimestre (part)"
+valeur = 0.72
+plage = [0.5, 0.9]
+origine = "étude"
+source = "Mélèze, d'après Barthélemy et al. 2009 ; plage choisie"
+
+[salaires_figes]
+nom = "Salaires qui ne sont pas revus dans le trimestre (part)"
+valeur = 0.72
+plage = [0.5, 0.9]
+origine = "étude"
+source = "Mélèze, d'après Smets et Wouters 2005 ; plage choisie"
+
+[indexation_prix]
+nom = "Prix non revus qui suivent l'inflation passée (part)"
+valeur = 0.13
+plage = [0.0, 0.5]
+origine = "étude"
+source = "Mélèze, d'après Smets et Wouters 2005 ; plage choisie"
+
+[indexation_salaires]
+nom = "Salaires non revus qui suivent l'inflation passée (part)"
+valeur = 0.36
+plage = [0.0, 0.8]
+origine = "étude"
+source = "Mélèze, d'après Smets et Wouters 2005 ; plage choisie"
+
+[concurrence_biens]
+nom = "Ventes perdues par une entreprise seule à monter son prix de 1 % (%)"
+valeur = 6.0
+plage = [4.0, 11.0]
+origine = "étude"
+source = "Mélèze, d'après QUEST III ; plage choisie"
+
+[concurrence_travail]
+nom = "Heures perdues par un métier seul à monter son salaire de 1 % (%)"
+valeur = 4.0
+plage = [3.0, 11.0]
+origine = "étude"
+source = "Mélèze ; plage choisie"
+
+[usure]
+nom = "Capital usé chaque trimestre (part)"
+valeur = 0.02
+plage = [0.015, 0.025]
+origine = "étude"
+source = "Mélèze"
+
+[frein_investissement]
+nom = "Coût d'un changement rapide de l'investissement"
+valeur = 6.17
+plage = [2.0, 10.0]
+origine = "étude"
+source = "Mélèze, d'après Smets et Wouters 2005 ; plage choisie"
+
+[substitution_etranger]
+nom = "Achats déplacés quand un produit étranger coûte 1 % de moins (%)"
+valeur = 1.0
+plage = [0.73, 2.0]
+origine = "étude"
+source = "Mélèze ; borne basse de Mésange 2017, borne haute choisie"
+
+[taux_capital]
+nom = "Impôt payé sur les revenus du capital (part)"
+valeur = 0.21
+plage = [0.14, 0.35]
+origine = "étude"
+source = "Mélèze, d'après Eurostat ; 0,35 chez Trabandt et Uhlig 2011"
+
+[prime_de_risque]
+nom = "Taux demandé en plus quand le pays doit à l'étranger 1 % de PIB trimestriel (point)"
+valeur = 0.0005
+plage = [0.0001, 0.005]
+origine = "étude"
+source = "Mélèze ; plage choisie"
+
+[inertie_bce]
+nom = "Poids du taux passé dans celui de la BCE (part)"
+valeur = 0.86
+plage = [0.5, 0.95]
+origine = "étude"
+source = "Mélèze, d'après Barthélemy et al. 2009 ; plage choisie"
+
+[reaction_bce]
+nom = "Hausse du taux de la BCE quand l'inflation de la zone euro monte d'un point (point)"
+valeur = 1.6
+plage = [0.0, 2.5]
+origine = "étude"
+source = "Mélèze, d'après Barthélemy et al. 2009 ; 0 quand la BCE ne réagit pas"
+
+[poids_zone_euro]
+nom = "Poids de la France dans l'inflation que suit la BCE (part)"
+valeur = 0.19
+plage = [0.15, 0.25]
+origine = "étude"
+source = "Mélèze"
+
+[remboursement]
+nom = "Part de la dette en plus rendue chaque trimestre par un prélèvement égal pour tous"
+valeur = 0.02
+plage = [0.01, 0.1]
+origine = "choix"
+
+[capital_public]
+nom = "Production gagnée quand le capital public monte de 1 % (%)"
+valeur = 0.106
+plage = [0.0, 0.17]
+origine = "étude"
+source = "Moyenne de Bom et Ligthart 2014 (https://econpapers.repec.org/RePEc:bla:jecsur:v:28:y:2014:i:5:p:889-916) ; plage choisie, 0 dans Mélèze"

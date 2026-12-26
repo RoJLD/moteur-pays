@@ -1,0 +1,7 @@
+nom = "Seuils de l'impôt plus hauts de 5 %"
+raison = "Refaire un chiffrage publié"
+
+[[baremes.impot_revenu.versions]]
+debut = 2026-01-01
+tranches = [[0, 0.0], [12180, 0.11], [31058, 0.3], [88806, 0.41], [191013, 0.45]]
+source = "Seuils de l'impôt plus hauts de 5 %"

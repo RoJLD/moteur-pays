@@ -46,6 +46,26 @@ nom = "Couple marié ou pacsé"
 entite = "foyer"
 defaut = false
 
+[donnees.en_concubinage]
+nom = "Vit en couple sans être marié ni pacsé, pour l'impôt que chacun déclare seul"
+entite = "foyer"
+defaut = false
+
+[donnees.autres_revenus]
+nom = "Autres revenus nets de l'année, imposés au barème"
+entite = "foyer"
+defaut = 0
+
+[donnees.revenus_du_capital]
+nom = "Dividendes, intérêts et plus-values de l'année, au taux forfaitaire"
+entite = "foyer"
+defaut = 0
+
+[donnees.autres_demi_parts]
+nom = "Demi-parts en plus : enfant majeur rattaché, enfant élevé seul autrefois"
+entite = "foyer"
+defaut = 0
+
 [donnees.aide_ou_sans_loyer]
 nom = "Reçoit une aide au logement, ou ne paie ni loyer ni emprunt"
 entite = "foyer"
@@ -97,5 +117,5 @@ nom = "Parent seul"
 entite = "foyer"
 [[regles.isole.versions]]
 debut = 2026-01-01
-formule = "not couple and enfants > 0"
+formule = "not couple and not en_concubinage and enfants > 0"
 source = "Définition"

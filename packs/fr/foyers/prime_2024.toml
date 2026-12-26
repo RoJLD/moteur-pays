@@ -1,0 +1,26 @@
+nom = "Prime d'activité de la fin de 2024"
+raison = "Les effectifs publiés datent d'avant les réformes d'avril 2025 et d'avril 2026 : ils se comparent à ces règles-là."
+
+[[parametres.prime_base.versions]]
+debut = 2026-04-01
+valeur = 635.08
+source = "Drees, Minima sociaux 2025, fiche 30 ; montants d'avril 2024 multipliés par 1,02 comme les revenus"
+lien = "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2030%20-%20La%20prime%20d%27activit%C3%A9.pdf"
+
+[[parametres.prime_part.versions]]
+debut = 2026-04-01
+valeur = 0.61
+source = "Drees, Minima sociaux 2025, fiche 30 ; montants d'avril 2024 multipliés par 1,02 comme les revenus"
+lien = "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2030%20-%20La%20prime%20d%27activit%C3%A9.pdf"
+
+[[parametres.prime_bonification.versions]]
+debut = 2026-04-01
+valeur = 187.96
+source = "Drees, Minima sociaux 2025, fiche 30 ; montants d'avril 2024 multipliés par 1,02 comme les revenus"
+lien = "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2030%20-%20La%20prime%20d%27activit%C3%A9.pdf"
+
+[[parametres.prime_heures_max.versions]]
+debut = 2026-04-01
+valeur = 120
+source = "Drees, Minima sociaux 2025, fiche 30 ; montants d'avril 2024 multipliés par 1,02 comme les revenus"
+lien = "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2030%20-%20La%20prime%20d%27activit%C3%A9.pdf"

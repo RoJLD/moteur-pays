@@ -208,5 +208,5 @@ def construire_plans() -> Path:
 
 
 def construire_simulateur() -> Path:
-    scripts = ("moteur.js", "plans.js", "regles.js", "simulateur.js")
+    scripts = ("moteur.js", "plans.js", "regles.js", "foyers.js", "simulateur.js")
     return _page("simulateur.html", scripts, donnees_simulateur(), "simulateur.html")

@@ -34,6 +34,8 @@ python -m modules.deliberation.exemple            # an invented reform, amended,
 python -m app essai                               # the debate and voting app, with an invented group
 python -m app                                     # the same app for your own group, kept in donnees/groupe.db
 python lancer.py cas-types                        # French taxes and benefits applied to typical households, before and after a reform
+python lancer.py cout                             # what new rules cost, checked against official costings
+python lancer.py dsge                             # the same measures when households and firms look ahead
 python -m pytest                                  # tests (pytest needed, nothing else)
 ```
 
