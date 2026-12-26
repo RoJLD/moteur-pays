@@ -108,7 +108,7 @@ class Requete(BaseHTTPRequestHandler):
 
     def _traiter(self, methode: str) -> None:
         a = self.app
-        self.compte = self.jeton = self.secret = None
+        self.compte = self.pour = self.jeton = self.secret = None
         self.en_json = self.path.startswith("/cles/") or self.headers.get("Sec-Fetch-Mode") == "cors"
         try:
             corps = self._corps() if methode == "POST" else ""
@@ -123,7 +123,8 @@ class Requete(BaseHTTPRequestHandler):
                     if m == methode and (x := motif.match(chemin)):
                         if methode == "POST":
                             self.formulaire = Formulaire(corps)
-                        f(self, *x.groups())
+                        with a.g.agissant(self.compte, self.pour):
+                            f(self, *x.groups())
                         return
             raise Refus(HTTPStatus.NOT_FOUND, "Page introuvable", "Cette adresse ne mène à rien")
         except Repondu:
@@ -155,21 +156,33 @@ class Requete(BaseHTTPRequestHandler):
             biscuit = None
         if biscuit and (s := self.app.m.session(biscuit.value)):
             self.compte, self.jeton, self.secret = s["compte"], s["jeton"], biscuit.value
+            if s["pour"] in self.app.g.representees(self.compte):
+                self.pour = s["pour"]
 
     # --- Checks made at the start of a page or an action
+
+    @property
+    def qui(self) -> str:
+        """Whoever the action is from: the person, or the organisation they act for."""
+        return self.pour or self.compte
 
     def lecteur(self) -> str:
         if self.compte is None:
             self.vers("/entree" if self.app.g.etat.nom else "/journal")
             raise Repondu
-        if not self.app.g.peut(self.compte, "lire"):
+        if not self.app.g.peut(self.qui, "lire"):
             raise Refus(HTTPStatus.FORBIDDEN, "Accès réservé", "Vous n'avez plus de rôle dans ce groupe")
-        return self.compte
+        return self.qui
 
     def auteur(self) -> str:
         """Whoever acts: signed in, and from a form this app gave them."""
         if self.compte is None or not hmac.compare_digest(self.formulaire["jeton"].encode(), self.jeton.encode()):
             raise Refus(HTTPStatus.FORBIDDEN, "Session terminée", "Entrez à nouveau, puis réessayez")
+        return self.qui
+
+    def personne(self) -> str:
+        """The same, for what a person does in their own name whatever organisation they act for: accounts and roles."""
+        self.auteur()
         return self.compte
 
     # --- Answers
@@ -496,45 +509,80 @@ def _agir(r: Requete, code: str, action: str) -> None:
 
 @routes("GET", r"/membres")
 def _membres(r: Requete) -> None:
-    r.html(r.app.pages.membres(r.lecteur(), r.jeton))
+    r.html(r.app.pages.membres(r.lecteur() and r.compte, r.jeton))
 
 
 @routes("POST", r"/invitations")
 def _inviter(r: Requete) -> None:
-    compte = r.auteur()
+    compte = r.personne()
     lien = f"{r.app.origine}/invitation#{r.app.g.inviter(compte, r.formulaire.tous('role'))}"
     r.html(r.app.pages.membres(compte, r.jeton, lien=lien))
 
 
 @routes("POST", r"/retours")
 def _retour(r: Requete) -> None:
-    compte = r.auteur()
+    compte = r.personne()
     lien = f"{r.app.origine}/retour#{r.app.g.rouvrir(compte, r.formulaire['personne'])}"
     r.html(r.app.pages.membres(compte, r.jeton, lien=lien))
 
 
 @routes("POST", r"/liens/revoquer")
 def _revoquer(r: Requete) -> None:
-    r.app.g.revoquer(r.auteur(), r.formulaire["id"])
+    r.app.g.revoquer(r.personne(), r.formulaire["id"])
     r.vers("/membres")
 
 
 @routes("POST", r"/roles")
 def _donner(r: Requete) -> None:
     f = r.formulaire
-    r.app.g.donner_role(r.auteur(), f["personne"], f["role"], f.jour("debut"), f.jour("fin"))
+    r.app.g.donner_role(r.personne(), f["personne"], f["role"], f.jour("debut"), f.jour("fin"))
     r.vers("/membres")
 
 
 @routes("POST", r"/roles/retirer")
 def _reprendre(r: Requete) -> None:
-    r.app.g.retirer_role(r.auteur(), r.formulaire["code"])
+    r.app.g.retirer_role(r.personne(), r.formulaire["code"])
     r.vers("/membres")
+
+
+@routes("POST", r"/organisations")
+def _organisation(r: Requete) -> None:
+    f = r.formulaire
+    r.app.g.creer_organisation(r.personne(), f["nom"], f["role"], f["personne"])
+    r.vers("/membres")
+
+
+@routes("POST", r"/representations")
+def _representer(r: Requete) -> None:
+    f = r.formulaire
+    r.app.g.representer(r.personne(), f["organisation"], f["personne"], f.jour("debut"), f.jour("fin"))
+    r.vers("/membres")
+
+
+@routes("POST", r"/pouvoirs/clore")
+def _cesser(r: Requete) -> None:
+    r.app.g.cesser(r.personne(), r.formulaire["code"])
+    r.vers("/membres" if r.formulaire["retour"] == "membres" else "/moi")
+
+
+@routes("POST", r"/delegations")
+def _deleguer(r: Requete) -> None:
+    f = r.formulaire
+    r.app.g.deleguer(r.personne(), f["personne"], f.tous("droit"), f.jour("fin"), f.jour("debut"))
+    r.vers("/moi")
+
+
+@routes("POST", r"/moi/agir")
+def _agir_pour(r: Requete) -> None:
+    compte, pour = r.personne(), r.formulaire["pour"] or None
+    with r.app.g.agissant(compte, pour):
+        r.app.m.agir_pour(r.secret, pour)
+    r.vers("/")
 
 
 @routes("GET", r"/acces\.csv")
 def _acces(r: Requete) -> None:
-    r.app.g.etat.mandats.exiger(r.lecteur(), "organiser", r.app.m.aujourdhui())
+    r.app.g.etat.mandats.exiger(r.lecteur() and r.compte, "organiser", r.app.m.aujourdhui())
     noms, sortie = r.app.m.noms(), io.StringIO()
     ecrire = csv.writer(sortie, delimiter=";", lineterminator="\n")
     ecrire.writerow(["instant", "compte", "par", "action"])
@@ -558,12 +606,12 @@ def _moi(r: Requete) -> None:
     if r.compte is None:
         r.vers("/entree")
     else:
-        r.html(r.app.pages.moi(r.compte, r.jeton))
+        r.html(r.app.pages.moi(r.compte, r.jeton, r.pour))
 
 
 @routes("POST", r"/moi/cles")
 def _ajouter_cle(r: Requete) -> None:
-    compte = r.auteur()
+    compte = r.personne()
     r.app.m.ajouter_cle(compte, *_nouvelle_cle(r))
     r.app.m.tracer("clé ajoutée", compte)
     r.json({"vers": "/moi"})
@@ -571,7 +619,7 @@ def _ajouter_cle(r: Requete) -> None:
 
 @routes("POST", r"/moi/cles/retirer")
 def _retirer_cle(r: Requete) -> None:
-    compte = r.auteur()
+    compte = r.personne()
     r.app.m.retirer_cle(compte, r.formulaire["cle"])
     r.app.m.tracer("clé retirée", compte)
     r.vers("/moi")
@@ -579,20 +627,20 @@ def _retirer_cle(r: Requete) -> None:
 
 @routes("POST", r"/sortie")
 def _sortir(r: Requete) -> None:
-    r.auteur()
+    r.personne()
     r.app.m.fermer_session(r.secret)
     r.vers("/entree", Set_Cookie="session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0")
 
 
 @routes("POST", r"/moi/sorties")
 def _sortir_partout(r: Requete) -> None:
-    r.app.m.fermer_sessions(r.auteur())
+    r.app.m.fermer_sessions(r.personne())
     r.vers("/entree")
 
 
 @routes("POST", r"/moi/fermer")
 def _fermer(r: Requete) -> None:
-    compte = r.auteur()
+    compte = r.personne()
     if r.formulaire["certain"] != "oui":
         raise Irregularite("Cochez la case pour confirmer")
     r.app.g.partir(compte)

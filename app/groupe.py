@@ -7,6 +7,8 @@ rebuilt, and any question about the past has its answer in the chain.
 import copy
 import json
 import secrets
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import date
 
@@ -25,7 +27,7 @@ from modules.deliberation.textes import (
 )
 from modules.deliberation.votes import Majorite, Resultat, lire_regle
 from modules.dette_publique.scenarios import RACINE
-from modules.droits.mandats import ORGANISER, Mandat, Mandats, ReglesDroits, lire_droits
+from modules.droits.mandats import ORGANISER, Delegation, Mandat, Mandats, ReglesDroits, Representation, lire_droits
 from modules.reglement import Irregularite
 
 DEBAT, INSCRITE, ADOPTEE, REJETEE, RETIREE = "en débat", "à l'ordre du jour", "adoptée", "rejetée", "retirée"
@@ -159,6 +161,20 @@ class Etat:
 
     def _mandat_clos(self, c, auteur, jour) -> None:
         self.mandats.clore(c["codes"], jour)
+
+    def _organisation_creee(self, c, auteur, jour) -> None:
+        self.mandats.organisations.add(c["code"])
+
+    def _delegation_donnee(self, c, auteur, jour) -> None:
+        dates = (date.fromisoformat(c["debut"]), date.fromisoformat(c["fin"]))
+        self.mandats.deleguer(Delegation(c["code"], auteur, c["a"], tuple(c["droits"]), *dates))
+
+    def _representation_donnee(self, c, auteur, jour) -> None:
+        dates = (date.fromisoformat(c["debut"]), c["fin"] and date.fromisoformat(c["fin"]))
+        self.mandats.representer(Representation(c["code"], c["organisation"], c["personne"], *dates))
+
+    def _pouvoirs_clos(self, c, auteur, jour) -> None:
+        self.mandats.cesser(c["codes"], jour)
 
     # --- The debate
 
@@ -326,6 +342,18 @@ class Groupe:
     def __init__(self, magasin: Magasin):
         self.m = magasin
         self._etat = Etat()
+        self._par: str | None = None  # the person acting, when it is for an organisation
+
+    @contextmanager
+    def agissant(self, personne: str | None, pour: str | None) -> Iterator[None]:
+        """Actions inside are those of an organisation. Each event also keeps who acted for it."""
+        if pour is not None and pour not in self.etat.mandats.representees(personne, self.m.aujourdhui()):
+            raise Irregularite("Vous ne représentez pas cette organisation")
+        self._par = personne if pour else None
+        try:
+            yield
+        finally:
+            self._par = None
 
     @property
     def etat(self) -> Etat:
@@ -335,6 +363,8 @@ class Groupe:
             return self._etat
 
     def _noter(self, auteur: str | None, genre: str, **contenu) -> None:
+        if self._par and auteur in self.etat.mandats.organisations:
+            contenu["par"] = self._par
         with self.m.verrou:
             try:
                 with self.m.ecriture():
@@ -349,6 +379,9 @@ class Groupe:
 
     def peut(self, personne: str | None, droit: str) -> bool:
         return personne is not None and self.etat.mandats.peut(personne, droit, self.m.aujourdhui())
+
+    def representees(self, personne: str) -> list[str]:
+        return self.etat.mandats.representees(personne, self.m.aujourdhui()) if self.etat.nom else []
 
     # --- The group and its people
 
@@ -387,6 +420,53 @@ class Groupe:
         self._exiger(par, ORGANISER)
         self._noter(par, "mandat.clos", codes=[code])
 
+    def creer_organisation(self, par: str, nom: str, role: str, personne: str) -> str:
+        """An organisation joins the group, with a first person to act for it."""
+        self._exiger(par, ORGANISER)
+        with self.m.ecriture():
+            code = self.m.creer_organisation(nom)
+            self._noter(par, "organisation.creee", code=code)
+            self._donner(par, code, role, self.m.aujourdhui(), None)
+            self.representer(par, code, personne)
+        return code
+
+    def _debut(self, debut: date | None) -> date:
+        jour = self.m.aujourdhui()
+        if debut and debut < jour:
+            raise Irregularite("Un pouvoir ne se donne pas dans le passé")
+        return debut or jour
+
+    def _code_pouvoir(self) -> str:
+        return f"d{len(self.etat.mandats.delegations) + len(self.etat.mandats.representations) + 1}"
+
+    def representer(self, par: str, organisation: str, personne: str, debut: date | None = None, fin: date | None = None) -> None:
+        self._exiger(par, ORGANISER)
+        if personne not in self.m.personnes():
+            raise Irregularite("Cette personne n'a pas de compte dans le groupe")
+        self._noter(
+            par, "representation.donnee", code=self._code_pouvoir(), organisation=organisation, personne=personne,
+            debut=self._debut(debut).isoformat(), fin=fin and fin.isoformat(),
+        )  # fmt: skip
+
+    def deleguer(self, de: str, a: str, droits: list[str], fin: date | None, debut: date | None = None) -> None:
+        """Lend rights one holds. Whoever receives them cannot pass them on."""
+        if a not in self.m.personnes():
+            raise Irregularite("Choisissez une personne du groupe")
+        if fin is None:
+            raise Irregularite("Une délégation a une date de fin")
+        self._noter(
+            de, "delegation.donnee", code=self._code_pouvoir(), a=a, droits=sorted(set(droits)),
+            debut=self._debut(debut).isoformat(), fin=fin.isoformat(),
+        )  # fmt: skip
+
+    def cesser(self, personne: str, code: str) -> None:
+        """Either side can end a delegation. A representation is ended by the person or by an organiser."""
+        etat = self.etat.mandats
+        concernes = {d.code: {d.de, d.a} for d in etat.delegations} | {r.code: {r.personne} for r in etat.representations}
+        if personne not in concernes.get(code, set()) and not (code in concernes and self.peut(personne, ORGANISER)):
+            raise Irregularite("Ce pouvoir n'est pas le vôtre")
+        self._noter(personne, "pouvoirs.clos", codes=[code])
+
     def inviter(self, par: str, roles: list[str]) -> str:
         self._exiger(par, ORGANISER)
         if not roles or set(roles) - set(self.etat.droits.roles):
@@ -396,7 +476,7 @@ class Groupe:
     def rouvrir(self, par: str, compte: str) -> str:
         """A link for a member who lost their key. It is logged where that member and the organisers can see it."""
         self._exiger(par, ORGANISER)
-        if compte not in self.m.noms():
+        if compte not in self.m.personnes():
             raise Irregularite("Compte introuvable")
         with self.m.ecriture():
             self.m.tracer("lien de retour créé", compte, par)
@@ -428,6 +508,11 @@ class Groupe:
             codes = [x.code for x in self.etat.mandats.de(compte) if x.fin is None or x.fin > jour]
             if codes:
                 self._noter(compte, "mandat.clos", codes=codes)
+            mandats = self.etat.mandats
+            pouvoirs = [d.code for d in mandats.delegations if compte in (d.de, d.a) and d.fin > jour]
+            pouvoirs += [r.code for r in mandats.representations if r.personne == compte and (r.fin is None or r.fin > jour)]
+            if pouvoirs:
+                self._noter(compte, "pouvoirs.clos", codes=pouvoirs)
             self.m.effacer_compte(compte)
 
     # --- The debate
@@ -683,7 +768,10 @@ class Groupe:
         self._exiger(personne, "signer")
         if self._proposition(code).statut != ADOPTEE:
             raise Irregularite("On ne signe qu'une proposition adoptée, une seule fois")
-        self._noter(personne, "acte.signe", proposition=code, type=type_, qualite=" ".join(qualite.split()), abroge=list(abroge))
+        qualite = " ".join(qualite.split())
+        if qualite and (de := self.etat.mandats.delegant(personne, "signer", self.m.aujourdhui())):
+            qualite += f", par délégation de {de}"
+        self._noter(personne, "acte.signe", proposition=code, type=type_, qualite=qualite, abroge=list(abroge))
 
     def accomplir(self, personne: str, numero: str, formalite: str) -> None:
         self._exiger(personne, "publier")

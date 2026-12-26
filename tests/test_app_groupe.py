@@ -270,3 +270,52 @@ def test_the_rules_on_offer():
 def test_a_bad_costing_file_is_refused_with_a_reason(texte, raison):
     with pytest.raises(Irregularite, match=raison):
         chiffrer(texte)
+
+
+def test_an_organisation_votes_through_the_person_who_represents_it(monde):
+    g, _, gens = monde
+    ada, bob, *_ = gens
+    club = g.creer_organisation(ada, "Club de la Rive", "membre", bob)
+    with g.agissant(bob, club):
+        p = g.proposer(club, "Cantine", CORPS)
+    assert g.etat.propositions[p].auteur == club
+    assert g.m.evenements()[-1]["contenu"]["par"] == bob
+    s = seance(g, gens, p)
+    with g.agissant(bob, club):
+        g.arriver(club, s)
+    g.ouvrir_scrutin(ada, s, p)
+    v = g.etat.seances[s].scrutin["code"]
+    g.voter(bob, s, v, "contre")
+    with g.agissant(bob, club):
+        g.voter(club, s, v, "pour")
+    assert relire(g).etat.seances[s].scrutin["bulletins"] == {bob: "contre", club: "pour"}
+    with pytest.raises(Irregularite, match="ne représentez pas"), g.agissant(ada, club):
+        pass
+    with pytest.raises(Irregularite, match="Compte introuvable"):
+        g.rouvrir(ada, club)
+
+
+def test_a_delegate_signs_and_the_act_says_for_whom(monde):
+    g, _, gens = monde
+    ada, bob, chloe, _ = gens
+    p = g.proposer(bob, "Cantine", CORPS)
+    s = seance(g, gens, p)
+    scrutin(g, gens, s, ["pour", "pour", "pour"])
+    g.lever(ada, s)
+    with pytest.raises(Irregularite, match="date de fin"):
+        g.deleguer(ada, chloe, ["signer"], None)
+    g.deleguer(ada, chloe, ["signer"], date(2027, 6, 1))
+    with pytest.raises(Irregularite, match="pas le vôtre"):
+        g.cesser(bob, "d1")
+    g.signer(chloe, p, "resolution", "Vice-présidence")
+    acte = next(iter(g.etat.registre.actes().values()))
+    assert (acte["signataire"], acte["qualite"]) == (chloe, f"Vice-présidence, par délégation de {ada}")
+    g.partir(chloe)
+    assert not g.peut(chloe, "signer") and relire(g).etat.mandats.delegations[0].fin == g.m.aujourdhui()
+
+
+def test_a_file_from_before_organisations_opens(tmp_path):
+    m = Magasin(tmp_path / "g.db")
+    m.base.executescript("ALTER TABLE sessions DROP COLUMN pour")
+    m = Magasin(tmp_path / "g.db")
+    assert m.session(m.ouvrir_session(m.creer_compte("Ada")))["pour"] is None

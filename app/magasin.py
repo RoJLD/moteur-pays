@@ -24,11 +24,13 @@ CREATE TABLE IF NOT EXISTS evenements (
 CREATE TRIGGER IF NOT EXISTS evenements_fixes BEFORE UPDATE ON evenements BEGIN SELECT RAISE(ABORT, 'append only'); END;
 CREATE TRIGGER IF NOT EXISTS evenements_gardes BEFORE DELETE ON evenements BEGIN SELECT RAISE(ABORT, 'append only'); END;
 CREATE TABLE IF NOT EXISTS comptes (id TEXT PRIMARY KEY, nom TEXT NOT NULL UNIQUE COLLATE NOCASE, ouvert_le TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS organisations (id TEXT PRIMARY KEY, nom TEXT NOT NULL UNIQUE COLLATE NOCASE, ouverte_le TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS cles (
   id TEXT PRIMARY KEY, compte TEXT NOT NULL REFERENCES comptes ON DELETE CASCADE, publique BLOB NOT NULL,
   compteur INTEGER NOT NULL, creee_le TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS sessions (
-  empreinte TEXT PRIMARY KEY, compte TEXT NOT NULL REFERENCES comptes ON DELETE CASCADE, jeton TEXT NOT NULL, fin TEXT NOT NULL);
+  empreinte TEXT PRIMARY KEY, compte TEXT NOT NULL REFERENCES comptes ON DELETE CASCADE, jeton TEXT NOT NULL, fin TEXT NOT NULL,
+  pour TEXT);
 CREATE TABLE IF NOT EXISTS defis (defi TEXT PRIMARY KEY, usage TEXT NOT NULL, fin TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS liens (
   id TEXT PRIMARY KEY, empreinte TEXT NOT NULL UNIQUE, roles TEXT NOT NULL, compte TEXT, fin TEXT NOT NULL,
@@ -56,6 +58,8 @@ class Magasin:
         self.base = sqlite3.connect(chemin, check_same_thread=False, isolation_level=None)
         self.base.row_factory = sqlite3.Row
         self.base.executescript("PRAGMA foreign_keys = ON; PRAGMA secure_delete = ON;" + SCHEMA)
+        if "pour" not in {c["name"] for c in self._lire("PRAGMA table_info(sessions)")}:  # a file from the first version
+            self.base.execute("ALTER TABLE sessions ADD COLUMN pour TEXT")
 
     @contextmanager
     def ecriture(self) -> Iterator[None]:
@@ -125,19 +129,30 @@ class Magasin:
 
     # --- People
 
-    def creer_compte(self, nom: str) -> str:
+    def _nommer(self, table: str, lettre: str, nom: str) -> str:
         nom = " ".join(nom.split())
         if not 2 <= len(nom) <= 60:
             raise Irregularite("Choisissez un nom de 2 à 60 caractères")
-        if self._une("SELECT 1 FROM comptes WHERE nom = ?", nom):
+        if any(self._une(f"SELECT 1 FROM {t} WHERE nom = ?", nom) for t in ("comptes", "organisations")):
             raise Irregularite("Ce nom est déjà pris dans le groupe")
-        identifiant = f"p_{secrets.token_hex(6)}"
+        identifiant = f"{lettre}_{secrets.token_hex(6)}"
         with self.ecriture():
-            self.base.execute("INSERT INTO comptes VALUES (?, ?, ?)", (identifiant, nom, self.aujourdhui().isoformat()))
+            self.base.execute(f"INSERT INTO {table} VALUES (?, ?, ?)", (identifiant, nom, self.aujourdhui().isoformat()))
         return identifiant
 
-    def noms(self) -> dict[str, str]:
+    def creer_compte(self, nom: str) -> str:
+        return self._nommer("comptes", "p", nom)
+
+    def creer_organisation(self, nom: str) -> str:
+        """A member without keys: people act for it."""
+        return self._nommer("organisations", "o", nom)
+
+    def personnes(self) -> dict[str, str]:
         return {c["id"]: c["nom"] for c in self._lire("SELECT id, nom FROM comptes")}
+
+    def noms(self) -> dict[str, str]:
+        """People and organisations."""
+        return self.personnes() | {c["id"]: c["nom"] for c in self._lire("SELECT id, nom FROM organisations")}
 
     def effacer_compte(self, compte: str) -> None:
         """Forget who this was: the name, the keys, the sessions, the access log. The identifier stays in the chain, alone."""
@@ -199,12 +214,17 @@ class Magasin:
         with self.ecriture():
             self._purger("sessions")
             self.base.execute(
-                "INSERT INTO sessions VALUES (?, ?, ?, ?)", (_hache(secret), compte, _secret(), self._echeance(DUREE_SESSION))
+                "INSERT INTO sessions VALUES (?, ?, ?, ?, NULL)",
+                (_hache(secret), compte, _secret(), self._echeance(DUREE_SESSION)),
             )
         return secret
 
     def session(self, secret: str) -> sqlite3.Row | None:
         return self._une("SELECT * FROM sessions WHERE empreinte = ? AND fin >= ?", _hache(secret), self.maintenant().isoformat())
+
+    def agir_pour(self, secret: str, organisation: str | None) -> None:
+        with self.ecriture():
+            self.base.execute("UPDATE sessions SET pour = ? WHERE empreinte = ?", (organisation, _hache(secret)))
 
     def fermer_session(self, secret: str) -> None:
         with self.ecriture():

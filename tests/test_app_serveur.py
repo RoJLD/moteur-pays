@@ -245,3 +245,35 @@ def test_the_small_markdown():
     assert (
         md("# T\n\na **b** <i>\n- `c`\n- d") == "<h2>T</h2><p>a <b>b</b> &lt;i&gt;</p><ul><li><code>c</code></li><li>d</li></ul>"
     )
+
+
+def test_acting_for_an_organisation_from_the_pages(essai):
+    g, (alix, noa, *_) = essai
+    noa_ = noa_id(g)
+    alix.lire("/membres")
+    alix.faire("/organisations", nom="Club <b>", role="membre", personne=noa_)
+    club = next(iter(g.etat.mandats.organisations))
+    assert "Représentée par Noa" in alix.lire("/membres")
+    assert alix.envoyer("/moi/agir", pour=club)[0].status == 409
+    noa.faire("/moi/agir", pour=club)
+    assert "Vous agissez au nom de Club &lt;b&gt;" in noa.lire("/")
+    noa.faire("/propositions", titre="Au nom du club", corps="Un texte.")
+    assert list(g.etat.propositions.values())[-1].auteur == club
+    assert noa.envoyer("/roles", personne=noa_, role="presidence")[0].status == 409
+    alix.faire("/pouvoirs/clore", code="d1", retour="membres")
+    assert "Vous agissez" not in noa.lire("/")  # back to oneself as soon as it ends
+
+
+def test_delegating_from_one_s_page(essai):
+    g, (alix, noa, *_) = essai
+    assert "Déléguer" not in noa.lire("/moi")
+    assert "Déléguer" in alix.lire("/moi")
+    alix.faire(
+        "/delegations",
+        personne=noa_id(g),
+        droit=["publier"],
+        fin=str(g.m.aujourdhui().replace(day=1).replace(year=g.m.aujourdhui().year + 1)),
+    )
+    assert g.peut(noa_id(g), "publier") and "De Alix" in noa.lire("/moi")
+    noa.faire("/pouvoirs/clore", code="d1")
+    assert not g.peut(noa_id(g), "publier")

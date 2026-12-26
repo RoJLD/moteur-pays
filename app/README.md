@@ -19,6 +19,10 @@ HTTPS, a domain name, backups and a review: none is done.
 The group's law is data, in `regles/`: `droits/exemple-groupe.toml` for roles, and the files of the same kind for sittings, votes
 and acts. They are examples to adapt; no lawyer has read them. At least one organiser always remains.
 
+- **Delegation.** Someone who presides, signs or publishes may lend that right to another person until a date. The act then says
+  for whom it was signed. A vote is lent by a proxy, for one sitting.
+- **Organisations.** An association or a company can be a member and vote. People act in its name, and each event keeps who did.
+
 ## What is kept
 
 - Everything that happened is a chain of events in one SQLite file. Changing a past event breaks the chain, and the app then

@@ -61,4 +61,5 @@ extends the time to go to court after an informal appeal since the law of 26 Nov
 
 `roles` gives each role its `nom` and its `droits`: `lire`, `proposer`, `amender`, `debattre`, `voter`, `presider`, `signer`,
 `publier`, `organiser`. `fondateur` lists the roles of whoever creates the group. Someone can always organise: the last
-mandate that allows it cannot be ended.
+mandate that allows it cannot be ended. `delegables` lists the rights a holder may lend, never `voter` nor `organiser`, and
+`delegation_max` how long at most.
