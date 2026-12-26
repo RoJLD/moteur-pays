@@ -1,0 +1,9 @@
+# Read in December 2026 on service-public.gouv.fr (F3180), in the sheet F02 of the Conseil d'État and in the bill that became the
+# law of 1 July 2021, for the sixty days; not in the law in force. Not done: taking a grant back from a body that breaks the
+# "contrat d'engagement républicain", which it must sign to ask: ask for it among the documents of the request.
+nom = "Subventions aux associations"
+source = "France, loi n° 2000-321 du 12 avril 2000, articles 9-1 et 10 ; décret n° 2001-495 du 6 juin 2001 ; code de commerce, articles L. 612-4 et D. 612-5"
+versement = { jours = 60 }
+convention = 23000
+compte_rendu = { mois = 6 }
+comptes_certifies = 153000

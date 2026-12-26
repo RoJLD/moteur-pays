@@ -133,6 +133,24 @@ One file per benefit: how a granted request is paid. The sources and what they l
 
 A rule we did not find is left out, not assumed: the head of each file says what is missing.
 
+## achats
+
+| Field | What it sets |
+|---|---|
+| `paliers` | the procedure from each amount before tax, by `categories`, `acheteurs` and dates (`debut`, `fin` left out) |
+| `procedures` | `concurrence`, `publicite` (`"a ou b"` for a choice), `reception` (least time to answer), `attente` (before signing), `offres` |
+| `petits_lots` | lots treated on their own amount: `plafonds` of each, `part` of the whole for all |
+| `dispenses`, `modifications` | reasons to skip competition; grounds to change a contract, with their limit |
+| `paiement` | `delai`, `forfait` and `marge` for a late payment, `references` (rates by date), `fin` (after which no rate is known) |
+| `publication`, `avance`, `avance_mois` | amount from which a contract is public; when an advance is owed |
+
+France's file needs the central bank rate of each half-year: without it, late interest is reported as unknown.
+
+## subventions
+
+`versement` (time to pay), `convention` (amount above which an agreement comes first), `compte_rendu` (time to account for it),
+`comptes_certifies` (yearly total that calls for an audit), `part_max` (of the project's cost).
+
 ## droits
 
 `roles` gives each role its `nom` and its `droits`: `lire`, `proposer`, `amender`, `debattre`, `participer`, `voter`, `presider`, `signer`,

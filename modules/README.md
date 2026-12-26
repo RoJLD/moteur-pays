@@ -134,6 +134,12 @@ to its own targets (`performance`). Promises are in `packs/<country>/evaluations
 missing declarations, a meeting only one side published, a decision taken despite an interest. `texte=` prints who
 was met before a text. `exemple.toml` is invented, people and firms included.
 
+`achats/` follows a purchase from the need to the last payment, and a grant from the accepted request to what must be given back.
+The amount and the day give the procedure; offers stay closed until the last day; whoever has an interest in a bidder (from
+`transparence/`) cannot choose; nothing is signed without credits in `comptabilite/`. `controles.py` looks across purchases: needs cut
+into pieces, the same supplier again and again, late payments. `python lancer.py achats travaux 120000` names the procedure.
+Not done: framework agreements, negotiation, subcontractors, price revision, paying the advance, the guarantee held back.
+
 `regalien/` covers budgets and organisation only, nothing operational. `domaines.toml` ties each mission to the functions of the
 national accounts, `packs/<country>/regalien/` to a country's programmes and ministries. `cible defense 3.5 2035` prices a target.
 
