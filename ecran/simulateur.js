@@ -1,5 +1,6 @@
 // A reform read by the circuit and by the forty groups of households. tests/test_simulateur.py keeps it identical to
 // modules/reformes and modules/menages. `mesures`: [{levier, montant, debut, annees, fin, part}], amounts as in plans/.
+// `part` names a share, or gives EUR per consumption unit for each fifth and kind of family.
 function marchesDe(D, mesures) {
   const premiere = D.trajectoire.annees[0], sortie = [];
   for (const m of mesures) {
@@ -9,6 +10,12 @@ function marchesDe(D, mesures) {
     if (m.fin != null) poser(m.fin + 1, -m.montant);
   }
   return sortie;
+}
+
+function partager(D, part) {
+  const q = Object.keys(D.quintiles), t = Object.keys(D.types), x = D.groupes.map((g) => g[3] * part[q.indexOf(g[0]) * t.length + t.indexOf(g[1])]);
+  const total = x.reduce((a, b) => a + b, 0);
+  return x.map((v) => (v * D.pib_menages) / 100 / total);
 }
 
 function reformer(D, mesures) {
@@ -31,7 +38,7 @@ function reformer(D, mesures) {
   let cout = 0;
   for (const m of marches) {
     if (m.an >= T) continue;
-    const jour = D.noyaux.depart[m.mesure], aujourdhui = jour.actuelle, choisie = jour[m.part] || aujourdhui, plus_tard = D.noyaux.apres[m.mesure][T - 1 - m.an];
+    const jour = D.noyaux.depart[m.mesure], aujourdhui = jour.actuelle, choisie = Array.isArray(m.part) ? partager(D, m.part) : jour[m.part] || aujourdhui, plus_tard = D.noyaux.apres[m.mesure][T - 1 - m.an];
     cout += m.montant;
     D.groupes.forEach((_, i) => {
       depart[i] += m.montant * choisie[i];

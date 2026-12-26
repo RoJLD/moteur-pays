@@ -22,4 +22,4 @@ What new `regles` cost is computed by `modules/foyers` and added to `mesures`, f
 correct it: type the difference in `mesures`.
 
 `python lancer.py ecran` builds `sorties/simulateur.html`, where the same reform is composed with sliders and the figures of the
-law. Its answers are those of the commands, and it gives back the file to put here. It leaves out reforms with `[reactions]`.
+law. It costs changed rules on the same sample. Its answers are those of the commands, and it gives back the file to put here. It leaves out reforms with `[reactions]`.

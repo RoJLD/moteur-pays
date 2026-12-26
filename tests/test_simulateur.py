@@ -12,11 +12,11 @@ from ecran.simulateur import donnees_simulateur, reforme_js
 from modules.circuit.lecture import dette
 from modules.menages.effets import apres_reactions, au_depart, economie, perdants, resumer
 from modules.menages.population import construire
-from modules.reformes.reforme import RACINE, activite, lire_reforme, reformes, selon_les_ecoles
+from modules.reformes.reforme import RACINE, activite, chiffree, lire_reforme, reformes, selon_les_ecoles
 from modules.regles.cas_types import FOYER, JOUR, calculer, lire_cas_types, loi_du_pays
 from modules.regles.formules import arrondi, tronque
 
-SCRIPTS = ("moteur.js", "plans.js", "regles.js", "simulateur.js")
+SCRIPTS = ("moteur.js", "plans.js", "regles.js", "foyers.js", "simulateur.js")
 besoin_de_node = pytest.mark.skipif(not shutil.which("node"), reason="needs Node.js")
 
 
@@ -110,6 +110,25 @@ def test_the_page_applies_the_same_rules(donnees, reforme):
         for nom, regle in loi.regles.items():
             attendu = [float(c.valeur(nom, q)) for q in ([FOYER] if regle.entite == "foyer" else gens)]
             assert lus[code][nom] == pytest.approx(attendu, abs=1e-6), (code, nom)
+
+
+@besoin_de_node
+@pytest.mark.parametrize("reforme", ["prime-doublee.toml", "tranche-a-14.toml"])
+def test_the_page_finds_the_same_cost_of_new_rules(donnees, tmp_path, reforme):
+    chemin = RACINE / "reformes" / "regles" / reforme
+    texte = f'nom = "Essai"\nhypothese = "Aucune."\necrite_le = 2026-12-26\nregles = ["{chemin}"]\n'
+    (tmp_path / "essai.toml").write_text(texte, encoding="utf-8")
+    ecrite = lire_reforme(tmp_path / "essai.toml")
+    r, cout = chiffree(ecrite)
+    js = node("(c => ({...c, r: reformer(D, c.mesures)}))(chiffrerRegles(D, C))", D=donnees, C=reforme_js(ecrite)["regles"])
+    assert js["postes"] == pytest.approx(cout.postes, abs=1e-3)
+    assert (js["gagnants"], js["perdants"]) == pytest.approx((cout.gagnants, cout.perdants), abs=1e-3)
+    annees, etats = activite(r)
+    assert [x["pib"] for x in js["r"]["activite"]] == pytest.approx([e.pib for e in etats], abs=1e-6)
+    pop, parts = construire("fr"), r.montants(annees[-1])
+    assert js["r"]["depart"] == pytest.approx([e.argent for e in au_depart(pop, parts)], abs=0.01)
+    apres = apres_reactions(pop, economie(pop), etats[-1], parts)
+    assert js["r"]["apres"] == pytest.approx([e.argent for e in apres], abs=0.01)
 
 
 @besoin_de_node

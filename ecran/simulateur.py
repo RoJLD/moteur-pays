@@ -11,6 +11,9 @@ from modules.circuit.calage import lire_comportements
 from modules.circuit.economie import lire_economie
 from modules.circuit.modele import MESURES, simuler
 from modules.dette_publique.scenarios import base, charger_pack
+from modules.foyers.cout import NOMS, SEUIL, cinquiemes
+from modules.foyers.cout import pib as pib_des_regles
+from modules.foyers.echantillon import AGE_RSA, hypotheses, lire_echantillon
 from modules.menages.effets import AU_CHOIX, CLES, Part, apres_reactions, au_depart, pib
 from modules.menages.population import construire
 from modules.plans.hypotheses import ecoles, leviers
@@ -108,6 +111,38 @@ def reforme_js(r: Reforme) -> dict:
     return {"nom": r.plan.nom, "hypothese": r.plan.hypothese, "mesures": mesures, "regles": _ecarts_de_regles(r)}
 
 
+def foyers_js(pays: str) -> dict:
+    """The sample of modules/foyers, so that the page can cost any change of figures."""
+    champs = (
+        "poids", "union", "salaire_1", "salaire_2", "pension_1", "pension_2", "age_1", "age_2", "enfants", "autres_1", "autres_2",
+        "capital", "demi_parts", "aide_logement", "effectif_50", "unites", "type", "cinquieme",
+    )  # fmt: skip
+    deux = lambda v: (*v, *([0] * (2 - len(v))))
+    lignes = [
+        (
+            m.poids, m.union, *deux(m.salaires), *deux(m.pensions), *deux(m.ages), m.enfants, *deux(m.autres), m.capital,
+            m.demi_parts, int(m.aide_logement), int(m.effectif_50), m.unites, m.type, q,
+        )
+        for m, q in zip(lire_echantillon(pays), cinquiemes(pays), strict=True)
+    ]  # fmt: skip
+    h = hypotheses()
+    return {
+        "champs": champs,
+        "lignes": lignes,
+        "recours": {
+            "rsa": h["recours_rsa"]["central"],
+            "minimum_vieillesse": h["recours_minimum_vieillesse"]["central"],
+            "prime": h["recours_prime"],
+        },
+        "part_privee": h["part_privee"]["central"],
+        "age_rsa": AGE_RSA,
+        "seuil": SEUIL,
+        "pib": pib_des_regles(pays),
+        "debut": JOUR.year + 1,
+        "noms": NOMS,
+    }
+
+
 def donnees_simulateur(pays: str = "fr") -> dict:
     depart, t = base(pays)
     pop = construire(pays)
@@ -129,6 +164,7 @@ def donnees_simulateur(pays: str = "fr") -> dict:
         "quintiles": QUINTILES,
         "types": TYPES,
         "loi": loi_js(loi_du_pays(pays)),
+        "foyers": foyers_js(pays),
         "jour": JOUR,
         "vedettes": VEDETTES,
         "cas_types": {k: asdict(c) for k, c in lire_cas_types(pays).items()},
