@@ -11,6 +11,7 @@ python lancer.py branches        # who depends on whom, in 38 branches (see modu
 python lancer.py circuit         # what a measure does once everyone has reacted (see modules/circuit/commande.py)
 python lancer.py dsge            # the same measures when everyone looks ahead (see modules/dsge/commande.py)
 python lancer.py generations     # pensions, care and debt until 2070, and who pays (see modules/generations/commande.py)
+python lancer.py pauvrete        # who is poor, and what new rules do to poverty and inequality (see modules/foyers)
 python lancer.py prospective     # France in 2070 under several climates, populations and productivities (see modules/prospective)
 python lancer.py faillites       # which shock makes firms fail, and how far it travels (see modules/faillites/commande.py)
 python lancer.py equilibre       # which branches grow or shrink once prices have moved (see modules/equilibre/commande.py)
@@ -179,6 +180,10 @@ def main() -> int:
         from modules.foyers.cout import lancer_cout
 
         return lancer_cout(options)
+    if demande == "pauvrete":
+        from modules.foyers.pauvrete import lancer_pauvrete
+
+        return lancer_pauvrete(options)
     if demande == "reforme":
         from modules.reformes.commande import lancer_reforme
 

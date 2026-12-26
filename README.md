@@ -35,6 +35,7 @@ python -m app essai                               # the debate and voting app, w
 python -m app                                     # the same app for your own group, kept in donnees/groupe.db
 python lancer.py cas-types                        # French taxes and benefits applied to typical households, before and after a reform
 python lancer.py cout                             # what new rules cost, checked against official costings
+python lancer.py pauvrete                         # who is poor, and what new rules do to poverty and inequality
 python lancer.py dsge                             # the same measures when households and firms look ahead
 python lancer.py generations                      # pensions, care and debt until 2070, and which generation pays
 python lancer.py faillites                        # which shock makes firms fail, and how far it travels (France)
