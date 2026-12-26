@@ -1,0 +1,298 @@
+CODE,NOM
+1UN004,FIDA
+1UN014,PNUD
+1UN017,FNUAP
+1UN018,HCR
+1UN019,UNICEF
+1UN022,UNRWA
+1UN024,PAM
+1UN999,ONU Autre
+4EU002,CE
+4EU003,FED
+5AFDB001,Banque Africaine de développement [BAfD]
+5AFDB002,Fonds Africaine de développement [FAfD]
+5ASDB01,Banque Asiatique de développement [BAsD]
+5ASDB02,BAsD fonds spéciaux
+5IDB001,Banque Interaméricaine de développement [BID]
+5IMF01,Fond monétaire international [FMI]
+5RDB003,Banque centraméricaine d'intégration économique [BCIE]
+5RDB004,Banque de développement des Caraïbes [BDC]
+5RDB999,Banques rég. Autre
+5WB001,Banque internationale pour la reconstruction et le développement [BIRD]
+5WB002,Association internationale de développement [IDA]
+5WB003,IDA-IADM
+5WBG002,Société financière international [SFI]
+5WBG003,"Banque mondiale, autre (AMC)"
+9OTH998,Multilatéral Autre
+A,Amérique
+A3,Amérique Centrale
+A3_X,Amérique Centrale non spécifié
+A4,Caraïbes
+A4_X,Caraïbes non spécifié
+A5,Amérique Centrale et Caraïbes
+A5_X,Amérique Centrale et Caraïbes non spécifié
+A7,Amérique du Sud
+A7_X,Amérique du Sud non spécifié
+ABW,Aruba
+ACP,ACP
+AFG,Afghanistan
+AGO,Angola
+ALB,Albanie
+ALLMR,Tous receveurs multilateraux
+ALLR,Tous receveurs
+AND,Andorre
+ARE,Émirats arabes unis
+ARG,Argentine
+ARM,Arménie
+ATG,Antigua-et-Barbuda
+AUS,Australie
+AUT,Autriche
+AZE,Azerbaïdjan
+A_X,Amérique non spécifié
+BDI,Burundi
+BEL,Belgique
+BEN,Bénin
+BFA,Burkina Faso
+BGD,Bangladesh
+BGR,Bulgarie
+BHR,Bahreïn
+BHS,Bahamas
+BIH,Bosnie-Herzégovine
+BLR,Bélarus
+BLZ,Belize
+BMU,Bermudes
+BOL,Bolivie
+BRA,Brésil
+BRB,Barbade
+BRN,Brunei Darussalam
+BTN,Bhoutan
+BWA,Botswana
+CAF,République centrafricaine
+CAN,Canada
+CHE,Suisse
+CHL,Chili
+CHN,Chine (République populaire de)
+CIV,Côte d’Ivoire
+CMR,Cameroun
+COD,République démocratique du Congo
+COG,Congo
+COK,Îles Cook
+COL,Colombie
+COM,Comores
+CPV,Cabo Verde
+CRI,Costa Rica
+CUB,Cuba
+CYP,Chypre
+CZE,Tchéquie
+DEU,Allemagne
+DJI,Djibouti
+DMA,Dominique
+DNK,Danemark
+DOM,République dominicaine
+DPGC,Pays en developpement
+DPGC_X,Pays en developpement non spécifié
+DZA,Algérie
+E,Europe
+ECU,Équateur
+EGY,Égypte
+ERI,Érythrée
+ESP,Espagne
+EST,Estonie
+ETH,Éthiopie
+E_X,Europe non spécifié
+F,Afrique
+F3,Afrique orientale
+F3_X,Afrique orientale non spécifié
+F4,Afrique septentrionale
+F4_X,Afrique septentrionale non spécifié
+F5,Afrique centrale
+F5_X,Afrique centrale non spécifié
+F6,Afrique sub-saharienne
+F6_X,Afrique sub-saharienne non spécifié
+F7,Afrique australe
+F7_X,Afrique australe non spécifié
+F8,Afrique occidentale
+F8_X,Afrique occidentale non spécifié
+F97,Moyen-Orient
+F97_X,Moyen-Orient non spécifié
+FIN,Finlande
+FJI,Fidji
+FRA,France
+FSCAC,Contextes à fragilité haute et extrême
+FSM,Micronésie
+F_X,Afrique non spécifié
+GAB,Gabon
+GBR,Royaume-Uni
+GEO,Géorgie
+GHA,Ghana
+GIN,Guinée
+GMB,Gambie
+GNB,Guinée-Bissau
+GNQ,Guinée équatoriale
+GRC,Grèce
+GRD,Grenade
+GRL,Groenland
+GTM,Guatemala
+GUY,Guyana
+HICSWB,Pays à haut revenu (World Bank)
+HIPC,Pays pauvres très endettés
+HKG,Hong Kong (Chine)
+HND,Honduras
+HRV,Croatie
+HTI,Haïti
+HUN,Hongrie
+IDN,Indonésie
+INCWB_X,Pays non specifie par revenue (World Bank)
+INC_X,Pays non specifie par revenue
+IND,Inde
+IRL,Irlande
+IRN,Iran
+IRQ,Iraq
+ISL,Islande
+ISR,Israël
+ITA,Italie
+JAM,Jamaïque
+JOR,Jordanie
+JPN,Japon
+KAZ,Kazakhstan
+KEN,Kenya
+KGZ,Kirghizistan
+KHM,Cambodge
+KIR,Kiribati
+KNA,Saint-Kitts-et-Nevis
+KOR,Corée
+KWT,Koweït
+LAO,République démocratique populaire lao
+LBN,Liban
+LBR,Libéria
+LBY,Libye
+LCA,Sainte-Lucie
+LDC,Pays les moins développés
+LKA,Sri Lanka
+LLDC,Pays sans littoral
+LMIC,Pays à revenu moyen bas
+LMICWB,Pays à revenu moyen bas (World Bank)
+LSO,Lesotho
+LTU,Lituanie
+LUX,Luxembourg
+LVA,Lettonie
+MAC,Macao (Chine)
+MADCT,Pays et territoires développés plus avancés
+MAR,Maroc
+MDA,Moldova
+MDG,Madagascar
+MDV,Maldives
+MEX,Mexique
+MHL,Îles Marshall
+MKD,Macédoine du Nord
+MLI,Mali
+MLT,Malte
+MMR,Myanmar
+MNE,Monténégro
+MNG,Mongolie
+MOZ,Mozambique
+MRT,Mauritanie
+MSR,Montserrat
+MUS,Maurice
+MWI,Malawi
+MYS,Malaisie
+NAM,Namibie
+NCL,Nouvelle-Calédonie
+NER,Niger
+NGA,Nigéria
+NIC,Nicaragua
+NIU,Niue
+NLD,Pays-Bas
+NOR,Norvège
+NPL,Népal
+NRU,Nauru
+NZL,Nouvelle-Zélande
+O,Océanie
+O7,Mélanésie
+O7_X,Mélanésie non spécifié
+O8,Micronésie
+O8_X,Micronésie non spécifié
+O9,Polynésie
+O9_X,Polynésie non spécifié
+OLIC,Autres pays à faible revenu
+OLICWB,Pays à faible revenu (World Bank)
+OMN,Oman
+O_X,Océanie non specifié
+PAK,Pakistan
+PAN,Panama
+PER,Pérou
+PHL,Philippines
+PLW,Palaos
+PNG,Papouasie-Nouvelle-Guinée
+POL,Pologne
+PRK,République populaire démocratique de Corée
+PRT,Portugal
+PRY,Paraguay
+PSE,Autorité palestinienne ou Cisjordanie et bande de Gaza
+PYF,Polynésie française
+QAT,Qatar
+ROU,Roumanie
+RUS,Russie
+RWA,Rwanda
+S,Asie
+S4_S7,Asie du sud et centrale
+S4_S7_X,Asie du sud et centrale non spécifié
+S4_X,Asie centrale non spécifié
+S7_X,Asie du sud non spécifié
+S97,Extrême-Orient
+S97_X,Extrême-Orient non spécifié
+SAU,Arabie saoudite
+SDN,Soudan
+SEN,Sénégal
+SFRY_X,Etats ex-Yougoslavie non spécifié
+SGP,Singapour
+SIDS,Petits etats insulaires
+SLB,Îles Salomon
+SLE,Sierra Leone
+SLV,El Salvador
+SOM,Somalie
+SRB,Serbie
+SSD,Soudan du Sud
+STP,Sao Tomé-et-Principe
+SUR,Suriname
+SVK,République slovaque
+SVN,Slovénie
+SWE,Suède
+SWZ,Eswatini
+SYC,Seychelles
+SYR,République arabe syrienne
+S_X,Asie non spécifié
+TCD,Tchad
+TGO,Togo
+THA,Thaïlande
+TJK,Tadjikistan
+TKL,Tokélaou
+TKM,Turkménistan
+TLS,Timor-Leste
+TON,Tonga
+TTO,Trinité-et-Tobago
+TUN,Tunisie
+TUR,Türkiye
+TUV,Tuvalu
+TWN,Taipei chinois
+TZA,Tanzanie
+UGA,Ouganda
+UKR,Ukraine
+UMIC,Pays à revenu moyen haut
+UMICWB,Pays à revenu moyen haut (World Bank)
+URY,Uruguay
+USA,États-Unis
+UZB,Ouzbékistan
+VCT,Saint-Vincent-et-les-Grenadines
+VEN,Venezuela
+VNM,Viet Nam
+VUT,Vanuatu
+W,Monde
+WLF,Wallis-et-Futuna
+WSM,Samoa
+WXD,Reste du monde
+XKV,Kosovo
+YEM,Yémen
+ZAF,Afrique du Sud
+ZMB,Zambie
+ZWE,Zimbabwe

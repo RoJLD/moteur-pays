@@ -49,6 +49,7 @@ python lancer.py dsge                             # the same measures when house
 python lancer.py generations                      # pensions, care and debt until 2070, and which generation pays
 python lancer.py organisations                    # who belongs, pays and decides in the UN, IMF, EU, NATO and WTO
 python lancer.py traites                          # who promised what in seven texts, and who keeps it
+python lancer.py aide_commerce                    # development aid; embargoes, tariffs and trade agreements
 python lancer.py faillites                        # which shock makes firms fail, and how far it travels (France)
 python lancer.py comptes                          # the budget and the books of a small institution: two invented examples
 python lancer.py association                      # an invented association over a year: members, fees, general meeting, accounts

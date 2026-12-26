@@ -1,0 +1,48 @@
+# Past bans and agreements, read afterwards in the trade table. `avant` and `apres` are the years compared, `detours` the
+# neighbours through which banned goods may travel. Dates retyped from the source named.
+
+[russie]
+nom = "Sanctions contre la Russie"
+date = 2022-02-24
+partenaire = "RUS"
+avant = 2021
+apres = 2025
+attendu = "baisse"
+detours = ["ARM", "GEO", "KAZ", "KGZ", "TUR", "ARE", "UZB"]
+source = "Commission européenne, « Import and export bans », lu le 14 décembre 2026"
+
+[brexit]
+nom = "Sortie du Royaume-Uni du marché unique"
+date = 2021-01-01
+partenaire = "GBR"
+avant = 2019
+apres = 2024
+attendu = "baisse"
+source = "Accord de retrait, fin de la période de transition le 31 décembre 2020"
+
+[canada]
+nom = "Accord avec le Canada (CETA)"
+date = 2017-09-21
+partenaire = "CAN"
+avant = 2016
+apres = 2019
+attendu = "hausse"
+source = "Commission européenne, application provisoire depuis le 21 septembre 2017"
+
+[japon]
+nom = "Accord avec le Japon"
+date = 2019-02-01
+partenaire = "JPN"
+avant = 2018
+apres = 2024
+attendu = "hausse"
+source = "Commission européenne, en vigueur depuis le 1er février 2019"
+
+[etats_unis]
+nom = "Droits de douane américains de 2025"
+date = 2025-04-05
+partenaire = "USA"
+avant = 2024
+apres = 2025
+attendu = "baisse"
+source = "Banque nationale d'Autriche, bulletin T3/25"

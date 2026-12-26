@@ -22,6 +22,7 @@ python lancer.py menages         # who gains and who loses, by income and family
 python lancer.py reforme         # one file for a reform: cost, winners and losers, activity, debt (see reformes/README.md)
 python lancer.py association     # an invented association over a year (see modules/association/README.md)
 python lancer.py organisations   # who belongs, pays and decides in the UN, IMF, EU, NATO, WTO (see modules/organisations/commande.py)
+python lancer.py aide_commerce   # development aid, embargoes, tariffs and trade agreements (see modules/aide_commerce/commande.py)
 python lancer.py traites         # who promised what, and who keeps it (see modules/traites/commande.py)
 python lancer.py comptes         # budget and books of a small institution (see modules/comptabilite/README.md)
 python lancer.py plans                       # every recovery plan under every school of thought
@@ -178,6 +179,10 @@ def main() -> int:
         from modules.dsge.commande import lancer_dsge
 
         return lancer_dsge(options)
+    if demande == "aide_commerce":
+        from modules.aide_commerce.commande import lancer_aide_commerce
+
+        return lancer_aide_commerce(options)
     if demande == "organisations":
         from modules.organisations.commande import lancer_organisations
 

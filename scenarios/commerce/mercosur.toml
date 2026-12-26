@@ -1,0 +1,35 @@
+nom = "Accord entre l'Union européenne et le Mercosur"
+hypothese = "Les ventes françaises aux quatre pays montent fortement, mais ils n'achètent que 1 % de nos exportations : l'effet sur l'activité est à peine visible, autour de 0,05 %. Les droits tombent d'un coup, alors que l'accord les étale sur dix à quinze ans. Les droits européens sur les aliments ne bougent pas, à la place des quotas."
+pays = "fr"
+partenaires = ["ARG", "BRA", "PRY", "URY"]
+annee_commerce = 2024
+
+# Droits moyens de 2023 : Commission européenne, analyse économique du résultat négocié, tableau 4. Véhicules : « près de 20 % » dans le texte.
+# L'accord libère 91 % des importations du Mercosur et 92 % de celles de l'Union : le reste garde son droit.
+[droits_chez_eux]
+AZ = [0.079, 0.007]
+CA = [0.157, 0.014]
+CB = [0.25, 0.023]
+CC = [0.11, 0.010]
+CD = [0.024, 0.002]
+CE = [0.10, 0.009]
+CF = [0.066, 0.006]
+CG = [0.115, 0.010]
+CH = [0.129, 0.012]
+CI = [0.105, 0.009]
+CJ = [0.101, 0.009]
+CK = [0.101, 0.009]
+CL = [0.20, 0.018]
+CM = [0.172, 0.015]
+
+[droits_chez_nous]
+CB = [0.08, 0.006]
+CC = [0.01, 0.001]
+CE = [0.039, 0.003]
+CG = [0.043, 0.003]
+CH = [0.018, 0.001]
+CI = [0.025, 0.002]
+CJ = [0.018, 0.001]
+CK = [0.018, 0.001]
+CL = [0.024, 0.002]
+CM = [0.021, 0.002]

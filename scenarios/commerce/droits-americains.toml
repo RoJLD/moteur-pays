@@ -1,0 +1,18 @@
+nom = "Droits de douane américains de 20 %, 25 % sur les voitures et l'acier"
+hypothese = "Les droits annoncés en avril 2025, médicaments et énergie exemptés. Les ventes de biens aux États-Unis reculent d'environ un cinquième en cinq ans, et l'activité française de 0,1 à 0,3 %. L'aéronautique, premier produit vendu, est la plus touchée."
+pays = "fr"
+partenaires = ["USA"]
+annee_commerce = 2024
+
+# Hausses moyennes par groupe de produits, tableau 3 du bulletin T3/25 de la Banque nationale d'Autriche, scénario 2
+[droits_chez_eux]
+tous = 0.20
+BZ = 0
+CD = 0
+CE = 0.09  # chimie de base 1,7 %, cosmétiques 20 %
+CF = 0
+CH = 0.24
+CI = 0.19
+CJ = 0.185
+CK = 0.21
+CL = 0.22  # avions 21,5 %, voitures 25,6 %
