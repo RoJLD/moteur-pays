@@ -76,3 +76,8 @@ split between voters, so that a majority cannot take all of it).
 `[series.<code>]` is one kind of document: `nom`, `source`, `depart` (the event that starts the time), `duree` (none: kept for
 ever), `sort` once it is over (`conserver`, `eliminer`, `trier`), and `reserve = true` when only those with the right `archiver` may
 read it.
+
+## vie_privee
+
+`journal_acces` and `courrier` are the time each line of the access log, and each ended exchange of letters, is kept. `sauvegardes` is
+the number of daily copies. `autorite` says who hears complaints in the country, and `base` why the body may keep these data.

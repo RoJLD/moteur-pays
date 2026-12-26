@@ -14,6 +14,7 @@ REGLES = {
     "actes": "exemple-association",
     "participation": "exemple-groupe",
     "conservation": "exemple-groupe",
+    "vie_privee": "exemple-groupe",
 }
 TVA = """## Article 1
 
@@ -56,5 +57,6 @@ def groupe_invente() -> tuple[Groupe, dict[str, tuple[str, str]]]:
         g.deposer_projet(qui, budget, titre, "", cout)
     recit = "La réunion de rentrée a réuni 34 personnes. Le four partagé a été demandé trois fois.\n".encode()
     g.verser(alix, "Compte rendu de la réunion de rentrée", "courant", m.aujourdhui(), "rentree.txt", recit)
+    g.ecrire(lou, "Accès à la salle", "J'ai besoin d'une rampe pour venir aux séances. Est-ce possible ?")
     roles = {alix: "qui organise, préside et publie", noa: "membre", sacha: "membre", lou: "membre"}
     return g, {c: (m.noms()[c], r) for c, r in roles.items()}

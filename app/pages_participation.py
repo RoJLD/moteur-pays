@@ -66,7 +66,7 @@ class PagesParticipation:
     def petition(self, compte: str, jeton: str, p: Petition, message=None) -> str:
         base, aujourdhui, f = f"/petitions/{p.code}", self.g.m.aujourdhui(), self.formulaire
         corps = self._tete(p, "Lancée par")
-        corps += f'<div class="lavis"><h3>{len(p.soutiens)} signatures sur {p.requis} nécessaires</h3><progress max="{p.requis}" value="{min(len(p.soutiens), p.requis)}"></progress><p>'
+        corps += f'<div class="lavis"><h2>{len(p.soutiens)} signatures sur {p.requis} nécessaires</h2><progress max="{p.requis}" value="{min(len(p.soutiens), p.requis)}"></progress><p>'
         if p.atteinte:
             corps += f"Seuil atteint le {jour(p.atteinte)}."
             if not p.reponse:
@@ -240,7 +240,7 @@ class PagesParticipation:
                     + self.champ("texte", "À quoi il sert", lignes="petit", requis=False)
                     + self.champ("cout", "Coût, en euros", type_="number")
                 )
-                corps += f'<div class="lavis"><h3>Proposer un projet</h3>{f(f"{base}/projets", jeton, contenu + "<p>", "Proposer ce projet", True)}</div>'
+                corps += f'<div class="lavis"><h2>Proposer un projet</h2>{f(f"{base}/projets", jeton, contenu + "<p>", "Proposer ce projet", True)}</div>'
             if preside and b.en_lice():
                 corps += f'<div class="rangee">{f(f"{base}/voter", jeton, "", "Fermer le dépôt et ouvrir le vote")}</div>'
         return self.cadre(b.titre, corps, compte, message)

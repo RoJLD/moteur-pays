@@ -30,6 +30,8 @@ SECURITE = {
     "X-Frame-Options": "DENY",
     "Referrer-Policy": "same-origin",
     "Cache-Control": "no-store",
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "Cross-Origin-Resource-Policy": "same-origin",
 }
 CSP = "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
 # The simulator is one page with its code and data inside.
@@ -700,7 +702,9 @@ def _fermer(r: Requete) -> None:
     r.vers("/entree")
 
 
+import app.routes_boite
 import app.routes_documents
+import app.routes_donnees
 import app.routes_participation  # noqa: F401
 
 

@@ -128,4 +128,4 @@ passage), `votes`, `assemblees` (notice, quorum, minutes), `actes` (a register w
 law of each body in `regles/`; `reglement.py` holds what they share. `droits/` says who may do what, through dated roles,
 delegations, and organisations that people act for. `participation/` holds petitions, consultations and participatory budgets.
 `documents/` holds
-retention schedules and the search. `app/` puts accounts and screens on all of it but `demarches/`. Not done yet: entitlement to what is asked.
+retention schedules and the search. `vie_privee/` says how long what concerns people is kept. `app/` puts accounts and screens on all of it but `demarches/`. Not done yet: entitlement to what is asked.

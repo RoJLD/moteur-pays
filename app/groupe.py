@@ -12,8 +12,11 @@ from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import date
 
+from app.avis import ActionsAvis, EtatAvis
 from app.chiffrage import Fiche, changements, chiffrer
+from app.courrier import ActionsCourrier
 from app.documents import ActionsDocuments, EtatDocuments
+from app.donnees import ActionsDonnees
 from app.magasin import Magasin
 from app.participation import ActionsParticipation, EtatParticipation
 from modules.deliberation.actes import PUBLICATION, Acte, Registre, ReglesActes, lire_regles_actes
@@ -34,6 +37,7 @@ from modules.documents.conservation import lire_conservation
 from modules.droits.mandats import ORGANISER, Delegation, Mandat, Mandats, ReglesDroits, Representation, lire_droits
 from modules.participation.regles import lire_participation
 from modules.reglement import Irregularite
+from modules.vie_privee.regles import ReglesViePrivee, lire_vie_privee
 
 DEBAT, INSCRITE, ADOPTEE, REJETEE, RETIREE = "en débat", "à l'ordre du jour", "adoptée", "rejetée", "retirée"
 SIGNEE, PUBLIEE = "signée", "publiée"
@@ -45,6 +49,7 @@ LECTEURS = {
     "actes": lire_regles_actes,
     "participation": lire_participation,
     "conservation": lire_conservation,
+    "vie_privee": lire_vie_privee,
 }
 DOSSIERS = {
     "droits": "droits",
@@ -53,6 +58,7 @@ DOSSIERS = {
     "actes": "actes",
     "participation": "participation",
     "conservation": "conservation",
+    "vie_privee": "vie_privee",
 }
 
 
@@ -145,7 +151,7 @@ class Vive:
         return next((c for c in self.points if c not in self.resultats and c not in self.tombes), None)
 
 
-class Etat(EtatDocuments, EtatParticipation):
+class Etat(EtatAvis, EtatDocuments, EtatParticipation):
     """Everything the events say, up to the last one read."""
 
     def __init__(self):
@@ -158,6 +164,7 @@ class Etat(EtatDocuments, EtatParticipation):
         self.droits: ReglesDroits
         self.mandats: Mandats
         self.registre: Registre
+        self.vie_privee: ReglesViePrivee | None = None  # none for a group founded before
         self.propositions: dict[str, Proposition] = {}
         self.seances: dict[str, Vive] = {}
         super().__init__()
@@ -166,6 +173,7 @@ class Etat(EtatDocuments, EtatParticipation):
         genre = e["genre"].replace(".", "_")
         getattr(self, f"_{genre}")(e["contenu"], e["auteur"], date.fromisoformat(e["jour"]))
         self.rang = e["rang"]
+        self._annoncer(e)
 
     # --- The group and its people
 
@@ -175,6 +183,7 @@ class Etat(EtatDocuments, EtatParticipation):
         self.nom, self.institution, self.organe = c["nom"], c["institution"], c["organe"]
         self.assemblee, self.vote, self.actes, self.droits = (lues[g] for g in ("assemblee", "vote", "actes", "droits"))
         self.participation, self.conservation = lues.get("participation"), lues.get("conservation")
+        self.vie_privee = lues.get("vie_privee")
         self.mandats, self.registre = Mandats(self.droits), Registre(self.actes, self.institution)
 
     def _mandat_donne(self, c, auteur, jour) -> None:
@@ -362,7 +371,7 @@ def _chiffrage_final(p: Proposition) -> dict | None:
     return p.chiffrage if not amendes else amendes[0] if len(amendes) == 1 else None
 
 
-class Groupe(ActionsDocuments, ActionsParticipation):
+class Groupe(ActionsAvis, ActionsCourrier, ActionsDocuments, ActionsDonnees, ActionsParticipation):
     """The actions open to people. Each one is tried on the state before it is written."""
 
     def __init__(self, magasin: Magasin):
@@ -525,9 +534,9 @@ class Groupe(ActionsDocuments, ActionsParticipation):
                 self._donner(x["cree_par"], compte, role, self.m.aujourdhui(), None)
             return compte
 
-    def partir(self, compte: str) -> None:
+    def partir(self, compte: str, meme_en_seance: bool = False) -> None:
         """Close one's account. What was voted and signed stays, under an identifier that no longer has a name."""
-        if any(v.ouverte and compte in v.s.presents for v in self.etat.seances.values()):
+        if not meme_en_seance and any(v.ouverte and compte in v.s.presents for v in self.etat.seances.values()):
             raise Irregularite("Quittez d'abord la séance en cours")
         with self.m.ecriture():
             jour = self.m.aujourdhui()
@@ -540,6 +549,8 @@ class Groupe(ActionsDocuments, ActionsParticipation):
             if pouvoirs:
                 self._noter(compte, "pouvoirs.clos", codes=pouvoirs)
             self.m.effacer_compte(compte)
+        if self.copies:
+            self.copies.oublier(compte)
 
     # --- The debate
 
@@ -574,7 +585,7 @@ class Groupe(ActionsDocuments, ActionsParticipation):
     def _propos(texte: str, requis: bool) -> str:
         texte = texte.replace("\r\n", "\n").strip()
         if requis and not texte:
-            raise Irregularite("Écrivez votre argument")
+            raise Irregularite("Écrivez votre message")
         if len(texte) > PROPOS_MAX:
             raise Irregularite(f"{PROPOS_MAX} caractères au plus")
         return texte

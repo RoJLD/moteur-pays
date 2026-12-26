@@ -27,10 +27,11 @@ DROITS = {
     "signer": "signer une décision adoptée",
     "publier": "publier une décision signée",
     "archiver": "verser des documents, les geler et les éliminer",
+    "correspondre": "lire le courrier adressé au groupe et y répondre",
     ORGANISER: "inviter, donner et retirer des rôles",
 }
 # A person answers for these in their own name: an organisation cannot hold them.
-PERSONNELS = {"presider", "signer", "publier", "archiver", ORGANISER}
+PERSONNELS = {"presider", "signer", "publier", "archiver", "correspondre", ORGANISER}
 # A vote is lent by a proxy for one sitting, and the power to give rights must stay with whoever the group chose.
 JAMAIS_DELEGUES = {"voter", ORGANISER}
 

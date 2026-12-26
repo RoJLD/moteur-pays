@@ -82,7 +82,7 @@ class PagesDocuments:
                     requis=False,
                 )
             )
-            corps += f'<div class="lavis"><h3>Verser un document</h3>{self.formulaire("/documents", jeton, contenu + "<p>", "Verser", True, fichier=True)}</div>'
+            corps += f'<div class="lavis"><h2>Verser un document</h2>{self.formulaire("/documents", jeton, contenu + "<p>", "Verser", True, fichier=True)}</div>'
         verifier = '<label for="copie">Fichier à vérifier</label><input type="file" name="fichier" id="copie" required><p>'
         corps += (
             "<h2>Vérifier une copie</h2><p>L'app dit si un fichier est, au caractère près, un document versé ici, même éliminé depuis. Elle ne garde pas ce fichier.</p>"

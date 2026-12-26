@@ -6,13 +6,15 @@ A group proposes a text, sees what it costs, amends it, debates it, meets, votes
 python -m app essai            # an invented group, gone when the app stops
 python -m app                  # your group, kept in donnees/groupe.db
 python -m app ailleurs.db --port 8001
+python -m app --copie /media/usb          # also copy the group each day to another disk
+python -m app --restaurer donnees/sauvegardes/groupe-2026-12-26-201500.db
 ```
 
 Open the address it prints. In the trial you may act as any member; elsewhere each person signs in with a passkey (fingerprint,
 face or PIN of their device).
 
 **It listens on this machine only.** Passkeys are tied to `localhost`, so members use the same computer. Putting it online needs
-HTTPS, a domain name, backups and a review: none is done.
+HTTPS, a domain name and a security review: none is done.
 
 ## Who may do what
 
@@ -48,14 +50,39 @@ reads, where each figure cites its article. The app compares figures, not meanin
 - Reserved documents, such as payslips, are only seen by those who keep the archives, and each opening is logged.
 - The search reads texts, amendments, arguments, minutes, petitions and text files. It does not read inside PDF or Word files.
 
+## The box
+
+Each person has one: what waits for them, what happened since they last looked, and their letters with the group. What waits goes away
+once done. **Nothing is sent**: no email, no text message, so people must open the app to know. Letters are private and stay out of the
+chain, so they can be erased. When someone from the group opens them, the person sees it in their own access log. A letter proves
+nothing: it is not signed or fingerprinted.
+
 ## What is kept
 
 - Everything that happened is a chain of events in one SQLite file. Changing a past event breaks the chain, and the app then
-  refuses to start. Cutting off the end does not show unless someone noted the register's fingerprint elsewhere.
+  refuses to start. Cutting off the end shows only against a copy, or if someone noted the register's fingerprint elsewhere.
 - Events hold a random identifier, never a name. Names and passkeys sit apart: when someone leaves they are erased, and the
   decisions stay valid. What a person wrote in a text or an argument stays.
-- No email, no phone number. An invitation is a link: 30 days, one use, can be revoked, and only its fingerprint is stored.
+- No email address, no phone number. An invitation is a link: 30 days, one use, can be revoked, and only its fingerprint is stored.
 - Accesses are logged. Organisers read the whole log, each member the lines about them.
+
+- `/vie-privee` lists what is kept, why, how long and who sees it, and is open to anyone. It is written by hand in
+  `pages_donnees.py`: a new kind of data needs a new line there. Terms are in `regles/vie_privee/`, and applied every day the app is open.
+- Each person can download what the app holds about them, correct their name and close their account. No lawyer has read any of this.
+
+## Copies
+
+- When the app starts, and each day it stays open, it copies the group to `sauvegardes/`, reads the copy back and checks its chain. The
+  last 14 days are kept. An organiser is told when it fails. Without `--copie`, copies share the disk of the group and its fate.
+- Restoring sets the present file aside and never deletes it. Whoever closed their account since is erased again, and pending links are
+  revoked. Roles, and keys of lost devices, are those of the copy: check them.
+- A copy leaves out secret ballots that are not counted yet, since two copies would show who voted what. People vote again.
+- Copies are not encrypted. If the last one knows events that the group's file lacks, the app refuses to start and says how to restore.
+
+## Accessibility
+
+Every page was run through axe-core (WCAG 2.1 A and AA) in light, dark and phone width, with no error left. This finds part of the
+problems only: nobody using a screen reader has tried it, and the simulator was not checked.
 
 ## Limits
 

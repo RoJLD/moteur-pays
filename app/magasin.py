@@ -6,10 +6,11 @@ identifier. Names, keys and sessions are apart, so that a person can be erased w
 
 import hashlib
 import json
+import os
 import secrets
 import sqlite3
 import threading
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
@@ -36,6 +37,11 @@ CREATE TABLE IF NOT EXISTS liens (
   id TEXT PRIMARY KEY, empreinte TEXT NOT NULL UNIQUE, roles TEXT NOT NULL, compte TEXT, fin TEXT NOT NULL,
   cree_par TEXT, etat TEXT NOT NULL DEFAULT 'ouvert');
 CREATE TABLE IF NOT EXISTS acces (rang INTEGER PRIMARY KEY, instant TEXT NOT NULL, compte TEXT, par TEXT, genre TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS lectures (personne TEXT PRIMARY KEY, rang INTEGER NOT NULL, seulement_moi INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS fils (code TEXT PRIMARY KEY, personne TEXT NOT NULL, objet TEXT NOT NULL, clos_le TEXT);
+CREATE TABLE IF NOT EXISTS messages (
+  rang INTEGER PRIMARY KEY, fil TEXT NOT NULL REFERENCES fils ON DELETE CASCADE, du_groupe INTEGER NOT NULL, auteur TEXT NOT NULL,
+  instant TEXT NOT NULL, texte TEXT NOT NULL, lu INTEGER NOT NULL DEFAULT 0);
 CREATE TABLE IF NOT EXISTS pieces (code TEXT PRIMARY KEY, contenu BLOB NOT NULL);
 CREATE TABLE IF NOT EXISTS emargements (scrutin TEXT, votant TEXT, PRIMARY KEY (scrutin, votant)) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS urne (scrutin TEXT, cle TEXT, bulletin TEXT NOT NULL, PRIMARY KEY (scrutin, cle)) WITHOUT ROWID;
@@ -59,8 +65,25 @@ class Magasin:
         self.base = sqlite3.connect(chemin, check_same_thread=False, isolation_level=None)
         self.base.row_factory = sqlite3.Row
         self.base.executescript("PRAGMA foreign_keys = ON; PRAGMA secure_delete = ON;" + SCHEMA)
+        if chemin != ":memory:":
+            os.chmod(chemin, 0o600)  # other accounts of this machine have no business in it
         if "pour" not in {c["name"] for c in self._lire("PRAGMA table_info(sessions)")}:  # a file from the first version
             self.base.execute("ALTER TABLE sessions ADD COLUMN pour TEXT")
+
+    @classmethod
+    def lecture_seule(cls, base: sqlite3.Connection) -> "Magasin":
+        """Around a file opened elsewhere, to read it as it is."""
+        m = cls.__new__(cls)
+        m.verrou, m.base = threading.RLock(), base
+        base.row_factory = sqlite3.Row
+        return m
+
+    def reserver(self) -> None:
+        """Hold the file until the app stops. A second app, or a restoration, would otherwise work behind our back."""
+        self.base.execute("PRAGMA busy_timeout = 0")
+        self.base.execute("PRAGMA locking_mode = EXCLUSIVE")
+        self.base.execute("BEGIN EXCLUSIVE")
+        self.base.execute("COMMIT")
 
     @contextmanager
     def ecriture(self) -> Iterator[None]:
@@ -119,6 +142,10 @@ class Magasin:
             for e in self._lire("SELECT * FROM evenements WHERE rang > ? ORDER BY rang", apres)
         ]
 
+    def empreinte_au(self, rang: int) -> str | None:
+        x = self._une("SELECT empreinte FROM evenements WHERE rang = ?", rang)
+        return x and x["empreinte"]
+
     def verifier(self) -> list[str]:
         erreurs, precedente = [], ORIGINE
         for rang, e in enumerate(self.evenements(), 1):
@@ -130,12 +157,21 @@ class Magasin:
 
     # --- People
 
-    def _nommer(self, table: str, lettre: str, nom: str) -> str:
+    def _nom_libre(self, nom: str, sauf: str | None = None) -> str:
         nom = " ".join(nom.split())
         if not 2 <= len(nom) <= 60:
             raise Irregularite("Choisissez un nom de 2 à 60 caractères")
-        if any(self._une(f"SELECT 1 FROM {t} WHERE nom = ?", nom) for t in ("comptes", "organisations")):
-            raise Irregularite("Ce nom est déjà pris dans le groupe")
+        for table in ("comptes", "organisations"):
+            if (x := self._une(f"SELECT id FROM {table} WHERE nom = ?", nom)) and x["id"] != sauf:
+                raise Irregularite("Ce nom est déjà pris dans le groupe")
+        return nom
+
+    def renommer(self, compte: str, nom: str) -> None:
+        with self.ecriture():
+            self.base.execute("UPDATE comptes SET nom = ? WHERE id = ?", (self._nom_libre(nom, compte), compte))
+
+    def _nommer(self, table: str, lettre: str, nom: str) -> str:
+        nom = self._nom_libre(nom)
         identifiant = f"{lettre}_{secrets.token_hex(6)}"
         with self.ecriture():
             self.base.execute(f"INSERT INTO {table} VALUES (?, ?, ?)", (identifiant, nom, self.aujourdhui().isoformat()))
@@ -156,10 +192,12 @@ class Magasin:
         return self.personnes() | {c["id"]: c["nom"] for c in self._lire("SELECT id, nom FROM organisations")}
 
     def effacer_compte(self, compte: str) -> None:
-        """Forget who this was: the name, the keys, the sessions, the access log. The identifier stays in the chain, alone."""
+        """Forget who this was: the name, keys, sessions, access log, letters. The identifier stays in the chain, alone."""
         with self.ecriture():
             self.base.execute("DELETE FROM liens WHERE compte = ?", (compte,))
             self.base.execute("DELETE FROM acces WHERE compte = ?", (compte,))
+            self.base.execute("DELETE FROM fils WHERE personne = ?", (compte,))
+            self.base.execute("DELETE FROM lectures WHERE personne = ?", (compte,))
             self.base.execute("DELETE FROM comptes WHERE id = ?", (compte,))
 
     def ajouter_cle(self, compte: str, identifiant: str, publique: bytes, compteur: int) -> None:
@@ -231,6 +269,10 @@ class Magasin:
         with self.ecriture():
             self.base.execute("DELETE FROM sessions WHERE empreinte = ?", (_hache(secret),))
 
+    def sessions_de(self, compte: str) -> list[str]:
+        requete = "SELECT fin FROM sessions WHERE compte = ? AND fin >= ? ORDER BY fin"
+        return [x["fin"] for x in self._lire(requete, compte, self.maintenant().isoformat())]
+
     def fermer_sessions(self, compte: str) -> None:
         with self.ecriture():
             self.base.execute("DELETE FROM sessions WHERE compte = ?", (compte,))
@@ -270,6 +312,42 @@ class Magasin:
         with self.ecriture():
             self.base.execute("DELETE FROM pieces WHERE code = ?", (code,))
 
+    # --- What each person has read, and letters
+
+    def lecture(self, personne: str) -> tuple[int, bool]:
+        x = self._une("SELECT * FROM lectures WHERE personne = ?", personne)
+        return (x["rang"], bool(x["seulement_moi"])) if x else (0, False)
+
+    def noter_lecture(self, personne: str, rang: int | None = None, seulement_moi: bool | None = None) -> None:
+        avant = self.lecture(personne)
+        valeurs = (personne, max(avant[0], rang or 0), avant[1] if seulement_moi is None else seulement_moi)
+        with self.ecriture():
+            self.base.execute("INSERT OR REPLACE INTO lectures VALUES (?, ?, ?)", valeurs)
+
+    def fils(self, personne: str | None = None, code: str | None = None) -> list[sqlite3.Row]:
+        requete = "SELECT * FROM fils WHERE (?1 IS NULL OR personne = ?1) AND (?2 IS NULL OR code = ?2)"
+        return self._lire(requete, personne, code)
+
+    def messages(self, fil: str) -> list[sqlite3.Row]:
+        return self._lire("SELECT * FROM messages WHERE fil = ? ORDER BY rang", fil)
+
+    def creer_fil(self, code: str, personne: str, objet: str) -> None:
+        with self.ecriture():
+            self.base.execute("INSERT INTO fils VALUES (?, ?, ?, NULL)", (code, personne, objet))
+
+    def ajouter_message(self, fil: str, du_groupe: bool, auteur: str, texte: str) -> None:
+        with self.ecriture():
+            valeurs = (fil, du_groupe, auteur, self.maintenant().isoformat(timespec="seconds"), texte)
+            self.base.execute("INSERT INTO messages (fil, du_groupe, auteur, instant, texte) VALUES (?, ?, ?, ?, ?)", valeurs)
+
+    def marquer_messages(self, fil: str, lus_par_le_groupe: bool) -> None:
+        with self.ecriture():
+            self.base.execute("UPDATE messages SET lu = 1 WHERE fil = ? AND du_groupe = ?", (fil, not lus_par_le_groupe))
+
+    def clore_fil(self, code: str) -> None:
+        with self.ecriture():
+            self.base.execute("UPDATE fils SET clos_le = ? WHERE code = ?", (self.aujourdhui().isoformat(), code))
+
     # --- Access log
 
     def tracer(self, genre: str, compte: str | None, par: str | None = None) -> None:
@@ -281,6 +359,18 @@ class Magasin:
         """Accesses, last first, of everyone or about one person."""
         filtre, valeurs = ("WHERE compte = ?", (compte,)) if compte else ("", ())
         return self._lire(f"SELECT * FROM acces {filtre} ORDER BY rang DESC", *valeurs)
+
+    def purger_acces(self, passe: Callable[[str], bool]) -> None:
+        with self.ecriture():
+            for x in self._lire("SELECT DISTINCT substr(instant, 1, 10) AS jour FROM acces"):
+                if passe(x["jour"]):
+                    self.base.execute("DELETE FROM acces WHERE substr(instant, 1, 10) = ?", (x["jour"],))
+
+    def purger_courrier(self, passe: Callable[[str], bool]) -> None:
+        with self.ecriture():
+            for x in self._lire("SELECT code, clos_le FROM fils WHERE clos_le IS NOT NULL"):
+                if passe(x["clos_le"]):
+                    self.base.execute("DELETE FROM fils WHERE code = ?", (x["code"],))
 
     # --- Secret ballots: who voted on one side, what was voted on the other, and nothing to tie them
 
@@ -294,6 +384,9 @@ class Magasin:
 
     def emarges(self, scrutin: str) -> list[str]:
         return [x["votant"] for x in self._lire("SELECT votant FROM emargements WHERE scrutin = ? ORDER BY votant", scrutin)]
+
+    def emargements_de(self, votant: str) -> list[str]:
+        return [x["scrutin"] for x in self._lire("SELECT scrutin FROM emargements WHERE votant = ? ORDER BY scrutin", votant)]
 
     def vider_urne(self, scrutin: str) -> tuple[list[str], list[str]]:
         """Who voted and what was found in the box, each in alphabetical order, then forget the box."""
