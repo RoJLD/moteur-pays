@@ -25,7 +25,7 @@ def seuls(essai: Essai, multiplicateur: float) -> Controle:
     for code, p in pays.items():
         choc = code in essai.chocs
         # Without a shock of its own, the country is compared with the baseline every other command prints.
-        attendu = projeter(p.depart, p.trajectoire, p.reglages_avec((0.0,) * len(p.reference))) if choc else p.reference
+        attendu = p.seul() if choc else projeter(p.depart, p.trajectoire)
         pire = max(abs(a.dette - b.dette) for a, b in zip(monde.rendus[code].detail, attendu, strict=True))
         objet = f"{charger_pack(code).NOM}, dette de chaque année" + (", avec son propre choc" if choc else ", fil de l'eau")
         lignes.append(Ligne(objet, "écart nul", "écart nul" if pire == 0 else f"{pire:.3g} M", _etat(pire == 0)))

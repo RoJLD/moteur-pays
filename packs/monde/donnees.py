@@ -16,6 +16,21 @@ def registre() -> dict[str, dict[str, str]]:
     return DOSSIER.toml("pays.toml")
 
 
+@cache
+def unions() -> dict[str, dict]:
+    return DOSSIER.toml("unions.toml")
+
+
+def poids(union: str, annee: int) -> dict[str, float]:
+    """Each known member's share of the union's GDP. They add up to less than 1 when some members have no pack."""
+    fiche = unions()[union]
+    pib = {x["REF_AREA"]: float(x["OBS_VALUE"]) for x in DOSSIER.lire_table("echanges")
+           if x["TRANSACTION"] == "B1GQ" and int(x["TIME_PERIOD"]) == annee}  # fmt: skip
+    if ailleurs := [m for m in fiche["membres"] if registre()[m]["monnaie"] != fiche["monnaie"]]:
+        raise ValueError(f"{union}: {', '.join(ailleurs)} do not use {fiche['monnaie']}")
+    return {m: pib[registre()[m]["iso"]] / pib[fiche["iso"]] for m in fiche["membres"]}
+
+
 def annees_du_commerce() -> list[int]:
     return sorted({int(x["TIME_PERIOD"]) for x in DOSSIER.lire_table("commerce")})
 

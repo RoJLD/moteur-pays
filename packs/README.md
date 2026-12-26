@@ -136,4 +136,6 @@ currency. `python -m packs.monde.extraire` freezes, for all of them at once, the
 balanced by the OECD: what one country reports as sold is what the other reports as bought.
 
 To link one more country: a line in `pays.toml`, the extraction again, and its name in a scenario of `scenarios/monde/`.
-Countries must be projected over the same years; Japan starts a year earlier and cannot be linked yet.
+Countries are linked over the years they share.
+
+`unions.toml` lists currency unions: their currency, the OECD's code for their GDP, and the members that have a pack.

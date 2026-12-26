@@ -14,9 +14,9 @@
     "source": "OCDE, jeu DF_TABLE1",
     "producteur": "OCDE",
     "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
-    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE1,2.0/A.DEU+FRA+ITA+JPN+KOR+USA...B1GQ+P6+P7....XDC.V..T0102?startPeriod=2015&dimensionAtObservation=AllDimensions",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE1,2.0/A.DEU+FRA+ITA+JPN+KOR+USA+EA20...B1GQ+P6+P7....XDC.V..T0102?startPeriod=2015&dimensionAtObservation=AllDimensions",
     "extrait_le": "2026-12-26",
-    "observations": 198,
-    "sha256": "35e89896d0b3ed5a7887885358c320dffd034c5de029edd31106bce8b16eba58"
+    "observations": 231,
+    "sha256": "ffcce90c1d95088e9e344b137be106f53dd194a0d58876c24b4cec6185abfdc5"
   }
 }

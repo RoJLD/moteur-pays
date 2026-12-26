@@ -130,26 +130,45 @@ what they share. `droits/` says who may do what, through dated roles. `app/` put
 
 ## Several countries at once
 
-`monde/` is the world layer: it holds what belongs to no country, and links copies of the same country engine. Only trade is
-carried so far. Each country gets what its partners buy from it and returns what it buys abroad, both as a share away from
-its own path; the layer starts again until no figure moves. Whoever is not modelled is the rest of the world, which buys
-and sells what is left of each total and does not react.
+`monde/` is the world layer: it holds what belongs to no country, and links copies of the same country engine. Each country
+gets what its partners buy from it and returns what it buys abroad, both as a share away from its own path; the layer starts
+again until no figure moves. Whoever is not modelled is the rest of the world, which buys and sells what is left of each
+total and does not react.
 
 ```
-python lancer.py monde                                   # a German stimulus, and what reaches France and Italy
-python lancer.py monde controles                         # the five checks
-python lancer.py monde scenarios/monde/relance-allemande.toml
+python lancer.py monde                                                 # a German stimulus; France and Italy linked
+python lancer.py monde controles                                       # the five checks
+python lancer.py monde scenarios/monde/six-pays.toml                   # the same with the six countries
+python lancer.py monde scenarios/monde/relance-americaine.toml         # an American stimulus
+python lancer.py monde scenarios/monde/relance-allemande-zone-euro.toml  # with the euro area's shared interest rate
 ```
 
 The country linked here is the smallest one: today's debt projection, plus imports that follow GDP. What it sells abroad
 lifts its activity through the same multiplier as public spending. Links go through shares of exports, so no exchange rate is
 needed, and a country with another currency joins by its name in the scenario file. With links off, each country gives the
-figures it gives alone.
+figures it gives alone. Countries are linked over the years they share: Japan is projected from 2025, the others from 2026,
+so Japan runs its first year alone.
 
-German public spending of 1 point of GDP for two years lifts French GDP by 0.03 % with the middle multiplier, and by 0.003 to
-0.2 % across the three multipliers and an import reaction of 1 to 2. The ECB's EAGLE model finds under 0.1 % for the rest of
-the euro area when interest rates react, and 0.25 % at most when they are held. That estimate is for the rest of the euro
-area, not France, and its model has prices and rates: the comparison gives an order of magnitude and no more.
+How much a country imports when its demand rises is read in Bussière and others (2013), country by country: 1.4 for Germany
+to 1.9 for Italy, and the G7's 1.65 for South Korea, which the study leaves out. They are estimated on quarters and applied
+here to years. The low case is 1, the long-run value; the high case is the same study's reaction to GDP.
 
-Left out: prices, interest rates, exchange rates, who holds whose debt, and any reaction of the rest of the world. Trade
-shares are those of one year and do not move. The import reaction is a value chosen for the trial, not read in a study.
+A scenario can turn on a second channel, `canaux = ["commerce", "taux"]`, and name unions of `packs/monde/unions.toml`.
+Members of a union then share one interest rate, which rises by 0.5 point per % of the union's activity, after Taylor (1993).
+Members without a pack count in the union's GDP and are assumed not to move: France, Germany and Italy are 63 % of the euro
+area. The rate only changes what new borrowing costs.
+
+| Scenario, 1 point of GDP of public spending for two years | Result with the middle multiplier |
+|---|---|
+| Germany, three countries linked | French GDP +0.037 %, Italian +0.034 %; 0.003 to 0.17 % for France across multipliers and import reactions |
+| Germany, six countries linked | French GDP +0.037 %: three more countries change nothing visible |
+| United States, six countries | South Korea +0.11 %, Germany +0.07 %, Italy +0.06 %, Japan +0.06 %, France +0.05 % |
+| Germany, with the shared rate | the rate rises by 0.14 point; French debt in 2035 is 0.20 point of GDP higher, against 0.04 lower by trade alone |
+
+The ECB's EAGLE model finds under 0.1 % for the rest of the euro area after such a German stimulus when interest rates
+react, and 0.25 % at most when they are held. That estimate is for the rest of the euro area, not France, and its model has
+prices: the comparison gives an order of magnitude and no more.
+
+Left out: prices and inflation, exchange rates, who holds whose debt, what a higher rate does to activity, and any reaction
+of the rest of the world. Trade shares are those of one year and do not move. The shared rate ignores inflation, so it is a
+first sketch of a central bank, not the ECB's behaviour.

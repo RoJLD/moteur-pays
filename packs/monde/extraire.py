@@ -8,7 +8,7 @@ The trade table is the OECD's, already balanced: what one country reports as sol
 import csv
 import io
 
-from packs.monde.donnees import DOSSIER, MONDE, registre
+from packs.monde.donnees import DOSSIER, MONDE, registre, unions
 from packs.ocde import API, LICENCES, telecharger
 
 DEBUT = "2015"
@@ -62,5 +62,6 @@ def echanges(codes: list[str]) -> dict:
 
 if __name__ == "__main__":
     isos = sorted(x["iso"] for x in registre().values())
-    DOSSIER.ecrire_manifeste({"commerce": commerce(isos), "echanges": echanges(isos)})
+    zones = sorted(x["iso"] for x in unions().values())  # a union has a GDP, and no trade table of its own
+    DOSSIER.ecrire_manifeste({"commerce": commerce(isos), "echanges": echanges(isos + zones)})
     print(f"{len(isos)} pays figés dans {DOSSIER.racine / 'extraits'}")

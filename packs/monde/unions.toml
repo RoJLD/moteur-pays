@@ -1,0 +1,8 @@
+# Currency unions: one currency and one interest rate for several countries. `membres` lists the members that have a
+# pack; the others are counted in the union's GDP and assumed not to move.
+
+[zone_euro]
+nom = "Zone euro"
+iso = "EA20"
+monnaie = "EUR"
+membres = ["fr", "de", "it"]

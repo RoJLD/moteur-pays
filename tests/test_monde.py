@@ -5,10 +5,10 @@ import pytest
 
 from modules.dette_publique.dynamique import projeter
 from modules.dette_publique.scenarios import base, multiplicateurs
-from modules.monde.boucle import Recu, Rendu, relier
+from modules.monde.boucle import Recu, Rendu, Union, relier
 from modules.monde.commerce import RESTE, Matrice
 from modules.monde.controles import controler, effet, miroirs
-from modules.monde.essai import DEFAUT, construire, lancer, lire_essai
+from modules.monde.essai import DEFAUT, calendrier, construire, elasticite, hypotheses, lancer, lire_essai
 from packs.monde import donnees
 
 ESSAI = lire_essai(DEFAUT)
@@ -30,7 +30,8 @@ class Jouet:
     part: float
 
     def repondre(self, recu: Recu) -> Rendu:
-        return Rendu(tuple(d + self.part * x for d, x in zip(self.demande, recu.exportations, strict=True)))
+        achats = tuple(d + self.part * x for d, x in zip(self.demande, recu.exportations, strict=True))
+        return Rendu(achats, activite=achats)
 
 
 JOUETS = {"a": Jouet((0.02, 0.0), 0.5), "b": Jouet((0.0, 0.0), 0.4), "c": Jouet((0.0, -0.01), 0.3)}
@@ -119,15 +120,65 @@ def test_the_trial_passes_its_five_checks():
 
 def test_a_stimulus_reaches_partners_through_trade_only_when_linked():
     assert 0 < effet(ESSAI, CENTRAL) < ESSAI.reference.repere  # the hypothesis written before the run
-    assert effet(replace(ESSAI, hypotheses={"elasticite_importations": 2.0}), CENTRAL) > effet(ESSAI, CENTRAL)
+    assert effet(replace(ESSAI, cas="bas"), CENTRAL) < effet(ESSAI, CENTRAL) < effet(replace(ESSAI, cas="haut"), CENTRAL)
     relie, seul = lancer(ESSAI)[0], lancer(ESSAI, liens=False)[0]
     assert relie.rendus["fr"].detail[-1].dette < seul.rendus["fr"].detail[-1].dette
     assert relie.rendus["de"].detail[1].pib > seul.rendus["de"].detail[1].pib  # what Germany's partners buy back
 
 
-def test_countries_must_share_their_years():
-    with pytest.raises(ValueError, match="not projected over the same years"):
-        construire(replace(ESSAI, pays=("fr", "jp")), CENTRAL)
+def test_members_of_a_union_share_one_rate_and_the_others_get_none():
+    union = Union("u", {"a": 0.5, "b": 0.2, "z": 0.3}, 0.5)  # z is a member nobody models
+    monde = relier(JOUETS, MATRICE, 2, unions=(union,))
+    assert monde.recus["a"].taux == monde.recus["b"].taux and monde.recus["c"].taux == (0.0, 0.0)
+    attendu = 0.5 * (0.5 * monde.rendus["a"].activite[0] + 0.2 * monde.rendus["b"].activite[0])
+    assert monde.recus["a"].taux[0] == pytest.approx(attendu) and attendu > 0
+    assert relier(JOUETS, MATRICE, 2, liens=False, unions=(union,)).recus["a"].taux == (0.0, 0.0)
+    with pytest.raises(ValueError, match="two unions"):
+        relier(JOUETS, MATRICE, 2, unions=(union, Union("v", {"a": 1.0}, 0.5)))
+
+
+def test_a_country_projected_over_more_years_is_linked_on_the_shared_ones():
+    six = lire_essai(DEFAUT.with_name("six-pays.toml"))
+    assert calendrier(six) == base("fr")[1].annees and base("jp")[1].annees[0] == calendrier(six)[0] - 1
+    relie, seul = lancer(six)[0], lancer(six, liens=False)[0]
+    japon = relie.rendus["jp"].detail
+    assert len(japon) == len(calendrier(six)) + 1 and japon[0] == seul.rendus["jp"].detail[0]  # its first year runs alone
+    assert japon[2].pib > seul.rendus["jp"].detail[2].pib and len(relie.recus["jp"].exportations) == len(calendrier(six))
+    assert max(map(abs, relie.ecarts)) <= 1e-9 * relie.commerce
+    # The hypothesis written before the run: three more countries hardly change what reaches France.
+    assert abs(effet(replace(six, reference=ESSAI.reference), CENTRAL) - effet(ESSAI, CENTRAL)) < 0.005
+
+
+def test_an_american_stimulus_reaches_south_korea_most_and_france_least():
+    essai = lire_essai(DEFAUT.with_name("relance-americaine.toml"))
+    relie, seul = lancer(essai)[0], lancer(essai, liens=False)[0]
+    gains = {c: 100 * (relie.rendus[c].detail[2].pib / seul.rendus[c].detail[2].pib - 1) for c in essai.pays if c != "us"}
+    assert max(gains, key=gains.get) == "kr" and min(gains, key=gains.get) == "fr" and max(gains.values()) < 0.2
+
+
+def test_the_shared_rate_costs_france_more_than_trade_brings():
+    essai = lire_essai(DEFAUT.with_name("relance-allemande-zone-euro.toml"))
+    commerce = lancer(replace(essai, canaux=("commerce",)))[0]
+    relie, seul = lancer(essai)[0], lancer(essai, liens=False)[0]
+    assert relie.recus["fr"].taux == relie.recus["de"].taux == relie.recus["it"].taux
+    assert 0.001 < relie.recus["fr"].taux[1] < 0.002 and relie.recus["us"].taux[1] == 0  # about 0.14 point
+    dette = {nom: m.rendus["fr"].detail[-1].ratio for nom, m in (("seul", seul), ("commerce", commerce), ("relie", relie))}
+    assert dette["commerce"] < dette["seul"] < dette["relie"]
+    assert max(map(abs, relie.ecarts)) <= 1e-9 * relie.commerce
+    assert sum(donnees.poids("zone_euro", essai.annee_commerce).values()) == pytest.approx(0.63, abs=0.03)
+
+
+def test_each_country_takes_the_study_s_import_reaction_or_the_value_for_all():
+    valeurs = hypotheses()["elasticite_importations"]
+    assert elasticite(ESSAI, "de") == valeurs["valeur"]["de"] and elasticite(ESSAI, "kr") == valeurs["valeur"]["defaut"]
+    assert (
+        elasticite(replace(ESSAI, cas="bas"), "fr")
+        == 1.0
+        < elasticite(ESSAI, "fr")
+        < elasticite(replace(ESSAI, cas="haut"), "fr")
+    )
+    assert elasticite(replace(ESSAI, hypotheses={"elasticite_importations": 3.0}), "fr") == 3.0
+    assert construire(ESSAI, CENTRAL)[0]["de"].elasticite == valeurs["valeur"]["de"]
 
 
 def test_a_scenario_needs_its_hypothesis_and_known_settings(tmp_path):
@@ -135,6 +186,10 @@ def test_a_scenario_needs_its_hypothesis_and_known_settings(tmp_path):
     (tmp_path / "sans.toml").write_text(texte.replace("hypothese =", "#hypothese ="), encoding="utf-8")
     (tmp_path / "trop.toml").write_text("surprise = 1\n" + texte, encoding="utf-8")
     (tmp_path / "ailleurs.toml").write_text(texte.replace("[choc.de.", "[choc.us."), encoding="utf-8")
-    for nom, message in (("sans", "hypothesis"), ("trop", "unknown settings"), ("ailleurs", "a country of `pays`")):
+    (tmp_path / "canal.toml").write_text('canaux = ["prix"]\n' + texte, encoding="utf-8")
+    (tmp_path / "union.toml").write_text('unions = ["zone_dollar"]\n' + texte, encoding="utf-8")
+    cas = (("sans", "hypothesis"), ("trop", "unknown settings"), ("ailleurs", "a country of `pays`"), ("canal", "unknown channels"),
+           ("union", "unions missing"))  # fmt: skip
+    for nom, message in cas:
         with pytest.raises(ValueError, match=message):
             lire_essai(tmp_path / f"{nom}.toml")

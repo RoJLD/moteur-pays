@@ -6,13 +6,27 @@ from pathlib import Path
 
 from modules.dette_publique.dynamique import Reglages
 from modules.dette_publique.scenarios import RACINE, base, multiplicateurs
-from modules.monde.boucle import Monde, relier
+from modules.monde.boucle import Monde, Union, relier
 from modules.monde.commerce import Matrice
 from modules.monde.pays import PaysReduit
 from packs.monde import donnees
 
 DEFAUT = RACINE / "scenarios" / "monde" / "relance-allemande.toml"
-CHAMPS = {"nom", "hypothese", "ecrite_le", "pays", "annee_commerce", "choc", "reference", "hypotheses", "ajout"}
+CHAMPS = {
+    "nom",
+    "hypothese",
+    "ecrite_le",
+    "pays",
+    "annee_commerce",
+    "choc",
+    "reference",
+    "hypotheses",
+    "ajout",
+    "canaux",
+    "unions",
+}
+CANAUX = {"commerce": "ce que chaque pays achète aux autres", "taux": "le taux d'intérêt commun d'une union monétaire"}
+CAS = ("valeur", "bas", "haut")
 
 
 @dataclass(frozen=True)
@@ -36,6 +50,9 @@ class Essai:
     reference: Reference | None = None
     hypotheses: dict[str, float] = field(default_factory=dict)  # values that replace those of hypotheses/monde.toml
     ajout: str | None = None  # a country outside `pays`, which one check adds to see that nothing else has to change
+    canaux: tuple[str, ...] = ("commerce",)
+    unions: tuple[str, ...] = ()
+    cas: str = "valeur"  # which end of each hypothesis's range
 
 
 def hypotheses() -> dict:
@@ -52,6 +69,10 @@ def lire_essai(chemin: Path) -> Essai:
         raise ValueError(f"{chemin.name}: countries missing from packs/monde/pays.toml: {', '.join(sorted(inconnus))}")
     if inconnus := set(x.get("hypotheses", {})) - set(hypotheses()):
         raise ValueError(f"{chemin.name}: unknown hypotheses: {', '.join(sorted(inconnus))}")
+    if inconnus := set(x.get("canaux", ())) - set(CANAUX):
+        raise ValueError(f"{chemin.name}: unknown channels: {', '.join(sorted(inconnus))}")
+    if inconnus := set(x.get("unions", ())) - set(donnees.unions()):
+        raise ValueError(f"{chemin.name}: unions missing from packs/monde/unions.toml: {', '.join(sorted(inconnus))}")
     chocs = {}
     for code, choc in x.get("choc", {}).items():
         if set(choc) != {"solde_an"} or code not in x["pays"]:
@@ -60,31 +81,53 @@ def lire_essai(chemin: Path) -> Essai:
     r = x.get("reference")
     reference = Reference(r["pays"], tuple(r["annees"]), r["bas"], r["haut"], r["repere"], r["source"], r["url"]) if r else None
     return Essai(
-        x["nom"], x["hypothese"], tuple(x["pays"]), x["annee_commerce"], chocs, reference, x.get("hypotheses", {}), x.get("ajout")
-    )
+        x["nom"], x["hypothese"], tuple(x["pays"]), x["annee_commerce"], chocs, reference, x.get("hypotheses", {}),
+        x.get("ajout"), tuple(x.get("canaux", ("commerce",))), tuple(x.get("unions", ())),
+    )  # fmt: skip
+
+
+def elasticite(essai: Essai, code: str) -> float:
+    """The country's own value when the study gives one, else the study's value for all."""
+    if "elasticite_importations" in essai.hypotheses:
+        return essai.hypotheses["elasticite_importations"]
+    valeurs = hypotheses()["elasticite_importations"][essai.cas]
+    return valeurs.get(code, valeurs["defaut"])
+
+
+def calendrier(essai: Essai) -> tuple[int, ...]:
+    """The years every country is projected over. One that starts earlier runs its first years alone."""
+    communes = set.intersection(*(set(base(code)[1].annees) for code in essai.pays))
+    if not communes:
+        raise ValueError("the countries share no projected year")
+    return tuple(sorted(communes))
 
 
 def construire(essai: Essai, multiplicateur: float) -> tuple[dict[str, PaysReduit], tuple[int, ...]]:
-    """One reduced country per code, all on the same years."""
-    elasticite = essai.hypotheses.get("elasticite_importations", hypotheses()["elasticite_importations"]["valeur"])
-    pays, calendriers = {}, {}
+    """One reduced country per code, and the world's calendar."""
+    annees, pays = calendrier(essai), {}
     for code in essai.pays:
         depart, t = base(code)
-        calendriers[code] = t.annees
         choc = essai.chocs.get(code, {})
         if hors := set(choc) - set(t.annees):
             raise ValueError(f"{code}: no projection for {', '.join(map(str, sorted(hors)))}")
         reglages = Reglages(solde_an=tuple(choc.get(a, 0.0) / 100 for a in t.annees)) if choc else Reglages()
         ouverture = donnees.ouverture(code, essai.annee_commerce)
-        pays[code] = PaysReduit(depart, t, reglages, multiplicateur, ouverture, elasticite)
-    if len(set(calendriers.values())) > 1:
-        detail = ", ".join(f"{c} {a[0]} à {a[-1]}" for c, a in calendriers.items())
-        raise ValueError(f"the countries are not projected over the same years: {detail}")
-    return pays, next(iter(calendriers.values()))
+        pays[code] = PaysReduit(depart, t, reglages, multiplicateur, ouverture, elasticite(essai, code), annees)
+    return pays, annees
+
+
+def unions(essai: Essai) -> tuple[Union, ...]:
+    """The scenario's unions, when the interest rate channel is on."""
+    if "taux" not in essai.canaux:
+        return ()
+    h = hypotheses()["reaction_taux_activite"]
+    reaction = essai.hypotheses.get("reaction_taux_activite", h[essai.cas])
+    # Activity is a fraction and the reaction is in points per %, so the two hundreds cancel out.
+    return tuple(Union(donnees.unions()[u]["nom"], donnees.poids(u, essai.annee_commerce), reaction) for u in essai.unions)
 
 
 def lancer(essai: Essai, liens: bool = True, multiplicateur: float | None = None) -> tuple[Monde, tuple[int, ...], Matrice]:
     m = multiplicateurs()["central"]["valeur"] if multiplicateur is None else multiplicateur
     pays, annees = construire(essai, m)
     matrice = donnees.matrice(list(essai.pays), essai.annee_commerce)
-    return relier(pays, matrice, len(annees), liens), annees, matrice
+    return relier(pays, matrice, len(annees), liens, unions(essai)), annees, matrice
