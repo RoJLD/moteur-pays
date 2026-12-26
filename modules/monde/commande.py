@@ -25,7 +25,9 @@ def afficher_essai(essai: Essai) -> None:
     for c in essai.pays:
         parts = ", ".join(f"{noms[p]} {100 * x:.0f}" for p, x in matrice.debouches(c).items())
         print(f"  {noms[c]:14} {parts}")
-    touchees = sorted(({a for choc in essai.chocs.values() for a in choc} | {a for e in essai.emprunts.values() for a in e}) & set(annees))
+    touchees = sorted(
+        ({a for choc in essai.chocs.values() for a in choc} | {a for e in essai.emprunts.values() for a in e}) & set(annees)
+    )
     periode = f"moyenne {touchees[0]} à {touchees[-1]}"
 
     def moyenne(serie) -> float:
@@ -51,7 +53,9 @@ def afficher_essai(essai: Essai) -> None:
         suite = f"{part[c]:9.2f}{apres + part[c]:9.2f}" if communs else ""
         print(f"{noms[c]:14}{avant:9.2f}{apres:9.2f}{apres - avant:9.2f}{suite}")
     for e in communs:
-        print(f"L'union emprunte à {100 * e.taux[0]:.2f} % la première année : la moyenne de ses membres connus, pesés par leur PIB.")
+        print(
+            f"L'union emprunte à {100 * e.taux[0]:.2f} % la première année : la moyenne de ses membres connus, pesés par leur PIB."
+        )
     afficher_regles(essai, reference, monde, noms)
     print(f"\nLes pays s'accordent en {monde.tours} tours, sur {annees[0]} à {annees[-1]}.")
     if r := essai.reference:
@@ -73,14 +77,17 @@ def afficher_regles(essai: Essai, reference, monde, noms: dict[str, str]) -> Non
         fiche = donnees.unions()[u]
         if not (regles := donnees.regles(u)):
             continue
-        print(f"\nRègles de {fiche['nom']} : déficit sous {100 * regles.deficit_max:.0f} % du PIB, dette en baisse au-delà de 60 %")
+        print(
+            f"\nRègles de {fiche['nom']} : déficit sous {100 * regles.deficit_max:.0f} % du PIB, dette en baisse au-delà de 60 %"
+        )
         print(f"{'':14}{'':14}{'années en déficit':>19}{'dette, pts/an':>15}{'demandé':>9}")
         for c in (m for m in fiche["membres"] if m in essai.pays):
             for nom, resultat in (("fil de l'eau", reference), ("scénario", monde)):
                 d = resultat.rendus[c].detail
                 x = lire(regles, tuple(a.annee for a in d), tuple(a.deficit for a in d), tuple(a.ratio for a in d))
                 trop = f"{len(x.annees_en_deficit)} sur {len(d)}"
-                print(f"{noms[c]:14}{nom:14}{trop:>19}{-100 * x.baisse:+15.2f}{-100 * x.baisse_demandee:+9.2f}")
+                demande = f"{-100 * x.baisse_demandee:+9.2f}" if x.baisse_demandee else f"{'aucune':>9}"
+                print(f"{noms[c]:14}{nom:14}{trop:>19}{-100 * x.baisse:+15.2f}{demande}")
         print(f"Dette propre de chaque pays, dette commune exclue. {fiche['regles']['source']}.")
         print("Seules les valeurs de référence sont lues : ni trajectoire de dépenses nettes, ni solde corrigé du cycle.")
 

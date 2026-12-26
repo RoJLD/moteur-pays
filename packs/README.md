@@ -182,3 +182,4 @@ To link one more country: a line in `pays.toml`, the extraction again, and its n
 Countries are linked over the years they share.
 
 `unions.toml` lists currency unions: their currency, the OECD's code for their GDP, and the members that have a pack.
+A union's budget rules sit there too, as data: the ceiling on the deficit and the fall asked of the debt, with their source.

@@ -23,7 +23,7 @@ class Lecture:
 
     @property
     def respecte(self) -> bool:
-        return not self.annees_en_deficit and self.baisse >= self.baisse_demandee
+        return not self.annees_en_deficit and (not self.baisse_demandee or self.baisse >= self.baisse_demandee)
 
 
 def lire(regles: Regles, annees: tuple[int, ...], deficits: tuple[float, ...], dettes: tuple[float, ...]) -> Lecture:
