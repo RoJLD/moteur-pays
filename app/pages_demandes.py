@@ -141,6 +141,8 @@ class PagesDemandes:
             f"<small>{code}, {'' if sienne else 'de ' + d.demandeur + ', '}le {jour(d.evenements[0]['jour'])}</small></p>"
         )
         corps += self._ou_on_en_est(d, etat, sienne)
+        if s := self.g.suivi(code, d):
+            corps += self._versements(code, s, jeton, sienne)
         noms = {p.code: p.nom for p in d.demarche.pieces}
         manquent = [p for p in noms if p not in d._recues()]
         if en_cours and sienne and manquent:

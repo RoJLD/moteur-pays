@@ -66,6 +66,11 @@ def groupe_invente() -> tuple[Groupe, dict[str, tuple[str, str]]]:
     envois = [Envoi("statuts", "statuts.txt", "Association du Four partagé.\n".encode())]
     reponses = {"association": "Le Four partagé", "montant": 1500, "objet": "projet"}
     g.deposer_demande(sacha, "exemple-subvention-association", reponses, envois)
+    parent = {"naissance": date(1990, 4, 12), "enfant": False, "salaire": 1900}
+    foyer = {"residence": True, "couple": False, "logement": True}
+    foyer["personnes"] = [parent, {"naissance": date(2021, 2, 3), "enfant": True}]
+    prime = g.deposer_demande(lou, "fr-prime-activite", foyer, [Envoi("identite", "carte.txt", b"Une carte inventee.")])
+    g.decider_demande(alix, prime, "accord", "")
     fiches = [
         ("personnes", {"nom": "Exemple", "prenom": "Camille"}),
         ("adresses", {"voie": "3 rue des Essais", "code_postal": "00000", "localite": "Ville-Modèle", "pays": "FR"}),
