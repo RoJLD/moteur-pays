@@ -41,3 +41,5 @@ buy more while GDP falls. How much foreigners pay is uncertain.
 - Fuel use falls where the tax makes it dearer, whatever the machine at hand: no technology is described, and power plants cannot change fuel.
 - Emissions are split between fuels by a rough rule, and the share that comes from cement, steel or waste is a choice: `[procede]`.
 - Taxes and benefits of a reform move nothing here, since work offered does not change. Only what the State buys does.
+
+The simulator page shows these results with their limits beside them (`python lancer.py ecran`).

@@ -40,3 +40,5 @@ What it leaves out:
 - Sudden shocks, such as a heatwave year or a crisis. Losses here grow smoothly.
 - Links between pieces: a warmer world could also move people, and a transition could speed up invention.
 - What adapting to the climate costs and saves.
+
+The simulator page shows these results with their limits beside them (`python lancer.py ecran`).

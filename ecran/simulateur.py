@@ -7,12 +7,13 @@ its year. The page therefore holds the answer to one point of each measure, not 
 import ast
 from dataclasses import asdict
 
+from ecran.analyses import mondes_js, niveaux_js, territoires_js
 from modules.circuit.calage import lire_comportements
 from modules.circuit.economie import lire_economie
 from modules.circuit.modele import MESURES, simuler
 from modules.dette_publique.scenarios import base, charger_pack
 from modules.dsge.lecture import reponse
-from modules.foyers.cout import NOMS, SEUIL, cinquiemes
+from modules.foyers.cout import NOMS, SEUIL
 from modules.foyers.cout import pib as pib_des_regles
 from modules.foyers.echantillon import AGE_RSA, hypotheses, lire_echantillon
 from modules.generations.lecture import NAISSANCES, selon_la_naissance
@@ -131,18 +132,21 @@ def reforme_js(r: Reforme) -> dict:
 
 
 def foyers_js(pays: str) -> dict:
-    """The sample of modules/foyers, so that the page can cost any change of figures."""
+    """The sample of modules/foyers, so that the page can cost any change of figures.
+
+    Applying the law to all of them is the slowest step: the page does it itself, once, when a figure of the law first changes.
+    """
     champs = (
         "poids", "union", "salaire_1", "salaire_2", "pension_1", "pension_2", "age_1", "age_2", "enfants", "autres_1", "autres_2",
-        "capital", "demi_parts", "aide_logement", "effectif_50", "unites", "type", "cinquieme",
+        "capital", "demi_parts", "aide_logement", "effectif_50", "unites", "type", "heberge",
     )  # fmt: skip
     deux = lambda v: (*v, *([0] * (2 - len(v))))
     lignes = [
         (
             m.poids, m.union, *deux(m.salaires), *deux(m.pensions), *deux(m.ages), m.enfants, *deux(m.autres), m.capital,
-            m.demi_parts, int(m.aide_logement), int(m.effectif_50), m.unites, m.type, q,
+            m.demi_parts, int(m.aide_logement), int(m.effectif_50), m.unites, m.type, int(m.genre == "heberge"),
         )
-        for m, q in zip(lire_echantillon(pays), cinquiemes(pays), strict=True)
+        for m in lire_echantillon(pays)
     ]  # fmt: skip
     h = hypotheses()
     return {
@@ -185,6 +189,9 @@ def donnees_simulateur(pays: str = "fr") -> dict:
         "types": TYPES,
         "loi": loi_js(loi_du_pays(pays)),
         "foyers": foyers_js(pays),
+        "niveaux": niveaux_js(pays),
+        "territoires": territoires_js(),
+        "mondes": mondes_js(),
         "jour": JOUR,
         "vedettes": VEDETTES,
         "cas_types": {k: asdict(c) for k, c in lire_cas_types(pays).items()},

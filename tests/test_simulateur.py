@@ -25,7 +25,7 @@ from modules.reformes.reforme import (
 from modules.regles.cas_types import FOYER, JOUR, calculer, lire_cas_types, loi_du_pays
 from modules.regles.formules import arrondi, tronque
 
-SCRIPTS = ("moteur.js", "plans.js", "regles.js", "foyers.js", "simulateur.js")
+SCRIPTS = ("moteur.js", "plans.js", "regles.js", "foyers.js", "simulateur.js", "analyses.js")
 besoin_de_node = pytest.mark.skipif(not shutil.which("node"), reason="needs Node.js")
 
 

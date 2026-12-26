@@ -14,7 +14,7 @@ RANGS = [(i + 0.5) / 4000 for i in range(4000)]
 
 
 def test_the_shape_of_the_whole_population_finds_its_points_and_its_two_ends():
-    f, _ = forme()
+    f = forme()
     e = publies()["ensemble"]
     for k, v in e["centiles"].items():
         assert f(int(k) / 100) == pytest.approx(v)

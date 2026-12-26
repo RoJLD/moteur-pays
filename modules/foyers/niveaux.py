@@ -26,7 +26,6 @@ TYPES = {
     "C_C_LE3": "couple_enfants",
 }
 PAUVRE = 0.6  # of the median: the European definition of the poverty line
-Fonction = Callable[[float], float]
 
 
 @dataclass(frozen=True)
@@ -65,66 +64,85 @@ def publies(pays: str = "fr") -> dict:
     return tomllib.loads((PACKS / pays / "foyers" / "niveaux.toml").read_text(encoding="utf-8"))
 
 
-def _droites(noeuds: list[tuple[float, float]]) -> Fonction:
-    xs = [x for x, _ in noeuds]
-
-    def f(x: float) -> float:
-        i = min(max(bisect_right(xs, x) - 1, 0), len(xs) - 2)
-        (a, u), (b, v) = noeuds[i], noeuds[i + 1]
-        return u + (v - u) * (x - a) / (b - a)
-
-    return f
+def _entre(points: tuple[tuple[float, float], ...], x: float) -> float:
+    """Straight lines between points sorted by their first value."""
+    i = min(max(bisect_right(points, x, key=lambda p: p[0]) - 1, 0), len(points) - 2)
+    (a, u), (b, v) = points[i], points[i + 1]
+    return u + (v - u) * (x - a) / (b - a)
 
 
-@cache
-def forme(pays: str = "fr") -> tuple[Fonction, float]:
-    """(standard of living at each rank of the whole population, power that shapes the bottom).
+@dataclass(frozen=True)
+class Forme:
+    """Standard of living at each rank of the whole population.
 
-    Straight lines between published hundredths; above the last, a Pareto tail that finds the mean of the best-off tenth.
+    Straight lines between published hundredths; below the first, a power of the rank; above the last, a Pareto tail. Both ends
+    find the published mean of their tenth.
     """
-    e = publies(pays)["ensemble"]
-    c = {int(k) / 100: float(v) for k, v in e["centiles"].items()}
-    haut = max(c)
-    # Mean of the last tenth: half of it on the last straight line, half in the tail, whose mean is a / (a - 1) times its foot.
-    queue = 2 * e["moyenne_haute"] - (c[0.9] + c[haut]) / 2
-    alpha = queue / (queue - c[haut])
-    # Same for the first tenth: below the first point, a power of the rank.
-    bas = min(c)
-    puissance = c[bas] / (2 * e["moyenne_basse"] - (c[bas] + c[0.1]) / 2) - 1
-    milieu = _droites(sorted(c.items()))
 
-    def f(u: float) -> float:
+    points: tuple[tuple[float, float], ...]
+    puissance: float
+    alpha: float
+
+    def __call__(self, u: float) -> float:
+        (bas, premier), (haut, dernier) = self.points[0], self.points[-1]
         if u < bas:
-            return c[bas] * (u / bas) ** puissance
-        return milieu(u) if u <= haut else c[haut] * ((1 - haut) / (1 - u)) ** (1 / alpha)
-
-    return f, puissance
+            return premier * (u / bas) ** self.puissance
+        return _entre(self.points, u) if u <= haut else dernier * ((1 - haut) / (1 - u)) ** (1 / self.alpha)
 
 
-@cache
-def niveau(type_: str, pays: str = "fr") -> Fonction:
+@dataclass(frozen=True)
+class Courbe:
     """Standard of living at each rank among one kind of family.
 
     Up to the median, the published points (shares under 50 and 60 % of the national median). Above, the shape of the whole
     population, stretched so that the mean of this kind of family is found.
     """
-    p, (tous, puissance) = publies(pays), forme(pays)
-    t, mediane = p["types"][type_], p["ensemble"]["centiles"]["50"]
-    points = [(t["sous_50"] / 100, 0.5 * mediane), (t["sous_60"] / 100, 0.6 * mediane), (0.5, t["mediane"])]
-    milieu, (bas, seuil) = _droites(points), points[0]
+
+    points: tuple[tuple[float, float], ...]
+    forme: Forme
+    mediane_de_tous: float
+    etirement: float
+
+    def __call__(self, u: float) -> float:
+        bas, seuil = self.points[0]
+        if u < bas:
+            return seuil * (u / bas) ** self.forme.puissance
+        milieu, mediane = self.points[-1]
+        return _entre(self.points, u) if u <= milieu else mediane * (self.forme(u) / self.mediane_de_tous) ** self.etirement
+
+    def valeurs(self) -> dict:
+        """The same curve as numbers, for the page of the simulator."""
+        f = self.forme
+        return {
+            "points": self.points, "etirement": self.etirement, "mediane": self.mediane_de_tous,
+            "forme": {"points": f.points, "puissance": f.puissance, "alpha": f.alpha},
+        }  # fmt: skip
+
+
+@cache
+def forme(pays: str = "fr") -> Forme:
+    e = publies(pays)["ensemble"]
+    c = {int(k) / 100: float(v) for k, v in e["centiles"].items()}
+    bas, haut = min(c), max(c)
+    # Mean of the last tenth: half of it on the last straight line, half in the tail, whose mean is a / (a - 1) times its foot.
+    queue = 2 * e["moyenne_haute"] - (c[0.9] + c[haut]) / 2
+    # Same for the first tenth, whose bottom half is a power of the rank.
+    puissance = c[bas] / (2 * e["moyenne_basse"] - (c[bas] + c[0.1]) / 2) - 1
+    return Forme(tuple(sorted(c.items())), puissance, queue / (queue - c[haut]))
+
+
+@cache
+def niveau(type_: str, pays: str = "fr") -> Courbe:
+    p = publies(pays)
+    t, mediane = p["types"][type_], float(p["ensemble"]["centiles"]["50"])
+    points = ((t["sous_50"] / 100, 0.5 * mediane), (t["sous_60"] / 100, 0.6 * mediane), (0.5, float(t["mediane"])))
     n = 2000
     rangs = [(i + 0.5) / n for i in range(n)]
-
-    def f(u: float, etirement: float) -> float:
-        if u < bas:
-            return seuil * (u / bas) ** puissance
-        return milieu(u) if u <= 0.5 else t["mediane"] * (tous(u) / mediane) ** etirement
-
     a, b = 0.3, 1.5
     for _ in range(40):
         m = (a + b) / 2
-        a, b = (m, b) if sum(f(u, m) for u in rangs) / n < t["moyenne"] else (a, m)
-    return lambda u: f(u, a)
+        a, b = (m, b) if sum(map(Courbe(points, forme(pays), mediane, m), rangs)) / n < t["moyenne"] else (a, m)
+    return Courbe(points, forme(pays), mediane, a)
 
 
 def _personnes(m: Menage) -> float:
