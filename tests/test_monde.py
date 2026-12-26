@@ -5,10 +5,11 @@ import pytest
 
 from modules.dette_publique.dynamique import projeter
 from modules.dette_publique.scenarios import base, multiplicateurs
-from modules.monde.boucle import Recu, Rendu, Union, relier
+from modules.monde.boucle import Emprunt, Recu, Rendu, Union, relier
 from modules.monde.commerce import RESTE, Matrice
 from modules.monde.controles import controler, effet, miroirs
-from modules.monde.essai import DEFAUT, calendrier, construire, elasticite, hypotheses, lancer, lire_essai
+from modules.monde.essai import DEFAUT, calendrier, construire, elasticite, emprunts, hypotheses, lancer, lire_essai
+from modules.monde.regles_budgetaires import Regles, lire
 from packs.monde import donnees
 
 ESSAI = lire_essai(DEFAUT)
@@ -193,3 +194,74 @@ def test_a_scenario_needs_its_hypothesis_and_known_settings(tmp_path):
     for nom, message in cas:
         with pytest.raises(ValueError, match=message):
             lire_essai(tmp_path / f"{nom}.toml")
+
+
+EMPRUNT = Emprunt((0.01, 0.0, 0.0), (0.05, 0.05, 0.05), {"a": 0.5, "b": 0.25}, {"a": 0.5, "b": 0.25}, {"a": 0.25, "b": 0.5},
+                  {"a": (100.0, 100.0, 100.0), "b": (50.0, 55.0, 60.5)})  # fmt: skip
+
+
+def test_a_common_loan_gives_each_member_its_money_then_its_part_of_the_interest_and_of_the_debt():
+    a, b = EMPRUNT.recu("a"), EMPRUNT.recu("b")
+    # Both receive their share of the union's GDP: 1 point of their own. Interest starts the year after.
+    assert a.transferts == b.transferts == (0.01, 0.0, 0.0)
+    assert a.contributions == pytest.approx((0.0, 0.00025, 0.00025))
+    # b carries twice its weight, and its part weighs less as it grows by 10 % a year.
+    assert EMPRUNT.part("a") == pytest.approx((0.005, 0.005, 0.005))
+    assert EMPRUNT.part("b") == pytest.approx((0.02, 0.02 / 1.1, 0.02 / 1.21))
+    assert b.contributions == pytest.approx((0.0, 0.001 / 1.1, 0.001 / 1.21))
+
+
+def test_the_loop_hands_a_common_loan_to_members_only_and_not_with_links_off():
+    jouets = JOUETS | {"a": Jouet((0.0,) * 3, 0.5), "b": Jouet((0.0,) * 3, 0.4), "c": Jouet((0.0,) * 3, 0.3)}
+    monde = relier(jouets, MATRICE, 3, emprunts=(EMPRUNT,))
+    assert monde.recus["a"].transferts == (0.01, 0.0, 0.0) and monde.recus["c"].transferts == (0.0,) * 3
+    assert monde.recus["b"].contributions[1] > 0
+    assert relier(jouets, MATRICE, 3, liens=False, emprunts=(EMPRUNT,)).recus["a"].transferts == (0.0,) * 3
+
+
+def test_money_from_a_common_loan_lifts_activity_like_own_spending_and_leaves_the_country_s_debt_lower():
+    national, commun = (lire_essai(DEFAUT.parent / f"{nom}.toml") for nom in ("relances-nationales", "emprunt-commun"))
+    seul, annees, _ = lancer(national, multiplicateur=CENTRAL)
+    ensemble = lancer(commun, multiplicateur=CENTRAL)[0]
+    parts = {e_c: e.part(e_c)[-1] for e in emprunts(commun, construire(commun, CENTRAL)[0], annees) for e_c in e.pib}
+    assert set(parts) == {"fr", "de", "it"}
+    for c in parts:
+        en_2027 = annees.index(2027) + (len(seul.rendus[c].detail) - len(annees))
+        assert ensemble.rendus[c].detail[en_2027].pib == pytest.approx(seul.rendus[c].detail[en_2027].pib, rel=1e-4)
+        assert ensemble.rendus[c].detail[-1].ratio < seul.rendus[c].detail[-1].ratio
+    # The hypotheses written before the run: Italy gains and Germany loses, each by less than 0.2 point of GDP.
+    ecart = {c: 100 * (ensemble.rendus[c].detail[-1].ratio + parts[c] - seul.rendus[c].detail[-1].ratio) for c in parts}
+    assert ecart["it"] < 0 < ecart["de"] and max(map(abs, ecart.values())) < 0.2
+
+
+def test_three_national_stimuli_cost_italy_most_but_less_than_the_two_points_first_written():
+    national = lire_essai(DEFAUT.parent / "relances-nationales.toml")
+    avec = lancer(national, multiplicateur=CENTRAL)[0]
+    sans = lancer(replace(national, chocs={}), liens=False, multiplicateur=CENTRAL)[0]
+    hausse = {c: 100 * (avec.rendus[c].detail[-1].ratio - sans.rendus[c].detail[-1].ratio) for c in ("fr", "de", "it")}
+    assert hausse["it"] == max(hausse.values()) and 1.0 < hausse["it"] < 1.5
+
+
+def test_budget_rules_count_the_years_in_deficit_and_ask_more_of_a_higher_debt():
+    regles = Regles(0.03, ((0.6, 0.005), (0.9, 0.01)))
+    haute = lire(regles, (1, 2, 3), (0.04, 0.03, 0.02), (1.0, 0.99, 0.97))
+    assert haute.annees_en_deficit == (1,) and haute.baisse == pytest.approx(0.015) and haute.baisse_demandee == 0.01
+    assert not haute.respecte
+    moyenne = lire(regles, (1, 2, 3), (0.01, 0.01, 0.01), (0.8, 0.79, 0.79))
+    assert moyenne.baisse_demandee == 0.005 and moyenne.respecte
+    assert lire(regles, (1, 2), (0.0, 0.0), (0.5, 0.55)).respecte  # under the lowest threshold, the debt may rise
+    with pytest.raises(ValueError, match="two years"):
+        lire(regles, (1,), (0.0,), (0.5,))
+
+
+def test_the_euro_area_s_rules_are_read_from_its_file():
+    regles = donnees.regles("zone_euro")
+    assert regles.deficit_max == 0.03 and dict(regles.paliers) == {0.9: 0.01, 0.6: 0.005}
+
+
+def test_a_common_loan_must_name_a_union_of_the_scenario(tmp_path):
+    texte = (DEFAUT.parent / "emprunt-commun.toml").read_text(encoding="utf-8")
+    faux = tmp_path / "faux.toml"
+    faux.write_text(texte.replace('unions = ["zone_euro"]', ""), encoding="utf-8")
+    with pytest.raises(ValueError, match="common loan"):
+        lire_essai(faux)

@@ -6,3 +6,18 @@ nom = "Zone euro"
 iso = "EA20"
 monnaie = "EUR"
 membres = ["fr", "de", "it"]
+
+# The reference values of the Union's budget rules, as reformed in 2024 (Regulation 2024/1263). The margin of 1.5 % of GDP
+# asked of the deficit corrected for the cycle is left out: that deficit is not computed here.
+[zone_euro.regles]
+deficit_max = 3.0  # % of GDP
+source = "Parlement européen, fiche thématique 89, « The EU framework for fiscal policies »"
+url = "https://www.europarl.europa.eu/factsheets/en/sheet/89/the-eu-framework-for-fiscal-policies"
+
+[[zone_euro.regles.baisse_dette]]  # least average fall of the debt, in points of GDP a year
+au_dessus = 90.0
+par_an = 1.0
+
+[[zone_euro.regles.baisse_dette]]
+au_dessus = 60.0
+par_an = 0.5

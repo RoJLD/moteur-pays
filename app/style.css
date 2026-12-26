@@ -6,7 +6,7 @@ header.haut b{font:20px Georgia,serif;margin-right:auto}
 header.haut nav{display:flex;flex-wrap:wrap;gap:0 20px}header.haut a{color:var(--encre);text-decoration:none;padding:10px 0}header.haut a[aria-current]{border-bottom:2px solid var(--teal)}
 main{max-width:860px;margin:0 auto;padding:28px 16px 80px}
 h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.2;text-wrap:balance}h1{font-size:34px;margin:0 0 8px}h2{font-size:25px;margin:40px 0 10px}h3{font-size:16px;margin:22px 0 4px}
-a{color:var(--teal)}p{margin:0 0 12px;max-width:70ch}.sourd,small{color:var(--sourd)}small{font-size:14px}
+a{color:var(--teal)}p{margin:0 0 12px;max-width:70ch}.sourd,small{color:var(--sourd)}small{font-size:14px;overflow-wrap:anywhere}
 ul.liste{list-style:none;padding:0;margin:0}ul.liste>li{border-top:1px solid var(--trait);padding:14px 0}
 ul.liste>li>a:first-child{font-size:18px}
 .statut{border:1px solid var(--trait);border-radius:4px;padding:2px 8px;font-size:14px;white-space:nowrap}
@@ -37,3 +37,4 @@ footer.bas{border-top:1px solid var(--trait);padding:16px max(4vw,16px);display:
 ol.liste{padding-left:20px;margin:0}ol.liste>li{padding:8px 0}ol.liste p{margin:2px 0}ul.liste form{margin:8px 0}
 fieldset.ligne{border:1px solid var(--trait);border-radius:6px;padding:0 16px 16px}fieldset.ligne legend{padding:0 6px}label>input,label>select,label>textarea{font-weight:400;margin-top:4px}
 pre{font:13px/1.5 ui-monospace,monospace;overflow-x:auto;background:var(--fond);border:1px solid var(--trait);border-radius:6px;padding:12px}
+table.comptes{margin-bottom:18px}table.comptes th[scope=col]:not(:first-child){font-weight:400;color:var(--sourd)}table.comptes td{white-space:nowrap}
