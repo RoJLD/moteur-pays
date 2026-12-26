@@ -14,6 +14,9 @@ python lancer.py generations     # pensions, care and debt until 2070, and who p
 python lancer.py faillites       # which shock makes firms fail, and how far it travels (see modules/faillites/commande.py)
 python lancer.py menages         # who gains and who loses, by income and family (see modules/menages/commande.py)
 python lancer.py reforme         # one file for a reform: cost, winners and losers, activity, debt (see reformes/README.md)
+python lancer.py evaluation      # what a reform promised and what was observed (see modules/evaluation/commande.py)
+python lancer.py transparence    # interests, meetings and lobbying, on invented people (see modules/transparence/commande.py)
+python lancer.py regalien        # justice, police, rescue, defence, diplomacy, asylum (see modules/regalien/commande.py)
 python lancer.py plans                       # every recovery plan under every school of thought
 python lancer.py plans choc-de-taux          # the same in another world of hypotheses/mondes/
 python lancer.py modeles                     # the same shocks as the official models
@@ -160,6 +163,18 @@ def main() -> int:
         from modules.generations.commande import lancer_generations
 
         return lancer_generations(options)
+    if demande == "evaluation":
+        from modules.evaluation.commande import lancer_evaluation
+
+        return lancer_evaluation(options)
+    if demande == "transparence":
+        from modules.transparence.commande import lancer_transparence
+
+        return lancer_transparence(options)
+    if demande == "regalien":
+        from modules.regalien.commande import lancer_regalien
+
+        return lancer_regalien(options)
     if demande == "cout":
         from modules.foyers.cout import lancer_cout
 
