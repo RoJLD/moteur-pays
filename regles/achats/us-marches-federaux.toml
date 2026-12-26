@@ -1,0 +1,25 @@
+# Only the two amounts that change the procedure, raised on 1 October 2025. The many exceptions, set-asides for small firms, the
+# waits and the changes to a contract are left out, and so is the interest rate, set twice a year by the Treasury.
+nom = "Achats fédéraux"
+source = "États-Unis, Federal Acquisition Regulation, partie 2.101, seuils au 1er octobre 2025, acquisition.gov/threshold-changes ; délai de paiement : Prompt Payment Act"
+depuis = 2025-10-01
+monnaie = "$"
+paliers = [
+    { depuis = 0, procedure = "micro", categories = ["achat"] },
+    { depuis = "15000.01", procedure = "simplifiee", categories = ["achat"] },
+    { depuis = "350000.01", procedure = "complete", categories = ["achat"] },
+]
+paiement = { delai = { jours = 30 } }
+
+[categories]
+achat = "Fournitures et services"
+
+[procedures.micro]
+nom = "Petit achat, sans mise en concurrence"
+concurrence = false
+
+[procedures.simplifiee]
+nom = "Procédure simplifiée"
+
+[procedures.complete]
+nom = "Mise en concurrence complète"

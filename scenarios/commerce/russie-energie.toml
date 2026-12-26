@@ -1,0 +1,9 @@
+nom = "Ne plus acheter d'énergie à la Russie"
+hypothese = "La France remplace en un an tout le pétrole, le gaz, le charbon et les carburants russes de 2021 par d'autres fournisseurs, un peu plus chers. La perte reste sous un demi-point de PIB, parce que la Russie n'est qu'un fournisseur parmi d'autres. Le modèle ne voit ni la hausse mondiale des prix, ni une pénurie."
+pays = "fr"
+partenaires = ["RUS"]
+annee_commerce = 2021
+
+[achats_interdits]
+BZ = 1
+CD = 1

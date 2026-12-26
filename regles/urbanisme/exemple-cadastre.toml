@@ -1,0 +1,27 @@
+# An invented village. Coordinates are metres; the street runs along the south side.
+nom = "Cadastre d'un village inventé"
+source = "Exemple inventé"
+
+[parcelles.A1]
+contour = [[[0, 0], [20, 0], [20, 30], [0, 30]]]
+depuis = 1990-01-01
+acte = "Acte inventé 1"
+detenteurs = { P-001 = "1/2", P-002 = "1/2" }
+
+[parcelles.A2]
+contour = [[[20, 0], [50, 0], [50, 30], [20, 30]]]
+depuis = 1990-01-01
+acte = "Acte inventé 2"
+detenteurs = { P-003 = "1" }
+
+[parcelles.A3]
+contour = [[[0, 30], [50, 30], [50, 60], [0, 60]]]
+depuis = 1990-01-01
+acte = "Acte inventé 3"
+detenteurs = { P-004 = "1" }
+
+[parcelles.B1]
+contour = [[[50, 0], [150, 0], [150, 60], [50, 60]]]
+depuis = 1990-01-01
+acte = "Acte inventé 4"
+detenteurs = { P-005 = "2/3", P-006 = "1/3" }

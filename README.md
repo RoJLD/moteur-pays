@@ -20,6 +20,7 @@ python lancer.py plans                            # recovery plans for France, u
 python lancer.py evaluation                       # what a reform promised, against what was observed since
 python lancer.py transparence                     # declared interests, meetings and lobbying, cross-checked, on an invented example
 python lancer.py regalien                         # defence, police, rescue, justice, prisons, diplomacy, asylum: who pays, and what a target costs
+python lancer.py achats                           # purchases, contracts and grants, from the need to the payment, on an invented town
 python lancer.py modeles                          # the same shocks as Mésange and ThreeME
 python lancer.py controles us                     # add a country code to any of the above (fr, de, it, us, jp, kr, br)
 python lancer.py pays parametres/base-commune.toml  # same, with a settings file: one definition of debt for all
@@ -39,6 +40,7 @@ python -m app essai                               # the debate and voting app, w
 python -m app                                     # the same app for your own group, kept in donnees/groupe.db
 python lancer.py cas-types                        # French taxes and benefits applied to typical households, before and after a reform
 python lancer.py droit                            # what a request for a benefit entitles to, and why (France)
+python lancer.py urbanisme tests/urbanisme/maison.toml  # may this house be built, what to ask for, and the tax due
 python -m modules.echanges.exemple                # one institution uses what another knows, and the person sees it
 python -m modules.versements.exemple              # an invented parent is paid each month, then gives back an overpayment
 python -m modules.registres.exemple               # an invented association's registers: a move, a correction, an erasure
@@ -48,6 +50,7 @@ python lancer.py dsge                             # the same measures when house
 python lancer.py generations                      # pensions, care and debt until 2070, and which generation pays
 python lancer.py organisations                    # who belongs, pays and decides in the UN, IMF, EU, NATO and WTO
 python lancer.py traites                          # who promised what in seven texts, and who keeps it
+python lancer.py aide_commerce                    # development aid; embargoes, tariffs and trade agreements
 python lancer.py faillites                        # which shock makes firms fail, and how far it travels (France)
 python lancer.py comptes                          # the budget and the books of a small institution: two invented examples
 python lancer.py association                      # an invented association over a year: members, fees, general meeting, accounts

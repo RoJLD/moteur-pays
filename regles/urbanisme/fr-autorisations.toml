@@ -1,0 +1,208 @@
+# Which works need a prior declaration (1) or a building permit (2) in France, and how long the town hall has to answer.
+# Read on 26 December 2026 in a guide of July 2026 by the CAUE 13, a table of the prefecture of Creuse, and service-public. Légifrance
+# refuses automated readers. Where the guide and the table differ, the comment says which one is followed.
+# Left out: greenhouses, wind turbines, solar panels on the ground, tents and caravans, walls, listed monuments themselves.
+
+[entites.projet]
+nom = "Projet"
+
+[donnees.existant]
+nom = "Travaux sur une construction existante"
+entite = "projet"
+defaut = false
+[donnees.surface_creee]
+nom = "Surface de plancher créée, en m²"
+entite = "projet"
+defaut = 0
+[donnees.emprise_creee]
+nom = "Emprise au sol créée, en m²"
+entite = "projet"
+defaut = 0
+[donnees.surface_existante]
+nom = "Surface de plancher déjà là, en m²"
+entite = "projet"
+defaut = 0
+[donnees.hauteur]
+nom = "Hauteur, en mètres"
+entite = "projet"
+defaut = 0
+[donnees.zone_urbaine]
+nom = "En zone urbaine d'un plan local d'urbanisme"
+entite = "projet"
+defaut = false
+[donnees.protege]
+nom = "En secteur protégé, comme les abords d'un monument historique"
+entite = "projet"
+defaut = false
+[donnees.bassin]
+nom = "Surface du bassin d'une piscine, en m²"
+entite = "projet"
+defaut = 0
+[donnees.hauteur_abri]
+nom = "Hauteur de l'abri de la piscine, en mètres"
+entite = "projet"
+defaut = 0
+[donnees.aspect_modifie]
+nom = "Aspect extérieur modifié"
+entite = "projet"
+defaut = false
+[donnees.changement_destination]
+nom = "Changement de destination"
+entite = "projet"
+defaut = false
+[donnees.structure_modifiee]
+nom = "Structure porteuse ou façade modifiée"
+entite = "projet"
+defaut = false
+[donnees.maison]
+nom = "Maison individuelle ou ses annexes"
+entite = "projet"
+defaut = false
+[donnees.personne_morale]
+nom = "Demandeur : société, association ou autre personne morale"
+entite = "projet"
+defaut = false
+
+[parametres.seuil_declaration]
+nom = "Surface au-delà de laquelle une déclaration est due"
+unite = "m²"
+[[parametres.seuil_declaration.versions]]
+debut = 2012-01-01
+valeur = 5
+source = "Code de l'urbanisme, art. R. 421-2 et R. 421-9"
+lien = "https://www.creuse.gouv.fr/index.php/contenu/telechargement/5328/41165/file/Tableau_des_champs_application.pdf"
+
+[parametres.seuil_permis]
+nom = "Surface au-delà de laquelle un permis est dû"
+unite = "m²"
+[[parametres.seuil_permis.versions]]
+debut = 2012-01-01
+valeur = 20
+source = "Code de l'urbanisme, art. R. 421-1, R. 421-9 et R. 421-14"
+lien = "https://www.caue13.fr/sites/default/files/2026-07/01_FICHE-PRATIQUE_AUTORISATION-URBA_DP%20ou%20DC%20fiche%20reglementaire.pdf"
+
+[parametres.seuil_permis_urbain]
+nom = "Le même pour une extension en zone urbaine"
+unite = "m²"
+[[parametres.seuil_permis_urbain.versions]]
+debut = 2012-01-01
+valeur = 40
+source = "Code de l'urbanisme, art. R. 421-14 b"
+lien = "https://www.nord.gouv.fr/contenu/telechargement/28992/213085/file/decret_2011-1771_05-12-2011.pdf"
+
+[parametres.seuil_architecte]
+nom = "Surface de plancher au-delà de laquelle un particulier prend un architecte"
+unite = "m²"
+[[parametres.seuil_architecte.versions]]
+debut = 2017-03-01
+valeur = 150
+source = "Code de l'urbanisme, art. R. 431-2"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/f1986"
+
+[parametres.hauteur_haute]
+nom = "Hauteur au-delà de laquelle les seuils baissent"
+unite = "m"
+[[parametres.hauteur_haute.versions]]
+debut = 2012-01-01
+valeur = 12
+source = "Code de l'urbanisme, art. R. 421-2 et R. 421-9"
+lien = "https://www.creuse.gouv.fr/index.php/contenu/telechargement/5328/41165/file/Tableau_des_champs_application.pdf"
+
+[parametres.delai_reclamation]
+nom = "Temps laissé à la mairie pour réclamer des pièces"
+unite = "mois"
+[[parametres.delai_reclamation.versions]]
+debut = 2012-01-01
+valeur = 1
+source = "Code de l'urbanisme, art. R. 423-22 et R. 423-38, numéros cités de mémoire"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/f1986"
+
+[parametres.delai_envoi]
+nom = "Temps laissé au demandeur pour les envoyer"
+unite = "mois"
+[[parametres.delai_envoi.versions]]
+debut = 2012-01-01
+valeur = 3
+source = "Code de l'urbanisme, art. R. 423-39, numéro cité de mémoire"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/f1986"
+
+[regles.creation]
+nom = "La plus grande des deux surfaces créées, bassin mis à part"
+entite = "projet"
+[[regles.creation.versions]]
+debut = 2012-01-01
+# A basin drawn on the plan has its own thresholds, below.
+formule = "max(surface_creee, emprise_creee - bassin, 0)"
+source = "Code de l'urbanisme, art. R. 421-9 et R. 421-14"
+
+[regles.construction_neuve]
+nom = "Formalité pour une construction nouvelle"
+entite = "projet"
+[[regles.construction_neuve.versions]]
+debut = 2012-01-01
+# In a protected area, even the smallest building is declared.
+formule = "0 if existant or creation == 0 else (2 if creation > (seuil_declaration if hauteur > hauteur_haute else seuil_permis) else (1 if creation > seuil_declaration or hauteur > hauteur_haute or protege else 0))"
+source = "Code de l'urbanisme, art. R. 421-1, R. 421-2, R. 421-9 et R. 421-11"
+lien = "https://www.creuse.gouv.fr/index.php/contenu/telechargement/5328/41165/file/Tableau_des_champs_application.pdf"
+
+[regles.total_apres]
+nom = "Surface de plancher après travaux"
+entite = "projet"
+[[regles.total_apres.versions]]
+debut = 2012-01-01
+formule = "surface_existante + surface_creee"
+source = "Code de l'urbanisme, art. R. 431-2"
+
+[regles.extension]
+nom = "Formalité pour une extension"
+entite = "projet"
+[[regles.extension.versions]]
+debut = 2012-01-01
+formule = "0 if not existant else (2 if creation > (seuil_permis_urbain if zone_urbaine else seuil_permis) or (creation > seuil_permis and total_apres > seuil_architecte) else (1 if creation > seuil_declaration or (protege and creation > 0) else 0))"
+source = "Code de l'urbanisme, art. R. 421-14 et R. 421-17"
+lien = "https://www.nord.gouv.fr/contenu/telechargement/28992/213085/file/decret_2011-1771_05-12-2011.pdf"
+
+[regles.piscine]
+nom = "Formalité pour une piscine"
+entite = "projet"
+[[regles.piscine.versions]]
+debut = 2012-01-01
+# Bassins under 10 m²: the table asks a permit when the cover is over 1.80 m high, whatever the size.
+formule = "0 if bassin == 0 else (2 if bassin > 100 or hauteur_abri > 1.8 else (1 if bassin > 10 or protege else 0))"
+source = "Code de l'urbanisme, art. R. 421-1, R. 421-2, R. 421-9 et R. 421-11"
+lien = "https://www.creuse.gouv.fr/index.php/contenu/telechargement/5328/41165/file/Tableau_des_champs_application.pdf"
+
+[regles.transformation]
+nom = "Formalité pour un changement de destination ou d'aspect"
+entite = "projet"
+[[regles.transformation.versions]]
+debut = 2012-01-01
+formule = "2 if changement_destination and structure_modifiee else (1 if changement_destination or aspect_modifie else 0)"
+source = "Code de l'urbanisme, art. R. 421-14 c et R. 421-17"
+lien = "https://www.caue13.fr/sites/default/files/2026-07/01_FICHE-PRATIQUE_AUTORISATION-URBA_DP%20ou%20DC%20fiche%20reglementaire.pdf"
+
+[regles.formalite]
+nom = "Autorisation à demander (0 aucune, 1 déclaration préalable, 2 permis de construire)"
+entite = "projet"
+[[regles.formalite.versions]]
+debut = 2012-01-01
+formule = "max(construction_neuve, extension, piscine, transformation)"
+source = "Code de l'urbanisme, art. L. 421-1 à L. 421-9"
+
+[regles.delai_instruction]
+nom = "Temps laissé à la mairie pour répondre, en mois"
+entite = "projet"
+[[regles.delai_instruction.versions]]
+debut = 2012-01-01
+formule = "(1 if formalite == 1 else (2 if maison else 3)) + (1 if protege else 0)"
+source = "Code de l'urbanisme, art. R. 423-23 et R. 423-24"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/f1986"
+
+[regles.architecte]
+nom = "Architecte obligatoire"
+entite = "projet"
+[[regles.architecte.versions]]
+debut = 2017-03-01
+formule = "formalite == 2 and (personne_morale or total_apres > seuil_architecte)"
+source = "Code de l'urbanisme, art. R. 431-1 et R. 431-2"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/f1986"

@@ -1,0 +1,72 @@
+{
+  "aide": {
+    "titre": "Aide publique au développement par type de dépense, versements nets (1140) et équivalent-don (1160), millions",
+    "source": "OCDE, jeu DF_DAC1",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC1@DF_DAC1,1.8/FRA+DEU+ITA+USA+JPN+KOR._Z.1+1010+11002+1015+2000+2102+1820+1500+1700+1810+1600+11017._Z.1140+1160.XDC+USD+PT_B5G.V+_Z?startPeriod=2010&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 2598,
+    "sha256": "fac130c482edcd350aff4ff81dfcaa8007515c7bea338390bedceedf84f5e975"
+  },
+  "receveurs": {
+    "titre": "Aide publique au développement par receveur, versements nets, millions de dollars courants",
+    "source": "OCDE, jeu DF_DAC2A",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC2@DF_DAC2A,1.8/FRA+DEU+ITA+USA+JPN+KOR..206.USD.V?startPeriod=2019&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 8623,
+    "sha256": "c8ee1d3ea38c9fd9d45f84525bd8b9eb9f420b7d9779ebfb9e70d56df93f3f54"
+  },
+  "secteurs": {
+    "titre": "Engagements d'aide bilatérale par secteur, millions de dollars courants",
+    "source": "OCDE, jeu DF_DAC5",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC1@DF_DAC5,1.7/FRA+DEU+ITA+USA+JPN+KOR.1000+110+120+130+140+150+160+200+300+400+500+600+700+910+930+998.528....V?startPeriod=2019&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 569,
+    "sha256": "d2c46066bf1be2c5036098f1361c61fd7778495a871d6ba6a7e661e4847f509f"
+  },
+  "liens": {
+    "titre": "Engagements d'aide bilatérale selon qu'ils sont liés à des achats au donateur, millions de dollars courants",
+    "source": "OCDE, jeu DF_DAC7B",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC1@DF_DAC7B,1.1/FRA+DEU+ITA+USA+JPN+KOR.74.500+510+520+530._Z.USD.V._Z?startPeriod=2019&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 81,
+    "sha256": "1389a26ef6aa0e8703c49ce8debf2be9fa2dbc3c16c578d3c114e4a27f51abdd"
+  },
+  "echanges": {
+    "titre": "Échanges de biens équilibrés, tous produits, millions de dollars",
+    "source": "OCDE, jeu DF_BIMTS",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_BIMTS@DF_BIMTS_CPA_2_1,1.1/FRA+DEU+ITA+USA+JPN+KOR+BRA..X.C._T._Z.A.USD_EXC.B?startPeriod=2015&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 30113,
+    "sha256": "a87226b4a555ca79df16440872729c99c7adfc77b29a27d9974fd554f03e786c"
+  },
+  "produits": {
+    "titre": "Échanges de biens équilibrés par produit (CPA 2.1), millions de dollars",
+    "source": "OCDE, jeu DF_BIMTS_CPA_2_1",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_BIMTS@DF_BIMTS_CPA_2_1,1.1/FRA+DEU+ITA+USA+JPN+KOR+BRA.FRA+DEU+ITA+ESP+BEL+NLD+POL+GBR+CHE+NOR+USA+CAN+MEX+CHN+JPN+KOR+IND+RUS+UKR+KAZ+TUR+IRN+ISR+SAU+ARE+DZA+MAR+ARG+BRA+PRY+URY+W.X.C.CPA_2_1_A+CPA_2_1_B+CPA_2_1_C10T12+CPA_2_1_C13T15+CPA_2_1_C16T18+CPA_2_1_C19+CPA_2_1_C20+CPA_2_1_C21+CPA_2_1_C22+CPA_2_1_C23+CPA_2_1_C24_25+CPA_2_1_C26+CPA_2_1_C27+CPA_2_1_C28+CPA_2_1_C29_30+CPA_2_1_C31_32+_T._Z.A.USD_EXC.B?startPeriod=2019&endPeriod=2019&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 26533,
+    "sha256": "350d6a1e14299c206d2f16b5cca459079da17d6d177581ecd067a7cfc7a8b456"
+  },
+  "pays": {
+    "titre": "Noms des pays et des zones",
+    "source": "OCDE, jeu CL_AREA et CL_AREA_ORG",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/",
+    "extrait_le": "2026-12-26",
+    "observations": 297,
+    "sha256": "ca0e481ca5252845db5c9a0d56a8c3a110806ed6824238222012abe3645213d9"
+  }
+}

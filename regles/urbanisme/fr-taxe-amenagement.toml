@@ -1,0 +1,163 @@
+# The French development tax, due once works are permitted. Values of 2025 and 2026; other years are refused.
+# Read on 26 December 2026 on the tax administration's BOFiP, on economie.gouv.fr, and in a press article for 892 and 1,011 EUR.
+
+[entites.projet]
+nom = "Projet"
+
+[donnees.surface_taxable]
+nom = "Surface taxable, close et couverte, en m²"
+entite = "projet"
+defaut = 0
+[donnees.logements_principaux]
+nom = "Nombre de résidences principales créées"
+entite = "projet"
+defaut = 0
+[donnees.surface_principale]
+nom = "Surface taxable de ces résidences, en m²"
+entite = "projet"
+defaut = 0
+[donnees.bassin_taxable]
+nom = "Bassin de piscine taxable, en m²"
+entite = "projet"
+defaut = 0
+[donnees.places_exterieures]
+nom = "Places de stationnement extérieures"
+entite = "projet"
+defaut = 0
+[donnees.valeur_place_votee]
+nom = "Valeur d'une place votée par la commune, 0 si aucune"
+entite = "projet"
+defaut = 0
+[donnees.ile_de_france]
+nom = "En Île-de-France"
+entite = "projet"
+defaut = false
+[donnees.taux_commune]
+nom = "Taux de la commune"
+entite = "projet"
+[donnees.taux_departement]
+nom = "Taux du département"
+entite = "projet"
+[donnees.taux_region]
+nom = "Taux de la région, en Île-de-France"
+entite = "projet"
+defaut = 0
+
+[parametres.valeur_m2]
+nom = "Valeur d'un m² hors Île-de-France"
+unite = "€"
+[[parametres.valeur_m2.versions]]
+debut = 2025-01-01
+valeur = 930
+source = "CGI, art. 1635 quater H ; exemple du BOFiP, BOI-IF-TU-10-30-20"
+lien = "https://bofip.impots.gouv.fr/bofip/14043-PGP.html/identifiant=BOI-IF-TU-10-30-20-20260826"
+[[parametres.valeur_m2.versions]]
+debut = 2026-01-01
+fin = 2027-01-01
+valeur = 892
+source = "CGI, art. 1635 quater H ; article de presse qui cite service-public"
+lien = "https://portail.free.fr/actualites/eco/taxe-damenagement-voici-tous-les-nouveaux-montants-pour-2026/"
+
+[parametres.valeur_m2_idf]
+nom = "Valeur d'un m² en Île-de-France"
+unite = "€"
+[[parametres.valeur_m2_idf.versions]]
+debut = 2025-01-01
+valeur = 1054
+source = "CGI, art. 1635 quater H ; article de presse qui cite service-public"
+lien = "https://portail.free.fr/actualites/eco/taxe-damenagement-voici-tous-les-nouveaux-montants-pour-2026/"
+[[parametres.valeur_m2_idf.versions]]
+debut = 2026-01-01
+fin = 2027-01-01
+valeur = 1011
+source = "CGI, art. 1635 quater H ; article de presse qui cite service-public"
+lien = "https://portail.free.fr/actualites/eco/taxe-damenagement-voici-tous-les-nouveaux-montants-pour-2026/"
+
+[parametres.valeur_bassin]
+nom = "Valeur d'un m² de piscine"
+unite = "€"
+[[parametres.valeur_bassin.versions]]
+debut = 2025-01-01
+valeur = 262
+source = "CGI, art. 1635 quater J ; BOI-IF-TU-10-30-30"
+lien = "https://bofip.impots.gouv.fr/bofip/14044-PGP.html"
+[[parametres.valeur_bassin.versions]]
+debut = 2026-01-01
+fin = 2027-01-01
+valeur = 251
+source = "CGI, art. 1635 quater J ; BOI-IF-TU-10-30-30"
+lien = "https://bofip.impots.gouv.fr/bofip/14044-PGP.html"
+
+[parametres.valeur_place]
+nom = "Valeur d'une place de stationnement extérieure"
+unite = "€"
+[[parametres.valeur_place.versions]]
+debut = 2025-01-01
+valeur = 3052
+source = "CGI, art. 1635 quater J ; BOI-IF-TU-10-30-30"
+lien = "https://bofip.impots.gouv.fr/bofip/14044-PGP.html"
+[[parametres.valeur_place.versions]]
+debut = 2026-01-01
+fin = 2027-01-01
+valeur = 2928
+source = "CGI, art. 1635 quater J ; BOI-IF-TU-10-30-30"
+lien = "https://bofip.impots.gouv.fr/bofip/14044-PGP.html"
+
+[parametres.seuil_deux_versements]
+nom = "Taxe au-delà de laquelle on paie en deux fois"
+unite = "€"
+[[parametres.seuil_deux_versements.versions]]
+debut = 2025-01-01
+valeur = 1500
+source = "Ministère de l'économie, page du 20 janvier 2026"
+lien = "https://www.economie.gouv.fr/particuliers/taxe-amenagement"
+
+[regles.surface_reduite]
+nom = "Surface comptée pour moitié : 100 premiers m² de chaque résidence principale"
+entite = "projet"
+[[regles.surface_reduite.versions]]
+debut = 2025-01-01
+formule = "min(surface_principale, 100 * logements_principaux)"
+source = "CGI, art. 1635 quater I"
+lien = "https://bofip.impots.gouv.fr/bofip/14043-PGP.html/identifiant=BOI-IF-TU-10-30-20-20260826"
+
+[regles.assiette]
+nom = "Base de la taxe"
+entite = "projet"
+[[regles.assiette.versions]]
+debut = 2025-01-01
+# Nothing is due on 5 m² or less, nor on a basin of 10 m² or less.
+formule = "(max(0, surface_taxable - surface_reduite / 2) * (valeur_m2_idf if ile_de_france else valeur_m2) if surface_taxable > 5 else 0) + (bassin_taxable * valeur_bassin if bassin_taxable > 10 else 0) + places_exterieures * max(valeur_place, valeur_place_votee)"
+source = "CGI, art. 1635 quater D, H, I et J"
+lien = "https://bofip.impots.gouv.fr/bofip/14044-PGP.html"
+
+[regles.part_commune]
+nom = "Part de la commune"
+entite = "projet"
+[[regles.part_commune.versions]]
+debut = 2025-01-01
+formule = "tronque(assiette * taux_commune)"
+source = "CGI, art. 1635 quater L et M"
+[regles.part_departement]
+nom = "Part du département"
+entite = "projet"
+[[regles.part_departement.versions]]
+debut = 2025-01-01
+formule = "tronque(assiette * taux_departement)"
+source = "CGI, art. 1635 quater L et M"
+[regles.part_region]
+nom = "Part de la région"
+entite = "projet"
+[[regles.part_region.versions]]
+debut = 2025-01-01
+formule = "tronque(assiette * taux_region) if ile_de_france else 0"
+source = "CGI, art. 1635 quater L et M"
+
+[regles.versements_taxe]
+nom = "Nombre de versements"
+entite = "projet"
+[[regles.versements_taxe.versions]]
+debut = 2025-01-01
+formule = "0 if part_commune + part_departement + part_region == 0 else (2 if part_commune + part_departement + part_region > seuil_deux_versements else 1)"
+source = "Ministère de l'économie, page du 20 janvier 2026"
+lien = "https://www.economie.gouv.fr/particuliers/taxe-amenagement"

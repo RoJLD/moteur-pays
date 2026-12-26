@@ -1,0 +1,74 @@
+# Published estimates that modules/aide_commerce is held against, each replayed with the study's own tariffs and reactions.
+# `bas` and `haut` are what the study says once its rounding is counted. `mesure` is one of modules/aide_commerce/controles.py.
+
+[oenb_liberation]
+nom = "Droits américains d'avril 2025, revenus de toute la France"
+essai = "droits-americains"
+mesure = "activite"
+bas = -0.25
+haut = -0.15
+reactions = { ventes = 1.24 }
+source = "Banque nationale d'Autriche, bulletin T3/25, scénario 2 : −0,2 %"
+url = "https://www.oenb.at/en/Publications/Economics/bulletin/2025/q3-25/q3-25-2/html-version.html"
+
+[oenb_pharma]
+nom = "Les mêmes, médicaments compris"
+essai = "droits-americains"
+mesure = "activite"
+bas = -0.35
+haut = -0.25
+reactions = { ventes = 1.24 }
+droits_chez_eux = { CF = 0.20 }
+source = "Banque nationale d'Autriche, bulletin T3/25, scénario 3 : −0,3 %"
+url = "https://www.oenb.at/en/Publications/Economics/bulletin/2025/q3-25/q3-25-2/html-version.html"
+
+[oenb_pharma_branche]
+nom = "Les mêmes, revenus de la pharmacie"
+essai = "droits-americains"
+mesure = "CF"
+bas = -5.6
+haut = -3.4
+reactions = { ventes = 1.24 }
+droits_chez_eux = { CF = 0.20 }
+source = "Banque nationale d'Autriche, bulletin T3/25, scénario 3 : −4,5 %, à un quart près"
+url = "https://www.oenb.at/en/Publications/Economics/bulletin/2025/q3-25/q3-25-2/html-version.html"
+
+[insee]
+nom = "Droits américains de mai 2025, PIB par le commerce seul"
+essai = "droits-americains"
+mesure = "activite"
+bas = -0.15
+haut = -0.05
+reactions = { ventes = 1.0 }
+droits_chez_eux = { tous = 0.10, BZ = 0.0, CD = 0.0, CF = 0.0, CC = 0.0, CH = 0.50, CL = 0.11 }
+source = "Insee, Note de conjoncture de juin 2025 : −0,1 point"
+url = "https://www.insee.fr/en/statistiques/fichier/8595748/ndc-juin-2025-ecl6-Choc_US-eng.pdf"
+
+[cae]
+nom = "Embargo sur l'énergie russe, consommation des ménages en % du PIB"
+essai = "russie-energie"
+mesure = "consommation"
+bas = -0.30
+haut = -0.15
+source = "CAE, Focus 84, avril 2022 : revenu national −0,15 à −0,3 %"
+url = "https://www.cae-eco.fr/staticfiles/pdf/cae-focus84.pdf"
+
+[mercosur_ventes]
+nom = "Accord avec le Mercosur, ventes aux quatre pays"
+essai = "mercosur"
+mesure = "ventes"
+bas = 29.0
+haut = 49.0
+reactions = { ventes = 5.6 }
+source = "Commission européenne, 2025 : +39 % pour l'Union en 2040, à un quart près"
+url = "https://www.attac.at/fileadmin/user_upload/dateien/presse/downloads/economic_analysis_of_the_negotiated_outcome_of_the-NG0125012ENN.pdf"
+
+[mercosur_pib]
+nom = "Accord avec le Mercosur, PIB"
+essai = "mercosur"
+mesure = "pib"
+bas = 0.025
+haut = 0.075
+reactions = { ventes = 5.6, fournisseurs = 5.6 }
+source = "Commission européenne, 2025 : +0,05 % pour l'Union en 2040"
+url = "https://www.attac.at/fileadmin/user_upload/dateien/presse/downloads/economic_analysis_of_the_negotiated_outcome_of_the-NG0125012ENN.pdf"
