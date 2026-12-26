@@ -1,0 +1,40 @@
+# Which budget programmes and which powers of institutions.toml belong to each domain of modules/regalien/domaines.toml.
+# Our own sorting, from the programmes' names. Two need care: 216 also runs the ministry of the interior's other services,
+# and 182 looks after young offenders outside prison.
+budgets = ["budget_execute_2024", "budget_vote_2025", "budget_projet_2026"]  # tables of pack.toml, read by programme
+payeurs = "budget_projet_2025"                                                # the one that says which ministry pays
+operateurs = "operateurs_projet_2027"
+
+[domaines.defense]
+programmes = ["144", "146", "178", "212"]
+competences = ["defense"]
+
+[domaines.securite]
+programmes = ["152", "176", "207", "216"]
+competences = ["police"]
+
+[domaines.secours]
+programmes = ["161"]
+competences = []
+note = "Les services d'incendie et de secours sont payés surtout par les départements et les communes, hors du budget de l'État."
+
+[domaines.justice]
+programmes = ["101", "165", "166", "182", "310", "335"]
+competences = ["justice"]
+
+[domaines.prisons]
+programmes = ["107"]
+competences = []
+
+[domaines.diplomatie]
+programmes = ["105", "151", "185"]
+competences = ["diplomatie"]
+note = "Sans l'aide au développement."
+
+[domaines.asile]
+programmes = ["104", "303"]
+competences = []
+
+[emplois]
+annee = 2023
+source = "Loi de finances pour 2023, emplois en équivalents temps plein travaillés par programme, opérateurs non compris"

@@ -1,0 +1,9 @@
+# Only what is asked of lobbyists. Registration depends on money too: under 3,500 dollars a quarter for a client, or 16,000 spent
+# by one's own staff (2025 to 2028), none is needed. The amounts are not modelled, so a small actor is flagged wrongly.
+nom = "Lobbying fédéral"
+source = "États-Unis, Lobbying Disclosure Act, 2 U.S.C. 1603 (inscription sous 45 jours) et 1604 (rapport 20 jours après le trimestre)"
+seuil_actions = 1
+seuil_mois = 3
+inscription = { jours = 45, report = true }
+bilan_mois = 3
+bilan = { jours = 20, report = true }

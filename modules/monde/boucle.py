@@ -1,8 +1,8 @@
 """The world layer: run every country, hand each one what the others send it, and start again until they agree.
 
 A country is anything that answers `repondre`. What it receives and returns is the whole interface between a country and
-the world. Two channels are carried: trade, and the interest rate that members of a currency union share. Import prices
-and exchange rates will be fields of `Recu`.
+the world. Three things are carried: trade, the interest rate that members of a currency union share, and what a union
+borrows in its own name for its members. Import prices and exchange rates will be fields of `Recu`.
 Every series holds one value per year of the world's calendar. Trade and activity are fractions away from the country's
 own path (0.01 is 1 % more); rates are fractions added to the rate on new borrowing (0.01 is 1 point).
 
@@ -19,6 +19,9 @@ from modules.monde.commerce import RESTE, Matrice
 class Recu:
     exportations: tuple[float, ...]  # what partners buy from the country
     taux: tuple[float, ...]  # what its currency union adds to interest rates
+    # A union's own borrowing, as shares of the country's GDP: money received to spend, and its part of the interest.
+    transferts: tuple[float, ...] = ()
+    contributions: tuple[float, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -42,6 +45,38 @@ class Union:
 
 
 @dataclass(frozen=True)
+class Emprunt:
+    """What a union borrows in its own name and hands to its members to spend. Nothing is repaid over the years run.
+
+    Each member's part is fixed in its own money the year the union borrows, so it weighs less as the member grows.
+    """
+
+    montants: tuple[float, ...]  # borrowed each year, share of the union's GDP
+    taux: tuple[float, ...]  # the rate each year's borrowing pays from the next year on
+    poids: dict[str, float]  # each member's share of the union's GDP
+    versements: dict[str, float]  # the share of the money each member receives
+    charges: dict[str, float]  # the share of the interest, and of the debt, each member carries
+    pib: dict[str, tuple[float, ...]]  # each member's GDP each year, in any unit, before the loan changes anything
+
+    def _porte(self, membre: str, par_an: tuple[float, ...], fin: int) -> float:
+        """What the member carries in year `fin` of the borrowings of the years before, share of its GDP that year."""
+        pib, cle = self.pib[membre], self.charges[membre] / self.poids[membre]
+        return cle * sum(x * pib[i] for i, x in enumerate(par_an[:fin])) / pib[min(fin, len(pib) - 1)]
+
+    def recu(self, membre: str) -> Recu:
+        """The member's side, in shares of its own GDP; trade and rates are left empty."""
+        annees = range(len(self.montants))
+        cle = self.versements[membre] / self.poids[membre]
+        dus = tuple(m * t for m, t in zip(self.montants, self.taux, strict=True))
+        return Recu((), (), tuple(cle * m for m in self.montants), tuple(self._porte(membre, dus, i) for i in annees))
+
+    def part(self, membre: str) -> tuple[float, ...]:
+        """The member's part of the common debt at the end of each year, share of its own GDP."""
+        pib, cle = self.pib[membre], self.charges[membre] / self.poids[membre]
+        return tuple(cle * sum(m * pib[j] for j, m in enumerate(self.montants[: i + 1])) / pib[i] for i in range(len(pib)))
+
+
+@dataclass(frozen=True)
 class Monde:
     recus: dict[str, Recu]
     rendus: dict[str, Rendu]
@@ -57,6 +92,7 @@ def relier(
     annees: int,
     liens: bool = True,
     unions: tuple[Union, ...] = (),
+    emprunts: tuple[Emprunt, ...] = (),
     tolerance: float = 1e-12,
     tours_max: int = 200,
 ) -> Monde:
@@ -68,7 +104,13 @@ def relier(
         raise ValueError("a country cannot have two interest rates: it is in two unions")
     debouches = {c: {p: part for p, part in matrice.debouches(c).items() if p in pays} for c in pays}
     zero = (0.0,) * annees
-    recus = {c: Recu(zero, zero) for c in pays}
+    # A common loan is decided once: it does not depend on what the countries answer.
+    communs = {c: [e.recu(c) for e in emprunts if c in e.pib] if liens else [] for c in pays}
+    recu, paye = (
+        {c: tuple(sum(serie) for serie in zip(zero, *(getattr(x, champ) for x in communs[c]), strict=True)) for c in pays}
+        for champ in ("transferts", "contributions")
+    )
+    recus = {c: Recu(zero, zero, recu[c], paye[c]) for c in pays}
     for tour in range(1, tours_max + 1):
         rendus = {c: p.repondre(recus[c]) for c, p in pays.items()}
         if not liens:
@@ -78,6 +120,8 @@ def relier(
             c: Recu(
                 tuple(sum(part * rendus[p].importations[i] for p, part in debouches[c].items()) for i in range(annees)),
                 taux.get(c, zero),
+                recu[c],
+                paye[c],
             )
             for c in pays
         }

@@ -1,0 +1,33 @@
+# What only a State does, in the same words for every country. `fonctions` are the codes of the shared list of functions
+# (COFOG), the only one that every country fills in. Two domains have no code of their own there: their spending is only known
+# where a country's own budget is described, in `packs/<code>/regalien/domaines.toml`.
+[defense]
+nom = "Défense"
+fonctions = ["GF02"]
+note = "Compte aussi la recherche et l'aide militaires ; laisse de côté les pensions des anciens militaires. Une arme y compte à sa livraison, pas à son paiement."
+
+[securite]
+nom = "Police et gendarmerie"
+fonctions = ["GF0301"]
+
+[secours]
+nom = "Pompiers et sécurité civile"
+fonctions = ["GF0302"]
+
+[justice]
+nom = "Tribunaux"
+fonctions = ["GF0303"]
+
+[prisons]
+nom = "Prisons"
+fonctions = ["GF0304"]
+
+[diplomatie]
+nom = "Diplomatie"
+fonctions = []
+note = "Confondue avec le Parlement et le fisc dans la liste commune des fonctions."
+
+[asile]
+nom = "Immigration et asile"
+fonctions = []
+note = "Confondue avec d'autres aides sociales dans la liste commune des fonctions."

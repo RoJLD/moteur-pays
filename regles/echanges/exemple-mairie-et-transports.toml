@@ -1,0 +1,41 @@
+nom = "Échanges entre une mairie et un réseau de transport"
+source = "Exemple, à adapter. En France, les administrations se transmettent ce qui est strictement nécessaire à une demande, et publient qui échange quoi et par quelle loi (code des relations entre le public et l'administration, article L. 114-8). La Cnil recommande de garder un journal des accès de six mois à un an (recommandation du 14 octobre 2021). Les autres choix sont notre proposition"
+conservation = { mois = 12 }
+alerte_par_jour = 50
+
+[lectures.domicile]
+nom = "Adresse du demandeur"
+finalite = "Savoir si vous habitez la zone desservie"
+base = "Règlement du réseau, article 4 (inventé)"
+detenteur = "mairie"
+demandeur = "transports"
+registre = "personnes"
+champs = ["habite.voie", "habite.localite"]
+identite = { nom = "nom", prenom = "prenom", naissance = "naissance" }
+procedures = ["Carte de transport à tarif réduit"]
+formulaire = { voie = "habite.voie", localite = "habite.localite" }
+
+[lectures.soixante_ans]
+nom = "Âge du demandeur"
+finalite = "Savoir si vous avez l'âge du tarif réduit, sans recevoir votre date de naissance"
+base = "Règlement du réseau, article 5 (inventé)"
+detenteur = "mairie"
+demandeur = "transports"
+registre = "personnes"
+champs = ["naissance"]
+identite = { nom = "nom", prenom = "prenom" }
+procedures = ["Carte de transport à tarif réduit"]
+reponse = "oui ou non"
+age_minimum = 60
+
+[lectures.contact_urgent]
+nom = "Contact d'un voyageur en danger"
+finalite = "Joindre un proche"
+base = "Règlement du réseau, article 9 (inventé)"
+detenteur = "mairie"
+demandeur = "transports"
+registre = "personnes"
+champs = ["contact"]
+identite = { nom = "nom", prenom = "prenom", naissance = "naissance" }
+urgence = true
+procedures = ["Carte de transport à tarif réduit"]

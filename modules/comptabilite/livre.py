@@ -34,6 +34,11 @@ GESTES = {
 Autorise = Callable[[str, str, date], bool]
 
 
+def de(verbe: str) -> str:
+    """« d'ouvrir », « de payer »."""
+    return f"d'{verbe}" if verbe[0] in "aeéiou" else f"de {verbe}"
+
+
 @dataclass(frozen=True)
 class Ligne:
     """One line of an entry, amounts as people write them: 12, "12.50" or a Decimal."""
@@ -128,7 +133,7 @@ class Comptes:
         if not auteur.strip():
             raise Irregularite("Une écriture dit qui l'a passée")
         if self.autorise and not self.autorise(auteur, geste, inscrit_le):
-            raise Irregularite(f"Votre rôle ne permet pas de {GESTES[geste]}")
+            raise Irregularite(f"Votre rôle ne permet pas {de(GESTES[geste])}")
         if inscrit_le < jour:
             raise Irregularite("Une opération ne s'inscrit pas avant d'avoir eu lieu")
         if self.entrees and inscrit_le < date.fromisoformat(self.entrees[-1]["inscrit_le"]):

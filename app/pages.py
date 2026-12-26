@@ -8,11 +8,13 @@ from decimal import Decimal
 from app.groupe import ADOPTEE, DEBAT, INSCRITE, Depot, Groupe, Proposition, Vive, choix_de_regles
 from app.html import ANONYME, e, jour, md, nombre, nommer, paragraphes, pluriel
 from app.pages_boite import PagesBoite
+from app.pages_comptes import PagesComptes
 from app.pages_demandes import PagesDemandes
 from app.pages_documents import PagesDocuments
 from app.pages_donnees import PagesDonnees
 from app.pages_participation import PagesParticipation
 from app.pages_registres import PagesRegistres
+from app.pages_versements import PagesVersements
 from modules.deliberation.assemblees import rediger
 from modules.deliberation.fabrique import PARAMETRES, Changement, ecrire
 from modules.deliberation.textes import (
@@ -30,7 +32,9 @@ from modules.droits.mandats import DROITS, ORGANISER, PERSONNELS
 AIDE_TEXTE = "Séparez les paragraphes par une ligne vide. Pour plusieurs articles, écrivez « ## Article 1 » seul sur sa ligne."
 
 
-class Pages(PagesBoite, PagesDemandes, PagesDocuments, PagesDonnees, PagesParticipation, PagesRegistres):
+class Pages(
+    PagesBoite, PagesComptes, PagesDemandes, PagesDocuments, PagesDonnees, PagesParticipation, PagesRegistres, PagesVersements
+):
     def __init__(self, groupe: Groupe, essai: dict[str, str] | None = None):
         self.g = groupe
         self.essai = essai or {}  # invented people one can enter as, in the trial only
@@ -45,6 +49,8 @@ class Pages(PagesBoite, PagesDemandes, PagesDocuments, PagesDonnees, PagesPartic
                 liens.insert(2, ("/participation", "Participation"))
             if self.g.etat.conservation:
                 liens.insert(-2, ("/documents", "Documents"))
+            if self.g.etat.regles_comptables:
+                liens.insert(-2, ("/comptes", "Comptes"))
             if self.g.demandes_prevues():
                 liens.insert(-2, ("/demandes", "Demandes"))
             if self.g.etat.regles_registres and self.g.peut(compte, "tenir"):
@@ -115,6 +121,7 @@ class Pages(PagesBoite, PagesDemandes, PagesDocuments, PagesDonnees, PagesPartic
             "conservation": "exemple-groupe",
             "vie_privee": "exemple-groupe",
             "registres": "exemple-petite-institution",
+            "comptabilite": "fr-association",
         }
         titres = {
             "assemblee": "Comment se tient une séance", "vote": "Ce qu'il faut pour adopter un texte",
@@ -123,6 +130,7 @@ class Pages(PagesBoite, PagesDemandes, PagesDocuments, PagesDonnees, PagesPartic
             "conservation": "Combien de temps garder les documents",
             "vie_privee": "Combien de temps garder ce qui concerne les personnes",
             "registres": "Ce que contiennent les registres",
+            "comptabilite": "Comment se tiennent les comptes",
         }  # fmt: skip
         choix = choix_de_regles()
         regles = "".join(f'<label for="{g}">{e(t)}</label>{self.liste(g, choix[g], defauts.get(g))}' for g, t in titres.items())

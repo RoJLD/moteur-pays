@@ -17,6 +17,9 @@ python lancer.py atlas                            # build the atlas: institution
 python lancer.py ecran                            # build the screens in sorties/: index.html, every country; plans.html, recovery plans; simulateur.html, a reform for France
 python lancer.py pays                             # the same calculations for every country, side by side
 python lancer.py plans                            # recovery plans for France, under seven schools of thought
+python lancer.py evaluation                       # what a reform promised, against what was observed since
+python lancer.py transparence                     # declared interests, meetings and lobbying, cross-checked, on an invented example
+python lancer.py regalien                         # defence, police, rescue, justice, prisons, diplomacy, asylum: who pays, and what a target costs
 python lancer.py modeles                          # the same shocks as Mésange and ThreeME
 python lancer.py controles us                     # add a country code to any of the above (fr, de, it, us, jp, kr, br)
 python lancer.py pays parametres/base-commune.toml  # same, with a settings file: one definition of debt for all
@@ -36,6 +39,7 @@ python -m app essai                               # the debate and voting app, w
 python -m app                                     # the same app for your own group, kept in donnees/groupe.db
 python lancer.py cas-types                        # French taxes and benefits applied to typical households, before and after a reform
 python lancer.py droit                            # what a request for a benefit entitles to, and why (France)
+python -m modules.echanges.exemple                # one institution uses what another knows, and the person sees it
 python -m modules.versements.exemple              # an invented parent is paid each month, then gives back an overpayment
 python -m modules.registres.exemple               # an invented association's registers: a move, a correction, an erasure
 python lancer.py cout                             # what new rules cost, checked against official costings
@@ -46,6 +50,7 @@ python lancer.py organisations                    # who belongs, pays and decide
 python lancer.py traites                          # who promised what in seven texts, and who keeps it
 python lancer.py faillites                        # which shock makes firms fail, and how far it travels (France)
 python lancer.py comptes                          # the budget and the books of a small institution: two invented examples
+python lancer.py association                      # an invented association over a year: members, fees, general meeting, accounts
 python lancer.py fiscalite                        # declare, pay, correct and contest a tax; bring goods in (France)
 python lancer.py monde                            # countries linked by trade; add `controles` for its five checks
 python lancer.py equilibre carbone=100            # which branches grow or shrink once prices have moved
@@ -74,7 +79,7 @@ easy to change; no generator is built.
 | `traites/` | treaties and pledges: who is bound, since when, and to what |
 | `scenarios/` | one parameter file per trial |
 | `ecran/` | the prototype's screens |
-| `app/` | the app where a group proposes, consults, debates, votes, publishes, answers requests and keeps its documents and registers; how it protects its members is in its README |
+| `app/` | the app where a group proposes, consults, debates, votes, publishes, answers requests and keeps its documents, registers and books; how it protects its members is in its README |
 
 ## What is settled
 

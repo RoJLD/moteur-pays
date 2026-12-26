@@ -125,6 +125,18 @@ source = "Code fictif, art. 5"
 - A rule not in force that day gives 0. A figure or a scale not in force that day is an error.
 - `python lancer.py regles tests/regles/cas.toml` explains each result down to the data, then compares with the reform.
 
+`evaluation/` freezes what a reform promised, with a digest that can be annexed to the published act, then gives a verdict once
+the date has come: kept, partly kept, not kept, went the other way, or cannot tell. A level reached is not an effect: the
+effect needs a study, or a comparison with other countries (`comparer`). It also recomputes the marks the French State gives
+to its own targets (`performance`). Promises are in `packs/<country>/evaluations/`, each figure with its address.
+
+`transparence/` keeps declared interests, meetings and lobbying in one register, then checks them against each other: late or
+missing declarations, a meeting only one side published, a decision taken despite an interest. `texte=` prints who
+was met before a text. `exemple.toml` is invented, people and firms included.
+
+`regalien/` covers budgets and organisation only, nothing operational. `domaines.toml` ties each mission to the functions of the
+national accounts, `packs/<country>/regalien/` to a country's programmes and ministries. `cible defense 3.5 2035` prices a target.
+
 `deliberation/` turns a proposal into a decision that can be checked: `textes` (compare, amend, keep arguments on their
 passage), `votes`, `assemblees` (notice, quorum, minutes), `actes` (a register whose past cannot change unnoticed) and `fabrique`
 (does the coded rule say what the adopted text says?). `demarches/` follows a request from its form to the appeal. Both read the
@@ -145,6 +157,17 @@ between them. `python -m modules.registres.exemple` runs an invented one.
   backups are not reached.
 - Not here: who may read what, and the log of readings (both in `app/`), encryption of the file, merging two records of the same person.
   It is meant for a few thousand records.
+
+`echanges/` lets institutions ask each other for what a person already told one of them: `python -m modules.echanges.exemple`.
+
+- `regles/echanges/` lists every reading allowed: who, which fields, what for, by which law. The rest is refused. The list can be
+  published.
+- An agent reads for an open request only, and the person is found by what they wrote in it. There is no central file and no
+  common number. A yes or no can replace a date of birth.
+- Each reading, refused ones too, leaves the same line on both sides. The person sees who read what and why, and can have it looked
+  into by someone else than its author. The log never holds what was read.
+- Not here: checking who is asking (password, certificate), the network between two machines, and encryption. `app/` keeps its own
+  log of readings inside a group.
 
 `demarches/droit.py` answers "what am I entitled to?" with the dated rules of the country, on the day of the request.
 
@@ -171,6 +194,8 @@ They take one month's income as unchanged, so the amount is an order of magnitud
 
 `comptabilite/` keeps the budget and the books of a small institution, from the vote to the closing, and turns them into flows of
 the shared ledger: see its README.
+
+`association/` ties registers, books and meetings together for an association: see its README.
 
 ## Taxes and customs
 
@@ -213,6 +238,30 @@ area. The rate only changes what new borrowing costs.
 | Germany, six countries linked | French GDP +0.037 %: three more countries change nothing visible |
 | United States, six countries | South Korea +0.11 %, Germany +0.07 %, Italy +0.06 %, Japan +0.06 %, France +0.05 % |
 | Germany, with the shared rate | the rate rises by 0.14 point; French debt in 2035 is 0.20 point of GDP higher, against 0.04 lower by trade alone |
+
+A union can also borrow in its own name: `[emprunt.<union>.montant_an]`, in points of the union's GDP. Each member receives
+its share of that GDP to spend, which lifts its activity and leaves its own balance alone, then pays its share of the
+interest. The union pays the average of what its known members pay on new borrowing, weighted by their GDP, and repays
+nothing over the years run. Each member's part of the common debt is shown beside its own. Members without a pack receive
+their share too and are assumed not to move, so what they would buy from the others is missing.
+
+For a scenario that names a union with budget rules, each member's own path is read against the reference values: the years
+with a deficit above 3 % of GDP, and the average fall of the debt against the one asked (1 point a year above 90 % of GDP,
+half a point between 60 and 90 %). Common debt is not in a member's own debt. Only the reference values are read: the
+spending path agreed with each country and the balance corrected for the cycle are not computed.
+
+```
+python lancer.py monde scenarios/monde/relances-nationales.toml  # France, Germany and Italy each borrow to spend
+python lancer.py monde scenarios/monde/emprunt-commun.toml       # the same spending, paid by a common loan
+```
+
+| Scenario, 1 point of GDP for two years in France, Germany and Italy | Debt in 2035, against the path without spending |
+|---|---|
+| Each borrows alone | France +1.10 point of GDP, Germany +1.13, Italy +1.22. Written before the run: more than 2 points for Italy. Italy does pay most, but the guess was too high |
+| The union borrows | own debt 0.5 point lower than without spending, plus 1.6 point of common debt; against borrowing alone, Italy −0.10, France −0.09, Germany +0.05. Written before the run: Italy gains, Germany loses, under 0.2 point each. It held |
+
+In both cases France and Germany stay above 3 % of deficit in each of the ten years, with or without the spending, and their
+debt rises; Italy's falls, by less than the point a year asked.
 
 The ECB's EAGLE model finds under 0.1 % for the rest of the euro area after such a German stimulus when interest rates
 react, and 0.25 % at most when they are held. That estimate is for the rest of the euro area, not France, and its model has

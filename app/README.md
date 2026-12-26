@@ -60,6 +60,22 @@ reads, where each figure cites its article. The app compares figures, not meanin
 - Only the applicant and those with the right `instruire` see a request, and each opening by the latter is logged. It can be erased:
   the chain only holds a sealed fingerprint of each step. That happens on the term set in `regles/vie_privee/`.
 
+## Payments of a benefit
+
+- When a file of `regles/versements/` follows the procedure, a granted request shows what is due each month. Whoever answers requests
+  says when it was paid: the app moves no money, and does not write it in the books.
+- The person reports what changed. Months already paid are corrected: the difference is added, or must be given back, and that can be
+  contested. When answers get too old, payments wait for new ones, and the box says so.
+- The request is kept while it is paid, then for its term. A correction owed is noted as paid the day it is found.
+
+## Books
+
+- Budget, bills, payments and closing, with the rules of `modules/comptabilite/regles/`, copied into the group when it is founded.
+- Every member sees the budget, the result, the balance sheet and the cash. Who is owed what, and each entry, are for those who keep
+  the books. Ordering, paying, entering, voting in a budget and closing are separate rights; some rules forbid one person to do both.
+- The books never forget: write a code rather than a person's name. They are chained, and the chain of the group vouches for their end.
+- Not certified accounting software. No bank statement is read, though the engine can match one.
+
 ## Registers
 
 - People, organisations, addresses and goods, as `regles/registres/` describes them, for those with the right `tenir` only. Opening a
