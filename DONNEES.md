@@ -5,7 +5,7 @@ the code. Each `extraits/manifeste.json` gives the source, licence, address, dat
 
 | Publisher | Where | Terms |
 |---|---|---|
-| OECD | `ocde/`, `structure/`, `flux/`, `branches/`, `menages/`, and the extracts of `us`, `jp`, `kr` | CC BY 4.0, source to cite: https://www.oecd.org/en/about/terms-conditions.html |
+| OECD | `ocde/`, `structure/`, `flux/`, `branches/`, `menages/`, `regalien/`, and the extracts of `us`, `jp`, `kr` | CC BY 4.0, source to cite: https://www.oecd.org/en/about/terms-conditions.html |
 | ECB, with Insee, Banque de France, Destatis, Bundesbank, Istat, Banca d'Italia | `extraits/` of `fr`, `de`, `it` | free reuse, source quoted, statistics not modified: https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html |
 | IMF | `fmi.csv` | reuse with attribution; commercial reuse needs the IMF's permission: https://www.imf.org/en/about/copyright-and-terms |
 | BEA and US Treasury | `packs/us/extraits/` | public domain |
@@ -14,6 +14,8 @@ the code. Each `extraits/manifeste.json` gives the source, licence, address, dat
 | DGFiP (Ircom, 2042 returns), Insee, Cnaf, Drees | `packs/fr/foyers/` | Licence Ouverte 2.0 for DGFiP; totals retyped from the others, each with its address. `echantillon.csv` is computed here: no real household |
 | Insee (population projections, distributed accounts, employment, wages), Drees, Depp, social security, Haut-commissariat à la stratégie et au plan | `packs/fr/generations/` | Licence Ouverte 2.0 for Insee, Drees and Depp; the others are a few figures quoted with their address. `profils.toml` says what was drawn between published points |
 | Insee (firms by size and sector), Banque de France, ACPR | `packs/fr/entreprises/` | Licence Ouverte 2.0 for Insee; the others are a few figures quoted with their address |
+| French budget department, performance reports and State jobs | `packs/fr/performance/`, `packs/fr/regalien/extraits/emplois.csv` | Licence Ouverte 2.0 |
+| Studies and official documents on past reforms | `packs/*/evaluations/` | a few figures quoted, each with its address |
 | OpenFisca-France | `tests/openfisca/resultats.json` | its answers to our test cases only; OpenFisca itself is under the AGPL and is not included |
 
 `extraits/` holds observations as published, reduced to the series used. The files beside them, and every result, are computed or

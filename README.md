@@ -39,6 +39,9 @@ python lancer.py cout                             # what new rules cost, checked
 python lancer.py dsge                             # the same measures when households and firms look ahead
 python lancer.py generations                      # pensions, care and debt until 2070, and which generation pays
 python lancer.py faillites                        # which shock makes firms fail, and how far it travels (France)
+python lancer.py evaluation                       # what a reform promised, against what was observed since
+python lancer.py transparence                     # declared interests, meetings and lobbying, cross-checked, on an invented example
+python lancer.py regalien                         # defence, police, rescue, justice, prisons, diplomacy, asylum: who pays, and what a target costs
 python -m pytest                                  # tests (pytest needed, nothing else)
 ```
 

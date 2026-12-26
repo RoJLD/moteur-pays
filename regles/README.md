@@ -57,6 +57,28 @@ end on a closed day to the next open one. Holidays are given by the caller, sinc
 The French files hold the general rule. Many procedures have their own time limits: planning permission, for one, no longer
 extends the time to go to court after an informal appeal since the law of 26 November 2025.
 
+## evaluation
+
+| Field | What it sets |
+|---|---|
+| `tolerance` | share of the way that may be missing from a promise still said to be kept |
+| `partielle` | share of the way from which it is kept in part |
+| `rendez_vous` | the reports due, each with its `delai` from the day the reform came into force |
+
+## transparence
+
+| Field | What it sets |
+|---|---|
+| `depot`, `modification`, `fin_de_fonctions` | time to declare one's interests, on arrival, after a change, on leaving |
+| `interets_passes_mois`, `apres_fonctions_mois` | how long a past interest counts, and how long a new job must be cleared first |
+| `cadeau_seuil`, `cadeau` | value from which a gift is declared, and the time to do it |
+| `masquer` | fields of an interest never made public |
+| `publication_rencontre`, `inscription_requise` | time to publish a meeting; whether the visitor must be on the register |
+| `seuil_actions`, `seuil_mois`, `inscription` | contacts that make registration compulsory, over how many months, and the time to register |
+| `bilan_mois`, `bilan` | period each report covers, and the time to file it |
+
+A rule we did not find is left out, not assumed: the head of each file says what is missing.
+
 ## droits
 
 `roles` gives each role its `nom` and its `droits`: `lire`, `proposer`, `amender`, `debattre`, `voter`, `presider`, `signer`,
