@@ -16,12 +16,14 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from app.cles import CleRefusee, b64, de_b64, verifier_connexion, verifier_creation
+from app.documents import FICHIER_MAX
 from app.groupe import DOSSIERS, Groupe
 from app.pages import Pages
 from modules.reglement import Irregularite
 
 ICI = Path(__file__).parent
 CORPS_MAX = 400_000
+ENVOIS = {"/documents", "/documents/verifier"}  # where files are sent, and larger bodies accepted from people signed in
 SECURITE = {
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
@@ -44,8 +46,24 @@ class Repondu(Exception):
 
 
 class Formulaire:
-    def __init__(self, corps: str):
-        self.champs = parse_qs(corps, keep_blank_values=True, max_num_fields=200)
+    def __init__(self, corps: bytes, genre: str = ""):
+        self.champs, self.fichiers = {}, {}
+        if m := re.fullmatch(r'multipart/form-data; ?boundary="?([^"\r\n]{1,70})"?', genre):
+            self._morceaux(corps, m[1].encode())
+        else:
+            self.champs = parse_qs(corps.decode("utf-8"), keep_blank_values=True, max_num_fields=200)
+
+    def _morceaux(self, corps: bytes, limite: bytes) -> None:
+        """What a form with a file sends: parts between two marks, each with its own headers. Bytes are kept as they are."""
+        for morceau in (b"\r\n" + corps).split(b"\r\n--" + limite)[1:21]:
+            entete, separe, contenu = morceau.partition(b"\r\n\r\n")
+            m = re.search(r'form-data; name="([^"]*)"(?:; filename="([^"]*)")?', entete.decode("utf-8"))
+            if not separe or not m:
+                continue
+            if m[2] is None:
+                self.champs.setdefault(m[1], []).append(contenu.decode("utf-8"))
+            else:
+                self.fichiers[m[1]] = (m[2].replace("%22", '"'), contenu)
 
     def __getitem__(self, nom: str) -> str:
         return self.champs.get(nom, [""])[0]
@@ -111,7 +129,7 @@ class Requete(BaseHTTPRequestHandler):
         self.compte = self.pour = self.jeton = self.secret = None
         self.en_json = self.path.startswith("/cles/") or self.headers.get("Sec-Fetch-Mode") == "cors"
         try:
-            corps = self._corps() if methode == "POST" else ""
+            corps = self._corps() if methode == "POST" else b""
             if self.headers.get("Host") not in a.hotes:
                 raise Refus(HTTPStatus.MISDIRECTED_REQUEST, "Adresse inconnue", f"Ouvrez {a.origine}")
             if methode == "POST" and self.headers.get("Origin") != a.origine:
@@ -122,7 +140,7 @@ class Requete(BaseHTTPRequestHandler):
                 for m, motif, f in ROUTES:
                     if m == methode and (x := motif.match(chemin)):
                         if methode == "POST":
-                            self.formulaire = Formulaire(corps)
+                            self.formulaire = self._formulaire(corps)
                         with a.g.agissant(self.compte, self.pour):
                             f(self, *x.groups())
                         return
@@ -136,26 +154,40 @@ class Requete(BaseHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError, TimeoutError):
             self.close_connection = True
 
-    def _corps(self) -> str:
+    def _formulaire(self, corps: bytes) -> Formulaire:
+        try:
+            return Formulaire(corps, self.headers.get("Content-Type", ""))
+        except ValueError as e:  # not UTF-8, or too many fields
+            raise Refus(HTTPStatus.BAD_REQUEST, "Envoi illisible", "Réessayez") from e
+
+    def _corps(self) -> bytes:
         try:
             taille = int(self.headers.get("Content-Length", ""))
         except ValueError:
             taille = -1
-        if not 0 <= taille <= CORPS_MAX or self.headers.get("Transfer-Encoding"):
+        limite = CORPS_MAX
+        if self.path in ENVOIS and self.app.m.session(self._biscuit()):
+            limite += FICHIER_MAX
+        if not 0 <= taille <= limite or self.headers.get("Transfer-Encoding"):
             self.close_connection = True  # what was not read must not be taken for the next request
-            raise Refus(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, "Envoi trop long", "Raccourcissez votre texte")
-        try:
-            return self.rfile.read(taille).decode("utf-8")
-        except UnicodeDecodeError as e:
-            raise Refus(HTTPStatus.BAD_REQUEST, "Envoi illisible", "Réessayez") from e
+            raise Refus(
+                HTTPStatus.REQUEST_ENTITY_TOO_LARGE,
+                "Envoi trop long",
+                "Raccourcissez votre texte, ou choisissez un fichier plus léger",
+            )
+        return self.rfile.read(taille)
 
-    def _reconnaitre(self) -> None:
+    def _biscuit(self) -> str:
         try:
             biscuit = SimpleCookie(self.headers.get("Cookie", "")).get("session")
         except CookieError:
-            biscuit = None
-        if biscuit and (s := self.app.m.session(biscuit.value)):
-            self.compte, self.jeton, self.secret = s["compte"], s["jeton"], biscuit.value
+            return ""
+        return biscuit.value if biscuit else ""
+
+    def _reconnaitre(self) -> None:
+        secret = self._biscuit()
+        if s := self.app.m.session(secret):
+            self.compte, self.jeton, self.secret = s["compte"], s["jeton"], secret
             if s["pour"] in self.app.g.representees(self.compte):
                 self.pour = s["pour"]
 
@@ -664,6 +696,7 @@ def _fermer(r: Requete) -> None:
     r.vers("/entree")
 
 
+import app.routes_documents
 import app.routes_participation  # noqa: F401
 
 

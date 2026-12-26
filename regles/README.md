@@ -60,7 +60,7 @@ extends the time to go to court after an informal appeal since the law of 26 Nov
 ## droits
 
 `roles` gives each role its `nom` and its `droits`: `lire`, `proposer`, `amender`, `debattre`, `participer`, `voter`, `presider`, `signer`,
-`publier`, `organiser`. `fondateur` lists the roles of whoever creates the group. Someone can always organise: the last
+`publier`, `archiver`, `organiser`. `fondateur` lists the roles of whoever creates the group. Someone can always organise: the last
 mandate that allows it cannot be ended. `delegables` lists the rights a holder may lend, never `voter` nor `organiser`, and
 `delegation_max` how long at most.
 
@@ -70,3 +70,9 @@ mandate that allows it cannot be ended. `delegables` lists the rights a holder m
 answers within `reponse` once the threshold is reached. `[consultation]`: under `reponses_min` answers, nothing is published.
 `[budget]`: `methode` is `majoritaire` (most approved projects first) or `parts_egales` (method of equal shares: the budget is
 split between voters, so that a majority cannot take all of it).
+
+## conservation
+
+`[series.<code>]` is one kind of document: `nom`, `source`, `depart` (the event that starts the time), `duree` (none: kept for
+ever), `sort` once it is over (`conserver`, `eliminer`, `trier`), and `reserve = true` when only those with the right `archiver` may
+read it.

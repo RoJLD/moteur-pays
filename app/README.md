@@ -39,6 +39,15 @@ reads, where each figure cites its article. The app compares figures, not meanin
 - **Participatory budget.** Members table projects, then approve those they like in a secret ballot. The method is in the group's
   rules. The outcome becomes a decision only if the assembly adopts it.
 
+## Documents
+
+- Each kind of document has a term, given by the group's rules with its source. Until it ends, the app refuses to destroy the file.
+  A freeze, for a dispute, holds it longer. Once destroyed, its title and fingerprint stay.
+- Anyone can check that a copy is, to the byte, a document filed here, and download the proof of the day it was filed. That day is
+  the one this machine gave: no outside authority vouches for it.
+- Reserved documents, such as payslips, are only seen by those who keep the archives, and each opening is logged.
+- The search reads texts, amendments, arguments, minutes, petitions and text files. It does not read inside PDF or Word files.
+
 ## What is kept
 
 - Everything that happened is a chain of events in one SQLite file. Changing a past event breaks the chain, and the app then

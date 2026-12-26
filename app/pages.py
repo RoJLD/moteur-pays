@@ -7,6 +7,7 @@ from decimal import Decimal
 
 from app.groupe import ADOPTEE, DEBAT, INSCRITE, Depot, Groupe, Proposition, Vive, choix_de_regles
 from app.html import ANONYME, e, jour, md, nombre, nommer, paragraphes, pluriel
+from app.pages_documents import PagesDocuments
 from app.pages_participation import PagesParticipation
 from modules.deliberation.assemblees import rediger
 from modules.deliberation.fabrique import PARAMETRES, Changement, ecrire
@@ -25,7 +26,7 @@ from modules.droits.mandats import DROITS, ORGANISER, PERSONNELS
 AIDE_TEXTE = "Séparez les paragraphes par une ligne vide. Pour plusieurs articles, écrivez « ## Article 1 » seul sur sa ligne."
 
 
-class Pages(PagesParticipation):
+class Pages(PagesDocuments, PagesParticipation):
     def __init__(self, groupe: Groupe, essai: dict[str, str] | None = None):
         self.g = groupe
         self.essai = essai or {}  # invented people one can enter as, in the trial only
@@ -38,6 +39,8 @@ class Pages(PagesParticipation):
             liens = [("/", "Propositions"), ("/seances", "Séances"), ("/journal", "Journal"), ("/membres", "Membres")]
             if self.g.etat.participation:
                 liens.insert(2, ("/participation", "Participation"))
+            if self.g.etat.conservation:
+                liens.insert(-2, ("/documents", "Documents"))
         elif self.g.etat.nom:
             liens = [("/journal", "Journal")]
         if self.g.etat.nom:
@@ -57,9 +60,10 @@ class Pages(PagesParticipation):
     # --- Small pieces
 
     @staticmethod
-    def formulaire(action: str, jeton: str, contenu: str, bouton: str = "", fort: bool = False) -> str:
+    def formulaire(action: str, jeton: str, contenu: str, bouton: str = "", fort: bool = False, fichier: bool = False) -> str:
+        genre = ' enctype="multipart/form-data"' if fichier else ""
         envoi = f"<button{' class=fort' if fort else ''}>{e(bouton)}</button>" if bouton else ""
-        return f'<form method="post" action="{e(action)}"><input type="hidden" name="jeton" value="{e(jeton)}">{contenu}{envoi}</form>'
+        return f'<form method="post" action="{e(action)}"{genre}><input type="hidden" name="jeton" value="{e(jeton)}">{contenu}{envoi}</form>'
 
     @staticmethod
     def cache(**valeurs: str) -> str:
@@ -90,11 +94,13 @@ class Pages(PagesParticipation):
             "vote": "exemple-majorite-simple",
             "actes": "exemple-association",
             "participation": "exemple-groupe",
+            "conservation": "exemple-groupe",
         }
         titres = {
             "assemblee": "Comment se tient une séance", "vote": "Ce qu'il faut pour adopter un texte",
             "actes": "Comment une décision est publiée", "droits": "Qui a le droit de faire quoi",
             "participation": "Pétitions, consultations et budgets participatifs",
+            "conservation": "Combien de temps garder les documents",
         }  # fmt: skip
         choix = choix_de_regles()
         regles = "".join(f'<label for="{g}">{e(t)}</label>{self.liste(g, choix[g], defauts.get(g))}' for g, t in titres.items())

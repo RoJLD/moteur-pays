@@ -36,6 +36,7 @@ CREATE TABLE IF NOT EXISTS liens (
   id TEXT PRIMARY KEY, empreinte TEXT NOT NULL UNIQUE, roles TEXT NOT NULL, compte TEXT, fin TEXT NOT NULL,
   cree_par TEXT, etat TEXT NOT NULL DEFAULT 'ouvert');
 CREATE TABLE IF NOT EXISTS acces (rang INTEGER PRIMARY KEY, instant TEXT NOT NULL, compte TEXT, par TEXT, genre TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS pieces (code TEXT PRIMARY KEY, contenu BLOB NOT NULL);
 CREATE TABLE IF NOT EXISTS emargements (scrutin TEXT, votant TEXT, PRIMARY KEY (scrutin, votant)) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS urne (scrutin TEXT, cle TEXT, bulletin TEXT NOT NULL, PRIMARY KEY (scrutin, cle)) WITHOUT ROWID;
 """
@@ -254,6 +255,20 @@ class Magasin:
     def fermer_lien(self, identifiant: str, etat: str) -> None:
         with self.ecriture():
             self.base.execute("UPDATE liens SET etat = ? WHERE id = ? AND etat = 'ouvert'", (etat, identifiant))
+
+    # --- Files, which can be destroyed when their time is over
+
+    def garder_piece(self, code: str, contenu: bytes) -> None:
+        with self.ecriture():
+            self.base.execute("INSERT INTO pieces VALUES (?, ?)", (code, contenu))
+
+    def piece(self, code: str) -> bytes | None:
+        x = self._une("SELECT contenu FROM pieces WHERE code = ?", code)
+        return x and x["contenu"]
+
+    def detruire_piece(self, code: str) -> None:
+        with self.ecriture():
+            self.base.execute("DELETE FROM pieces WHERE code = ?", (code,))
 
     # --- Access log
 

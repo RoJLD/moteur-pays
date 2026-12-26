@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from datetime import date
 
 from app.chiffrage import Fiche, changements, chiffrer
+from app.documents import ActionsDocuments, EtatDocuments
 from app.magasin import Magasin
 from app.participation import ActionsParticipation, EtatParticipation
 from modules.deliberation.actes import PUBLICATION, Acte, Registre, ReglesActes, lire_regles_actes
@@ -29,6 +30,7 @@ from modules.deliberation.textes import (
 )
 from modules.deliberation.votes import Majorite, Resultat, lire_regle
 from modules.dette_publique.scenarios import RACINE
+from modules.documents.conservation import lire_conservation
 from modules.droits.mandats import ORGANISER, Delegation, Mandat, Mandats, ReglesDroits, Representation, lire_droits
 from modules.participation.regles import lire_participation
 from modules.reglement import Irregularite
@@ -42,8 +44,16 @@ LECTEURS = {
     "vote": lire_regle,
     "actes": lire_regles_actes,
     "participation": lire_participation,
+    "conservation": lire_conservation,
 }
-DOSSIERS = {"droits": "droits", "assemblee": "assemblees", "vote": "votes", "actes": "actes", "participation": "participation"}
+DOSSIERS = {
+    "droits": "droits",
+    "assemblee": "assemblees",
+    "vote": "votes",
+    "actes": "actes",
+    "participation": "participation",
+    "conservation": "conservation",
+}
 
 
 def choix_de_regles() -> dict[str, dict[str, str]]:
@@ -135,7 +145,7 @@ class Vive:
         return next((c for c in self.points if c not in self.resultats and c not in self.tombes), None)
 
 
-class Etat(EtatParticipation):
+class Etat(EtatDocuments, EtatParticipation):
     """Everything the events say, up to the last one read."""
 
     def __init__(self):
@@ -164,7 +174,7 @@ class Etat(EtatParticipation):
         lues = {g: LECTEURS[g](Fiche(f"{g}.toml", texte)) for g, texte in c["regles"].items()}
         self.nom, self.institution, self.organe = c["nom"], c["institution"], c["organe"]
         self.assemblee, self.vote, self.actes, self.droits = (lues[g] for g in ("assemblee", "vote", "actes", "droits"))
-        self.participation = lues.get("participation")
+        self.participation, self.conservation = lues.get("participation"), lues.get("conservation")
         self.mandats, self.registre = Mandats(self.droits), Registre(self.actes, self.institution)
 
     def _mandat_donne(self, c, auteur, jour) -> None:
@@ -352,7 +362,7 @@ def _chiffrage_final(p: Proposition) -> dict | None:
     return p.chiffrage if not amendes else amendes[0] if len(amendes) == 1 else None
 
 
-class Groupe(ActionsParticipation):
+class Groupe(ActionsDocuments, ActionsParticipation):
     """The actions open to people. Each one is tried on the state before it is written."""
 
     def __init__(self, magasin: Magasin):

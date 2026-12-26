@@ -30,3 +30,4 @@ code{font:13px ui-monospace,monospace;overflow-wrap:anywhere}[hidden]{display:no
 input[type=number]{font:inherit;width:100%;color:var(--encre);background:var(--fond);border:1px solid var(--sourd);border-radius:6px;padding:10px;min-height:44px}
 fieldset{border:0;padding:0;margin:18px 0}legend{font-weight:600;padding:0}progress{width:100%;height:10px;accent-color:var(--teal)}
 table.mots th,table.mots td{text-align:left;vertical-align:top;padding-left:0}
+input[type=file]{font:inherit;width:100%;padding:8px 0}form[role=search] input{flex:1 1 240px;width:auto}

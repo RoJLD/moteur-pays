@@ -320,3 +320,59 @@ def test_a_coded_rule_from_the_pages(essai):
     lien = noa.faire("/propositions", titre="Prime", corps="Elle est doublée.", reforme=PRIME)
     assert "Le texte ne dit pas 481,26" in noa.lire(lien)
     assert noa.envoyer(f"{lien}/regle", reforme=PRIME)[0].status == 409
+
+
+def envoyer_fichier(nav, chemin, contenu, nom="a.bin", **champs):
+    marque = "----marque42"
+    morceaux = [
+        f'--{marque}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
+        for k, v in ({"jeton": nav.jeton} | champs).items()
+    ]
+    tete = f'--{marque}\r\nContent-Disposition: form-data; name="fichier"; filename="{nom}"\r\nContent-Type: text/html\r\n\r\n'
+    corps = b"".join(morceaux) + tete.encode() + contenu + f"\r\n--{marque}--\r\n".encode()
+    c = http.client.HTTPConnection("127.0.0.1", nav.port, timeout=10)
+    entetes = {
+        "Origin": f"http://localhost:{nav.port}",
+        "Host": f"localhost:{nav.port}",
+        "Content-Type": f"multipart/form-data; boundary={marque}",
+    }
+    c.request("POST", chemin, corps, entetes | ({"Cookie": nav.biscuit} if nav.biscuit else {}))
+    r = c.getresponse()
+    return r, r.read().decode()
+
+
+def test_a_file_goes_in_and_out_unchanged(essai):
+    g, (alix, noa, *_) = essai
+    alix.lire("/documents")
+    contenu = b"\r\n--faux\r\n\x00\xff<script>alert(1)</script>" + b"x" * 1_000_000 + b"\r\n"
+    r, _ = envoyer_fichier(alix, "/documents", contenu, "é\u202f<b>.html", titre="Une <b>page", serie="courant", depart="")
+    lien = r.getheader("Location")
+    assert r.status == 303 and "Une &lt;b&gt;page" in noa.lire(lien)
+    c = http.client.HTTPConnection("127.0.0.1", noa.port, timeout=10)
+    c.request("GET", f"{lien}/fichier", headers={"Host": f"localhost:{noa.port}", "Cookie": noa.biscuit})
+    r = c.getresponse()
+    assert r.read() == contenu and r.getheader("Content-Type") == "application/octet-stream"
+    assert r.getheader("Content-Disposition") == "attachment; filename*=UTF-8''%C3%A9%3Cb%3E.html"
+    assert "identique" in envoyer_fichier(noa, "/documents/verifier", contenu)[1]
+    assert "n'est aucun" in envoyer_fichier(noa, "/documents/verifier", contenu[:-1])[1]
+    assert "evenement" in noa.lire(f"{lien}/preuve.json")
+    assert envoyer_fichier(noa, "/documents", b"x", titre="x", serie="courant")[0].status == 409
+    assert alix.envoyer(f"{lien}/eliminer")[0].status == 409
+    alix.faire(f"{lien}/geler", motif="Litige")
+    assert "Litige" in noa.lire(lien) and g.etat.documents["D2"].gel
+
+
+def test_only_people_signed_in_send_large_files(essai):
+    _, (_, noa, *_) = essai
+    noa.lire("/documents")
+    inconnu = Navigateur(noa.port)
+    assert inconnu.demander("POST", "/documents", {}, Content_Length="1000000")[0].status == 413
+    assert noa.demander("POST", "/propositions", {}, Content_Length="1000000")[0].status == 413
+    assert noa.demander("POST", "/documents", {}, Content_Length="30000000")[0].status == 413
+
+
+def test_the_search_page(essai):
+    _, (_, noa, *_) = essai
+    page = noa.lire("/recherche?q=four+partage")
+    assert "<b>four</b> partagé" in page and "Compte rendu" in page
+    assert 'value="&quot;&gt;&lt;b&gt;"' in noa.lire("/recherche?q=%22%3E%3Cb%3E")

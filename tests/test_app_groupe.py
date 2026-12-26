@@ -1,3 +1,4 @@
+import hashlib
 import json
 import sqlite3
 from datetime import UTC, date, datetime, timedelta
@@ -19,6 +20,7 @@ REGLES = {
     "vote": "exemple-majorite-simple",
     "actes": "exemple-association",
     "participation": "exemple-groupe",
+    "conservation": "exemple-groupe",
 }
 CORPS = "## Article 1\n\nLe repas coûte 4 euros.\n\nLe tarif est revu chaque année.\n\n## Article 2\n\nCe texte vaut dès demain."
 REGLE = (RACINE / "reformes" / "regles" / "prime-doublee.toml").read_text(encoding="utf-8")
@@ -458,3 +460,76 @@ def test_from_the_text_adopted_to_the_rule_a_computer_applies(monde, tmp_path):
     fichier.write_text(relire(g).regle_codee(p), encoding="utf-8")
     v = loi_du_pays("fr", fichier).parametres["prime_bonification"].au(g.m.aujourdhui())
     assert (v.contenu, v.source) == (400, "RES-2027-001, article 1, alinéa 1")
+
+
+def test_a_document_is_filed_proved_frozen_then_destroyed(monde):
+    g, h, gens = monde
+    ada, bob, *_ = gens
+    contenu = b"Le loyer est de 300 euros.\n"
+    with pytest.raises(Irregularite, match="verser des documents"):
+        g.verser(bob, "Rapport", "courant", None, "a.txt", contenu)
+    d = g.verser(ada, "Rapport annuel", "courant", None, "C:\\privé\\rapport.txt", contenu)
+    assert g.etat.documents[d].fichier == "rapport.txt" and g.lire_document(bob, d) == contenu
+    assert [x.code for x in g.reconnaitre(bob, contenu)] == [d] and g.reconnaitre(bob, contenu + b" ") == []
+    g.dater_document(ada, d, date(2027, 1, 1))
+    with pytest.raises(Irregularite, match="délai court"):
+        g.eliminer(ada, d)
+    g.geler(ada, d, "Litige en cours")
+    h.instant += timedelta(days=6 * 365)
+    with pytest.raises(Irregularite, match="gelé"):
+        g.eliminer(ada, d)
+    g.geler(ada, d, "")
+    g.eliminer(ada, d)
+    x = relire(g)
+    assert "300 euros" not in "\n".join(x.m.base.iterdump()) and x.m.verifier() == []
+    assert [y.code for y in x.reconnaitre(bob, contenu)] == [d]  # its fingerprint still vouches for a copy
+    with pytest.raises(Irregularite, match="éliminé le"):
+        x.lire_document(bob, d)
+
+
+def test_a_reserved_document_is_hidden_and_its_reading_logged(monde):
+    g, _, (ada, bob, *_) = monde
+    d = g.verser(ada, "Courrier reçu", "personnel", None, "lettre.txt", b"introuvable")
+    with pytest.raises(Irregularite, match="introuvable"):
+        g.document(bob, d)
+    assert g.documents_de(bob) == [] and g.reconnaitre(bob, b"introuvable") == [] and g.chercher(bob, "courrier") == []
+    g.lire_document(ada, d)
+    assert g.m.acces(ada)[0]["genre"] == f"document réservé {d} ouvert"
+
+
+def test_a_file_changed_behind_the_app_is_not_given(monde):
+    g, _, (ada, *_) = monde
+    d = g.verser(ada, "Rapport", "courant", None, "a.txt", b"vrai")
+    g.m.base.execute("UPDATE pieces SET contenu = ? WHERE code = ?", (b"faux", d))
+    with pytest.raises(Irregularite, match="modifié hors"):
+        g.lire_document(ada, d)
+
+
+def test_the_proof_can_be_checked_without_the_app(monde):
+    g, _, (ada, bob, *_) = monde
+    d = g.verser(ada, "Rapport", "courant", None, "a.txt", b"vrai")
+    g.proposer(bob, "Cantine", CORPS)
+    preuve = json.loads(g.preuve(bob, d))
+    e = preuve["evenement"]
+    corps = json.dumps(
+        {k: v for k, v in e.items() if k != "empreinte"}, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    )
+    assert hashlib.sha256(corps.encode()).hexdigest() == e["empreinte"]
+    assert e["contenu"]["empreinte"] == hashlib.sha256(b"vrai").hexdigest()
+    assert len(preuve["suite"]) == 1 and "Cantine" not in json.dumps(preuve)
+
+
+def test_the_search_reads_everything_the_group_wrote(monde):
+    g, _, gens = monde
+    ada, bob, chloe, _ = gens
+    p = g.proposer(bob, "Cantine", CORPS, "Un exposé sur les légumes")
+    g.argumenter(chloe, p, "1", 1, "pour", "Les légumes du potager.")
+    g.amender(chloe, p, CORPS + "\n\nLes légumes sont locaux.")
+    g.lancer_petition(bob, "Des légumes", "Chaque jour.")
+    g.verser(ada, "Menu", "courant", None, "menu.txt", "Légumes à volonté".encode())
+    g.verser(ada, "Photo", "courant", None, "photo.png", "Légumes".encode())
+    s = seance(g, gens, p)
+    g.lever(ada, s)
+    genres = [t.fiche.genre for t in g.chercher(bob, "LEGUMES")]
+    assert genres[0] == "Pétition" and sorted(genres) == ["Amendement", "Argument", "Document", "Proposition", "Pétition"]
+    assert g.chercher(bob, "séance")[0].fiche.genre == "Procès-verbal"
