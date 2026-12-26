@@ -5,8 +5,8 @@ python -m modules.entreprises.exemple
 
 from datetime import date
 
+from modules.demarches.guichet import au_plus_tot, lire_guichet, preparer
 from modules.dette_publique.scenarios import RACINE
-from modules.entreprises.guichet import au_plus_tot, lire_guichet, preparer
 from modules.entreprises.inspection import Controle, lire_inspection
 from modules.entreprises.propriete import Titre, lire_propriete
 from modules.entreprises.statistique import Secret, tableau

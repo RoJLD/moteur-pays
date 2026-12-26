@@ -132,6 +132,20 @@ contesting stops the time to pay.
 | `energie/fr-tarif-reglemente` | `grilles` with their day: yearly and kWh price by power, `accise`, `tva` |
 | `energie/fr-impaye` | `attente`, `premier`, `second` (time left by each letter), winter truce, what is allowed during it |
 
+## vie_civile, ecole and sante
+
+| File | What it sets |
+|---|---|
+| `vie_civile/fr-naissance`, `fr-demenagement`, `fr-deces` | `questions` and `formalites`, as for `entreprises/fr-ouvrir`; a formality without `avant` or `apres` has no deadline known |
+| `vie_civile/fr-titres` | `types.<code>.tranches`: from which `age`, `prix`, `perte` (price once lost), `validite` |
+| `vie_civile/fr-elections-municipales` | `inscription` (the nth such weekday before the vote), `derogation`, `procurations`, `reponse_radiation`, `prime`, the two thresholds |
+| `ecole/fr-bourse` | `versements` (month, day), `absences` and `retenue_par_jour`, `programmes` by kind of school |
+| `ecole/fr-brevet` | `controle` (weight of the year), `epreuves` and their weights, `admis`, `mentions` |
+| `ecole/exemple-affectation` | `criteres` and their points |
+| `sante/fr-remboursement` | `actes`: `taux`, `hors_parcours`, `retenue`; `retenues`: `montant`, `par_jour`, `par_an` with its days, `groupe` |
+| `sante/fr-arret` | `carence`, `versement`, longest prescriptions, longest stop |
+| `sante/exemple-dossier-de-sante` | `types` of documents, `professions` and the types each may read, `conservation` of the access log |
+
 ## evaluation
 
 | Field | What it sets |

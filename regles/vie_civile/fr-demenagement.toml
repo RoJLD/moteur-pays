@@ -1,0 +1,46 @@
+nom = "Déménager"
+source = "service-public.gouv.fr, fiches F14128 et F12118, décembre 2026. Préavis comptés à 31 jours par mois, pour ne pas finir trop tard. Aucun juriste ne l'a relu"
+non_couvert = [
+    "Énergie, eau, internet, assurance : aucun délai légal trouvé, à prévenir avant de partir",
+    "Impôts, Caf, assurance maladie, France Travail : une seule déclaration en ligne, dès que possible",
+    "École des enfants, médecin traitant, animaux identifiés, armes déclarées",
+]
+questions = [
+    { code = "locataire", nom = "Locataire du logement quitté", type = "oui_non" },
+    { code = "preavis_court", nom = "Droit au préavis d'un mois au lieu de trois", type = "oui_non" },
+    { code = "vehicule", nom = "Véhicule immatriculé à votre nom", type = "oui_non" },
+    { code = "trois_enfants", nom = "Trois enfants ou plus", type = "oui_non" },
+]
+
+[[formalites]]
+code = "conge_court"
+nom = "Donner congé au propriétaire"
+aupres = "Le propriétaire ou l'agence"
+source = "Fiche F14128"
+quand = { locataire = true, preavis_court = true }
+avant = 31
+
+[[formalites]]
+code = "conge"
+nom = "Donner congé au propriétaire"
+aupres = "Le propriétaire ou l'agence"
+source = "Fiche F14128"
+quand = { locataire = true, preavis_court = false }
+avant = 93
+
+[[formalites]]
+code = "carte_grise"
+nom = "Changer l'adresse du certificat d'immatriculation"
+aupres = "France Titres, en ligne"
+source = "Fiche F12118 : amende de 135 € ensuite ; gratuit les trois premières fois"
+quand = { vehicule = true }
+apres = { mois = 1 }
+cout = 0
+
+[[formalites]]
+code = "prime"
+nom = "Demander la prime de déménagement"
+aupres = "La Caf ou la MSA"
+source = "Fiche F14128, sous conditions"
+quand = { trois_enfants = true }
+apres = { mois = 6 }

@@ -1,0 +1,15 @@
+nom = "Titres d'identité"
+source = "paris.fr, foire aux questions sur les titres, décembre 2026 : timbres fiscaux. Passeport refait gratuitement dans certains cas, comme une erreur ou des pages pleines : non couvert"
+creance = { crediteur = "etat", debiteur = "S1M", operation = "P131", paiement = { jours = 0 } }
+
+[types.carte]
+nom = "Carte nationale d'identité"
+tranches = [{ prix = 0, perte = 25, validite = { mois = 120 } }]
+
+[types.passeport]
+nom = "Passeport"
+tranches = [
+    { age = 0, prix = 17, perte = 17, validite = { mois = 60 } },
+    { age = 15, prix = 42, perte = 42, validite = { mois = 60 } },
+    { age = 18, prix = 86, perte = 86, validite = { mois = 120 } },
+]

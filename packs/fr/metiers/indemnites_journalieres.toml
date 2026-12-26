@@ -1,0 +1,130 @@
+# Daily sickness benefit of an employee, first six months of a stop. Read on 26 December 2026 on service-public.gouv.fr (F3053).
+# Each wage counts up to 1.4 times the monthly minimum wage in force on the last day of the month before the stop. This gives back
+# the two highest amounts published: 41.95 € for stops of June 2026, 42.97 € from July.
+
+[entites.salarie]
+nom = "Salarié"
+
+[donnees.arret_mois]
+nom = "Mois de l'arrêt, écrit 202607"
+entite = "salarie"
+
+[donnees.salaire_1]
+nom = "Salaire brut du dernier mois avant l'arrêt"
+entite = "salarie"
+
+[donnees.salaire_2]
+nom = "Salaire brut du mois précédent"
+entite = "salarie"
+
+[donnees.salaire_3]
+nom = "Salaire brut du mois encore avant"
+entite = "salarie"
+
+[donnees.heures]
+nom = "Heures travaillées sur ces trois mois"
+entite = "salarie"
+
+[donnees.salaires_six_mois]
+nom = "Salaires bruts des six derniers mois"
+entite = "salarie"
+defaut = 0
+
+[parametres.smic_janvier]
+nom = "Smic horaire brut, depuis le 1er janvier 2026"
+unite = "€"
+[[parametres.smic_janvier.versions]]
+debut = 2026-02-01
+valeur = 12.02
+source = "code du travail, art. L. 3231-2 et suivants ; mêmes valeurs que packs/fr/regles/commun.toml"
+lien = "https://www.info.gouv.fr/actualite/le-smic-revalorise-le-1er-juin-2026"
+
+[parametres.smic_juin]
+nom = "Smic horaire brut, depuis le 1er juin 2026"
+unite = "€"
+[[parametres.smic_juin.versions]]
+debut = 2026-02-01
+valeur = 12.31
+source = "code du travail, art. L. 3231-2 et suivants ; mêmes valeurs que packs/fr/regles/commun.toml"
+lien = "https://www.info.gouv.fr/actualite/le-smic-revalorise-le-1er-juin-2026"
+
+[parametres.smic_decembre]
+nom = "Smic horaire brut, depuis le 1er décembre 2026"
+unite = "€"
+[[parametres.smic_decembre.versions]]
+debut = 2026-02-01
+valeur = 12.51
+source = "code du travail, art. L. 3231-2 et suivants ; mêmes valeurs que packs/fr/regles/commun.toml"
+lien = "https://www.info.gouv.fr/actualite/le-smic-revalorise-le-1er-juin-2026"
+
+[parametres.part]
+nom = "Part du salaire journalier"
+unite = ""
+[[parametres.part.versions]]
+debut = 2026-02-01
+valeur = 0.5
+source = "code de la sécurité sociale, art. L. 323-4, R. 313-3 et R. 323-4"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F3053"
+
+[parametres.plafond_en_smic]
+nom = "Plafond du salaire pris en compte, en Smic"
+unite = "Smic"
+[[parametres.plafond_en_smic.versions]]
+debut = 2026-02-01
+valeur = 1.4
+source = "code de la sécurité sociale, art. L. 323-4, R. 313-3 et R. 323-4"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F3053"
+
+[regles.smic_retenu]
+nom = "Smic horaire du dernier jour du mois avant l'arrêt"
+entite = "salarie"
+[[regles.smic_retenu.versions]]
+debut = 2026-02-01
+formule = "smic_janvier if arret_mois <= 202606 else smic_juin if arret_mois <= 202612 else smic_decembre"
+source = "code de la sécurité sociale, art. L. 323-4, R. 313-3 et R. 323-4"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F3053"
+
+[regles.plafond_mois]
+nom = "Salaire mensuel retenu au plus"
+entite = "salarie"
+[[regles.plafond_mois.versions]]
+debut = 2026-02-01
+formule = "plafond_en_smic * smic_retenu * 35 * 52 / 12"
+source = "code de la sécurité sociale, art. L. 323-4, R. 313-3 et R. 323-4"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F3053"
+
+[regles.salaire_journalier]
+nom = "Salaire journalier de base"
+entite = "salarie"
+[[regles.salaire_journalier.versions]]
+debut = 2026-02-01
+formule = "(min(salaire_1, plafond_mois) + min(salaire_2, plafond_mois) + min(salaire_3, plafond_mois)) / 91.25"
+source = "code de la sécurité sociale, art. L. 323-4, R. 313-3 et R. 323-4"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F3053"
+
+[regles.indemnite_journaliere]
+nom = "Indemnité journalière de maladie"
+entite = "salarie"
+[[regles.indemnite_journaliere.versions]]
+debut = 2026-02-01
+formule = "arrondi(part * salaire_journalier, 0.01)"
+source = "code de la sécurité sociale, art. L. 323-4, R. 313-3 et R. 323-4"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F3053"
+
+[regles.assez_travaille]
+nom = "Avoir travaillé 150 heures en trois mois, ou gagné 1 015 fois le Smic horaire en six mois"
+entite = "salarie"
+[[regles.assez_travaille.versions]]
+debut = 2026-02-01
+formule = "heures >= 150 or salaires_six_mois >= 1015 * smic_retenu"
+source = "code de la sécurité sociale, art. L. 323-4, R. 313-3 et R. 323-4"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F3053"
+
+[regles.arret_couvert]
+nom = "un arrêt de février 2026 à janvier 2027 est le seul que ces règles connaissent"
+entite = "salarie"
+[[regles.arret_couvert.versions]]
+debut = 2026-02-01
+formule = "arret_mois >= 202602 and arret_mois <= 202701"
+source = "code de la sécurité sociale, art. L. 323-4, R. 313-3 et R. 323-4"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F3053"

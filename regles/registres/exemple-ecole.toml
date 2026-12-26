@@ -1,0 +1,15 @@
+nom = "Registre d'un collège"
+source = "Exemple, à adapter au droit du pays. Le strict nécessaire sur des mineurs : ni religion, ni origine, ni santé. La durée de conservation est notre proposition"
+
+[registres.personnes]
+nom = "Élèves"
+personnel = true
+conservation = { mois = 12 }
+ressemblance = ["nom", "prenom", "naissance"]
+champs = [
+    { code = "nom", nom = "Nom d'usage", raison = "Savoir de quel élève il s'agit" },
+    { code = "prenom", nom = "Prénom", raison = "Savoir de quel élève il s'agit" },
+    { code = "naissance", nom = "Date de naissance", type = "date", raison = "Distinguer deux élèves du même nom" },
+    { code = "classe", nom = "Classe", raison = "Organiser les cours" },
+    { code = "appeler", nom = "Qui appeler en cas d'accident", raison = "Joindre un parent" },
+]

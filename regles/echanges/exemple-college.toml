@@ -1,0 +1,28 @@
+nom = "Échanges entre un collège et une mairie, sur des élèves mineurs"
+source = "Exemple, à adapter. Le collège ne transmet jamais la fiche d'un élève : la mairie reçoit oui ou non, et les parents voient chaque lecture. Conservation du journal : recommandation de la Cnil du 14 octobre 2021, six mois à un an"
+conservation = { mois = 12 }
+alerte_par_jour = 30
+
+[lectures.scolarise]
+nom = "Élève inscrit dans ce collège"
+finalite = "Savoir si votre enfant est inscrit dans la classe déclarée, sans recevoir sa fiche"
+base = "Règlement du transport, article 4 (inventé)"
+detenteur = "college"
+demandeur = "mairie"
+registre = "personnes"
+champs = ["classe"]
+identite = { nom = "nom", prenom = "prenom", naissance = "naissance" }
+procedures = ["Carte de transport à tarif réduit"]
+reponse = "oui ou non"
+
+[lectures.accident]
+nom = "Parent à prévenir"
+finalite = "Prévenir un parent après un accident sur le trajet"
+base = "Règlement du transport, article 9 (inventé)"
+detenteur = "college"
+demandeur = "mairie"
+registre = "personnes"
+champs = ["appeler"]
+identite = { nom = "nom", prenom = "prenom", naissance = "naissance" }
+procedures = ["Carte de transport à tarif réduit"]
+urgence = true

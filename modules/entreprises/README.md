@@ -4,7 +4,7 @@ What an administration does with businesses, from the first question to the budg
 
 | File | What it answers |
 |---|---|
-| `guichet.py` | what to do before and after opening, with whom, by which day; the first day one can open |
+| `modules/demarches/guichet.py` | what to do before and after opening, with whom, by which day; the first day one can open |
 | `inspection.py` | an inspection: the ceiling of the fine, the right to answer, who decides, what is owed |
 | `concurrence.py` | which mergers must be notified, and the last day to answer |
 | `propriete.py` | what a trademark or a patent costs, how long it lasts |

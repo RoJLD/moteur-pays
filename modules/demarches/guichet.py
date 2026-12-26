@@ -1,6 +1,6 @@
-"""One desk for whoever opens a business: what to do, with whom, in which order and by which day.
+"""One desk for an event, such as opening a business or a birth: what to do, with whom, in which order and by which day.
 
-The answers to a few questions select the formalities. Each is counted back from the day of opening, or forward from it.
+The answers to a few questions select the formalities. Each is counted back from the day of the event, or forward from it.
 """
 
 from collections.abc import Mapping
@@ -28,8 +28,8 @@ class Formalite:
     aupres: str
     source: str
     quand: Mapping[str, object]  # empty: always
-    avant: int = 0  # days before opening by which it must be done
-    apres: Delai | None = None  # or the time left once open
+    avant: int = 0  # days before the event by which it must be done
+    apres: Delai | None = None  # or the time left after it
     duree: int = 0  # days it takes to obtain, as an order of magnitude
     demande: tuple[str, ...] = ()  # codes of what must be done first
     valide: Delai | None = None  # after which it is to be renewed
@@ -41,7 +41,7 @@ class Formalite:
             if isinstance(valeur := getattr(self, x), dict):
                 object.__setattr__(self, x, lire_delai(valeur, x))
         if self.avant < 0 or self.duree < 0 or (self.avant and self.apres):
-            raise ValueError("`avant` and `duree` are 0 or more, and a formality is due before or after opening, not both")
+            raise ValueError("`avant` and `duree` are 0 or more, and a formality is due before or after the event, not both")
 
 
 @dataclass(frozen=True)
@@ -89,7 +89,7 @@ def _vaut(quand: Mapping[str, object], reponses: Mapping[str, object]) -> bool:
     return all(reponses.get(q) in (v if isinstance(v, list) else [v]) for q, v in quand.items())
 
 
-def preparer(g: Guichet, reponses: Mapping[str, object], ouverture: date) -> list[Etape]:
+def preparer(g: Guichet, reponses: Mapping[str, object], evenement: date) -> list[Etape]:
     """Every formality with its last day, the first to start on top."""
     if fautes := erreurs(g.questions, dict(reponses)):
         raise Irregularite(". ".join(fautes))
@@ -98,7 +98,7 @@ def preparer(g: Guichet, reponses: Mapping[str, object], ouverture: date) -> lis
     retenues = {f.code: f for f in g.formalites if _vaut(f.quand, reponses)}
     fins: dict[str, date] = {}
     for code, f in reversed(retenues.items()):  # what depends on it comes later in the list
-        limite = f.apres.fin(ouverture) if f.apres else ouverture - timedelta(days=f.avant)
+        limite = f.apres.fin(evenement) if f.apres else evenement - timedelta(days=f.avant)
         suites = [fins[c] - timedelta(days=x.duree) for c, x in retenues.items() if code in x.demande]
         fins[code] = min([limite, *suites])
     etapes = [Etape(f, fins[c] - timedelta(days=f.duree), fins[c]) for c, f in retenues.items()]
@@ -106,6 +106,6 @@ def preparer(g: Guichet, reponses: Mapping[str, object], ouverture: date) -> lis
 
 
 def au_plus_tot(g: Guichet, reponses: Mapping[str, object], aujourdhui: date) -> date:
-    """The first day one can open when starting today."""
+    """The first day the event can take place when starting today."""
     avant = [e.commencer for e in preparer(g, reponses, aujourdhui) if not e.formalite.apres]
     return aujourdhui + max(timedelta(), aujourdhui - min(avant, default=aujourdhui))

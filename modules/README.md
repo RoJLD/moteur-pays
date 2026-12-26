@@ -201,6 +201,15 @@ Each trade reuses the forms, registers, rules, payments and claims above, and en
   `python -m modules.agriculture.exemple`. Not here: aid by head of cattle, mountain areas, penalties for a false statement.
 - `energie/`: the energy voucher, a regulated bill and its taxes, what a supplier may do when it is not paid.
   `python -m modules.energie.exemple`. Not here: gas, off-peak prices, how the regulator sets the grid charge.
+- `vie_civile/`: what to do and by when for a birth, a move or a death (with `demarches/guichet.py`), the price and life of
+  identity papers, an election by lists: roll, proxies, secret ballot, seats. `python -m modules.vie_civile.exemple`. Not here:
+  marriage, nationality, voting online, elections other than municipal ones.
+- `ecole/`: school grants from the request to the last instalment, the result of an exam, places given out from ordered wishes
+  and published points. `python -m modules.ecole.exemple`. Not here: boarding and merit bonuses, meals taken off the grant,
+  university.
+- `sante/`: what public insurance gives back, sick pay from the request to each payment, a health record whose readings the
+  patient decides and sees. `python -m modules.sante.exemple`. Not here: private insurance, hospital daily fee, work accidents,
+  the official list of who may read which document. No real health data belongs in this repository.
 
 ## Budget and books
 

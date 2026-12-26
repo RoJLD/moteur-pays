@@ -1,0 +1,28 @@
+nom = "Un enfant naît"
+source = "justice.fr et service-public.gouv.fr, décembre 2026. Aucun juriste ne l'a relu"
+non_couvert = [
+    "Huit jours au lieu de cinq dans certaines communes de Guyane",
+    "Passé le délai, il faut un jugement : aucune démarche à la mairie ne suffit",
+]
+questions = [
+    { code = "maries", nom = "Parents mariés ensemble", type = "oui_non" },
+    { code = "reconnu", nom = "Enfant déjà reconnu avant la naissance", type = "oui_non" },
+]
+
+[[formalites]]
+code = "declaration"
+nom = "Déclarer la naissance"
+aupres = "La mairie du lieu de naissance"
+source = "Code civil, article 55 : cinq jours, sans compter celui de l'accouchement, reportés au jour ouvrable suivant"
+quand = {}
+apres = { jours = 5, report = true }
+cout = 0
+
+[[formalites]]
+code = "reconnaissance"
+nom = "Reconnaître l'enfant, dès la déclaration de naissance"
+aupres = "Une mairie"
+source = "Fiche déclaration de naissance"
+quand = { maries = false, reconnu = false }
+apres = { jours = 5, report = true }
+cout = 0

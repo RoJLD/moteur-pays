@@ -5,10 +5,10 @@ from datetime import date, timedelta
 
 import pytest
 
+from modules.demarches.guichet import Formalite, au_plus_tot, lire_guichet, preparer
 from modules.dette_publique.scenarios import RACINE
 from modules.entreprises.concurrence import Partie, limite, lire_concurrence, seuils_franchis
 from modules.entreprises.exemple import DEBUT, RESTAURANT, creances, registre
-from modules.entreprises.guichet import Formalite, au_plus_tot, lire_guichet, preparer
 from modules.entreprises.inspection import AMENDE, AVERTISSEMENT, Controle, Sanction, lire_inspection
 from modules.entreprises.propriete import Titre, lire_propriete
 from modules.entreprises.statistique import Case, Secret, tableau
