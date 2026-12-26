@@ -1,0 +1,150 @@
+# The futures that modules/prospective puts together: a climate, a population, a productivity. None is a forecast, none is ranked.
+# Series are written `{ year = value }`, straight lines in between, flat after the last year. Choices of generations.toml that a
+# future does not change keep their value.
+
+# `pertes`: % of GDP lost to climate change, against a climate that stays as today's. `depenses`: public money for the transition,
+# in points of GDP. `recettes_perdues`: duties on fuels that nobody burns any more, in points of GDP.
+[climat.stable]
+nom = "Climat d'aujourd'hui"
+source = "Aucun dégât, aucune dépense de transition : c'est l'hypothèse implicite des projections du COR et du module generations"
+
+[climat.transition]
+nom = "Transition réussie, partout"
+pertes = { 2025 = 0, 2050 = 1.0, 2070 = 1.0 }
+depenses = { 2026 = 0, 2027 = 0.8, 2040 = 0.8, 2050 = 0.3 }
+recettes_perdues = { 2025 = 0, 2030 = 0.35, 2050 = 1.0 }
+productivite = { 2026 = 0, 2027 = -0.25, 2036 = -0.25, 2037 = 0 }
+source = "Dépenses : 5 à 6 points de PIB cumulés d'ici 2030, le double en 2040 (S. Mahfouz, commission des finances de l'Assemblée nationale, 2023), étalés ici de 2027 à 2040 ; après 2040, un choix. Productivité : 0,25 point de moins par an, pour un temps (Pisani-Ferry et Mahfouz, 2023) ; dix ans est un choix. Accises : 10 Md€ de moins en 2030, 30 en 2050 (DG Trésor, 2025). Pertes : choix"
+
+[climat.rechauffement]
+nom = "Le monde continue comme aujourd'hui"
+pertes = { 2025 = 0, 2050 = 3.6, 2100 = 7.0 }
+recettes_perdues = { 2025 = 0, 2050 = 0.5 }
+source = "2050 : 3,6 % (DG Trésor, septembre 2026, scénarios NGFS). 2100 : près de 7 points (Jacquetin et Callonnec, Économie et Statistique 543, 2024), qui se disent sans doute en dessous de la vérité. Accises : choix"
+
+[climat.degats_forts]
+nom = "Dégâts forts"
+pertes = { 2025 = 0, 2050 = 15.0, 2100 = 30.0 }
+recettes_perdues = { 2025 = 0, 2050 = 0.5 }
+source = "15 % du PIB mondial en 2050 et 30 % en 2100 (NGFS, cités par la DG Trésor en 2025), appliqués à la France : un choix, car les pays tempérés pourraient perdre moins"
+
+# `population` names one of Insee's projections of 2026.
+[demographie.central]
+nom = "Projection centrale de l'Insee"
+population = "central"
+
+[demographie.moins_d_enfants]
+nom = "Moins d'enfants"
+population = "fecondite_basse"
+
+[demographie.plus_d_enfants]
+nom = "Plus d'enfants"
+population = "fecondite_haute"
+
+[demographie.vie_plus_longue]
+nom = "Vie plus longue"
+population = "vie_longue"
+
+[demographie.moins_de_migrations]
+nom = "Moins d'immigration"
+population = "migrations_basses"
+
+[demographie.plus_de_migrations]
+nom = "Plus d'immigration"
+population = "migrations_hautes"
+
+# `croissance`: productivity of work, % a year. `en_plus`: points added for a time.
+[productivite.stagnation]
+nom = "Productivité presque arrêtée"
+croissance = 0.2
+source = "Choix : elle stagne en France depuis 2019 (Conseil national de productivité, avril 2025)"
+
+[productivite.basse]
+nom = "Productivité lente"
+croissance = 0.4
+source = "COR, juin 2026, variante basse"
+
+[productivite.centrale]
+nom = "Productivité du COR"
+croissance = 0.7
+source = "COR, juin 2026, scénario de référence"
+
+[productivite.haute]
+nom = "Productivité rapide"
+croissance = 1.0
+source = "COR, juin 2026, variante haute"
+
+[productivite.ia]
+nom = "Intelligence artificielle, gain moyen"
+croissance = 0.7
+en_plus = { 2026 = 0, 2027 = 0.7, 2036 = 0.7, 2037 = 0 }
+source = "Aghion et Bunel, 2024 : 0,68 point par an pendant dix ans. Acemoglu trouve 0,07, Bergeaud 0,29 pour la zone euro (Conseil national de productivité, 2025)"
+
+[productivite.ia_forte]
+nom = "Intelligence artificielle, comme l'électricité"
+croissance = 0.7
+en_plus = { 2026 = 0, 2027 = 1.3, 2036 = 1.3, 2037 = 0 }
+source = "1,3 point par an si l'effet est celui de l'électricité au siècle dernier (étude citée par le Conseil national de productivité, avril 2025)"
+
+[depense_tenue]
+nom = "Part des dépenses publiques qui ne baisse pas quand le climat fait perdre du PIB"
+valeur = 0.5
+plage = [0.0, 1.0]
+origine = "choix"
+source = "1 pour la DG Trésor (2026) : la dépense ne suit pas. 0 : salaires publics, soins et services suivent la baisse"
+
+# Worlds put together from the pieces above.
+[mondes.fil_de_l_eau]
+nom = "Ce que supposent les projections officielles"
+climat = "stable"
+demographie = "central"
+productivite = "centrale"
+
+[mondes.transition]
+nom = "La transition réussit"
+climat = "transition"
+demographie = "central"
+productivite = "centrale"
+
+[mondes.inaction]
+nom = "Le climat se dégrade"
+climat = "rechauffement"
+demographie = "central"
+productivite = "centrale"
+
+[mondes.transition_et_ia]
+nom = "Transition et gains de l'intelligence artificielle"
+climat = "transition"
+demographie = "central"
+productivite = "ia"
+
+[mondes.vieillissement]
+nom = "Climat dégradé, moins d'enfants, productivité lente"
+climat = "rechauffement"
+demographie = "moins_d_enfants"
+productivite = "basse"
+
+[mondes.tout_va_mal]
+nom = "Dégâts forts, moins d'enfants, productivité arrêtée"
+climat = "degats_forts"
+demographie = "moins_d_enfants"
+productivite = "stagnation"
+
+[mondes.tout_va_bien]
+nom = "Climat stable, plus d'enfants, intelligence artificielle forte"
+climat = "stable"
+demographie = "plus_d_enfants"
+productivite = "ia_forte"
+
+# Published figures the module is held against. Kept within a quarter, the tolerance already used elsewhere.
+[publie.tresor]
+nom = "Solde hors intérêts en 2050 quand le climat fait perdre 3,6 % du PIB et que la dépense ne suit pas"
+publie = -1.8
+unite = "points de PIB"
+source = "DG Trésor, Enjeux économiques de l'adaptation, septembre 2026"
+
+[publie.pisani]
+nom = "Dette en 2040 due à la transition, accises compensées"
+publie = 25.0
+unite = "points de PIB"
+source = "Pisani-Ferry et Mahfouz, novembre 2023 : 10 points en 2030, 15 en 2035, 25 en 2040"

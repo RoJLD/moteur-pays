@@ -18,6 +18,9 @@ python lancer.py ecran                            # build the screens in sorties
 python lancer.py pays                             # the same calculations for every country, side by side
 python lancer.py plans                            # recovery plans for France, under seven schools of thought
 python lancer.py modeles                          # the same shocks as Mésange and ThreeME
+python lancer.py evaluation                       # what a reform promised, against what was observed since
+python lancer.py transparence                     # declared interests, meetings and lobbying, cross-checked, on an invented example
+python lancer.py regalien                         # defence, police, rescue, justice, prisons, diplomacy, asylum: who pays, and what a target costs
 python lancer.py controles us                     # add a country code to any of the above (fr, de, it, us, jp, kr)
 python lancer.py pays parametres/base-commune.toml  # same, with a settings file: one definition of debt for all
 python lancer.py pays parametres/base-maastricht.toml  # the same, in the Maastricht definition
@@ -38,14 +41,13 @@ python lancer.py cas-types                        # French taxes and benefits ap
 python lancer.py droit                            # what a request for a benefit entitles to, and why (France)
 python -m modules.registres.exemple               # an invented association's registers: a move, a correction, an erasure
 python lancer.py cout                             # what new rules cost, checked against official costings
+python lancer.py pauvrete                         # who is poor, and what new rules do to poverty and inequality
 python lancer.py dsge                             # the same measures when households and firms look ahead
 python lancer.py generations                      # pensions, care and debt until 2070, and which generation pays
 python lancer.py faillites                        # which shock makes firms fail, and how far it travels (France)
 python lancer.py equilibre carbone=100            # which branches grow or shrink once prices have moved
 python lancer.py territoires carbone=100 rendu    # which French departments win or lose, in money and jobs
-python lancer.py evaluation                       # what a reform promised, against what was observed since
-python lancer.py transparence                     # declared interests, meetings and lobbying, cross-checked, on an invented example
-python lancer.py regalien                         # defence, police, rescue, justice, prisons, diplomacy, asylum: who pays, and what a target costs
+python lancer.py prospective                      # France in 2070 under several climates, populations and productivities
 python -m pytest                                  # tests (pytest needed, nothing else)
 ```
 
