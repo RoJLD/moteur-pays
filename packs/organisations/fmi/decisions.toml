@@ -1,0 +1,33 @@
+membres = "Dates d'effet de l'adhésion en vigueur : https://www.imf.org/external/np/sec/memdir/memdate.htm"
+
+[poids.voix]
+nom = "Voix"
+source = "Tableau du FMI recopié dans arXiv 2505.16654, annexe A.1, mai 2025 : https://arxiv.org/abs/2505.16654"
+
+[[decisions]]
+code = "quotes"
+nom = "Changer les quotes-parts"
+organe = "conseil_gouverneurs"
+electeurs = "fmi"
+regle = "votes/85-pour-cent.toml"
+
+[[decisions]]
+code = "amendement"
+nom = "Modifier les statuts"
+organe = "fmi"
+electeurs = "fmi"
+regle = "votes/amendement-statuts.toml"
+
+[[decisions]]
+code = "remuneration"
+nom = "Fixer la rémunération versée aux créanciers"
+organe = "conseil_administration"
+electeurs = "fmi"
+regle = "votes/70-pour-cent.toml"
+
+[[decisions]]
+code = "ordinaire"
+nom = "Décision ordinaire"
+organe = "conseil_gouverneurs"
+electeurs = "fmi"
+regle = "votes/majorite-des-voix.toml"

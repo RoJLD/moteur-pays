@@ -1,0 +1,6 @@
+format = 1
+nom = "Fonds monétaire international"
+monnaie = "DTS"
+institutions = ["institutions.toml"]
+
+# No contributions: members lend their quota, which stays theirs, and the Fund lives on what its loans bring in.

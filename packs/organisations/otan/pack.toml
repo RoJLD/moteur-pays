@@ -1,0 +1,13 @@
+format = 1
+nom = "Organisation du traité de l'Atlantique Nord"
+monnaie = "€"
+institutions = ["institutions.toml"]
+
+# Computed: each ally's share, times the common budgets. The share of investment is a ceiling, not a payment.
+# This is not what allies spend on their own defence: see traites/otan.toml.
+
+[jeux.contributions]
+nom = "Budgets communs de 2026"
+source = "OTAN, Financement de l'OTAN, quotes-parts du 1er janvier 2026 au 31 décembre 2027 : https://www.nato.int/en/what-we-do/introduction-to-nato/funding-nato"
+etape = "vote"
+fichier = "contributions.csv"

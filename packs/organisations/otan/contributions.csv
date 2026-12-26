@@ -1,0 +1,97 @@
+annee,de,vers,operation,montant,detail
+2026,al,otan,D74,0.572041,Budget civil
+2026,al,otan,D74,2.620860,Budget militaire
+2026,al,otan,D9,2.382600,"Investissement au service de la sécurité (NSIP), plafond"
+2026,be,otan,D74,10.942191,Budget civil
+2026,be,otan,D74,50.132720,Budget militaire
+2026,be,otan,D9,45.575200,"Investissement au service de la sécurité (NSIP), plafond"
+2026,bg,otan,D74,10.880320,Budget militaire
+2026,bg,otan,D74,2.374787,Budget civil
+2026,bg,otan,D9,9.891200,"Investissement au service de la sécurité (NSIP), plafond"
+2026,ca,otan,D74,159.344900,Budget militaire
+2026,ca,otan,D74,34.779329,Budget civil
+2026,ca,otan,D9,144.859000,"Investissement au service de la sécurité (NSIP), plafond"
+2026,cz,otan,D74,28.130080,Budget militaire
+2026,cz,otan,D74,6.139797,Budget civil
+2026,cz,otan,D9,25.572800,"Investissement au service de la sécurité (NSIP), plafond"
+2026,de,otan,D74,360.674380,Budget militaire
+2026,de,otan,D74,78.722400,Budget civil
+2026,de,otan,D9,327.885800,"Investissement au service de la sécurité (NSIP), plafond"
+2026,dk,otan,D74,31.145400,Budget militaire
+2026,dk,otan,D74,6.797934,Budget civil
+2026,dk,otan,D9,28.314000,"Investissement au service de la sécurité (NSIP), plafond"
+2026,ee,otan,D74,0.755326,Budget civil
+2026,ee,otan,D74,3.460600,Budget militaire
+2026,ee,otan,D9,3.146000,"Investissement au service de la sécurité (NSIP), plafond"
+2026,es,otan,D74,139.832440,Budget militaire
+2026,es,otan,D74,30.520452,Budget civil
+2026,es,otan,D9,127.120400,"Investissement au service de la sécurité (NSIP), plafond"
+2026,fi,otan,D74,22.493900,Budget militaire
+2026,fi,otan,D74,4.909619,Budget civil
+2026,fi,otan,D9,20.449000,"Investissement au service de la sécurité (NSIP), plafond"
+2026,fr,otan,D74,244.475660,Budget militaire
+2026,fr,otan,D74,53.360349,Budget civil
+2026,fr,otan,D9,222.250600,"Investissement au service de la sécurité (NSIP), plafond"
+2026,gb,otan,D74,249.930340,Budget militaire
+2026,gb,otan,D74,54.550911,Budget civil
+2026,gb,otan,D9,227.209400,"Investissement au service de la sécurité (NSIP), plafond"
+2026,gr,otan,D74,22.331760,Budget militaire
+2026,gr,otan,D74,4.874230,Budget civil
+2026,gr,otan,D9,20.301600,"Investissement au service de la sécurité (NSIP), plafond"
+2026,hr,otan,D74,1.861905,Budget civil
+2026,hr,otan,D74,8.530500,Budget militaire
+2026,hr,otan,D9,7.755000,"Investissement au service de la sécurité (NSIP), plafond"
+2026,hu,otan,D74,20.831360,Budget militaire
+2026,hu,otan,D74,4.546746,Budget civil
+2026,hu,otan,D9,18.937600,"Investissement au service de la sécurité (NSIP), plafond"
+2026,is,otan,D74,0.448442,Budget civil
+2026,is,otan,D74,2.054580,Budget militaire
+2026,is,otan,D9,1.867800,"Investissement au service de la sécurité (NSIP), plafond"
+2026,it,otan,D74,193.418500,Budget militaire
+2026,it,otan,D74,42.216385,Budget civil
+2026,it,otan,D9,175.835000,"Investissement au service de la sécurité (NSIP), plafond"
+2026,lt,otan,D74,1.587769,Budget civil
+2026,lt,otan,D74,7.274520,Budget militaire
+2026,lt,otan,D9,6.613200,"Investissement au service de la sécurité (NSIP), plafond"
+2026,lu,otan,D74,0.904807,Budget civil
+2026,lu,otan,D74,4.145460,Budget militaire
+2026,lu,otan,D9,3.768600,"Investissement au service de la sécurité (NSIP), plafond"
+2026,lv,otan,D74,0.928047,Budget civil
+2026,lv,otan,D74,4.251940,Budget militaire
+2026,lv,otan,D9,3.865400,"Investissement au service de la sécurité (NSIP), plafond"
+2026,me,otan,D74,0.191208,Budget civil
+2026,me,otan,D74,0.876040,Budget militaire
+2026,me,otan,D9,0.796400,"Investissement au service de la sécurité (NSIP), plafond"
+2026,mk,otan,D74,0.428370,Budget civil
+2026,mk,otan,D74,1.962620,Budget militaire
+2026,mk,otan,D9,1.784200,"Investissement au service de la sécurité (NSIP), plafond"
+2026,nl,otan,D74,18.494395,Budget civil
+2026,nl,otan,D74,84.733880,Budget militaire
+2026,nl,otan,D9,77.030800,"Investissement au service de la sécurité (NSIP), plafond"
+2026,no,otan,D74,40.663260,Budget militaire
+2026,no,otan,D74,8.875345,Budget civil
+2026,no,otan,D9,36.966600,"Investissement au service de la sécurité (NSIP), plafond"
+2026,pl,otan,D74,17.860027,Budget civil
+2026,pl,otan,D74,81.827460,Budget militaire
+2026,pl,otan,D9,74.388600,"Investissement au service de la sécurité (NSIP), plafond"
+2026,pt,otan,D74,25.896420,Budget militaire
+2026,pt,otan,D74,5.652268,Budget civil
+2026,pt,otan,D9,23.542200,"Investissement au service de la sécurité (NSIP), plafond"
+2026,ro,otan,D74,38.957160,Budget militaire
+2026,ro,otan,D74,8.502964,Budget civil
+2026,ro,otan,D9,35.415600,"Investissement au service de la sécurité (NSIP), plafond"
+2026,se,otan,D74,10.451493,Budget civil
+2026,se,otan,D74,47.884540,Budget militaire
+2026,se,otan,D9,43.531400,"Investissement au service de la sécurité (NSIP), plafond"
+2026,si,otan,D74,1.316274,Budget civil
+2026,si,otan,D74,6.030640,Budget militaire
+2026,si,otan,D9,5.482400,"Investissement au service de la sécurité (NSIP), plafond"
+2026,sk,otan,D74,12.049180,Budget militaire
+2026,sk,otan,D74,2.629908,Budget civil
+2026,sk,otan,D9,10.953800,"Investissement au service de la sécurité (NSIP), plafond"
+2026,tr,otan,D74,152.484200,Budget militaire
+2026,tr,otan,D74,33.281882,Budget civil
+2026,tr,otan,D9,138.622000,"Investissement au service de la sécurité (NSIP), plafond"
+2026,us,otan,D74,360.674380,Budget militaire
+2026,us,otan,D74,78.722400,Budget civil
+2026,us,otan,D9,327.885800,"Investissement au service de la sécurité (NSIP), plafond"

@@ -1,0 +1,32 @@
+nom = "Traité sur la stabilité, la coordination et la gouvernance (pacte budgétaire)"
+source = "Traité du 2 mars 2012 : https://eur-lex.europa.eu/eli/agree_eums/2012/302/eng/pdf ; dépôts des instruments relus sur https://en.wikipedia.org/wiki/European_Fiscal_Compact"
+statut = "traité"
+
+[[parties]]
+etat = "fr"
+signature = 2012-03-02
+ratification = 2012-11-26
+debut = 2013-01-01
+
+[[parties]]
+etat = "de"
+signature = 2012-03-02
+ratification = 2012-09-27
+debut = 2013-01-01
+
+[[parties]]
+etat = "it"
+signature = 2012-03-02
+ratification = 2012-09-14
+debut = 2013-01-01
+
+[[engagements]]
+code = "solde_structurel"
+nom = "Déficit structurel de 0,5 % du PIB au plus"
+article = "Article 3, paragraphe 1"
+force = "obligation"
+mesure = "solde_corrige"
+sens = "au_moins"
+seuil = -0.5
+debut = 2013
+nuance = "Le plafond monte à 1 % quand la dette est nettement sous 60 % du PIB. Le traité laisse aussi un calendrier pour y arriver, et des circonstances exceptionnelles"

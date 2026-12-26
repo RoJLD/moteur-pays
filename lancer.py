@@ -14,6 +14,8 @@ python lancer.py generations     # pensions, care and debt until 2070, and who p
 python lancer.py faillites       # which shock makes firms fail, and how far it travels (see modules/faillites/commande.py)
 python lancer.py menages         # who gains and who loses, by income and family (see modules/menages/commande.py)
 python lancer.py reforme         # one file for a reform: cost, winners and losers, activity, debt (see reformes/README.md)
+python lancer.py organisations   # who belongs, pays and decides in the UN, IMF, EU, NATO, WTO (see modules/organisations/commande.py)
+python lancer.py traites         # who promised what, and who keeps it (see modules/traites/commande.py)
 python lancer.py plans                       # every recovery plan under every school of thought
 python lancer.py plans choc-de-taux          # the same in another world of hypotheses/mondes/
 python lancer.py modeles                     # the same shocks as the official models
@@ -152,6 +154,14 @@ def main() -> int:
         from modules.dsge.commande import lancer_dsge
 
         return lancer_dsge(options)
+    if demande == "organisations":
+        from modules.organisations.commande import lancer_organisations
+
+        return lancer_organisations(options)
+    if demande == "traites":
+        from modules.traites.commande import lancer_traites
+
+        return lancer_traites(options)
     if demande == "faillites":
         from modules.faillites.commande import lancer_faillites
 

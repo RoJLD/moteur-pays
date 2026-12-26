@@ -1,0 +1,14 @@
+nom = "Deux tiers des États membres, dont tous les membres permanents"
+source = "Charte des Nations unies, article 108 : https://www.icj-cij.org/charter-of-the-united-nations"
+methode = "majorite"
+
+[[conditions]]
+part = "2/3"
+base = "membres"
+strict = false
+
+[[conditions]]
+part = "1"
+base = "membres"
+strict = false
+poids = "permanent"

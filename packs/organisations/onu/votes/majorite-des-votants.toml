@@ -1,0 +1,8 @@
+nom = "Majorité des membres présents et votants"
+source = "Charte des Nations unies, article 18 : https://www.icj-cij.org/charter-of-the-united-nations"
+methode = "majorite"
+
+[[conditions]]
+part = "1/2"
+base = "exprimes"
+strict = true

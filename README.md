@@ -37,6 +37,8 @@ python lancer.py cas-types                        # French taxes and benefits ap
 python lancer.py cout                             # what new rules cost, checked against official costings
 python lancer.py dsge                             # the same measures when households and firms look ahead
 python lancer.py generations                      # pensions, care and debt until 2070, and which generation pays
+python lancer.py organisations                    # who belongs, pays and decides in the UN, IMF, EU, NATO and WTO
+python lancer.py traites                          # who promised what in seven texts, and who keeps it
 python lancer.py faillites                        # which shock makes firms fail, and how far it travels (France)
 python -m pytest                                  # tests (pytest needed, nothing else)
 ```
@@ -58,6 +60,7 @@ easy to change; no generator is built.
 | `parametres/` | settings: how debt is defined, and any country assumption to replace |
 | `plans/` | recovery plans: several measures with their calendar |
 | `reformes/` | reforms: the format of a plan, plus who gets or pays |
+| `traites/` | treaties and pledges: who is bound, since when, and to what |
 | `scenarios/` | one parameter file per trial |
 | `ecran/` | the prototype's screens |
 | `app/` | the app where a group proposes, debates, votes and publishes; how it protects its members is in its README |

@@ -1,0 +1,8 @@
+nom = "Deux tiers des membres présents et votants"
+source = "Charte des Nations unies, article 18 : https://www.icj-cij.org/charter-of-the-united-nations ; une abstention ne compte pas comme un vote"
+methode = "majorite"
+
+[[conditions]]
+part = "2/3"
+base = "exprimes"
+strict = false

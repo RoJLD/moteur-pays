@@ -1,0 +1,38 @@
+nom = "Convention n° 87 de l'OIT sur la liberté syndicale"
+source = "Convention du 9 juillet 1948, ratifications : https://treatydatabase.overheid.nl/en/Treaty/Details/007146_p"
+statut = "traité"
+
+[[parties]]
+etat = "fr"
+ratification = 1951-06-28
+debut = 1952-06-28
+
+[[parties]]
+etat = "de"
+ratification = 1957-03-20
+debut = 1958-03-20
+
+[[parties]]
+etat = "it"
+ratification = 1958-05-13
+debut = 1959-05-13
+
+[[parties]]
+etat = "jp"
+ratification = 1965-06-14
+debut = 1966-06-14
+
+[[parties]]
+etat = "kr"
+ratification = 2021-04-20
+debut = 2022-04-20
+
+[[parties]]
+etat = "us"
+
+[[engagements]]
+code = "liberte_syndicale"
+nom = "Laisser créer des syndicats et y adhérer sans autorisation"
+article = "Articles 2 à 4"
+force = "obligation"
+nuance = "Aucune série ne le mesure. Les organes de contrôle de l'OIT en jugent, cas par cas"

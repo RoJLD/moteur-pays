@@ -1,0 +1,19 @@
+membres = "Traités d'adhésion ; le Royaume-Uni a quitté l'Union le 31 janvier 2020 à minuit, heure de Bruxelles"
+
+[poids.population]
+nom = "Population"
+source = "Décision (UE, Euratom) 2025/2427 du Conseil pour 2026 ; document 14916/26 du Conseil pour 2027 : https://data.consilium.europa.eu/doc/document/ST-14916-2026-INIT/en/pdf"
+
+[[decisions]]
+code = "majorite_qualifiee"
+nom = "Décision à la majorité qualifiée, cas ordinaire"
+organe = "conseil"
+electeurs = "ue"
+regle = "regles/votes/ue-majorite-qualifiee.toml"
+
+[[decisions]]
+code = "unanimite"
+nom = "Décision à l'unanimité, dont la fiscalité et les ressources propres"
+organe = "conseil"
+electeurs = "ue"
+regle = "regles/votes/ue-unanimite.toml"

@@ -1,0 +1,27 @@
+nom = "Aide au développement : 0,7 % du revenu national"
+source = "Conclusions du Conseil de l'Union européenne du 24 mai 2005, reprises le 26 mai 2015, dans le document 9266/17 : https://skribi.consilium.europa.eu/media/24009/ar-2017-on-development-aid-targets-st09266en17.pdf"
+statut = "engagement politique"
+note = "Seul l'engagement pris dans l'Union est décrit. L'objectif de 0,7 % vient de l'ONU, en 1970 ; ce que les autres pays en ont accepté n'est pas décrit ici"
+
+[[parties]]
+etat = "fr"
+debut = 2005-05-24
+
+[[parties]]
+etat = "de"
+debut = 2005-05-24
+
+[[parties]]
+etat = "it"
+debut = 2005-05-24
+
+[[engagements]]
+code = "zero_sept"
+nom = "0,7 % du revenu national brut pour l'aide"
+article = "Conclusions du 24 mai 2005 : 0,7 % en 2015, pour les pays entrés avant 2002"
+force = "objectif"
+mesure = "aide"
+sens = "au_moins"
+seuil = 0.7
+debut = 2015
+nuance = "Les conclusions de 2015 reprennent l'objectif sans date et tiennent compte des contraintes budgétaires. La façon de compter l'aide a changé en 2018"
