@@ -3,7 +3,7 @@ from datetime import date
 import pytest
 
 from modules.dette_publique.scenarios import RACINE
-from modules.droits.mandats import DROITS, Mandat, Mandats, ReglesDroits, lire_droits
+from modules.droits.mandats import DROITS, Delegation, Mandat, Mandats, ReglesDroits, Representation, lire_droits
 from modules.reglement import Irregularite
 
 FICHIERS = sorted((RACINE / "regles" / "droits").glob("*.toml"))
@@ -59,3 +59,41 @@ def test_the_same_role_is_not_given_twice_at_once():
 def test_a_founder_who_cannot_organise_is_refused():
     with pytest.raises(ValueError, match="organise"):
         ReglesDroits("x", "y", {"membre": {"nom": "Membre", "droits": ["voter"]}}, ("membre",))
+
+
+def test_a_delegation_lends_a_right_for_a_time_and_goes_no_further():
+    m, juin = groupe(), date(2027, 6, 1)
+    m.donner(Mandat("m3", "a", "presidence", J))
+    m.deleguer(Delegation("d1", "a", "b", ("signer",), J, juin))
+    assert m.delegant("b", "signer", J) == "a" and m.delegant("a", "signer", J) is None
+    assert m.peut("b", "signer", J) and not m.peut("b", "signer", juin) and not m.peut("b", "presider", J)
+    with pytest.raises(Irregularite, match="son propre rôle"):
+        m.deleguer(Delegation("d2", "b", "c", ("signer",), J, juin))
+    with pytest.raises(Irregularite, match="déjà cette délégation"):
+        m.deleguer(Delegation("d2", "a", "b", ("signer",), date(2027, 5, 1), date(2027, 7, 1)))
+    with pytest.raises(Irregularite, match="11/01/2028"):
+        m.deleguer(Delegation("d2", "a", "c", ("signer",), J, date(2028, 1, 12)))
+    for droit in ("voter", "organiser"):
+        with pytest.raises(Irregularite, match="ne permettent pas"):
+            m.deleguer(Delegation("d2", "a", "c", (droit,), J, juin))
+    m.clore(["m3"], date(2027, 3, 1))
+    assert not m.peut("b", "signer", date(2027, 3, 1))  # whoever lent it no longer has it
+
+
+def test_the_vote_cannot_be_made_delegable():
+    with pytest.raises(ValueError, match="voter"):
+        ReglesDroits("x", "x", R.roles, R.fondateur, ("voter",))
+
+
+def test_an_organisation_is_a_member_that_people_act_for():
+    m = groupe()
+    m.organisations.add("club")
+    m.donner(Mandat("m3", "club", "membre", J))
+    with pytest.raises(Irregularite, match="revient à une personne"):
+        m.donner(Mandat("m4", "club", "presidence", J))
+    m.representer(Representation("d1", "club", "b", J, date(2027, 2, 1)))
+    m.representer(Representation("d2", "club", "c", J))
+    assert m.representees("b", J) == ["club"] and m.representees("b", date(2027, 2, 1)) == []
+    m.cesser(["d2"], date(2027, 1, 20))
+    assert m.representees("c", date(2027, 1, 19)) == ["club"] and m.representees("c", date(2027, 1, 20)) == []
+    assert not m.peut("b", "voter", J)  # the vote is the club's, not their own
