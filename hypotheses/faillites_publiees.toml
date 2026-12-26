@@ -1,0 +1,48 @@
+# Published figures that modules/faillites is held against, besides failures by sector (packs/fr/entreprises). Tolerances were chosen
+# after a first run had shown the levels. `cale = true`: a choice was fitted on it. Failures by size, and jobs, are published for
+# all sectors: they are reduced here to the share of the eight sectors in all failures (60,072 of 71,139).
+
+[micro]
+nom = "Défaillances de microentreprises"
+publie = 55400
+tolerance = 5500
+unite = "par an"
+source = "Banque de France, septembre 2026 : 65 633, tous secteurs"
+cale = true
+
+[pme]
+nom = "Défaillances de PME"
+publie = 4600
+tolerance = 700
+unite = "par an"
+source = "Banque de France, septembre 2026 : 5 444, tous secteurs"
+
+[grandes]
+nom = "Défaillances d'ETI et de grandes entreprises"
+publie = 52
+tolerance = 20
+unite = "par an"
+source = "Banque de France, septembre 2026 : 62, tous secteurs"
+cale = true
+
+[emplois]
+nom = "Emplois dans les entreprises défaillantes"
+publie = 226
+tolerance = 40
+unite = "milliers"
+source = "Altares, bilan 2025 : 267 200, tous secteurs"
+
+[credits]
+nom = "Part des crédits portés par les entreprises défaillantes"
+publie = 0.53
+tolerance = 0.2
+unite = "%"
+source = "Banque de France, 2026"
+
+[recession]
+nom = "Hausse des défaillances quand le PIB recule de 2,6 %, la première année"
+pib = -2.6
+publie = 8.1
+tolerance = 4.0
+unite = "%"
+source = "France, 2009 : Insee pour le PIB, Trésor-Éco 84 pour les défaillances"

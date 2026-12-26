@@ -1,0 +1,107 @@
+# The choices of modules/faillites: how firms, their customers and their banks behave. Same format as circuit.toml.
+# Most are not published anywhere: they are choices, with wide ranges. One was fitted.
+
+[decouvert]
+nom = "Découvert que la banque accorde (jours de ventes)"
+valeur = 20.0
+plage = [10.0, 40.0]
+origine = "calée"
+source = "Calé pour que la construction, le secteur où presque aucune fermeture n'échappe au tribunal dans ce modèle, compte autant de défaillances qu'à la Banque de France"
+
+[persistance]
+nom = "Part de l'écart de marge à la médiane qui reste un an après"
+valeur = 0.6
+plage = [0.4, 0.8]
+origine = "choix"
+source = "Une entreprise en difficulté l'est souvent encore l'année suivante"
+
+[dispersion_tresorerie]
+nom = "Écart entre entreprises pour la trésorerie de départ (écart type du logarithme)"
+valeur = 1.0
+plage = [0.7, 1.3]
+origine = "choix"
+source = "Seule la médiane est publiée"
+
+[dispersion_fonds_propres]
+nom = "Écart entre entreprises pour les fonds propres de départ (points du bilan)"
+valeur = 25.0
+plage = [15.0, 35.0]
+origine = "choix"
+source = "Seule la médiane est publiée"
+
+[remboursement]
+nom = "Part des prêts à rembourser ou à renouveler chaque année"
+valeur = 0.2
+plage = [0.15, 0.35]
+origine = "choix"
+source = "Des prêts de cinq ans environ"
+
+[renouvellement]
+nom = "Part des prêts échus que la banque renouvelle quand les fonds propres sont négatifs"
+valeur = 0.5
+plage = [0.0, 1.0]
+origine = "choix"
+source = "Elle renouvelle tout quand ils sont positifs"
+
+[ajustement_emploi]
+nom = "Part de l'effectif en trop dont l'entreprise se sépare chaque trimestre"
+valeur = 0.25
+plage = [0.1, 0.5]
+origine = "choix"
+source = "L'emploi suit l'activité avec environ un an de retard"
+
+[clients_micro]
+nom = "Nombre de clients d'une microentreprise (deux fois plus pour une PME, quatre pour une ETI, six pour une grande)"
+valeur = 10.0
+plage = [4.0, 20.0]
+origine = "choix"
+source = "Le premier client pèse deux fois le deuxième, trois fois le troisième, et ainsi de suite"
+
+[factures_recuperees]
+nom = "Part d'une facture récupérée quand le client fait faillite"
+valeur = 0.05
+plage = [0.0, 0.3]
+origine = "choix"
+source = "Les fournisseurs passent après les salariés, l'État et les banques"
+
+[commandes_perdues]
+nom = "Part des achats d'une entreprise en faillite que personne ne reprend aussitôt"
+valeur = 0.5
+plage = [0.0, 1.0]
+origine = "choix"
+source = "Le vide se comble en un an, quand des concurrents prennent la place"
+
+[distribution]
+nom = "Part de la trésorerie au-delà du besoin que l'entreprise distribue ou investit chaque trimestre"
+valeur = 0.5
+plage = [0.2, 1.0]
+origine = "choix"
+source = "Sans quoi la trésorerie grandirait sans fin"
+
+[taux_revises]
+nom = "Part des prêts dont le taux suit aussitôt une hausse, en plus des nouveaux prêts"
+valeur = 0.3
+plage = [0.1, 0.5]
+origine = "choix"
+source = "Prêts à taux variable et découverts"
+
+[credit_refuse]
+nom = "Baisse des prêts quand les banques perdent un point de fonds propres (%)"
+valeur = 3.4
+plage = [2.3, 4.5]
+origine = "étude"
+source = "Fraisse, Lé et Thesmar 2020, banques françaises : un point d'exigence en plus réduit les prêts de 2,3 à 4,5 %, https://dspace.mit.edu/handle/1721.1/136646"
+
+[secours_grandes]
+nom = "Part des ETI et des grandes entreprises à court d'argent sauvées par leur groupe ou un accord avec les banques"
+valeur = 0.84
+plage = [0.6, 0.95]
+origine = "calée"
+source = "Calée sur les 62 défaillances d'ETI et de grandes entreprises, Banque de France, septembre 2026"
+
+# One figure for each sector, set so that failures of an ordinary year are those published.
+[secours]
+nom = "Part des microentreprises à court d'argent que leurs propriétaires renflouent, ou ferment sans passer au tribunal"
+origine = "calée"
+source = "Calée secteur par secteur sur les défaillances de la Banque de France, septembre 2026"
+valeurs = { industrie = 0.628, construction = 0.125, commerce = 0.409, transports = 0.838, hotels = 0.781, information = 0.862, immobilier = 0.973, services = 0.897 }

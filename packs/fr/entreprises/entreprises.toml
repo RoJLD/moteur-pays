@@ -1,0 +1,174 @@
+# Firms in France, by sector and size. Published figures retyped. Eight sectors; farms, finance and personal services are left out.
+
+source = "Insee Analyses 115, Ésane 2023, figures 1 à 10 et tableau complémentaire 1"
+lien = "https://www.insee.fr/fr/statistiques/8679855"
+limite = "Micro-entrepreneurs exclus. Les services aux particuliers sont laissés de côté : la Banque de France les compte avec l'enseignement et la santé"
+total = { chiffre_affaires = 5166.4, valeur_ajoutee = 1472.7, salaries = 15866.8 }  # billions of EUR, thousands of full-time jobs
+
+# Sizes: micro (under 10 people), PME (under 250), ETI (under 5,000), GE. Shares in % of the sector. `nombre` in thousands,
+# `ca`, `va`, `emploi`: the sector's share of the country. `marge`: first quartile, median, third quartile, in %.
+[secteurs.industrie]
+nom = "Industrie"
+branches = ["BZ", "CA", "CB", "CC", "CD", "CE", "CF", "CG", "CH", "CI", "CJ", "CK", "CL", "CM", "DZ", "EZ"]
+nombre = 322.4
+parts_nombre = [49.7, 7.9, 0.6]
+ca = 29.9
+va = 25.0
+emploi = 21.2
+parts_ca = [2.8, 12.0, 30.8, 54.3]
+parts_va = [4.5, 16.4, 33.1, 45.8]
+parts_emploi = [7.2, 23.5, 35.0, 34.3]
+marge = [4.8, 17.5, 32.5]
+tresorerie = 50.4  # median, days of sales
+fonds_propres = 43.5  # median, % of the balance sheet
+defaillances = 4418
+
+[secteurs.construction]
+nom = "Construction"
+branches = ["FZ"]
+nombre = 587.9
+parts_nombre = [60.7, 4.4, 0.1]
+ca = 7.8
+va = 8.7
+emploi = 10.1
+parts_ca = [26.8, 33.4, 16.6, 22.0]
+parts_va = [30.4, 32.0, 12.9, 23.0]
+parts_emploi = [31.3, 36.3, 12.8, 19.5]
+marge = [3.9, 15.6, 30.9]
+tresorerie = 42.4
+fonds_propres = 43.7
+defaillances = 14380
+
+[secteurs.commerce]
+nom = "Commerce"
+branches = ["GZ"]
+nombre = 739.1
+parts_nombre = [60.9, 5.8, 0.3]
+ca = 33.5
+va = 18.5
+emploi = 19.2
+parts_ca = [11.2, 24.9, 33.7, 30.0]
+parts_va = [15.4, 26.4, 26.5, 31.1]
+parts_emploi = [19.4, 31.0, 27.0, 22.6]
+marge = [3.9, 19.6, 36.4]
+tresorerie = 37.4
+fonds_propres = 42.2
+defaillances = 14223
+
+[secteurs.transports]
+nom = "Transports et entreposage"
+branches = ["HZ"]
+nombre = 193.1
+parts_nombre = [52.0, 4.6, 0.2]
+ca = 5.2
+va = 6.9
+emploi = 8.1
+parts_ca = [6.3, 17.4, 23.1, 53.0]
+parts_va = [6.4, 15.4, 19.8, 58.1]
+parts_emploi = [6.7, 22.8, 21.7, 48.9]
+marge = [-1.2, 15.3, 34.9]
+tresorerie = 37.1
+fonds_propres = 44.2
+defaillances = 3262
+
+[secteurs.hotels]
+nom = "Hôtels et restaurants"
+branches = ["IZ"]
+nombre = 295.5
+parts_nombre = [77.4, 5.3, 0.1]
+ca = 2.6
+va = 3.8
+emploi = 6.7
+parts_ca = [37.3, 35.3, 17.1, 9.4]
+parts_va = [35.8, 37.6, 15.6, 10.2]
+parts_emploi = [37.5, 38.5, 13.9, 10.0]
+marge = [-2.1, 14.2, 30.1]
+tresorerie = 41.0
+fonds_propres = 32.7
+defaillances = 9927
+
+[secteurs.information]
+nom = "Information et communication"
+branches = ["JA", "JB", "JC"]
+nombre = 218.1
+parts_nombre = [53.2, 3.7, 0.2]
+ca = 5.2
+va = 8.1
+emploi = 6.0
+parts_ca = [6.9, 17.3, 30.2, 44.9]
+parts_va = [8.1, 20.0, 28.8, 41.8]
+parts_emploi = [8.8, 27.2, 30.1, 34.0]
+marge = [0.2, 17.3, 44.4]
+tresorerie = 111.2
+fonds_propres = 58.8
+defaillances = 2155
+
+[secteurs.immobilier]
+nom = "Immobilier"
+branches = ["LZ"]
+nombre = 280.1
+parts_nombre = [85.1, 1.3, 0.1]
+ca = 1.8
+va = 3.1
+emploi = 1.5
+parts_ca = [27.4, 23.4, 30.8, 17.6]
+parts_va = [24.6, 21.3, 31.7, 21.0]
+parts_emploi = [25.3, 25.2, 28.3, 21.3]
+marge = [-10.3, 14.8, 50.5]
+tresorerie = 135.9
+fonds_propres = 29.6
+defaillances = 2682
+
+[secteurs.services]
+nom = "Services aux entreprises"
+branches = ["MA", "MB", "MC", "NZ"]
+nombre = 1042.3
+parts_nombre = [54.2, 2.9, 0.1]
+ca = 8.3
+va = 15.2
+emploi = 18.4
+parts_ca = [21.2, 29.7, 29.4, 18.0]
+parts_va = [21.8, 28.2, 26.0, 21.2]
+parts_emploi = [13.7, 30.4, 26.3, 29.5]
+marge = [1.2, 14.3, 33.7]
+tresorerie = 80.0
+fonds_propres = 51.8
+defaillances = 9025
+
+[defaillances]
+source = "Banque de France, cumul sur douze mois à fin septembre 2026 : 71 139 au total, dont 65 633 microentreprises, 5 444 PME et 62 ETI et grandes entreprises, tous secteurs. Les entreprises défaillantes portent 0,53 % des crédits"
+lien = "https://www.banque-france.fr/en/statistics/compagnies/business-failures-france-2026-09"
+
+# In the order micro, PME, ETI, GE. Same Insee source unless said otherwise.
+[tailles]
+noms = ["Microentreprises", "PME", "ETI", "Grandes entreprises"]
+nombre = [3058.6, 174.6, 7.4, 0.3]  # thousands, all sectors
+marge = [[0.8, 15.8, 33.9], [4.9, 16.6, 31.1], [10.4, 25.1, 40.5], [10.2, 23.7, 42.6]]
+tresorerie = [55.5, 41.7, 30.5, 21.5]
+fonds_propres = [44.0, 42.7, 40.7, 41.7]
+investissement = [22.3, 13.8, 20.6, 22.2]  # % of value added
+passif = [11.3, 13.3, 29.4, 45.9]  # % of 10,845 billion
+dispersion = [1.18, 0.85, 0.99, 0.99]  # of value added, from its quartiles, https://www.insee.fr/fr/statistiques/2016034
+credits = [220, 321, 386.3, 224.4]  # billions
+
+[tailles.credits_source]
+source = "Banque de France, crédits bancaires, décembre 2025 : 541,2 Md€ aux PME et entreprises de taille inconnue, 386,3 aux ETI, 224,4 aux grandes"
+lien = "https://www.banque-france.fr/system/files/webstats/TRIM_Financement_des_entreprises_202512_20260212/FR_Stat_Info_financement_des_entreprises_202512.pdf"
+limite = "Le partage des 541,2 Md€ entre microentreprises et PME suit leur chiffre d'affaires corrigé de leur bilan : c'est un choix"
+
+[factures]
+clients = 43.2  # days of sales, all firms
+fournisseurs = [34, 50, 60, 60]  # days of purchases, by size
+source = "Observatoire des délais de paiement, rapport 2025, année 2024"
+lien = "https://www.banque-france.fr/system/files/2026-07/ODP2025_WEB.pdf"
+
+[banques]
+fonds_propres = 435.0  # billions, six largest groups, end of 2025
+actifs_ponderes = 2777.3
+exigence = 10.9  # % of weighted assets
+resultat = 39.8
+taux = 3.5  # % on new loans to firms
+defauts = 3.69  # % of loans to firms
+couverture = 45.28  # % of loans in default already written off
+source = "ACPR, Analyses et synthèses 182, juillet 2026 ; taux : Banque de France, décembre 2025"
+lien = "https://acpr.banque-france.fr/system/files/2026-07/20260707_AS182_situation_grands_groupes_bancaires_fran%C3%A7ais_fin_2025.pdf"

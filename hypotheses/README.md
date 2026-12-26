@@ -10,6 +10,7 @@ Every contested value has a source, and studies are never averaged: a school nam
 | `ecoles/` | seven schools of thought: for each measure, the study it reads |
 | `mondes/` | what happens whatever the plan: rate shock, recession, debt crisis, hyperinflation. Their sizes are chosen, not estimated |
 | `generations.toml` | the next 45 years by age; `generations_publies.toml` holds the projections it is held against |
+| `faillites.toml` | how firms, customers and banks behave; `faillites_publiees.toml` holds the figures they are held against |
 | `multiplicateurs.toml` | the single multiplier of the debt screen, older and simpler |
 
 ## How to read them
