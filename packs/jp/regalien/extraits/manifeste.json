@@ -1,0 +1,12 @@
+{
+  "niveaux": {
+    "titre": "Dépenses des administrations publiques pour la défense et l'ordre public, par niveau d'administration, annuel",
+    "source": "OCDE, jeu DF_TABLE11",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC10@DF_TABLE11,1.1/A.JPN.S13+S1311+S1312+S1313+S1314..D.OTE..GF02+GF03+GF0301+GF0302+GF0303+GF0304.XDC....?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 224,
+    "sha256": "750f3b20736433a0a2846a1d0381b113cf787642a1759c051c9f14f60c541760"
+  }
+}

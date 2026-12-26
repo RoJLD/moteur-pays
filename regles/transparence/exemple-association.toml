@@ -1,0 +1,9 @@
+nom = "Transparence d'une association"
+source = "Exemple, à adapter aux statuts"
+depot = { mois = 1 }
+modification = { mois = 1 }
+interets_passes_mois = 24
+cadeau_seuil = 50
+cadeau = { mois = 1 }
+publication_rencontre = { jours = 30 }
+masquer = ["tiers", "adresse", "montant"]

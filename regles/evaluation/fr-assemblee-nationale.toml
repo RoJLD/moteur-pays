@@ -1,0 +1,8 @@
+nom = "Suivi d'une loi par l'Assemblée nationale"
+source = "France, Règlement de l'Assemblée nationale, article 145-7, lu dans la fiche de synthèse n° 58 de l'Assemblée. Les seuils sont ceux de ce projet : le Règlement n'en fixe pas"
+tolerance = "1/10"
+partielle = "1/2"
+rendez_vous = [
+    { code = "application", nom = "Rapport sur l'application de la loi", delai = { mois = 6 } },
+    { code = "impact", nom = "Évaluation de l'impact de la loi", delai = { mois = 36 } },
+]

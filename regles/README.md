@@ -111,6 +111,28 @@ One file per benefit: how a granted request is paid. The sources and what they l
 | `formulaire` | field of the form to field read, to fill the form in for the person |
 | `urgence`, `differe` | may be read without a request in an emergency; how long before the person sees it, for an inspection |
 
+## evaluation
+
+| Field | What it sets |
+|---|---|
+| `tolerance` | share of the way that may be missing from a promise still said to be kept |
+| `partielle` | share of the way from which it is kept in part |
+| `rendez_vous` | the reports due, each with its `delai` from the day the reform came into force |
+
+## transparence
+
+| Field | What it sets |
+|---|---|
+| `depot`, `modification`, `fin_de_fonctions` | time to declare one's interests, on arrival, after a change, on leaving |
+| `interets_passes_mois`, `apres_fonctions_mois` | how long a past interest counts, and how long a new job must be cleared first |
+| `cadeau_seuil`, `cadeau` | value from which a gift is declared, and the time to do it |
+| `masquer` | fields of an interest never made public |
+| `publication_rencontre`, `inscription_requise` | time to publish a meeting; whether the visitor must be on the register |
+| `seuil_actions`, `seuil_mois`, `inscription` | contacts that make registration compulsory, over how many months, and the time to register |
+| `bilan_mois`, `bilan` | period each report covers, and the time to file it |
+
+A rule we did not find is left out, not assumed: the head of each file says what is missing.
+
 ## droits
 
 `roles` gives each role its `nom` and its `droits`: `lire`, `proposer`, `amender`, `debattre`, `participer`, `voter`, `presider`, `signer`,
@@ -135,3 +157,21 @@ read it.
 
 `journal_acces` and `courrier` are the time each line of the access log, and each ended exchange of letters, is kept. `sauvegardes` is
 the number of daily copies. `demandes` is the time a request is kept once answered; without it, requests stay. `autorite` says who hears complaints in the country, and `base` why the body may keep these data.
+
+## associations
+
+Statutes, tied to the files above by name: `registres`, `comptabilite` (in `modules/comptabilite/regles/`), `assemblee`, and `votes`,
+one for each kind of decision: `ordinaire`, `election`, and others such as `statuts`. All are majority rules but `election`.
+
+| Field | What it sets |
+|---|---|
+| `comptes` | accounts that receive `cotisations` and `dons`, and the result: `excedent`, `deficit` |
+| `fiches` | what the registers call `personnes`, `organisations`, `lien` (membership) and `naissance`, when they use other words |
+| `periode`, `echeance`, `tolerance`, `relances` | what a fee covers, time to pay, how long one still votes after it, days of the reminders |
+| `appel_comptabilise` | whether a fee counts as income when called (`true`) or when paid |
+| `mandat`, `cumul` | length of a term, and whether one person may hold several offices |
+| `assemblee_annuelle`, `declaration_dirigeants` | last day to approve the accounts, and to declare new officers |
+| `recus` | `habilitee`: may issue receipts for gifts; `cotisations`: fees count in them |
+| `vote` | `a_jour`, `anciennete`, `age_min` |
+| `tarifs.<code>` | `montant`, `age_min`, `age_max`, `organisation`, `libre` (the member may give more) |
+| `fonctions.<code>` | `minimum` and `nombre` of holders, `gestes` they may do |
