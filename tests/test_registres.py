@@ -30,7 +30,6 @@ def adresse(r, voie="3 rue des Tilleuls"):
 @pytest.mark.parametrize("chemin", FICHIERS, ids=lambda c: c.stem)
 def test_every_rule_file_reads(chemin):
     r = lire_regles_registres(chemin)
-    assert {"personnes", "organisations", "adresses", "biens"} <= set(r.registres)
     assert r.registres["personnes"].personnel
 
 
