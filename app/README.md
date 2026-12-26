@@ -23,6 +23,13 @@ and acts. They are examples to adapt; no lawyer has read them. At least one orga
   for whom it was signed. A vote is lent by a proxy, for one sitting.
 - **Organisations.** An association or a company can be a member and vote. People act in its name, and each event keeps who did.
 
+## From the text to the rule
+
+The simulator gives back a file with the figures of the law that a reform changes. Pasted into a proposal, the app checks that the
+text writes each of them, and points out the rates and amounts that no rule takes up. If an amendment changes the text, the costing
+no longer holds until its figures match what was voted. Once the act is in force, its rule can be downloaded as a file the engine
+reads, where each figure cites its article. The app compares figures, not meaning: someone must still read that the right rule changed.
+
 ## Between two votes
 
 - **Petition.** Anyone who may take part starts one. Once enough people sign, the group must answer by a date shown to all. Only the
@@ -46,4 +53,5 @@ and acts. They are examples to adapt; no lawyer has read them. At least one orga
 - Whoever holds the machine can read the file. In a secret ballot, who voted and what was voted are stored apart, without a link
   between them, but secrecy still rests on trusting that machine.
 - Votes on a text are for, against or abstain.
-- Costing covers France and amounts only, not reforms that rewrite a rule. It gives orders of magnitude, not an official figure.
+- Costing covers France, for amounts and for figures of tax and benefit law, not for new formulas. It gives orders of magnitude,
+  not an official figure. A change of law takes about five seconds to cost, and everyone waits meanwhile.

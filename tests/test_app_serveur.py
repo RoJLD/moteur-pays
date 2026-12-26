@@ -13,7 +13,7 @@ from app.magasin import Magasin
 from app.pages import md, nommer
 from app.serveur import serveur
 from tests.test_app_cles import Appareil
-from tests.test_app_groupe import REGLES
+from tests.test_app_groupe import PRIME, REGLES
 
 
 class Navigateur:
@@ -308,3 +308,15 @@ def test_participation_from_the_pages(essai):
     for page in ("/petitions/T9", "/budgets/C1", "/petitions/T1/voler"):
         assert noa.demander("GET", page)[0].status == 404
     assert noa.demander("GET", "/propositions/nouvelle?depuis=B9")[0].status == 409
+
+
+def test_a_coded_rule_from_the_pages(essai):
+    _, (_, noa, *_) = essai
+    lien = noa.faire("/propositions", titre="Prime", corps="Elle vaut 481,26 euros, et le taux 3 %.", reforme=PRIME)
+    page = noa.lire(lien)
+    assert "Bonification maximale" in page and "240,63" in page and "Article 1, alinéa 1" in page
+    assert "ne reprend pas : 3\u00a0% (article 1, alinéa 1)" in page
+    assert noa.demander("GET", f"{lien}/regle.toml")[0].status == 409
+    lien = noa.faire("/propositions", titre="Prime", corps="Elle est doublée.", reforme=PRIME)
+    assert "Le texte ne dit pas 481,26" in noa.lire(lien)
+    assert noa.envoyer(f"{lien}/regle", reforme=PRIME)[0].status == 409

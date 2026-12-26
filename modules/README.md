@@ -123,8 +123,8 @@ source = "Code fictif, art. 5"
 - `python lancer.py regles tests/regles/cas.toml` explains each result down to the data, then compares with the reform.
 
 `deliberation/` turns a proposal into a decision that can be checked: `textes` (compare, amend, keep arguments on their
-passage), `votes`, `assemblees` (notice, quorum, minutes) and `actes` (a register whose past cannot change unnoticed).
-`demarches/` follows a request from its form to the appeal. Both read the law of each body in `regles/`; `reglement.py` holds
-what they share. `droits/` says who may do what, through dated roles, delegations, and
-organisations that people act for. `participation/` holds petitions, consultations and participatory budgets. `app/` puts accounts and screens on `deliberation/` and
-`droits/`. Not done yet: screens for `demarches/`, entitlement to what is asked.
+passage), `votes`, `assemblees` (notice, quorum, minutes), `actes` (a register whose past cannot change unnoticed) and `fabrique`
+(does the coded rule say what the adopted text says?). `demarches/` follows a request from its form to the appeal. Both read the
+law of each body in `regles/`; `reglement.py` holds what they share. `droits/` says who may do what, through dated roles,
+delegations, and organisations that people act for. `participation/` holds petitions, consultations and participatory budgets.
+`app/` puts accounts and screens on all of it but `demarches/`. Not done yet: entitlement to what is asked.

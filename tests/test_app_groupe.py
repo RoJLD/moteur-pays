@@ -11,6 +11,7 @@ from app.magasin import Magasin
 from modules.dette_publique.scenarios import RACINE
 from modules.participation.consultations import Question
 from modules.reglement import Irregularite
+from modules.regles.cas_types import loi_du_pays
 
 REGLES = {
     "droits": "exemple-groupe",
@@ -20,6 +21,9 @@ REGLES = {
     "participation": "exemple-groupe",
 }
 CORPS = "## Article 1\n\nLe repas coûte 4 euros.\n\nLe tarif est revu chaque année.\n\n## Article 2\n\nCe texte vaut dès demain."
+REGLE = (RACINE / "reformes" / "regles" / "prime-doublee.toml").read_text(encoding="utf-8")
+SECOND = "\n\n# reformes/regles/ma-reforme.toml, dans un second fichier\n"
+PRIME = (RACINE / "reformes" / "prime-doublee.toml").read_text(encoding="utf-8") + SECOND + REGLE
 REFORME = (RACINE / "reformes" / "tva-contre-prime.toml").read_text(encoding="utf-8")
 
 
@@ -261,7 +265,11 @@ def test_the_rules_on_offer():
     [
         ("[[", "pas lisible"),
         ('nom = "x"', "de 1 à 20 mesures"),
-        ('cas = ["/etc/hostname"]\n' + REFORME, "règles de la loi"),
+        ('cas = ["/etc/hostname"]\n' + REFORME, "d'autres fichiers"),
+        (PRIME.split(SECOND)[0], "second fichier"),
+        (REFORME + SECOND + REGLE, "second fichier"),
+        (PRIME.replace("481.26", "nan"), "un sens"),
+        (PRIME + '\n[regles.rsa]\nformule = "1"', "réécrit des règles"),
         ('pays = "../secret"\n' + REFORME, "que la France"),
         (REFORME.replace("0.5", "nan"), "refuse|sortent"),
         (REFORME.replace("0.5", "1e300"), "refuse|sortent"),
@@ -417,3 +425,36 @@ def test_a_group_founded_before_still_opens(monde):
     assert vieux.proposer(eve, "Cantine", CORPS) == "P1"
     with pytest.raises(Irregularite, match="avant la participation"):
         vieux.lancer_petition(eve, "Un banc", "Pour s'asseoir.")
+
+
+def test_the_simulator_still_separates_its_two_files_the_same_way():
+    assert SECOND.strip() in (RACINE / "ecran" / "simulateur.html").read_text(encoding="utf-8")
+
+
+def test_from_the_text_adopted_to_the_rule_a_computer_applies(monde, tmp_path):
+    g, _, gens = monde
+    ada, bob, chloe, _ = gens
+    texte = "## Article 1\n\nLa bonification de la prime d'activité vaut au plus {} euros."
+    p = g.proposer(bob, "Doubler la bonification", texte.format("481,26"), "", PRIME)
+    x = g.etat.propositions[p]
+    assert g.concordance(x, x.texte, x.chiffrage).complete and x.chiffrage["foyers"][0] > 0
+    g.amender(chloe, p, texte.format("400"))
+    s = seance(g, gens, p)
+    scrutin(g, gens, s, ["pour", "pour", "pour"])
+    scrutin(g, gens, s, ["pour", "pour", "pour"])
+    g.lever(ada, s)
+    x = g.etat.propositions[p]
+    assert g.regle_a_accorder(x)  # the amendment changed the text and not the code
+    with pytest.raises(Irregularite, match="Bonification maximale"):
+        g.accorder_regle(bob, p, PRIME)
+    with pytest.raises(Irregularite, match="signer"):
+        g.accorder_regle(chloe, p, PRIME.replace("481.26", "400"))
+    g.accorder_regle(bob, p, PRIME.replace("481.26", "400"))
+    g.signer(ada, p, "resolution", "Présidence")
+    with pytest.raises(Irregularite, match="en vigueur"):
+        g.regle_codee(p)
+    g.accomplir(ada, "RES-2027-001", "publication")
+    fichier = tmp_path / "loi.toml"
+    fichier.write_text(relire(g).regle_codee(p), encoding="utf-8")
+    v = loi_du_pays("fr", fichier).parametres["prime_bonification"].au(g.m.aujourdhui())
+    assert (v.contenu, v.source) == (400, "RES-2027-001, article 1, alinéa 1")

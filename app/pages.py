@@ -3,11 +3,13 @@
 import json
 import re
 from datetime import date
+from decimal import Decimal
 
 from app.groupe import ADOPTEE, DEBAT, INSCRITE, Depot, Groupe, Proposition, Vive, choix_de_regles
 from app.html import ANONYME, e, jour, md, nombre, nommer, paragraphes, pluriel
 from app.pages_participation import PagesParticipation
 from modules.deliberation.assemblees import rediger
+from modules.deliberation.fabrique import PARAMETRES, Changement, ecrire
 from modules.deliberation.textes import (
     INSERER,
     INSERER_ARTICLE,
@@ -224,6 +226,7 @@ class Pages(PagesParticipation):
             "Équilibrée"
             if abs(c["cout_points"]) < 0.005
             else f"{'Coûte' if cout > 0 else 'Rapporte'} {nombre(abs(cout), 1, False)} milliards d'euros par an"
+            + (f", en euros de {c['euros']}" if "euros" in c else "")
         )
         quintiles = "".join(f"<tr><td>{e(n)}</td><td>{nombre(a)} %</td><td>{nombre(b)} %</td></tr>" for n, a, b in c["quintiles"])
         ecoles = "".join(f"<tr><td>{e(n)}</td><td>{nombre(a)} %</td><td>{nombre(b)}</td></tr>" for n, a, b in c["ecoles"])
@@ -237,6 +240,57 @@ class Pages(PagesParticipation):
             '<details><summary>Ce que dit chaque école économique</summary><div class="defile"><table><tr><th>École</th><th>PIB</th><th>Dette, points</th></tr>'
             f"{ecoles}</table></div></details><p><small>Ordre de grandeur pour débattre, pas un chiffrage officiel. Hypothèse écrite avant le calcul : {e(c['hypothese'])}</small></p>"
         )
+
+    @staticmethod
+    def _valeur(c: Changement, x) -> str:
+        def un(v: float, unite: str) -> str:
+            return ecrire(Decimal(repr(round(100 * v if unite == "%" else v, 8))).normalize(), unite)
+
+        if c.genre == PARAMETRES:
+            return un(x, {"part": "%", "€": "€"}.get(c.unite, c.unite or ""))
+        return "<br>".join(f"{un(taux, '%')} au-delà de {un(seuil, '€')}" for seuil, taux in x if seuil or taux)
+
+    def fabrique(self, p: Proposition, texte: Texte, chiffrage: dict | None) -> str:
+        """From the text to the rule: each figure of the law that changes, where the text says it, and who it touches."""
+        x = self.g.concordance(p, texte, chiffrage)
+        if x is None:
+            return ""
+        lignes = ""
+        for c, liens in x.liens:
+            lieux = dict.fromkeys(f"Article {y.lieu[0]}, alinéa {y.lieu[1]}" for y in liens if y.lieu)
+            absents = ", ".join(ecrire(y.chiffre, y.unite) for y in liens if not y.lieu)
+            ou = "<br>".join(map(e, lieux)) + (f"<br><b>Le texte ne dit pas {e(absents)}</b>" if absents else "")
+            lignes += f"<tr><td>{e(c.nom)}</td><td>{self._valeur(c, c.avant)}</td><td>{self._valeur(c, c.apres)}</td><td>{ou.removeprefix('<br>')}</td></tr>"
+        corps = (
+            "<h2>Du texte à la règle</h2><p>Voici les chiffres de la loi qui changent dans le calcul, et l'endroit où le texte les écrit.</p>"
+            f'<div class="defile"><table class="mots"><tr><th>Règle</th><th>Aujourd\'hui</th><th>Proposé</th><th>Dans le texte</th></tr>{lignes}</table></div>'
+        )
+        if x.non_codes:
+            restes = ", ".join(f"{n} (article {a}, alinéa {i})" for a, i, n in x.non_codes)
+            corps += f'<p class="message">Le texte écrit aussi ces chiffres, que le calcul des règles ne reprend pas : {e(restes)}.</p>'
+        gagnants, perdants = chiffrage["foyers"]
+        cas = "".join(f"<tr><td>{e(n)}</td><td>{nombre(g, 0)} €</td></tr>" for n, g in chiffrage["cas_types"])
+        corps += (
+            f"<p>Sur une année pleine, {nombre(gagnants, 1, False)} millions de foyers y gagnent, {nombre(perdants, 1, False)} millions y perdent.</p>"
+            f'<details><summary>Ce que cela change pour des foyers types, par mois</summary><div class="defile"><table><tr><th>Foyer</th><th>Revenu disponible</th></tr>{cas}</table></div></details>'
+            "<p><small>L'app compare des chiffres, pas le sens : relisez que la bonne règle a été changée.</small></p>"
+        )
+        if p.numero and texte == p.final and x.complete and self.g.etat.registre.en_vigueur_le(p.numero):
+            corps += f'<p><a class="bouton" href="/propositions/{p.code}/regle.toml">Télécharger la règle codée</a></p>'
+        return corps
+
+    def _accord(self, compte: str, jeton: str, p: Proposition) -> str:
+        raison = (
+            "Le chiffrage déposé ne dit plus la même chose que le texte adopté."
+            if p.chiffrage_final
+            else "Plusieurs amendements adoptés avaient leur propre chiffrage. Aucun ne vaut pour le texte final."
+        )
+        corps = f"<h2>Chiffrage</h2><p>{raison} Il est à refaire.</p>"
+        if compte == p.auteur or self.g.peut(compte, "signer"):
+            corps += self.formulaire(
+                f"/propositions/{p.code}/regle", jeton, self._chiffrage(), "Joindre le chiffrage du texte adopté"
+            )
+        return corps
 
     def proposition(self, compte: str, jeton: str, p: Proposition, message=None) -> str:
         debat, base = p.statut == DEBAT, f"/propositions/{p.code}"
@@ -255,10 +309,12 @@ class Pages(PagesParticipation):
         if p.final and p.final != p.texte:
             corps += "<h2>Ce que les amendements ont changé</h2>" + self.differences(p.texte, p.final)
         corps += f"<h2>{'Texte adopté' if p.final else 'Texte'}</h2>" + self._texte(compte, jeton, p, debat)
-        if p.final and p.chiffrage and not p.chiffrage_final:
-            corps += "<h2>Chiffrage</h2><p>Plusieurs amendements adoptés avaient leur propre chiffrage. Aucun ne vaut pour le texte final : il est à refaire.</p>"
-        elif c := (p.chiffrage_final if p.final else p.chiffrage):
+        c = p.chiffrage_final if p.final else p.chiffrage
+        if self.g.regle_a_accorder(p):
+            corps += self._accord(compte, jeton, p)
+        elif c:
             corps += self.chiffres(c)
+        corps += self.fabrique(p, p.final or p.texte, c)
         corps += self._amendements(compte, jeton, p, debat)
         if debat and p.auteur == compte:
             corps += '<div class="rangee">' + self.formulaire(f"{base}/retirer", jeton, "", "Retirer ma proposition") + "</div>"
@@ -353,7 +409,8 @@ class Pages(PagesParticipation):
         corps = self.differences(p.texte, appliquer(p.texte, [d.amendement]).texte)
         corps += paragraphes(d.amendement.expose)
         if d.chiffrage:
-            corps += f"<details><summary>Son chiffrage</summary>{self.chiffres(d.chiffrage, 'Chiffrage avec cet amendement')}</details>"
+            regle = self.fabrique(p, appliquer(p.texte, [d.amendement]).texte, d.chiffrage)
+            corps += f"<details><summary>Son chiffrage</summary>{self.chiffres(d.chiffrage, 'Chiffrage avec cet amendement')}{regle}</details>"
         return corps
 
     # --- Sittings

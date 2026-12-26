@@ -12,11 +12,12 @@ from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import date
 
-from app.chiffrage import Fiche, chiffrer
+from app.chiffrage import Fiche, changements, chiffrer
 from app.magasin import Magasin
 from app.participation import ActionsParticipation, EtatParticipation
 from modules.deliberation.actes import PUBLICATION, Acte, Registre, ReglesActes, lire_regles_actes
 from modules.deliberation.assemblees import Assemblee, Convocation, Point, Seance, lire_assemblee
+from modules.deliberation.fabrique import Concordance, coder, confronter
 from modules.deliberation.textes import (
     Amendement,
     Argument,
@@ -324,6 +325,9 @@ class Etat(EtatParticipation):
         for code in codes:
             self.propositions[code].seance = None
         return codes
+
+    def _regle_accordee(self, c, auteur, jour) -> None:
+        self.propositions[c["proposition"]].chiffrage_final = c["chiffrage"]
 
     # --- Acts
 
@@ -775,6 +779,43 @@ class Groupe(ActionsParticipation):
         self._hors_scrutin(v)
         empreinte = copy.deepcopy(v.s).lever()["empreinte"]
         self._noter(personne, "seance.levee", seance=code, proces_verbal=empreinte)
+
+    # --- From the text to the rule
+
+    def concordance(self, p: Proposition, texte: Texte, chiffrage: dict | None) -> Concordance | None:
+        """What the coded figures and the text say of each other, or nothing when no rule is coded."""
+        regles = changements(chiffrage)
+        return confronter(regles, texte) if regles else None
+
+    def regle_a_accorder(self, p: Proposition) -> bool:
+        """An adopted text that came with a costing, whose rules no longer say what was voted."""
+        if p.final is None or not any([p.chiffrage, *(d.chiffrage for d in p.amendements.values())]):
+            return False
+        x = self.concordance(p, p.final, p.chiffrage_final)
+        return p.chiffrage_final is None or (x is not None and not x.complete)
+
+    def accorder_regle(self, auteur: str, code: str, reforme: str) -> None:
+        """Give the adopted text the costing that matches it. The text itself no longer moves."""
+        p = self._proposition(code)
+        if auteur != p.auteur:
+            self._exiger(auteur, "signer")
+        if not self.regle_a_accorder(p):
+            raise Irregularite("Le chiffrage de ce texte n'est pas à refaire")
+        chiffrage = chiffrer(reforme)
+        x = self.concordance(p, p.final, chiffrage)
+        if x and not x.complete:
+            absents = [c.nom for c, liens in x.liens if not all(y.lieu for y in liens)]
+            raise Irregularite(f"Le texte adopté ne dit pas ces chiffres : {', '.join(absents)}")
+        self._noter(auteur, "regle.accordee", proposition=code, reforme=reforme, chiffrage=chiffrage)
+
+    def regle_codee(self, code: str) -> str:
+        """The rule file of a published act, ready for the engine."""
+        p = self._proposition(code)
+        debut = self.etat.registre.en_vigueur_le(p.numero) if p.numero else None
+        regles = changements(p.chiffrage_final)
+        if debut is None or not regles:
+            raise Irregularite("Une règle codée se télécharge quand la décision est en vigueur")
+        return coder(p.final, p.numero, regles, debut)
 
     # --- Acts
 

@@ -432,6 +432,18 @@ def _signer(r: Requete, code: str) -> None:
     r.vers(f"/propositions/{code}")
 
 
+@routes("POST", r"/propositions/(P\d+)/regle")
+def _accorder(r: Requete, code: str) -> None:
+    r.app.g.accorder_regle(r.auteur(), code, r.formulaire["reforme"])
+    r.vers(f"/propositions/{code}")
+
+
+@routes("GET", r"/propositions/(P\d+)/regle\.toml")
+def _regle(r: Requete, code: str) -> None:
+    r.lecteur()
+    r.fichier(r.app.g.regle_codee(code), "application/toml", f"{_trouver(r, code).numero}.toml")
+
+
 @routes("POST", r"/actes/formalite")
 def _formalite(r: Requete) -> None:
     f = r.formulaire
