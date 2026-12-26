@@ -61,15 +61,21 @@ def identites(c, pack) -> Controle:
     flux = {a: erreurs_de_flux(f, c.ecart_statistique.get(a, 0.0)) for a, f in c.flux.items()}
     qui = {a: erreurs_qui_a_qui(m, c.stocks[a]) for a, m in c.qui_a_qui.items()}
     publie = "Écart présent dans les comptes publiés, montré et jamais corrigé"
+    if not c.flux:
+        publie = note_flux = "Les comptes des ménages, des entreprises et des banques ne sont pas à la source pour ce pays"
+    elif c.flux[max(c.flux)]["S11"].transferts is None:
+        note_flux = "Les transferts en capital par secteur ne sont pas à l'OCDE pour ce pays"
+    else:
+        note_flux = publie
+    annees = f", {min(c.flux)} à {max(c.flux)}" if c.flux else ""
     return Controle(
         "Les comptes s'équilibrent",
         [
-            ligne(f"Revenus et dépenses de chaque secteur, {min(c.flux)} à {max(c.flux)}", pires(flux, lambda k: k.startswith("compte")),
-                  publie if c.flux[max(c.flux)]["S11"].transferts is not None else "Les transferts en capital par secteur ne sont pas à l'OCDE pour ce pays"),
+            ligne(f"Revenus et dépenses de chaque secteur{annees}", pires(flux, lambda k: k.startswith("compte")), note_flux),
             ligne("Somme des soldes des cinq secteurs", pires(flux, lambda k: k == "somme des soldes"), publie),
             ligne("Somme des soldes financiers", pires(flux, lambda k: k == "somme des soldes financiers"), publie),
             ligne("Total possédé et total dû, par instrument", pires({a: erreurs_de_stocks(s) for a, s in c.stocks.items()}, lambda k: True), publie),
-            ligne("Ce que chacun détient et ce que chacun doit", pires(qui, lambda k: True), "Le détail de qui prête à qui n'est pas à l'OCDE pour ce pays"),
+            ligne("Ce que chacun détient et ce que chacun doit", pires(qui, lambda k: True), "Le détail de qui prête à qui n'est pas à l'OCDE pour ce pays" if c.flux else note_flux),
             ligne("Crédits venus de l'étranger, total déduit et total publié",
                   {a: sum(m["F4"]["RDM"].values()) - c.stocks[a]["RDM"]["F4"][0] for a, m in c.qui_a_qui.items()}, "Demande le détail de qui prête à qui"),
             ligne("Dette publique par détenteur", {a: sum(d.values()) - c.apu[a].dette for a, d in c.detenteurs.items()}),

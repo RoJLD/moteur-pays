@@ -1,0 +1,12 @@
+format = 1
+nom = "Union européenne"
+monnaie = "€"
+institutions = ["institutions.toml"]
+
+# What goes in only: what each State gets back is not here.
+
+[jeux.contributions]
+nom = "Ressources propres du budget 2026, par État"
+source = "Projet de budget rectificatif n° 1 au budget 2026, annexe technique, tableau 6, document 9919/26 ADD 1 du Conseil, 16 juin 2026 : https://data.consilium.europa.eu/doc/document/ST-9919-2026-ADD-1/en/pdf"
+etape = "prevu"
+fichier = "contributions.csv"

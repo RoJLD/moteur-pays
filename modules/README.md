@@ -17,6 +17,9 @@ Spending comes within 0.15 point of GDP of both. A VAT cut costs 0.3 point too m
 contributions 0.4: the engine misses what jobs and prices bring back to the budget, so it is too harsh on tax cuts, and too
 kind to tax rises.
 
+`organisations/` says who can stop a decision in the UN, IMF, EU, NATO or WTO, and counts any vote there, with the counting of
+`deliberation/`. `traites/` holds published series against what a treaty promises; its verdicts are not legal findings.
+
 `branches/` tells who depends on whom among 38 branches: suppliers, customers, imports, and what a demand sets in motion. It is
 Leontief's model: fixed recipes, no shortage, income not spent again.
 
@@ -153,3 +156,8 @@ python lancer.py droit tests/demarches/prime-parent-seul.toml detail  # one requ
 It also lists what it assumed and what only a person can check. It never decides: a person does, and one who departs from the
 calculation must say why. France has two so far, prime d'activité and RSA. They take one month's income as unchanged, so the
 amount is an order of magnitude.
+
+## Budget and books
+
+`comptabilite/` keeps the budget and the books of a small institution, from the vote to the closing, and turns them into flows of
+the shared ledger: see its README.

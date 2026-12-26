@@ -1,0 +1,9 @@
+nom = "Trois quarts des membres"
+source = "Accord de Marrakech instituant l'OMC, article IX, paragraphes 2 et 3 : https://www.wto.org/english/docs_e/legal_e/04-wto_e.htm"
+methode = "majorite"
+
+[[conditions]]
+part = "3/4"
+base = "membres"
+strict = false
+poids = "voix"

@@ -95,7 +95,7 @@ function carte(){
 function entete(){
   const N=niveaux(),dehors=flux().filter(x=>interne(x[0])!==interne(x[1])),dep=dehors.filter(x=>x[0] in P.niveaux),part=grouper(dep,x=>x[0])[0];
   const soc=somme(dep.filter(x=>['D62','D632'].includes(P.racines[x[2]])));
-  $('titre').textContent=`${P.nom} : sur 100 ${code==='fr'?'euros':code==='us'?'dollars':code==='jp'?'yens':'wons'} de dépense publique, ${n(100*soc/P.depense[annee])} vont aux prestations et aux soins`;
+  $('titre').textContent=`${P.nom} : sur 100 ${{us:'dollars',jp:'yens',kr:'wons',br:'reais'}[code]||'euros'} de dépense publique, ${n(100*soc/P.depense[annee])} vont aux prestations et aux soins`;
   $('chapeau').textContent=(P.ecarts[annee]<.05?`Le niveau qui verse le plus : ${P.niveaux[part[0]]}, ${n(100*part[1]/somme(dep))} % des dépenses de ${annee}. `:'')+`À gauche, d'où vient l'argent ; à droite, où il va. Touchez un niveau pour suivre ses flux.`;
   const ec=100*P.ecarts[annee];
   $('n-carte').textContent=`Source : ${P.source}. Les transferts entre niveaux sont montrés plus bas. `+(Math.abs(ec)<.05?'Le total des dépenses retombe sur le total publié.':`Attention : la somme des niveaux dépasse le total publié de ${n(ec,1)} %, `+(code==='kr'?"car la source ne dit pas ce que les niveaux se versent : ces montants sont comptés deux fois, dans « autres ».":code==='us'?"car la source ne dit pas à qui vont les aides fédérales à l'investissement.":"sans explication confirmée à ce stade.")).replace('dépasse le total publié de −','reste sous le total publié de ');
@@ -103,8 +103,9 @@ function entete(){
 const barres=(l,max)=>l.map(([a,v,t])=>`<div class="barre"${t?` data-t="${esc(t)}"`:''}><span>${esc(a)}</span><b>${montant(v)}</b><i class="${v<0?'neg':''}" style="width:${100*Math.abs(v)/max}%"></i></div>`).join('');
 function entre(){
   const l=grouper(flux().filter(x=>x[0] in P.niveaux&&x[1] in P.niveaux),x=>x[0]+'>'+x[1]).filter(x=>x[1]>0),ec=flux().filter(x=>x[4]&&Math.abs(x[3])>.05*(l[0]?.[1]||0));
-  $('n-entre').textContent=l.length?'Dotations, subventions et intérêts, selon le payeur.'+(ec.length?" Les receveurs ne déclarent pas les mêmes montants : "+ec.map(x=>`${nomDe(x[1])}, ${x[3]>0?'+':''}${montant(x[3])}`).join(' ; ')+'.':''):'La source ne publie pas ces transferts pour ce pays.';
-  $('entre').innerHTML=barres(l.map(([k,v])=>[k.split('>').map(nomDe).join(' → '),v]),l[0]?.[1]);
+  const sans=l.length?[]:grouper(flux().filter(x=>x[0] in P.niveaux&&x[1]==='S13'&&!x[4]),x=>x[0]);
+  $('n-entre').textContent=l.length?'Dotations, subventions et intérêts, selon le payeur.'+(ec.length?" Les receveurs ne déclarent pas les mêmes montants : "+ec.map(x=>`${nomDe(x[1])}, ${x[3]>0?'+':''}${montant(x[3])}`).join(' ; ')+'.':''):sans.length?"La source dit ce que chaque niveau verse aux autres, sans dire auquel.":'La source ne publie pas ces transferts pour ce pays.';
+  $('entre').innerHTML=sans.length?barres(sans.map(([k,v])=>[nomDe(k)+' → les autres niveaux',v]),sans[0][1]):barres(l.map(([k,v])=>[k.split('>').map(nomDe).join(' → '),v]),l[0]?.[1]);
 }
 function liste(){
   const q=$('cherche').value.trim().toLocaleLowerCase('fr'),c=$('competence').value,plat=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('fr');
@@ -164,7 +165,7 @@ const NATURES=[['Prestations et soins',['D62','D632']],['Salaires des agents',['
 function comparer(){
   const l=Object.entries(D.pays).map(([k,p])=>{const an=Math.max(...Object.keys(p.flux).filter(a=>a<=annee&&p.pib[a])),dep=p.flux[an].filter(x=>(x[0]==='S13'||x[0] in p.niveaux)&&!(x[1]==='S13'||x[1] in p.niveaux)),part=ops=>100*dep.filter(x=>ops.includes(p.racines[x[2]])).reduce((t,x)=>t+x[3],0)/p.pib[an],cote=NATURES.map(([,o])=>part(o)),total=100*p.depense[an]/p.pib[an];return{k,nom:p.nom,an,cote,total,reste:total-cote.reduce((a,b)=>a+b,0)}});
   const L=[...NATURES.map(([t],i)=>[t,l.map(x=>x.cote[i])]),['Le reste',l.map(x=>x.reste)],['Dépense publique totale',l.map(x=>x.total)]],max=Math.max(...L.slice(0,-1).flatMap(x=>x[1]));
-  $('n-pays').textContent=`Part du PIB dépensée, tous niveaux d'administration réunis, selon les comptes nationaux de l'OCDE. L'année est la plus récente publiée jusqu'à ${annee}. Aux États-Unis, une large part de la santé et des retraites passe par des assurances privées, hors de ces chiffres.`;
+  $('n-pays').textContent=`Part du PIB dépensée, tous niveaux d'administration réunis, selon les comptes nationaux de l'OCDE, et pour le Brésil selon les statistiques de finances publiques du FMI. L'année est la plus récente publiée jusqu'à ${annee}. Aux États-Unis, une large part de la santé et des retraites passe par des assurances privées, hors de ces chiffres.`;
   $('compare').innerHTML=`<thead><tr><th>En % du PIB</th>${l.map(x=>`<th>${esc(x.nom)}<br><small>${x.an}</small></th>`).join('')}</tr></thead><tbody>`+L.map(([t,v],i)=>`<tr${i===L.length-1?' style="font-weight:600"':''}><td>${t}</td>${v.map(x=>`<td>${i===L.length-1?'':`<span class="ecart"><i style="width:${100*Math.max(0,x)/max}%"></i></span>`}${n(x,1)}</td>`).join('')}</tr>`).join('')+'</tbody>';
 }
 function rap(){

@@ -1,0 +1,64 @@
+# The series promises are held against. A `limite` says how far a series is from what the text means.
+
+[deficit]
+nom = "Déficit public"
+unite = "% du PIB"
+source = "Comptes nationaux, packs du dépôt"
+origine = "comptes"
+champ = "deficit"
+
+[dette]
+nom = "Dette publique au sens de Maastricht"
+unite = "% du PIB"
+source = "Comptes nationaux, packs du dépôt"
+origine = "comptes"
+champ = "dette"
+
+[solde_corrige]
+nom = "Solde public corrigé de la conjoncture"
+unite = "% du PIB potentiel"
+source = "FMI, Moniteur des finances publiques, octobre 2026"
+origine = "extrait"
+champ = "solde_corrige"
+jusqu_a = 2025
+limite = "Le solde structurel du traité retire aussi les mesures exceptionnelles, et la Commission l'estime autrement que le FMI"
+
+[emissions_brutes]
+nom = "Émissions de gaz à effet de serre, sans les forêts et les sols"
+unite = "Mt CO2e"
+source = "OCDE, inventaires nationaux"
+origine = "extrait"
+champ = "emissions"
+cles = ["_T"]
+echelle = 0.001
+limite = "Inventaire d'aujourd'hui : les années de base ont été recalculées depuis que les objectifs ont été fixés"
+
+[emissions_nettes]
+nom = "Émissions de gaz à effet de serre, avec les forêts et les sols"
+unite = "Mt CO2e"
+source = "OCDE, inventaires nationaux"
+origine = "extrait"
+champ = "emissions"
+cles = ["T_LULU"]
+echelle = 0.001
+limite = "Chaque pays compte ses forêts à sa façon dans son objectif ; ici, tout ce que l'inventaire leur attribue"
+
+[aide]
+nom = "Aide publique au développement"
+unite = "% du RNB"
+source = "OCDE, Comité d'aide au développement"
+origine = "extrait"
+champ = "aide"
+cles = ["2", "11002"]
+decimales = 2
+limite = "Versements nets jusqu'en 2017, équivalent-don depuis 2018 ; 2025 est provisoire"
+
+[defense]
+nom = "Dépenses de défense au sens de l'OTAN"
+unite = "% du PIB"
+source = "OTAN, tableaux de 2025 et 2026, recopiés : voir saisies/defense.csv"
+origine = "saisie"
+champ = "defense"
+decimales = 2
+estime_depuis = 2024
+limite = "Trois éditions mises bout à bout. 2026 est une estimation de l'OTAN, lue dans la presse"

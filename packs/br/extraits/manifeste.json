@@ -1,0 +1,52 @@
+{
+  "perspectives": {
+    "titre": "Perspectives économiques de l'OCDE n° 120, annuel",
+    "source": "OCDE, jeu DF_EO",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.ECO.MAD,DSD_EO@DF_EO,1.6/BRA.GDP+NLGQ+IRL+IRS+GGFLQ.A?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 40,
+    "sha256": "477d98a04eba15b6699539d455b6ea00fd0cfb2838fa499d104bd80a97ae1d19"
+  },
+  "fmi": {
+    "titre": "Perspectives de l'économie mondiale, octobre 2026 : Dette publique brute, % du PIB ; Solde public, % du PIB ; Croissance en volume, % ; Inflation, %",
+    "source": "FMI, DataMapper",
+    "producteur": "FMI",
+    "licence": "Réutilisation avec mention de la source : https://www.imf.org/en/about/copyright-and-terms",
+    "url": "https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP|GGXCNL_NGDP|NGDP_RPCH|PCPIPCH/BRA",
+    "extrait_le": "2026-12-26",
+    "observations": 92,
+    "sha256": "77b3de1846ba0b6a676425af52903d1c3a2dc97f843c201fc9c6f7758c85bec1"
+  },
+  "moniteur": {
+    "titre": "Moniteur des finances publiques, octobre 2026 : Dette publique brute, % du PIB ; Solde public, % du PIB ; Recettes, % du PIB ; Dépenses, % du PIB",
+    "source": "FMI, DataMapper",
+    "producteur": "FMI",
+    "licence": "Réutilisation avec mention de la source : https://www.imf.org/en/about/copyright-and-terms",
+    "url": "https://www.imf.org/external/datamapper/api/v1/G_XWDG_G01_GDP_PT|GGXCNL_G01_GDP_PT|GGR_G01_GDP_PT|G_X_G01_GDP_PT/BRA",
+    "extrait_le": "2026-12-26",
+    "observations": 88,
+    "sha256": "0385b01f28706a3d29b893d0266a9759ad8cbddee15e34d39c96bc87c03a676f"
+  },
+  "administrations": {
+    "titre": "Recettes, dépenses, intérêts et solde de chaque niveau d'administration, annuel",
+    "source": "FMI, statistiques de finances publiques, jeu GFSMAB, repris par DBnomics le 2025-08-31",
+    "producteur": "FMI",
+    "licence": "Réutilisation avec mention de la source : https://www.imf.org/en/about/copyright-and-terms",
+    "url": "https://api.db.nomics.world/v22/series/IMF/GFSMAB?observations=1&limit=1000&dimensions=%7B%22REF_AREA%22%3A%20%5B%22BR%22%5D%2C%20%22UNIT_MEASURE%22%3A%20%5B%22XDC%22%5D%2C%20%22REF_SECTOR%22%3A%20%5B%22S13%22%2C%20%22S1311%22%2C%20%22S1312%22%2C%20%22S1313%22%5D%2C%20%22CLASSIFICATION%22%3A%20%5B%22G1__Z%22%2C%20%22G2M__Z%22%2C%20%22G24__Z%22%2C%20%22GNLB__Z%22%5D%7D",
+    "extrait_le": "2026-12-26",
+    "observations": 224,
+    "sha256": "ae1d6ff369865d7dae720a56b53518ecf1cc6bc273671750885a98199e0714d3"
+  },
+  "endettement": {
+    "titre": "Dettes des administrations par instrument et résidence du créancier, encours et emprunts nets, annuel",
+    "source": "FMI, statistiques de finances publiques, jeu GFSIBS, repris par DBnomics le 2025-08-31",
+    "producteur": "FMI",
+    "licence": "Réutilisation avec mention de la source : https://www.imf.org/en/about/copyright-and-terms",
+    "url": "https://api.db.nomics.world/v22/series/IMF/GFSIBS?observations=1&limit=1000&dimensions=%7B%22REF_AREA%22%3A%20%5B%22BR%22%5D%2C%20%22UNIT_MEASURE%22%3A%20%5B%22XDC%22%5D%2C%20%22REF_SECTOR%22%3A%20%5B%22S13%22%5D%2C%20%22GFS_STO%22%3A%20%5B%22G33%22%2C%20%22G63%22%5D%2C%20%22INSTRUMENT_AND_ASSETS_CLASSIFICATION%22%3A%20%5B%22F2%22%2C%20%22F3%22%2C%20%22F4%22%5D%2C%20%22COUNTERPART_AREA%22%3A%20%5B%22W0_S1%22%2C%20%22W1_S1%22%2C%20%22W2_S1%22%5D%7D",
+    "extrait_le": "2026-12-26",
+    "observations": 252,
+    "sha256": "0651507a234dc42b134ea2abf4d872344820444ccf01449cf7cc1f77240fe0dd"
+  }
+}

@@ -1,0 +1,51 @@
+nom = "Protocole de Kyoto, première période"
+source = "Protocole du 11 décembre 1997, état des ratifications : https://treaties.un.org/doc/Publication/MTDSG/Volume%20II/Chapter%20XXVII/xxvii-7-a.en.pdf"
+statut = "traité"
+note = "La Corée du Sud est partie sans objectif chiffré. Les États-Unis ont signé et n'ont jamais ratifié : leurs 7 % n'ont pas engagé"
+
+[[parties]]
+etat = "fr"
+signature = 1998-04-29
+ratification = 2002-05-31
+debut = 2005-02-16
+
+[[parties]]
+etat = "de"
+signature = 1998-04-29
+ratification = 2002-05-31
+debut = 2005-02-16
+
+[[parties]]
+etat = "it"
+signature = 1998-04-29
+ratification = 2002-05-31
+debut = 2005-02-16
+
+[[parties]]
+etat = "jp"
+signature = 1998-04-28
+ratification = 2002-06-04
+debut = 2005-02-16
+
+[[parties]]
+etat = "kr"
+signature = 1998-09-25
+ratification = 2002-11-08
+debut = 2005-02-16
+
+[[parties]]
+etat = "us"
+signature = 1998-11-12
+
+[[engagements]]
+code = "reduction"
+nom = "Réduire ses émissions en 2008-2012, sur son seul territoire"
+article = "Annexe B ; partage entre pays de l'Union : décision 2002/358/CE"
+force = "obligation"
+parties = ["fr", "de", "it", "jp", "us"]
+mesure = "emissions_brutes"
+sens = "au_plus"
+reduction = { fr = 0, de = 21, it = 6.5, jp = 6, us = 7 }
+base_annee = 1990
+moyenne = [2008, 2012]
+nuance = "Ici, les seules émissions du territoire. Le protocole laissait aussi compter des forêts et acheter des réductions ailleurs : ainsi, tous les pays engagés ont été jugés en règle (https://www.i4ce.org/en/publication/compliance-of-the-parties-to-the-kyoto-protocol-in-the-first-commitment-period-2-2)"

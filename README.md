@@ -18,14 +18,14 @@ python lancer.py ecran                            # build the screens in sorties
 python lancer.py pays                             # the same calculations for every country, side by side
 python lancer.py plans                            # recovery plans for France, under seven schools of thought
 python lancer.py modeles                          # the same shocks as Mésange and ThreeME
-python lancer.py controles us                     # add a country code to any of the above (fr, de, it, us, jp, kr)
+python lancer.py controles us                     # add a country code to any of the above (fr, de, it, us, jp, kr, br)
 python lancer.py pays parametres/base-commune.toml  # same, with a settings file: one definition of debt for all
 python lancer.py pays parametres/base-maastricht.toml  # the same, in the Maastricht definition
 python lancer.py branches                         # who depends on whom, in 38 branches (France and United States)
 python lancer.py circuit                          # what a measure does once households and firms react (France)
 python lancer.py menages tva=-0.5 prestations:modestes=0.5  # who gains, who loses, among 40 kinds of households (France)
 python lancer.py reforme                          # one file per reform: cost, winners and losers, activity, debt (France)
-python -m packs.us.extraire                       # refresh a country's data (fr, de, it, us, jp, kr)
+python -m packs.us.extraire                       # refresh a country's data (fr, de, it, us, jp, kr, br)
 python -m packs.rafraichir                        # refresh every source, and report what it changes in the results
 python -m packs.fr.budget_etat extraire           # refresh France's State budget; without `extraire`, rebuild from what is frozen
 python -m packs.fr.local extraire                 # the same for the accounts of local authorities
@@ -41,7 +41,10 @@ python lancer.py cout                             # what new rules cost, checked
 python lancer.py pauvrete                         # who is poor, and what new rules do to poverty and inequality
 python lancer.py dsge                             # the same measures when households and firms look ahead
 python lancer.py generations                      # pensions, care and debt until 2070, and which generation pays
+python lancer.py organisations                    # who belongs, pays and decides in the UN, IMF, EU, NATO and WTO
+python lancer.py traites                          # who promised what in seven texts, and who keeps it
 python lancer.py faillites                        # which shock makes firms fail, and how far it travels (France)
+python lancer.py comptes                          # the budget and the books of a small institution: two invented examples
 python lancer.py equilibre carbone=100            # which branches grow or shrink once prices have moved
 python lancer.py territoires carbone=100 rendu    # which French departments win or lose, in money and jobs
 python lancer.py prospective                      # France in 2070 under several climates, populations and productivities
@@ -65,6 +68,7 @@ easy to change; no generator is built.
 | `parametres/` | settings: how debt is defined, and any country assumption to replace |
 | `plans/` | recovery plans: several measures with their calendar |
 | `reformes/` | reforms: the format of a plan, plus who gets or pays |
+| `traites/` | treaties and pledges: who is bound, since when, and to what |
 | `scenarios/` | one parameter file per trial |
 | `ecran/` | the prototype's screens |
 | `app/` | the app where a group proposes, consults, debates, votes, publishes and keeps its documents; how it protects its members is in its README |

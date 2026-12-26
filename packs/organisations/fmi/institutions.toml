@@ -1,0 +1,51 @@
+[echelons.mondial]
+nom = "Mondial"
+rang = 0
+
+[echelons.etat]
+nom = "État membre"
+rang = 1
+
+[natures.organisation]
+nom = "Organisation internationale"
+
+[natures.organe]
+nom = "Organe"
+
+[natures.etat]
+nom = "État ou territoire douanier"
+
+[acteurs.fmi]
+nom = "Fonds monétaire international"
+nature = "organisation"
+echelon = "mondial"
+debut = 1945-12-27
+source = "Statuts du FMI : https://www.imf.org/external/pubs/ft/aa/index.htm"
+
+[acteurs.conseil_gouverneurs]
+nom = "Conseil des gouverneurs"
+nature = "organe"
+echelon = "mondial"
+debut = 1945-12-27
+source = "Statuts du FMI, article XII, section 2"
+
+[[relations]]
+type = "fait_partie_de"
+de = "conseil_gouverneurs"
+vers = "fmi"
+debut = 1945-12-27
+source = "Statuts du FMI, article XII"
+
+[acteurs.conseil_administration]
+nom = "Conseil d'administration"
+nature = "organe"
+echelon = "mondial"
+debut = 1945-12-27
+source = "Statuts du FMI, article XII, section 3"
+
+[[relations]]
+type = "fait_partie_de"
+de = "conseil_administration"
+vers = "fmi"
+debut = 1945-12-27
+source = "Statuts du FMI, article XII"

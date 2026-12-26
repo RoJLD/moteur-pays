@@ -15,6 +15,8 @@ class AnneeRejouee:
 
 
 def rejouer(apu: dict[int, AnneeAPU], debut: int, fin: int) -> list[AnneeRejouee]:
+    """Stops at the last year whose adjustment is published, when that comes before `fin`."""
+    fin = min(fin, max(a for a, x in apu.items() if x.ajustement_publie is not None))
     sans = avec = apu[debut].dette / apu[debut].pib
     sortie = []
     for a in range(debut + 1, fin + 1):

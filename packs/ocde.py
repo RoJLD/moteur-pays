@@ -10,6 +10,7 @@ import json
 import re
 import time
 import urllib.request
+from collections.abc import Iterable
 from functools import cache, cached_property
 from pathlib import Path
 
@@ -115,10 +116,10 @@ def edition_ocde() -> tuple[str, str]:
     return version[1], numero[1]
 
 
-def edition_fmi() -> str:
-    """Month and year of the IMF's World Economic Outlook behind the DataMapper."""
+def edition_fmi(codes: Iterable[str] = FMI) -> str:
+    """Month and year of the IMF publication behind these series of the DataMapper."""
     indicateurs = json.loads(telecharger("https://www.imf.org/external/datamapper/api/v1/indicators"))["indicators"]
-    editions = {re.search(r"\((\w+) (\d{4})\)", indicateurs[code]["source"]).groups() for code in FMI}
+    editions = {re.search(r"\((\w+) (\d{4})\)", indicateurs[code]["source"]).groups() for code in codes}
     if len(editions) != 1:
         raise RuntimeError(f"fmi: the series come from several editions, {editions}")
     ((mois, annee),) = editions
@@ -145,17 +146,20 @@ def table(nom: str, pays: str, debut: str, tables: dict = TABLES) -> tuple[list[
     return observations, {"titre": titre, "source": source, "producteur": "OCDE", "licence": LICENCES["OCDE"], "url": url}
 
 
-def _fmi(pays: str, debut: str) -> tuple[list[tuple[str, str, str]], dict]:
+def datamapper(
+    pays: str, debut: str, codes: dict[str, str] = FMI, titre: str = "Perspectives de l'économie mondiale"
+) -> tuple[list[tuple[str, str, str]], dict]:
+    """Series of one country in the IMF's DataMapper, all from the publication `titre`."""
     base, observations = "https://www.imf.org/external/datamapper/api/v1", []
-    for code in FMI:
+    for code in codes:
         valeurs = json.loads(telecharger(f"{base}/{code}/{pays}"))["values"][code][pays]
         observations += [(f"MEASURE={code}", a, str(v)) for a, v in valeurs.items() if a >= debut]
     fiche = {
-        "titre": f"Perspectives de l'économie mondiale, {edition_fmi()} : " + " ; ".join(FMI.values()),
+        "titre": f"{titre}, {edition_fmi(codes)} : " + " ; ".join(codes.values()),
         "source": "FMI, DataMapper",
         "producteur": "FMI",
         "licence": LICENCES["FMI"],
-        "url": f"{base}/{'|'.join(FMI)}/{pays}",
+        "url": f"{base}/{'|'.join(codes)}/{pays}",
     }
     return observations, fiche
 
@@ -166,7 +170,7 @@ def rafraichir(dossier: Dossier, pays: str, tables: tuple[str, ...], en_plus: di
     for nom in tables:
         fiches[nom] = dossier.figer(nom, *table(nom, pays, "2009"))
     if fmi:
-        fiches["fmi"] = dossier.figer("fmi", *_fmi(pays, "2009"))
+        fiches["fmi"] = dossier.figer("fmi", *datamapper(pays, "2009"))
     for nom, (observations, fiche) in (en_plus or {}).items():
         fiches[nom] = dossier.figer(nom, observations, fiche)
     dossier.ecrire_manifeste(fiches)

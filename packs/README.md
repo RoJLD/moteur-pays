@@ -1,7 +1,8 @@
 # packs
 
 One folder per country. `commun.py` freezes and reads extracts for any source. `ocde.py` turns the OECD's tables into the
-accounting base, for any member country. `bce.py` does the same with the ECB,
+accounting base, for any member country. `fmi.py` does it with the IMF's public finance statistics, for the countries outside
+the OECD. `bce.py` does the same with the ECB,
 which has more detail for the euro area: France, Germany and Italy read it, and take only the outlook from the OECD.
 
 ## The pack format
@@ -11,7 +12,7 @@ every field and reads a pack with `lire_pack(folder, *reforms)`. Only the name a
 start small. An institution such as a city can be a pack of its own: with `parent = "fr"` it keeps France's vocabulary and
 institutions, and adds its own.
 
-`flux_publics.py` adds what each level of government receives and pays, for any OECD country, in `<code>/flux/`.
+`flux_publics.py` adds what each level of government receives and pays, for any OECD country, in `<code>/flux/`; `flux_fmi.py` does the same from the IMF.
 
 A budget has its own words. `[programmes]` in `pack.toml` names the country's list of missions and programmes, and the
 table that ties each programme to a function of government (COFOG); an entry then carries its `programme`, and
@@ -71,6 +72,25 @@ newer accounts are published; the years frozen in the queries (budgets, local ac
 
 `kr/` is the shortest example. Nothing else had to be copied from France, so there is no generator.
 
+## Adding a country outside the OECD
+
+`br/`, Brazil, is the first. It needs its two IMF codes in `extraire.py`, its currency and levels of government in `pack.py`,
+a line in `flux_fmi.py`, then `saisis.toml`, `calibrage.toml` and `publies.toml`. What the format had to accept:
+
+- **No accounts of households, companies and banks.** They stay empty, the checks say "not published", and the screen hides
+  those sections. The debt model does not need them; the money circuit of `modules/circuit/` does.
+- **Two publications for one country.** The IMF's Fiscal Monitor goes up to 2025 as shares of GDP. Its Government Finance
+  Statistics, on DBnomics, stop in 2023, and DBnomics last took them up in August 2025. Where both speak, they agree.
+- **Two years of interest typed by hand.** 2024 is the Treasury's. 2025 is computed: the 2024 share of GDP plus the rise the
+  Treasury announced, because its bulletin could not be read here.
+- **A replay that stops in 2023**, the last year whose net borrowing is published.
+- **A debt that follows the central bank's rate.** The model splits debt into what reprices at once and the rest. Elsewhere
+  the first part is debt issued for a year or less; here it is the 48 % whose rate floats, whatever the date it falls due.
+- **A long rate the OECD does not forecast.** It is typed in `calibrage.toml`: the current ten-year rate, then the OECD's
+  short rate plus the same gap. A test fails when the OECD's rate moves, so that the line is written again.
+- **Transfers without a named receiver.** The source says what a level pays to "other levels", not which, so the ledger
+  sends it through government as a whole.
+
 ## What cannot be compared as is
 
 | | France | United States | South Korea | Japan |
@@ -98,7 +118,7 @@ newer accounts are published; the years frozen in the queries (budgets, local ac
 | Do the accounts balance? | yes, but for 13 M EUR in 2015 in the financial balances | yes |
 | Deficit, growth and rates ahead | IMF, OECD | IMF, OECD |
 
-No definition covers the six countries: `base-maastricht.toml` leaves South Korea out, `base-commune.toml` leaves Germany and
+No definition covers every country: `base-maastricht.toml` leaves South Korea and Brazil out, `base-commune.toml` leaves Germany and
 Italy out. A missing country is named, never estimated.
 
 France in the wider scope: OECD, quarterly public sector debt, end of 2025, 3,713 bn EUR.
@@ -122,6 +142,11 @@ outside estimate ("calcul"). Tolerances have not moved since the first version.
 - **Italy.** The 2031 debt is 5 points below the IMF's. The housing tax credits of 2020 to 2024 are still being paid, which
   raises the debt in 2026 and 2027 without raising the deficit, and the model does not count them. Its answer to the
   European Commission's adverse scenario is close: 12.0 points of GDP in 2036 against 13.5, and 6.8 against 6.9 for Germany.
+- **Brazil.** One point on the central bank's rate adds what the central bank says, about half a point of GDP in a year. The
+  2031 debt is 4 points below the IMF's. The replay ends 2.1 points under the published debt in 2023: net borrowing
+  probably leaves out part of what inflation and the exchange rate add to indexed debt. The creditors' total misses the debt by up to 6.5 points
+  of GDP (2019): one publication values securities at the market and the other at face value, which may not explain it all. The debt is
+  the IMF's, 93 % of GDP in 2025; Brazil's own figure, 78.7 %, leaves out part of the securities its central bank holds.
 - **Pension surpluses.** Japan supports the reading made for South Korea without completing it: since 2016 the surplus of
   social security covers 7 of the 10 points borrowed beyond the deficit there, and 15 of 27 in South Korea.
 
