@@ -23,7 +23,8 @@ class Navigateur:
         self.port, self.appareil, self.biscuit, self.jeton = port, Appareil(secret), None, ""
 
     def demander(self, methode, chemin, champs=None, **entetes):
-        c = http.client.HTTPConnection("127.0.0.1", self.port, timeout=10)
+        # The first visit to /simulateur builds the page: 6 to 9 seconds on a fast machine, more on a busy one.
+        c = http.client.HTTPConnection("127.0.0.1", self.port, timeout=60)
         entetes = {"Host": f"localhost:{self.port}"} | {k.replace("_", "-"): v for k, v in entetes.items()}
         if self.biscuit:
             entetes["Cookie"] = self.biscuit
