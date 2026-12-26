@@ -117,14 +117,19 @@ def ecart(m: Menage, a: Resultat, b: Resultat) -> dict[str, float]:
     }
 
 
-def gagne_ou_perd(m: Menage, a: Resultat, b: Resultat) -> tuple[float, float]:
-    """Shares of such households that gain, then lose. Those who do not claim a benefit are not touched by its change."""
+def cas(m: Menage, a: Resultat, b: Resultat) -> list[tuple[float, float]]:
+    """[(share of such households, EUR a year they gain)]. Those who do not claim a benefit are not touched by its change."""
     e = ecart(m, a, b)
     commun = e["impot"] + e["salaries"]
     demandes = {p: max(recours(m, p, a.prestations[p]), recours(m, p, b.prestations[p])) for p in PRESTATIONS if e[p]}
     part = max(demandes.values(), default=0.0)
-    cas = [(1 - part, commun)] + ([(part, commun + sum(e[p] for p in demandes) / part)] if part else [])
-    return sum(p for p, x in cas if x > SEUIL), sum(p for p, x in cas if x < -SEUIL)
+    return [(1 - part, commun)] + ([(part, commun + sum(e[p] for p in demandes) / part)] if part else [])
+
+
+def gagne_ou_perd(m: Menage, a: Resultat, b: Resultat) -> tuple[float, float]:
+    """Shares of such households that gain, then lose."""
+    vus = cas(m, a, b)
+    return sum(p for p, x in vus if x > SEUIL), sum(p for p, x in vus if x < -SEUIL)
 
 
 def chiffrer(pays: str, *reformes: Path, depuis: tuple[Path, ...] = ()) -> Cout:
