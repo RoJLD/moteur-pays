@@ -95,6 +95,11 @@ debut = 2026-06-01
 valeur = 12.31
 source = "Code du travail, art. L. 3231-2 et suivants"
 lien = "https://www.info.gouv.fr/actualite/le-smic-revalorise-le-1er-juin-2026"
+[[parametres.smic_horaire.versions]]
+debut = 2026-12-01
+valeur = 12.51
+source = "Code du travail, art. L. 3231-2 et suivants ; décret n° 2026-1082 du 25 novembre 2026, cité par la presse"
+lien = "https://presseagence.fr/paris-salaires-le-smic-setablit-a-1251-euros-brut-de-lheure/"
 
 [regles.adultes]
 nom = "Adultes"
