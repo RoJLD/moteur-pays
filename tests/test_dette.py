@@ -98,8 +98,8 @@ def test_the_calibration_matches_its_extracts(pays):
     fmi = {m: p._serie("fmi", MEASURE=m) for m in ("GGXCNL_NGDP", "NGDP_RPCH", "PCPIPCH")}
     attendu = {
         "deficit_vise": {a: -v for a, v in fmi["GGXCNL_NGDP"].items()},
-        "croissance_nominale": {a: 100 * (ocde["GDP"][a] / ocde["GDP"][a - 1] - 1) for a in (2025, 2026, 2027, 2028)}
-        | {2029: fmi["NGDP_RPCH"][2031] + fmi["PCPIPCH"][2031]},
+        "croissance_nominale": {a: 100 * (ocde["GDP"][a] / ocde["GDP"][a - 1] - 1) for a in ocde["GDP"] if a - 1 in ocde["GDP"]}
+        | {max(ocde["GDP"]) + 1: fmi["NGDP_RPCH"][max(fmi["NGDP_RPCH"])] + fmi["PCPIPCH"][max(fmi["PCPIPCH"])]},
         "taux_long": ocde["IRL"],
         "taux_court": ocde["IRS"],
     }
