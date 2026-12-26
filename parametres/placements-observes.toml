@@ -17,3 +17,7 @@ source = "Moyenne 2016 à 2025 de la hausse de la dette moins le déficit, en % 
 [jp.placements]
 2025 = 1.3
 source = "Moyenne 2016 à 2024 de la hausse de la dette moins le déficit, en % du PIB (extraits)"
+
+[br.placements]
+2026 = 1.6
+source = "Moyenne 2016 à 2025 de la hausse de la dette moins le déficit, en % du PIB (extraits)"

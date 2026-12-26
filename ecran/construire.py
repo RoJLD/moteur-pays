@@ -18,7 +18,7 @@ from packs.structure import PAYS as PAYS_STRUCTURE
 from socle.comptes import INSTRUMENTS_QUI_A_QUI, SECTEURS, Comptes
 
 ICI = Path(__file__).parent
-PAYS = ("fr", "de", "it", "us", "jp", "kr")  # display order; each country's colour is set in gabarit.html
+PAYS = ("fr", "de", "it", "us", "jp", "kr", "br")  # display order; each country's colour is set in gabarit.html
 
 
 def _unite(c: Comptes) -> tuple[float, int]:

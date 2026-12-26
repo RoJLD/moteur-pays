@@ -18,14 +18,14 @@ python lancer.py ecran                            # build the screens in sorties
 python lancer.py pays                             # the same calculations for every country, side by side
 python lancer.py plans                            # recovery plans for France, under seven schools of thought
 python lancer.py modeles                          # the same shocks as Mésange and ThreeME
-python lancer.py controles us                     # add a country code to any of the above (fr, de, it, us, jp, kr)
+python lancer.py controles us                     # add a country code to any of the above (fr, de, it, us, jp, kr, br)
 python lancer.py pays parametres/base-commune.toml  # same, with a settings file: one definition of debt for all
 python lancer.py pays parametres/base-maastricht.toml  # the same, in the Maastricht definition
 python lancer.py branches                         # who depends on whom, in 38 branches (France and United States)
 python lancer.py circuit                          # what a measure does once households and firms react (France)
 python lancer.py menages tva=-0.5 prestations:modestes=0.5  # who gains, who loses, among 40 kinds of households (France)
 python lancer.py reforme                          # one file per reform: cost, winners and losers, activity, debt (France)
-python -m packs.us.extraire                       # refresh a country's data (fr, de, it, us, jp, kr)
+python -m packs.us.extraire                       # refresh a country's data (fr, de, it, us, jp, kr, br)
 python -m packs.rafraichir                        # refresh every source, and report what it changes in the results
 python -m packs.fr.budget_etat extraire           # refresh France's State budget; without `extraire`, rebuild from what is frozen
 python -m packs.fr.local extraire                 # the same for the accounts of local authorities

@@ -9,7 +9,7 @@ from modules.dette_publique.rejeu import rejouer
 from modules.dette_publique.scenarios import RACINE, base, charger_pack, lancer, lire_reglages
 from packs.fr import pack
 
-PAYS = ("fr", "de", "it", "us", "jp", "kr")
+PAYS = ("fr", "de", "it", "us", "jp", "kr", "br")
 DEPART, TRAJECTOIRE = base("fr")
 REFERENCE = projeter(DEPART, TRAJECTOIRE)
 
@@ -63,6 +63,8 @@ def test_a_surplus_put_aside_repays_no_debt():
         ("de", {"Somme des soldes financiers"}),
         ("it", {"Dette 2031 au fil de l'eau"}),
         ("kr", {"Écart maximal au ratio publié, une année quelconque", "Dette 2031 au fil de l'eau"}),
+        ("br", {"Dette publique par détenteur", "Écart maximal au ratio publié, une année quelconque", "Ratio de 2023",
+                "Dette 2031 au fil de l'eau"}),
     ],
 )  # fmt: skip
 def test_known_mismatches_are_the_only_ones(pays, echecs):
@@ -90,7 +92,7 @@ def test_a_check_says_whether_it_judges_the_accounts_or_the_model(pays):
     assert ("Aucun écart" == bilan(controles)) == (pays == "fr")
 
 
-@pytest.mark.parametrize("pays", ["de", "it", "us", "kr", "jp"])
+@pytest.mark.parametrize("pays", ["de", "it", "us", "kr", "jp", "br"])
 def test_the_calibration_matches_its_extracts(pays):
     pack_pays = charger_pack(pays)
     p, k = getattr(pack_pays, "OCDE", pack_pays.PACK), pack_pays.toml("calibrage.toml")
@@ -103,6 +105,10 @@ def test_the_calibration_matches_its_extracts(pays):
         "taux_long": ocde["IRL"],
         "taux_court": ocde["IRS"],
     }
+    if pays == "br":  # the OECD forecasts no long rate for Brazil: the current one, then its gap with the short rate
+        assert ocde["IRL"] == {}
+        ecart = k["taux_long"]["2026"] - ocde["IRS"][2026]
+        attendu["taux_long"] = {a: v + ecart for a, v in ocde["IRS"].items()}
     for nom, serie in attendu.items():
         for a, v in k[nom].items():
             if a.isdigit():

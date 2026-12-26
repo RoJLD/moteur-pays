@@ -1,7 +1,7 @@
 # traites
 
 One file per treaty or pledge: who is bound, since when, and to what. `python lancer.py traites` says who keeps it, for the
-engine's six countries only.
+engine's first six countries only, without Brazil.
 
 **A verdict is not a legal finding.** It compares a published series with the limit in the text. Each promise says in `nuance` what
 that leaves out: exceptions, credits bought abroad, a ruling that belongs to someone else.

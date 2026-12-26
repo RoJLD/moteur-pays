@@ -1,0 +1,36 @@
+# Starting point of the projection for Brazil. Ratios are in % of GDP. Values are copied from the extracts named in
+# `source`, and a test compares them; the long rate is read by hand.
+
+[projection]
+premiere_annee = 2026
+derniere_annee = 2035
+
+[deficit_vise]  # turned into a primary balance by the model, then held constant from the last year on
+2026 = 8.1
+2027 = 7.7
+2028 = 6.6
+2029 = 6.6
+2030 = 6.4
+2031 = 6.4
+source = "FMI, Perspectives de l'économie mondiale, octobre 2026 (extrait fmi)"
+
+[croissance_nominale]  # in %; the last year holds from then on
+2026 = 7.2
+2027 = 6.6
+2028 = 6.1
+2029 = 5.5
+source = "2026 à 2028 : OCDE, Perspectives n° 120 (extrait perspectives). Ensuite : croissance en volume et inflation de 2031 selon le FMI (extrait fmi)"
+
+[taux_long]  # on borrowing whose rate is fixed, in %; the last year holds from then on
+2026 = 14.1
+2027 = 12.5
+2028 = 11.4
+source = "2026 : taux à dix ans le 21 décembre 2026, https://investnews.com.br/investimentos/tesouro-direto-taxas-rendimento-hoje-alta-prefixados-ipca-21122026/. Ensuite : le taux court de l'OCDE plus l'écart de 2026, 1,5 point"
+limite = "L'OCDE ne prévoit pas de taux long pour le Brésil. Garder l'écart de 2026 est notre hypothèse"
+
+[taux_court]  # on borrowing whose rate follows the central bank's, in %; the last year holds from then on
+2025 = 13.2
+2026 = 12.6
+2027 = 11.1
+2028 = 9.9
+source = "OCDE, Perspectives n° 120, taux à trois mois (extrait perspectives)"

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dette publique de six pays</title>
-<meta name="claude:search" content="Simulateur de la dette publique de la France, de l'Allemagne, de l'Italie, des États-Unis, du Japon et de la Corée du Sud jusqu'en 2035. On choisit le pays, la façon de compter la dette, les taux, la croissance et l'effort budgétaire, et la courbe se recalcule. La page compare les six pays et montre les contrôles du modèle.">
+<title>Dette publique de sept pays</title>
+<meta name="claude:search" content="Simulateur de la dette publique de la France, de l'Allemagne, de l'Italie, des États-Unis, du Japon, de la Corée du Sud et du Brésil jusqu'en 2035. On choisit le pays, la façon de compter la dette, les taux, la croissance et l'effort budgétaire, et la courbe se recalcule. La page compare les six pays et montre les contrôles du modèle.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#eef2f2);--mute:light-dark(#565d63,#a3afb1);--rule:light-dark(#d5d9da,#2c383b);--teal:light-dark(#0b5d63,#4fb3b9);--teal2:light-dark(#0b5d63,#0a474c);--wash:light-dark(#e9f1f1,#142225);--neg:light-dark(#b3541e,#e08a52);--heat:light-dark(#0b5d63,#4fb3b9);--btn:light-dark(#fff,#0d1416);--fr:light-dark(#257de0,#338ced);--us:light-dark(#f47230,#e76624);--jp:light-dark(#00b894,#00a888);--kr:light-dark(#f2a600,#d28e05);--de:light-dark(#ee7fac,#e24d8b);--it:light-dark(#008a17,#0aac23)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#eef2f2);--mute:light-dark(#565d63,#a3afb1);--rule:light-dark(#d5d9da,#2c383b);--teal:light-dark(#0b5d63,#4fb3b9);--teal2:light-dark(#0b5d63,#0a474c);--wash:light-dark(#e9f1f1,#142225);--neg:light-dark(#b3541e,#e08a52);--heat:light-dark(#0b5d63,#4fb3b9);--btn:light-dark(#fff,#0d1416);--fr:light-dark(#257de0,#338ced);--us:light-dark(#f47230,#e76624);--jp:light-dark(#00b894,#00a888);--kr:light-dark(#f2a600,#d28e05);--br:light-dark(#8a5a2b,#b98350);--de:light-dark(#ee7fac,#e24d8b);--it:light-dark(#008a17,#0aac23)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -65,7 +65,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--teal);curso
 <section><h2 id="t-detenteurs"></h2>
 <div class="annee"><label for="annee">Fin d'année</label><output id="o-annee"></output><input type="range" id="annee" min="2010" max="2025" step="1" value="2025"></div>
 <div class="duo"><div id="detenteurs"></div><div><h3>Qui doit cette dette</h3><div id="sous"></div></div></div></section>
-<section class="wash"><h2>Qui prête à qui</h2>
+<section class="wash" id="s-qui"><h2>Qui prête à qui</h2>
 <div id="qui"><p><span>Chaque ligne détient des créances sur chaque colonne, en <span class="u" style="display:inline"></span>, pour la même année que ci-dessus. Les dépôts, l'assurance-vie et les actions non cotées n'y figurent pas, car leur contrepartie n'est pas publiée.</span></p>
 <div class="boutons" id="instruments" role="group" aria-label="Instrument"></div>
 <p class="mute"><small id="n-qui"></small></p>
@@ -73,7 +73,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--teal);curso
 <p class="mute" style="margin-top:12px"><small>Valeur de marché. Les crédits venus de l'étranger, par emprunteur, sont déduits du total publié. Une même case peut réunir des prêts entre entreprises d'un même groupe.</small></p></div>
 <p id="sans-qui"><span>Le détail de qui prête à qui n'est pas publié par l'OCDE pour ce pays. Voici seulement ce que chaque secteur possède et doit au total.</span></p>
 <h3 style="margin-top:28px">Tout ce que chacun possède et doit</h3><div class="scroll"><table id="patrimoine" style="--bg:var(--wash)"></table></div></section>
-<section><h2>Qui épargne, qui emprunte</h2>
+<section id="s-petits"><h2>Qui épargne, qui emprunte</h2>
 <p><span id="n-petits"></span></p>
 <div class="petits" id="petits"></div>
 <h3 style="margin-top:32px" id="t-flux"></h3><div class="scroll"><table id="flux"></table></div>
@@ -172,13 +172,14 @@ function annee(){
   if(d){
     const tot=Object.values(d).reduce((x,y)=>x+y);
     $('t-detenteurs').textContent=`En ${a}, l'étranger détient ${n(100*d.non_residents/tot)} % de la dette publique`;
-    $('detenteurs').innerHTML=Object.entries(d).map(([k,v])=>`<div class="barre"><span>${NOMS[k]}</span><span><i style="width:${100*v/tot}%"></i></span><span>${n(100*v/tot)} %, ${montant(v)}</span></div>`).join('')+`<small>Valeur nominale : ${montant(tot)}. Dette comptée : ${D.definitions[definition]}.</small>`;
+    $('detenteurs').innerHTML=Object.entries(d).map(([k,v])=>`<div class="barre"><span>${NOMS[k]}</span><span><i style="width:${100*v/tot}%"></i></span><span>${n(100*v/tot)} %, ${montant(v)}</span></div>`).join('')+`<small>${Object.keys(P.stocks).length?'Valeur nominale':'Montant'} : ${montant(tot)}. Dette comptée : ${D.definitions[definition]}.</small>`;
   }else{
     const A=Object.keys(V.detenteurs);
     $('t-detenteurs').textContent='Qui détient la dette publique';
     $('detenteurs').innerHTML=`<p>${A.length?`Le détail par détenteur est publié de ${A[0]} à ${A.at(-1)}.`:"Le détail par détenteur n'est publié que pour l'autre façon de compter la dette."}</p>`;
   }
   $('sous').innerHTML=connus.length?'<table>'+s.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v===null?'non publié':montant(v)}</td></tr>`).join('')+'</table>'+(connus.length===s.length?`<small>La somme, ${montant(connus.reduce((x,y)=>x+y[1],0))}, dépasse la dette totale de ce que les administrations se doivent entre elles.</small>`:''):"<p>Le détail par administration n'est pas publié pour ce choix.</p>";
+  if(!Object.keys(P.stocks).length)return;
   matrice();
   const I={F2:'Monnaie et dépôts',F3:'Titres de dette',F4:'Crédits',F5:'Actions et fonds',F6:'Assurance et retraite'},B=P.stocks[a],z=P.echelle>1e3?1:0;
   const cote=(c,t)=>`<tr><th colspan="7" scope="colgroup" style="padding-top:18px">${t}</th></tr>`+S.map(s=>`<tr><td>${D.secteurs[s]}</td>${Object.keys(I).map(i=>`<td>${n(B[s][i][c],z)}</td>`).join('')}<td><b>${n(B[s].F[c],z)}</b></td></tr>`).join('');
@@ -190,7 +191,7 @@ function annee(){
 function matrice(){
   $('qui').hidden=!P.qui[$('annee').value];$('sans-qui').hidden=!$('qui').hidden;if($('qui').hidden)return;
   const a=$('annee').value,q=P.qui[a],ks=instrument==='tous'?Object.keys(q):[instrument].filter(i=>q[i]),manque=Object.keys(D.instruments).filter(i=>!q[i]);
-  $('n-qui').textContent=(manque.length?`En ${a}, le détail n'est pas publié pour : ${manque.map(i=>D.instruments[i].toLowerCase()).join(', ')}.`:'')+(ks.some(i=>S.some(d=>S.some(e=>q[i][d][e]===null)))?' Une case « non publié » n'est pas donnée par la source.':'');
+  $('n-qui').textContent=(manque.length?`En ${a}, le détail n'est pas publié pour : ${manque.map(i=>D.instruments[i].toLowerCase()).join(', ')}.`:'')+(ks.some(i=>S.some(d=>S.some(e=>q[i][d][e]===null)))?" Une case « non publié » n'est pas donnée par la source.":'');
   if(!ks.length){$('matrice').innerHTML='';return}
 
   const v=(d,e)=>d==='RDM'&&e==='RDM'?null:ks.reduce((t,i)=>t+(q[i][d][e]||0),0),max=Math.max(...S.flatMap(d=>S.map(e=>v(d,e)||0)));
@@ -230,11 +231,13 @@ function choisirDefinition(d){
 function choisirPays(c){
   code=c;P=D.pays[c];L=P.trajectoire;FIN=L.annees.at(-1);
   origine=+(100*(L.placements.at(-1)||0)).toFixed(1);$('placements').value=origine;
-  const A=Object.keys(P.stocks),flux=Object.keys(P.flux).at(-1),det=Object.keys(Object.values(P.definitions).find(x=>Object.keys(x.detenteurs).length)?.detenteurs||{}).at(-1);
+  // A country read from the IMF has no accounts of households, companies and banks: those sections would be empty.
+  const secteurs=Object.keys(P.stocks).length>0;$('s-qui').hidden=$('s-petits').hidden=!secteurs;
+  const A=Object.keys(secteurs?P.stocks:P.pib),flux=Object.keys(P.flux).at(-1)||A.at(-1),det=Object.keys(Object.values(P.definitions).find(x=>Object.keys(x.detenteurs).length)?.detenteurs||{}).at(-1);
   $('annee').min=A[0];$('annee').max=A.at(-1);$('annee').value=Math.min(flux,det||flux);
   const defs=Object.keys(P.definitions);
   boutons('definition',Object.fromEntries(defs.map(d=>[d,{maastricht:'Au sens de Maastricht',large:'Au sens large'}[d]])),defs[0],choisirDefinition);
-  petits();choisirDefinition(defs[0]);
+  if(secteurs)petits();choisirDefinition(defs[0]);
 }
 $('multiplicateur').innerHTML=M.map((m,i)=>`<option value="${i}" ${i===1?'selected':''}>${esc(m.nom)} : ${n(m.valeur,1)} point</option>`).join('');
 boutons('scenarios',D.scenarios.map(s=>s.nom),0,k=>{chocs.forEach(c=>$(c).value=100*D.scenarios[k].reglages[c]);$('placements').value=origine;dette()});

@@ -1,0 +1,11 @@
+# Read on publishers' pages because no extract has it. Remove a line of [interets] once the IMF's statistics have the year.
+
+[interets]  # bn BRL, what the government pays before what its own loans and deposits earn
+2024 = 972.0
+2025 = 1261.0
+source = "2024 : Trésor brésilien, bulletin des administrations publiques (971 991 M R$) : https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/51902_1633412/Boletim_EFGG_2024_IV.pdf. 2025 : calculé, 8,25 % du PIB en 2024 plus la hausse de 1,65 point annoncée par le Trésor : https://www.gov.br/tesouronacional/pt-br/noticias/necessidade-liquida-de-financiamento-do-governo-geral-alcanca-7-4-do-pib-em-2025"
+
+[maturites]  # end of 2025, in % of the federal debt, taken for the whole public debt
+courte = 48.3  # its rate follows the central bank's day by day, so a rise costs at once, whatever the date it falls due
+refinancee = 17.5  # of the federal debt falls due within a year; taken for the part whose rate is fixed
+source = "Trésor brésilien. Part à taux variable : https://agenciagov.ebc.com.br/noticias/202601/divida-publica-encerra-2025-em-r-8-635-trilhoes-dentro-dos-limites-projetados-aponta-tesouro. Échéances : rapport mensuel de la dette, repris par https://dailyjournal.news/divida-publica/vencimentos"

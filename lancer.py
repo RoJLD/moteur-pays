@@ -21,7 +21,7 @@ python lancer.py plans choc-de-taux          # the same in another world of hypo
 python lancer.py modeles                     # the same shocks as the official models
 python lancer.py atlas
 
-The screen holds every country and every settings file. Add a country code (fr, de, it, us, jp, kr) to run a scenario or the checks on that country: python lancer.py controles us
+The screen holds every country and every settings file. Add a country code (fr, de, it, us, jp, kr, br) to run a scenario or the checks on that country: python lancer.py controles us
 Add a settings file to change how debt is defined or a country's assumptions:
 python lancer.py pays parametres/base-maastricht.toml
 """
