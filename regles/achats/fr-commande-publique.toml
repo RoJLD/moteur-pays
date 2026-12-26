@@ -1,0 +1,78 @@
+# Read in December 2026 on entreprendre.service-public.gouv.fr (sheets F23371, F32073, F32213), code-commande-publique.com and in
+# press articles on the decrees; not in the code itself. Not covered: network operators, defence, social services, innovation,
+# heat pumps (140 000 until the end of 2026), the special rules of overseas territories.
+nom = "Marchés publics"
+source = "France, code de la commande publique, articles R. 2122-8, R. 2123-1, R. 2124-1, R. 2131-12, R. 2182-1, R. 2192-10 et R. 2194-8 ; décret n° 2025-1386 du 29 décembre 2025 ; loi n° 2026-403 du 26 mai 2026 pour le seuil des travaux en 2027"
+depuis = 2026-01-01
+publication = 40000
+avance = 50000
+avance_mois = 2
+paliers = [
+    { depuis = 0, procedure = "libre", categories = ["travaux", "fournitures", "services"] },
+    { depuis = 100000, procedure = "adaptee_publiee", categories = ["travaux"], fin = 2027-01-01 },
+    { depuis = 140000, procedure = "adaptee_publiee", categories = ["travaux"], debut = 2027-01-01 },
+    { depuis = 5404000, procedure = "formalisee", categories = ["travaux"] },
+    { depuis = 40000, procedure = "adaptee", categories = ["fournitures", "services"], fin = 2026-04-01 },
+    { depuis = 60000, procedure = "adaptee", categories = ["fournitures", "services"], debut = 2026-04-01 },
+    { depuis = 90000, procedure = "adaptee_publiee", categories = ["fournitures", "services"] },
+    { depuis = 140000, procedure = "formalisee", categories = ["fournitures", "services"], acheteurs = ["etat"] },
+    { depuis = 216000, procedure = "formalisee", categories = ["fournitures", "services"], acheteurs = ["collectivite"] },
+]
+
+[acheteurs]
+etat = "État et ses établissements"
+collectivite = "Collectivité et ses établissements"
+
+[categories]
+travaux = "Travaux"
+fournitures = "Fournitures"
+services = "Services"
+
+[procedures.libre]
+nom = "Achat sans publicité ni mise en concurrence"  # with good use of public money, and not always the same supplier
+concurrence = false
+
+[procedures.adaptee]
+nom = "Procédure adaptée, publicité au choix"
+
+[procedures.adaptee_publiee]
+nom = "Procédure adaptée, avis publié"
+publicite = ["BOAMP ou journal d'annonces légales"]
+
+[procedures.formalisee]
+nom = "Appel d'offres ouvert"
+publicite = ["BOAMP", "JOUE"]
+reception = { jours = 30 }  # when offers are sent electronically
+attente = { jours = 11 }  # letters sent electronically
+
+[petits_lots]
+part = "1/5"
+plafonds = { fournitures = 80000, services = 80000, travaux = 1000000 }  # the last one from memory, not found on these pages
+
+[dispenses]  # articles R. 2122-1 to R. 2122-3, the most common ones
+urgence = "Urgence impérieuse, que l'acheteur ne pouvait pas prévoir"
+infructueux = "Aucune offre recevable après une mise en concurrence"
+unique = "Une seule entreprise peut répondre, pour une raison technique, artistique ou de droits exclusifs"
+
+[modifications.faible]
+nom = "Modification de faible montant"
+parts = { travaux = "15/100", fournitures = "10/100", services = "10/100" }
+strict = true
+sous = "formalisee"
+
+[modifications.supplement]
+nom = "Travaux, fournitures ou services devenus nécessaires"
+parts = { travaux = "1/2", fournitures = "1/2", services = "1/2" }
+cumul = false
+
+[modifications.imprevu]
+nom = "Circonstances imprévues"
+parts = { travaux = "1/2", fournitures = "1/2", services = "1/2" }
+cumul = false
+
+[paiement]
+delai = { jours = 30 }  # 50 for hospitals
+forfait = 40
+marge = "8/100"
+references = [{ depuis = 2026-07-01, taux = "24/1000" }]  # European Central Bank rate on the first day of the half-year
+fin = 2027-01-01  # add the rate of the next half-year here

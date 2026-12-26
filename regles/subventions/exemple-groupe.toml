@@ -1,0 +1,6 @@
+nom = "Aides d'un groupe à des projets"
+source = "Exemple, à adapter aux règles du groupe"
+versement = { mois = 1 }
+convention = 5000
+compte_rendu = { mois = 3 }
+part_max = "4/5"

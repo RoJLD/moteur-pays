@@ -1,0 +1,26 @@
+nom = "Achats d'une association"
+source = "Exemple, à adapter à la décision du bureau"
+depuis = 2020-01-01
+paliers = [
+    { depuis = 0, procedure = "libre", categories = ["achat"] },
+    { depuis = 1000, procedure = "devis", categories = ["achat"] },
+]
+paiement = { delai = { jours = 30 } }
+
+[categories]
+achat = "Achat"
+
+[procedures.libre]
+nom = "Achat direct"
+concurrence = false
+
+[procedures.devis]
+nom = "Trois devis"
+offres = 3
+
+[dispenses]
+unique = "Un seul fournisseur possible"
+
+[modifications.complement]
+nom = "Complément"
+parts = { achat = "1/5" }
