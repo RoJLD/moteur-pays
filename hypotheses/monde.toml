@@ -1,0 +1,34 @@
+# How strongly one country reaches the others. A scenario file can replace a value under `[hypotheses]`, for every country.
+
+[elasticite_importations]
+nom = "Hausse des importations, en %, quand la demande monte de 1 %"
+source = "Bussière, Callegari, Ghironi, Sestieri et Yamano, American Economic Journal: Macroeconomics, 2013, tableau 4 : somme des effets sur deux trimestres, 1985 à 2011"
+url = "https://faculty.washington.edu/ghiro/BussiereCallegariGhiroSestieriYamanoAEJMacro13.pdf"
+note = "Estimée sur des trimestres et appliquée ici à des années. La Corée du Sud n'est pas dans le tableau et prend la valeur du G7."
+
+[elasticite_importations.valeur]  # to demand weighted by what each kind of spending imports, the study's own measure
+defaut = 1.65
+fr = 1.89
+de = 1.40
+it = 1.92
+us = 1.74
+jp = 1.43
+
+[elasticite_importations.bas]  # the long run: imports grow like income (ECB, Occasional Paper 178, 2016, section 1.4)
+defaut = 1.0
+
+[elasticite_importations.haut]  # the same table's elasticity to GDP, which the study finds too high outside booms in investment and exports
+defaut = 2.07
+fr = 2.82
+de = 1.61
+it = 2.87
+us = 2.77
+jp = 1.59
+
+[reaction_taux_activite]
+nom = "Hausse du taux commun, en points, quand l'activité de l'union monte de 1 %"
+valeur = 0.5
+bas = 0.0
+haut = 1.0
+source = "Taylor, Discretion versus Policy Rules in Practice, 1993 : coefficient de 0,5 sur l'écart de production. La réaction à l'inflation manque, faute de prix dans cette couche ; fourchette choisie"
+url = "https://web.stanford.edu/~johntayl/PolRulLinkpapers/The_Taylor_Rule_Is_It_a_Useful_Guide_to_Understanding_Monetary_Policy_Hetzel-Spring-2000.pdf"

@@ -1,0 +1,202 @@
+# Basic pension of a private-sector employee, gross, for a pension that starts since 1 September 2026. Read on 26 December 2026.
+# Not covered: long careers, disability, hardship, other schemes, the choice of the best years (the average wage is given).
+
+[donnees.salaire_annuel_moyen]
+nom = "Salaire annuel moyen des meilleures années, lu sur le relevé"
+entite = "individu"
+
+[donnees.trimestres_regime]
+nom = "Trimestres au régime général"
+entite = "individu"
+
+[donnees.trimestres_tous]
+nom = "Trimestres dans tous les régimes"
+entite = "individu"
+
+[donnees.trimestres_cotises]
+nom = "Trimestres cotisés, tous régimes"
+entite = "individu"
+defaut = 0
+
+[donnees.naissance_mois]
+nom = "Mois de naissance, écrit AAAAMM"
+entite = "individu"
+
+[donnees.age_en_mois]
+nom = "Âge au départ, en mois"
+entite = "individu"
+
+[donnees.autres_pensions]
+nom = "Autres retraites brutes du mois, complémentaire comprise"
+entite = "individu"
+defaut = 0
+
+[parametres.retraite_taux]
+nom = "Taux plein"
+unite = "part"
+[[parametres.retraite_taux.versions]]
+debut = 2026-01-01
+valeur = 0.5
+source = "CSS, art. R. 351-27"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F21552"
+
+[parametres.retraite_decote]
+nom = "Baisse du taux par trimestre manquant"
+unite = "part"
+[[parametres.retraite_decote.versions]]
+debut = 2026-01-01
+valeur = 0.00625
+source = "CSS, art. R. 351-27"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F21552"
+
+[parametres.retraite_decote_max]
+nom = "Trimestres manquants comptés au plus"
+unite = "trimestres"
+[[parametres.retraite_decote_max.versions]]
+debut = 2026-01-01
+valeur = 20
+source = "CSS, art. R. 351-27"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F21552"
+
+[parametres.retraite_surcote]
+nom = "Hausse par trimestre travaillé après l'âge légal et la durée requise"
+unite = "part"
+[[parametres.retraite_surcote.versions]]
+debut = 2026-01-01
+valeur = 0.0125
+source = "CSS, art. L. 351-1-2 et D. 351-1-4"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F21552"
+
+[parametres.mico_simple]
+nom = "Minimum contributif"
+unite = "€ par mois"
+[[parametres.mico_simple.versions]]
+debut = 2026-01-01
+valeur = 756.29
+source = "CSS, art. L. 351-10"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F21552"
+
+[parametres.mico_majore]
+nom = "Minimum contributif majoré"
+unite = "€ par mois"
+[[parametres.mico_majore.versions]]
+debut = 2026-01-01
+valeur = 903.94
+source = "CSS, art. L. 351-10"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F21552"
+
+[parametres.mico_trimestres]
+nom = "Trimestres cotisés pour la majoration du minimum"
+unite = "trimestres"
+[[parametres.mico_trimestres.versions]]
+debut = 2026-01-01
+valeur = 120
+source = "CSS, art. L. 351-10"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F21552"
+
+[parametres.mico_plafond]
+nom = "Total des retraites que le minimum ne peut pas faire dépasser"
+unite = "€ par mois"
+[[parametres.mico_plafond.versions]]
+debut = 2026-01-01
+valeur = 1468
+source = "CSS, art. L. 173-2"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F21552"
+
+[regles.age_legal]
+nom = "Âge légal, en mois"
+entite = "individu"
+[[regles.age_legal.versions]]
+debut = 2026-09-01
+formule = "744 if naissance_mois < 196109 else (747 if naissance_mois < 196201 else (750 if naissance_mois < 196301 else (753 if naissance_mois < 196504 else (756 if naissance_mois < 196601 else (759 if naissance_mois < 196701 else (762 if naissance_mois < 196801 else (765 if naissance_mois < 196901 else (768))))))))"
+source = "CSS, art. L. 161-17-2 et L. 161-17-3 ; loi n° 2025-1403 du 30 décembre 2025, art. 105"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F21552"
+
+[regles.trimestres_requis]
+nom = "Trimestres requis"
+entite = "individu"
+[[regles.trimestres_requis.versions]]
+debut = 2026-09-01
+formule = "166 if naissance_mois < 195801 else (167 if naissance_mois < 196101 else (168 if naissance_mois < 196109 else (169 if naissance_mois < 196301 else (170 if naissance_mois < 196504 else (171 if naissance_mois < 196601 else (172))))))"
+source = "CSS, art. L. 161-17-2 et L. 161-17-3 ; loi n° 2025-1403 du 30 décembre 2025, art. 105"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F21552"
+
+[regles.trimestres_manquants]
+nom = "Trimestres manquants, jusqu'à la durée requise ou jusqu'à 67 ans"
+entite = "individu"
+[[regles.trimestres_manquants.versions]]
+debut = 2026-09-01
+formule = "max(0, min(retraite_decote_max, trimestres_requis - trimestres_tous, 0 - tronque(0 - (804 - age_en_mois) / 3)))"
+source = "CSS, art. R. 351-27"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F21552"
+
+[regles.taux_retraite]
+nom = "Taux de la retraite"
+entite = "individu"
+[[regles.taux_retraite.versions]]
+debut = 2026-09-01
+formule = "retraite_taux - retraite_decote * trimestres_manquants"
+source = "CSS, art. R. 351-27"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F21552"
+
+[regles.trimestres_surcote]
+nom = "Trimestres de surcote"
+entite = "individu"
+[[regles.trimestres_surcote.versions]]
+debut = 2026-09-01
+formule = "max(0, min(trimestres_tous - trimestres_requis, tronque((age_en_mois - age_legal) / 3)))"
+source = "CSS, art. L. 351-1-2"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F21552"
+
+[regles.duree_retenue]
+nom = "Part de la durée requise passée au régime général"
+entite = "individu"
+[[regles.duree_retenue.versions]]
+debut = 2026-09-01
+formule = "min(1, trimestres_regime / trimestres_requis)"
+source = "CSS, art. L. 351-1"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F21552"
+
+[regles.retraite_calculee]
+nom = "Retraite du mois avant minimum et surcote"
+entite = "individu"
+[[regles.retraite_calculee.versions]]
+debut = 2026-09-01
+formule = "min(salaire_annuel_moyen * taux_retraite * duree_retenue / 12, plafond / 2)"
+source = "CSS, art. L. 351-1"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F21552"
+
+[regles.minimum_contributif]
+nom = "Minimum contributif de la personne"
+entite = "individu"
+[[regles.minimum_contributif.versions]]
+debut = 2026-09-01
+formule = "mico_simple * duree_retenue + ((mico_majore - mico_simple) * min(1, trimestres_cotises / trimestres_requis) * min(1, trimestres_regime / max(1, trimestres_tous)) if trimestres_cotises >= mico_trimestres else 0) if trimestres_manquants == 0 else 0"
+source = "CSS, art. L. 351-10"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F21552"
+
+[regles.retraite_de_base]
+nom = "Retraite de base brute du mois"
+entite = "individu"
+[[regles.retraite_de_base.versions]]
+debut = 2026-09-01
+formule = "arrondi(max(retraite_calculee, min(minimum_contributif, mico_plafond - autres_pensions)) + retraite_calculee * retraite_surcote * trimestres_surcote, 0.01)"
+source = "CSS, art. L. 351-1, L. 351-1-2 et L. 351-10"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F21552"
+
+[regles.retraite_age]
+nom = "Avoir l'âge légal de départ"
+entite = "individu"
+[[regles.retraite_age.versions]]
+debut = 2026-09-01
+formule = "age_en_mois >= age_legal"
+source = "CSS, art. L. 161-17-2 et L. 161-17-3 ; loi n° 2025-1403 du 30 décembre 2025, art. 105"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F21552"
+
+[regles.trimestres_coherents]
+nom = "les trimestres de tous les régimes comprennent ceux du régime général"
+entite = "individu"
+[[regles.trimestres_coherents.versions]]
+debut = 2026-09-01
+formule = "trimestres_tous >= trimestres_regime"
+source = "Définition"

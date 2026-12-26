@@ -15,10 +15,12 @@ from datetime import date
 from app.avis import ActionsAvis, EtatAvis
 from app.chiffrage import Fiche, changements, chiffrer
 from app.courrier import ActionsCourrier
+from app.demandes import ActionsDemandes, EtatDemandes
 from app.documents import ActionsDocuments, EtatDocuments
 from app.donnees import ActionsDonnees
 from app.magasin import Magasin
 from app.participation import ActionsParticipation, EtatParticipation
+from app.registres import ActionsRegistres, EtatRegistres
 from modules.deliberation.actes import PUBLICATION, Acte, Registre, ReglesActes, lire_regles_actes
 from modules.deliberation.assemblees import Assemblee, Convocation, Point, Seance, lire_assemblee
 from modules.deliberation.fabrique import Concordance, coder, confronter
@@ -36,6 +38,7 @@ from modules.dette_publique.scenarios import RACINE
 from modules.documents.conservation import lire_conservation
 from modules.droits.mandats import ORGANISER, Delegation, Mandat, Mandats, ReglesDroits, Representation, lire_droits
 from modules.participation.regles import lire_participation
+from modules.registres.regles import lire_regles_registres
 from modules.reglement import Irregularite
 from modules.vie_privee.regles import ReglesViePrivee, lire_vie_privee
 
@@ -50,6 +53,7 @@ LECTEURS = {
     "participation": lire_participation,
     "conservation": lire_conservation,
     "vie_privee": lire_vie_privee,
+    "registres": lire_regles_registres,
 }
 DOSSIERS = {
     "droits": "droits",
@@ -59,6 +63,7 @@ DOSSIERS = {
     "participation": "participation",
     "conservation": "conservation",
     "vie_privee": "vie_privee",
+    "registres": "registres",
 }
 
 
@@ -151,7 +156,7 @@ class Vive:
         return next((c for c in self.points if c not in self.resultats and c not in self.tombes), None)
 
 
-class Etat(EtatAvis, EtatDocuments, EtatParticipation):
+class Etat(EtatAvis, EtatDemandes, EtatRegistres, EtatDocuments, EtatParticipation):
     """Everything the events say, up to the last one read."""
 
     def __init__(self):
@@ -183,7 +188,7 @@ class Etat(EtatAvis, EtatDocuments, EtatParticipation):
         self.nom, self.institution, self.organe = c["nom"], c["institution"], c["organe"]
         self.assemblee, self.vote, self.actes, self.droits = (lues[g] for g in ("assemblee", "vote", "actes", "droits"))
         self.participation, self.conservation = lues.get("participation"), lues.get("conservation")
-        self.vie_privee = lues.get("vie_privee")
+        self.vie_privee, self.regles_registres = lues.get("vie_privee"), lues.get("registres")
         self.mandats, self.registre = Mandats(self.droits), Registre(self.actes, self.institution)
 
     def _mandat_donne(self, c, auteur, jour) -> None:
@@ -371,7 +376,9 @@ def _chiffrage_final(p: Proposition) -> dict | None:
     return p.chiffrage if not amendes else amendes[0] if len(amendes) == 1 else None
 
 
-class Groupe(ActionsAvis, ActionsCourrier, ActionsDocuments, ActionsDonnees, ActionsParticipation):
+class Groupe(
+    ActionsAvis, ActionsCourrier, ActionsDemandes, ActionsRegistres, ActionsDocuments, ActionsDonnees, ActionsParticipation
+):
     """The actions open to people. Each one is tried on the state before it is written."""
 
     def __init__(self, magasin: Magasin):
@@ -408,6 +415,10 @@ class Groupe(ActionsAvis, ActionsCourrier, ActionsDocuments, ActionsDonnees, Act
                 # What was refused may have half changed the state: read it again from what was kept.
                 self._etat = Etat()
                 raise
+
+    def controler(self) -> list[str]:
+        """What shows that something was altered outside the app: the chain, then what is kept apart from it."""
+        return self.m.verifier() or [*self.controler_registres(), *self.controler_demandes()]
 
     def _exiger(self, personne: str, droit: str) -> None:
         self.etat.mandats.exiger(personne, droit, self.m.aujourdhui())
@@ -539,6 +550,7 @@ class Groupe(ActionsAvis, ActionsCourrier, ActionsDocuments, ActionsDonnees, Act
         if not meme_en_seance and any(v.ouverte and compte in v.s.presents for v in self.etat.seances.values()):
             raise Irregularite("Quittez d'abord la séance en cours")
         with self.m.ecriture():
+            self.retirer_ses_demandes(compte)
             jour = self.m.aujourdhui()
             codes = [x.code for x in self.etat.mandats.de(compte) if x.fin is None or x.fin > jour]
             if codes:

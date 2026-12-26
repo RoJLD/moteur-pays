@@ -1,0 +1,17 @@
+nom = "RSA"
+source = "France, code de l'action sociale et des familles : versé par la Caf pour le compte du département, le 5 du mois suivant, revu tous les trois mois ; trop-perçu : article L. 262-46, et barème de l'article D. 553-1 du code de la sécurité sociale. Lu en partie dans des sources secondaires"
+demarche = "fr-rsa"
+payeur = "departements"  # the State pays in some of them
+debut = "mois de la demande"
+jour = 5
+declaration = 3
+avant_retenue = { jours = 20 }
+prescription = { mois = 24 }
+
+[retenue]
+regles = ["packs/fr/regles/commun.toml", "packs/fr/regles/cotisations.toml", "packs/fr/regles/impot.toml", "packs/fr/regles/prestations.toml", "packs/fr/regles/recouvrement.toml"]
+lu_le = 2026-12-26
+resultat = "retenue_indu"
+donnees = { couple = "couple", en_concubinage = "couple", aide_ou_sans_loyer = "logement", autres_revenus = "autres_revenus" }
+membres = "personnes"
+donnees_membres = { age = "naissance", enfant = "enfant", salaire_brut = "salaire", pension = "retraite" }

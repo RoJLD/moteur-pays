@@ -39,6 +39,7 @@ python -m app essai                               # the debate and voting app, w
 python -m app                                     # the same app for your own group, kept in donnees/groupe.db
 python lancer.py cas-types                        # French taxes and benefits applied to typical households, before and after a reform
 python lancer.py droit                            # what a request for a benefit entitles to, and why (France)
+python -m modules.versements.exemple              # an invented parent is paid each month, then gives back an overpayment
 python -m modules.registres.exemple               # an invented association's registers: a move, a correction, an erasure
 python lancer.py cout                             # what new rules cost, checked against official costings
 python lancer.py pauvrete                         # who is poor, and what new rules do to poverty and inequality
@@ -48,6 +49,7 @@ python lancer.py organisations                    # who belongs, pays and decide
 python lancer.py traites                          # who promised what in seven texts, and who keeps it
 python lancer.py faillites                        # which shock makes firms fail, and how far it travels (France)
 python lancer.py comptes                          # the budget and the books of a small institution: two invented examples
+python lancer.py monde                            # countries linked by trade; add `controles` for its five checks
 python lancer.py equilibre carbone=100            # which branches grow or shrink once prices have moved
 python lancer.py territoires carbone=100 rendu    # which French departments win or lose, in money and jobs
 python lancer.py prospective                      # France in 2070 under several climates, populations and productivities
@@ -74,7 +76,7 @@ easy to change; no generator is built.
 | `traites/` | treaties and pledges: who is bound, since when, and to what |
 | `scenarios/` | one parameter file per trial |
 | `ecran/` | the prototype's screens |
-| `app/` | the app where a group proposes, consults, debates, votes, publishes and keeps its documents; how it protects its members is in its README |
+| `app/` | the app where a group proposes, consults, debates, votes, publishes, answers requests and keeps its documents and registers; how it protects its members is in its README |
 
 ## What is settled
 

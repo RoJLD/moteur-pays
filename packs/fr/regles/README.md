@@ -22,7 +22,17 @@ results.
 3 EUR for the prime d'activité, where OpenFisca counts family benefits before the CRDS. OpenFisca is never installed with this
 repository: only its answers are kept, in `tests/openfisca/`.
 
-Not covered: housing benefit, disability benefit, child support benefit, surtax on high incomes, tax credits, capital income,
+`logement.toml`, `chomage.toml`, `retraite.toml` and `recouvrement.toml` serve the requests of `regles/demarches/`; the typical
+households do not use them yet. Housing aid is checked against the ministry's worked example and its 48 income limits of 2024,
+unemployment benefit against Unédic's thresholds, the pension against four examples of service-public.fr. Limits:
+
+- The housing amounts of October 2026 and the scale of deductions come from unofficial sites. Those from October 2024 to
+  September 2025 are missing, and a request about those months is refused. Social housing rent cuts, students' set incomes,
+  savings above 30,000 EUR and overseas scales are left out.
+- Unemployment: no waiting days, no artists, cross-border workers or overseas. A resignation is always refused.
+- Pension: rules from September 2026 only. No long careers, disability, children's bonus or supplementary pension.
+
+Not covered: disability benefit, child support benefit, surtax on high incomes, tax credits, capital income,
 managers' and civil servants' contributions, employers' local transport and training taxes. Benefits that look back over past
 months or years take this month's income as unchanged. The rate for work accidents varies by employer: 2.08 % is a placeholder.
 RSA is given whatever the age, although it starts at 25 for most people.

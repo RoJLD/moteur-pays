@@ -8,9 +8,11 @@ from decimal import Decimal
 from app.groupe import ADOPTEE, DEBAT, INSCRITE, Depot, Groupe, Proposition, Vive, choix_de_regles
 from app.html import ANONYME, e, jour, md, nombre, nommer, paragraphes, pluriel
 from app.pages_boite import PagesBoite
+from app.pages_demandes import PagesDemandes
 from app.pages_documents import PagesDocuments
 from app.pages_donnees import PagesDonnees
 from app.pages_participation import PagesParticipation
+from app.pages_registres import PagesRegistres
 from modules.deliberation.assemblees import rediger
 from modules.deliberation.fabrique import PARAMETRES, Changement, ecrire
 from modules.deliberation.textes import (
@@ -28,7 +30,7 @@ from modules.droits.mandats import DROITS, ORGANISER, PERSONNELS
 AIDE_TEXTE = "Séparez les paragraphes par une ligne vide. Pour plusieurs articles, écrivez « ## Article 1 » seul sur sa ligne."
 
 
-class Pages(PagesBoite, PagesDocuments, PagesDonnees, PagesParticipation):
+class Pages(PagesBoite, PagesDemandes, PagesDocuments, PagesDonnees, PagesParticipation, PagesRegistres):
     def __init__(self, groupe: Groupe, essai: dict[str, str] | None = None):
         self.g = groupe
         self.essai = essai or {}  # invented people one can enter as, in the trial only
@@ -43,6 +45,10 @@ class Pages(PagesBoite, PagesDocuments, PagesDonnees, PagesParticipation):
                 liens.insert(2, ("/participation", "Participation"))
             if self.g.etat.conservation:
                 liens.insert(-2, ("/documents", "Documents"))
+            if self.g.demandes_prevues():
+                liens.insert(-2, ("/demandes", "Demandes"))
+            if self.g.etat.regles_registres and self.g.peut(compte, "tenir"):
+                liens.insert(-2, ("/registres", "Registres"))
             n = self.nombre_boite(compte)
             liens.append(("/boite", f"Ma boîte ({n})" if n else "Ma boîte"))
         elif self.g.etat.nom:
@@ -108,6 +114,7 @@ class Pages(PagesBoite, PagesDocuments, PagesDonnees, PagesParticipation):
             "participation": "exemple-groupe",
             "conservation": "exemple-groupe",
             "vie_privee": "exemple-groupe",
+            "registres": "exemple-petite-institution",
         }
         titres = {
             "assemblee": "Comment se tient une séance", "vote": "Ce qu'il faut pour adopter un texte",
@@ -115,6 +122,7 @@ class Pages(PagesBoite, PagesDocuments, PagesDonnees, PagesParticipation):
             "participation": "Pétitions, consultations et budgets participatifs",
             "conservation": "Combien de temps garder les documents",
             "vie_privee": "Combien de temps garder ce qui concerne les personnes",
+            "registres": "Ce que contiennent les registres",
         }  # fmt: skip
         choix = choix_de_regles()
         regles = "".join(f'<label for="{g}">{e(t)}</label>{self.liste(g, choix[g], defauts.get(g))}' for g, t in titres.items())
@@ -600,7 +608,7 @@ class Pages(PagesBoite, PagesDocuments, PagesDonnees, PagesParticipation):
         texte = r.journal(debut, m.aujourdhui()).replace(f", {r.institution},", "", 1)
         corps = self._hausser(md(texte))
         corps += f"<h2>En vigueur aujourd'hui</h2><ul>{vigueur}</ul>" if vigueur else ""
-        erreurs = [*m.verifier(), *r.verifier()]
+        erreurs = [*self.g.controler(), *r.verifier()]
         etat = " ".join(erreurs) if erreurs else "Rien n'a été modifié après coup dans l'historique du groupe."
         corps += f'<h2>Vérification</h2><p>{e(etat)}</p><p><small>Notez l\'empreinte ci-dessus ailleurs : elle permettra de montrer plus tard que la fin du registre n\'a pas été coupée.</small></p><a class="bouton" href="/journal.jsonl">Télécharger le registre</a>'
         return self.cadre("Journal", corps, compte, ici="/journal")
@@ -778,7 +786,7 @@ class Pages(PagesBoite, PagesDocuments, PagesDonnees, PagesParticipation):
             '<label class="choix"><input type="checkbox" name="certain" value="oui" required>Je ferme mon compte pour toujours</label>',
             "Fermer mon compte",
         )
-        corps += f"<details><summary>Fermer mon compte</summary><p>Votre nom, vos clés et votre courrier sont effacés. Vos votes publics, vos textes et vos signatures restent, sous la mention « {ANONYME} ». Un nom écrit dans un texte n'est pas effacé.</p>{fermer}</details>"
+        corps += f"<details><summary>Fermer mon compte</summary><p>Votre nom, vos clés et votre courrier sont effacés. Vos demandes sans réponse sont retirées, et toutes restent gardées le temps dit dans « Vie privée ». Vos votes publics, vos textes et vos signatures restent, sous la mention « {ANONYME} ». Un nom écrit dans un texte n'est pas effacé.</p>{fermer}</details>"
         return self.cadre("Mon compte", corps, compte, message, "/moi")
 
     def refus(self, compte: str | None, titre: str, message: str) -> str:

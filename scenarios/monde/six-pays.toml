@@ -1,0 +1,9 @@
+nom = "Relance allemande, six pays reliés"
+hypothese = "Relier six pays plutôt que trois change l'effet sur le PIB français de moins de 0,005 point : ce que les États-Unis, le Japon et la Corée du Sud gagnent revient peu vers l'Europe."
+ecrite_le = 2026-12-26
+pays = ["fr", "de", "it", "us", "jp", "kr"]
+annee_commerce = 2023
+
+[choc.de.solde_an]  # points of GDP added to the primary balance; negative when the country spends more
+2027 = -1.0
+2028 = -1.0

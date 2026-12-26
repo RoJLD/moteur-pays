@@ -1,0 +1,9 @@
+nom = "Allocation chômage"
+source = "France, assurance chômage : 30 jours par mois, après l'actualisation de chaque mois ; trop-perçu : code du travail, article L. 5422-5 (trois ans). La retenue est à convenir. Les jours d'attente avant le premier versement ne sont pas comptés"
+demarche = "fr-chomage"
+payeur = "unedic"
+debut = "mois de la demande"
+jour = 5
+declaration = 1
+duree = "are_duree"
+prescription = { mois = 36 }

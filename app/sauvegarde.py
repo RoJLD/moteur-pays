@@ -12,7 +12,8 @@ from pathlib import Path
 
 from app.magasin import Magasin
 
-EFFACES = "comptes-fermes.txt"  # identifiers alone: whoever closed their account must not come back with a copy
+# Identifiers alone: a closed account, or an erased record, must not come back with a copy. The name dates from when it held accounts only.
+EFFACES = "comptes-fermes.txt"
 
 # Two copies of a secret ballot, before and after someone votes, would show what they voted. Whoever voted votes again.
 EN_COURS = ("urne", "emargements", "sessions", "defis")
@@ -109,12 +110,12 @@ class Sauvegardes:
     def effaces(self) -> list[str]:
         lus = [d / EFFACES for d in (self.dossier, self.ailleurs) if d]
         lignes = [x for f in lus if f.is_file() for x in f.read_text(encoding="utf-8").split()]
-        return list(dict.fromkeys(x for x in lignes if re.fullmatch(r"p_[0-9a-f]{12}", x)))
+        return list(dict.fromkeys(x for x in lignes if re.fullmatch(r"(p_|[a-z_]+-)[0-9a-f]{12}", x)))
 
-    def oublier(self, compte: str) -> None:
+    def oublier(self, identifiant: str) -> None:
         self.dossier.mkdir(parents=True, exist_ok=True)
         with (self.dossier / EFFACES).open("a", encoding="utf-8") as f:
-            f.write(compte + "\n")
+            f.write(identifiant + "\n")
 
     def _reporter_effaces(self) -> None:
         (self.ailleurs / EFFACES).write_text("".join(f"{x}\n" for x in self.effaces()), encoding="utf-8")
@@ -184,6 +185,9 @@ class Sauvegardes:
         from app.groupe import Groupe  # which needs this module
 
         g = Groupe(m)
+        for x in self.effaces():
+            if not x.startswith("p_"):
+                g.effacer_fiche_a_nouveau(x)
         for compte in self.effaces():
             if compte in m.personnes():
                 g.partir(compte, meme_en_seance=True)

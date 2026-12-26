@@ -28,8 +28,25 @@ def _loi(regles: tuple[str, ...]) -> Legislation:
     return lire_legislation(*(RACINE / r for r in regles))
 
 
-def _age(naissance: date, jour: date) -> int:
-    return jour.year - naissance.year - ((jour.month, jour.day) < (naissance.month, naissance.day))
+def _age_en_mois(naissance: date, jour: date) -> int:
+    return 12 * (jour.year - naissance.year) + jour.month - naissance.month - (jour.day < naissance.day)
+
+
+# What a rule can take from a date, which it cannot read: written `{ champ = "naissance", en = "age_en_mois" }`
+LECTURES = {
+    "age": lambda d, jour: _age_en_mois(d, jour) // 12,
+    "age_en_mois": _age_en_mois,
+    "aaaamm": lambda d, jour: 100 * d.year + d.month,
+}
+
+
+def _source(lien: str | dict) -> tuple[str, str]:
+    """The field a piece of data comes from, and how to read it when it is a date."""
+    if isinstance(lien, str):
+        return lien, "age"
+    if set(lien) != {"champ", "en"} or lien["en"] not in LECTURES:
+        raise ValueError(f"droit: write a date as {{ champ, en }}, `en` being one of {', '.join(LECTURES)}")
+    return lien["champ"], lien["en"]
 
 
 @dataclass(frozen=True)
@@ -38,9 +55,11 @@ class Droit:
     resultat: str  # the rule that gives the amount
     lu_le: date  # the day these files were last checked against the law
     unite: str = "€"
-    donnees: dict[str, str] = field(default_factory=dict)  # data to the field that gives it; a date gives an age
+    au: str | None = None  # the field that gives the day whose law and ages count; the day of the request without it
+    rang: str | None = None  # the data that takes the rank of the month paid, when the amount changes with time
+    donnees: dict[str, str | dict] = field(default_factory=dict)  # data to the field that gives it; a date gives an age
     membres: str | None = None  # the field of type liste that describes each member of the group
-    donnees_membres: dict[str, str] = field(default_factory=dict)
+    donnees_membres: dict[str, str | dict] = field(default_factory=dict)
     conditions: tuple[str, ...] = ()  # rules that must hold, or nothing is due
     coherence: tuple[str, ...] = ()  # rules that must hold, or the answers contradict each other
     a_verifier: tuple[str, ...] = ()  # what no rule here covers, left to whoever decides
@@ -68,14 +87,19 @@ class Droit:
         if bool(membre) != bool(self.membres):
             raise ValueError(f"droit: `membres` is the list of those who make up {self.entite}, if it groups anyone")
         connus = {c.code: c for c in champs}
+        if self.au and (self.au not in connus or connus[self.au].type != DATE or not connus[self.au].obligatoire):
+            raise ValueError(f"droit: `{self.au}` is not a date that the form requires")
+        if self.rang and (self.rang not in loi.donnees or loi.donnees[self.rang].defaut is None):
+            raise ValueError(f"droit: `{self.rang}` is not a piece of data with a default")
         self._verifier_donnees(self.donnees, connus, self.entite)
         if self.membres:
             if self.membres not in connus or connus[self.membres].type != LISTE:
                 raise ValueError(f"droit: `{self.membres}` is not a field of type liste")
             self._verifier_donnees(self.donnees_membres, {c.code: c for c in connus[self.membres].champs}, membre)
 
-    def _verifier_donnees(self, donnees: dict[str, str], champs: dict[str, Champ], entite: str) -> None:
-        for donnee, code in donnees.items():
+    def _verifier_donnees(self, donnees: dict[str, str | dict], champs: dict[str, Champ], entite: str) -> None:
+        for donnee, lien in donnees.items():
+            code, _ = _source(lien)
             if donnee not in self.loi.donnees or self.loi.donnees[donnee].entite != entite:
                 raise ValueError(f"droit: `{donnee}` is not a piece of data of {entite}")
             if code not in champs or champs[code].type not in (NOMBRE, OUI_NON, DATE):
@@ -109,23 +133,28 @@ class Examen:
         return "\n".join(lignes)
 
 
-def _valeurs(donnees: dict[str, str], reponses: Mapping[str, object], jour: date) -> dict[str, float]:
+def _valeurs(donnees: dict[str, str | dict], reponses: Mapping[str, object], jour: date) -> dict[str, float]:
     sortie = {}
-    for donnee, code in donnees.items():
+    for donnee, lien in donnees.items():
+        code, lecture = _source(lien)
         v = reponses.get(code)
         if isinstance(v, date):
             if v > jour:
-                raise Irregularite(f"Une date de naissance ne suit pas la demande : {v:%d/%m/%Y}")
-            v = _age(v, jour)
+                raise Irregularite(f"Une date de naissance ne suit pas le jour du droit : {v:%d/%m/%Y}")
+            v = LECTURES[lecture](v, jour)
         if v is not None and v != "":
             sortie[donnee] = v
     return sortie
 
 
-def examiner(droit: Droit, reponses: Mapping[str, object], jour: date) -> Examen:
-    """Apply the rules in force on `jour` to answers already checked against the form."""
+def examiner(droit: Droit, reponses: Mapping[str, object], jour: date, rang: int = 1) -> Examen:
+    """Apply the rules in force on `jour`, or on the day asked for, to answers already checked against the form."""
+    if droit.au:
+        jour = reponses[droit.au]
     loi, entite = droit.loi, droit.entite
     fiche: dict[str, dict] = {entite: {DEMANDEUR: _valeurs(droit.donnees, reponses, jour)}}
+    if droit.rang:
+        fiche[entite][DEMANDEUR][droit.rang] = rang
     if droit.membres:
         lignes = reponses.get(droit.membres) or []
         personnes = {f"personne {i}": _valeurs(droit.donnees_membres, x, jour) for i, x in enumerate(lignes, 1)}

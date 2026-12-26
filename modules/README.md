@@ -143,7 +143,7 @@ passage), `votes`, `assemblees` (notice, quorum, minutes), `actes` (a register w
 law of each body in `regles/`; `reglement.py` holds what they share. `droits/` says who may do what, through dated roles,
 delegations, and organisations that people act for. `participation/` holds petitions, consultations and participatory budgets.
 `documents/` holds retention schedules and the search. `vie_privee/` says how long what concerns people is kept. `app/` puts
-accounts and screens on all of them but `demarches/`. Not done yet: screens for `registres/` and `demarches/`.
+accounts and screens on all of them.
 
 ## Registers and requests
 
@@ -155,7 +155,7 @@ between them. `python -m modules.registres.exemple` runs an invented one.
 - About people, each field must say why it is kept, and the register for how long. `a_effacer` lists what is due; someone erases.
 - An erased record leaves the journal whole: it holds sealed fingerprints and random codes, never the information. Copies and
   backups are not reached.
-- Not here: who may read what, and the log of readings (lot 5.3), encryption of the file, merging two records of the same person.
+- Not here: who may read what, and the log of readings (both in `app/`), encryption of the file, merging two records of the same person.
   It is meant for a few thousand records.
 
 `demarches/droit.py` answers "what am I entitled to?" with the dated rules of the country, on the day of the request.
@@ -166,10 +166,65 @@ python lancer.py droit tests/demarches/prime-parent-seul.toml detail  # one requ
 ```
 
 It also lists what it assumed and what only a person can check. It never decides: a person does, and one who departs from the
-calculation must say why. France has two so far, prime d'activité and RSA. They take one month's income as unchanged, so the
-amount is an order of magnitude.
+calculation must say why. France has five so far: prime d'activité, RSA, housing aid, unemployment benefit and the basic pension.
+They take one month's income as unchanged, so the amount is an order of magnitude.
+
+`versements/` follows a granted request to the payment, as `regles/versements/` says: `python -m modules.versements.exemple`.
+
+- Each month is paid once, on its day, then waits for a new declaration when the last one is too old.
+- News learned late corrects the months already paid. The difference is paid on top, or becomes an overpayment.
+- An overpayment can be contested, waived, given back, or held back month by month. The answer and the waiver carry a name and a
+  reason. When the law gives no scale that the form can feed, nothing is held back until an amount is agreed.
+- `flux` adds up what really moved as ledger entries, by year, payer and budget programme.
+- Not here: the bank transfer, fraud and its penalties, half months, yearly increases of a pension, and the comparison with the
+  budget voted, which needs every beneficiary. A correction owed is paid even when an older overpayment remains.
 
 ## Budget and books
 
 `comptabilite/` keeps the budget and the books of a small institution, from the vote to the closing, and turns them into flows of
 the shared ledger: see its README.
+
+## Several countries at once
+
+`monde/` is the world layer: it holds what belongs to no country, and links copies of the same country engine. Each country
+gets what its partners buy from it and returns what it buys abroad, both as a share away from its own path; the layer starts
+again until no figure moves. Whoever is not modelled is the rest of the world, which buys and sells what is left of each
+total and does not react.
+
+```
+python lancer.py monde                                                 # a German stimulus; France and Italy linked
+python lancer.py monde controles                                       # the five checks
+python lancer.py monde scenarios/monde/six-pays.toml                   # the same with the six countries
+python lancer.py monde scenarios/monde/relance-americaine.toml         # an American stimulus
+python lancer.py monde scenarios/monde/relance-allemande-zone-euro.toml  # with the euro area's shared interest rate
+```
+
+The country linked here is the smallest one: today's debt projection, plus imports that follow GDP. What it sells abroad
+lifts its activity through the same multiplier as public spending. Links go through shares of exports, so no exchange rate is
+needed, and a country with another currency joins by its name in the scenario file. With links off, each country gives the
+figures it gives alone. Countries are linked over the years they share: Japan is projected from 2025, the others from 2026,
+so Japan runs its first year alone.
+
+How much a country imports when its demand rises is read in Bussière and others (2013), country by country: 1.4 for Germany
+to 1.9 for Italy, and the G7's 1.65 for South Korea, which the study leaves out. They are estimated on quarters and applied
+here to years. The low case is 1, the long-run value; the high case is the same study's reaction to GDP.
+
+A scenario can turn on a second channel, `canaux = ["commerce", "taux"]`, and name unions of `packs/monde/unions.toml`.
+Members of a union then share one interest rate, which rises by 0.5 point per % of the union's activity, after Taylor (1993).
+Members without a pack count in the union's GDP and are assumed not to move: France, Germany and Italy are 63 % of the euro
+area. The rate only changes what new borrowing costs.
+
+| Scenario, 1 point of GDP of public spending for two years | Result with the middle multiplier |
+|---|---|
+| Germany, three countries linked | French GDP +0.037 %, Italian +0.034 %; 0.003 to 0.17 % for France across multipliers and import reactions |
+| Germany, six countries linked | French GDP +0.037 %: three more countries change nothing visible |
+| United States, six countries | South Korea +0.11 %, Germany +0.07 %, Italy +0.06 %, Japan +0.06 %, France +0.05 % |
+| Germany, with the shared rate | the rate rises by 0.14 point; French debt in 2035 is 0.20 point of GDP higher, against 0.04 lower by trade alone |
+
+The ECB's EAGLE model finds under 0.1 % for the rest of the euro area after such a German stimulus when interest rates
+react, and 0.25 % at most when they are held. That estimate is for the rest of the euro area, not France, and its model has
+prices: the comparison gives an order of magnitude and no more.
+
+Left out: prices and inflation, exchange rates, who holds whose debt, what a higher rate does to activity, and any reaction
+of the rest of the world. Trade shares are those of one year and do not move. The shared rate ignores inflation, so it is a
+first sketch of a central bank, not the ECB's behaviour.

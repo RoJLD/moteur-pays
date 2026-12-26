@@ -1,0 +1,18 @@
+nom = "Prime d'activité"
+source = "France, code de la sécurité sociale : versée par la Caf pour le compte de l'État, le 5 du mois suivant, revue tous les trois mois ; trop-perçu : articles L. 845-3 et D. 553-1. Lu en partie dans des sources secondaires"
+demarche = "fr-prime-activite"
+payeur = "etat"
+programme = "304"
+debut = "mois de la demande"
+jour = 5
+declaration = 3
+avant_retenue = { jours = 20 }  # time to have a mistake corrected
+prescription = { mois = 24 }  # longer in case of fraud, not covered
+
+[retenue]
+regles = ["packs/fr/regles/commun.toml", "packs/fr/regles/cotisations.toml", "packs/fr/regles/impot.toml", "packs/fr/regles/prestations.toml", "packs/fr/regles/recouvrement.toml"]
+lu_le = 2026-12-26
+resultat = "retenue_indu"
+donnees = { couple = "couple", en_concubinage = "couple", aide_ou_sans_loyer = "logement", autres_revenus = "autres_revenus" }
+membres = "personnes"
+donnees_membres = { age = "naissance", enfant = "enfant", salaire_brut = "salaire", pension = "retraite" }

@@ -15,6 +15,7 @@ python lancer.py generations     # pensions, care and debt until 2070, and who p
 python lancer.py pauvrete        # who is poor, and what new rules do to poverty and inequality (see modules/foyers)
 python lancer.py prospective     # France in 2070 under several climates, populations and productivities (see modules/prospective)
 python lancer.py faillites       # which shock makes firms fail, and how far it travels (see modules/faillites/commande.py)
+python lancer.py monde           # several countries linked by trade (see modules/monde/commande.py)
 python lancer.py equilibre       # which branches grow or shrink once prices have moved (see modules/equilibre/commande.py)
 python lancer.py territoires     # which departments win or lose (see modules/territoires/commande.py)
 python lancer.py menages         # who gains and who loses, by income and family (see modules/menages/commande.py)
@@ -151,6 +152,10 @@ def main() -> int:
         print(__doc__)
         return 2
     demande, options = sys.argv[1], sys.argv[2:]
+    if demande == "monde":
+        from modules.monde.commande import lancer_monde
+
+        return lancer_monde(options)
     if demande == "circuit":
         from modules.circuit.commande import lancer_circuit
 

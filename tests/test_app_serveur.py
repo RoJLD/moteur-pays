@@ -22,7 +22,7 @@ class Navigateur:
     def __init__(self, port, secret=7):
         self.port, self.appareil, self.biscuit, self.jeton = port, Appareil(secret), None, ""
 
-    def demander(self, methode, chemin, champs=None, **entetes):
+    def demander(self, methode, chemin, champs=None, brut=None, **entetes):
         # The first visit to /simulateur builds the page: 6 to 9 seconds on a fast machine, more on a busy one.
         c = http.client.HTTPConnection("127.0.0.1", self.port, timeout=60)
         entetes = {"Host": f"localhost:{self.port}"} | {k.replace("_", "-"): v for k, v in entetes.items()}
@@ -31,10 +31,10 @@ class Navigateur:
         corps = None
         if methode == "POST":
             entetes = {"Origin": f"http://localhost:{self.port}"} | entetes
-            corps = urlencode({"jeton": self.jeton} | (champs or {}), doseq=True)
+            corps = urlencode({"jeton": self.jeton} | (champs or {}), doseq=True) if brut is None else brut
         c.request(methode, chemin, corps, entetes)
         r = c.getresponse()
-        texte = r.read().decode()
+        texte = r.read().decode(errors="replace")
         if biscuit := r.getheader("Set-Cookie"):
             self.biscuit = biscuit.split(";")[0]
         if m := re.search(r'name="jeton" value="([^"]+)"', texte):

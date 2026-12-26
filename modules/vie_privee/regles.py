@@ -14,11 +14,12 @@ class ReglesViePrivee:
     journal_acces: Delai  # each line of the access log
     courrier: Delai  # an exchange of letters, once it has ended
     sauvegardes: int  # daily copies kept: someone erased stays in them until the last one goes
+    demandes: Delai | None = None  # a request, once it was answered and no appeal is awaited
     autorite: str = ""  # who hears complaints in this country
     base: str = ""  # why the body may keep these data, in the words of its law
 
     def __post_init__(self):
-        for champ in ("journal_acces", "courrier"):
+        for champ in ("journal_acces", "courrier", "demandes"):
             if isinstance(valeur := getattr(self, champ), dict):
                 object.__setattr__(self, champ, lire_delai(valeur, champ))
         if type(self.sauvegardes) is not int or self.sauvegardes < 1:
