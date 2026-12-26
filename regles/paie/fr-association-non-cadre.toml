@@ -1,0 +1,192 @@
+nom = "Paie d'une association, salarié non cadre"
+source = "Taux de 2026 de packs/fr/regles, lus sur des pages officielles ; bulletin : Code du travail, art. R. 3243-1, et service-public.gouv.fr, fiche F559. Aucun gestionnaire de paie ne l'a relu"
+valable = [2026-01-01, 2026-12-31]
+legislation = ["packs/fr/regles/commun.toml", "packs/fr/regles/cotisations.toml", "modules/agents/legislation/commun.toml", "modules/agents/legislation/association.toml"]
+personne = "individu"
+prorata = "ouvres"
+conservation = { mois = 60 }  # Code du travail, art. L. 3243-4
+minimum = "smic_mensuel"
+cumuls = ["complementaire_agent", "complementaire_employeur"]
+comptes = { net = "421", employeur = "645" }
+conditions = [{ regle = "non_cadre", message = "La paie des cadres n'est pas couverte : leurs cotisations diffèrent" }]
+mentions = ["Conserver ce bulletin sans limite de durée. Pour comprendre chaque ligne : www.service-public.gouv.fr."]
+
+[gains]
+salaire = { nom = "Salaire de base", montant = "salaire_du_mois", compte = "641" }
+primes = { nom = "Primes", montant = "primes", compte = "641" }
+frais = { nom = "Remboursement de frais", montant = "frais", compte = "625", soumis = false }
+
+[organismes]
+urssaf = { nom = "Urssaf", compte = "431", jour = 15 }
+retraite = { nom = "Retraite complémentaire", compte = "437", jour = 25 }
+sante = { nom = "Complémentaire santé", compte = "437", jour = 15 }
+impots = { nom = "Impôt des salariés", compte = "4421", jour = 15 }
+tresor = { nom = "Service des impôts", compte = "447", jour = 15 }
+
+[impot]
+nom = "Impôt sur le revenu prélevé à la source"
+organisme = "impots"
+source = "CGI, art. 204 H ; BOFiP, BOI-BAREME-000037, version du 7 avril 2026"
+debut = 2026-05-01
+tranches = [
+    [0, "0"], [1635, "5/1000"], [1698, "13/1000"], [1807, "21/1000"], [1928, "29/1000"], [2060, "35/1000"], [2170, "41/1000"],
+    [2315, "53/1000"], [2738, "75/1000"], [3135, "99/1000"], [3571, "119/1000"], [4019, "138/1000"], [4690, "158/1000"],
+    [5624, "179/1000"], [7037, "20/100"], [8789, "24/100"], [12200, "28/100"], [16523, "33/100"], [25937, "38/100"], [55558, "43/100"],
+]
+
+[conges]
+source = "Code du travail, art. L. 3141-3 à L. 3141-7 et R. 3141-4"
+debut = [6, 1]
+jours = "ouvrables"
+par_mois = "5/2"
+report = { mois = 12 }
+
+[[annuelles]]
+nom = "Taxe sur les salaires"
+source = "CGI, art. 231 et 1679 A"
+montant = "taxe_employeur"
+entite = "employeur"
+compte = "631"
+organisme = "tresor"
+
+[[lignes]]
+nom = "Maladie, maternité, autonomie"
+rubrique = "Santé"
+organisme = "urssaf"
+base = "salaire_brut"
+employeur = "e_maladie"
+
+[[lignes]]
+nom = "Complémentaire santé"
+rubrique = "Santé"
+organisme = "sante"
+montant_agent = "complementaire_agent"
+montant_employeur = "complementaire_employeur"
+employeur_imposable = true
+
+[[lignes]]
+nom = "Accidents du travail"
+rubrique = "Accidents du travail"
+organisme = "urssaf"
+base = "salaire_brut"
+employeur = "taux_accidents"
+
+[[lignes]]
+nom = "Vieillesse, sous le plafond"
+rubrique = "Retraite"
+organisme = "urssaf"
+base = "sous_plafond"
+agent = "vieillesse_plafonnee"
+employeur = "e_vieillesse_plafonnee"
+
+[[lignes]]
+nom = "Vieillesse, sur tout le salaire"
+rubrique = "Retraite"
+organisme = "urssaf"
+base = "salaire_brut"
+agent = "vieillesse_deplafonnee"
+employeur = "e_vieillesse_deplafonnee"
+
+[[lignes]]
+nom = "Retraite complémentaire, tranche 1"
+rubrique = "Retraite"
+organisme = "retraite"
+base = "sous_plafond"
+agent = "complementaire_1"
+employeur = "e_complementaire_1"
+
+[[lignes]]
+nom = "Retraite complémentaire, tranche 2"
+rubrique = "Retraite"
+organisme = "retraite"
+base = "au_dessus"
+agent = "complementaire_2"
+employeur = "e_complementaire_2"
+
+[[lignes]]
+nom = "Contribution d'équilibre technique"
+rubrique = "Retraite"
+organisme = "retraite"
+base = "base_cet"
+agent = "cet"
+employeur = "e_cet"
+
+[[lignes]]
+nom = "Allocations familiales"
+rubrique = "Famille"
+organisme = "urssaf"
+base = "salaire_brut"
+employeur = "e_famille"
+
+[[lignes]]
+nom = "Chômage et garantie des salaires"
+rubrique = "Chômage"
+organisme = "urssaf"
+base = "sous_quatre_plafonds"
+employeur = "e_chomage"
+
+[[lignes]]
+nom = "Logement (Fnal)"
+rubrique = "Autres contributions de l'employeur"
+organisme = "urssaf"
+base = "sous_plafond"
+employeur = "e_fnal_petite"
+si = "petit_employeur"
+
+[[lignes]]
+nom = "Logement (Fnal), 50 salariés et plus"
+rubrique = "Autres contributions de l'employeur"
+organisme = "urssaf"
+base = "salaire_brut"
+employeur = "e_fnal_grande"
+si = "effectif_50"
+
+[[lignes]]
+nom = "Dialogue social"
+rubrique = "Autres contributions de l'employeur"
+organisme = "urssaf"
+base = "salaire_brut"
+employeur = "e_dialogue"
+
+[[lignes]]
+nom = "Formation professionnelle"
+rubrique = "Autres contributions de l'employeur"
+organisme = "urssaf"
+base = "salaire_brut"
+employeur = "e_formation"
+compte = "633"
+
+[[lignes]]
+nom = "CSG déductible"
+rubrique = "CSG et CRDS"
+organisme = "urssaf"
+base = "base_csg"
+agent = "csg_deductible"
+
+[[lignes]]
+nom = "CSG non déductible"
+rubrique = "CSG et CRDS"
+organisme = "urssaf"
+base = "base_csg"
+agent = "csg_non_deductible"
+deductible = false
+
+[[lignes]]
+nom = "CRDS"
+rubrique = "CSG et CRDS"
+organisme = "urssaf"
+base = "base_csg"
+agent = "crds"
+deductible = false
+
+[[lignes]]
+nom = "Réduction générale, Urssaf"
+rubrique = "Exonérations"
+organisme = "urssaf"
+montant_employeur = "reduction_urssaf"
+
+[[lignes]]
+nom = "Réduction générale, retraite complémentaire"
+rubrique = "Exonérations"
+organisme = "retraite"
+montant_employeur = "reduction_retraite"

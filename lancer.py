@@ -21,6 +21,7 @@ python lancer.py territoires     # which departments win or lose (see modules/te
 python lancer.py menages         # who gains and who loses, by income and family (see modules/menages/commande.py)
 python lancer.py reforme         # one file for a reform: cost, winners and losers, activity, debt (see reformes/README.md)
 python lancer.py association     # an invented association over a year (see modules/association/README.md)
+python lancer.py agents          # staff, pay, goods and letters of two invented employers (see modules/agents/README.md)
 python lancer.py organisations   # who belongs, pays and decides in the UN, IMF, EU, NATO, WTO (see modules/organisations/commande.py)
 python lancer.py traites         # who promised what, and who keeps it (see modules/traites/commande.py)
 python lancer.py comptes         # budget and books of a small institution (see modules/comptabilite/README.md)
@@ -165,6 +166,10 @@ def main() -> int:
         from modules.regles.cas_types import lancer_cas_types
 
         return lancer_cas_types(options)
+    if demande == "agents":
+        from modules.agents.exemple import lancer_agents
+
+        return lancer_agents(options)
     if demande == "association":
         from modules.association.exemple import lancer_association
 

@@ -186,6 +186,8 @@ the shared ledger: see its README.
 
 `association/` ties registers, books and meetings together for an association: see its README.
 
+`agents/` holds the staff of an association or a municipality, their pay, what the body owns, and its letters: see its README.
+
 ## Several countries at once
 
 `monde/` is the world layer: it holds what belongs to no country, and links copies of the same country engine. Each country

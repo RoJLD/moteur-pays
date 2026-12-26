@@ -1,0 +1,234 @@
+# Territorial civil servants and contract staff of a municipality. Rates: Centre de gestion de la Gironde, notes of June 2026.
+
+[donnees.indice]
+nom = "Indice majoré"
+entite = "individu"
+
+[donnees.nbi]
+nom = "Points de nouvelle bonification indiciaire"
+entite = "individu"
+defaut = 0
+
+[donnees.primes]
+nom = "Primes du mois, comme l'IFSE, décidées par l'assemblée"
+entite = "individu"
+defaut = 0
+
+[donnees.enfants_a_charge]
+nom = "Enfants à charge pour le supplément familial"
+entite = "individu"
+defaut = 0
+
+[donnees.taux_residence]
+nom = "Indemnité de résidence, en part du traitement, selon la commune : 0, 0,01 ou 0,03"
+entite = "individu"
+defaut = 0
+
+[donnees.frais]
+nom = "Remboursement de frais, dont l'abonnement de transport"
+entite = "individu"
+defaut = 0
+
+[donnees.temps_partiel]
+nom = "Temps partiel demandé par l'agent, sur un emploi à temps complet"
+entite = "individu"
+defaut = false
+
+[donnees.taux_centre_gestion]
+nom = "Taux du centre de gestion, en part du salaire"
+entite = "individu"
+
+[donnees.assurance_chomage]
+nom = "La commune cotise à l'assurance chômage pour ses contractuels"
+entite = "individu"
+defaut = false
+
+[parametres.point_annuel]
+nom = "Traitement annuel d'un point d'indice"
+unite = "€"
+versions = [{ debut = 2023-07-01, valeur = 59.0734, source = "Décret n° 85-1148 du 24 octobre 1985, art. 3", lien = "https://www.cdg33.fr/wp-content/uploads/ressources/20260601_Recapcotis.pdf" }]
+
+[parametres.indice_minimum]
+nom = "Indice majoré minimum"
+unite = "points"
+versions = [{ debut = 2024-01-01, valeur = 366, source = "Décret n° 85-1148 du 24 octobre 1985, art. 8", lien = "https://www.cdg33.fr/wp-content/uploads/ressources/20260601_Recapcotis.pdf" }]
+
+[parametres.sft_plancher]
+nom = "Supplément familial : indice majoré retenu au moins"
+unite = "points"
+versions = [{ debut = 2024-01-01, valeur = 454, source = "Décret n° 85-1148 du 24 octobre 1985, art. 10 bis", lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F32513" }]
+
+[parametres.sft_plafond]
+nom = "Supplément familial : indice majoré retenu au plus"
+unite = "points"
+versions = [{ debut = 2024-01-01, valeur = 722, source = "Décret n° 85-1148 du 24 octobre 1985, art. 10 bis", lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F32513" }]
+
+[parametres.cnracl]
+nom = "Retraite CNRACL, part de l'agent"
+unite = "part"
+versions = [{ debut = 2020-01-01, valeur = 0.111, source = "Décret n° 2010-1749 du 30 décembre 2010" }]
+
+[parametres.e_cnracl]
+nom = "Retraite CNRACL, part de l'employeur"
+unite = "part"
+versions = [
+    { debut = 2025-01-01, valeur = 0.3465, source = "Décret n° 2025-86 du 30 janvier 2025" },
+    { debut = 2026-01-01, valeur = 0.3765, source = "Décret n° 2025-86 du 30 janvier 2025" },
+    { debut = 2027-01-01, valeur = 0.4065, source = "Décret n° 2025-86 du 30 janvier 2025" },
+    { debut = 2028-01-01, valeur = 0.4365, source = "Décret n° 2025-86 du 30 janvier 2025" },
+]
+
+[parametres.rafp]
+nom = "Retraite additionnelle, part de chacun"
+unite = "part"
+versions = [{ debut = 2005-01-01, valeur = 0.05, source = "Décret n° 2004-569 du 18 juin 2004, art. 3" }]
+
+[parametres.e_invalidite]
+nom = "Allocation temporaire d'invalidité (ATIACL)"
+unite = "part"
+versions = [{ debut = 2013-01-01, valeur = 0.004, source = "Décret n° 2005-442 du 2 mai 2005, art. 16" }]
+
+[parametres.e_maladie_fonctionnaire]
+nom = "Maladie des fonctionnaires territoriaux"
+unite = "part"
+versions = [{ debut = 2025-01-01, valeur = 0.0988, source = "Décret n° 60-58 du 11 janvier 1960, art. 17" }]
+
+[parametres.e_autonomie]
+nom = "Solidarité pour l'autonomie"
+unite = "part"
+versions = [{ debut = 2004-07-01, valeur = 0.003, source = "CSS, art. L. 137-40" }]
+
+[parametres.e_cnfpt]
+nom = "Formation (CNFPT), majoration pour l'apprentissage comprise"
+unite = "part"
+versions = [{ debut = 2023-01-01, valeur = 0.01, source = "CGFP, art. L. 451-17 et L. 451-19" }]
+
+[parametres.ircantec_1]
+nom = "Ircantec, sous le plafond, part de l'agent"
+unite = "part"
+versions = [{ debut = 2026-01-01, valeur = 0.0284, source = "Décret n° 70-1277 du 23 décembre 1970, art. 7" }]
+
+[parametres.ircantec_2]
+nom = "Ircantec, au-dessus du plafond, part de l'agent"
+unite = "part"
+versions = [{ debut = 2026-01-01, valeur = 0.0706, source = "Décret n° 70-1277 du 23 décembre 1970, art. 7" }]
+
+[parametres.e_ircantec_1]
+nom = "Ircantec, sous le plafond, part de l'employeur"
+unite = "part"
+versions = [{ debut = 2026-01-01, valeur = 0.0427, source = "Décret n° 70-1277 du 23 décembre 1970, art. 7" }]
+
+[parametres.e_ircantec_2]
+nom = "Ircantec, au-dessus du plafond, part de l'employeur"
+unite = "part"
+versions = [{ debut = 2026-01-01, valeur = 0.1275, source = "Décret n° 70-1277 du 23 décembre 1970, art. 7" }]
+
+[parametres.e_chomage_public]
+nom = "Assurance chômage, sans garantie des salaires"
+unite = "part"
+versions = [{ debut = 2025-05-01, valeur = 0.04, source = "Convention d'assurance chômage" }]
+
+# What is paid. The published amounts drop the fraction of a cent: 1,801.73 EUR for index 366, not 1,801.74.
+
+[regles.temps_paye]
+nom = "Part du traitement versée"
+entite = "individu"
+[[regles.temps_paye.versions]]
+debut = 2026-01-01
+formule = "(6 / 7 if temps == 0.8 else 32 / 35 if temps == 0.9 else temps) if temps_partiel else temps"
+source = "CGFP, art. L. 612-5"
+
+[regles.traitement]
+nom = "Traitement indiciaire"
+entite = "individu"
+[[regles.traitement.versions]]
+debut = 2026-01-01
+formule = "tronque(max(indice, indice_minimum) * point_annuel / 12 * temps_paye * part_du_mois, 0.01)"
+source = "Décret n° 85-1148 du 24 octobre 1985, art. 2 à 8"
+
+[regles.bonification]
+nom = "Nouvelle bonification indiciaire"
+entite = "individu"
+versions = [{ debut = 2026-01-01, formule = "tronque(nbi * point_annuel / 12 * temps_paye * part_du_mois, 0.01)", source = "Décret n° 93-863 du 18 juin 1993" }]
+
+[regles.indemnite_differentielle]
+nom = "Indemnité différentielle, pour atteindre le Smic"
+entite = "individu"
+versions = [{ debut = 2026-01-01, formule = "max(0, arrondi(smic_horaire * 35 * 52 / 12 * temps_paye * part_du_mois, 0.01) - traitement)", source = "Décret n° 91-769 du 2 août 1991" }]
+
+[regles.residence]
+nom = "Indemnité de résidence"
+entite = "individu"
+versions = [{ debut = 2026-01-01, formule = "(traitement + bonification) * taux_residence", source = "Décret n° 85-1148 du 24 octobre 1985, art. 9" }]
+
+[regles.sft_fixe]
+nom = "Supplément familial, élément fixe"
+entite = "individu"
+versions = [{ debut = 2024-01-01, formule = "0 if enfants_a_charge < 1 else 2.29 if enfants_a_charge < 2 else 10.67 if enfants_a_charge < 3 else 15.24 + 4.57 * (enfants_a_charge - 3)", source = "Décret n° 85-1148 du 24 octobre 1985, art. 10 bis" }]
+
+[regles.sft_part]
+nom = "Supplément familial, part du traitement"
+entite = "individu"
+versions = [{ debut = 2024-01-01, formule = "0 if enfants_a_charge < 2 else 0.03 if enfants_a_charge < 3 else 0.08 + 0.06 * (enfants_a_charge - 3)", source = "Décret n° 85-1148 du 24 octobre 1985, art. 10 bis" }]
+
+[regles.supplement_familial]
+nom = "Supplément familial de traitement"
+entite = "individu"
+[[regles.supplement_familial.versions]]
+debut = 2024-01-01
+# Working part time never brings it under what the lowest index gives at full time.
+formule = "tronque(part_du_mois * max(sft_fixe + sft_part * sft_plancher * point_annuel / 12, (sft_fixe + sft_part * min(max(indice, sft_plancher), sft_plafond) * point_annuel / 12) * temps_paye), 0.01)"
+source = "Décret n° 85-1148 du 24 octobre 1985, art. 10 à 12"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F32513"
+
+# What contributions are counted on
+
+[donnees.brut_traitement]
+nom = "Traitement depuis janvier"
+entite = "individu"
+defaut = 0
+
+[donnees.brut_nbi]
+nom = "Nouvelle bonification depuis janvier"
+entite = "individu"
+defaut = 0
+
+[donnees.brut_sft]
+nom = "Supplément familial depuis janvier"
+entite = "individu"
+defaut = 0
+
+[regles.base_statutaire]
+nom = "Traitement et nouvelle bonification"
+entite = "individu"
+versions = [{ debut = 2026-01-01, formule = "brut_traitement + brut_nbi", source = "Décret n° 2007-173 du 7 février 2007" }]
+
+[regles.base_statutaire_plafonnee]
+nom = "Traitement et bonification, sous le plafond"
+entite = "individu"
+versions = [{ debut = 2026-01-01, formule = "min(base_statutaire, plafond * presence)", source = "Code de la construction, art. L. 813-5" }]
+
+[regles.base_rafp]
+nom = "Primes, jusqu'à 20 % du traitement"
+entite = "individu"
+versions = [{ debut = 2026-01-01, formule = "min(salaire_brut - base_statutaire, 0.2 * brut_traitement)", source = "Décret n° 2004-569 du 18 juin 2004, art. 2" }]
+
+[regles.base_ircantec_1]
+nom = "Salaire sans supplément familial, sous le plafond"
+entite = "individu"
+versions = [{ debut = 2026-01-01, formule = "min(salaire_brut - brut_sft, plafond * presence)", source = "Décret n° 70-1277 du 23 décembre 1970, art. 7" }]
+
+[regles.base_ircantec_2]
+nom = "Salaire sans supplément familial, entre un et huit plafonds"
+entite = "individu"
+versions = [{ debut = 2026-01-01, formule = "max(0, min(salaire_brut - brut_sft, 8 * plafond * presence) - plafond * presence)", source = "Décret n° 70-1277 du 23 décembre 1970, art. 7" }]
+
+[regles.base_csg]
+nom = "Salaire soumis à la CSG"
+entite = "individu"
+versions = [{ debut = 2026-01-01, formule = "sous_quatre_plafonds * assiette_csg + max(0, salaire_brut - sous_quatre_plafonds)", source = "CSS, art. L. 136-1-1 et L. 136-2" }]
+
+[regles.releve_de_la_cnracl]
+nom = "Emploi d'au moins 28 heures par semaine"
+entite = "individu"
+versions = [{ debut = 2026-01-01, formule = "temps_partiel or temps >= 0.8", source = "CGFP, art. L. 613-5" }]

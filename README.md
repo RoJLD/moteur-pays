@@ -50,6 +50,7 @@ python lancer.py traites                          # who promised what in seven t
 python lancer.py faillites                        # which shock makes firms fail, and how far it travels (France)
 python lancer.py comptes                          # the budget and the books of a small institution: two invented examples
 python lancer.py association                      # an invented association over a year: members, fees, general meeting, accounts
+python lancer.py agents                           # payslips, leave, goods and letters of two invented employers (France, 2026)
 python lancer.py monde                            # countries linked by trade; add `controles` for its five checks
 python lancer.py equilibre carbone=100            # which branches grow or shrink once prices have moved
 python lancer.py territoires carbone=100 rendu    # which French departments win or lose, in money and jobs

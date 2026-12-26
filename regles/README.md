@@ -163,3 +163,27 @@ one for each kind of decision: `ordinaire`, `election`, and others such as `stat
 | `vote` | `a_jour`, `anciennete`, `age_min` |
 | `tarifs.<code>` | `montant`, `age_min`, `age_max`, `organisation`, `libre` (the member may give more) |
 | `fonctions.<code>` | `minimum` and `nombre` of holders, `gestes` they may do |
+
+## paie
+
+What makes a payslip. The figures themselves are dated rules (`legislation`), shared with the rest of the engine: a rate is written once.
+
+| Field | What it sets |
+|---|---|
+| `valable` | first and last day the rates were read for: outside, no payslip |
+| `gains.<code>` | what is paid: `montant` (a rule or a piece of data), `compte`; `soumis = false` for a refund of costs |
+| `lignes` | each contribution: `base` with the rates `agent` and `employeur`, or `montant_agent` and `montant_employeur`; `si`, `deductible`, `employeur_imposable` |
+| `organismes.<code>` | who receives them: `compte`, and `jour` of the next month |
+| `impot` | the default scale, used when no personal rate is given |
+| `annuelles` | taxes on the payroll of the year |
+| `prorata` | an incomplete month: `trentieme` or `ouvres` (days worked) |
+| `minimum`, `conditions` | the least wage, and the cases this file does not cover, which are refused |
+| `postes` | whether the assembly must create a post before anyone is hired |
+| `conges` | `par_mois` or `semaines`, the start of the year of leave, `jours` (`ouvres`, `ouvrables`), `arrondi`, `report` |
+| `conservation` | how long a file is kept after the contract ends |
+
+## patrimoine
+
+`categories.<code>` gives the account of a kind of good, the account and the years over which it loses value, and its `controles`, each
+with `tous`. `dotation` and `sortie` are expense accounts; without `sortie`, a sale is refused. `chapitres` is for budgets that vote these
+entries.
