@@ -7,14 +7,13 @@ scope; the wider one, shared with countries outside the euro area, comes from th
 import csv
 import io
 import tomllib
-import urllib.request
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from pathlib import Path
 
 from packs.commun import Dossier
-from packs.ocde import PackOCDE
+from packs.ocde import PackOCDE, telecharger
 from packs.ocde import rafraichir as rafraichir_ocde
 from socle.comptes import INSTRUMENTS_QUI_A_QUI, RESIDENTS, AnneeAPU, Comptes, Flux
 
@@ -58,8 +57,7 @@ class PackBCE:
 
     def _telecharger(self, nom: str, serie: dict) -> tuple[str, dict]:
         url = f"{API}/{serie['flux']}/{serie['cle']}?startPeriod={serie['debut']}&detail=dataonly&format=csvdata"
-        with urllib.request.urlopen(url, timeout=120) as reponse:
-            lignes = list(csv.DictReader(io.StringIO(reponse.read().decode("utf-8"))))
+        lignes = list(csv.DictReader(io.StringIO(telecharger(url, "*/*"))))
         if serie.get("q4_seulement"):
             lignes = [x for x in lignes if x["TIME_PERIOD"].endswith("-Q4")]
         fiche = {
