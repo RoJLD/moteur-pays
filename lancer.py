@@ -12,6 +12,7 @@ python lancer.py circuit         # what a measure does once everyone has reacted
 python lancer.py dsge            # the same measures when everyone looks ahead (see modules/dsge/commande.py)
 python lancer.py generations     # pensions, care and debt until 2070, and who pays (see modules/generations/commande.py)
 python lancer.py faillites       # which shock makes firms fail, and how far it travels (see modules/faillites/commande.py)
+python lancer.py monde           # several countries linked by trade (see modules/monde/commande.py)
 python lancer.py menages         # who gains and who loses, by income and family (see modules/menages/commande.py)
 python lancer.py reforme         # one file for a reform: cost, winners and losers, activity, debt (see reformes/README.md)
 python lancer.py plans                       # every recovery plan under every school of thought
@@ -140,6 +141,10 @@ def main() -> int:
         print(__doc__)
         return 2
     demande, options = sys.argv[1], sys.argv[2:]
+    if demande == "monde":
+        from modules.monde.commande import lancer_monde
+
+        return lancer_monde(options)
     if demande == "circuit":
         from modules.circuit.commande import lancer_circuit
 

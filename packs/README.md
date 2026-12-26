@@ -127,3 +127,13 @@ such table at the OECD; Japan's does not tell imports from home products, so nei
 `menages.py` reads the OECD's distributional accounts, by fifth of income and by kind of household, frozen in `<code>/menages/`.
 France only, 2022: neither the United States nor South Korea gives, for its latest year, households by income and kind together.
 By kind of household the published amounts per consumption unit are divided by the whole country's units, so they are not used.
+
+## What belongs to no country
+
+`monde/` is not a country. `pays.toml` lists the countries the world layer knows, with ISO codes for the country and its
+currency. `python -m packs.monde.extraire` freezes, for all of them at once, the OECD's table of who sells how much to whom
+(goods and services, millions of US dollars, 2015 to 2024) and each country's exports, imports and GDP. The table is
+balanced by the OECD: what one country reports as sold is what the other reports as bought.
+
+To link one more country: a line in `pays.toml`, the extraction again, and its name in a scenario of `scenarios/monde/`.
+Countries must be projected over the same years; Japan starts a year earlier and cannot be linked yet.

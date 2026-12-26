@@ -127,3 +127,29 @@ passage), `votes`, `assemblees` (notice, quorum, minutes) and `actes` (a registe
 `demarches/` follows a request from its form to the appeal. Both read the law of each body in `regles/`; `reglement.py` holds
 what they share. `droits/` says who may do what, through dated roles. `app/` puts accounts and screens on `deliberation/` and
 `droits/`. Not done yet: screens for `demarches/`, entitlement to what is asked.
+
+## Several countries at once
+
+`monde/` is the world layer: it holds what belongs to no country, and links copies of the same country engine. Only trade is
+carried so far. Each country gets what its partners buy from it and returns what it buys abroad, both as a share away from
+its own path; the layer starts again until no figure moves. Whoever is not modelled is the rest of the world, which buys
+and sells what is left of each total and does not react.
+
+```
+python lancer.py monde                                   # a German stimulus, and what reaches France and Italy
+python lancer.py monde controles                         # the five checks
+python lancer.py monde scenarios/monde/relance-allemande.toml
+```
+
+The country linked here is the smallest one: today's debt projection, plus imports that follow GDP. What it sells abroad
+lifts its activity through the same multiplier as public spending. Links go through shares of exports, so no exchange rate is
+needed, and a country with another currency joins by its name in the scenario file. With links off, each country gives the
+figures it gives alone.
+
+German public spending of 1 point of GDP for two years lifts French GDP by 0.03 % with the middle multiplier, and by 0.003 to
+0.2 % across the three multipliers and an import reaction of 1 to 2. The ECB's EAGLE model finds under 0.1 % for the rest of
+the euro area when interest rates react, and 0.25 % at most when they are held. That estimate is for the rest of the euro
+area, not France, and its model has prices and rates: the comparison gives an order of magnitude and no more.
+
+Left out: prices, interest rates, exchange rates, who holds whose debt, and any reaction of the rest of the world. Trade
+shares are those of one year and do not move. The import reaction is a value chosen for the trial, not read in a study.

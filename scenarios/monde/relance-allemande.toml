@@ -3,6 +3,7 @@ hypothese = "Une dépense publique allemande de 1 point de PIB pendant deux ans 
 ecrite_le = 2026-12-26
 pays = ["fr", "de", "it"]
 annee_commerce = 2023
+ajout = "us"  # the fourth check adds it: another currency, and accounts that do not say who lends to whom
 
 [choc.de.solde_an]  # points of GDP added to the primary balance; negative when the country spends more
 2027 = -1.0
