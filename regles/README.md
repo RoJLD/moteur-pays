@@ -226,3 +226,31 @@ entries.
   `mesure`, `max` or `min`, `par` (for each home, say), `usages` it is limited to, and `debut` and `fin`. An area may be
   `urbaine`, `protege`, need an `accord`, or have `silence_refus`.
 - A cadastre: `parcelles`, each with its `contour` in metres, and its `detenteurs` as codes with shares.
+
+## communes
+
+One kind of municipality, tied by name to the files above: `assemblee`, `votes` (`ordinaire`, `election`), `actes`, `comptabilite`,
+`etat_civil`, `services`, `paie`, `patrimoine`.
+
+| Field | What it sets |
+|---|---|
+| `sieges`, `adjoints` | seats of the council, and the largest share of them that may be deputies |
+| `reunion` | the longest time between two sittings |
+| `retrait_comptes` | whether the mayor stays out of the vote on the accounts |
+| `affectation`, `subventions` | accounts that receive the result (`reserve`, `excedent`, `deficit`), and the one grants are paid from |
+| `types` | which type of act is a `deliberation`, an `arrete`, a `decision` |
+| `fonctions.<code>` | `gestes` it may do; `elue = true` when it comes from an election. `maire` and `adjoint` name two of them |
+| `delegations.<code>` | what the council may let the mayor decide; `plafonne = true` when it must set an amount |
+| `reponse`, `conservation_courrier` | time to answer a letter, and to keep it |
+
+## etat_civil
+
+`registres.<code>`: `lettre` (starts the numbers), `champs`, `evenement` (the field that holds the day), `delai` to declare it (after,
+a judgment is needed), `extrait` (fields anyone may be told), `ouvert = true` when anyone may have a full copy, `communicable` (years
+after which anyone may). `proches` lists who may have a full copy at any time.
+
+## services
+
+`services.<code>`: `unite`, `compte`, `tarif` as `[income index from which it applies, price]`, `places`, `jours` open (Monday is 0),
+`reservable = true` for a place one books. `facture_minimum`: less waits for the next bill. `revision`: when incomes are asked again.
+`conservation`: how long a family's file is kept once it uses nothing.

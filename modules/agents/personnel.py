@@ -22,7 +22,7 @@ from modules.agents.paie import (
     en_markdown,
     plafonner,
 )
-from modules.comptabilite.livre import Comptes
+from modules.comptabilite.livre import Comptes, de
 from modules.reglement import CALENDRIER_ORDINAIRE, Calendrier, Irregularite
 
 DEMANDE, ACCORDE, REFUSE = "demandé", "accordé", "refusé"
@@ -476,7 +476,7 @@ class Personnel(Journal):
         for m in (premier(mois - timedelta(days=1)), mois):
             if a := self.a_payer(m):
                 echeance = suivant(m) - timedelta(days=1)
-                taches.append((echeance, f"Établir {len(a)} paie(s) de {MOIS[m.month - 1]} {m.year}"))
+                taches.append((echeance, f"Établir {len(a)} paie(s) {de(MOIS[m.month - 1])} {m.year}"))
         if n := sum(x.etat == DEMANDE for x in self.conges.values()):
             taches.append((None, f"Répondre à {n} demande(s) de congé"))
         for c in self.presents(jour):

@@ -1,0 +1,55 @@
+nom = "État civil d'une commune française"
+source = "Code civil, art. 34 à 92 ; service-public.gouv.fr, fiches F32571 (naissance) et F909 (décès) ; justice.fr, copie et extrait d'acte ; lus le 26/12/2026. Champs simplifiés : l'acte réel suit l'instruction générale relative à l'état civil. Aucun officier ni juriste ne l'a relu"
+
+[proches]
+interesse = "La personne concernée, majeure, ou son représentant légal"
+conjoint = "Son époux, épouse ou partenaire"
+ascendant = "Un parent ou grand-parent"
+descendant = "Un enfant ou petit-enfant"
+professionnel = "Un professionnel autorisé par la loi"
+
+[registres.naissance]
+nom = "Naissances"
+lettre = "N"
+evenement = "naissance"
+delai = { jours = 5, report = true }  # article 55, the day of birth left out
+extrait = ["nom", "prenoms", "sexe", "naissance", "heure", "lieu"]
+communicable = 75  # 100 for someone still a minor in the act's file: ask the archives
+champs = [
+    { code = "nom", nom = "Nom" },
+    { code = "prenoms", nom = "Prénoms" },
+    { code = "sexe", nom = "Sexe", type = "choix", choix = ["féminin", "masculin"] },
+    { code = "naissance", nom = "Né ou née le", type = "date" },
+    { code = "heure", nom = "Heure", format = "([01]\\d|2[0-3]):[0-5]\\d", attendu = "une heure comme 08:30" },
+    { code = "lieu", nom = "Lieu" },
+    { code = "parents", nom = "Parents", obligatoire = false },
+    { code = "declarant", nom = "Déclarant", obligatoire = false },
+]
+
+[registres.mariage]
+nom = "Mariages"
+lettre = "M"
+evenement = "celebration"
+extrait = ["epoux_1", "epoux_2", "celebration"]
+champs = [
+    { code = "epoux_1", nom = "Premier époux ou première épouse" },
+    { code = "epoux_2", nom = "Second époux ou seconde épouse" },
+    { code = "celebration", nom = "Célébré le", type = "date" },
+    { code = "temoins", nom = "Témoins" },
+    { code = "contrat", nom = "Contrat de mariage", obligatoire = false },
+]
+
+[registres.deces]
+nom = "Décès"
+lettre = "D"
+evenement = "deces"
+ouvert = true
+extrait = ["nom", "prenoms", "naissance", "deces", "lieu"]
+champs = [
+    { code = "nom", nom = "Nom" },
+    { code = "prenoms", nom = "Prénoms" },
+    { code = "naissance", nom = "Né ou née le", type = "date", obligatoire = false },
+    { code = "deces", nom = "Décédé ou décédée le", type = "date" },
+    { code = "lieu", nom = "Lieu" },
+    { code = "declarant", nom = "Déclarant", obligatoire = false },
+]

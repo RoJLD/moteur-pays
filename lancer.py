@@ -23,6 +23,7 @@ python lancer.py menages         # who gains and who loses, by income and family
 python lancer.py reforme         # one file for a reform: cost, winners and losers, activity, debt (see reformes/README.md)
 python lancer.py association     # an invented association over a year (see modules/association/README.md)
 python lancer.py agents          # staff, pay, goods and letters of two invented employers (see modules/agents/README.md)
+python lancer.py commune         # an invented municipality: council, budget, canteen, civil registers (see modules/commune/README.md)
 python lancer.py organisations   # who belongs, pays and decides in the UN, IMF, EU, NATO, WTO (see modules/organisations/commande.py)
 python lancer.py aide_commerce   # development aid, embargoes, tariffs and trade agreements (see modules/aide_commerce/commande.py)
 python lancer.py traites         # who promised what, and who keeps it (see modules/traites/commande.py)
@@ -173,6 +174,10 @@ def main() -> int:
         from modules.agents.exemple import lancer_agents
 
         return lancer_agents(options)
+    if demande == "commune":
+        from modules.commune.exemple import lancer_commune
+
+        return lancer_commune(options)
     if demande == "association":
         from modules.association.exemple import lancer_association
 
