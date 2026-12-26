@@ -3,15 +3,18 @@
 The rules of the procedure are data: fields, documents, steps, time to answer, what silence means, appeals. A file is the
 list of what happened to it; its state on any day is computed from that list, so silence takes effect without anyone acting.
 
-Whether someone is entitled to what they ask is not judged here: that will come from the rules engine. Neither is the
-content of a document.
+When the procedure has a `droit`, the dated rules say what the answers entitle to (see `droit.py`). A person still decides, and
+may decide otherwise, but must then say why. The content of a document is not judged.
 """
 
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass, field
+from contextlib import suppress
+from dataclasses import asdict, dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
 
+from modules.demarches.droit import Droit, Examen, HorsRegles, examiner
+from modules.registres.champs import Champ, erreurs
 from modules.reglement import CALENDRIER_ORDINAIRE, Calendrier, Delai, Irregularite, construire, lire_delai, lire_fiche
 
 ACCORD, REFUS = "accord", "refus"
@@ -19,33 +22,6 @@ ACCEPTATION, REJET, AUCUN = "acceptation", "rejet", "aucun"
 SUSPEND, REPART = "suspend", "repart"
 BROUILLON, INCOMPLET, INSTRUCTION, EN_RETARD = "brouillon", "incomplet", "instruction", "en retard"
 ACCORDE, REFUSE, RETIRE = "accordé", "refusé", "retiré"
-TYPES = {"texte": str, "nombre": int | float, "date": date, "oui_non": bool, "choix": str}
-
-
-@dataclass(frozen=True)
-class Champ:
-    code: str
-    nom: str
-    type: str = "texte"
-    obligatoire: bool = True
-    choix: tuple[str, ...] = ()
-
-    def __post_init__(self):
-        object.__setattr__(self, "choix", tuple(self.choix))
-        if self.type not in TYPES:
-            raise ValueError(f"unknown type {self.type}, choose among {', '.join(TYPES)}")
-        if (self.type == "choix") != bool(self.choix):
-            raise ValueError(f"field {self.code}: `choix` lists the options of a field of type choix, and of no other")
-
-    def erreur(self, valeur) -> str | None:
-        if valeur is None or valeur == "":
-            return f"« {self.nom} » est à remplir" if self.obligatoire else None
-        attendu = TYPES[self.type]
-        if not isinstance(valeur, attendu) or (self.type == "nombre" and isinstance(valeur, bool)):
-            return f"« {self.nom} » n'est pas du type attendu : {self.type}"
-        if self.choix and valeur not in self.choix:
-            return f"« {self.nom} » : choisir parmi {', '.join(self.choix)}"
-        return None
 
 
 @dataclass(frozen=True)
@@ -83,6 +59,7 @@ class Demarche:
     etapes: tuple[str, ...] = ()  # to go through in this order before deciding
     recours: tuple[Recours, ...] = ()
     recours_sans_mention: Delai | None = None  # time to appeal when the notice did not say how; None for no limit
+    droit: Droit | None = None  # what the answers entitle to, by the country's own rules
 
     def __post_init__(self):
         for champ in ("delai", "recours_sans_mention"):
@@ -94,6 +71,10 @@ class Demarche:
                 raise ValueError(f"{champ}: the same code is used twice")
             object.__setattr__(self, champ, lus)
         object.__setattr__(self, "etapes", tuple(self.etapes))
+        if isinstance(self.droit, dict):
+            object.__setattr__(self, "droit", construire(Droit, self.droit, "droit"))
+        if self.droit:
+            self.droit.verifier(self.champs)
         if self.silence not in (ACCEPTATION, REJET, AUCUN):
             raise ValueError(f"unknown effect of silence: {self.silence}")
         if self.incomplet not in (SUSPEND, REPART):
@@ -153,12 +134,12 @@ class Dossier:
         """Lodge the request. A badly filled form is refused with every error at once; a missing document is not."""
         if self._premier("dépôt"):
             raise Irregularite("Ce dossier est déjà déposé")
-        champs = {c.code: c for c in self.demarche.champs}
-        erreurs = [f"Champ inconnu : {c}" for c in sorted(set(reponses) - set(champs))]
-        erreurs += [e for c in champs.values() if (e := c.erreur(reponses.get(c.code)))]
-        if erreurs:
-            raise Irregularite(". ".join(erreurs))
+        if fautes := erreurs(self.demarche.champs, reponses):
+            raise Irregularite(". ".join(fautes))
         self._connues(pieces)
+        if self.demarche.droit:
+            with suppress(HorsRegles):  # answers that contradict each other are refused now, not later
+                examiner(self.demarche.droit, reponses, jour)
         self._noter(jour, "dépôt", reponses=dict(reponses), pieces=sorted(set(pieces)))
         return self.etat(jour)
 
@@ -194,8 +175,20 @@ class Dossier:
             raise Irregularite(f"L'étape attendue est « {attendue} »" if attendue else "Toutes les étapes sont franchies")
         self._noter(jour, "étape", etape=etape, avis=avis)
 
-    def decider(self, jour: date, sens: str, motif: str, auteur: str, mention_recours: bool = True) -> Etat:
-        """Answer the request. `jour` is the day the applicant is told, from which the time to appeal runs."""
+    def examiner(self) -> Examen | None:
+        """What the rules in force on the day of the request give for its answers. None if the procedure has no such rules."""
+        depot = self._premier("dépôt")
+        if depot is None:
+            raise Irregularite("Ce dossier n'est pas encore déposé")
+        return self.demarche.droit and examiner(self.demarche.droit, depot["reponses"], depot["jour"])
+
+    def decider(
+        self, jour: date, sens: str, motif: str, auteur: str, mention_recours: bool = True, montant: float | None = None
+    ) -> Etat:
+        """Answer the request. `jour` is the day the applicant is told, from which the time to appeal runs.
+
+        `montant` is what is granted, the calculated amount if left out. The calculation is kept with the decision.
+        """
         if sens not in (ACCORD, REFUS):
             raise ValueError(f"unknown decision {sens}")
         etat = self.etat(jour)
@@ -214,8 +207,28 @@ class Dossier:
             raise Irregularite(f"Pièces manquantes : {', '.join(etat.manquantes)}")
         if not auteur.strip() or (sens == REFUS and not motif.strip()):
             raise Irregularite("Une décision porte le nom de son auteur, et un refus dit pourquoi")
-        self._noter(jour, "décision", sens=sens, motif=motif, auteur=auteur, mention_recours=mention_recours)
+        suite = self._comparer(sens, motif, montant)
+        self._noter(jour, "décision", sens=sens, motif=motif, auteur=auteur, mention_recours=mention_recours, **suite)
         return self.etat(jour)
+
+    def _comparer(self, sens: str, motif: str, montant: float | None) -> dict:
+        """What to keep of the calculation beside a decision. One that departs from it, or does without, says why."""
+        if self.demarche.droit is None:
+            return {} if montant is None else {"montant": montant}
+        try:
+            examen = self.examiner()
+        except HorsRegles as e:
+            examen, impossible = None, str(e)
+        if sens == REFUS:
+            montant = 0.0
+        elif montant is None:
+            montant = examen.montant if examen else 0.0
+        if sens == ACCORD and montant <= 0:
+            raise Irregularite("Un accord porte un montant")
+        ecart = examen is None or (sens == ACCORD) != examen.ouvert or abs(montant - examen.montant) >= 0.005
+        if ecart and not motif.strip():
+            raise Irregularite("Cette décision s'écarte du calcul, ou s'en passe : dire pourquoi")
+        return {"montant": montant, "ecart": ecart} | ({"examen": asdict(examen)} if examen else {"sans_calcul": impossible})
 
     # --- Where it stands
 

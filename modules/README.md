@@ -126,7 +126,33 @@ source = "Code fictif, art. 5"
 - `python lancer.py regles tests/regles/cas.toml` explains each result down to the data, then compares with the reform.
 
 `deliberation/` turns a proposal into a decision that can be checked: `textes` (compare, amend, keep arguments on their
-passage), `votes`, `assemblees` (notice, quorum, minutes) and `actes` (a register whose past cannot change unnoticed).
-`demarches/` follows a request from its form to the appeal. Both read the law of each body in `regles/`; `reglement.py` holds
-what they share. `droits/` says who may do what, through dated roles. `app/` puts accounts and screens on `deliberation/` and
-`droits/`. Not done yet: screens for `demarches/`, entitlement to what is asked.
+passage), `votes`, `assemblees` (notice, quorum, minutes), `actes` (a register whose past cannot change unnoticed) and `fabrique`
+(does the coded rule say what the adopted text says?). `demarches/` follows a request from its form to the appeal. Both read the
+law of each body in `regles/`; `reglement.py` holds what they share. `droits/` says who may do what, through dated roles,
+delegations, and organisations that people act for. `participation/` holds petitions, consultations and participatory budgets.
+`documents/` holds retention schedules and the search. `vie_privee/` says how long what concerns people is kept. `app/` puts
+accounts and screens on all of them but `demarches/`. Not done yet: screens for `registres/` and `demarches/`.
+
+## Registers and requests
+
+`registres/` keeps people, organisations, addresses and goods, or whatever `regles/registres/` declares, and the dated links
+between them. `python -m modules.registres.exemple` runs an invented one.
+
+- Nothing is overwritten. Each value has the day it became true and the day it was learned, so a late or corrected fact does not
+  hide what was believed before.
+- About people, each field must say why it is kept, and the register for how long. `a_effacer` lists what is due; someone erases.
+- An erased record leaves the journal whole: it holds sealed fingerprints and random codes, never the information. Copies and
+  backups are not reached.
+- Not here: who may read what, and the log of readings (lot 5.3), encryption of the file, merging two records of the same person.
+  It is meant for a few thousand records.
+
+`demarches/droit.py` answers "what am I entitled to?" with the dated rules of the country, on the day of the request.
+
+```
+python lancer.py droit                                                # the requests it can calculate
+python lancer.py droit tests/demarches/prime-parent-seul.toml detail  # one request, every step down to the article
+```
+
+It also lists what it assumed and what only a person can check. It never decides: a person does, and one who departs from the
+calculation must say why. France has two so far, prime d'activité and RSA. They take one month's income as unchanged, so the
+amount is an order of magnitude.

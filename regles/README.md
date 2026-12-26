@@ -1,6 +1,6 @@
 # regles
 
-The law of each body, as data. The code in `modules/deliberation/` and `modules/demarches/` names no country and no
+The law of each body, as data. The code in `modules/deliberation/`, `modules/demarches/` and `modules/registres/` names no country and no
 threshold: a new body is a new file here. Files starting with `exemple-` are not anybody's law, only a starting point.
 
 Every file has `nom` and `source`. A share is written as a fraction in quotes, `"3/5"`, because a decimal is not exact. An
@@ -57,8 +57,53 @@ end on a closed day to the next open one. Holidays are given by the caller, sinc
 The French files hold the general rule. Many procedures have their own time limits: planning permission, for one, no longer
 extends the time to go to court after an informal appeal since the law of 26 November 2025.
 
+A field of type `liste` holds lines, each with its own `champs`. `format` and `attendu` (the same in words), `minimum`, `cle`
+(check digits: `luhn`) refuse a wrong value; `raison` says why it is asked.
+
+`droit` ties the form to dated rules (see `modules/README.md`):
+
+| Field | What it sets |
+|---|---|
+| `regles`, `lu_le` | rule files, from the root of the repository, and the day they were last checked against the law |
+| `resultat`, `unite` | the rule that gives the amount |
+| `donnees`, `membres`, `donnees_membres` | which field gives which data, for the household and for each line of the list; a date gives an age |
+| `conditions` | rules that must hold, or nothing is due |
+| `coherence` | rules that must hold, or the answers contradict each other and the form is refused |
+| `a_verifier` | what no rule covers, left to a person |
+
+`demarches/droits/fr-conditions.toml` adds the conditions of RSA and prime d'activité that `packs/fr/regles/` leaves out: age,
+studies, residence. They were read on service-public.gouv.fr, not in the law, and no lawyer has checked them. That silence means
+refusal after two months is the general rule, not one found for these two benefits.
+
+## registres
+
+| Field | What it sets |
+|---|---|
+| `registres.<code>` | `nom`, `champs`; `uniques` (no two records share it); `ressemblance` (all alike, probably the same) |
+| `personnel`, `conservation` | about people: every field needs a `raison`, and a closed record has a time after which it is erased |
+| `liens.<code>` | `nom`, `de`, `vers`, `champs`; `un_seul` for one at a time |
+
 ## droits
 
-`roles` gives each role its `nom` and its `droits`: `lire`, `proposer`, `amender`, `debattre`, `voter`, `presider`, `signer`,
-`publier`, `organiser`. `fondateur` lists the roles of whoever creates the group. Someone can always organise: the last
-mandate that allows it cannot be ended.
+`roles` gives each role its `nom` and its `droits`: `lire`, `proposer`, `amender`, `debattre`, `participer`, `voter`, `presider`, `signer`,
+`publier`, `archiver`, `organiser`. `fondateur` lists the roles of whoever creates the group. Someone can always organise: the last
+mandate that allows it cannot be ended. `delegables` lists the rights a holder may lend, never `voter` nor `organiser`, and
+`delegation_max` how long at most.
+
+## participation
+
+`[petition]`: `seuil` is the share of those who may sign, with a `minimum`; signatures are collected for `duree`, and the body
+answers within `reponse` once the threshold is reached. `[consultation]`: under `reponses_min` answers, nothing is published.
+`[budget]`: `methode` is `majoritaire` (most approved projects first) or `parts_egales` (method of equal shares: the budget is
+split between voters, so that a majority cannot take all of it).
+
+## conservation
+
+`[series.<code>]` is one kind of document: `nom`, `source`, `depart` (the event that starts the time), `duree` (none: kept for
+ever), `sort` once it is over (`conserver`, `eliminer`, `trier`), and `reserve = true` when only those with the right `archiver` may
+read it.
+
+## vie_privee
+
+`journal_acces` and `courrier` are the time each line of the access log, and each ended exchange of letters, is kept. `sauvegardes` is
+the number of daily copies. `autorite` says who hears complaints in the country, and `base` why the body may keep these data.
