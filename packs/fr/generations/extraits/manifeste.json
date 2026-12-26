@@ -1,0 +1,38 @@
+{
+  "population": {
+    "titre": "Population par âge au 1er janvier, sept scénarios ; 105 = 105 ans ou plus",
+    "source": "Insee, projections de population 2026, France",
+    "licence": "Licence Ouverte 2.0",
+    "lien": "https://www.insee.fr/fr/statistiques/8991068",
+    "fichiers": [
+      "https://www.insee.fr/fr/statistiques/fichier/8990852/00_central.xlsx",
+      "https://www.insee.fr/fr/statistiques/fichier/8990856/11_fec_haute.xlsx",
+      "https://www.insee.fr/fr/statistiques/fichier/8990856/12_fec_basse.xlsx",
+      "https://www.insee.fr/fr/statistiques/fichier/8990856/13_ev_haute.xlsx",
+      "https://www.insee.fr/fr/statistiques/fichier/8990856/14_ev_basse.xlsx",
+      "https://www.insee.fr/fr/statistiques/fichier/8990856/15_smi_haut.xlsx",
+      "https://www.insee.fr/fr/statistiques/fichier/8990856/16_smi_bas.xlsx"
+    ],
+    "extrait_le": "2026-12-26",
+    "observations": 742,
+    "sha256": "d613a2cc0eb0f6f72ec72952f5eb83e407ac245d35a916a4ece443e91e77b929"
+  },
+  "deces": {
+    "titre": "Décès par âge atteint dans l'année, sept scénarios ; 105 = 105 ans ou plus",
+    "source": "Insee, projections de population 2026, France",
+    "licence": "Licence Ouverte 2.0",
+    "lien": "https://www.insee.fr/fr/statistiques/8991068",
+    "fichiers": [
+      "https://www.insee.fr/fr/statistiques/fichier/8990852/00_central.xlsx",
+      "https://www.insee.fr/fr/statistiques/fichier/8990856/11_fec_haute.xlsx",
+      "https://www.insee.fr/fr/statistiques/fichier/8990856/12_fec_basse.xlsx",
+      "https://www.insee.fr/fr/statistiques/fichier/8990856/13_ev_haute.xlsx",
+      "https://www.insee.fr/fr/statistiques/fichier/8990856/14_ev_basse.xlsx",
+      "https://www.insee.fr/fr/statistiques/fichier/8990856/15_smi_haut.xlsx",
+      "https://www.insee.fr/fr/statistiques/fichier/8990856/16_smi_bas.xlsx"
+    ],
+    "extrait_le": "2026-12-26",
+    "observations": 742,
+    "sha256": "24cfb6ae2695f69cd78d147204805e26ba743e85f0990643187f3b6b2943b288"
+  }
+}

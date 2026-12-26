@@ -1,0 +1,114 @@
+# What each age works, receives and pays in France. Published figures retyped; what was drawn between them says so.
+# A profile gives one value per age named; ages in between lie on a straight line, ages outside keep the nearest value.
+
+[emploi]
+titre = "Part des personnes en emploi à chaque âge, en %"
+source = "Insee, enquête Emploi 2025 : 34,5 % de 15 à 24 ans, 82,8 % de 25 à 49 ans, 69,2 % de 50 à 64 ans ; taux d'activité de 83,0 % de 55 à 59 ans, 47,0 % de 60 à 64 ans, 11,4 % de 65 à 69 ans"
+liens = ["https://www.insee.fr/fr/statistiques/2490449", "https://www.insee.fr/fr/statistiques/8733063"]
+limite = "Le détail par année d'âge est dessiné ici pour retrouver les moyennes publiées de chaque tranche"
+valeurs = { 14 = 0, 15 = 2, 16 = 5, 17 = 10, 18 = 22, 19 = 33, 20 = 42, 21 = 50, 22 = 57, 23 = 64, 24 = 70, 25 = 82.8, 49 = 82.8, 50 = 84.4, 54 = 84.4, 55 = 82, 56 = 81, 57 = 80, 58 = 78, 59 = 74, 60 = 68, 61 = 60, 62 = 44, 63 = 31, 64 = 21, 65 = 17, 66 = 13, 67 = 11, 68 = 8, 69 = 7, 70 = 3, 74 = 3, 75 = 0 }
+
+chomage = 7.6  # % of the labour force in 2025, same survey
+
+[retraites]
+titre = "Part des personnes déjà à la retraite à chaque âge, en %"
+source = "Drees, Les retraités et les retraites, édition 2026, fiche 15 : 9 % à 60 ans, 19 % à 61 ans, 48,1 % à 62 ans, 85 % à 65 ans, fin 2024"
+liens = ["https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-10/RR2026%20-%20Fiche%2015%20-%20L%E2%80%99%C3%A2ge%20moyen%20de%20d%C3%A9part%20%C3%A0%20la%20retraite%20et%20son%20%C3%A9volution.pdf"]
+limite = "Les autres âges sont dessinés ici pour retrouver l'âge moyen de départ publié : 62 ans et 11 mois en 2024"
+valeurs = { 54 = 0, 55 = 2, 56 = 2, 57 = 3, 58 = 4, 59 = 5, 60 = 9, 61 = 19, 62 = 48.1, 63 = 65, 64 = 75, 65 = 85, 66 = 91, 67 = 96, 68 = 98, 69 = 99, 70 = 100 }
+
+[salaire]
+titre = "Revenu salarial annuel moyen d'un salarié, en euros"
+source = "Insee, Emploi, chômage, revenus du travail, édition 2026, fiche 30 : 10 170 € avant 25 ans, 23 480 € de 25 à 39 ans, 29 110 € de 40 à 49 ans, 31 010 € de 50 à 54 ans, 28 730 € à partir de 55 ans"
+liens = ["https://www.insee.fr/fr/statistiques/8733097"]
+limite = "Salariés seulement, supposés représenter aussi les indépendants. Chaque moyenne est placée au milieu de sa tranche"
+valeurs = { 20 = 10170, 32 = 23480, 44.5 = 29110, 52 = 31010, 60 = 28730 }
+
+[revenu]
+titre = "Revenu avant transferts du ménage selon l'âge de sa personne de référence, en euros par unité de consommation"
+source = "Insee Analyses 88, comptes nationaux distribués 2019, figure 5"
+liens = ["https://www.insee.fr/fr/statistiques/7669723"]
+limite = "Âge de la personne de référence, prêté ici à chaque adulte. Avant 25 ans, seul le salaire est retenu : beaucoup vivent chez leurs parents"
+valeurs = { 27 = 34840, 32 = 39990, 37 = 43800, 42 = 46140, 47 = 47290, 52 = 53320, 57 = 60810, 62 = 39520, 67 = 18880, 72 = 15510, 77 = 12840, 85 = 13010 }
+
+# Levies as a share of income before transfers plus cash transfers, same source, figure 6.
+[taux.consommation]
+titre = "Taxes sur les produits, en % du revenu"
+valeurs = { 21 = 20.2, 27 = 14.1, 32 = 12.7, 37 = 12, 42 = 11.6, 47 = 11.4, 52 = 10.5, 57 = 9.4, 62 = 10.6, 67 = 12.9, 72 = 13.1, 77 = 13.7, 85 = 13.7 }
+[taux.production]
+titre = "Taxes sur la production et impôt sur les sociétés, en % du revenu"
+valeurs = { 21 = 1.8, 27 = 2.2, 32 = 2.7, 37 = 2.8, 42 = 2.9, 47 = 2.9, 52 = 2.8, 57 = 2.9, 62 = 3.3, 67 = 4, 72 = 4.2, 77 = 4.6, 85 = 4.7 }
+[taux.revenus]
+titre = "Impôts sur les revenus et le patrimoine, en % du revenu"
+valeurs = { 21 = 8.9, 27 = 10.3, 32 = 10.2, 37 = 11.4, 42 = 12.3, 47 = 12.8, 52 = 14.8, 57 = 16.1, 62 = 15.7, 67 = 15.5, 72 = 17, 77 = 14.6, 85 = 13.6 }
+
+[sante]
+titre = "Soins remboursables par personne et par an, en euros, ville (2022) et hôpital (2021)"
+source = "Sécurité sociale, rapport d'évaluation maladie, indicateur 1.6.3 : 2 135 € avant 2 ans, 870 € de 2 à 16 ans, 4 195 € de 60 à 74 ans, 8 363 € à partir de 85 ans, 2 538 € en moyenne"
+liens = ["https://evaluation.securite-sociale.fr/home/maladie/1.6.3.%20Recours%20aux%20soins%20et%20cons.html"]
+limite = "La valeur à 40 ans est déduite de la moyenne publiée. Personnes ayant consommé des soins, hors dépassements"
+moyenne = 2538
+age_deduit = 40
+valeurs = { 0 = 2135, 1 = 2135, 2 = 870, 16 = 870, 67 = 4195, 90 = 8363 }
+
+[autonomie]
+titre = "Part des personnes qui reçoivent l'allocation personnalisée d'autonomie, en %"
+source = "Drees, L'aide sociale aux personnes âgées ou handicapées, édition 2025, fiche 6, fin 2023 : moyenne des hommes et des femmes"
+liens = ["https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-09/PAPH%20-%20Fiche%2006%20-%20L%E2%80%99allocation%20personnalis%C3%A9e%20d%E2%80%99autonomie%20%28APA%29_0.pdf"]
+limite = "Les deux sexes comptent autant ; de 90 ans et plus, une seule valeur est publiée"
+valeurs = { 59 = 0, 62 = 0.5, 67 = 1.45, 72 = 2.8, 77 = 5.4, 82 = 11.9, 87 = 23.9, 93 = 50 }
+
+[eleves]
+titre = "Dépense par élève, en euros par an, multipliée par la part des jeunes scolarisés"
+source = "Depp, compte de l'éducation 2025 : 9 440 € dans le premier degré, 11 780 € dans le second"
+liens = ["https://www.education.gouv.fr/depp/en-2025-1992-milliards-d-euros-consacres-l-education-soit-67-du-pib-506005"]
+limite = "Tous les jeunes de 3 à 17 ans sont supposés à l'école"
+valeurs = { 2 = 0, 3 = 9440, 10 = 9440, 11 = 11780, 17 = 11780, 18 = 0 }
+
+[etudiants]
+titre = "Part des jeunes dans l'enseignement supérieur, en %"
+source = "Choix : de 65 % à 18 ans à zéro à 27 ans, pour retrouver environ trois millions d'étudiants"
+liens = []
+limite = "Profil dessiné, non publié"
+valeurs = { 17 = 0, 18 = 65, 20 = 55, 27 = 0 }
+
+[famille]
+titre = "Enfants qui ouvrent droit aux prestations familiales"
+source = "Droit actuel : jusqu'à 19 ans"
+liens = []
+limite = "Le même montant est prêté à chaque enfant"
+valeurs = { 0 = 1, 19 = 1, 20 = 0 }
+
+[petite_enfance]
+titre = "Enfants de moins de 3 ans"
+source = "Accueil du jeune enfant : définition"
+liens = []
+limite = ""
+valeurs = { 0 = 1, 2 = 1, 3 = 0 }
+
+[chomage]
+titre = "Chômage et revenus de remplacement, en euros par unité de consommation"
+source = "Insee Analyses 88, comptes nationaux distribués 2019, figure 7"
+liens = ["https://www.insee.fr/fr/statistiques/7669723"]
+limite = "Âge de la personne de référence"
+valeurs = { 17 = 0, 21 = 1510, 27 = 1880, 32 = 2040, 37 = 2080, 42 = 1920, 47 = 2150, 52 = 2590, 57 = 3810, 62 = 3310, 67 = 780, 72 = 380, 77 = 180, 85 = 250 }
+
+[solidarite]
+titre = "Prestations sociales en espèces, en euros par unité de consommation"
+source = "Insee Analyses 88, comptes nationaux distribués 2019, figure 7"
+liens = ["https://www.insee.fr/fr/statistiques/7669723"]
+limite = "Âge de la personne de référence ; comprend aussi les prestations familiales, comptées ici à part"
+valeurs = { 17 = 0, 21 = 1530, 27 = 1690, 32 = 2260, 37 = 2500, 42 = 2580, 47 = 2160, 52 = 1620, 57 = 1200, 62 = 1250, 67 = 1370, 72 = 1320, 77 = 1430, 85 = 1470 }
+
+# Size of each item in 2025, in % of GDP.
+[tailles]
+source = "Haut-commissariat à la stratégie et au plan, octobre 2026, pour les six premiers ; OCDE, dépenses par fonction 2024, pour le chômage (GF1005) et la solidarité (invalidité, logement, exclusion : GF1001, GF1006, GF1007) ; Depp pour le supérieur (13 350 € par étudiant, part publique d'environ 80 %)"
+liens = ["https://www.strategie-plan.gouv.fr/files/files/Publications/2026/2026-10-02%20-%20DT%20Fipu%20%C3%A0%20horizon%202050/HCSP-2026-DT-FIPU-02octobre9h14h-FINAL-COUV.pdf"]
+limite = "Tout le reste (administration, défense, équipements, entreprises) est partagé également entre les habitants"
+valeurs = { retraites = 14.1, sante = 9.0, autonomie = 1.1, ecole = 3.7, famille = 1.0, petite_enfance = 0.5, superieur = 1.1, chomage = 1.65, solidarite = 4.8 }
+
+# How income before transfers splits, in % of GDP.
+[partage]
+source = "Insee, comptes nationaux 2024 : le revenu national net vaut environ 82 % du PIB ; les salaires cotisations comprises et le travail des indépendants, environ 60 %"
+limite = "Ordres de grandeur arrondis. Ce qui n'est pas du travail revient au capital, réparti par âge par différence avec le revenu publié"
+valeurs = { travail = 60, revenu_national = 82 }

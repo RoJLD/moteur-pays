@@ -13,6 +13,8 @@ from modules.circuit.modele import Etat, simuler
 from modules.dette_publique.scenarios import base
 from modules.dsge.lecture import reponse
 from modules.foyers.cout import Cout, chiffrer
+from modules.generations.lecture import selon_la_naissance as par_naissance
+from modules.generations.modele import DEPART, DEPENSES
 from modules.menages.effets import Part
 from modules.plans.hypotheses import RACINE, ecoles
 from modules.plans.plan import Mesure, Plan, verifier
@@ -113,6 +115,29 @@ def anticipee(r: Reforme) -> list[tuple[float, float]]:
     annees = base(r.plan.pays)[1].annees
     marches = [(CORRESPONDANCES[m.levier][0], max(0, debut - annees[0]), -x) for m in r.plan.mesures for debut, x in m.marches()]
     return reponse(r.plan.pays, marches, len(annees))
+
+
+# Where the accounts by age put each measure; `retraites` when it bears on pensions alone.
+POSTES = {
+    "fonctionnement": "commun",
+    "investissement": "commun",
+    "prestations": "solidarite",
+    "tva": "consommation",
+    "impot_menages": "revenus",
+    "cotisations_employeurs": "travail",
+    "impot_societes": "production",
+}
+
+
+def selon_la_naissance(r: Reforme) -> tuple[dict[int, float], float]:
+    """({year of birth: euros won or lost over the rest of life}, points of debt in 2070), before any effect on activity."""
+    fin, ajouts = base(r.plan.pays)[1].annees[-1], {}
+    for i, a in enumerate(range(DEPART, fin + 1)):
+        for p in r.montants(a):
+            poste = "retraites" if p.mesure == "prestations" and p.cle == "retraites" else POSTES[p.mesure]
+            serie = ajouts.setdefault(poste, [0.0] * (fin + 1 - DEPART))
+            serie[i] += p.montant if poste in DEPENSES else -p.montant
+    return par_naissance(r.plan.pays, {k: tuple(v) for k, v in ajouts.items()})
 
 
 def selon_les_ecoles(r: Reforme) -> dict[str, tuple[float, float]]:

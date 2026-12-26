@@ -1,0 +1,93 @@
+# The choices of modules/generations: what the next 45 years look like. Same format as circuit.toml: `valeur` is used, `plage` is
+# what published work allows. Two of them were fitted on results of the Conseil d'orientation des retraites (COR), and say so.
+
+[productivite]
+nom = "Hausse de la productivité du travail (% par an)"
+valeur = 0.7
+plage = [0.4, 1.0]
+origine = "étude"
+source = "COR, juin 2026 : scénario de référence et variantes"
+
+[chomage]
+nom = "Chômage à partir de 2040 (% des actifs)"
+valeur = 7.0
+plage = [5.0, 10.0]
+origine = "étude"
+source = "COR, juin 2026 : scénario de référence et variantes"
+
+[recul_acquis]
+nom = "Recul de l'âge moyen de départ déjà prévu par les règles, d'ici à 2040 (années)"
+valeur = 1.5
+plage = [0.8, 2.0]
+origine = "étude"
+source = "COR, juin 2026 : de 63,1 ans en 2025 à 64,6 ans dans les années 2040"
+
+[emploi_reporte]
+nom = "Emploi gagné quand on part plus tard (part de l'emploi des plus jeunes que l'on garde)"
+valeur = 1.0
+plage = [0.5, 1.0]
+origine = "choix"
+source = "1 : à 63 ans on travaille autant qu'à 62 ans auparavant, pour un an de recul. Une partie des reportés est au chômage, malade ou aux minima"
+
+[annee_legale]
+nom = "Recul de l'âge moyen de départ quand l'âge légal monte d'un an (années)"
+valeur = 0.25
+plage = [0.2, 0.6]
+origine = "calée"
+source = "Calé pour retrouver l'effet d'un an d'âge légal sur le PIB au bout de dix ans publié par le COR : de 0,5 à 0,7 %"
+
+[decrochage]
+nom = "Baisse de la première pension, relativement aux salaires, d'une génération à la suivante (%)"
+valeur = 0.2
+plage = [0.0, 0.5]
+origine = "calée"
+source = "Calé sur la pension moyenne relative du COR : 54,6 % des revenus d'activité en 2025, 48,8 % en 2055, 45,3 % en 2070"
+
+[salaires_de_reference]
+nom = "Années de salaires passés, revalorisés sur les prix, que compte la première pension"
+valeur = 8.0
+plage = [0.0, 12.0]
+origine = "choix"
+source = "Les 25 meilleures années sont vieilles de 12 ans en moyenne ; les retraites complémentaires suivent davantage les salaires"
+
+[indexation]
+nom = "Part de la hausse des salaires réels donnée chaque année aux retraités"
+valeur = 0.0
+plage = [0.0, 1.0]
+origine = "loi"
+source = "Loi : les pensions suivent les prix"
+
+[sante_en_plus]
+nom = "Hausse des soins par personne au-delà des salaires, à âge égal, jusqu'en 2035 (% par an)"
+valeur = 0.5
+plage = [0.0, 1.0]
+origine = "choix"
+source = "Haut-commissariat, octobre 2026 : les maladies chroniques progressent à âge égal jusqu'en 2035, puis se stabilisent. Le chiffre n'est pas publié"
+
+[classes]
+nom = "Part de la baisse du nombre d'élèves qui réduit la dépense d'école"
+valeur = 0.6
+plage = [0.0, 1.0]
+origine = "étude"
+source = "Haut-commissariat, octobre 2026"
+
+[allocations]
+nom = "Part de la hausse des salaires réels donnée aux prestations familiales"
+valeur = 0.0
+plage = [0.0, 1.0]
+origine = "loi"
+source = "Haut-commissariat, octobre 2026 : elles suivent les prix"
+
+[prix]
+nom = "Hausse des prix (% par an)"
+valeur = 1.75
+plage = [1.0, 2.5]
+origine = "étude"
+source = "COR : hypothèse de long terme"
+
+[ecart_taux]
+nom = "Taux payé sur la dette moins croissance, à partir de 2035 (points)"
+valeur = 0.5
+plage = [-0.5, 1.5]
+origine = "étude"
+source = "Haut-commissariat, octobre 2026 ; plage choisie"

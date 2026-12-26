@@ -15,7 +15,16 @@ from modules.foyers.cout import afficher_cout
 from modules.menages.commande import afficher_effets, decrire
 from modules.menages.effets import apres_reactions, au_depart, perdants, pib, resumer
 from modules.menages.population import construire
-from modules.reformes.reforme import Reforme, activite, anticipee, chiffree, lire_reforme, reformes, selon_les_ecoles
+from modules.reformes.reforme import (
+    Reforme,
+    activite,
+    anticipee,
+    chiffree,
+    lire_reforme,
+    reformes,
+    selon_la_naissance,
+    selon_les_ecoles,
+)
 from modules.regles.cas_types import afficher_reforme
 from modules.regles.commande import lancer_regles
 
@@ -75,6 +84,15 @@ def afficher_montants(r: Reforme) -> None:
         print(f"  {nom:34}{_signe(activite_):>7}{_signe(points):>8}")
     print("Les écoles lisent des études ; elles ne savent pas à qui va l'argent, qui ne change donc pas leur réponse")
     print("Le DSGE suppose que chacun remboursera la dette et le sait : il ne dit donc rien de la dette elle-même")
+    if r.plan.pays == "fr":
+        afficher_naissances(r)
+
+
+def afficher_naissances(r: Reforme) -> None:
+    effets, points = selon_la_naissance(r)
+    print("\nSelon l'année de naissance, sur le reste de la vie, en milliers d'euros par personne, sans réaction de l'activité")
+    print("  " + "".join(f"{b:>8}" for b in effets) + "\n  " + "".join(f"{_signe(x / 1000):>8}" for x in effets.values()))
+    print(f"  Dette laissée en 2070, si les mesures durent jusque-là : {_signe(points)} points de PIB")
 
 
 def comparer() -> None:
