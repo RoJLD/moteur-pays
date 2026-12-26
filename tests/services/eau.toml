@@ -1,0 +1,8 @@
+# An invented home in the area of Angers. Paths are relative to this file.
+service = "../../regles/services/fr-angers-eau.toml"
+debut = 2026-01-01
+fin = 2027-01-01
+quantite = 120
+
+[donnees]
+raccorde = true

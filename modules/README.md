@@ -211,6 +211,20 @@ They take one month's income as unchanged, so the amount is an order of magnitud
 - Not here: real maps, curved borders, relief, the look of a building, demolition, housing estates, and what councils exempt.
   Prefer metres in a projected system: degrees would give wrong areas.
 
+## Water, waste and transport
+
+`services_publics/` follows a service from the reading of a meter to its accounts.
+
+- `python lancer.py services` reads the real 2025 accounts of the services of Angers Loire Métropole: what users, taxes and grants
+  pay, what running the service leaves, and the price rise a given spending would need.
+- `python lancer.py services facture tests/services/eau.toml` computes one bill down to the vote behind each price. The water bill
+  the council publishes for 120 m³ is found to the cent, before and after the rise of April 2026.
+- `abonnement` keeps readings, bills cut wherever a price changes, leaks (what exceeds twice the usual use is given back once a
+  repair is proved), payments and reminders. `flux` turns bills into ledger entries, none of which names a user.
+- A service is a file of `regles/services/`; one that charges by the bin is given as an invented example.
+- Not here: direct debit, a scale by blocks of use when the price changes mid-bill, and the link between a bill and a published
+  account, which also holds sales to other towns.
+
 ## Budget and books
 
 `comptabilite/` keeps the budget and the books of a small institution, from the vote to the closing, and turns them into flows of

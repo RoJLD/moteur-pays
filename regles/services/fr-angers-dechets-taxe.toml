@@ -1,0 +1,51 @@
+# The waste tax in the area of Angers in 2025. It is set on a home's rental value, whatever is thrown away.
+# Left out: the management fee the State adds, whose rate we have not checked.
+
+[entites.logement]
+nom = "Logement"
+[donnees.valeur_locative]
+nom = "Valeur locative cadastrale"
+entite = "logement"
+[donnees.zone]
+nom = "Zone de collecte, de 1 à 4"
+entite = "logement"
+
+[parametres.taux_zone_1]
+nom = "Taux de la zone 1, en %"
+[[parametres.taux_zone_1.versions]]
+debut = 2025-01-01
+fin = 2026-01-01
+valeur = 8.71
+source = "Angers Loire Métropole, délibération DEL-2025-42 du 17 mars 2025"
+lien = "https://presse.angers.fr/private/uploads/piecesjointes/cahier-des-deliberations-conseil-communautaire-1703.pdf"
+[parametres.taux_zone_2]
+nom = "Taux de la zone 2, en %"
+[[parametres.taux_zone_2.versions]]
+debut = 2025-01-01
+fin = 2026-01-01
+valeur = 7.52
+source = "Angers Loire Métropole, délibération DEL-2025-42 du 17 mars 2025"
+[parametres.taux_zone_3]
+nom = "Taux de la zone 3, en %"
+[[parametres.taux_zone_3.versions]]
+debut = 2025-01-01
+fin = 2026-01-01
+valeur = 10.39
+source = "Angers Loire Métropole, délibération DEL-2025-42 du 17 mars 2025"
+[parametres.taux_zone_4]
+nom = "Taux de la zone 4, en %"
+[[parametres.taux_zone_4.versions]]
+debut = 2025-01-01
+fin = 2026-01-01
+valeur = 8.23
+source = "Angers Loire Métropole, délibération DEL-2025-42 du 17 mars 2025"
+
+[regles.taxe_dechets]
+nom = "Taxe d'enlèvement des ordures ménagères"
+entite = "logement"
+[[regles.taxe_dechets.versions]]
+debut = 2025-01-01
+fin = 2026-01-01
+formule = "arrondi(valeur_locative / 2 / 100 * (taux_zone_1 if zone == 1 else (taux_zone_2 if zone == 2 else (taux_zone_3 if zone == 3 else taux_zone_4))))"
+source = "CGI, art. 1520 à 1526"
+lien = "https://www.justice.fr/fiche/taxe-redevance-enlevement-ordures-menageres-teom-reom"

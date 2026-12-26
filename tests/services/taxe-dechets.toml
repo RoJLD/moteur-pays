@@ -1,0 +1,7 @@
+nom = "Taxe des déchets d'un logement inventé d'Angers"
+jour = 2025-06-01
+regles = ["../../regles/services/fr-angers-dechets-taxe.toml"]
+
+[cas.logement.appartement]
+valeur_locative = 4000
+zone = 1

@@ -1,0 +1,9 @@
+nom = "Collecte des déchets, ville inventée"
+source = "Exemple inventé"
+regles = ["regles/services/exemple-dechets-tarif.toml"]
+quantite = "levees"
+duree = "annee"
+unite = "bacs"
+paiement = { mois = 1 }
+relances = [{ nom = "Rappel", delai = { jours = 10 } }]
+parts = [{ regle = "redevance", vers = "dechets", operation = "P11" }]

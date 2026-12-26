@@ -202,3 +202,13 @@ one for each kind of decision: `ordinaire`, `election`, and others such as `stat
   `mesure`, `max` or `min`, `par` (for each home, say), `usages` it is limited to, and `debut` and `fin`. An area may be
   `urbaine`, `protege`, need an `accord`, or have `silence_refus`.
 - A cadastre: `parcelles`, each with its `contour` in metres, and its `detenteurs` as codes with shares.
+
+## services
+
+| Field | What it sets |
+|---|---|
+| `regles`, `parts` | dated rules that price the service; each part names its rule, who receives it (`vers`) and its `operation` |
+| `quantite`, `duree`, `unite` | the data that hold what was used and the share of a year billed |
+| `paiement`, `relances` | time to pay, then each reminder with its own time; `apres_aide` waits for the answer to a request for help |
+| `fuite` | beyond `facteur` times the usual use of the last `annees`, the excess is given back if a repair is proved within `attestation` |
+| `aide`, `coupure_interdite` | how long a request for help holds reminders back; whether a main home can be cut off |
