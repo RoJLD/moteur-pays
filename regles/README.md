@@ -193,3 +193,12 @@ one for each kind of decision: `ordinaire`, `election`, and others such as `stat
 | `vote` | `a_jour`, `anciennete`, `age_min` |
 | `tarifs.<code>` | `montant`, `age_min`, `age_max`, `organisation`, `libre` (the member may give more) |
 | `fonctions.<code>` | `minimum` and `nombre` of holders, `gestes` they may do |
+
+## urbanisme
+
+- A country's file (`fr.toml`): `regles`, dated rules that must define `formalite`, `delai_instruction`, `architecte` and
+  `versements_taxe`; `demarches`, the request for each level of `formalite`; `beneficiaires`, who receives each share of the tax.
+- A plan: `usages`, `zones`, and `servitudes` laid over them. Each area has `contours`, `interdits` (uses) and `regles`; a rule has
+  `mesure`, `max` or `min`, `par` (for each home, say), `usages` it is limited to, and `debut` and `fin`. An area may be
+  `urbaine`, `protege`, need an `accord`, or have `silence_refus`.
+- A cadastre: `parcelles`, each with its `contour` in metres, and its `detenteurs` as codes with shares.

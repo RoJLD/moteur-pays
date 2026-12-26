@@ -7,6 +7,7 @@ python lancer.py pays
 python lancer.py regles tests/regles/cas.toml   # dated rules applied to one case (see modules/regles/commande.py)
 python lancer.py cas-types       # France's own rules applied to typical households (see modules/regles/cas_types.py)
 python lancer.py droit tests/demarches/prime-parent-seul.toml  # what a request entitles to (see modules/demarches/commande.py)
+python lancer.py urbanisme tests/urbanisme/maison.toml  # may this be built, what to ask, what tax (see modules/urbanisme/commande.py)
 python lancer.py cout            # what a change of rules costs, and who gains (see modules/foyers/README.md)
 python lancer.py branches        # who depends on whom, in 38 branches (see modules/branches/commande.py)
 python lancer.py circuit         # what a measure does once everyone has reacted (see modules/circuit/commande.py)
@@ -215,6 +216,10 @@ def main() -> int:
         from modules.demarches.commande import lancer_droit
 
         return lancer_droit(options)
+    if demande == "urbanisme":
+        from modules.urbanisme.commande import lancer_urbanisme
+
+        return lancer_urbanisme(options)
     if demande == "cout":
         from modules.foyers.cout import lancer_cout
 

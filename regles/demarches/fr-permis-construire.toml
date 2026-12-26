@@ -1,0 +1,26 @@
+# Three months is the general case; `modules/urbanisme` sets two for a house, and one more in protected areas.
+nom = "Permis de construire"
+source = "France, code de l'urbanisme, articles L. 421-1 (champ), R. 423-23 (deux ou trois mois), R. 424-1 (silence), L. 600-12-2 (recours) ; lu sur service-public.gouv.fr, fiche F1986, et sur la fiche 4 du ministère chargé du logement pour les recours"
+delai = { mois = 3 }
+silence = "acceptation"
+incomplet = "repart"
+pieces = [
+    { code = "situation", nom = "Plan de situation du terrain" },
+    { code = "masse", nom = "Plan de masse" },
+    { code = "coupe", nom = "Plan en coupe" },
+    { code = "notice", nom = "Notice qui décrit le terrain et le projet" },
+    { code = "facades", nom = "Plans des façades et toitures" },
+    { code = "insertion", nom = "Image du projet dans son environnement" },
+]
+
+# Since the law of 26 November 2025, asking the mayor again no longer extends the time to go to court: no `proroge` here.
+[[recours]]
+code = "gracieux"
+nom = "Recours gracieux, devant le maire"
+delai = { mois = 1, franc = true, report = true }
+reponse = { mois = 2 }
+
+[[recours]]
+code = "contentieux"
+nom = "Recours devant le tribunal administratif"
+delai = { mois = 2, franc = true, report = true }

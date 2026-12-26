@@ -196,6 +196,21 @@ They take one month's income as unchanged, so the amount is an order of magnitud
 - Not here: the bank transfer, fraud and its penalties, half months, yearly increases of a pension, and the comparison with the
   budget voted, which needs every beneficiary. A correction owed is paid even when an older overpayment remains.
 
+## Land and building
+
+`urbanisme/` goes from a plot to the tax on what is built there: `python -m modules.urbanisme.exemple`, or
+`python lancer.py urbanisme tests/urbanisme/maison.toml detail` for one project.
+
+- `cadastre`: plots through time, who holds them and in what shares. A division must cover exactly the plot it replaces.
+- `plan`: zones, their limits, and restrictions laid over them. Each rule is respected, broken, or left to check when the project
+  does not say; built share and distances are measured on the drawings.
+- `autorisation`: which permission to ask and how long the answer takes, by the country's dated rules; then the request, through
+  `demarches/`, and the tax, as ledger entries.
+- The plan and the cadastre are invented examples; the thresholds and the tax are France's. A country is a file like
+  `regles/urbanisme/fr.toml`.
+- Not here: real maps, curved borders, relief, the look of a building, demolition, housing estates, and what councils exempt.
+  Prefer metres in a projected system: degrees would give wrong areas.
+
 ## Budget and books
 
 `comptabilite/` keeps the budget and the books of a small institution, from the vote to the closing, and turns them into flows of
