@@ -234,6 +234,30 @@ area. The rate only changes what new borrowing costs.
 | United States, six countries | South Korea +0.11 %, Germany +0.07 %, Italy +0.06 %, Japan +0.06 %, France +0.05 % |
 | Germany, with the shared rate | the rate rises by 0.14 point; French debt in 2035 is 0.20 point of GDP higher, against 0.04 lower by trade alone |
 
+A union can also borrow in its own name: `[emprunt.<union>.montant_an]`, in points of the union's GDP. Each member receives
+its share of that GDP to spend, which lifts its activity and leaves its own balance alone, then pays its share of the
+interest. The union pays the average of what its known members pay on new borrowing, weighted by their GDP, and repays
+nothing over the years run. Each member's part of the common debt is shown beside its own. Members without a pack receive
+their share too and are assumed not to move, so what they would buy from the others is missing.
+
+For a scenario that names a union with budget rules, each member's own path is read against the reference values: the years
+with a deficit above 3 % of GDP, and the average fall of the debt against the one asked (1 point a year above 90 % of GDP,
+half a point between 60 and 90 %). Common debt is not in a member's own debt. Only the reference values are read: the
+spending path agreed with each country and the balance corrected for the cycle are not computed.
+
+```
+python lancer.py monde scenarios/monde/relances-nationales.toml  # France, Germany and Italy each borrow to spend
+python lancer.py monde scenarios/monde/emprunt-commun.toml       # the same spending, paid by a common loan
+```
+
+| Scenario, 1 point of GDP for two years in France, Germany and Italy | Debt in 2035, against the path without spending |
+|---|---|
+| Each borrows alone | France +1.10 point of GDP, Germany +1.13, Italy +1.22. Written before the run: more than 2 points for Italy. Italy does pay most, but the guess was too high |
+| The union borrows | own debt 0.5 point lower than without spending, plus 1.6 point of common debt; against borrowing alone, Italy −0.10, France −0.09, Germany +0.05. Written before the run: Italy gains, Germany loses, under 0.2 point each. It held |
+
+In both cases France and Germany stay above 3 % of deficit in each of the ten years, with or without the spending, and their
+debt rises; Italy's falls, by less than the point a year asked.
+
 The ECB's EAGLE model finds under 0.1 % for the rest of the euro area after such a German stimulus when interest rates
 react, and 0.25 % at most when they are held. That estimate is for the rest of the euro area, not France, and its model has
 prices: the comparison gives an order of magnitude and no more.

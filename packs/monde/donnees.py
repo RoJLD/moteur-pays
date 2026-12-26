@@ -4,6 +4,7 @@ from functools import cache
 from pathlib import Path
 
 from modules.monde.commerce import Matrice
+from modules.monde.regles_budgetaires import Regles
 from packs.commun import Dossier
 
 DOSSIER = Dossier(Path(__file__).parent)
@@ -19,6 +20,13 @@ def registre() -> dict[str, dict[str, str]]:
 @cache
 def unions() -> dict[str, dict]:
     return DOSSIER.toml("unions.toml")
+
+
+def regles(union: str) -> Regles | None:
+    """The union's budget rules, in shares of GDP, when it has some."""
+    if not (r := unions()[union].get("regles")):
+        return None
+    return Regles(r["deficit_max"] / 100, tuple((p["au_dessus"] / 100, p["par_an"] / 100) for p in r["baisse_dette"]))
 
 
 def poids(union: str, annee: int) -> dict[str, float]:

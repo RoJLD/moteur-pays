@@ -6,7 +6,7 @@ from pathlib import Path
 
 from modules.dette_publique.dynamique import Reglages
 from modules.dette_publique.scenarios import RACINE, base, multiplicateurs
-from modules.monde.boucle import Monde, Union, relier
+from modules.monde.boucle import Emprunt, Monde, Union, relier
 from modules.monde.commerce import Matrice
 from modules.monde.pays import PaysReduit
 from packs.monde import donnees
@@ -24,6 +24,7 @@ CHAMPS = {
     "ajout",
     "canaux",
     "unions",
+    "emprunt",
 }
 CANAUX = {"commerce": "ce que chaque pays achète aux autres", "taux": "le taux d'intérêt commun d'une union monétaire"}
 CAS = ("valeur", "bas", "haut")
@@ -52,6 +53,7 @@ class Essai:
     ajout: str | None = None  # a country outside `pays`, which one check adds to see that nothing else has to change
     canaux: tuple[str, ...] = ("commerce",)
     unions: tuple[str, ...] = ()
+    emprunts: dict[str, dict[int, float]] = field(default_factory=dict)  # emprunts[union][year], points of the union's GDP
     cas: str = "valeur"  # which end of each hypothesis's range
 
 
@@ -78,11 +80,16 @@ def lire_essai(chemin: Path) -> Essai:
         if set(choc) != {"solde_an"} or code not in x["pays"]:
             raise ValueError(f"{chemin.name}: a shock is `[choc.<country>.solde_an]`, for a country of `pays`")
         chocs[code] = {int(a): v for a, v in choc["solde_an"].items()}
+    emprunts = {}
+    for union, e in x.get("emprunt", {}).items():
+        if set(e) != {"montant_an"} or union not in x.get("unions", ()):
+            raise ValueError(f"{chemin.name}: a common loan is `[emprunt.<union>.montant_an]`, for a union of `unions`")
+        emprunts[union] = {int(a): v for a, v in e["montant_an"].items()}
     r = x.get("reference")
     reference = Reference(r["pays"], tuple(r["annees"]), r["bas"], r["haut"], r["repere"], r["source"], r["url"]) if r else None
     return Essai(
         x["nom"], x["hypothese"], tuple(x["pays"]), x["annee_commerce"], chocs, reference, x.get("hypotheses", {}),
-        x.get("ajout"), tuple(x.get("canaux", ("commerce",))), tuple(x.get("unions", ())),
+        x.get("ajout"), tuple(x.get("canaux", ("commerce",))), tuple(x.get("unions", ())), emprunts,
     )  # fmt: skip
 
 
@@ -126,8 +133,26 @@ def unions(essai: Essai) -> tuple[Union, ...]:
     return tuple(Union(donnees.unions()[u]["nom"], donnees.poids(u, essai.annee_commerce), reaction) for u in essai.unions)
 
 
+def emprunts(essai: Essai, pays: dict[str, PaysReduit], annees: tuple[int, ...]) -> tuple[Emprunt, ...]:
+    """Each union's loan. Every member receives and carries its share of the union's GDP; those without a pack do not move.
+
+    The union pays, on each year's borrowing, the average of what its known members pay that year, weighted by their GDP.
+    """
+    sortie = []
+    for union, montants in essai.emprunts.items():
+        if hors := set(montants) - set(annees):
+            raise ValueError(f"{union}: no projection for {', '.join(map(str, sorted(hors)))}")
+        poids = donnees.poids(union, essai.annee_commerce)
+        connus = [m for m in poids if m in pays]
+        chemins = {m: {a.annee: a for a in pays[m].reference} for m in connus}
+        taux = tuple(sum(poids[m] * chemins[m][a].taux_long for m in connus) / sum(poids[m] for m in connus) for a in annees)
+        pib = {m: tuple(chemins[m][a].pib for a in annees) for m in connus}
+        sortie.append(Emprunt(tuple(montants.get(a, 0.0) / 100 for a in annees), taux, poids, poids, poids, pib))
+    return tuple(sortie)
+
+
 def lancer(essai: Essai, liens: bool = True, multiplicateur: float | None = None) -> tuple[Monde, tuple[int, ...], Matrice]:
     m = multiplicateurs()["central"]["valeur"] if multiplicateur is None else multiplicateur
     pays, annees = construire(essai, m)
     matrice = donnees.matrice(list(essai.pays), essai.annee_commerce)
-    return relier(pays, matrice, len(annees), liens, unions(essai)), annees, matrice
+    return relier(pays, matrice, len(annees), liens, unions(essai), emprunts(essai, pays, annees)), annees, matrice
