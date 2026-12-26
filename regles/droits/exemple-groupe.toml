@@ -1,0 +1,23 @@
+nom = "Droits d'un groupe qui débat et décide"
+source = "Exemple, à adapter aux statuts du groupe"
+fondateur = ["organisateur", "membre", "presidence", "secretariat"]
+
+[roles.organisateur]
+nom = "Organisation"
+droits = ["lire", "organiser"]
+
+[roles.membre]
+nom = "Membre"
+droits = ["lire", "proposer", "amender", "debattre", "voter"]
+
+[roles.presidence]
+nom = "Présidence"
+droits = ["lire", "presider", "signer"]
+
+[roles.secretariat]
+nom = "Secrétariat"
+droits = ["lire", "publier"]
+
+[roles.observateur]
+nom = "Observation"
+droits = ["lire"]

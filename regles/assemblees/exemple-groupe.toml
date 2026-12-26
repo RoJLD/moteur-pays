@@ -1,0 +1,6 @@
+nom = "Réunion d'un groupe de travail"
+source = "Exemple, à adapter aux statuts du groupe"
+convocation = { jours = 0 }  # a sitting can be held the day it is called
+quorum = "1/2"
+quorum_strict = false
+pouvoirs = 1
