@@ -1,0 +1,37 @@
+# An invented town that charges by the bin. Nobody's prices.
+
+[entites.abonne]
+nom = "Abonné"
+[donnees.levees]
+nom = "Bacs vidés"
+entite = "abonne"
+[donnees.annee]
+nom = "Part d'année facturée"
+entite = "abonne"
+[donnees.personnes]
+nom = "Personnes dans le logement"
+entite = "abonne"
+defaut = 1
+
+[parametres.part_fixe]
+nom = "Part fixe annuelle, par personne"
+unite = "€"
+[[parametres.part_fixe.versions]]
+debut = 2020-01-01
+valeur = 60
+source = "Exemple inventé"
+[parametres.prix_levee]
+nom = "Prix d'un bac vidé"
+unite = "€"
+[[parametres.prix_levee.versions]]
+debut = 2020-01-01
+valeur = 3
+source = "Exemple inventé"
+
+[regles.redevance]
+nom = "Redevance des déchets"
+entite = "abonne"
+[[regles.redevance.versions]]
+debut = 2020-01-01
+formule = "part_fixe * min(personnes, 4) * annee + prix_levee * levees"
+source = "Exemple inventé"

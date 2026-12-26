@@ -25,6 +25,7 @@ accounts, with the reasons for the gap; `rapprochement.py` computes the gap.
 |---|---|---|
 | `fr/budget/` | the State by programme: spent 2024, voted 2025, proposed 2026; by ministry and revenue, proposed 2025; what each operator receives, 2026 and 2027; grants to associations, 2020 | data.economie.gouv.fr |
 | `fr/local/` | municipalities, departments, regions and groupings, spent 2025 | data.economie.gouv.fr |
+| `fr/services/` | services run in books of their own (water, waste, transport), spent 2025 | data.economie.gouv.fr |
 | `fr/social/` | social security by branch, spent 2025 and proposed 2026 | the two social security bills |
 | `fr/communes/angers/` | one city, spent 2025 | data.economie.gouv.fr |
 | `fr/annuaire/` | directorates and independent authorities | api-lannuaire.service-public.fr |
