@@ -56,3 +56,9 @@ end on a closed day to the next open one. Holidays are given by the caller, sinc
 
 The French files hold the general rule. Many procedures have their own time limits: planning permission, for one, no longer
 extends the time to go to court after an informal appeal since the law of 26 November 2025.
+
+## droits
+
+`roles` gives each role its `nom` and its `droits`: `lire`, `proposer`, `amender`, `debattre`, `voter`, `presider`, `signer`,
+`publier`, `organiser`. `fondateur` lists the roles of whoever creates the group. Someone can always organise: the last
+mandate that allows it cannot be ended.

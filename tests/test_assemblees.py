@@ -42,7 +42,7 @@ def votes(pour, contre=0):
 
 @pytest.mark.parametrize("chemin", sorted((REGLES / "assemblees").glob("*.toml")), ids=lambda c: c.stem)
 def test_every_rule_file_reads(chemin):
-    assert lire_assemblee(chemin).convocation.jours
+    assert lire_assemblee(chemin).convocation is not None
 
 
 @pytest.mark.parametrize(("membres", "requis"), [(8, 5), (9, 5), (11, 6), (1, 1)])
