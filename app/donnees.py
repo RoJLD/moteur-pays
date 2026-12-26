@@ -10,6 +10,11 @@ from modules.vie_privee.regles import passe
 COPIES = 14  # for a group founded before its rules said it
 
 
+def _par_mois(evenement: dict) -> dict:
+    """An event of the payments, whose amounts are named by month, as a file can hold it."""
+    return {k: {str(m): x for m, x in v.items()} if isinstance(v, dict) else v for k, v in evenement.items()}
+
+
 class ActionsDonnees:
     copies: Sauvegardes | None = None  # none in the trial
     alerte: str | None = None
@@ -45,6 +50,7 @@ class ActionsDonnees:
                     "code": code,
                     "demarche": d.demarche.nom,
                     "etapes": d.evenements,
+                    "versements": [_par_mois(x) for x in s.evenements] if (s := self.suivi(code, d)) else [],
                     "fichiers": [x["nom"] for x in m.pieces_de(code)],
                 }
                 for code, d in self.mes_demandes(compte).items()

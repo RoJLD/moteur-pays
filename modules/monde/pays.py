@@ -1,7 +1,8 @@
 """The smallest country the world layer can link: today's debt projection, plus imports that follow activity.
 
 Sales abroad lift activity like any other demand, through the same multiplier as public spending. A rate set by a union
-only changes what new borrowing costs: its effect on activity is left out. No country is named here.
+only changes what new borrowing costs: its effect on activity is left out. Money a union borrows for the country is spent:
+it lifts activity and leaves the country's own balance alone, until its part of the interest comes. No country is named here.
 """
 
 from dataclasses import dataclass, replace
@@ -40,12 +41,17 @@ class PaysReduit:
     def _projeter(self, recu: Recu) -> list[Annee]:
         """The country's shock with what comes from abroad: the activity its sales cause, and its union's rate."""
         x = self.reglages
-        vendu, taux = (dict(zip(self.annees, serie, strict=True)) for serie in (recu.exportations, recu.taux))
-        activite, taux_an = [], []
+        zero = (0.0,) * len(self.annees)
+        series = (recu.exportations, recu.taux, recu.transferts or zero, recu.contributions or zero)
+        vendu, taux, verse, paye = (dict(zip(self.annees, serie, strict=True)) for serie in series)
+        activite, taux_an, solde_an = [], [], []
         for i, annee in enumerate(self.trajectoire.annees):
-            budget = -(x.solde_an[i] if x.solde_an else 0.0)
-            demande = self.multiplicateur * (budget + self.ouverture * vendu.get(annee, 0.0))
+            solde = x.solde_an[i] if x.solde_an else 0.0
+            demande = self.multiplicateur * (self.ouverture * vendu.get(annee, 0.0) + verse.get(annee, 0.0) - solde)
             activite.append((x.activite_an[i] if x.activite_an else 0.0) + demande)
             taux_an.append((x.taux_an[i] if x.taux_an else 0.0) + taux.get(annee, 0.0))
-        avec = replace(x, multiplicateur=self.multiplicateur, activite_an=tuple(activite), taux_an=tuple(taux_an))
+            solde_an.append(solde - paye.get(annee, 0.0))
+        avec = replace(
+            x, multiplicateur=self.multiplicateur, activite_an=tuple(activite), taux_an=tuple(taux_an), solde_an=tuple(solde_an)
+        )
         return projeter(self.depart, self.trajectoire, avec)

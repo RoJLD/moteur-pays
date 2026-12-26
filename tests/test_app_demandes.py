@@ -144,7 +144,7 @@ def test_requests_from_the_pages(essai):  # noqa: F811
     r, page = envoyer(noa, base, champs | {"ajouter": "personnes"})
     assert r.status == 200 and 'name="n.personnes" value="2"' in page and 'value="1990-05-01"' in page
     r, page = envoyer(noa, base, champs | {"n.personnes": "2", "simuler": "oui"})
-    assert r.status == 200 and "€ par mois" in page and len(g.etat.demandes) == 1
+    assert r.status == 200 and "€ par mois" in page and len(g.etat.demandes) == 2
     r, page = envoyer(noa, base, champs | {"c.couple": ""}, [("piece.identite", "a.png", b"x")])
     assert r.status == 409 and "Choisissez à nouveau vos fichiers" in page
     r, _ = envoyer(noa, base, champs, [("piece.identite", "carte d'été.png", b"\x89PNG"), ("piece.salaires", "", b"")])

@@ -1,0 +1,12 @@
+# France: what `modules/urbanisme` reads, and in which files.
+nom = "France, autorisations d'urbanisme et taxe d'aménagement"
+source = "Code de l'urbanisme et code général des impôts, lus sur des pages officielles ou de service public, pas dans la loi"
+lu_le = 2026-12-26
+regles = ["regles/urbanisme/fr-autorisations.toml", "regles/urbanisme/fr-taxe-amenagement.toml"]
+demarches = ["fr-declaration-prealable", "fr-permis-construire"]
+beneficiaires = { part_commune = "communes", part_departement = "departements", part_region = "regions" }
+a_verifier = [
+    "Clôtures, démolitions et façades : la commune peut les soumettre à déclaration ou à permis",
+    "Lotissements, résidences de loisirs, établissements recevant du public : non couverts",
+    "Exonérations de taxe votées par la commune ou le département, et prêt à taux zéro : non comptés",
+]

@@ -22,6 +22,7 @@ from app.donnees import ActionsDonnees
 from app.magasin import Magasin
 from app.participation import ActionsParticipation, EtatParticipation
 from app.registres import ActionsRegistres, EtatRegistres
+from app.versements import ActionsVersements
 from modules.deliberation.actes import PUBLICATION, Acte, Registre, ReglesActes, lire_regles_actes
 from modules.deliberation.assemblees import Assemblee, Convocation, Point, Seance, lire_assemblee
 from modules.deliberation.fabrique import Concordance, coder, confronter
@@ -386,6 +387,7 @@ class Groupe(
     ActionsCourrier,
     ActionsDemandes,
     ActionsRegistres,
+    ActionsVersements,
     ActionsDocuments,
     ActionsDonnees,
     ActionsParticipation,
