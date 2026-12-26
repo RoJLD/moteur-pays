@@ -163,3 +163,8 @@ They take one month's income as unchanged, so the amount is an order of magnitud
 - `flux` adds up what really moved as ledger entries, by year, payer and budget programme.
 - Not here: the bank transfer, fraud and its penalties, half months, yearly increases of a pension, and the comparison with the
   budget voted, which needs every beneficiary. A correction owed is paid even when an older overpayment remains.
+
+## Budget and books
+
+`comptabilite/` keeps the budget and the books of a small institution, from the vote to the closing, and turns them into flows of
+the shared ledger: see its README.
