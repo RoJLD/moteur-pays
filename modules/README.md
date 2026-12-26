@@ -153,3 +153,8 @@ python lancer.py droit tests/demarches/prime-parent-seul.toml detail  # one requ
 It also lists what it assumed and what only a person can check. It never decides: a person does, and one who departs from the
 calculation must say why. France has two so far, prime d'activité and RSA. They take one month's income as unchanged, so the
 amount is an order of magnitude.
+
+## Budget and books
+
+`comptabilite/` keeps the budget and the books of a small institution, from the vote to the closing, and turns them into flows of
+the shared ledger: see its README.

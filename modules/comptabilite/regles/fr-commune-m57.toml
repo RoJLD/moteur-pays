@@ -1,0 +1,187 @@
+nom = "Comptes d'une commune"
+source = "France, instruction M57, tome II et plan de comptes abrégé au 1er janvier 2026, collectivites-locales.gouv.fr ; code général des collectivités territoriales, articles cités ci-dessous"
+# An extract of the chart, wording shortened: read the instruction before posting to an account that is not here.
+# The accounts of the other party, and the accounts counted as loan principal, are our reading.
+flux = "packs/fr/local/comptes.toml"
+tresorerie = ["515"]
+resultat = { excedent = "12", deficit = "12" }
+limitatif = true  # credits are voted by chapter: article L. 2312-2
+separation = true  # the mayor orders, the public accountant pays
+decouvert = false
+delai_paiement = { jours = 30 }  # code de la commande publique, article R. 2192-10
+limite_vote = [4, 15]  # article L. 1612-2; 30 April in a year of municipal elections: give it when opening the year
+limite_comptes = [6, 30]  # article L. 1612-12
+paires = [["023", "021"], ["042", "040"], ["040", "042"], ["041", "041"]]
+hors_avant_vote = ["16"]  # loan instalments due are paid whatever happens: article L. 1612-1
+
+[natures]
+1 = "passif"
+2 = "actif"
+3 = "actif"
+4 = "tiers"
+5 = "actif"
+6 = "charge"
+7 = "produit"
+
+[comptes]
+102 = "Dotations et fonds d'investissement"
+10222 = "FCTVA"
+10226 = "Taxe d'aménagement"
+1068 = "Excédents de fonctionnement capitalisés"
+110 = "Report à nouveau créditeur"
+119 = "Report à nouveau débiteur"
+12 = "Résultat de l'exercice"
+13 = "Subventions d'investissement"
+1321 = "Subventions d'investissement de l'État"
+1322 = "Subventions d'investissement de la région"
+1323 = "Subventions d'investissement du département"
+15 = "Provisions"
+16 = "Emprunts et dettes assimilées"
+1641 = "Emprunts en euros"
+20 = "Immobilisations incorporelles"
+204 = "Subventions d'équipement versées"
+21 = "Immobilisations corporelles"
+2111 = "Terrains nus"
+2151 = "Réseaux de voirie"
+2183 = "Matériel informatique"
+2184 = "Matériel de bureau et mobilier"
+23 = "Immobilisations en cours"
+231 = "Immobilisations corporelles en cours"
+26 = "Participations"
+27 = "Autres immobilisations financières"
+28 = "Amortissements"
+401 = "Fournisseurs"
+404 = "Fournisseurs d'immobilisations"
+411 = "Redevables"
+421 = "Personnel, rémunérations dues"
+43 = "Sécurité sociale et autres organismes sociaux"
+44 = "État et autres collectivités publiques"
+4411 = "Subventions à recevoir"
+4431 = "Opérations avec l'État"
+46 = "Débiteurs et créditeurs divers"
+471 = "Recettes à classer ou à régulariser"
+472 = "Dépenses à classer ou à régulariser"
+515 = "Compte au Trésor"
+60 = "Achats"
+60612 = "Énergie, électricité"
+60632 = "Fournitures de petit équipement"
+61 = "Services extérieurs"
+611 = "Contrats de prestations de services"
+6156 = "Maintenance"
+616 = "Primes d'assurances"
+62 = "Autres services extérieurs"
+621 = "Personnel extérieur au service"
+63 = "Impôts et taxes"
+631 = "Impôts et taxes sur rémunérations, administration des impôts"
+633 = "Impôts et taxes sur rémunérations, autres organismes"
+64 = "Charges de personnel"
+6411 = "Personnel titulaire"
+6413 = "Personnel non titulaire"
+645 = "Charges de sécurité sociale et de prévoyance"
+65 = "Autres charges de gestion courante"
+65311 = "Indemnités de fonction des élus"
+65748 = "Subventions aux associations et autres personnes de droit privé"
+66 = "Charges financières"
+66111 = "Intérêts réglés à l'échéance"
+67 = "Charges spécifiques"
+68 = "Dotations aux amortissements et aux provisions"
+70 = "Produits des services, du domaine et ventes"
+7067 = "Services périscolaires et d'enseignement"
+73 = "Impôts et taxes"
+731 = "Fiscalité locale"
+73111 = "Impôts directs locaux"
+74 = "Dotations et participations"
+7411 = "Dotation globale de fonctionnement"
+744 = "FCTVA"
+75 = "Autres produits de gestion courante"
+752 = "Revenus des immeubles"
+76 = "Produits financiers"
+77 = "Produits spécifiques"
+78 = "Reprises sur amortissements et provisions"
+
+[sections]
+# Articles L. 1612-4, L. 1612-6 and L. 1612-7
+fonctionnement = { nom = "Fonctionnement", excedent = "report", report = "002" }
+investissement = { nom = "Investissement", excedent = "libre", report = "001" }
+
+[chapitres]
+# Operating expenses
+011 = { nom = "Charges à caractère général", section = "fonctionnement", sens = "depense", comptes = ["60", "61", "62", "63"] }
+012 = { nom = "Charges de personnel", section = "fonctionnement", sens = "depense", comptes = ["621", "631", "633", "64"] }
+014 = { nom = "Atténuations de produits", section = "fonctionnement", sens = "depense", comptes = ["739"] }
+65 = { nom = "Autres charges de gestion courante", section = "fonctionnement", sens = "depense", comptes = ["65"] }
+66 = { nom = "Charges financières", section = "fonctionnement", sens = "depense", comptes = ["66"] }
+67 = { nom = "Charges spécifiques", section = "fonctionnement", sens = "depense", comptes = ["67"] }
+68 = { nom = "Dotations aux provisions", section = "fonctionnement", sens = "depense", comptes = ["68"] }
+# Operating income
+013 = { nom = "Atténuations de charges", section = "fonctionnement", sens = "recette", comptes = ["6419", "6459"] }
+70 = { nom = "Produits des services et du domaine", section = "fonctionnement", sens = "recette", comptes = ["70"] }
+73 = { nom = "Impôts et taxes", section = "fonctionnement", sens = "recette", comptes = ["73"] }
+731 = { nom = "Fiscalité locale", section = "fonctionnement", sens = "recette", comptes = ["731"] }
+74 = { nom = "Dotations et participations", section = "fonctionnement", sens = "recette", comptes = ["74"] }
+75 = { nom = "Autres produits de gestion courante", section = "fonctionnement", sens = "recette", comptes = ["75"] }
+76 = { nom = "Produits financiers", section = "fonctionnement", sens = "recette", comptes = ["76"] }
+77 = { nom = "Produits spécifiques", section = "fonctionnement", sens = "recette", comptes = ["77"] }
+78 = { nom = "Reprises sur provisions", section = "fonctionnement", sens = "recette", comptes = ["78"] }
+# Investment
+10 = { nom = "Dotations, fonds divers et réserves", section = "investissement", comptes = ["10"] }
+13 = { nom = "Subventions d'investissement", section = "investissement", comptes = ["13"] }
+16 = { nom = "Emprunts et dettes assimilées", section = "investissement", comptes = ["16"] }
+20 = { nom = "Immobilisations incorporelles", section = "investissement", comptes = ["20"] }
+204 = { nom = "Subventions d'équipement versées", section = "investissement", comptes = ["204"] }
+21 = { nom = "Immobilisations corporelles", section = "investissement", comptes = ["21"] }
+23 = { nom = "Immobilisations en cours", section = "investissement", comptes = ["23"] }
+26 = { nom = "Participations", section = "investissement", comptes = ["26"] }
+27 = { nom = "Autres immobilisations financières", section = "investissement", comptes = ["27"] }
+# Voted, never paid
+001 = { nom = "Résultat d'investissement reporté", section = "investissement", execute = false }
+002 = { nom = "Résultat de fonctionnement reporté", section = "fonctionnement", execute = false }
+021 = { nom = "Virement de la section de fonctionnement", section = "investissement", sens = "recette", execute = false }
+023 = { nom = "Virement à la section d'investissement", section = "fonctionnement", sens = "depense", execute = false }
+024 = { nom = "Produits des cessions", section = "investissement", sens = "recette", execute = false }
+# Inside the books
+040 = { nom = "Opérations d'ordre avec la section de fonctionnement", section = "investissement", ordre = true }
+041 = { nom = "Opérations patrimoniales", section = "investissement", ordre = true }
+042 = { nom = "Opérations d'ordre avec la section d'investissement", section = "fonctionnement", ordre = true }
+
+[[couvertures]]
+nom = "Remboursement du capital des emprunts"
+source = "code général des collectivités territoriales, article L. 1612-4"
+section = "investissement"
+depenses = ["163", "164", "167", "168"]
+# Purchases of shares and loans granted (26, 27) also lower these resources, but a prefect does not refer a budget for them.
+ressources = ["001", "021", "024", "10222", "10223", "10226", "10228", "1068", "138", "26", "27", "28", "481"]
+diminutions = ["001", "10", "139"]
+
+[avant_vote]
+# Article L. 1612-1
+fonctionnement = { part = "1/1" }
+investissement = { part = "1/4", autorisation = true }
+
+[virements]
+# Article L. 5217-10-6: at most, and only if the council says so when it votes the budget
+part = "75/1000"
+exclus = ["012"]
+
+[affectation]
+# Articles L. 2311-5, R. 2311-11 and R. 2311-12
+origine = "fonctionnement"
+couvre = "investissement"
+compte = "1068"
+
+[contreparties.depense]
+6 = "401"
+64 = "421"
+645 = "43"
+1 = "401"
+2 = "404"
+
+[contreparties.recette]
+6 = "411"
+7 = "411"
+73 = "4431"
+74 = "4411"
+10 = "4431"
+13 = "4411"
+16 = "471"
+2 = "46"
