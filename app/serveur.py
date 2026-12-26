@@ -706,6 +706,7 @@ def _fermer(r: Requete) -> None:
 
 
 import app.routes_boite
+import app.routes_comptes
 import app.routes_demandes
 import app.routes_documents
 import app.routes_donnees

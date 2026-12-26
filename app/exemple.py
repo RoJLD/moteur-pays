@@ -1,6 +1,6 @@
 """An invented group, to try the app without inviting anyone: four people, one costed proposal in debate, one short text."""
 
-from datetime import timedelta
+from datetime import date, timedelta
 
 from app.demandes import Envoi
 from app.groupe import Groupe
@@ -17,6 +17,7 @@ REGLES = {
     "conservation": "exemple-groupe",
     "vie_privee": "exemple-groupe",
     "registres": "exemple-petite-institution",
+    "comptabilite": "fr-association",
 }
 TVA = """## Article 1
 
@@ -73,5 +74,21 @@ def groupe_invente() -> tuple[Groupe, dict[str, tuple[str, str]]]:
     camille, adresse, four = (g.ecrire_registre(alix, lambda r, jour, par, x=x: r.inscrire(jour, *x, par)) for x in fiches)
     g.ecrire_registre(alix, lambda r, jour, par: r.lier(jour, "habite", camille, adresse, par))
     g.ecrire_registre(alix, lambda r, jour, par: r.lier(jour, "situe", four, adresse, par))
+    annee, jour = m.aujourdhui().year, m.aujourdhui()
+    for forme, valeurs in (
+        ("exercice", {"debut": date(annee, 1, 1), "fin": date(annee, 12, 31)}),
+        ("soldes", {"jour": jour, "avoirs": [{"compte": "512 Banque", "montant": 4200}],
+                    "dettes": [{"compte": "106 Réserves", "montant": 4200}], "piece": "Comptes précédents"}),
+        ("budget", {"exercice": str(annee), "jour": jour, "acte": "R1",
+                    "recettes": [{"compte": "756 Cotisations", "montant": 1200}, {"compte": "74 Subventions d'exploitation", "montant": 3000}],
+                    "depenses": [{"compte": "60 Achats", "montant": 1900}, {"compte": "61 Services extérieurs", "montant": 2300}]}),
+        ("recette", {"jour": jour, "compte": "756 Cotisations", "montant": 840, "libelle": "Cotisations de 42 membres",
+                     "piece": "Remise 1", "par": "512 Banque"}),
+        ("somme-attendue", {"jour": jour, "compte": "74 Subventions d'exploitation", "montant": 3000, "tiers": "Ville",
+                            "libelle": "Subvention pour le four", "piece": "Convention 12", "projet": "four"}),
+        ("facture", {"jour": jour, "compte": "61 Services extérieurs", "montant": 462.4, "tiers": "Assureur",
+                     "libelle": "Assurance de l'année", "piece": "Facture A-88"}),
+    ):  # fmt: skip
+        g.ecrire_comptes(alix, forme, valeurs)
     roles = {alix: "qui organise, préside et publie", noa: "membre", sacha: "membre", lou: "membre"}
     return g, {c: (m.noms()[c], r) for c, r in roles.items()}

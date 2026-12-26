@@ -45,6 +45,7 @@ CREATE TABLE IF NOT EXISTS messages (
 CREATE TABLE IF NOT EXISTS pieces (code TEXT PRIMARY KEY, contenu BLOB NOT NULL);
 CREATE TABLE IF NOT EXISTS registre_journal (rang INTEGER PRIMARY KEY, ecriture TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS registre_contenus (rang INTEGER PRIMARY KEY, contenu TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS comptes_journal (rang INTEGER PRIMARY KEY, ecriture TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS demandes (code TEXT PRIMARY KEY, version TEXT NOT NULL, demandeur TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS etapes (
   rang INTEGER PRIMARY KEY, demande TEXT NOT NULL REFERENCES demandes ON DELETE CASCADE, contenu TEXT NOT NULL);
@@ -356,7 +357,7 @@ class Magasin:
         with self.ecriture():
             self.base.execute("UPDATE fils SET clos_le = ? WHERE code = ?", (self.aujourdhui().isoformat(), code))
 
-    # --- Registers, and what requests say
+    # --- Registers, books, and what requests say
 
     def registres(self) -> tuple[list[dict], dict[int, dict]]:
         journal = [json.loads(x["ecriture"]) for x in self._lire("SELECT ecriture FROM registre_journal ORDER BY rang")]
@@ -371,6 +372,14 @@ class Magasin:
                     contenu = json.dumps(contenus[rang], ensure_ascii=False)
                     self.base.execute("INSERT INTO registre_contenus VALUES (?, ?)", (rang, contenu))
             self.base.executemany("DELETE FROM registre_contenus WHERE rang = ?", [(x,) for x in oublies])
+
+    def ecritures_comptables(self) -> list[dict]:
+        return [json.loads(x["ecriture"]) for x in self._lire("SELECT ecriture FROM comptes_journal ORDER BY rang")]
+
+    def garder_comptes(self, ecritures: list[dict]) -> None:
+        with self.ecriture():
+            lignes = [(x["rang"], json.dumps(x, ensure_ascii=False)) for x in ecritures]
+            self.base.executemany("INSERT INTO comptes_journal VALUES (?, ?)", lignes)
 
     def demande(self, code: str) -> sqlite3.Row | None:
         return self._une("SELECT * FROM demandes WHERE code = ?", code)

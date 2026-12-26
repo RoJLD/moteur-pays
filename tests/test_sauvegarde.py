@@ -83,7 +83,7 @@ def test_a_bad_copy_is_refused_and_a_failure_is_told(groupe, tmp_path):
     for x in (copie, faux, tmp_path / "absent.db"):
         with pytest.raises(SauvegardeImpossible, match="ne peut pas servir"):
             g.copies.restaurer(x)
-    assert g.m.verifier() == [] and len(g.etat.mandats.liste) == 5
+    assert g.m.verifier() == [] and len(g.etat.mandats.liste) == 6
     g.copies.ailleurs = tmp_path / "cle-usb"
     g.entretenir()
     assert "introuvable" in g.alerte

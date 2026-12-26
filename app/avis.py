@@ -8,6 +8,10 @@ from dataclasses import dataclass
 from datetime import date
 
 from app.participation import A_REPONDRE, OUVERTE, VOTE
+from modules.comptabilite.etats import echeances
+from modules.comptabilite.livre import GESTES
+from modules.comptabilite.regles import DEPENSE
+from modules.comptabilite.tresorerie import retards
 from modules.deliberation.actes import PUBLICATION
 from modules.droits.mandats import DROITS, ORGANISER
 
@@ -192,6 +196,7 @@ class ActionsAvis:
             *self._attentes_participation(personne, droits, jour),
             *self._attentes_actes(personne, droits),
             *self._attentes_demandes(personne, droits, jour),
+            *self._attentes_comptes(personne, droits, jour),
         ]
         if "archiver" in droits:
             n = sum(self.eliminable(d) for d in etat.documents.values())
@@ -247,6 +252,20 @@ class ActionsAvis:
         n = len(self.registres(personne).a_effacer(jour)) if "tenir" in droits and self.etat.regles_registres else 0
         if n:
             yield Tache(f"Effacer {n} fiche{'s' if n > 1 else ''} dont le délai est passé", "/registres")
+
+    def _attentes_comptes(self, personne, droits, jour):
+        if self.etat.regles_comptables is None or not droits & set(GESTES):
+            return
+        c = self.comptes(personne)
+        if "payer" in droits:
+            for f in retards(c, jour):
+                yield Tache(
+                    f"{'Payer' if f.sens == DEPENSE else 'Réclamer'} : {f.libelle}, en retard",
+                    f"/comptes/reglement?sur={f.numero}",
+                )
+        if "cloturer" in droits:
+            for x in echeances(c, jour):
+                yield Tache(x, "/comptes")
 
     def _attentes_actes(self, personne, droits):
         for p in self.etat.propositions.values():

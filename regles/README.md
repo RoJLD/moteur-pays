@@ -157,7 +157,7 @@ A rule we did not find is left out, not assumed: the head of each file says what
 ## droits
 
 `roles` gives each role its `nom` and its `droits`: `lire`, `proposer`, `amender`, `debattre`, `participer`, `voter`, `presider`, `signer`,
-`publier`, `archiver`, `correspondre`, `tenir` (registers), `instruire` (requests), `organiser`. `fondateur` lists the roles of whoever creates the group. Someone can always organise: the last
+`publier`, `archiver`, `correspondre`, `tenir` (registers), `instruire` (requests), `budgeter`, `engager`, `ordonner`, `payer`, `ecrire`, `cloturer` (books), `organiser`. `fondateur` lists the roles of whoever creates the group. Someone can always organise: the last
 mandate that allows it cannot be ended. `delegables` lists the rights a holder may lend, never `voter` nor `organiser`, and
 `delegation_max` how long at most.
 
