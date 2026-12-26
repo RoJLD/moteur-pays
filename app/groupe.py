@@ -14,6 +14,7 @@ from datetime import date
 
 from app.chiffrage import Fiche, chiffrer
 from app.magasin import Magasin
+from app.participation import ActionsParticipation, EtatParticipation
 from modules.deliberation.actes import PUBLICATION, Acte, Registre, ReglesActes, lire_regles_actes
 from modules.deliberation.assemblees import Assemblee, Convocation, Point, Seance, lire_assemblee
 from modules.deliberation.textes import (
@@ -28,13 +29,20 @@ from modules.deliberation.textes import (
 from modules.deliberation.votes import Majorite, Resultat, lire_regle
 from modules.dette_publique.scenarios import RACINE
 from modules.droits.mandats import ORGANISER, Delegation, Mandat, Mandats, ReglesDroits, Representation, lire_droits
+from modules.participation.regles import lire_participation
 from modules.reglement import Irregularite
 
 DEBAT, INSCRITE, ADOPTEE, REJETEE, RETIREE = "en débat", "à l'ordre du jour", "adoptée", "rejetée", "retirée"
 SIGNEE, PUBLIEE = "signée", "publiée"
 TEXTE_MAX, PROPOS_MAX = 60_000, 4_000
-LECTEURS = {"droits": lire_droits, "assemblee": lire_assemblee, "vote": lire_regle, "actes": lire_regles_actes}
-DOSSIERS = {"droits": "droits", "assemblee": "assemblees", "vote": "votes", "actes": "actes"}
+LECTEURS = {
+    "droits": lire_droits,
+    "assemblee": lire_assemblee,
+    "vote": lire_regle,
+    "actes": lire_regles_actes,
+    "participation": lire_participation,
+}
+DOSSIERS = {"droits": "droits", "assemblee": "assemblees", "vote": "votes", "actes": "actes", "participation": "participation"}
 
 
 def choix_de_regles() -> dict[str, dict[str, str]]:
@@ -69,6 +77,7 @@ class Proposition:
     decision: str | None = None  # the sitting that decided
     numero: str | None = None  # of the act
     publiee: bool = False
+    origine: str | None = None  # the petition or the budget it comes from
 
     @property
     def statut(self) -> str:
@@ -125,7 +134,7 @@ class Vive:
         return next((c for c in self.points if c not in self.resultats and c not in self.tombes), None)
 
 
-class Etat:
+class Etat(EtatParticipation):
     """Everything the events say, up to the last one read."""
 
     def __init__(self):
@@ -140,6 +149,7 @@ class Etat:
         self.registre: Registre
         self.propositions: dict[str, Proposition] = {}
         self.seances: dict[str, Vive] = {}
+        super().__init__()
 
     def suivre(self, e: dict) -> None:
         genre = e["genre"].replace(".", "_")
@@ -153,6 +163,7 @@ class Etat:
         lues = {g: LECTEURS[g](Fiche(f"{g}.toml", texte)) for g, texte in c["regles"].items()}
         self.nom, self.institution, self.organe = c["nom"], c["institution"], c["organe"]
         self.assemblee, self.vote, self.actes, self.droits = (lues[g] for g in ("assemblee", "vote", "actes", "droits"))
+        self.participation = lues.get("participation")
         self.mandats, self.registre = Mandats(self.droits), Registre(self.actes, self.institution)
 
     def _mandat_donne(self, c, auteur, jour) -> None:
@@ -180,6 +191,7 @@ class Etat:
 
     def _proposition_deposee(self, c, auteur, jour) -> None:
         p = Proposition(c["code"], auteur, jour, lire_texte(c["texte"]), c["expose"], c["chiffrage"])
+        p.origine = c.get("origine")
         self.propositions[p.code] = p
 
     def _proposition_retiree(self, c, auteur, jour) -> None:
@@ -336,7 +348,7 @@ def _chiffrage_final(p: Proposition) -> dict | None:
     return p.chiffrage if not amendes else amendes[0] if len(amendes) == 1 else None
 
 
-class Groupe:
+class Groupe(ActionsParticipation):
     """The actions open to people. Each one is tried on the state before it is written."""
 
     def __init__(self, magasin: Magasin):
@@ -553,13 +565,15 @@ class Groupe:
             raise Irregularite(f"{PROPOS_MAX} caractères au plus")
         return texte
 
-    def proposer(self, auteur: str, titre: str, corps: str, expose: str = "", reforme: str = "") -> str:
+    def proposer(self, auteur: str, titre: str, corps: str, expose: str = "", reforme: str = "", origine: str = "") -> str:
         self._exiger(auteur, "proposer")
+        if origine:
+            self.titre_participation(origine)  # refuses what does not exist
         texte, code = self._texte(titre, corps), f"P{len(self.etat.propositions) + 1}"
         chiffrage = chiffrer(reforme) if reforme.strip() else None
         self._noter(
             auteur, "proposition.deposee", code=code, texte=texte.en_markdown(), expose=self._propos(expose, False),
-            reforme=reforme, chiffrage=chiffrage,
+            reforme=reforme, chiffrage=chiffrage, origine=origine or None,
         )  # fmt: skip
         return code
 

@@ -1,0 +1,14 @@
+nom = "Participation dans un groupe"
+source = "Exemple, à adapter aux statuts du groupe"
+
+[petition]
+seuil = "1/3"
+minimum = 2
+duree = { mois = 3 }
+reponse = { mois = 1 }
+
+[consultation]
+reponses_min = 3
+
+[budget]
+methode = "parts_egales"

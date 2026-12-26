@@ -59,7 +59,14 @@ extends the time to go to court after an informal appeal since the law of 26 Nov
 
 ## droits
 
-`roles` gives each role its `nom` and its `droits`: `lire`, `proposer`, `amender`, `debattre`, `voter`, `presider`, `signer`,
+`roles` gives each role its `nom` and its `droits`: `lire`, `proposer`, `amender`, `debattre`, `participer`, `voter`, `presider`, `signer`,
 `publier`, `organiser`. `fondateur` lists the roles of whoever creates the group. Someone can always organise: the last
 mandate that allows it cannot be ended. `delegables` lists the rights a holder may lend, never `voter` nor `organiser`, and
 `delegation_max` how long at most.
+
+## participation
+
+`[petition]`: `seuil` is the share of those who may sign, with a `minimum`; signatures are collected for `duree`, and the body
+answers within `reponse` once the threshold is reached. `[consultation]`: under `reponses_min` answers, nothing is published.
+`[budget]`: `methode` is `majoritaire` (most approved projects first) or `parts_egales` (method of equal shares: the budget is
+split between voters, so that a majority cannot take all of it).

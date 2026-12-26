@@ -10,7 +10,7 @@ droits = ["lire", "organiser"]
 
 [roles.membre]
 nom = "Membre"
-droits = ["lire", "proposer", "amender", "debattre", "voter"]
+droits = ["lire", "proposer", "amender", "debattre", "voter", "participer"]
 
 [roles.presidence]
 nom = "Présidence"
@@ -23,3 +23,7 @@ droits = ["lire", "publier"]
 [roles.observateur]
 nom = "Observation"
 droits = ["lire"]
+
+[roles.participant]
+nom = "Participation"
+droits = ["lire", "participer"]

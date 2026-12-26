@@ -9,6 +9,7 @@ from app.chiffrage import chiffrer
 from app.groupe import ADOPTEE, DEBAT, INSCRITE, PUBLIEE, REJETEE, Groupe, choix_de_regles
 from app.magasin import Magasin
 from modules.dette_publique.scenarios import RACINE
+from modules.participation.consultations import Question
 from modules.reglement import Irregularite
 
 REGLES = {
@@ -16,6 +17,7 @@ REGLES = {
     "assemblee": "exemple-groupe",
     "vote": "exemple-majorite-simple",
     "actes": "exemple-association",
+    "participation": "exemple-groupe",
 }
 CORPS = "## Article 1\n\nLe repas coûte 4 euros.\n\nLe tarif est revu chaque année.\n\n## Article 2\n\nCe texte vaut dès demain."
 REFORME = (RACINE / "reformes" / "tva-contre-prime.toml").read_text(encoding="utf-8")
@@ -319,3 +321,99 @@ def test_a_file_from_before_organisations_opens(tmp_path):
     m.base.executescript("ALTER TABLE sessions DROP COLUMN pour")
     m = Magasin(tmp_path / "g.db")
     assert m.session(m.ouvrir_session(m.creer_compte("Ada")))["pour"] is None
+
+
+def test_a_petition_reaches_its_threshold_and_gets_an_answer(monde):
+    g, h, gens = monde
+    ada, bob, chloe, dan = gens
+    t = g.lancer_petition(bob, "Un banc", "Pour s'asseoir.")
+    p = g.etat.petitions[t]
+    assert (p.requis, p.fin, len(p.soutiens)) == (2, date(2027, 4, 11), 1)
+    with pytest.raises(Irregularite, match="déjà signé"):
+        g.soutenir(bob, t)
+    with pytest.raises(Irregularite, match="nombre de signatures"):
+        g.repondre_petition(ada, t, "Oui")
+    g.soutenir(chloe, t)
+    g.soutenir(chloe, t, False)
+    p = g.etat.petitions[t]
+    assert p.statut(g.m.aujourdhui()) == "en attente de réponse" and p.reponse_avant == date(2027, 2, 11)
+    with pytest.raises(Irregularite, match="présider"):
+        g.repondre_petition(bob, t, "Oui")
+    g.repondre_petition(ada, t, "Nous l'inscrivons à la prochaine séance.")
+    with pytest.raises(Irregularite, match="plus ouverte"):
+        g.soutenir(dan, t)
+    code = g.proposer(bob, **g.brouillon(t))
+    assert relire(g).etat.propositions[code].origine == t
+    autre = g.lancer_petition(dan, "Un arbre", "De l'ombre.")
+    h.instant += timedelta(days=120)
+    assert g.etat.petitions[autre].statut(g.m.aujourdhui()) == "close"
+
+
+def test_a_consultation_keeps_no_link_between_people_and_answers(monde):
+    g, h, gens = monde
+    ada, *autres = gens
+    q = [Question("Quel jour ?", "un", ("lundi", "mardi")), Question("Autre chose ?", "libre")]
+    c = g.ouvrir_consultation(ada, "Réunion", "", q, date(2027, 1, 20))
+    for x, jour in zip(autres, ("lundi", "mardi", "lundi"), strict=True):
+        g.repondre(x, c, [[jour], [f"Avis pour {jour}"]])
+    with pytest.raises(Irregularite, match="déjà dans l'urne"):
+        g.repondre(autres[0], c, [["mardi"], []])
+    with pytest.raises(Irregularite, match="20/01/2027"):
+        g.depouiller(ada, c)
+    h.instant += timedelta(days=10)
+    with pytest.raises(Irregularite, match="terminée"):
+        g.repondre(ada, c, [["mardi"], []])
+    g.depouiller(ada, c)
+    x = relire(g).etat.consultations[c]
+    assert x.participants == 3 and x.reponses[0] == ["lundi", "lundi", "mardi"]
+    trace = json.dumps([e for e in g.m.evenements() if e["genre"].startswith("consultation")])
+    assert not any(a in trace for a in autres) and g.m.emarges(c) == []
+
+
+def test_too_few_answers_are_forgotten_unread(monde):
+    g, h, gens = monde
+    c = g.ouvrir_consultation(gens[0], "Réunion", "", [Question("Un mot ?", "libre")], date(2027, 1, 12))
+    g.repondre(gens[1], c, [["mot-jamais-lu"]])
+    h.instant += timedelta(days=2)
+    g.depouiller(gens[0], c)
+    assert g.etat.consultations[c].reponses is None and g.etat.consultations[c].participants == 1
+    assert "mot-jamais-lu" not in "\n".join(g.m.base.iterdump())
+
+
+def test_a_participatory_budget_from_projects_to_a_proposal(monde):
+    g, _, gens = monde
+    ada, bob, chloe, dan = gens
+    b = g.ouvrir_budget(ada, "Quartier", "", 1000)
+    for x, titre, cout in ((bob, "Banc", 500), (chloe, "Four", 500), (dan, "Fresque", 250), (dan, "Pont", 900)):
+        g.deposer_projet(x, b, titre, "", cout)
+    for cout in (0, 1001):
+        with pytest.raises(Irregularite, match="euros entiers"):
+            g.deposer_projet(bob, b, "Trop", "", cout)
+    g.ecarter_projet(ada, b, "J4", "La rivière n'est pas à nous.")
+    g.ouvrir_vote_budget(ada, b)
+    with pytest.raises(Irregularite, match="autre étape"):
+        g.deposer_projet(bob, b, "Tard", "", 10)
+    with pytest.raises(Irregularite, match="pas au vote"):
+        g.choisir_projets(bob, b, ["J4"])
+    for x, choix in ((ada, ["J1", "J2"]), (bob, ["J1", "J2"]), (chloe, ["J1", "J2"]), (dan, ["J3"])):
+        g.choisir_projets(x, b, choix)
+    g.clore_budget(ada, b)
+    r = relire(g).etat.budgets[b].resultat
+    assert set(r.finances) == {"J1", "J3"} and r.servis == 4  # three quarters of the voters cannot take it all
+    code = g.proposer(bob, **g.brouillon(b))
+    assert "Fresque, pour 250 euros." in g.etat.propositions[code].texte.articles["1"]
+
+
+def test_a_group_founded_before_still_opens(monde):
+    """Its rules say nothing of participation: the rest works, and this part says why it does not."""
+    g, h, _ = monde
+    m = Magasin(":memory:", h)
+    vieux = Groupe(m)
+    eve = m.creer_compte("Eve")
+    c = dict(g.m.evenements()[0]["contenu"])
+    c["regles"] = {k: v for k, v in c["regles"].items() if k != "participation"}
+    vieux._noter(eve, "groupe.cree", **c)
+    vieux._donner(eve, eve, "membre", m.aujourdhui(), None)
+    assert vieux.proposer(eve, "Cantine", CORPS) == "P1"
+    with pytest.raises(Irregularite, match="avant la participation"):
+        vieux.lancer_petition(eve, "Un banc", "Pour s'asseoir.")

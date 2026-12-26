@@ -23,6 +23,15 @@ and acts. They are examples to adapt; no lawyer has read them. At least one orga
   for whom it was signed. A vote is lent by a proxy, for one sitting.
 - **Organisations.** An association or a company can be a member and vote. People act in its name, and each event keeps who did.
 
+## Between two votes
+
+- **Petition.** Anyone who may take part starts one. Once enough people sign, the group must answer by a date shown to all. Only the
+  number of signatures is shown; the file does keep who signed.
+- **Consultation.** The group knows who answered, not what. Answers to different questions are published apart, and none at all
+  when there are too few of them to stay anonymous.
+- **Participatory budget.** Members table projects, then approve those they like in a secret ballot. The method is in the group's
+  rules. The outcome becomes a decision only if the assembly adopts it.
+
 ## What is kept
 
 - Everything that happened is a chain of events in one SQLite file. Changing a past event breaks the chain, and the app then
@@ -36,5 +45,5 @@ and acts. They are examples to adapt; no lawyer has read them. At least one orga
 
 - Whoever holds the machine can read the file. In a secret ballot, who voted and what was voted are stored apart, without a link
   between them, but secrecy still rests on trusting that machine.
-- Votes are for, against or abstain.
+- Votes on a text are for, against or abstain.
 - Costing covers France and amounts only, not reforms that rewrite a rule. It gives orders of magnitude, not an official figure.

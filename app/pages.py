@@ -3,9 +3,10 @@
 import json
 import re
 from datetime import date
-from html import escape
 
 from app.groupe import ADOPTEE, DEBAT, INSCRITE, Depot, Groupe, Proposition, Vive, choix_de_regles
+from app.html import ANONYME, e, jour, md, nombre, nommer, paragraphes, pluriel
+from app.pages_participation import PagesParticipation
 from modules.deliberation.assemblees import rediger
 from modules.deliberation.textes import (
     INSERER,
@@ -19,53 +20,10 @@ from modules.deliberation.textes import (
 )
 from modules.droits.mandats import DROITS, ORGANISER, PERSONNELS
 
-ANONYME = "Compte fermé"
 AIDE_TEXTE = "Séparez les paragraphes par une ligne vide. Pour plusieurs articles, écrivez « ## Article 1 » seul sur sa ligne."
 
 
-def e(x) -> str:
-    return escape(str(x), quote=True)
-
-
-def jour(d: date | str) -> str:
-    return (date.fromisoformat(d[:10]) if isinstance(d, str) else d).strftime("%d/%m/%Y")
-
-
-def nombre(x: float, decimales: int = 1, signe: bool = True) -> str:
-    x = round(x, decimales) + 0.0
-    return ("+" if signe and x > 0 else "−" if x < 0 else "") + f"{abs(x):.{decimales}f}".replace(".", ",")
-
-
-def _compte(n: int, nom: str) -> list[str]:
-    return [f"{n} {nom}{'s' if n > 1 else ''}"] if n else []
-
-
-def nommer(page: str, noms: dict[str, str]) -> str:
-    """Put names where identifiers are read, and leave those inside tags, which forms need."""
-    return re.sub(r"<[^>]*>|[op]_[0-9a-f]{12}", lambda m: m[0] if m[0][0] == "<" else e(noms.get(m[0], ANONYME)), page)
-
-
-def md(texte: str) -> str:
-    """The little Markdown that minutes and journals use."""
-
-    def ligne(x: str) -> str:
-        return re.sub(r"`([^`]+)`", r"<code>\1</code>", re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", e(x)))
-
-    blocs = []
-    for bloc in texte.strip().split("\n\n"):
-        lignes = bloc.split("\n")
-        while lignes and not lignes[0].startswith("- "):
-            x = lignes.pop(0)
-            titre = re.match(r"(#+) ", x)
-            blocs.append(
-                f"<h{len(titre[1]) + 1}>{ligne(x[titre.end() :])}</h{len(titre[1]) + 1}>" if titre else f"<p>{ligne(x)}</p>"
-            )
-        if lignes:
-            blocs.append("<ul>" + "".join(f"<li>{ligne(x.removeprefix('- '))}</li>" for x in lignes) + "</ul>")
-    return "".join(blocs)
-
-
-class Pages:
+class Pages(PagesParticipation):
     def __init__(self, groupe: Groupe, essai: dict[str, str] | None = None):
         self.g = groupe
         self.essai = essai or {}  # invented people one can enter as, in the trial only
@@ -76,6 +34,8 @@ class Pages:
         nom, liens = self.g.etat.nom or "Nouveau groupe", []
         if self.g.peut(compte, "lire"):
             liens = [("/", "Propositions"), ("/seances", "Séances"), ("/journal", "Journal"), ("/membres", "Membres")]
+            if self.g.etat.participation:
+                liens.insert(2, ("/participation", "Participation"))
         elif self.g.etat.nom:
             liens = [("/journal", "Journal")]
         if self.g.etat.nom:
@@ -123,10 +83,16 @@ class Pages:
     # --- Coming in
 
     def fonder(self) -> str:
-        defauts = {"assemblee": "exemple-groupe", "vote": "exemple-majorite-simple", "actes": "exemple-association"}
+        defauts = {
+            "assemblee": "exemple-groupe",
+            "vote": "exemple-majorite-simple",
+            "actes": "exemple-association",
+            "participation": "exemple-groupe",
+        }
         titres = {
             "assemblee": "Comment se tient une séance", "vote": "Ce qu'il faut pour adopter un texte",
             "actes": "Comment une décision est publiée", "droits": "Qui a le droit de faire quoi",
+            "participation": "Pétitions, consultations et budgets participatifs",
         }  # fmt: skip
         choix = choix_de_regles()
         regles = "".join(f'<label for="{g}">{e(t)}</label>{self.liste(g, choix[g], defauts.get(g))}' for g, t in titres.items())
@@ -184,8 +150,8 @@ class Pages:
             corps += f'<h2>{e(titres.get(statut, statut.capitalize() + "s"))}</h2><ul class="liste">'
             for p in propositions:
                 details = [f"par {p.auteur}, le {jour(p.jour)}"]
-                details += _compte(len(p.en_lice()), "amendement")
-                details += _compte(len(p.arguments), "argument")
+                details += pluriel(len(p.en_lice()), "amendement")
+                details += pluriel(len(p.arguments), "argument")
                 details += ["chiffrée"] if p.chiffrage else []
                 corps += (
                     f'<li><a href="/propositions/{p.code}">{e(p.texte.titre)}</a><br><small>{e(", ".join(details))}</small></li>'
@@ -206,7 +172,8 @@ class Pages:
     def nouvelle_proposition(self, compte: str, jeton: str, saisie: dict | None = None, message=None) -> str:
         s = saisie or {}
         contenu = (
-            self.champ("titre", "Titre", s.get("titre", ""))
+            self.cache(origine=s.get("origine", ""))
+            + self.champ("titre", "Titre", s.get("titre", ""))
             + self.champ("corps", "Texte soumis au vote", s.get("corps", ""), AIDE_TEXTE, "grand")
             + self.champ("expose", "Pourquoi, en quelques phrases", s.get("expose", ""), lignes="petit", requis=False)
             + self._chiffrage().replace('class="code">\n', f'class="code">\n{e(s.get("reforme", ""))}')
@@ -278,8 +245,10 @@ class Pages:
             f"<h1>{e(p.texte.titre)}</h1><p><span class=statut>{e(accord.get(p.statut, p.statut.capitalize()))}</span> "
             f"<small>Déposée par {p.auteur} le {jour(p.jour)}</small></p>"
         )
+        if p.origine:
+            corps += f'<p><a href="{self.chemin_participation(p.origine)}">Née de la participation : {e(self.g.titre_participation(p.origine))}</a></p>'
         if p.expose:
-            corps += "".join(f"<p>{e(x)}</p>" for x in p.expose.split("\n") if x.strip())
+            corps += paragraphes(p.expose)
         if p.seance or p.decision:
             corps += f'<p><a href="/seances/{p.seance or p.decision}">Voir la séance</a></p>'
         corps += self._suite(compte, jeton, p)
@@ -382,7 +351,7 @@ class Pages:
 
     def _amendement(self, p: Proposition, d: Depot) -> str:
         corps = self.differences(p.texte, appliquer(p.texte, [d.amendement]).texte)
-        corps += "".join(f"<p>{e(x)}</p>" for x in d.amendement.expose.split("\n") if x.strip())
+        corps += paragraphes(d.amendement.expose)
         if d.chiffrage:
             corps += f"<details><summary>Son chiffrage</summary>{self.chiffres(d.chiffrage, 'Chiffrage avec cet amendement')}</details>"
         return corps

@@ -16,7 +16,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from app.cles import CleRefusee, b64, de_b64, verifier_connexion, verifier_creation
-from app.groupe import Groupe
+from app.groupe import DOSSIERS, Groupe
 from app.pages import Pages
 from modules.reglement import Irregularite
 
@@ -185,6 +185,10 @@ class Requete(BaseHTTPRequestHandler):
         self.auteur()
         return self.compte
 
+    def question(self, nom: str) -> str:
+        """What follows `?` in the address."""
+        return parse_qs(urlsplit(self.path).query).get(nom, [""])[0]
+
     # --- Answers
 
     def _repondre(self, code: HTTPStatus, corps: bytes, genre: str, **entetes: str) -> None:
@@ -299,7 +303,7 @@ def _fonder(r: Requete) -> None:
     cle = _nouvelle_cle(r)
     with a.m.ecriture():
         compte = a.m.creer_compte(f["nom"])
-        a.g.fonder(f["groupe"], {g: f[g] for g in ("droits", "assemblee", "vote", "actes")}, compte)
+        a.g.fonder(f["groupe"], {g: f[g] for g in DOSSIERS}, compte)
         a.m.ajouter_cle(compte, *cle)
         biscuit = r.entrer(compte, "compte ouvert")
     a.fondation = None
@@ -355,7 +359,8 @@ def _simulateur(r: Requete) -> None:
 
 @routes("GET", r"/propositions/nouvelle")
 def _nouvelle(r: Requete) -> None:
-    r.html(r.app.pages.nouvelle_proposition(r.lecteur(), r.jeton))
+    compte, depuis = r.lecteur(), r.question("depuis")
+    r.html(r.app.pages.nouvelle_proposition(compte, r.jeton, r.app.g.brouillon(depuis) if depuis else None))
 
 
 def _saisie(r: Requete) -> dict:
@@ -364,7 +369,7 @@ def _saisie(r: Requete) -> dict:
 
 @routes("POST", r"/propositions")
 def _proposer(r: Requete) -> None:
-    compte, s = r.auteur(), _saisie(r)
+    compte, s = r.auteur(), _saisie(r) | {"origine": r.formulaire["origine"]}
     try:
         code = r.app.g.proposer(compte, **s)
     except Irregularite as e:  # give back what was typed
@@ -645,6 +650,9 @@ def _fermer(r: Requete) -> None:
         raise Irregularite("Cochez la case pour confirmer")
     r.app.g.partir(compte)
     r.vers("/entree")
+
+
+import app.routes_participation  # noqa: F401
 
 
 def serveur(groupe: Groupe, port: int, fondation: str | None = None, essai: dict | None = None) -> ThreadingHTTPServer:

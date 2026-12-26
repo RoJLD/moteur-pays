@@ -252,7 +252,7 @@ def test_acting_for_an_organisation_from_the_pages(essai):
     noa_ = noa_id(g)
     alix.lire("/membres")
     alix.faire("/organisations", nom="Club <b>", role="membre", personne=noa_)
-    club = next(iter(g.etat.mandats.organisations))
+    club = next(c for c, nom in g.m.noms().items() if nom == "Club <b>")
     assert "Représentée par Noa" in alix.lire("/membres")
     assert alix.envoyer("/moi/agir", pour=club)[0].status == 409
     noa.faire("/moi/agir", pour=club)
@@ -260,7 +260,7 @@ def test_acting_for_an_organisation_from_the_pages(essai):
     noa.faire("/propositions", titre="Au nom du club", corps="Un texte.")
     assert list(g.etat.propositions.values())[-1].auteur == club
     assert noa.envoyer("/roles", personne=noa_, role="presidence")[0].status == 409
-    alix.faire("/pouvoirs/clore", code="d1", retour="membres")
+    alix.faire("/pouvoirs/clore", code="d2", retour="membres")
     assert "Vous agissez" not in noa.lire("/")  # back to oneself as soon as it ends
 
 
@@ -275,5 +275,36 @@ def test_delegating_from_one_s_page(essai):
         fin=str(g.m.aujourdhui().replace(day=1).replace(year=g.m.aujourdhui().year + 1)),
     )
     assert g.peut(noa_id(g), "publier") and "De Alix" in noa.lire("/moi")
-    noa.faire("/pouvoirs/clore", code="d1")
+    noa.faire("/pouvoirs/clore", code="d2")
     assert not g.peut(noa_id(g), "publier")
+
+
+def test_participation_from_the_pages(essai):
+    _, (alix, noa, *_) = essai
+    assert "Éclairer le chemin" in noa.lire("/participation")
+    noa.faire("/petitions/T1/signer")
+    assert "doit répondre au plus tard" in noa.lire("/petitions/T1")
+    alix.faire("/petitions/T1/repondre", propos="Une lampe <b>solaire</b>.")
+    assert "&lt;b&gt;solaire" in noa.lire("/petitions/T1")
+    lien = noa.faire("/propositions", origine="T1", titre="Éclairer", corps="Une lampe est posée.")
+    assert 'href="/petitions/T1"' in noa.lire(lien) and lien in noa.lire("/petitions/T1")
+    noa.faire("/consultations/C1/repondre", r0="Lundi")
+    assert "Votre réponse est déposée" in noa.lire("/consultations/C1")
+    r, page = alix.envoyer("/consultations", titre="X", fin="2099-01-01", q0="Où ?", g0="un", o0="ici")
+    assert r.status == 409 and "deux réponses différentes" in page and "Où ?" in page
+    assert alix.envoyer("/consultations", titre="X", fin="2099-01-01", q0="Où ?", g0="x")[0].status == 409
+    alix.faire("/consultations", titre="X", fin="2099-01-01", q0="Où ?", g0="un", o0="ici\r\nlà", q1="Pourquoi ?", g1="libre")
+    alix.lire("/consultations/C2")
+    noa.faire("/budgets/B1/projets", titre="Une fresque", cout="2 500")
+    alix.faire("/budgets/B1/ecarter", projet="J2", motif="Trop de bruit")
+    alix.faire("/budgets/B1/voter")
+    noa.lire("/budgets/B1")
+    noa.faire("/budgets/B1/choisir", projet=["J1", "J4"])
+    alix.faire("/budgets/B1/clore")
+    assert "3\u202f700" in noa.lire("/budgets/B1")
+    assert "Une fresque, pour 2500 euros." in noa.lire("/propositions/nouvelle?depuis=B1")
+    for page in ("/petitions/nouvelle", "/consultations/nouvelle", "/budgets/nouveau"):
+        alix.lire(page)
+    for page in ("/petitions/T9", "/budgets/C1", "/petitions/T1/voler"):
+        assert noa.demander("GET", page)[0].status == 404
+    assert noa.demander("GET", "/propositions/nouvelle?depuis=B9")[0].status == 409

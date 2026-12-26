@@ -27,3 +27,5 @@ del{color:var(--alerte)}ins{color:var(--teal);font-weight:600;text-decoration-th
 code{font:13px ui-monospace,monospace;overflow-wrap:anywhere}[hidden]{display:none!important}
 .lavis>h3:first-child{margin-top:0}
 .lavis>p:last-child{margin-bottom:0}
+input[type=number]{font:inherit;width:100%;color:var(--encre);background:var(--fond);border:1px solid var(--sourd);border-radius:6px;padding:10px;min-height:44px}
+fieldset{border:0;padding:0;margin:18px 0}legend{font-weight:600;padding:0}progress{width:100%;height:10px;accent-color:var(--teal)}

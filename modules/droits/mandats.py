@@ -21,6 +21,7 @@ DROITS = {
     "proposer": "déposer une proposition",
     "amender": "déposer un amendement",
     "debattre": "publier un argument",
+    "participer": "lancer et signer une pétition, répondre aux consultations, proposer et choisir les projets d'un budget",
     "voter": "siéger et voter",
     "presider": "convoquer, ouvrir et présider une séance",
     "signer": "signer une décision adoptée",
