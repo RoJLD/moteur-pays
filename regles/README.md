@@ -99,6 +99,18 @@ One file per benefit: how a granted request is paid. The sources and what they l
 | `personnel`, `conservation` | about people: every field needs a `raison`, and a closed record has a time after which it is erased |
 | `liens.<code>` | `nom`, `de`, `vers`, `champs`; `un_seul` for one at a time |
 
+## echanges
+
+| Field | What it sets |
+|---|---|
+| `conservation`, `alerte_par_jour` | how long a line of the access log is kept; readings a day by one person from which someone looks into it |
+| `lectures.<code>` | one kind of reading: `nom`, `finalite`, `base` (the law), `detenteur`, `demandeur`, `registre`, `champs` (`<link>.<field>` for a linked record) |
+| `identite` | field of the register to field of the form: what finds the person |
+| `procedures`, `droit` | procedures of which one must be open; what the reader's role must allow |
+| `reponse`, `age_minimum` | `oui ou non` instead of the values, about an age or about values given to be checked |
+| `formulaire` | field of the form to field read, to fill the form in for the person |
+| `urgence`, `differe` | may be read without a request in an emergency; how long before the person sees it, for an inspection |
+
 ## droits
 
 `roles` gives each role its `nom` and its `droits`: `lire`, `proposer`, `amender`, `debattre`, `participer`, `voter`, `presider`, `signer`,
