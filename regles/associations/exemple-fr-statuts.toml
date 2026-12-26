@@ -1,0 +1,40 @@
+nom = "Statuts d'une association de quartier"
+source = "Exemple, à remplacer par vos statuts : la loi du 1er juillet 1901 leur laisse presque tout. Déclaration des dirigeants : articles 5 et 8, service-public.gouv.fr, fiche F34797, lue le 26/12/2026"
+registres = "fr-association"
+comptabilite = "fr-association"
+assemblee = "exemple-association"
+votes = { ordinaire = "exemple-majorite-simple", statuts = "exemple-majorite-des-deux-tiers", election = "exemple-election-bureau" }
+comptes = { cotisations = "756", dons = "7541", excedent = "110", deficit = "119" }
+
+# From September to August. Without `debut`, each member's year starts the day they join.
+periode = { mois = 12, debut = [9, 1] }
+echeance = { jours = 30 }  # to pay, from the call
+tolerance = { mois = 2 }  # after the period, a member still votes this long
+relances = [0, 30]  # days after the last day to pay
+# Income counts when it is paid. Set to true only if the association can claim unpaid fees: ANC 2018-06, article 142-1.
+appel_comptabilise = false
+
+mandat = { mois = 24 }  # a term. Whoever holds an office keeps it until replaced
+cumul = false
+assemblee_annuelle = { mois = 6 }  # after the end of the accounts
+declaration_dirigeants = { mois = 3 }
+
+# The association answers for this: in doubt, ask the tax office first (rescrit). A wrong receipt is fined, article 1740 A of the tax code.
+recus = { habilitee = false, cotisations = false }
+
+[vote]
+a_jour = true  # only if the statutes say so
+anciennete = { mois = 3 }
+age_min = 16
+
+[tarifs]
+plein = { nom = "Plein tarif", montant = 40 }
+jeune = { nom = "Moins de 18 ans", montant = 15, age_max = 17 }
+solidaire = { nom = "Solidaire, à partir de", montant = 5, libre = true }
+structure = { nom = "Association ou entreprise", montant = 100, organisation = true }
+honneur = { nom = "Membre d'honneur", montant = 0 }
+
+[fonctions]
+presidence = { nom = "Présidence", minimum = 1, gestes = ["convoquer", "inscrire", "declarer", "budgeter", "engager", "ordonner", "ecrire", "cloturer"] }
+tresorerie = { nom = "Trésorerie", minimum = 1, gestes = ["encaisser", "budgeter", "engager", "ordonner", "payer", "ecrire", "cloturer"] }
+secretariat = { nom = "Secrétariat", nombre = 2, gestes = ["convoquer", "inscrire", "declarer"] }

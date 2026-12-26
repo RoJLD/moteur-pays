@@ -145,3 +145,21 @@ read it.
 
 `journal_acces` and `courrier` are the time each line of the access log, and each ended exchange of letters, is kept. `sauvegardes` is
 the number of daily copies. `demandes` is the time a request is kept once answered; without it, requests stay. `autorite` says who hears complaints in the country, and `base` why the body may keep these data.
+
+## associations
+
+Statutes, tied to the files above by name: `registres`, `comptabilite` (in `modules/comptabilite/regles/`), `assemblee`, and `votes`,
+one for each kind of decision: `ordinaire`, `election`, and others such as `statuts`. All are majority rules but `election`.
+
+| Field | What it sets |
+|---|---|
+| `comptes` | accounts that receive `cotisations` and `dons`, and the result: `excedent`, `deficit` |
+| `fiches` | what the registers call `personnes`, `organisations`, `lien` (membership) and `naissance`, when they use other words |
+| `periode`, `echeance`, `tolerance`, `relances` | what a fee covers, time to pay, how long one still votes after it, days of the reminders |
+| `appel_comptabilise` | whether a fee counts as income when called (`true`) or when paid |
+| `mandat`, `cumul` | length of a term, and whether one person may hold several offices |
+| `assemblee_annuelle`, `declaration_dirigeants` | last day to approve the accounts, and to declare new officers |
+| `recus` | `habilitee`: may issue receipts for gifts; `cotisations`: fees count in them |
+| `vote` | `a_jour`, `anciennete`, `age_min` |
+| `tarifs.<code>` | `montant`, `age_min`, `age_max`, `organisation`, `libre` (the member may give more) |
+| `fonctions.<code>` | `minimum` and `nombre` of holders, `gestes` they may do |
