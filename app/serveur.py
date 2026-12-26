@@ -24,7 +24,10 @@ from modules.reglement import Irregularite
 
 ICI = Path(__file__).parent
 CORPS_MAX = 400_000
-ENVOIS = {"/documents", "/documents/verifier"}  # where files are sent, and larger bodies accepted from people signed in
+CHAMPS_MAX = 500  # a form with a list repeats its fields on every line
+ENVOIS = re.compile(
+    r"/documents(/verifier)?|/demarches/[a-z0-9-]+|/demandes/N\d+/pieces"
+)  # where files are sent, and larger bodies accepted from people signed in
 SECURITE = {
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
@@ -54,11 +57,11 @@ class Formulaire:
         if m := re.fullmatch(r'multipart/form-data; ?boundary="?([^"\r\n]{1,70})"?', genre):
             self._morceaux(corps, m[1].encode())
         else:
-            self.champs = parse_qs(corps.decode("utf-8"), keep_blank_values=True, max_num_fields=200)
+            self.champs = parse_qs(corps.decode("utf-8"), keep_blank_values=True, max_num_fields=CHAMPS_MAX)
 
     def _morceaux(self, corps: bytes, limite: bytes) -> None:
         """What a form with a file sends: parts between two marks, each with its own headers. Bytes are kept as they are."""
-        for morceau in (b"\r\n" + corps).split(b"\r\n--" + limite)[1:21]:
+        for morceau in (b"\r\n" + corps).split(b"\r\n--" + limite)[1 : CHAMPS_MAX + 1]:
             entete, separe, contenu = morceau.partition(b"\r\n\r\n")
             m = re.search(r'form-data; name="([^"]*)"(?:; filename="([^"]*)")?', entete.decode("utf-8"))
             if not separe or not m:
@@ -172,7 +175,7 @@ class Requete(BaseHTTPRequestHandler):
         except ValueError:
             taille = -1
         limite = CORPS_MAX
-        if self.path in ENVOIS and self.app.m.session(self._biscuit()):
+        if ENVOIS.fullmatch(self.path) and self.app.m.session(self._biscuit()):
             limite += FICHIER_MAX
         if not 0 <= taille <= limite or self.headers.get("Transfer-Encoding"):
             self.close_connection = True  # what was not read must not be taken for the next request
@@ -703,9 +706,11 @@ def _fermer(r: Requete) -> None:
 
 
 import app.routes_boite
+import app.routes_demandes
 import app.routes_documents
 import app.routes_donnees
-import app.routes_participation  # noqa: F401
+import app.routes_participation
+import app.routes_registres  # noqa: F401
 
 
 def serveur(groupe: Groupe, port: int, fondation: str | None = None, essai: dict | None = None) -> ThreadingHTTPServer:

@@ -40,6 +40,15 @@ class ActionsDonnees:
                 }
                 for f in self.fils_de(compte)
             ],
+            "demandes": [
+                {
+                    "code": code,
+                    "demarche": d.demarche.nom,
+                    "etapes": d.evenements,
+                    "fichiers": [x["nom"] for x in m.pieces_de(code)],
+                }
+                for code, d in self.mes_demandes(compte).items()
+            ],
             "boite": {"lu_jusqu_a": rang, "seulement_ce_qui_me_concerne": seulement_moi},
             # Until they are counted. What was answered or voted there is kept apart, and nobody can tell it from the others.
             "scrutins_secrets_en_cours_ou_vous_avez_vote": m.emargements_de(compte),
@@ -50,7 +59,7 @@ class ActionsDonnees:
             ],
         }
         m.tracer("copie de mes données téléchargée", compte)
-        return json.dumps(donnees, ensure_ascii=False, indent=1)
+        return json.dumps(donnees, ensure_ascii=False, indent=1, default=str)
 
     def entretenir(self) -> None:
         """Once a day: forget what is old enough, then make a copy. A copy that fails is shown to those who organise."""
@@ -72,3 +81,4 @@ class ActionsDonnees:
         if regles is not None:
             self.m.purger_acces(lambda depart: passe(regles.journal_acces, depart, jour))
             self.m.purger_courrier(lambda clos_le: passe(regles.courrier, clos_le, jour))
+            self.purger_demandes()

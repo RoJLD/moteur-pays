@@ -17,6 +17,11 @@ class PagesDonnees:
             ("Votre courrier avec le groupe", "Vous répondre en privé",
              f"{en_mots(r.courrier)} après la fin de l'échange, ou jusqu'à la fermeture du compte" if r else jusque,
              "Vous et les personnes qui tiennent le courrier"),
+            ("Vos demandes au groupe : réponses, fichiers, décision", "Les instruire, et prouver la réponse",
+             f"{en_mots(r.demandes)} après la réponse, même si vous fermez votre compte" if r and r.demandes else "Toujours : ce groupe n'a pas fixé de durée",
+             "Vous et les personnes qui instruisent"),
+            ("Votre fiche dans les registres, si le groupe en tient une", "Tenir les registres du groupe",
+             "Selon le registre. La personne peut en demander l'effacement avant", "Les personnes qui tiennent les registres"),
             ("Jusqu'où vous avez lu votre boîte", "Vous montrer ce qui est nouveau", jusque, "Personne d'autre"),
             ("Vos propositions, amendements, arguments, votes publics, présences, signatures d'actes et rôles", "Décider, et prouver comment on a décidé",
              "Toujours. Votre nom disparaît à la fermeture du compte, pas ce que vous avez écrit", "Les membres. Les actes publiés : tout le monde"),
@@ -43,7 +48,7 @@ class PagesDonnees:
             f"{lignes}</table></div>"
             "<p>Vos textes et vos votes publics peuvent révéler vos opinions. N'écrivez pas dans un débat ce que vous voudriez pouvoir effacer.</p>"
             f"<h2>Les sauvegardes</h2><p>Une copie du groupe est faite chaque jour où l'app est ouverte, et les {gardees} dernières sont gardées. "
-            "Un compte fermé y reste donc jusqu'à ce qu'elles soient remplacées. Il est effacé à nouveau si le groupe repart de l'une d'elles.</p>"
+            "Un compte fermé ou une fiche effacée y reste donc jusqu'à ce qu'elles soient remplacées, et est effacé à nouveau si le groupe repart de l'une d'elles.</p>"
             "<p>La personne qui tient l'ordinateur peut lire le fichier du groupe et ses copies : ils ne sont pas chiffrés.</p>"
         )
         if compte and self.g.m.personnes().get(compte):

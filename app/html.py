@@ -4,6 +4,8 @@ import re
 from datetime import date
 from html import escape
 
+from modules.reglement import Delai
+
 ANONYME = "Compte fermé"
 
 
@@ -13,6 +15,10 @@ def e(x) -> str:
 
 def jour(d: date | str) -> str:
     return (date.fromisoformat(d[:10]) if isinstance(d, str) else d).strftime("%d/%m/%Y")
+
+
+def duree(d: Delai) -> str:
+    return f"{d.mois} mois" if d.mois else f"{d.jours} jours"
 
 
 def nombre(x: float, decimales: int = 1, signe: bool = True) -> str:

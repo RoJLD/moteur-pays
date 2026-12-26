@@ -68,7 +68,7 @@ easy to change; no generator is built.
 | `reformes/` | reforms: the format of a plan, plus who gets or pays |
 | `scenarios/` | one parameter file per trial |
 | `ecran/` | the prototype's screens |
-| `app/` | the app where a group proposes, consults, debates, votes, publishes and keeps its documents; how it protects its members is in its README |
+| `app/` | the app where a group proposes, consults, debates, votes, publishes, answers requests and keeps its documents and registers; how it protects its members is in its README |
 
 ## What is settled
 
