@@ -15,11 +15,13 @@ from modules.dsge.lecture import reponse
 from modules.foyers.cout import NOMS, SEUIL, cinquiemes
 from modules.foyers.cout import pib as pib_des_regles
 from modules.foyers.echantillon import AGE_RSA, hypotheses, lire_echantillon
+from modules.generations.lecture import NAISSANCES, selon_la_naissance
+from modules.generations.modele import DEPART
 from modules.menages.effets import AU_CHOIX, CLES, Part, apres_reactions, au_depart, pib
 from modules.menages.population import construire
 from modules.plans.hypotheses import ecoles, leviers
 from modules.plans.plan import assiettes, vieillissement
-from modules.reformes.reforme import CORRESPONDANCES, Reforme, reformes
+from modules.reformes.reforme import CORRESPONDANCES, Reforme, poste, reformes
 from modules.regles.cas_types import JOUR, lire_cas_types, loi_du_pays
 from modules.regles.legislation import Legislation
 from packs.menages import QUINTILES, TYPES
@@ -56,6 +58,19 @@ def noyaux(pays: str) -> dict:
         activite[m] |= {"pib_dsge": [_court(x) for x in pib_], "emploi_dsge": [_court(x) for x in heures]}
     services = [_court(e.services) for e in au_depart(pop, [Part("fonctionnement", 1.0)])]
     return {"activite": activite, "depart": depart, "apres": apres, "services": services}
+
+
+def naissances(pays: str) -> dict:
+    """One point of GDP of each measure from each year on: euros won over the rest of life by year of birth, points of debt in 2070."""
+    annees, sortie = base(pays)[1].annees, {}
+    for m, part in dict.fromkeys(CORRESPONDANCES.values()):
+        cle, signe = poste(m, part)
+        if cle not in sortie:
+            series = [(0.0,) * (a - DEPART) + (signe,) for a in annees]
+            lus = [selon_la_naissance(pays, {cle: s}) for s in series]
+            sortie[cle] = [[_court(x) for x in (*effets.values(), points)] for effets, points in lus]
+    postes = {m: {"actuelle": poste(m, "actuelle")[0], "retraites": poste(m, "retraites")[0]} for m in MESURES}
+    return {"annees": NAISSANCES, "effets": sortie, "postes": postes}
 
 
 def arbre(n: ast.expr) -> list:
@@ -162,6 +177,7 @@ def donnees_simulateur(pays: str = "fr") -> dict:
         "parts": CLES,
         "ecoles": [asdict(e) for e in ecoles().values()],
         "noyaux": noyaux(pays),
+        "naissances": naissances(pays),
         "groupes": [[g.quintile, g.type, g.menages, g.unites, _court(g.revenu)] for g in pop.groupes],
         "annee_menages": pop.annee,
         "pib_menages": pib(pop),

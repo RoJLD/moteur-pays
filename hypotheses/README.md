@@ -9,6 +9,7 @@ Every contested value has a source, and studies are never averaged: a school nam
 | `leviers.toml` | the measures a plan can hold, and what each bears on |
 | `ecoles/` | seven schools of thought: for each measure, the study it reads |
 | `mondes/` | what happens whatever the plan: rate shock, recession, debt crisis, hyperinflation. Their sizes are chosen, not estimated |
+| `generations.toml` | the next 45 years by age; `generations_publies.toml` holds the projections it is held against |
 | `multiplicateurs.toml` | the single multiplier of the debt screen, older and simpler |
 
 ## How to read them

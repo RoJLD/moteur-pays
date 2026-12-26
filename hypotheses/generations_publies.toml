@@ -1,0 +1,261 @@
+# Published results that modules/generations is held against. Tolerances were chosen after a first run had shown the levels, before
+# the differences between scenarios were read. Results outside them stay here and are shown.
+# `cale = true`: a choice of generations.toml was fitted on that figure, so finding it again proves nothing.
+
+[sources]
+cor = "COR, rapport annuel, juin 2026, scénario de référence et variantes"
+hcsp = "Haut-commissariat à la stratégie et au plan, document de travail, octobre 2026"
+ages = "Comptes de transferts par âge présentés au COR, novembre 2023, ordres de grandeur"
+
+[[niveaux]]
+nom = "Dépenses de retraite, 2030"
+mesure = "retraites"
+annee = 2030
+publie = 14.1
+tolerance = 0.3
+unite = "% du PIB"
+source = "cor"
+
+[[niveaux]]
+nom = "Dépenses de retraite, 2045"
+mesure = "retraites"
+annee = 2045
+publie = 14.2
+tolerance = 0.3
+unite = "% du PIB"
+source = "cor"
+
+[[niveaux]]
+nom = "Dépenses de retraite, 2070"
+mesure = "retraites"
+annee = 2070
+publie = 15.3
+tolerance = 0.3
+unite = "% du PIB"
+source = "cor"
+
+[[niveaux]]
+nom = "Pension moyenne relative aux salaires, 2055"
+mesure = "pension_relative"
+annee = 2055
+publie = 48.8
+tolerance = 1.0
+unite = "%"
+source = "cor"
+cale = true
+
+[[niveaux]]
+nom = "Pension moyenne relative aux salaires, 2070"
+mesure = "pension_relative"
+annee = 2070
+publie = 45.3
+tolerance = 1.0
+unite = "%"
+source = "cor"
+cale = true
+
+[[niveaux]]
+nom = "Cotisants, 2070 contre 2025"
+mesure = "actifs"
+annee = 2070
+publie = -5.6
+tolerance = 2.0
+unite = "%"
+source = "cor"
+
+[[niveaux]]
+nom = "Retraités, 2070 contre 2025"
+mesure = "nb_retraites"
+annee = 2070
+publie = 27.0
+tolerance = 3.0
+unite = "%"
+source = "cor"
+
+[[niveaux]]
+nom = "PIB en volume, 2045 contre 2025"
+mesure = "pib"
+annee = 2045
+publie = 20.8  # 1.1 % a year until 2030, then 0.9 %
+tolerance = 2.0
+unite = "%"
+source = "cor"
+
+[[niveaux]]
+nom = "PIB en volume, 2070 contre 2025"
+mesure = "pib"
+annee = 2070
+publie = 30.2  # then 0.3 % a year
+tolerance = 3.0
+unite = "%"
+source = "cor"
+
+[[niveaux]]
+nom = "Santé, 2050"
+mesure = "sante"
+annee = 2050
+publie = 10.4
+tolerance = 0.3
+unite = "% du PIB"
+source = "hcsp"
+
+[[niveaux]]
+nom = "Autonomie, 2050"
+mesure = "autonomie"
+annee = 2050
+publie = 1.5
+tolerance = 0.3
+unite = "% du PIB"
+source = "hcsp"
+
+[[niveaux]]
+nom = "École, 2050"
+mesure = "ecole"
+annee = 2050
+publie = 3.1
+tolerance = 0.3
+unite = "% du PIB"
+source = "hcsp"
+
+[[niveaux]]
+nom = "Prestations familiales, 2050"
+mesure = "famille"
+annee = 2050
+publie = 0.6
+tolerance = 0.3
+unite = "% du PIB"
+source = "hcsp"
+
+[[niveaux]]
+nom = "Accueil des jeunes enfants, 2050"
+mesure = "petite_enfance"
+annee = 2050
+publie = 0.4
+tolerance = 0.3
+unite = "% du PIB"
+source = "hcsp"
+
+[[niveaux]]
+nom = "Déficit public, 2050"
+mesure = "deficit"
+annee = 2050
+publie = 8.2
+tolerance = 0.5
+unite = "% du PIB"
+source = "hcsp"
+
+[[niveaux]]
+nom = "Dette publique, 2050"
+mesure = "dette"
+annee = 2050
+publie = 190
+tolerance = 10
+unite = "% du PIB"
+source = "hcsp"
+
+[[ecarts]]
+nom = "Retraites 2070 : moins d'enfants"
+mesure = "retraites"
+annee = 2070
+population = "fecondite_basse"
+publie = 1.0
+tolerance = 0.5
+unite = "points de PIB"
+source = "cor"
+
+[[ecarts]]
+nom = "Retraites 2070 : plus d'enfants"
+mesure = "retraites"
+annee = 2070
+population = "fecondite_haute"
+publie = -1.0
+tolerance = 0.5
+unite = "points de PIB"
+source = "cor"
+
+[[ecarts]]
+nom = "Retraites 2070 : vie moins longue"
+mesure = "retraites"
+annee = 2070
+population = "vie_courte"
+publie = -1.0
+tolerance = 0.5
+unite = "points de PIB"
+source = "cor"
+
+[[ecarts]]
+nom = "Retraites 2070 : productivité de 1 %"
+mesure = "retraites"
+annee = 2070
+choix = { productivite = 1.0 }
+publie = -0.8
+tolerance = 0.5
+unite = "points de PIB"
+source = "cor"
+
+[[ecarts]]
+nom = "Retraites 2070 : productivité de 0,4 %"
+mesure = "retraites"
+annee = 2070
+choix = { productivite = 0.4 }
+publie = 0.8
+tolerance = 0.5
+unite = "points de PIB"
+source = "cor"
+
+[[ecarts]]
+nom = "Retraites 2070 : chômage de 5 %"
+mesure = "retraites"
+annee = 2070
+choix = { chomage = 5.0 }
+publie = -0.3
+tolerance = 0.2
+unite = "points de PIB"
+source = "cor"
+
+[[ecarts]]
+nom = "Retraites 2070 : chômage de 10 %"
+mesure = "retraites"
+annee = 2070
+choix = { chomage = 10.0 }
+publie = 0.4
+tolerance = 0.2
+unite = "points de PIB"
+source = "cor"
+
+[[ecarts]]
+nom = "PIB : un an d'âge légal en plus, dix ans après"
+mesure = "pib"
+annee = 2037
+leviers = { age = 1.0 }
+echelle = 0.875  # differences are counted in points of the GDP of 2025
+publie = 0.6
+tolerance = 0.1
+unite = "%"
+source = "cor"
+cale = true
+
+[[ecarts]]
+nom = "Solde hors intérêts : un an d'âge légal en plus, dix ans après"
+mesure = "solde_primaire"
+annee = 2037
+leviers = { age = 1.0 }
+publie = 0.45
+tolerance = 0.15
+unite = "points de PIB"
+source = "cor"
+
+[par_age."moins de 25 ans"]
+publie = 25
+tolerance = 10
+source = "ages"
+
+[par_age."de 25 à 59 ans"]
+publie = -50
+tolerance = 10
+source = "ages"
+
+[par_age."60 ans et plus"]
+publie = 45
+tolerance = 10
+source = "ages"

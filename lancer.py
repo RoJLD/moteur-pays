@@ -10,6 +10,7 @@ python lancer.py cout            # what a change of rules costs, and who gains (
 python lancer.py branches        # who depends on whom, in 38 branches (see modules/branches/commande.py)
 python lancer.py circuit         # what a measure does once everyone has reacted (see modules/circuit/commande.py)
 python lancer.py dsge            # the same measures when everyone looks ahead (see modules/dsge/commande.py)
+python lancer.py generations     # pensions, care and debt until 2070, and who pays (see modules/generations/commande.py)
 python lancer.py menages         # who gains and who loses, by income and family (see modules/menages/commande.py)
 python lancer.py reforme         # one file for a reform: cost, winners and losers, activity, debt (see reformes/README.md)
 python lancer.py plans                       # every recovery plan under every school of thought
@@ -150,6 +151,10 @@ def main() -> int:
         from modules.dsge.commande import lancer_dsge
 
         return lancer_dsge(options)
+    if demande == "generations":
+        from modules.generations.commande import lancer_generations
+
+        return lancer_generations(options)
     if demande == "cout":
         from modules.foyers.cout import lancer_cout
 

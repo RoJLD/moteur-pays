@@ -70,3 +70,13 @@ function lireParEcole(D, mesures, ecole) {
   const [avec, sans] = [mesures, []].map((m) => projeter(D.depart, D.trajectoire, reglagesDuPlan(m, ecole, monde, D.vieux, a, D.depart.recettes)));
   return avec.map((x, i) => [100 * (x.pib / sans[i].pib - 1), 100 * (x.ratio - sans[i].ratio)]);
 }
+// Euros won or lost over the rest of life by year of birth, and points of debt in 2070, if the measures last and activity does not react.
+function parNaissance(D, mesures) {
+  const N = D.naissances, total = [...N.annees, 0].map(() => 0);
+  for (const m of marchesDe(D, mesures)) {
+    if (m.an >= D.trajectoire.annees.length) continue;
+    const effets = N.effets[N.postes[m.mesure][m.part === "retraites" ? "retraites" : "actuelle"]][m.an];
+    effets.forEach((x, i) => (total[i] += m.montant * x));
+  }
+  return { effets: total.slice(0, -1), dette: total.at(-1) };
+}
