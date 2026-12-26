@@ -41,6 +41,8 @@ def afficher_population(pop: Population) -> None:
 
 
 def decrire(p: Part) -> str:
+    if isinstance(p.cle, tuple):
+        return ", réparti selon le revenu et la famille des foyers touchés"
     return f", {CLES[p.cle]}" if p.mesure in AU_CHOIX else ""
 
 

@@ -130,7 +130,7 @@ def afficher_reforme(code: str, reformes: list[Path]) -> None:
     print(f"{'Euros par mois':46}{'Revenu disponible':>19}{'Coût employeur':>17}")
     for cas, gain, cout, _ in ecarts(code, reformes):
         print(f"{cas.nom:46}{montant(round(gain)):>19}{montant(round(cout)):>17}")
-    print("\nCe sont des exemples, pas une moyenne : ni le nombre de ménages concernés ni le coût total ne s'en déduisent")
+    print("\nCe sont des exemples, pas une moyenne : `python lancer.py cout` compte les foyers touchés et le coût")
 
 
 def afficher_salaire(code: str, cas: CasType) -> None:

@@ -4,17 +4,19 @@ It is a file of `plans/` with more in it, so every plan already written is a ref
 """
 
 import tomllib
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from modules.circuit.calage import lire_comportements
 from modules.circuit.economie import lire_economie
 from modules.circuit.modele import Etat, simuler
 from modules.dette_publique.scenarios import base
+from modules.foyers.cout import Cout, chiffrer
 from modules.menages.effets import Part
 from modules.plans.hypotheses import RACINE, ecoles
 from modules.plans.plan import Mesure, Plan, verifier
 from modules.plans.plan import simuler as simuler_plan
+from modules.regles.cas_types import JOUR
 
 REQUIS = {"nom", "hypothese", "ecrite_le"}
 CHAMPS = {"mesures", "pays", "ordre", "reactions", "cas", "regles"}
@@ -33,10 +35,14 @@ CORRESPONDANCES = {
 }
 
 
+# The same way back, for what new rules cost.
+LEVIERS = {"prestations": "prestations", "impot_menages": "impot_menages", "cotisations_employeurs": "cotisations_employeurs"}
+
+
 @dataclass(frozen=True)
 class Reforme:
     plan: Plan
-    parts: tuple[str, ...]  # one per measure: who bears it
+    parts: tuple[str | tuple[float, ...], ...]  # one per measure: who bears it, see modules/menages/effets.Part
     reactions: dict[str, float] = field(default_factory=dict)  # values that replace those of hypotheses/circuit.toml
     cas: tuple[Path, ...] = ()  # cases of modules/regles, each naming the rules before and after
     regles: tuple[Path, ...] = ()  # changes to the country's own rules, read on its typical households
@@ -56,6 +62,22 @@ class Reforme:
         ]
 
 
+def _part(m: dict) -> str | tuple[float, ...] | None:
+    part = m.pop("part", None)
+    return tuple(part) if isinstance(part, list) else part
+
+
+def chiffree(r: Reforme) -> tuple[Reforme, Cout | None]:
+    """The same reform with what its new rules cost added to its measures, from the first full year. Takes a few seconds."""
+    if not r.regles:
+        return r, None
+    cout = chiffrer(r.plan.pays, *r.regles)
+    ajouts = cout.mesures()
+    mesures = tuple(Mesure(LEVIERS[m], -points, JOUR.year + 1) for m, points, _ in ajouts)
+    plan = replace(r.plan, mesures=(*r.plan.mesures, *mesures))
+    return replace(r, plan=plan, parts=(*r.parts, *(cle or "actuelle" for _, _, cle in ajouts)), regles=()), cout
+
+
 def lire_reforme(chemin: Path) -> Reforme:
     fiche = tomllib.loads(chemin.read_text(encoding="utf-8"))
     if inconnus := set(fiche) - CHAMPS - REQUIS:
@@ -63,7 +85,7 @@ def lire_reforme(chemin: Path) -> Reforme:
     if absents := {x for x in REQUIS if not fiche.get(x)}:
         raise ValueError(f"{chemin.name}: needed: {', '.join(sorted(absents))}")
     mesures = [dict(m) for m in fiche.get("mesures", [])]
-    parts = tuple(m.pop("part", None) or CORRESPONDANCES.get(m["levier"], ("", "actuelle"))[1] for m in mesures)
+    parts = tuple(_part(m) or CORRESPONDANCES.get(m["levier"], ("", "actuelle"))[1] for m in mesures)
     plan = Plan(fiche["nom"], fiche["hypothese"], tuple(Mesure(**m) for m in mesures), fiche.get("pays", "fr"))
     verifier(plan)
     cas, regles = (tuple(chemin.parent / c for c in fiche.get(x, [])) for x in ("cas", "regles"))

@@ -11,10 +11,11 @@ from modules.branches.nombres import nombre
 from modules.circuit.economie import lire_economie
 from modules.circuit.lecture import dette
 from modules.circuit.modele import nommer
+from modules.foyers.cout import afficher_cout
 from modules.menages.commande import afficher_effets, decrire
 from modules.menages.effets import apres_reactions, au_depart, perdants, pib, resumer
 from modules.menages.population import construire
-from modules.reformes.reforme import Reforme, activite, lire_reforme, reformes, selon_les_ecoles
+from modules.reformes.reforme import Reforme, activite, chiffree, lire_reforme, reformes, selon_les_ecoles
 from modules.regles.cas_types import afficher_reforme
 from modules.regles.commande import lancer_regles
 
@@ -28,14 +29,16 @@ def _signe(x: float, decimales: int = 1) -> str:
 
 def afficher(r: Reforme) -> None:
     print(f"{r.plan.nom}\nHypothèse écrite avant l'essai : {r.plan.hypothese}")
-    if r.plan.mesures or not r.regles:
-        print()
-        afficher_montants(r)
-    if r.regles:
+    entiere, cout = chiffree(r)
+    if cout:
         print("\nCe que les nouvelles règles changent pour des ménages types")
         afficher_reforme(r.plan.pays, list(r.regles))
-        if not r.plan.mesures:
-            print("Coût, activité et dette : à donner dans `mesures`, les règles seules ne les disent pas")
+        print()
+        afficher_cout(cout)
+        if r.plan.mesures:
+            print("Les montants de `mesures` s'y ajoutent")
+    print()
+    afficher_montants(entiere)
     for cas in r.cas:
         print(f"\nCas type : {cas.name}")
         lancer_regles([str(cas)])
@@ -75,8 +78,7 @@ def afficher_montants(r: Reforme) -> None:
 def comparer() -> None:
     print("Réformes de reformes/, dernière année de la projection\n")
     print(f"{'':48}{'PIB':>7}{'Dette':>8}{'Modestes':>10}{'Aisés':>8}{'Groupes perdants':>18}")
-    chiffrees = [r for r in reformes().values() if r.plan.mesures]
-    for r in chiffrees:
+    for r in (chiffree(x)[0] for x in reformes().values()):
         pop = construire(r.plan.pays)
         annees, etats = activite(r)
         parts = r.montants(annees[-1])
@@ -92,9 +94,6 @@ def comparer() -> None:
         "\nPIB en %, dette en points de PIB, puis pouvoir d'achat le premier jour des 20 % les plus modestes et les plus aisés, en %"
     )
     print("Groupes perdants : part des ménages dont le groupe perd plus de 0,1 % de revenu le premier jour")
-    for r in reformes().values():
-        if not r.plan.mesures:
-            print(f"Sans montant, à lire par ménages types : {r.plan.nom}")
     print("Une baisse de cotisations va d'abord aux entreprises : elle n'apparaît dans aucun gain du premier jour")
 
 
