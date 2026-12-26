@@ -1,0 +1,17 @@
+nom = "Demande où le silence vaut rejet"
+source = "France, code des relations entre le public et l'administration, articles L. 231-4 (exceptions), L. 114-5 (pièces manquantes), L. 411-2 (recours gracieux)"
+delai = { mois = 2 }
+silence = "rejet"
+incomplet = "suspend"
+
+[[recours]]
+code = "gracieux"
+nom = "Recours gracieux, devant l'auteur de la décision"
+delai = { mois = 2, franc = true, report = true }
+reponse = { mois = 2 }
+proroge = ["contentieux"]
+
+[[recours]]
+code = "contentieux"
+nom = "Recours devant le tribunal administratif"
+delai = { mois = 2, franc = true, report = true }

@@ -1,0 +1,41 @@
+# Figures read on the publishers' pages, used only to check the rest. `mesure` is read by modules/branches/controles.py.
+
+[[contenus]]
+objet = "Part étrangère dans les exportations"
+mesure = "exportations"
+annee = 2019
+valeur = 29.0           # %
+source = "Insee Analyses n° 89, 2023 : https://www.insee.fr/fr/statistiques/7702892"
+
+[[contenus]]
+objet = "Part étrangère dans la demande finale intérieure"
+mesure = "demande_interieure"
+annee = 2019
+valeur = 22.0           # %
+source = "Insee Analyses n° 89, 2023 : https://www.insee.fr/fr/statistiques/7702892"
+
+[[prix]]
+scenario = "petrole-plus-10-euros.toml"
+valeur = 0.34           # points of consumer prices: 0.31 to 0.36 depending on the method, for 2025
+source = "Banque de France, Bloc-notes Éco, 2026 : https://www.banque-france.fr/fr/publications-et-statistiques/publications/pourquoi-une-hausse-du-prix-du-petrole-alimente-t-elle-moins-linflation-quen-2016"
+note = "La Banque de France compte aussi le pétrole contenu dans les biens importés, absent ici"
+
+# Home branches' emissions for the country's own final demand, Mt of CO2 equivalent.
+[[emissions]]
+annee = 2019
+gaz = "GHG"
+valeur = 208
+source = "Insee Première n° 2023, novembre 2024 : https://www.insee.fr/fr/statistiques/8278305"
+
+[[emissions]]
+annee = 2021
+gaz = "GHG"
+valeur = 192
+source = "Insee Première n° 2023, novembre 2024 : https://www.insee.fr/fr/statistiques/8278305"
+
+[[emissions]]
+annee = 2022
+gaz = "GHG"
+valeur = 183
+source = "Insee Première n° 2023, novembre 2024 : https://www.insee.fr/fr/statistiques/8278305"
+note = "Chiffre provisoire"

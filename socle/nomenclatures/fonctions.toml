@@ -1,0 +1,310 @@
+# Classification of the functions of government (COFOG), as the OECD codes it. French names from the OECD's own code list.
+# Source: https://sdmx.oecd.org/public/rest/dataflow/OECD.SDD.NAD/DSD_NASEC10@DF_TABLE11/1.1?references=all, read on 2026-12-26.
+nom = "Fonctions des administrations publiques"
+source = "Nations unies, COFOG 1999 ; libellés de l'OCDE"
+
+[postes.GF01]
+nom = "Services généraux des administrations publiques"
+
+[postes.GF0101]
+nom = "Organes exécutifs et législatifs, affaires financières, fiscales et étrangères"
+parent = "GF01"
+
+[postes.GF0102]
+nom = "Aide économique extérieure"
+parent = "GF01"
+
+[postes.GF0103]
+nom = "Services généraux"
+parent = "GF01"
+
+[postes.GF0104]
+nom = "Recherche fondamentale"
+parent = "GF01"
+
+[postes.GF0105]
+nom = "Recherche concernant des services généraux des administrations publiques"
+parent = "GF01"
+
+[postes.GF0106]
+nom = "Services généraux des administrations publiques non classés ailleurs"
+parent = "GF01"
+
+[postes.GF0107]
+nom = "Opérations concernant la dette publique"
+parent = "GF01"
+
+[postes.GF0108]
+nom = "Transferts de caractère général entre administrations publiques"
+parent = "GF01"
+
+[postes.GF02]
+nom = "Défense nationale"
+
+[postes.GF0201]
+nom = "Défense militaire"
+parent = "GF02"
+
+[postes.GF0202]
+nom = "Défense civile"
+parent = "GF02"
+
+[postes.GF0203]
+nom = "Aide militaire à des pays étrangers"
+parent = "GF02"
+
+[postes.GF0204]
+nom = "Recherche concernant la défense"
+parent = "GF02"
+
+[postes.GF0205]
+nom = "Défense non classés ailleurs"
+parent = "GF02"
+
+[postes.GF03]
+nom = "Ordre et sécurité publics"
+
+[postes.GF0301]
+nom = "Services de police"
+parent = "GF03"
+
+[postes.GF0302]
+nom = "Services de protection civile"
+parent = "GF03"
+
+[postes.GF0303]
+nom = "Tribunaux"
+parent = "GF03"
+
+[postes.GF0304]
+nom = "Administration pénitentiaire"
+parent = "GF03"
+
+[postes.GF0305]
+nom = "Recherche concernant l'ordre et la sécurité publics"
+parent = "GF03"
+
+[postes.GF0306]
+nom = "Ordre et sécurité publics non classés ailleurs"
+parent = "GF03"
+
+[postes.GF04]
+nom = "Affaires économiques"
+
+[postes.GF0401]
+nom = "Tutelle de l'économie générale, des échanges et de l'emploi"
+parent = "GF04"
+
+[postes.GF0402]
+nom = "Agriculture, sylviculture, pêche et chasse"
+parent = "GF04"
+
+[postes.GF0403]
+nom = "Combustibles et énergie"
+parent = "GF04"
+
+[postes.GF0404]
+nom = "Industries extractives et manufacturières, construction"
+parent = "GF04"
+
+[postes.GF0405]
+nom = "Transports"
+parent = "GF04"
+
+[postes.GF0406]
+nom = "Communications"
+parent = "GF04"
+
+[postes.GF0407]
+nom = "Autres branches d'activité"
+parent = "GF04"
+
+[postes.GF0408]
+nom = "Recherche concernant les affaires économiques"
+parent = "GF04"
+
+[postes.GF0409]
+nom = "Affaires économiques non classés ailleurs"
+parent = "GF04"
+
+[postes.GF05]
+nom = "Protection de l'environnement"
+
+[postes.GF0501]
+nom = "Gestion des déchets"
+parent = "GF05"
+
+[postes.GF0502]
+nom = "Gestion des eaux usées"
+parent = "GF05"
+
+[postes.GF0503]
+nom = "Lutte contre la pollution"
+parent = "GF05"
+
+[postes.GF0504]
+nom = "Préservation de la diversité biologique et protection de la nature"
+parent = "GF05"
+
+[postes.GF0505]
+nom = "Recherche dans le domaine de la protection de l'environnement"
+parent = "GF05"
+
+[postes.GF0506]
+nom = "Protection de l'environnement non classés ailleurs"
+parent = "GF05"
+
+[postes.GF06]
+nom = "Logement et développement collectif"
+
+[postes.GF0601]
+nom = "Logements"
+parent = "GF06"
+
+[postes.GF0602]
+nom = "Équipements collectifs"
+parent = "GF06"
+
+[postes.GF0603]
+nom = "Alimentation en eau"
+parent = "GF06"
+
+[postes.GF0604]
+nom = "Éclairage public"
+parent = "GF06"
+
+[postes.GF0605]
+nom = "Recherche dans le domaine du logement et des équipements collectifs"
+parent = "GF06"
+
+[postes.GF0606]
+nom = "Logement et équipements collectifs non classés ailleurs"
+parent = "GF06"
+
+[postes.GF07]
+nom = "Santé"
+
+[postes.GF0701]
+nom = "Produits, appareils et matériels médicaux"
+parent = "GF07"
+
+[postes.GF0702]
+nom = "Services ambulatoires"
+parent = "GF07"
+
+[postes.GF0703]
+nom = "Services hospitaliers"
+parent = "GF07"
+
+[postes.GF0704]
+nom = "Services de santé publique"
+parent = "GF07"
+
+[postes.GF0705]
+nom = "Recherche dans le domaine de la santé"
+parent = "GF07"
+
+[postes.GF0706]
+nom = "Santé non classés ailleurs"
+parent = "GF07"
+
+[postes.GF08]
+nom = "Loisirs, culture et cultes"
+
+[postes.GF0801]
+nom = "Services récréatifs et sportifs"
+parent = "GF08"
+
+[postes.GF0802]
+nom = "Services culturels"
+parent = "GF08"
+
+[postes.GF0803]
+nom = "Services de radiodiffusion, de télévision et d'édition"
+parent = "GF08"
+
+[postes.GF0804]
+nom = "Culte et autres services communautaires"
+parent = "GF08"
+
+[postes.GF0805]
+nom = "Recherche dans le domaine des loisirs, de la culture et du culte"
+parent = "GF08"
+
+[postes.GF0806]
+nom = "Loisirs, culture et culte non classés ailleurs"
+parent = "GF08"
+
+[postes.GF09]
+nom = "Enseignement"
+
+[postes.GF0901]
+nom = "Enseignement préélémentaire et primaire"
+parent = "GF09"
+
+[postes.GF0902]
+nom = "Enseignement secondaire"
+parent = "GF09"
+
+[postes.GF0903]
+nom = "Enseignement postsecondaire non supérieur"
+parent = "GF09"
+
+[postes.GF0904]
+nom = "Enseignement supérieur"
+parent = "GF09"
+
+[postes.GF0905]
+nom = "Enseignement non défini par niveau"
+parent = "GF09"
+
+[postes.GF0906]
+nom = "Services annexes à l'enseignement"
+parent = "GF09"
+
+[postes.GF0907]
+nom = "Recherche dans le domaine de l'enseignement"
+parent = "GF09"
+
+[postes.GF0908]
+nom = "Enseignement non classés ailleurs"
+parent = "GF09"
+
+[postes.GF10]
+nom = "Sécurité sociale et œuvres sociales"
+
+[postes.GF1001]
+nom = "Maladie et invalidité"
+parent = "GF10"
+
+[postes.GF1002]
+nom = "Vieillesse"
+parent = "GF10"
+
+[postes.GF1003]
+nom = "Survivants"
+parent = "GF10"
+
+[postes.GF1004]
+nom = "Famille et enfants"
+parent = "GF10"
+
+[postes.GF1005]
+nom = "Chômage"
+parent = "GF10"
+
+[postes.GF1006]
+nom = "Logement"
+parent = "GF10"
+
+[postes.GF1007]
+nom = "Exclusion sociale non classés ailleurs"
+parent = "GF10"
+
+[postes.GF1008]
+nom = "Recherche dans le domaine de la protection sociale"
+parent = "GF10"
+
+[postes.GF1009]
+nom = "Protection sociale non classés ailleurs"
+parent = "GF10"

@@ -1,0 +1,92 @@
+{
+  "pib": {
+    "titre": "PIB en valeur, annuel",
+    "source": "OCDE, jeu DF_TABLE1",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE1,2.0/A.JPN...B1GQ....XDC.V..T0102?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 17,
+    "sha256": "a789e063e15b74ae67ca584a1e3726d16505e3d200606ff6fa8c786573939512"
+  },
+  "apu": {
+    "titre": "Solde, intérêts, recettes et dépenses des administrations publiques, annuel",
+    "source": "OCDE, jeu DF_TABLE12",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC10@DF_TABLE12,1.1/A.JPN.S13+S1311+S1312+S1313+S1314...B9+D41+OTE+OTR...XDC....?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 320,
+    "sha256": "c309bea200c7ad5d5f82fb97dddf389c8ea34f1202ed4f56b133effb0fe986b4"
+  },
+  "dette": {
+    "titre": "Dette publique consolidée en valeur nominale, par instrument, échéance et résidence du créancier, trimestriel",
+    "source": "OCDE, jeu DF_T7PSD_Q",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC20@DF_T7PSD_Q,1.1/Q..JPN..S13+S1311...L.LE...XDC......INST+RES?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 2170,
+    "sha256": "75dadb985713332c4fef31b562d8d4f9a80d7caa90063b1c63c43f7d95b6f5aa"
+  },
+  "flux_dette": {
+    "titre": "Endettement net des administrations publiques, consolidé, annuel",
+    "source": "OCDE, jeu DF_T610GOV_A",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC20@DF_T610GOV_A,1.1/A..JPN..S13...L.F.F+F2+F3+F4+F6._Z+T.XDC......?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 51,
+    "sha256": "d752e7699b3ccea701044a2900e50322c0ebdf2a32ec06798a224ae8782fd47e"
+  },
+  "comptes": {
+    "titre": "Comptes non financiers par secteur, annuel",
+    "source": "OCDE, jeu DF_TABLE14",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC10@DF_TABLE14,1.1/A.JPN.S1+S11+S12+S13+S1M+S2...B6G+P3+P5+D8+D9+NP+B9...XDC....?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 736,
+    "sha256": "8ad89794ab9e827699763258aac13ae797d258bd1faf1ae24afc445d67ac992b"
+  },
+  "financiers": {
+    "titre": "Soldes des comptes financiers par secteur, annuel",
+    "source": "OCDE, jeu DF_T620R_A",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC20@DF_T620R_A,1.1/A..JPN..S11+S12+S13+S1M+S2...N.F.B9F..XDC......?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 85,
+    "sha256": "68062fd134819189de2d330b4009b6f1e4201f30e0bea4003ba42603c39d97a7"
+  },
+  "stocks": {
+    "titre": "Actifs et passifs financiers par secteur et par instrument, fin d'année",
+    "source": "OCDE, jeu DF_T720R_A",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC20@DF_T720R_A,1.1/A..JPN..S11+S12+S13+S1M+S2...A+L.LE.F+F1+F2+F3+F4+F5+F511+F52+F6+F7+F8._Z+T.XDC......?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 1462,
+    "sha256": "3fece9aa678636c5961a99029a60708296fd95b33991f49447fd003f1fbe4806"
+  },
+  "perspectives": {
+    "titre": "Perspectives économiques de l'OCDE n° 120, décembre 2026, annuel",
+    "source": "OCDE, jeu DF_EO",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.ECO.MAD,DSD_EO@DF_EO,1.6/JPN.GDP+NLGQ+IRL+IRS+GGFLQ.A?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 100,
+    "sha256": "e450742d3e299f3e152258f22e3b6fe0cc30fe0555c81716f8c90efcfd5e32ab"
+  },
+  "fmi": {
+    "titre": "Perspectives de l'économie mondiale, octobre 2026 : Dette publique brute, % du PIB ; Solde public, % du PIB ; Croissance en volume, % ; Inflation, %",
+    "source": "FMI, DataMapper",
+    "producteur": "FMI",
+    "licence": "Réutilisation avec mention de la source : https://www.imf.org/en/about/copyright-and-terms",
+    "url": "https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP|GGXCNL_NGDP|NGDP_RPCH|PCPIPCH/JPN",
+    "extrait_le": "2026-12-26",
+    "observations": 92,
+    "sha256": "124e7518ee2ab81433752ff6b6ee280852d67bc24aa8312e1ec7516ea5c4b120"
+  }
+}

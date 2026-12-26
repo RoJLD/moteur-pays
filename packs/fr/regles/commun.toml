@@ -1,0 +1,101 @@
+# France: who is described, and the figures that several rules share. Read on 26 December 2026; see README.md beside.
+[entites.individu]
+nom = "Personne"
+
+[entites.foyer]
+nom = "Foyer"
+membres = "individu"
+
+[donnees.salaire_brut]
+nom = "Salaire brut du mois, à temps plein ou non"
+entite = "individu"
+defaut = 0
+
+[donnees.pension]
+nom = "Retraite du mois, après CSG et avant impôt"
+entite = "individu"
+defaut = 0
+
+[donnees.age]
+nom = "Âge"
+entite = "individu"
+defaut = 40
+
+[donnees.enfant]
+nom = "Enfant à charge"
+entite = "individu"
+defaut = false
+
+[donnees.majoration_ancienne]
+nom = "Enfant qui avait 14 ans avant mars 2026 : la majoration pour âge lui reste due"
+entite = "individu"
+defaut = false
+
+[donnees.effectif_50]
+nom = "Employeur d'au moins 50 salariés"
+entite = "individu"
+defaut = true
+
+[donnees.taux_accidents]
+nom = "Taux d'accidents du travail de l'employeur, en part du salaire"
+entite = "individu"
+defaut = 0.0208
+
+[donnees.couple]
+nom = "Couple marié ou pacsé"
+entite = "foyer"
+defaut = false
+
+[donnees.aide_ou_sans_loyer]
+nom = "Reçoit une aide au logement, ou ne paie ni loyer ni emprunt"
+entite = "foyer"
+defaut = false
+
+# Références communes
+
+[parametres.plafond]
+nom = "Plafond mensuel de la sécurité sociale"
+unite = "€"
+[[parametres.plafond.versions]]
+debut = 2026-01-01
+valeur = 4005
+source = "CSS, art. D. 242-17"
+lien = "https://www.cleiss.fr/docs/cotisations/france.html"
+
+[parametres.smic_horaire]
+nom = "Smic horaire brut"
+unite = "€"
+[[parametres.smic_horaire.versions]]
+debut = 2026-01-01
+valeur = 12.02
+source = "Code du travail, art. L. 3231-2 et suivants"
+lien = "https://www.info.gouv.fr/actualite/le-smic-revalorise-le-1er-juin-2026"
+[[parametres.smic_horaire.versions]]
+debut = 2026-06-01
+valeur = 12.31
+source = "Code du travail, art. L. 3231-2 et suivants"
+lien = "https://www.info.gouv.fr/actualite/le-smic-revalorise-le-1er-juin-2026"
+
+[regles.adultes]
+nom = "Adultes"
+entite = "foyer"
+[[regles.adultes.versions]]
+debut = 2026-01-01
+formule = "nombre() - compte(enfant)"
+source = "Définition"
+
+[regles.enfants]
+nom = "Enfants à charge"
+entite = "foyer"
+[[regles.enfants.versions]]
+debut = 2026-01-01
+formule = "compte(enfant)"
+source = "Définition"
+
+[regles.isole]
+nom = "Parent seul"
+entite = "foyer"
+[[regles.isole.versions]]
+debut = 2026-01-01
+formule = "not couple and enfants > 0"
+source = "Définition"

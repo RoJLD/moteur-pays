@@ -1,0 +1,35 @@
+# The contested assumptions that are not the effect of a measure on GDP (those are in etudes.toml).
+# One central value, a range and their sources. `valeurs` are the readings a school or a setting can name.
+
+[reaction_taux]
+nom = "Hausse du taux des nouveaux emprunts quand la dette monte"
+unite = "centième de point de taux par point de PIB de dette"
+central = 3.0
+bas = 0.0
+haut = 6.0
+[reaction_taux.valeurs.aucune]
+valeur = 0.0
+source = "Position d'école : la banque centrale fixe les taux. Aucune étude citée ici ne mesure zéro"
+[reaction_taux.valeurs.banque_de_france]
+valeur = 0.7
+source = "Bortoli, Harreau et Pouvelle, Banque de France, 2014, effet de long terme, pays de l'OCDE : https://publications.banque-france.fr/sites/default/files/medias/documents/working-paper_494_2014.pdf"
+[reaction_taux.valeurs.commission]
+valeur = 3.0
+source = "Pamies, Carnot et Patarau, Commission européenne, 2021, zone euro : https://economy-finance.ec.europa.eu/system/files/2022-01/ip168_en_chapter_iv.pdf. Même ordre de grandeur pour les États-Unis : https://www.nber.org/papers/w34018"
+[reaction_taux.valeurs.commission_dette_haute]
+valeur = 6.0
+source = "Même étude : effet « deux fois plus fort » quand la dette est élevée : https://www.tresor.economie.gouv.fr/Articles/1ca700a6-f2fd-4442-8974-4cf21fb393ab/files/04121817-9488-4851-8eef-69b58645c48d"
+
+[part_indexee]
+nom = "Part de la dette publique indexée sur les prix"
+unite = "% de la dette publique"
+central = 9.1
+source = "314 Md€ d'obligations indexées fin août 2026 (Fipeco), rapportés aux 3 460,5 Md€ de dette de fin 2025 (Insee) : https://www.fipeco.fr/commentaire/Les%20obligations%20index%C3%A9es%20du%20tr%C3%A9sor%20en%202026"
+
+[repercussion_prix]
+nom = "Part d'une hausse des prix qui passe dans le taux des nouveaux emprunts"
+unite = "%"
+central = 100
+bas = 0
+haut = 100
+source = "Hypothèse : les prêteurs demandent à être compensés. Zéro décrit des taux tenus par la banque centrale"

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dette publique de six pays</title>
+<meta name="claude:search" content="Simulateur de la dette publique de la France, de l'Allemagne, de l'Italie, des États-Unis, du Japon et de la Corée du Sud jusqu'en 2035. On choisit le pays, la façon de compter la dette, les taux, la croissance et l'effort budgétaire, et la courbe se recalcule. La page compare les six pays et montre les contrôles du modèle.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#eef2f2);--mute:light-dark(#565d63,#a3afb1);--rule:light-dark(#d5d9da,#2c383b);--teal:light-dark(#0b5d63,#4fb3b9);--teal2:light-dark(#0b5d63,#0a474c);--wash:light-dark(#e9f1f1,#142225);--neg:light-dark(#b3541e,#e08a52);--heat:light-dark(#0b5d63,#4fb3b9);--btn:light-dark(#fff,#0d1416);--fr:light-dark(#257de0,#338ced);--us:light-dark(#f47230,#e76624);--jp:light-dark(#00b894,#00a888);--kr:light-dark(#f2a600,#d28e05);--de:light-dark(#ee7fac,#e24d8b);--it:light-dark(#008a17,#0aac23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(28px,4vw,56px) max(5vw,16px)}section>*,header>*{max-width:1240px;margin-inline:auto}
+.wash{background:var(--wash)}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1;margin-block:0 12px;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:clamp(25px,3vw,34px)}h3{font-size:16px;margin:0 0 6px}
+p{margin:0 auto 16px}p>span{display:block;max-width:70ch}.mute,small{color:var(--mute)}small{font-size:14px}
+.etat{display:inline-block;border:1px solid var(--neg);border-radius:4px;padding:4px 10px;font-size:14px;margin-bottom:18px}
+.duo{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+svg{display:block;width:100%;overflow:visible}svg text{font:13px Inter,system-ui,sans-serif;fill:var(--mute)}svg text.b{fill:var(--ink);font-weight:600}
+.boutons{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button,select{font:inherit;color:var(--ink);background:var(--btn);border:1px solid var(--mute);border-radius:6px;min-height:44px;padding:8px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--teal2);border-color:var(--teal2);color:#fff}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.reglage{border-top:1px solid var(--rule);padding:10px 0 4px}.reglage label{display:flex;justify-content:space-between;gap:12px;font-weight:500}.reglage output{font-weight:600;white-space:nowrap}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--teal);cursor:pointer}.reglage small{display:block;margin-top:-6px}
+.chiffres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border-block:1px solid var(--rule);padding-block:16px;margin-top:20px}
+.chiffres b{display:block;font:400 clamp(25px,3.4vw,40px)/1.15 "Libre Caslon Text",Georgia,serif;font-variant-numeric:lining-nums}
+.barre{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 8.5em;gap:12px;align-items:center;padding:7px 0}.barre i{display:block;height:22px;background:var(--teal);border-radius:0 4px 4px 0;min-width:2px}.barre>:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--rule);font-weight:400}th{font-weight:600;font-size:14px;vertical-align:bottom}th:first-child,td:first-child{text-align:left;font-weight:500}
+.matrice td:not(:first-child){border:2px solid var(--bg);text-align:center;height:52px}.matrice thead th:not(:first-child){text-align:center}
+.petits{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}
+.controle{border-top:1px solid var(--rule);padding:14px 0}.controle summary{cursor:pointer;font-weight:600;min-height:32px}.controle li{margin:8px 0}.controle ul{padding-left:20px;margin:8px 0}
+.annee{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-bottom:18px}.annee input{flex:1 1 220px;max-width:460px}.annee output{font:400 26px "Libre Caslon Text",Georgia,serif;font-variant-numeric:lining-nums}
+.choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),auto));justify-content:start;gap:4px 36px}.choix h3{font-size:14px}
+.cle{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:8px;vertical-align:middle}
+#bulle{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:8px 11px;border-radius:6px;max-width:260px;z-index:9;white-space:pre-line}
+@media(max-width:800px){.duo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 6px}th{font-size:13px}.scroll td:first-child,.scroll th:first-child{position:sticky;left:0;background:var(--bg);width:32vw}.barre{grid-template-columns:minmax(0,1fr) auto}.barre i{grid-row:2;grid-column:1/3}.barre span:nth-child(2){display:contents}.chiffres{gap:12px}}
+</style></head><body>
+<header>
+<div class="choix"><div><h3 id="l-pays">Pays</h3><div class="boutons" id="pays" role="group" aria-labelledby="l-pays"></div></div>
+<div><h3 id="l-definition">Dette comptée</h3><div class="boutons" id="definition" role="group" aria-labelledby="l-definition"></div></div></div>
+<p class="mute"><small id="n-definition"></small></p>
+<p class="etat" id="mention"></p>
+<h1 id="titre"></h1>
+<p class="mute"><span>Des ordres de grandeur pour explorer et débattre, pas une prévision ni un chiffrage officiel. Changez un réglage, la courbe se recalcule.</span></p>
+<div class="boutons" id="scenarios" role="group" aria-label="Scénarios"></div>
+<div class="duo">
+<div><svg id="courbe" height="380" role="img" aria-label="Dette publique en pourcentage du PIB, observée puis projetée"></svg>
+<div class="chiffres" id="chiffres" aria-live="polite"></div></div>
+<div>
+<div class="reglage"><label for="taux"><span>Taux des nouveaux emprunts</span><output id="o-taux"></output></label><input type="range" id="taux" min="-2" max="3" step="0.25" value="0"><small id="n-taux"></small></div>
+<div class="reglage"><label for="croissance"><span>Croissance, prix compris</span><output id="o-croissance"></output></label><input type="range" id="croissance" min="-2" max="2" step="0.25" value="0"><small id="n-croissance"></small></div>
+<div class="reglage"><label for="effort"><span>Effort sur le solde primaire</span><output id="o-effort"></output></label><input type="range" id="effort" min="0" max="1" step="0.1" value="0"><small>Points de PIB ajoutés chaque année pendant six ans, de 2028 à 2033.</small></div>
+<div class="reglage"><label for="placements"><span>Emprunts au-delà du déficit</span><output id="o-placements"></output></label><input type="range" id="placements" min="-1" max="5" step="0.1" value="0"><small id="n-placements"></small></div>
+<div class="reglage"><label for="multiplicateur"><span>Activité perdue par point d'effort</span></label><select id="multiplicateur" style="width:100%;margin:8px 0 14px"></select><small id="n-multiplicateur"></small></div>
+</div></div>
+<p id="hypothese" class="mute" style="margin-top:18px"></p>
+</header>
+<section class="wash"><h2>Les pays côte à côte</h2>
+<p><span>Les taux, la croissance et l'effort choisis plus haut s'appliquent ici à tous les pays. Les réglages ci-dessous changent la façon de compter la dette et les hypothèses de chacun.</span></p>
+<div class="boutons" id="comparaisons" role="group" aria-label="Réglages de la comparaison"></div>
+<p class="mute"><span id="n-comparaison"></span></p>
+<div class="duo"><svg id="compare" height="400" role="img" aria-label="Dette publique de chaque pays en pourcentage du PIB"></svg>
+<div class="scroll"><table id="t-compare" style="--bg:var(--wash)"></table></div></div></section>
+<section><h2 id="t-detenteurs"></h2>
+<div class="annee"><label for="annee">Fin d'année</label><output id="o-annee"></output><input type="range" id="annee" min="2010" max="2025" step="1" value="2025"></div>
+<div class="duo"><div id="detenteurs"></div><div><h3>Qui doit cette dette</h3><div id="sous"></div></div></div></section>
+<section class="wash"><h2>Qui prête à qui</h2>
+<div id="qui"><p><span>Chaque ligne détient des créances sur chaque colonne, en <span class="u" style="display:inline"></span>, pour la même année que ci-dessus. Les dépôts, l'assurance-vie et les actions non cotées n'y figurent pas, car leur contrepartie n'est pas publiée.</span></p>
+<div class="boutons" id="instruments" role="group" aria-label="Instrument"></div>
+<p class="mute"><small id="n-qui"></small></p>
+<div class="scroll"><table class="matrice" id="matrice" style="--bg:var(--wash)"></table></div>
+<p class="mute" style="margin-top:12px"><small>Valeur de marché. Les crédits venus de l'étranger, par emprunteur, sont déduits du total publié. Une même case peut réunir des prêts entre entreprises d'un même groupe.</small></p></div>
+<p id="sans-qui"><span>Le détail de qui prête à qui n'est pas publié par l'OCDE pour ce pays. Voici seulement ce que chaque secteur possède et doit au total.</span></p>
+<h3 style="margin-top:28px">Tout ce que chacun possède et doit</h3><div class="scroll"><table id="patrimoine" style="--bg:var(--wash)"></table></div></section>
+<section><h2>Qui épargne, qui emprunte</h2>
+<p><span id="n-petits"></span></p>
+<div class="petits" id="petits"></div>
+<h3 style="margin-top:32px" id="t-flux"></h3><div class="scroll"><table id="flux"></table></div>
+<p class="mute" style="margin-top:12px"><small>La dernière colonne est l'écart entre les deux façons officielles de mesurer le même solde, par les revenus et par les placements. Il est montré, jamais corrigé.</small></p></section>
+<section class="wash"><h2>Peut-on s'y fier ?</h2>
+<p class="mute"><span id="n-controles"></span></p>
+<div class="duo"><div id="controles"></div><div><h3 id="t-rejeu"></h3><svg id="rejeu" height="230" role="img" aria-label="Dette observée et dette recalculée"></svg><p class="mute" style="margin-top:10px"><small id="n-rejeu"></small></p></div></div></section>
+<section><h2>Ce que le modèle suppose</h2>
+<div class="duo"><div id="suppose"></div><div><h3>Données</h3><div id="sources"></div></div></div></section>
+<div id="bulle" hidden></div>
+<script>
+/*MOTEUR*/
+const D=/*DONNEES*/null;
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const n=(x,d=0)=>(x<0&&+x.toFixed(d)?'−':'')+Math.abs(x).toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const signe=(x,d=0)=>(+x.toFixed(d)>0?'+':'')+n(x,d);
+const S=Object.keys(D.secteurs),M=D.multiplicateurs,chocs=['taux','croissance','effort'];
+let instrument='tous',code='fr',definition,P,V,L,FIN,OBS,REF,origine,comparaison=0;
+// P: the country. V: what depends on how its debt is counted. OBS: last year the projection starts from.
+const montant=(x,d=P.echelle>1e3?1:0)=>n(x,d)+' '+P.unite;
+const presse=(id,b)=>document.querySelectorAll('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+const boutons=(id,o,actif,agir)=>{$(id).innerHTML=Object.entries(o).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===String(actif)}">${esc(v)}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(b){presse(id,b);agir(b.dataset.k)}}};
+
+// Tooltip shared by every chart
+const bulle=$('bulle'),dire=(e,t)=>{bulle.textContent=t;bulle.hidden=false;const r=bulle.getBoundingClientRect();bulle.style.left=Math.max(8,Math.min(e.clientX+14,innerWidth-r.width-8))+'px';bulle.style.top=Math.max(8,e.clientY-r.height-12)+'px'};
+document.addEventListener('pointermove',e=>{const t=e.target.closest?.('[data-t]');t?dire(e,t.dataset.t):e.target.closest?.('svg[data-x]')||(bulle.hidden=true)});
+document.addEventListener('scroll',()=>bulle.hidden=true,true);
+
+function courbes(svg,{x0,x1,y0,y1,pas,ans,series,bande,note,points,lire}){
+  const w=svg.clientWidth,h=+svg.getAttribute('height'),g=34,dr=note?88:64,X=a=>g+(a-x0)/(x1-x0)*(w-g-dr),Y=v=>h-26-(v-y0)/(y1-y0)*(h-44);
+  let o='';for(let v=y0;v<=y1;v+=pas)o+=`<line x1="${g}" x2="${w-dr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${g-8}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+  ans.forEach(a=>o+=`<text x="${X(a)}" y="${h-4}" text-anchor="middle">${a}</text>`);
+  const ligne=p=>p.map(([a,v],i)=>(i?'L':'M')+X(a).toFixed(1)+' '+Y(v).toFixed(1)).join('');
+  if(bande)o+=`<path d="${ligne(bande[0])}${ligne([...bande[1]].reverse()).replace('M','L')}Z" fill="var(--teal)" opacity=".16"/>`;
+  series.forEach(s=>o+=`<path d="${ligne(s.p)}" fill="none" stroke="${s.c}" stroke-width="${s.l||2}" stroke-linejoin="round" ${s.t?'stroke-dasharray="5 4"':''}/>`);
+  const bouts=series.filter(s=>s.nom).map(s=>({s,y:Y(s.p.at(-1)[1])})).sort((a,b)=>a.y-b.y);
+  bouts.forEach((b,i)=>{if(i&&b.y-bouts[i-1].y<32)b.y=bouts[i-1].y+32});
+  bouts.forEach(({s,y})=>{const[a,v]=s.p.at(-1);o+=`<circle cx="${X(a)}" cy="${Y(v)}" r="4" fill="${s.c}" stroke="var(--bg)" stroke-width="2"/><text class="b" x="${X(a)+9}" y="${y+1}">${n(v)} %</text><text x="${X(a)+9}" y="${y+16}">${s.nom}</text>`});
+  (points||[]).forEach(([a,v])=>o+=`<circle cx="${X(a)}" cy="${Y(v)}" r="4" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>`);
+  if(note)o+=`<line x1="${X(note.a)}" x2="${X(note.a)}" y1="14" y2="${h-26}" stroke="var(--mute)" stroke-dasharray="2 4"/><text x="${X(note.a)-8}" y="16" text-anchor="end">Observé</text><text x="${X(note.a)+8}" y="16">Projeté</text>`;
+  svg.innerHTML=o+`<line class="v" y1="20" y2="${h-26}" stroke="var(--ink)" visibility="hidden"/>`;svg.dataset.x=1;
+  svg.onpointermove=e=>{const r=svg.getBoundingClientRect(),a=Math.max(x0,Math.min(x1,Math.round(x0+(e.clientX-r.left-g)/(w-g-dr)*(x1-x0)))),v=svg.querySelector('.v');v.setAttribute('x1',X(a));v.setAttribute('x2',X(a));v.setAttribute('visibility','visible');dire(e,lire(a))};
+  svg.onpointerleave=()=>{svg.querySelector('.v')?.setAttribute('visibility','hidden');bulle.hidden=true};
+}
+const lus=()=>Object.fromEntries(chocs.map(c=>[c,+$(c).value]));
+const calcul=(v,m,d=V.depart,t=L)=>projeter(d,t,{debut:2027,taux:v.taux/100,croissance:v.croissance/100,debut_effort:2028,effort:v.effort/100,annees:6,multiplicateur:m});
+const echelle=(vs,marge=0)=>{const a=Math.min(...vs),b=Math.max(...vs)+marge,pas=b-a>90?50:b-a>35?20:10;return{pas,y0:Math.max(0,Math.floor(a/pas)*pas),y1:Math.ceil(b/pas)*pas}};
+const graduations=()=>innerWidth<500?[2010,2020,2030]:[2010,2015,2020,2025,2030,2035];
+const passe=(ratios,fin)=>Object.entries(ratios).map(([a,r])=>[+a,100*r]).filter(p=>p[0]<=fin);
+const change=()=>chocs.some(c=>+$(c).value)||+$('placements').value!==origine;
+
+function dette(){
+  const v=lus(),k=+$('multiplicateur').value,place=+$('placements').value,modifie=change();
+  // Replacing the assumption replaces it for every year, as a settings file does.
+  const T=place===origine?L:{...L,placements:L.annees.map(()=>place/100)};
+  const moi=calcul(v,M[k].valeur,V.depart,T),tous=M.map(m=>calcul(v,m.valeur,V.depart,T));
+  const avant=passe(V.ratios,OBS),recents=Object.entries(V.ratios).filter(([a])=>a>OBS).map(([a,r])=>[+a,100*r]),pts=t=>[avant.at(-1),...t.map(x=>[x.annee,100*x.ratio])];
+  const series=[{p:avant,c:'var(--ink)',l:2.5},{p:pts(REF),c:modifie?'var(--mute)':'var(--teal)',l:modifie?2:3,nom:"Fil de l'eau",t:modifie}];
+  if(modifie)series.push({p:pts(moi),c:'var(--teal)',l:3,nom:'Vos choix'});
+  courbes($('courbe'),{x0:2010,x1:FIN,...echelle([...avant,...pts(REF),...tous.flatMap(pts)].map(p=>p[1]),8),ans:graduations(),series,note:{a:OBS},points:recents,
+    bande:v.effort?[pts(tous[0]),pts(tous.at(-1))]:null,
+    lire:a=>{if(a<=OBS)return`${a}\nDette : ${V.ratios[a]?n(100*V.ratios[a],1)+' % du PIB':'non publiée'}`;const i=a-OBS-1;return`${a}\nFil de l'eau : ${n(100*REF[i].ratio)} % du PIB`+(V.ratios[a]?`\nPubliée depuis : ${n(100*V.ratios[a])} %`:'')+(modifie?`\nVos choix : ${n(100*moi[i].ratio)} %`:'')+(v.effort?`\nSelon l'effet sur l'activité : ${n(100*tous[0][i].ratio)} à ${n(100*tous.at(-1)[i].ratio)} %`:'')}});
+  const f=moi.at(-1),r=REF.at(-1);
+  const U=P.echelle,arrondi=x=>{const p=10**(Math.floor(Math.log10(Math.abs(x)||1))-1);return Math.round(x/p)*p},gros=x=>{const y=arrondi(x/U);return n(y,Math.abs(y)<10&&U>1e3?1:0)+' '+P.unite};
+  $('chiffres').innerHTML=[['Dette en '+FIN,n(100*f.ratio)+' %','du PIB',signe(100*(f.ratio-r.ratio))+' pts'],['Intérêts en '+FIN,gros(f.interets),`contre ${gros(V.depart.interets)} en ${OBS}`,signe((f.interets-r.interets)/U,U>1e3?1:0)+' '+P.unite],['Déficit en '+FIN,n(100*f.deficit,1)+' %','du PIB',signe(100*(f.deficit-r.deficit),1)+' pt']]
+    .map(([t,b,u,e])=>`<div>${t}<b>${b}</b><small>${modifie?e+" par rapport au fil de l'eau":u}</small></div>`).join('');
+  $('titre').textContent=`${P.nom} : `+(modifie?`avec ces réglages, la dette irait vers ${n(100*f.ratio)} % du PIB en ${FIN}`:`sans nouvel effort, la dette irait vers ${n(100*r.ratio)} % du PIB en ${FIN}`);
+  const stable=L.annees[L.croissance.findIndex((_,i)=>L.croissance.slice(i).every(x=>x===L.croissance.at(-1)))];
+  $('o-taux').textContent=n(100*L.taux_long.at(-1)+v.taux,2)+' %';$('n-taux').textContent=`Emprunts de plus d'un an, à partir de 2027. Fil de l'eau : ${n(100*L.taux_long.at(-1),1)} %. Le taux moyen payé suit lentement : ${n(100*f.taux_moyen,1)} % en ${FIN}.`;
+  $('o-croissance').textContent=n(100*L.croissance.at(-1)+v.croissance,2)+' %';$('n-croissance').textContent=`Par an, dès ${stable} et avant l'effet de l'effort. L'écart s'applique dès 2027. Fil de l'eau : ${n(100*L.croissance.at(-1),1)} %.`;
+  $('o-placements').textContent=n(place,1)+' pt par an';$('n-placements').textContent=`Points de PIB empruntés chaque année sans financer le déficit, par exemple pour placer. Au départ : ${n(origine,1)}. Moyenne observée de 2016 à ${OBS} : ${n(100*V.emprunt_passe,1)}.`;
+  $('o-effort').textContent=v.effort?signe(v.effort,1)+' pt par an':'aucun';
+  $('n-multiplicateur').textContent=M[k].source+'. '+M[k].qui+'.'+(v.effort?'':" Sans effet tant que l'effort est nul.");
+  const s=place!==origine?-1:D.scenarios.findIndex(x=>chocs.every(c=>Math.abs(100*x.reglages[c]-v[c])<1e-9));
+  document.querySelectorAll('#scenarios button').forEach((b,i)=>b.setAttribute('aria-pressed',i===s));
+  $('hypothese').textContent=s<0?'':code==='fr'?"Hypothèse écrite avant l'essai : "+D.scenarios[s].hypothese:s?'Scénario écrit pour la France, appliqué ici pour comparer.':'';
+  const autre=modifie||definition!==Object.keys(P.definitions)[0];
+  $('mention').textContent=P.mention+(autre?", jugée sur les réglages d'origine du pays":'');
+  comparer();
+}
+function comparer(){
+  const v=lus(),m=M[+$('multiplicateur').value].valeur,C=D.comparaisons[comparaison];
+  const X=Object.entries(C.pays).map(([c,x])=>{const d=D.pays[c].definitions[x.definition],t=calcul(v,m,x.depart,x.trajectoire);return{c,nom:D.pays[c].nom,d,t,def:x.definition,p:[...passe(d.ratios,x.depart.annee),...t.map(y=>[y.annee,100*y.ratio])]}});
+  const val=(x,a)=>x.p.find(p=>p[0]===a)?.[1];
+  courbes($('compare'),{x0:2010,x1:FIN,...echelle(X.flatMap(x=>x.p.map(p=>p[1]))),ans:graduations(),note:{a:2025},series:X.map(x=>({p:x.p,c:`var(--${x.c})`,l:2,nom:x.nom})),
+    lire:a=>a+X.map(x=>`\n${x.nom} : ${val(x,a)===undefined?'non publiée':n(val(x,a))+' %'}`).join('')});
+  $('t-compare').innerHTML='<thead><tr><th>% du PIB</th><th>2015</th><th>2025</th><th>2035</th></tr></thead><tbody>'+X.map(x=>`<tr><td><i class="cle" style="background:var(--${x.c})"></i>${x.nom}</td><td>${n(100*x.d.ratios[2015])}</td><td>${n(100*x.d.ratios[2025])}</td><td><b>${n(val(x,2035))}</b></td></tr>`).join('')+'</tbody>';
+  const memes=new Set(X.map(x=>x.def)).size===1;
+  $('n-comparaison').textContent=(C.raison?C.raison+' ':'')+(memes?`Dette comptée partout : ${D.definitions[X[0].def]}.`:`La dette n'est pas comptée pareil partout. `+[...new Set(X.map(x=>x.def))].map(d=>`${X.filter(x=>x.def===d).map(x=>x.nom).join(', ')} : ${D.definitions[d]}. `).join(''))+(C.absents.length?` Absent, faute de chiffres publiés ainsi : ${C.absents.join(', ')}.`:'')+X.filter(x=>x.d.depart.annee<2025).map(x=>` ${x.nom} : la courbe est calculée dès ${x.d.depart.annee+1}, le tableau donne le chiffre publié depuis pour 2025.`).join('');
+}
+const NOMS={non_residents:"Investisseurs étrangers",banque_centrale:'Banque centrale',banques:'Autres banques',assurances_fonds:'Assurances et fonds',menages_entreprises:'Ménages et entreprises, en direct',residents:'Créanciers du pays, sans détail publié'};
+function annee(){
+  const a=$('annee').value,d=V.detenteurs[a],s=Object.entries(V.sous_secteurs[a]||{}),connus=s.filter(x=>x[1]!==null);
+  $('o-annee').textContent=a;document.querySelectorAll('.u').forEach(x=>x.textContent=P.unite);
+  if(d){
+    const tot=Object.values(d).reduce((x,y)=>x+y);
+    $('t-detenteurs').textContent=`En ${a}, l'étranger détient ${n(100*d.non_residents/tot)} % de la dette publique`;
+    $('detenteurs').innerHTML=Object.entries(d).map(([k,v])=>`<div class="barre"><span>${NOMS[k]}</span><span><i style="width:${100*v/tot}%"></i></span><span>${n(100*v/tot)} %, ${montant(v)}</span></div>`).join('')+`<small>Valeur nominale : ${montant(tot)}. Dette comptée : ${D.definitions[definition]}.</small>`;
+  }else{
+    const A=Object.keys(V.detenteurs);
+    $('t-detenteurs').textContent='Qui détient la dette publique';
+    $('detenteurs').innerHTML=`<p>${A.length?`Le détail par détenteur est publié de ${A[0]} à ${A.at(-1)}.`:"Le détail par détenteur n'est publié que pour l'autre façon de compter la dette."}</p>`;
+  }
+  $('sous').innerHTML=connus.length?'<table>'+s.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v===null?'non publié':montant(v)}</td></tr>`).join('')+'</table>'+(connus.length===s.length?`<small>La somme, ${montant(connus.reduce((x,y)=>x+y[1],0))}, dépasse la dette totale de ce que les administrations se doivent entre elles.</small>`:''):"<p>Le détail par administration n'est pas publié pour ce choix.</p>";
+  matrice();
+  const I={F2:'Monnaie et dépôts',F3:'Titres de dette',F4:'Crédits',F5:'Actions et fonds',F6:'Assurance et retraite'},B=P.stocks[a],z=P.echelle>1e3?1:0;
+  const cote=(c,t)=>`<tr><th colspan="7" scope="colgroup" style="padding-top:18px">${t}</th></tr>`+S.map(s=>`<tr><td>${D.secteurs[s]}</td>${Object.keys(I).map(i=>`<td>${n(B[s][i][c],z)}</td>`).join('')}<td><b>${n(B[s].F[c],z)}</b></td></tr>`).join('');
+  $('patrimoine').innerHTML=`<thead><tr><th>${P.unite}, fin ${a}</th>${Object.values(I).map(x=>`<th>${x}</th>`).join('')}<th>Total, autres compris</th></tr></thead><tbody>${cote(0,'Possède')}${cote(1,'Doit, actions émises comprises')}</tbody>`;
+  const F=P.flux[a];
+  $('t-flux').textContent=F?`Du revenu au solde en ${a}, en ${P.unite}`:`Les comptes par secteur de ${a} ne sont pas encore publiés`;
+  $('flux').innerHTML=F?'<thead><tr><th>Secteur</th><th>Revenu disponible</th><th>Consommation</th><th>Investissement</th><th>Transferts en capital et autres</th><th>Solde</th><th>Écart de mesure</th></tr></thead><tbody>'+S.map(s=>{const f=F[s];return`<tr><td>${D.secteurs[s]}</td>${f.slice(0,4).map((v,i)=>`<td>${v===null?(s==='RDM'?'':'non publié'):n(i===1||i===2?-v:v,z)}</td>`).join('')}<td><b>${signe(f[4],z)}</b></td><td>${signe(f[4]-f[5],z)}</td></tr>`}).join('')+'</tbody>':'';
+}
+function matrice(){
+  $('qui').hidden=!P.qui[$('annee').value];$('sans-qui').hidden=!$('qui').hidden;if($('qui').hidden)return;
+  const a=$('annee').value,q=P.qui[a],ks=instrument==='tous'?Object.keys(q):[instrument].filter(i=>q[i]),manque=Object.keys(D.instruments).filter(i=>!q[i]);
+  $('n-qui').textContent=(manque.length?`En ${a}, le détail n'est pas publié pour : ${manque.map(i=>D.instruments[i].toLowerCase()).join(', ')}.`:'')+(ks.some(i=>S.some(d=>S.some(e=>q[i][d][e]===null)))?' Une case « non publié » n'est pas donnée par la source.':'');
+  if(!ks.length){$('matrice').innerHTML='';return}
+
+  const v=(d,e)=>d==='RDM'&&e==='RDM'?null:ks.reduce((t,i)=>t+(q[i][d][e]||0),0),max=Math.max(...S.flatMap(d=>S.map(e=>v(d,e)||0)));
+  $('matrice').innerHTML=`<thead><tr><th>Prête ou détient</th>${S.map(s=>`<th>${D.secteurs[s]}</th>`).join('')}</tr></thead><tbody>`+S.map(d=>`<tr><td>${D.secteurs[d]}</td>${S.map(e=>{const x=v(d,e);if(x===null)return'<td class="mute">hors champ</td>';if(ks.some(i=>q[i][d][e]===null))return'<td class="mute">non publié</td>';const p=Math.round(62*Math.sqrt(Math.max(x,0)/max));return`<td style="background:color-mix(in srgb,var(--heat) ${p}%,var(--bg));${p>48?'color:light-dark(#fff,#0d1416)':''}" data-t="${esc(D.secteurs[d]+' → '+D.secteurs[e]+' : '+montant(x))}">${n(x)}</td>`}).join('')}</tr>`).join('')+'</tbody>';
+}
+function petits(){
+  const A=Object.keys(P.flux),fin=A.at(-1),z=P.echelle>1e3?1:0,l=208/A.length,m=Math.max(...A.flatMap(a=>S.map(s=>Math.abs(P.flux[a][s][4]))));
+  const trou=Math.max(...A.map(a=>P.pib[a]?Math.abs(S.reduce((t,s)=>t+P.flux[a][s][4],0))/P.pib[a]:0));
+  $('n-petits').textContent=`Capacité (+) ou besoin (−) de financement de chaque secteur, en ${P.unite} par an de ${A[0]} à ${fin}. `+(trou<5e-4?'La somme des cinq est nulle chaque année.':`La somme des cinq devrait être nulle. Les comptes publiés laissent un écart allant jusqu'à ${n(100*trou,1)} % du PIB, montré et jamais corrigé.`);
+  $('petits').innerHTML=S.map(s=>`<div><h3>${D.secteurs[s]}</h3><svg viewBox="0 0 208 150" role="img" aria-label="${D.secteurs[s]}, solde annuel">${A.map((a,i)=>{const v=P.flux[a][s][4],h=Math.abs(v)/m*66;return`<g data-t="${D.secteurs[s]}, ${a} : ${signe(v,z)} ${P.unite}"><rect x="${i*l}" y="0" width="${l}" height="134" fill="transparent"/><rect x="${i*l+1}" y="${v<0?67:67-h}" width="${l-2}" height="${Math.max(h,1)}" rx="2" fill="var(${v<0?'--neg':'--teal'})"/></g>`}).join('')}<line x1="0" x2="208" y1="67" y2="67" stroke="var(--mute)"/><text x="0" y="148">${A[0]}</text><text x="208" y="148" text-anchor="end">${fin}</text></svg><div>${signe(P.flux[fin][s][4],z)} ${P.unite} en ${fin}</div></div>`).join('');
+}
+function rejeu(){
+  const R=V.rejeu,fin=R.at(-1).annee,d=[2015,100*V.ratios[2015]],ligne=c=>[d,...R.map(x=>[x.annee,100*x[c]])];
+  const series=[{p:ligne('sans_ajustement'),c:'var(--neg)',nom:'Sans écart',t:1},{p:ligne('observe'),c:'var(--teal)',l:3,nom:'Observé'}];
+  if(!V.rejeu_exact)series.push({p:ligne('avec_ajustement'),c:'var(--ink)',nom:'Rejoué'});
+  const pire=Math.max(...R.map(x=>Math.abs(x.avec_ajustement-x.observe)));
+  $('t-rejeu').textContent=`Rejeu de 2015 à ${fin}, en % du PIB`;
+  $('n-rejeu').textContent=(V.rejeu_exact?"Avec l'écart publié entre dette et déficit, le rejeu retombe exactement sur la dette observée. C'est une vérification des données et du calcul, pas une preuve que le modèle sait prévoir.":`Avec l'écart entre dette et déficit, le rejeu s'éloigne de la dette observée de ${n(100*pire,1)} point${pire>=.02?'s':''} au plus. Cet écart est ${V.ajustement}.`);
+  courbes($('rejeu'),{x0:2015,x1:fin,...echelle(series.flatMap(s=>s.p.map(p=>p[1]))),ans:[2015,2020,fin],series,lire:a=>{const x=R.find(r=>r.annee===a);return x?`${a}\nObservé : ${n(100*x.observe,1)} %\nRejoué : ${n(100*x.avec_ajustement,1)} %\nRejoué sans l'écart : ${n(100*x.sans_ajustement,1)} %`:`${a}\nPoint de départ : ${n(d[1],1)} %`}});
+}
+const E={ok:'✓ Passe',echec:'✗ Échoue',partiel:'○ Incomplet',absent:'○ À venir'};
+const lien=t=>esc(t).replace(/https:\/\/[^\s,]+/g,u=>`<a href="${u}" style="color:var(--teal)">lien</a>`);
+function fiche(){
+  const C=P.calibrage,dit=s=>s?s.source+(s.limite?'. '+s.limite:''):'';
+  $('controles').innerHTML=P.controles.map(c=>`<details class="controle" ${c.etat==='ok'?'':'open'}><summary>${E[c.etat]} : ${esc(c.nom)}</summary><small>${c.origine==='calcul'?'Juge le calcul.':'Compare des chiffres publiés entre eux.'}</small><ul>${c.lignes.map(l=>`<li>${esc(l.objet)} : attendu ${esc(l.attendu)}, obtenu ${esc(l.obtenu)}.${l.etat==='ok'?'':' <b>'+E[l.etat]+'.</b>'} <small>${esc(l.note)}</small></li>`).join('')}</ul></details>`).join('');
+  $('n-controles').textContent=`Les contrôles jugent toujours les réglages d'origine du pays, avec la dette comptée ainsi : ${D.definitions[Object.keys(P.definitions)[0]]}. Aucun réglage de cette page ne peut les faire passer. Ici : ${P.bilan[0].toLowerCase()+P.bilan.slice(1)}.`;
+  const vises=Object.entries(C.deficit_vise).filter(([a])=>+a).map(([a,v])=>v<0?`excédent de ${n(-v,1)} % en ${a}`:`${n(v,1)} % en ${a}`).join(', ');
+  $('suppose').innerHTML=[['Déficit',`En part du PIB : ${vises}. Puis un solde hors intérêts constant en part de PIB. `+dit(C.deficit_vise)],['Croissance',dit(C.croissance_nominale)],["Taux au-delà d'un an",dit(C.taux_long)],['Taux court',dit(C.taux_court)],['Emprunts au-delà du déficit',C.placements?dit(C.placements):'Aucun au départ.'],['Refinancement',`${n(100*V.depart.part_courte)} % de la dette suit tout de suite le taux court. Chaque année, ${n(100*V.depart.part_refinancee)} % du reste arrive à échéance et prend le nouveau taux.`],["Effet de l'effort","L'activité perdue l'est pour toujours, ce qui est défavorable à l'effort : le modèle Mésange, écrit pour la France, le voit s'estomper un peu entre deux et cinq ans. Les recettes baissent avec le PIB, pas les dépenses."+(code==='fr'?'':" Les estimations disponibles ici sont françaises, faute de mieux.")],['Ce qui manque',"Les obligations indexées sur l'inflation, les opérations de trésorerie, la réaction des taux à la dette et l'effet du vieillissement sur les dépenses."]].map(([t,x])=>`<div class="controle"><h3>${t}</h3>${lien(x)}</div>`).join('');
+  $('sources').innerHTML=P.sources.map(s=>`<div class="controle">${esc(s.titre)}<br><small>${esc(s.producteur===s.source.split(',')[0]?s.source:s.producteur+'. '+s.source)}, extrait le ${s.date.split('-').reverse().join('/')}</small></div>`).join('');
+}
+function choisirDefinition(d){
+  definition=d;V=P.definitions[d];OBS=V.depart.annee;REF=projeter(V.depart,L);
+  const seule=Object.keys(P.definitions).length===1;
+  $('n-definition').textContent=`Dette comptée : ${D.definitions[d]}.`+(seule?" C'est la seule définition publiée jusqu'à la dernière année pour ce pays.":'');
+  annee();dette();rejeu();fiche();
+}
+function choisirPays(c){
+  code=c;P=D.pays[c];L=P.trajectoire;FIN=L.annees.at(-1);
+  origine=+(100*(L.placements.at(-1)||0)).toFixed(1);$('placements').value=origine;
+  const A=Object.keys(P.stocks),flux=Object.keys(P.flux).at(-1),det=Object.keys(Object.values(P.definitions).find(x=>Object.keys(x.detenteurs).length)?.detenteurs||{}).at(-1);
+  $('annee').min=A[0];$('annee').max=A.at(-1);$('annee').value=Math.min(flux,det||flux);
+  const defs=Object.keys(P.definitions);
+  boutons('definition',Object.fromEntries(defs.map(d=>[d,{maastricht:'Au sens de Maastricht',large:'Au sens large'}[d]])),defs[0],choisirDefinition);
+  petits();choisirDefinition(defs[0]);
+}
+$('multiplicateur').innerHTML=M.map((m,i)=>`<option value="${i}" ${i===1?'selected':''}>${esc(m.nom)} : ${n(m.valeur,1)} point</option>`).join('');
+boutons('scenarios',D.scenarios.map(s=>s.nom),0,k=>{chocs.forEach(c=>$(c).value=100*D.scenarios[k].reglages[c]);$('placements').value=origine;dette()});
+boutons('instruments',{tous:'Tout',...D.instruments},'tous',k=>{instrument=k;matrice()});
+boutons('comparaisons',D.comparaisons.map(c=>c.nom),0,k=>{comparaison=+k;comparer()});
+boutons('pays',Object.fromEntries(Object.entries(D.pays).map(([c,p])=>[c,p.nom])),code,choisirPays);
+[...chocs,'placements','multiplicateur'].forEach(c=>$(c).addEventListener('input',dette));$('annee').addEventListener('input',annee);
+choisirPays(code);
+const ro=new ResizeObserver(()=>{dette();rejeu()});ro.observe(document.body);
+}
+</script>
+</body></html>

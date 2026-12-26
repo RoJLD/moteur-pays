@@ -1,0 +1,14 @@
+nom = "Un demi-point de TVA rendu aux plus modestes"
+hypothese = "Les 40 % les plus modestes gagnent, les autres perdent un peu ; l'activité bouge peu ; le solde se dégrade légèrement parce que les prestations suivent les prix."
+ecrite_le = 2026-12-26
+
+[[mesures]]
+levier = "tva"
+montant = 0.5
+debut = 2027
+
+[[mesures]]
+levier = "prestations"
+montant = -0.5
+debut = 2027
+part = "modestes"

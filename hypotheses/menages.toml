@@ -1,0 +1,30 @@
+# What the published tables do not say about households, and that modules/menages has to assume.
+
+# Consumption units per household: 1 for the first adult, 0.5 for each other person of 14 or more, 0.3 for a younger child.
+# Fixed for single people and couples. The four others are a starting point, then scaled within each fifth so that its
+# published number of units is found.
+[unites]
+S_Y_LT65 = 1.0
+S_Y_GE65 = 1.0
+C_Y_LT65_C0 = 1.5
+C_Y_GE65_C0 = 1.5
+S_C1 = 1.6
+C_C_LT3 = 2.0
+C_C_LE3 = 2.6
+_O = 2.2
+
+# VAT really borne by each group of products, in % of its price before tax. Read from the legal rates (20, 10, 5.5 and 2.1 %)
+# and from what is exempt: rents, insurance, bank fees, care, teaching. A choice of ours, not a published figure.
+[tva]
+CP01 = 5.5   # food
+CP02 = 20.0  # alcohol, tobacco
+CP03 = 20.0  # clothes
+CP04 = 4.0   # rents are exempt, energy and works are not
+CP05 = 19.0  # furniture, appliances
+CP06 = 4.0   # care is exempt, medicines are not
+CP07 = 17.0  # cars and fuel at 20 %, tickets at 10 %
+CP08 = 19.0  # phones, internet
+CP09 = 13.0  # leisure, books, shows
+CP10 = 0.0   # teaching
+CP11 = 11.0  # restaurants, hotels
+CP12 = 9.0   # personal care at 20 %, insurance and bank exempt

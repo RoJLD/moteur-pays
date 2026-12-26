@@ -1,0 +1,17 @@
+nom = "Post-keynésienne"
+ordre = 4
+idee = "L'activité dépend toujours de la demande : couper dans la dépense ou les prestations coûte cher et la perte dure. La banque centrale tient les taux."
+limites = "Les effets retenus pour le fonctionnement et l'investissement sont mesurés dans une économie en creux et tenus pour durables. Pour les prestations, la même étude donne 2,45, une valeur trop imprécise pour être reprise : l'effet français de l'OFCE la remplace"
+reaction_taux = "aucune"
+age = "cor_ofce"
+
+[leviers]
+fonctionnement = "gechert_creux"
+investissement = "gechert_creux"
+pensions = "cor_ofce"
+prestations = "cor_ofce"
+tva = "gechert_creux"
+impot_menages = "gechert_creux"
+cotisations_employeurs = "gechert_creux"
+impot_societes = "gechert_creux"
+patrimoine = "avant_garde"

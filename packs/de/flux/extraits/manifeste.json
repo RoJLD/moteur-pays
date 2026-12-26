@@ -1,0 +1,12 @@
+{
+  "administrations": {
+    "titre": "Recettes et dépenses de chaque niveau d'administration, et transferts entre eux, annuel",
+    "source": "OCDE, jeu DF_TABLE12",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC10@DF_TABLE12,1.1/A.DEU.S13+S1311+S1312+S1313+S1314..C+D.D1+D2+D211+D29+D3+D39+D4+D41+D5+D51M+D51O+D61+D611+D613+D62+D632+D7+D71+D73+D74+D75+D76+D8+D9+NP+P11+P12+P131+P1O+P2+P5+OTE+OTR...XDC....?startPeriod=2015&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 2596,
+    "sha256": "e6723c94cdf9e19057f4da87a5dad0381bcd163e7a0f1dcc076dd3edf6b85117"
+  }
+}

@@ -1,0 +1,17 @@
+nom = "Politique industrielle"
+ordre = 5
+idee = "L'État oriente l'investissement : le réduire coûte cher, et l'effet se juge dans la durée."
+limites = "Incomplète : sans branches d'activité, ni la réindustrialisation ni le choix des filières ne sont représentés. Elle ne se distingue ici que par le poids de l'investissement"
+reaction_taux = "commission"
+age = "cor_ofce"
+
+[leviers]
+fonctionnement = "threeme_2026"
+investissement = "gechert_moyen"
+pensions = "cor_ofce"
+prestations = "cor_ofce"
+tva = "threeme_2026"
+impot_menages = "mesange_menages"
+cotisations_employeurs = "cor_ofce"
+impot_societes = "ofce_societes"
+patrimoine = "avant_garde"

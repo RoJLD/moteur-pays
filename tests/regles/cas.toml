@@ -1,0 +1,18 @@
+nom = "Un couple et son enfant, pays imaginaire"
+jour = 2026-03-01
+regles = ["pays.toml"]
+reforme = ["reforme.toml"]
+resultats = ["impot_du", "aide"]
+
+[cas.personne.alice]
+salaire = 60000
+
+[cas.personne.bruno]
+salaire = 20000
+
+[cas.personne.chloe]
+enfant = true
+
+[cas.foyer.maison]
+membres = ["alice", "bruno", "chloe"]
+loyer = 9000

@@ -1,0 +1,4 @@
+format = 1
+nom = "États-Unis"
+monnaie = "$"
+institutions = ["institutions.toml"]

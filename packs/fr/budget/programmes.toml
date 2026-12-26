@@ -1,0 +1,923 @@
+# Written by packs/fr/budget_etat.py from the extracts. Do not edit.
+nom = "Budgets, missions et programmes de l'État"
+source = "Projets de loi de finances pour 2025, 2026 et 2027"
+
+[postes.BG]
+nom = "Budget général"
+
+[postes.BA]
+nom = "Budgets annexes"
+
+[postes.CAS]
+nom = "Comptes d'affectation spéciale"
+
+[postes.CCF]
+nom = "Prêts et avances"
+
+[postes.XJ]
+nom = "Publications officielles et information administrative"
+parent = "BA"
+
+[postes.623]
+nom = "Édition et diffusion"
+parent = "XJ"
+
+[postes.624]
+nom = "Pilotage et ressources humaines"
+parent = "XJ"
+
+[postes.XC]
+nom = "Contrôle et exploitation aériens"
+parent = "BA"
+
+[postes.612]
+nom = "Navigation aérienne"
+parent = "XC"
+
+[postes.613]
+nom = "Soutien aux prestations de l'aviation civile"
+parent = "XC"
+
+[postes.614]
+nom = "Transports aériens, surveillance et certification"
+parent = "XC"
+
+[postes.AA]
+nom = "Action extérieure de l'État"
+parent = "BG"
+
+[postes.105]
+nom = "Action de la France en Europe et dans le monde"
+parent = "AA"
+
+[postes.151]
+nom = "Français à l'étranger et affaires consulaires"
+parent = "AA"
+
+[postes.185]
+nom = "Diplomatie culturelle et d'influence"
+parent = "AA"
+
+[postes.AD]
+nom = "Aide publique au développement"
+parent = "BG"
+
+[postes.209]
+nom = "Solidarité à l'égard des pays en développement"
+parent = "AD"
+
+[postes.370]
+nom = "Restitution des « biens mal acquis »"
+parent = "AD"
+
+[postes.384]
+nom = "Fonds de solidarité pour le développement"
+parent = "AD"
+
+[postes.JA]
+nom = "Justice"
+parent = "BG"
+
+[postes.101]
+nom = "Accès au droit et à la justice"
+parent = "JA"
+
+[postes.107]
+nom = "Administration pénitentiaire"
+parent = "JA"
+
+[postes.166]
+nom = "Justice judiciaire"
+parent = "JA"
+
+[postes.182]
+nom = "Protection judiciaire de la jeunesse"
+parent = "JA"
+
+[postes.310]
+nom = "Conduite et pilotage de la politique de la justice"
+parent = "JA"
+
+[postes.335]
+nom = "Conseil supérieur de la magistrature"
+parent = "JA"
+
+[postes.AV]
+nom = "Investir pour la France de 2030"
+parent = "BG"
+
+[postes.421]
+nom = "Soutien des progrès de l'enseignement et de la recherche"
+parent = "AV"
+
+[postes.422]
+nom = "Valorisation de la recherche"
+parent = "AV"
+
+[postes.423]
+nom = "Accélération de la modernisation des entreprises"
+parent = "AV"
+
+[postes.424]
+nom = "Financement des investissements stratégiques"
+parent = "AV"
+
+[postes.425]
+nom = "Financement structurel des écosystèmes d'innovation"
+parent = "AV"
+
+[postes.CA]
+nom = "Conseil et contrôle de l'État"
+parent = "BG"
+
+[postes.126]
+nom = "Conseil économique, social et environnemental"
+parent = "CA"
+
+[postes.164]
+nom = "Cour des comptes et autres juridictions financières"
+parent = "CA"
+
+[postes.165]
+nom = "Conseil d'État et autres juridictions administratives"
+parent = "CA"
+
+[postes.DC]
+nom = "Direction de l'action du Gouvernement"
+parent = "BG"
+
+[postes.129]
+nom = "Coordination du travail gouvernemental"
+parent = "DC"
+
+[postes.308]
+nom = "Protection des droits et libertés"
+parent = "DC"
+
+[postes.MB]
+nom = "Anciens combattants, mémoire et liens avec la Nation"
+parent = "BG"
+
+[postes.158]
+nom = "Indemnisation des victimes des persécutions antisémites et des actes de barbarie pendant la seconde guerre mondiale"
+parent = "MB"
+
+[postes.VA]
+nom = "Cohésion des territoires"
+parent = "BG"
+
+[postes.162]
+nom = "Interventions territoriales de l'État"
+parent = "VA"
+
+[postes.AQ]
+nom = "Audiovisuel public"
+parent = "BG"
+
+[postes.372]
+nom = "France Télévisions"
+parent = "AQ"
+
+[postes.373]
+nom = "ARTE France"
+parent = "AQ"
+
+[postes.374]
+nom = "Radio France"
+parent = "AQ"
+
+[postes.375]
+nom = "France Médias Monde"
+parent = "AQ"
+
+[postes.376]
+nom = "Institut national de l'audiovisuel"
+parent = "AQ"
+
+[postes.377]
+nom = "TV5 Monde"
+parent = "AQ"
+
+[postes.383]
+nom = "Programme de transformation"
+parent = "AQ"
+
+[postes.CB]
+nom = "Culture"
+parent = "BG"
+
+[postes.131]
+nom = "Création"
+parent = "CB"
+
+[postes.175]
+nom = "Patrimoines"
+parent = "CB"
+
+[postes.224]
+nom = "Soutien aux politiques du ministère de la culture"
+parent = "CB"
+
+[postes.361]
+nom = "Transmission des savoirs et démocratisation de la culture"
+parent = "CB"
+
+[postes.MA]
+nom = "Médias, livre et industries culturelles"
+parent = "BG"
+
+[postes.180]
+nom = "Presse et médias"
+parent = "MA"
+
+[postes.334]
+nom = "Livre et industries culturelles"
+parent = "MA"
+
+[postes.110]
+nom = "Aide économique et financière au développement"
+parent = "AD"
+
+[postes.365]
+nom = "Renforcement des fonds propres de l'Agence française de développement"
+parent = "AD"
+
+[postes.DB]
+nom = "Économie"
+parent = "BG"
+
+[postes.134]
+nom = "Développement des entreprises et régulations"
+parent = "DB"
+
+[postes.220]
+nom = "Statistiques et études économiques"
+parent = "DB"
+
+[postes.305]
+nom = "Stratégies économiques"
+parent = "DB"
+
+[postes.343]
+nom = "Plan France Très haut débit"
+parent = "DB"
+
+[postes.EB]
+nom = "Engagements financiers de l'État"
+parent = "BG"
+
+[postes.114]
+nom = "Appels en garantie de l'État (crédits évaluatifs)"
+parent = "EB"
+
+[postes.117]
+nom = "Charge de la dette et trésorerie de l'État (crédits évaluatifs)"
+parent = "EB"
+
+[postes.145]
+nom = "Épargne"
+parent = "EB"
+
+[postes.344]
+nom = "Fonds de soutien relatif aux prêts et contrats financiers structurés à risque"
+parent = "EB"
+
+[postes.355]
+nom = "Charge de la dette de SNCF Réseau reprise par l'État (crédits évaluatifs)"
+parent = "EB"
+
+[postes.369]
+nom = "Amortissement de la dette de l'État liée à la covid-19"
+parent = "EB"
+
+[postes.RA]
+nom = "Recherche et enseignement supérieur"
+parent = "BG"
+
+[postes.192]
+nom = "Recherche et enseignement supérieur en matière économique et industrielle"
+parent = "RA"
+
+[postes.193]
+nom = "Recherche spatiale"
+parent = "RA"
+
+[postes.190]
+nom = "Recherche dans les domaines de l'énergie, du développement et de la mobilité durables"
+parent = "RA"
+
+[postes.TA]
+nom = "Écologie, développement et mobilité durables"
+parent = "BG"
+
+[postes.113]
+nom = "Paysages, eau et biodiversité"
+parent = "TA"
+
+[postes.159]
+nom = "Expertise, information géographique et météorologie"
+parent = "TA"
+
+[postes.174]
+nom = "Énergie, climat et après-mines"
+parent = "TA"
+
+[postes.181]
+nom = "Prévention des risques"
+parent = "TA"
+
+[postes.235]
+nom = "Sûreté nucléaire et radioprotection"
+parent = "TA"
+
+[postes.345]
+nom = "Service public de l'énergie"
+parent = "TA"
+
+[postes.AC]
+nom = "Agriculture, alimentation, forêt et affaires rurales"
+parent = "BG"
+
+[postes.149]
+nom = "Compétitivité et durabilité de l'agriculture, de l'agroalimentaire et de la forêt"
+parent = "AC"
+
+[postes.206]
+nom = "Sécurité et qualité sanitaires de l'alimentation"
+parent = "AC"
+
+[postes.215]
+nom = "Conduite et pilotage des politiques de l'agriculture"
+parent = "AC"
+
+[postes.381]
+nom = "Allègements du coût du travail en agriculture (TODE-AG)"
+parent = "AC"
+
+[postes.EC]
+nom = "Enseignement scolaire"
+parent = "BG"
+
+[postes.143]
+nom = "Enseignement technique agricole"
+parent = "EC"
+
+[postes.142]
+nom = "Enseignement supérieur et recherche agricoles"
+parent = "RA"
+
+[postes.SA]
+nom = "Santé"
+parent = "BG"
+
+[postes.183]
+nom = "Protection maladie"
+parent = "SA"
+
+[postes.204]
+nom = "Prévention, sécurité sanitaire et offre de soins"
+parent = "SA"
+
+[postes.379]
+nom = "Reversement à la sécurité sociale des recettes de la Facilité pour la Relance et la Résilience (FRR) européenne au titre du volet « Ségur investissement » du plan national de relance et de résilience (PNRR)"
+parent = "SA"
+
+[postes.TB]
+nom = "Travail, emploi et administration des ministères sociaux"
+parent = "BG"
+
+[postes.102]
+nom = "Accès et retour à l'emploi"
+parent = "TB"
+
+[postes.103]
+nom = "Accompagnement des mutations économiques et développement de l'emploi"
+parent = "TB"
+
+[postes.111]
+nom = "Amélioration de la qualité de l'emploi et des relations du travail"
+parent = "TB"
+
+[postes.155]
+nom = "Soutien des ministères sociaux"
+parent = "TB"
+
+[postes.150]
+nom = "Formations supérieures et recherche universitaire"
+parent = "RA"
+
+[postes.172]
+nom = "Recherches scientifiques et technologiques pluridisciplinaires"
+parent = "RA"
+
+[postes.231]
+nom = "Vie étudiante"
+parent = "RA"
+
+[postes.109]
+nom = "Aide à l'accès au logement"
+parent = "VA"
+
+[postes.135]
+nom = "Urbanisme, territoires et amélioration de l'habitat"
+parent = "VA"
+
+[postes.147]
+nom = "Politique de la ville"
+parent = "VA"
+
+[postes.177]
+nom = "Hébergement, parcours vers le logement et insertion des personnes vulnérables"
+parent = "VA"
+
+[postes.SF]
+nom = "Sport, jeunesse et vie associative"
+parent = "BG"
+
+[postes.163]
+nom = "Jeunesse et vie associative"
+parent = "SF"
+
+[postes.219]
+nom = "Sport"
+parent = "SF"
+
+[postes.350]
+nom = "Jeux olympiques et paralympiques 2024"
+parent = "SF"
+
+[postes.OA]
+nom = "Outre-mer"
+parent = "BG"
+
+[postes.123]
+nom = "Conditions de vie outre-mer"
+parent = "OA"
+
+[postes.138]
+nom = "Emploi outre-mer"
+parent = "OA"
+
+[postes.RB]
+nom = "Régimes sociaux et de retraite"
+parent = "BG"
+
+[postes.197]
+nom = "Régimes de retraite et de sécurité sociale des marins"
+parent = "RB"
+
+[postes.RC]
+nom = "Relations avec les collectivités territoriales"
+parent = "BG"
+
+[postes.119]
+nom = "Concours financiers aux collectivités territoriales et à leurs groupements"
+parent = "RC"
+
+[postes.122]
+nom = "Concours spécifiques et administration"
+parent = "RC"
+
+[postes.203]
+nom = "Infrastructures et services de transports"
+parent = "TA"
+
+[postes.205]
+nom = "Affaires maritimes, pêche et aquaculture"
+parent = "TA"
+
+[postes.217]
+nom = "Conduite et pilotage des politiques de l'écologie, du développement et de la mobilité durables"
+parent = "TA"
+
+[postes.380]
+nom = "Fonds d'accélération de la transition écologique dans les territoires"
+parent = "TA"
+
+[postes.112]
+nom = "Impulsion et coordination de la politique d'aménagement du territoire"
+parent = "VA"
+
+[postes.TR]
+nom = "Transformation et fonction publiques"
+parent = "BG"
+
+[postes.148]
+nom = "Fonction publique"
+parent = "TR"
+
+[postes.349]
+nom = "Transformation publique"
+parent = "TR"
+
+[postes.368]
+nom = "Conduite et pilotage de la transformation et de la fonction publiques"
+parent = "TR"
+
+[postes.SE]
+nom = "Solidarité, insertion et égalité des chances"
+parent = "BG"
+
+[postes.137]
+nom = "Égalité entre les femmes et les hommes"
+parent = "SE"
+
+[postes.157]
+nom = "Handicap et dépendance"
+parent = "SE"
+
+[postes.304]
+nom = "Inclusion sociale et protection des personnes"
+parent = "SE"
+
+[postes.139]
+nom = "Enseignement privé du premier et du second degrés"
+parent = "EC"
+
+[postes.140]
+nom = "Enseignement scolaire public du premier degré"
+parent = "EC"
+
+[postes.141]
+nom = "Enseignement scolaire public du second degré"
+parent = "EC"
+
+[postes.214]
+nom = "Soutien de la politique de l'éducation nationale"
+parent = "EC"
+
+[postes.230]
+nom = "Vie de l'élève"
+parent = "EC"
+
+[postes.GA]
+nom = "Gestion des finances publiques"
+parent = "BG"
+
+[postes.156]
+nom = "Gestion fiscale et financière de l'État et du secteur public local"
+parent = "GA"
+
+[postes.218]
+nom = "Conduite et pilotage des politiques économiques et financières"
+parent = "GA"
+
+[postes.302]
+nom = "Facilitation et sécurisation des échanges"
+parent = "GA"
+
+[postes.PB]
+nom = "Pouvoirs publics"
+parent = "BG"
+
+[postes.501]
+nom = "Présidence de la République"
+parent = "PB"
+
+[postes.511]
+nom = "Assemblée nationale"
+parent = "PB"
+
+[postes.521]
+nom = "Sénat"
+parent = "PB"
+
+[postes.531]
+nom = "Conseil constitutionnel"
+parent = "PB"
+
+[postes.533]
+nom = "Cour de justice de la République"
+parent = "PB"
+
+[postes.541]
+nom = "La Chaîne parlementaire"
+parent = "PB"
+
+[postes.PC]
+nom = "Crédits non répartis"
+parent = "BG"
+
+[postes.551]
+nom = "Provision relative aux rémunérations publiques"
+parent = "PC"
+
+[postes.552]
+nom = "Dépenses accidentelles et imprévisibles"
+parent = "PC"
+
+[postes.PR]
+nom = "Plan de relance"
+parent = "BG"
+
+[postes.362]
+nom = "Écologie"
+parent = "PR"
+
+[postes.363]
+nom = "Compétitivité"
+parent = "PR"
+
+[postes.195]
+nom = "Régimes de retraite des mines, de la SEITA, et divers"
+parent = "RB"
+
+[postes.198]
+nom = "Régimes sociaux et de retraite des transports terrestres"
+parent = "RB"
+
+[postes.RD]
+nom = "Remboursements et dégrèvements"
+parent = "BG"
+
+[postes.200]
+nom = "Remboursements et dégrèvements d'impôts d'État (crédits évaluatifs)"
+parent = "RD"
+
+[postes.201]
+nom = "Remboursements et dégrèvements d'impôts locaux (crédits évaluatifs)"
+parent = "RD"
+
+[postes.348]
+nom = "Performance et résilience des bâtiments de l'État et de ses opérateurs"
+parent = "TR"
+
+[postes.DA]
+nom = "Défense"
+parent = "BG"
+
+[postes.144]
+nom = "Environnement et prospective de la politique de défense"
+parent = "DA"
+
+[postes.146]
+nom = "Équipement des forces"
+parent = "DA"
+
+[postes.178]
+nom = "Préparation et emploi des forces"
+parent = "DA"
+
+[postes.212]
+nom = "Soutien de la politique de la défense"
+parent = "DA"
+
+[postes.169]
+nom = "Reconnaissance et réparation en faveur du monde combattant, mémoire et liens avec la Nation"
+parent = "MB"
+
+[postes.191]
+nom = "Recherche duale (civile et militaire)"
+parent = "RA"
+
+[postes.AB]
+nom = "Administration générale et territoriale de l'État"
+parent = "BG"
+
+[postes.216]
+nom = "Conduite et pilotage des politiques de l'intérieur"
+parent = "AB"
+
+[postes.232]
+nom = "Vie politique"
+parent = "AB"
+
+[postes.354]
+nom = "Administration territoriale de l'État"
+parent = "AB"
+
+[postes.IA]
+nom = "Immigration, asile et intégration"
+parent = "BG"
+
+[postes.104]
+nom = "Intégration et accès à la nationalité française"
+parent = "IA"
+
+[postes.303]
+nom = "Immigration et asile"
+parent = "IA"
+
+[postes.SB]
+nom = "Sécurités"
+parent = "BG"
+
+[postes.152]
+nom = "Gendarmerie nationale"
+parent = "SB"
+
+[postes.161]
+nom = "Sécurité civile"
+parent = "SB"
+
+[postes.176]
+nom = "Police nationale"
+parent = "SB"
+
+[postes.207]
+nom = "Sécurité et éducation routières"
+parent = "SB"
+
+[postes.YC]
+nom = "Participations financières de l'État"
+parent = "CAS"
+
+[postes.731]
+nom = "Opérations en capital intéressant les participations financières de l'État"
+parent = "YC"
+
+[postes.732]
+nom = "Désendettement de l'État et d'établissements publics de l'État"
+parent = "YC"
+
+[postes.YK]
+nom = "Financement des aides aux collectivités pour l'électrification rurale"
+parent = "CAS"
+
+[postes.793]
+nom = "Électrification rurale"
+parent = "YK"
+
+[postes.794]
+nom = "Opérations de maîtrise de la demande d'électricité, de production d'électricité par des énergies renouvelables ou de production de proximité dans les zones non interconnectées"
+parent = "YK"
+
+[postes.YF]
+nom = "Développement agricole et rural"
+parent = "CAS"
+
+[postes.775]
+nom = "Développement et transfert en agriculture"
+parent = "YF"
+
+[postes.776]
+nom = "Recherche appliquée et innovation en agriculture"
+parent = "YF"
+
+[postes.YE]
+nom = "Contrôle de la circulation et du stationnement routiers"
+parent = "CAS"
+
+[postes.754]
+nom = "Contribution à l'équipement des collectivités territoriales pour l'amélioration des transports en commun, de la sécurité et de la circulation routières"
+parent = "YE"
+
+[postes.YB]
+nom = "Gestion du patrimoine immobilier de l'État"
+parent = "CAS"
+
+[postes.723]
+nom = "Opérations immobilières et entretien des bâtiments de l'État"
+parent = "YB"
+
+[postes.YD]
+nom = "Pensions"
+parent = "CAS"
+
+[postes.741]
+nom = "Pensions civiles et militaires de retraite et allocations temporaires d'invalidité"
+parent = "YD"
+
+[postes.742]
+nom = "Ouvriers des établissements industriels de l'État"
+parent = "YD"
+
+[postes.743]
+nom = "Pensions militaires d'invalidité et des victimes de guerre et autres pensions"
+parent = "YD"
+
+[postes.755]
+nom = "Désendettement de l'État"
+parent = "YE"
+
+[postes.751]
+nom = "Structures et dispositifs de sécurité routière"
+parent = "YE"
+
+[postes.753]
+nom = "Contrôle et modernisation de la politique de la circulation et du stationnement routiers"
+parent = "YE"
+
+[postes.ZB]
+nom = "Prêts et avances à divers services de l'État ou organismes gérant des services publics"
+parent = "CCF"
+
+[postes.821]
+nom = "Avances à l'Agence de services et de paiement, au titre du préfinancement des aides communautaires de la politique agricole commune"
+parent = "ZB"
+
+[postes.823]
+nom = "Avances à des organismes distincts de l'État et gérant des services publics"
+parent = "ZB"
+
+[postes.824]
+nom = "Prêts et avances à des services de l'État"
+parent = "ZB"
+
+[postes.825]
+nom = "Avances à l'Office national d'indemnisation des accidents médicaux, des affections iatrogènes et des infections nosocomiales (ONIAM) au titre de l'indemnisation des victimes du Benfluorex"
+parent = "ZB"
+
+[postes.830]
+nom = "Prêts à FranceAgriMer au titre des préfinancements de fonds européens"
+parent = "ZB"
+
+[postes.ZC]
+nom = "Avances aux collectivités territoriales et aux collectivités régies par les articles 73, 74 et 76 de la Constitution"
+parent = "CCF"
+
+[postes.832]
+nom = "Avances aux collectivités et établissements publics, à la Nouvelle-Calédonie et aux collectivités régies par l’article 74 de la Constitution"
+parent = "ZC"
+
+[postes.ZE]
+nom = "Prêts à des États étrangers"
+parent = "CCF"
+
+[postes.851]
+nom = "Prêts du Trésor à des États étrangers en vue de faciliter la vente de biens et de services concourant au développement du commerce extérieur de la France"
+parent = "ZE"
+
+[postes.852]
+nom = "Prêts à des États étrangers pour consolidation de dettes envers la France"
+parent = "ZE"
+
+[postes.853]
+nom = "Prêts à l'Agence française de développement en vue de favoriser le développement économique et social dans des États étrangers"
+parent = "ZE"
+
+[postes.ZF]
+nom = "Prêts et avances à des particuliers ou à des organismes privés"
+parent = "CCF"
+
+[postes.861]
+nom = "Prêts et avances pour le logement des agents de l'État"
+parent = "ZF"
+
+[postes.862]
+nom = "Prêts pour le développement économique et social"
+parent = "ZF"
+
+[postes.869]
+nom = "Prêts à la société concessionnaire de la liaison express entre Paris et l'aéroport Paris-Charles de Gaulle"
+parent = "ZF"
+
+[postes.833]
+nom = "Avances sur le montant des impositions revenant aux régions, départements, communes, établissements et divers organismes"
+parent = "ZC"
+
+[postes.AVA]
+nom = "Avances à l'audiovisuel public"
+parent = "CCF"
+
+[postes.841]
+nom = "France Télévisions"
+parent = "AVA"
+
+[postes.842]
+nom = "ARTE France"
+parent = "AVA"
+
+[postes.843]
+nom = "Radio France"
+parent = "AVA"
+
+[postes.844]
+nom = "France Médias Monde"
+parent = "AVA"
+
+[postes.845]
+nom = "Institut national de l'audiovisuel"
+parent = "AVA"
+
+[postes.847]
+nom = "TV5 Monde"
+parent = "AVA"
+
+[postes.848]
+nom = "Programme de transformation"
+parent = "AVA"
+
+[postes.336]
+nom = "Dotation du Mécanisme européen de stabilité"
+parent = "EB"
+
+[postes.364]
+nom = "Cohésion"
+parent = "PR"
+
+[postes.124]
+nom = "Conduite et soutien des politiques sanitaires et sociales"
+parent = "SE"
+
+[postes.385]
+nom = "Jeux olympiques et paralympiques d'hiver 2030"
+parent = "SF"
+
+[postes.352]
+nom = "Innovation et transformation numériques"
+parent = "TR"
+
+[postes.386]
+nom = "Forêt"
+parent = "TA"

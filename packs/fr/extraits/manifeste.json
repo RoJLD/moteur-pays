@@ -1,0 +1,102 @@
+{
+  "apu": {
+    "titre": "Comptes des administrations publiques et PIB, annuel",
+    "source": "BCE, ECB Data Portal, jeu GFS",
+    "producteur": "Insee",
+    "licence": "Réutilisation libre des statistiques du SEBC, source à citer et valeurs non modifiées : https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+    "url": "https://data-api.ecb.europa.eu/service/data/GFS/A.N.FR.W0.S1+S13+S1311+S1313+S1314.S1...B9+D41+B1GQ+OTE+OTR..._Z+_T.XDC._Z.S.V.N._T?startPeriod=2009&detail=dataonly&format=csvdata",
+    "extrait_le": "2026-12-26",
+    "observations": 153,
+    "sha256": "d9b0b74e5e47be2442e46ded4ec2a05f7d08104b1cd244ecc9029b7a2a7532ce"
+  },
+  "dette": {
+    "titre": "Dette publique au sens de Maastricht, par sous-secteur et par détenteur, annuel",
+    "source": "BCE, ECB Data Portal, jeu GFS",
+    "producteur": "Insee et Banque de France",
+    "licence": "Réutilisation libre des statistiques du SEBC, source à citer et valeurs non modifiées : https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+    "url": "https://data-api.ecb.europa.eu/service/data/GFS/A.N.FR.W0+W1+W2.S13+S1311+S1313+S1314.S1+S1U+S121+S12K+S12T+S12P.C.L.LE.GD.T+TS+S._Z.XDC._T.F.V.N._T?startPeriod=2009&detail=dataonly&format=csvdata",
+    "extrait_le": "2026-12-26",
+    "observations": 221,
+    "sha256": "a1ef6eac698397a61e201565121a1574a784a1565b114d0bc53909c93644b6db"
+  },
+  "ajustement": {
+    "titre": "Écart publié entre variation de la dette et déficit, annuel",
+    "source": "BCE, ECB Data Portal, jeu GFS",
+    "producteur": "Insee et Banque de France",
+    "licence": "Réutilisation libre des statistiques du SEBC, source à citer et valeurs non modifiées : https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+    "url": "https://data-api.ecb.europa.eu/service/data/GFS/A.N.FR.W0.S13.S1._Z.N.GDXB9._Z._Z._Z.XDC._Z._X.V.N._T?startPeriod=2010&detail=dataonly&format=csvdata",
+    "extrait_le": "2026-12-26",
+    "observations": 16,
+    "sha256": "3175189d4a0c240e347737a28e92c7a48a9a4c5ca6df610ec623cac716fdaba2"
+  },
+  "dette_trim": {
+    "titre": "Dette publique au sens de Maastricht, trimestriel",
+    "source": "BCE, ECB Data Portal, jeu GFS",
+    "producteur": "Insee",
+    "licence": "Réutilisation libre des statistiques du SEBC, source à citer et valeurs non modifiées : https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+    "url": "https://data-api.ecb.europa.eu/service/data/GFS/Q.N.FR.W0.S13.S1.C.L.LE.GD.T._Z.XDC._T.F.V.N._T?startPeriod=2025-Q4&detail=dataonly&format=csvdata",
+    "extrait_le": "2026-12-26",
+    "observations": 3,
+    "sha256": "b6d7333bad0b8dfbd04897b500b178bb942a327790650ac19a8d49711c151d7d"
+  },
+  "flux": {
+    "titre": "Comptes non financiers et financiers des secteurs institutionnels, trimestriel",
+    "source": "BCE, ECB Data Portal, jeu QSA",
+    "producteur": "Insee et Banque de France",
+    "licence": "Réutilisation libre des statistiques du SEBC, source à citer et valeurs non modifiées : https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+    "url": "https://data-api.ecb.europa.eu/service/data/QSA/Q.N.FR.W0+W1.S1+S11+S12+S1M+S13....B9+B6G+P3+P5+B9F+B1GQ+NP+D9+D8.._Z._Z+_T.XDC._T.S.V.N._T?startPeriod=2010-Q1&detail=dataonly&format=csvdata",
+    "extrait_le": "2026-12-26",
+    "observations": 3498,
+    "sha256": "5767ef17c6d0e5b2f57e90888d5ee9e4f46f7f1fb102c639e17007a203860b54"
+  },
+  "pib_trim": {
+    "titre": "PIB en valeur, trimestriel brut",
+    "source": "BCE, ECB Data Portal, jeu QSA",
+    "producteur": "Insee",
+    "licence": "Réutilisation libre des statistiques du SEBC, source à citer et valeurs non modifiées : https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+    "url": "https://data-api.ecb.europa.eu/service/data/QSA/Q.N.FR.W0.S1.S1._Z.B.B1GQ._Z._Z._Z.XDC._T.S.V.N._T?startPeriod=2025-Q1&detail=dataonly&format=csvdata",
+    "extrait_le": "2026-12-26",
+    "observations": 6,
+    "sha256": "19d6b5857c09fe0c7e4f1802a8cc25db843ad85426dfc01988031141a21301ab"
+  },
+  "stocks": {
+    "titre": "Actifs et passifs financiers par secteur et par instrument, fin d'année",
+    "source": "BCE, ECB Data Portal, jeu QSA",
+    "producteur": "Banque de France",
+    "licence": "Réutilisation libre des statistiques du SEBC, source à citer et valeurs non modifiées : https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+    "url": "https://data-api.ecb.europa.eu/service/data/QSA/Q.N.FR.W0+W1.S1+S11+S12+S1M+S13.S1.N.A+L.LE.F+F1+F2+F3+F4+F5+F511+F52+F6+F7+F8._Z+T._Z.XDC._T.S.V.N._T?startPeriod=2010-Q4&detail=dataonly&format=csvdata",
+    "extrait_le": "2026-12-26",
+    "observations": 2352,
+    "sha256": "9a126ee1e3c2d4e876bede39237e0df90f27e658b491aaa2429a29acfda1d869"
+  },
+  "qui_a_qui": {
+    "titre": "Titres, crédits, actions cotées et parts de fonds, par détenteur et par émetteur résidents, fin d'année",
+    "source": "BCE, ECB Data Portal, jeu QSA",
+    "producteur": "Banque de France",
+    "licence": "Réutilisation libre des statistiques du SEBC, source à citer et valeurs non modifiées : https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+    "url": "https://data-api.ecb.europa.eu/service/data/QSA/Q.N.FR.W2.S11+S12+S1M+S13.S11+S12+S1M+S13.N.A.LE.F3+F4+F511+F52._Z+T._Z.XDC._T.S.V.N._T?startPeriod=2010-Q4&detail=dataonly&format=csvdata",
+    "extrait_le": "2026-12-26",
+    "observations": 768,
+    "sha256": "facdf8b6576254445c1f937506fce80afb338dc1d5d69199b71435fe659f2ac6"
+  },
+  "taux": {
+    "titre": "Taux souverain à dix ans, mensuel",
+    "source": "BCE, ECB Data Portal, jeu IRS",
+    "producteur": "BCE",
+    "licence": "Réutilisation libre des statistiques du SEBC, source à citer et valeurs non modifiées : https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+    "url": "https://data-api.ecb.europa.eu/service/data/IRS/M.FR.L.L40.CI.0000.EUR.N.Z?startPeriod=2015-01&detail=dataonly&format=csvdata",
+    "extrait_le": "2026-12-26",
+    "observations": 143,
+    "sha256": "085d5acfd54b47a2a7b76371a54f1678f4f32372fe5e0328cfd597e3235b5e66"
+  },
+  "taux_court": {
+    "titre": "Taux au jour le jour de la zone euro (€STR), quotidien",
+    "source": "BCE, ECB Data Portal, jeu EST",
+    "producteur": "BCE",
+    "licence": "Réutilisation libre des statistiques du SEBC, source à citer et valeurs non modifiées : https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+    "url": "https://data-api.ecb.europa.eu/service/data/EST/B.EU000A2X2A25.WT?startPeriod=2025-01-01&detail=dataonly&format=csvdata",
+    "extrait_le": "2026-12-26",
+    "observations": 506,
+    "sha256": "011cdf57325a8fce7a2e314c292977f4e6530772c92ed948af8332501f06c6d7"
+  }
+}

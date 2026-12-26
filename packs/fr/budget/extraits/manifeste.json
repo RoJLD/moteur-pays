@@ -1,0 +1,58 @@
+{
+  "plf_2025_depenses": {
+    "titre": "plf25-depenses-2025-selon-destination",
+    "source": "https://data.economie.gouv.fr/explore/dataset/plf25-depenses-2025-selon-destination/",
+    "licence": "Licence Ouverte 2.0",
+    "extrait_le": "2026-12-26",
+    "observations": 2404,
+    "sha256": "7158580f19da40164df8a9f7e7fc2aea48ea8109445b4b6c5777acd056a7864c"
+  },
+  "plf_2025_recettes": {
+    "titre": "plf25-recettes-du-budget-general",
+    "source": "https://data.economie.gouv.fr/explore/dataset/plf25-recettes-du-budget-general/",
+    "licence": "Licence Ouverte 2.0",
+    "extrait_le": "2026-12-26",
+    "observations": 156,
+    "sha256": "f2730a6e07ca2fb31dad565375f9c44f7e6f9a9a2594db467cb98983ee424636"
+  },
+  "credits_2024_2026": {
+    "titre": "plf-2026-budget-vert",
+    "source": "https://data.economie.gouv.fr/explore/dataset/plf-2026-budget-vert/",
+    "licence": "Licence Ouverte 2.0",
+    "extrait_le": "2026-12-26",
+    "observations": 1816,
+    "sha256": "c8c9e095c13cd754712e4554d83405924d2e967a06ffb80daffc22a36dcac2e9"
+  },
+  "operateurs_subventions": {
+    "titre": "plf-2027-pap-operateurs-subventions-lfi-n-1-et-plf-n",
+    "source": "https://data.economie.gouv.fr/explore/dataset/plf-2027-pap-operateurs-subventions-lfi-n-1-et-plf-n/",
+    "licence": "Licence Ouverte 2.0",
+    "extrait_le": "2026-12-26",
+    "observations": 289,
+    "sha256": "016e8a3481859e2d0fd3dee5ef49c91ea3e7875ff699a9e493d7d373367eeb38"
+  },
+  "operateurs_liste": {
+    "titre": "plf-2027-liste-d-operateurs-par-programme-et-ministere",
+    "source": "https://data.economie.gouv.fr/explore/dataset/plf-2027-liste-d-operateurs-par-programme-et-ministere/",
+    "licence": "Licence Ouverte 2.0",
+    "extrait_le": "2026-12-26",
+    "observations": 426,
+    "sha256": "8f6e8a43ac032ae26476d39e7d6b8bf86fba92fc8055ffda850496b5a49e2dab"
+  },
+  "operateurs_odac": {
+    "titre": "liste-op-odac-27",
+    "source": "https://data.economie.gouv.fr/explore/dataset/liste-op-odac-27/",
+    "licence": "Licence Ouverte 2.0",
+    "extrait_le": "2026-12-26",
+    "observations": 423,
+    "sha256": "79297d1d7b6317dc13fab09515e278ddf04b2e234b290954cf430614ce3fe52a"
+  },
+  "associations_2020": {
+    "titre": "projet-de-loi-de-finances-pour-2022-plf-2022-donnees-de-lannexe-jaune-effort-fin",
+    "source": "https://data.economie.gouv.fr/explore/dataset/projet-de-loi-de-finances-pour-2022-plf-2022-donnees-de-lannexe-jaune-effort-fin/",
+    "licence": "Licence Ouverte 2.0",
+    "extrait_le": "2026-12-26",
+    "observations": 105,
+    "sha256": "5a4ec833f557512cbcddbb47f011f3791159b7d259cf43adf477fd4308a1d7ac"
+  }
+}

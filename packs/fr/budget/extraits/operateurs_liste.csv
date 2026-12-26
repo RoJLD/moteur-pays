@@ -1,0 +1,427 @@
+siren,statut,libelle_operateur,nom_categorie,programme,code_ministere,ministere
+101134013,EPA,Groupe des instituts du service public (G-ISP),G-ISP - Groupe des instituts du service public,148,7,Action et comptes publics
+130000136,EPA,INSTITUT NATIONAL DU TRAVAIL DE L'EMPLOI ET DE LA FORMATION PROFESSIONNELLE,"INTEFP - Institut national du travail, de l'emploi et de la formation professionnelle",155,36,Travail et solidarités
+130000383,EPA,INSTITUT NATIONAL SUPERIEUR DE FORMATION ET DE RECHERCHE POUR L'EDUCATION DES JEUNES HANDICAPES ET LES ENSEIGNEMENTS ADAPTES,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+130001316,EPA,ETABLISSEMENT PUBLIC DE SECURITE FERROVIAIRE,EPSF - Etablissement public de sécurité ferroviaire,203,47,Transports
+130002140,EPA,ECOLE NATIONALE SUPERIEURE D' INFORMATIQUE POUR L' INDUSTRIE ET L' ENTREPRISE,Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+130002504,EPA,AGENCE NATIONALE DE LA RECHERCHE,ANR - Agence nationale de la recherche,172,38,"Enseignement supérieur, recherche et espace"
+130002645,EPA,MUSEE NATIONAL DU SPORT,MNS - Musée national du sport,219,42,"Sports, jeunesse et vie associative"
+130002702,EPA,INSTITUT NATIONAL DE L'ORIGINE ET DE LA QUALITE,INAO - Institut national de l'origine et de la qualité,149,3,"Agriculture, agro-alimentaire et souveraineté alimentaire"
+130002728,EPA,ETABLISSEMENT PUBLIC DU PALAIS DE LA PORTE DOREE,EPPD - Etablissement public du palais de la porte Dorée,175,2,Culture
+130002850,EPSCP,INSTITUT DES SCIENCES ET INDUSTRIES DU VIVANT ET DE L'ENVIRONNEMENT AGRO PARIS TECH,Ecoles d'enseignement supérieur agricole et vétérinaire,142,3,"Agriculture, agro-alimentaire et souveraineté alimentaire"
+130002884,EPSCP,ECOLE NATIONALE DES TRAVAUX PUBLICS DE L'ETAT,ENTPE - Ecole nationale des travaux publics de l'Etat,217,23,"Transition écologique, biodiversité et négociations internationales sur le climat et la nature"
+130003221,EPSCP,UNIVERSITE DE NOUVELLE CALEDONIE,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+130003262,EPA,AGENCE NATIONALE DES TITRES SECURISES,ANTS - Agence nationale des titres sécurisés,354,9,Intérieur
+130003320,EPA,ACADEMIE DES TECHNOLOGIES,Académie des technologies,172,38,"Enseignement supérieur, recherche et espace"
+130003759,EPSCP,Nîmes Université,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+130003981,EPA,SERVICE HYDROGRAPHIQUE ET OCEANOGRAPHIQUE DE LA MARINE,SHOM - Service hydrographique et océanographique de la marine,212,70,Armées et anciens combattants
+130004278,EPSCP,INSTITUT SUPERIEUR DE L AERONAUTIQUE ET DE L ESPACE,ISAE - Institut supérieur de l'aéronautique et de l'espace,144,70,Armées et anciens combattants
+130005457,EPSCP,UNIVERSITE DE STRASBOURG,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+130005481,EPA,France Travail,France Travail,102,36,Travail et solidarités
+130006356,EPSCP,INSTITUT POLYTECHNIQUE DE BORDEAUX,Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+130006364,EPA,ETABLISSEMENT NATIONAL DES PRODUITS DE L'AGRICULTURE ET DE LA MER FRANCEAGRIMER,FranceAgriMer,149,3,"Agriculture, agro-alimentaire et souveraineté alimentaire"
+130006372,EPA,AGENCE DE SERVICES ET DE PAIEMENT,ASP - Agence de services et de paiement,149,3,"Agriculture, agro-alimentaire et souveraineté alimentaire"
+130006513,EPA,ETABLISSEMENT PUBLIC DU CHATEAU DE FONTAINEBLEAU,Etablissement public du château de Fontainebleau,175,2,Culture
+130006547,EPA,OFFICE DE DEVELOPPEMENT DE L'ECONOMIE AGRICOLE DANS LES DEPARTEMENTS D'OUTRE MER,ODEADOM - Office de développement de l'économie agricole d'Outre-mer,149,3,"Agriculture, agro-alimentaire et souveraineté alimentaire"
+130007834,EPA,AGENCE REGIONALE DE SANTE GRAND EST,ARS - Agences régionales de santé,155,36,Travail et solidarités
+130007842,EPA,AGENCE REGIONALE DE SANTE DU CENTRE-VAL DE LOIRE,ARS - Agences régionales de santé,155,36,Travail et solidarités
+130007859,EPA,AGENCE REGIONALE DE SANTE DE GUYANE,ARS - Agences régionales de santé,155,36,Travail et solidarités
+130007867,EPA,AGENCE REGIONALE DE SANTE NOUVELLE-AQUITAINE,ARS - Agences régionales de santé,155,36,Travail et solidarités
+130007883,EPA,AGENCE REGIONALE DE SANTE DE MARTINIQUE,ARS - Agences régionales de santé,155,36,Travail et solidarités
+130007909,EPA,AGENCE REGIONALE DE SANTE NORMANDIE,ARS - Agences régionales de santé,155,36,Travail et solidarités
+130007933,EPA,AGENCE REGIONALE DE SANTE BOURGOGNE-FRANCHE-COMTE,ARS - Agences régionales de santé,155,36,Travail et solidarités
+130007966,EPA,AGENCE REGIONALE DE SANTE DE BRETAGNE,ARS - Agences régionales de santé,155,36,Travail et solidarités
+130007974,EPA,AGENCE REGIONALE DE SANTE HAUTS-DE-FRANCE,ARS - Agences régionales de santé,155,36,Travail et solidarités
+130007982,EPA,AGENCE REGIONALE DE SANTE DE PROVENCE ALPES COTE D'AZUR,ARS - Agences régionales de santé,155,36,Travail et solidarités
+130007990,EPA,AGENCE REGIONALE DE SANTE DE CORSE,ARS - Agences régionales de santé,155,36,Travail et solidarités
+130008006,EPA,AGENCE REGIONALE DE SANTE PAYS DE LOIRE,ARS - Agences régionales de santé,155,36,Travail et solidarités
+130008014,EPA,AGENCE REGIONALE DE SANTE ILE DE FRANCE,ARS - Agences régionales de santé,155,36,Travail et solidarités
+130008030,EPA,"AGENCE DE SANTE DE GUADELOUPE, SAINT-MARTIN ET SAINT-BARTHELEMY",ARS - Agences régionales de santé,155,36,Travail et solidarités
+130008048,EPA,AGENCE REGIONALE DE SANTE OCCITANIE,ARS - Agences régionales de santé,155,36,Travail et solidarités
+130008071,EPA,AGENCE REGIONALE DE SANTE AUVERGNE-RHONE-ALPES,ARS - Agences régionales de santé,155,36,Travail et solidarités
+130008121,EPSCP,ECOLE NORMALE SUPERIEURE DE LYON,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+130008535,EPSCP,ECOLE NATIONALE VETERINAIRE AGROALIMENTAIRE ET DE L'ALIMENTATION NANTES ATLANTIQUE,Ecoles d'enseignement supérieur agricole et vétérinaire,142,3,"Agriculture, agro-alimentaire et souveraineté alimentaire"
+130008584,EPSCP,"INSTITUT D’ENSEIGNEMENT SUPERIEUR ET DE RECHERCHE EN ALIMENTATION, SANTE ANIMALE, SCIENCES AGRONOMIQUES ET DE L’ENVIRONNEMENT",Ecoles d'enseignement supérieur agricole et vétérinaire,142,3,"Agriculture, agro-alimentaire et souveraineté alimentaire"
+130008857,EPA,"Manufactures nationales, Mobilier-Sèvres","Manufactures nationales, Mobilier-Sèvres",131,2,Culture
+130010440,EPA,INSTITUT FRANCAIS DU CHEVAL ET DE L'EQUITATION,IFCE - Institut français du cheval et de l'équitation,149,3,"Agriculture, agro-alimentaire et souveraineté alimentaire"
+130010804,EPSCP,INSTITUT NATIONAL DU SPORT DE L EXPERTISE ET DE LA PERFORMANCE,"INSEP - Institut national du sport, de l'expertise et de la performance",219,42,"Sports, jeunesse et vie associative"
+130011844,GIP,AGENCE DU SERVICE CIVIQUE,ASC - Agence du service civique,163,42,"Sports, jeunesse et vie associative"
+130012024,EPA,"AGENCE NATIONALE DE CHARGEE DE LA SECURITE SANITAIRE DE L ALIMENTATION, DE L ENVIRONNEMENT ET DU TRAVAIL","ANSéS - Agence nationale de sécurité sanitaire, de l'alimentation, de l'environnement et du travail",206,3,"Agriculture, agro-alimentaire et souveraineté alimentaire"
+130012172,EPA,MUSEE NATIONAL PICASSO PARIS,Musée Picasso,175,2,Culture
+130012735,EPA,PARC NATIONAL DE FORETS,Parcs nationaux,113,23,"Transition écologique, biodiversité et négociations internationales sur le climat et la nature"
+130013097,EPSCP,ECOLE NATIONALE SUPERIEURE MARITIME,ENSM - Ecole nationale supérieure maritime,205,23,"Transition écologique, biodiversité et négociations internationales sur le climat et la nature"
+130014228,EPSCP,GROUPE DES ECOLES NATIONALES D'ECONOMIE ET DE STATISTIQUE,Groupe ENSAE-ENSAI - Groupe des écoles nationales d'économie et statistique,192,21,"Économie, finances et souveraineté industrielle, énergétique et numérique"
+130014442,EPA,AGENCE DE GESTION ET DE RECOUVREMENT DES AVOIRS SAISIS ET CONFISQUES,AGRASC - Agence de gestion et de recouvrement des avoirs saisis et confisqués,310,10,Justice
+130014541,EPA,AGENCE NATIONALE DE TRAITEMENT AUTOMATISE DES INFRACTIONS,ANTAI - Agence nationale de traitement automatisé des infractions,753,9,Intérieur
+130015001,EPA,ETABLISSEMENT PUBLIC DU MARAIS POITEVIN,Etablissement public du Marais poitevin,113,23,"Transition écologique, biodiversité et négociations internationales sur le climat et la nature"
+130015332,EPSCP,UNIVERSITE D'AIX MARSEILLE,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+130015506,EPSCP,UNIVERSITE DE LORRAINE,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+130015712,EPA,CONSEIL NATIONAL DES ACTIVITES PRIVEES DE SECURITE,CNAPS - Conseil national des activités privées de sécurité,216,9,Intérieur
+130016314,EPSCP,Université de Mayotte,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+130016371,EPA,ETABLISSEMENT PUBLIC CAMPUS CONDORCET,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+130016793,EPA,PARC NATIONAL LES CALANQUES,Parcs nationaux,113,23,"Transition écologique, biodiversité et négociations internationales sur le climat et la nature"
+130017791,EPA,VOIES NAVIGABLES DE FRANCE,VNF - Voies navigables de France,203,47,Transports
+130017890,EPA,MUSEE DES CIVILISATIONS DE L'EUROPE ET DE LA MEDITERRANEE,MuCEM - Musée des civilisations de l'Europe et de la Méditerranée,175,2,Culture
+130018310,EPA,CENTRE D'ETUDES ET D'EXPERTISE SUR LES RISQUES L'ENVIRONNEMENT LA MOBILITE ET L'AMENAGEMENT,"CEREMA - Centre d'études et d'expertise sur les risques, l'environnement, la mobilité et l'aménagement",159,23,"Transition écologique, biodiversité et négociations internationales sur le climat et la nature"
+130018336,EPSCP,INSTITUT NATIONAL DES SCIENCES APPLIQUEES CENTRE VAL DE LOIRE,Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+130018351,EPSCP,UNIVERSITE DE BORDEAUX,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+130018484,EPSCP,ECOLE NORMALE SUPERIEURE DE RENNES,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+130020464,EPA,AGENCE NATIONALE DE CONTROLE DU LOGEMENT SOCIAL,ANCOLS - Agence nationale de contrôle du logement social,135,39,Ville et logement
+130020597,EPSCP,UNIVERSITE DE LA GUYANE,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+130020761,EPSCP,CENTRALESUPELEC,Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+130021256,GIP,FUN-MOOC,Opérateurs de soutien à l'enseignement supérieur et à la recherche,150,38,"Enseignement supérieur, recherche et espace"
+130021322,EPSCP,Communauté d'universités et d'établissements de Toulouse,Communautés d'universités et d'établissements,150,38,"Enseignement supérieur, recherche et espace"
+130021330,EPSCP,COMMUNAUTE D'UNIVERSITES ET ETABLISSEMENTS NORMANDIE UNIVERSITE - établissement expérimental,Communautés d'universités et d'établissements,150,38,"Enseignement supérieur, recherche et espace"
+130021363,EPSCP,COMMUNAUTE D'UNIVERSITES ET ETABLISSEMENTS UNIVERSITE DE LYON,Communautés d'universités et d'établissements,150,38,"Enseignement supérieur, recherche et espace"
+130021421,EPSCP,ECOLE NATIONALE SUPERIEURE DE CHIMIE DE PARIS,Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+130021918,EPSCP,CLERMONT AUVERGNE INP,Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+130021959,EPA,AGENCE DE L'OUTRE-MER POUR LA MOBILITE,LADOM - L'agence de l'Outre-mer pour la mobilité,138,44,Outre-Mer
+130022551,EPA,FONDS NATIONAL DES AIDES A LA PIERRE,FNAP - Fonds national des aides à la pierre,135,39,Ville et logement
+130023088,EPA,ETABLISSEMENT PUBLIC DU MUSEE NATIONAL JEAN JACQUES HENNER ET DU MUSEE NATIONAL GUSTAVE MOREAU,Musée Henner-Moreau,175,2,Culture
+130023385,EPSCP,SORBONNE UNIVERSITE,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+130024417,EPA,AGENCE NATIONALE DU NUMERIQUE DE LA SECURITE CIVILE,ANSC - Agence nationale du numérique de la sécurité civile,161,9,Intérieur
+130024425,EPA,CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - NORMANDIE,Réseau des œuvres universitaires et scolaires,231,38,"Enseignement supérieur, recherche et espace"
+130024433,EPA,CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - BOURGOGNE FRANCHE-COMTE,Réseau des œuvres universitaires et scolaires,231,38,"Enseignement supérieur, recherche et espace"
+130024540,EPSCP,ECOLE DE L'AIR ET DE L'ESPACE,Ecole de l'air et de l'espace,178,70,Armées et anciens combattants
+130024565,sui generis,FRANCE COMPETENCES,France Compétences,103,36,Travail et solidarités
+130025281,GIP,AGENCE NATIONALE DU SPORT,ANS - Agence nationale du sport,219,42,"Sports, jeunesse et vie associative"
+130025620,EPSCP,INSTITUT POLYTECHNIQUE DE PARIS,IPP - Institut Polytechnique de Paris,144,70,Armées et anciens combattants
+130025661,EPSCP,UNIVERSITE COTE AZUR - établissement expérimental,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+130025737,EPSCP,UNIVERSITE DE PARIS - établissement expérimental,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+130025745,EPSCP,UNIVERSITE POLYTECHNIQUE HAUTS DE France - établissement expérimental,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+130025752,EPSCP,INSTITUT NATIONAL DES SCIENCES APPLIQUEES HAUTS-DE-FRANCE,Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+130025919,EPA,OFFICE FRANCAIS DE LA BIODIVERSITE,OFB - Office français de la biodiversité,113,23,"Transition écologique, biodiversité et négociations internationales sur le climat et la nature"
+130025927,EPA,AGENCE REGIONALE DE SANTE DE MAYOTTE,ARS - Agences régionales de santé,155,36,Travail et solidarités
+130025976,EPSCP,CY CERGY PARIS UNIVERSITE - établissement public expérimental,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+130026024,EPSCP,UNIVERSITE PARIS-SACLAY - établissement exéprimental,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+130026032,EPA,AGENCE NATIONALE DE LA COHESION DES TERRITOIRES,ANCT - Agence nationale de la cohésion des territoires,112,45,Aménagement du territoire et de la décentralisation
+130026057,EPA,AGENCE REGIONALE DE SANTE DE LA REUNION,ARS - Agences régionales de santé,155,36,Travail et solidarités
+130026081,EPSCP,UNIVERSITE GRENOBLE ALPES,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+130026123,EPSCP,UNIVERSITE GUSTAVE EIFFEL - établissement expérimental,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+130026149,EPSCP,UNIVERSITE PARIS SCIENCES ET LETTRES (PSL) - établissement expérimental,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+130026222,EPSCP,"INSTITUT NATIONAL D'ENSEIGNEMENT SUPERIEUR POUR L'AGRICULTURE, L'ALIMENTATION ET L'ENVIRONNEMENT",Ecoles d'enseignement supérieur agricole et vétérinaire,142,3,"Agriculture, agro-alimentaire et souveraineté alimentaire"
+130028061,EPSCP,UNIVERSITE CLERMONT AUVERGNE,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+130029747,EPSCP,NANTES UNIVERSITE,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+130029754,EPSCP,UNIVERSITE DE LILLE,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+130029796,EPSCP,UNIVERSITE DE MONTPELLIER,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+130029952,EPSCP,UNIVERSITE PARIS-PANTHEON-ASSAS,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+130030133,GIP,GIP Plateforme de l’inclusion,GIP Plateforme de l’inclusion,102,36,Travail et solidarités
+130030190,GIP,GIP Les entreprises s’engagent,GIP Les entreprises s’engagent,103,36,Travail et solidarités
+130030513,EPSCP,Université de Rennes,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+130030612,EPSCP,Université Toulouse Capitole,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+130030620,EPSCP,Ecole d'économie et de sciences quantitatives,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+130030851,EPA,AGENCE DES COMMUNICATIONS MOBILES OPERATIONNELLES DE SECURITE ET DE SECOURS,ACMOSS - Agence des Communications Mobiles Opérationnelles de Sécurité et de Secours,216,9,Intérieur
+150000966,EPSCP,ECOLE NAVALE,Ecole navale,178,70,Armées et anciens combattants
+180000010,sui generis,GRANDE CHANCELLERIE DE LA LEGION D'HONNEUR,Grande Chancellerie de la Légion d'Honneur,129,12,Services du Premier ministre
+180000028,EPA,CONSEIL NATIONAL DES COMMUNES COMPAGNON DE LA LIBERATION,Ordre de la Libération - Conseil National des communes « Compagnons de la libération »,169,70,Armées et anciens combattants
+180005019,EPA,CONSERVATOIRE DE L'ESPACE LITTORAL ET DES RIVAGES LACUSTRES,CELRL - Conservatoire de l'espace littoral et des rivages lacustres,113,23,"Transition écologique, biodiversité et négociations internationales sur le climat et la nature"
+180006025,EPST,INSTITUT DE RECHERCHE POUR LE DEVELOPPEMENT,IRD - Institut de recherche pour le développement,172,38,"Enseignement supérieur, recherche et espace"
+180006033,EPA,OFFICE FRANCAIS DE PROTECTION DES REFUGIES ET APATRIDES,OFPRA - Office français de protection des réfugiés et apatrides,303,9,Intérieur
+180006082,EPA,AGENCE POUR L'ENSEIGNEMENT FRANCAIS A L'ETRANGER,AEFE - Agence pour l'enseignement français à l'étranger,185,1,Europe et affaires étrangères
+180007015,EPA,OFFICE NATIONAL DES ANCIENS COMBATTANTS ET VICTIMES DE GUERRE,ONaCVG - Office nationale des combattants et victimes de guerre,169,70,Armées et anciens combattants
+180007023,EPA,INSTITUTION NATIONALE DES INVALIDES,INI - Institution nationale des Invalides,169,70,Armées et anciens combattants
+180034027,EPA,OFFICE FRANCAIS DE L'IMMIGRATION ET DE L'INTEGRATION,OFII - Office français de l'immigration et de l'intégration,104,9,Intérieur
+180036048,EPST,INSTITUT NATIONAL DE LA SANTE ET DE LA RECHERCHE MEDICALE,INSERM - Institut national de la santé et de la recherche médicale,172,38,"Enseignement supérieur, recherche et espace"
+180036105,GIP,OBSERVATOIRE FRANCAIS DES DROGUES ET DES TOXICOMANIES,OFDT - Observatoire Français des Drogues et des Tendances addictives,129,12,Services du Premier ministre
+180037012,EPA,AGENCE NATIONALE POUR L AMELIORATION DES CONDITIONS DE TRAVAIL,ANACT - Agence nationale pour l'amélioration des conditions de travail,111,36,Travail et solidarités
+180037020,EPST,INSTITUT NATIONAL D'ETUDES DEMOGRAPHIQUES,INED - Institut national d'études démographiques,172,38,"Enseignement supérieur, recherche et espace"
+180043010,EPA,RESEAU CANOPE,Réseau Canopé,214,6,Éducation nationale
+180043028,EPA,OFFICE NATIONAL D'INFORMATION SUR LES ENSEIGNEMENTS ET LES PROFESSIONS,ONISEP - Office national d'information sur les enseignements et les professions,214,6,Éducation nationale
+180043036,EPA,CENTRE D'ETUDES ET DE RECHERCHES SUR LES QUALIFICATIONS,CEREQ - Centre d'Etudes et de Recherches sur les Qualifications,214,6,Éducation nationale
+180043069,EPA,FRANCE EDUCATION INTERNATIONAL,FEI – France éducation international,214,6,Éducation nationale
+180043093,EPA,BIBLIOTHEQUE PUBLIQUE D'INFORMATION,BPI - Bibliothèque publique d'information,334,2,Culture
+180043127,GIP,AGENCE DE MUTUALISATION DES UNIVERSITES ET DES ETABLISSEMENTS (AMUE),Opérateurs de soutien à l'enseignement supérieur et à la recherche,150,38,"Enseignement supérieur, recherche et espace"
+180044018,EPA,CENTRE NATIONAL DES OEUVRES UNIVERSITAIRES ET SCOLAIRES - CNOUS,Réseau des œuvres universitaires et scolaires,231,38,"Enseignement supérieur, recherche et espace"
+180044034,EPA,ACADEMIE DES SCIENCES D'OUTRE MER,Opérateurs de soutien à l'enseignement supérieur et à la recherche,150,38,"Enseignement supérieur, recherche et espace"
+180044067,EPA,BIBLIOTHEQUE NATIONALE ET UNIVERSITAIRE DE STRASBOURG,Opérateurs de soutien à l'enseignement supérieur et à la recherche,150,38,"Enseignement supérieur, recherche et espace"
+180044083,EPSCP,ECOLE FRANCAISE D'ATHENES,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+180044091,EPSCP,ECOLE FRANCAISE DE ROME,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+180044117,EPSCP,ECOLE FRANCAISE D'EXTREME ORIENT,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+180044125,EPSCP,CASA DE VELASQUEZ A MADRID,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+180044174,EPSCP,MUSEUM NATIONAL D HISTOIRE NATURELLE,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+180044224,EPA,AGENCE BIBLIOGRAPHIQUE DE L'ENSEIGNEMENT SUPERIEUR,Opérateurs de soutien à l'enseignement supérieur et à la recherche,150,38,"Enseignement supérieur, recherche et espace"
+180044232,EPA,CENTRE TECHNIQUE DU LIVRE DE L'ENSEIGNEMENT SUPERIEUR (CTLES),Opérateurs de soutien à l'enseignement supérieur et à la recherche,150,38,"Enseignement supérieur, recherche et espace"
+180046013,EPA,CENTRE DES MONUMENTS NATIONAUX,CMN - Centre des monuments nationaux,175,2,Culture
+180046021,EPA,CENTRE NATIONAL D'ART ET DE CULTURE GEORGES POMPIDOU,CNAC-GP - Centre national d'art et de culture - Georges Pompidou,175,2,Culture
+180046039,EPA,CENTRE NATIONAL DU CINEMA ET DE L'IMAGE ANIMEE,CNC - Centre national du cinéma et de l'image animée,334,2,Culture
+180046047,EPA,CENTRE NATIONAL DU LIVRE,CNL - Centre national du livre,334,2,Culture
+180046054,EPA,CENTRE NATIONAL DES ARTS PLASTIQUES,CNAP - Centre national des arts plastiques,131,2,Culture
+180046187,EPA,ACADEMIE DE FRANCE A ROME,AFR - Académie de France à Rome,131,2,Culture
+180046195,EPSCP,INSTITUT FRANCAIS D'ARCHEOLOGIE ORIENTALE,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+180046237,EPA,ETABLISSEMENT PUBLIC DU MUSEE DU LOUVRE,Musée du Louvre,175,2,Culture
+180046252,EPA,BIBLIOTHEQUE NATIONALE DE FRANCE,BnF - Bibliothèque nationale de France,334,2,Culture
+180046260,EPA,ETABLISSEMENT PUBLIC DU MUSEE ET DU DOMAINE NATIONAL DE VERSAILLES,EPV - Etablissement public du musée et du domaine national de Versailles,175,2,Culture
+180053027,EPA,AGENCE NATIONALE DES FREQUENCES,ANFr - Agence nationale des fréquences,134,21,"Économie, finances et souveraineté industrielle, énergétique et numérique"
+180060030,EPA,METEO-FRANCE,Météo-France,159,23,"Transition écologique, biodiversité et négociations internationales sur le climat et la nature"
+180065021,EPA,ETABLISSEMENT NATIONAL DES INVALIDES DE LA MARINE,ENIM - Etablissement national des invalides de la marine,197,23,"Transition écologique, biodiversité et négociations internationales sur le climat et la nature"
+180067019,EPA,INSTITUT NATIONAL DE L'INFORMATION GEOGRAPHIQUE ET FORESTIERE,IGN - Institut national de l'information géographique et forestière,159,23,"Transition écologique, biodiversité et négociations internationales sur le climat et la nature"
+180067027,EPA,AGENCE NATIONALE DE L'HABITAT,ANAH - Agence nationale de l'habitat,135,39,Ville et logement
+180070039,EPST,INSTITUT NATIONAL DE RECHERCHE POUR L'AGRICULTURE L'ALIMENTATION ET L'ENVIRONNEMENT,"INRAE - Institut national pour la recherche en agriculture, alimentation et environnement",172,38,"Enseignement supérieur, recherche et espace"
+180080012,EPA,INSTITUT NATIONAL DE LA PROPRIETE INDUSTRIELLE,INPI - Institut national de la propriété industrielle,134,21,"Économie, finances et souveraineté industrielle, énergétique et numérique"
+180089013,EPST,CENTRE NATIONAL DE LA RECHERCHE SCIENTIFIQUE,CNRS - Centre national de la recherche scientifique,172,38,"Enseignement supérieur, recherche et espace"
+180089047,EPST,INSTITUT NATIONAL DE RECHERCHE EN INFORMATIQUE ET EN AUTOMATIQUE,INRIA - Institut national de recherche en informatique et en automatique,172,38,"Enseignement supérieur, recherche et espace"
+180089369,GIP,INSTITUT POLAIRE FRANCAIS PAUL-EMILE VICTOR,IPEV - Institut polaire français Paul-Emile Victor,172,38,"Enseignement supérieur, recherche et espace"
+180089476,GIP,RESEAU NATIONAL DE TELECOMMUNICATION POUR LA TECHNOLOGIE D'ENSEIGNEMENT ET LA RECHERCHE,Opérateurs de soutien à l'enseignement supérieur et à la recherche,150,38,"Enseignement supérieur, recherche et espace"
+180089500,GIP,MISSION DE RECHERCHE DROIT ET JUSTICE,IRB – Institut Robert Badinter,310,10,Justice
+180090011,EPA,MUSEE DE L'ARMEE,Musée de l'armée,212,70,Armées et anciens combattants
+180090029,EPA,MUSEE NATIONAL DE LA MARINE,Musée national de la marine,212,70,Armées et anciens combattants
+180090052,EPA,MUSEE DE L'AIR ET DE L'ESPACE,Musée de l'air et de l'espace,212,70,Armées et anciens combattants
+180092025,EPSCP,INSTITUT MINES TELECOM,Groupe Mines Télécom,192,21,"Économie, finances et souveraineté industrielle, énergétique et numérique"
+180092033,EPA,INSTITUT DE FORMATION DU PERSONNEL DU MINISTERE DE L'AGRICULTURE,INFOMA - Institut national de formation des personnels du ministère de l'agriculture,215,3,"Agriculture, agro-alimentaire et souveraineté alimentaire"
+180092058,EPA,Etablissement public d'aménagement universitaire de la région Ile-de-France - EPAURIF,Opérateurs de soutien à l'enseignement supérieur et à la recherche,150,38,"Enseignement supérieur, recherche et espace"
+180092082,EPA,OPERATEUR DU PATRIMOINE ET DES PROJETS IMMOBILIERS DE LA CULTURE,OPPIC - Opérateur du patrimoine et des projets immobiliers de la Culture,224,2,Culture
+180092140,EPA,ETABLISSEMENT PUBLIC DU MUSEE DU QUAI BRANLY,EPMQB - Etablissement public du musée du quai Branly,175,2,Culture
+180092199,EPA,ECOLE NATIONALE D'ADMINISTRATION PENITENTIAIRE,ENAP - Ecole nationale de l'administration pénitentiaire,107,10,Justice
+180092207,EPA,ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE PARIS VAL DE SEINE,Ecoles d'architecture - Ecoles nationales supérieures d'architecture,361,2,Culture
+180092215,EPA,ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE PARIS MALAQUAIS,Ecoles d'architecture - Ecoles nationales supérieures d'architecture,361,2,Culture
+180092231,EPA,ETABLISSEMENT DE  COMMUNICATION ET DE PRODUCTION AUDIOVISUELLE DE LA DEFENSE,ECPAD - Etablissement de communication et de production audiovisuelle de la défense,212,70,Armées et anciens combattants
+180092256,EPA,AGENCE PUBLIQUE POUR L IMMOBILIER DE LA JUSTICE,APIJ - Agence publique pour l'immobilier de la Justice,310,10,Justice
+180092264,EPA,INSTITUT NATIONAL DE RECHERCHES ARCHEOLOGIQUES PREVENTIVES,INRAP - Institut national de recherches archéologiques préventives,175,2,Culture
+180092272,EPA,CAISSE DE GARANTIE DU LOGEMENT LOCATIF SOCIAL,CGLLS - Caisse de garantie du logement locatif social,135,39,Ville et logement
+180092355,EPA,CENTRE NATIONAL DE LE PROPRIETE FORESTIERE,CNPF - Centre national de la propriété forestière,386,23,"Transition écologique, biodiversité et négociations internationales sur le climat et la nature"
+180092371,EPA,ECOLE NATIONALE SUPERIEURE D'ART DE NANCY,Ecoles d'art en Région,361,2,Culture
+180092389,EPA,ECOLE NATIONALE SUPERIEURE D'ART DE BOURGES,Ecoles d'art en Région,361,2,Culture
+180092397,EPA,ECOLE NATIONALE SUPERIEURE D'ART DE LIMOGES-AUBUSSON,Ecoles d'art en Région,361,2,Culture
+180092405,EPA,ECOLE NATIONALE SUPERIEURE D'ART DE CERGY,Ecoles d'art en Région,361,2,Culture
+180092413,EPA,ECOLE NATIONALE SUPERIEURE D'ART DE DIJON,Ecoles d'art en Région,361,2,Culture
+180092447,EPA,ETABLISSEMENT PUBLIC DU MUSEE D'ORSAY ET DU MUSEE DE L'ORANGERIE,Musée d'Orsay et musée de l'Orangerie,175,2,Culture
+180092454,EPA,ETABLISSEMENT PUBLIC DU MUSEE DES ARTS ASIATIQUES GUIMET,Musée Guimet,175,2,Culture
+180092538,EPA,AGENCE NATIONALE POUR LA GARANTIE DES DROITS DES MINEURS,ANGDM - Agence nationale pour la garantie des droits des mineurs,174,21,"Économie, finances et souveraineté industrielle, énergétique et numérique"
+180092553,EPA,AGENCE DE FINANCEMENT DES INFRASTRUCTURES DE TRANSPORT DE FRANCE,AFITF - Agence de financement des infrastructures de transport de France,203,47,Transports
+180092595,EPA,ETABLISSEMENT POUR L'INSERTION DANS L'EMPLOI,EPIDE - Etablissement pour l'insertion dans l'emploi,102,36,Travail et solidarités
+180503013,EPA,PARC NATIONAL DES ECRINS,Parcs nationaux,113,23,"Transition écologique, biodiversité et négociations internationales sur le climat et la nature"
+180600041,EPA,CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - NICE,Réseau des œuvres universitaires et scolaires,231,38,"Enseignement supérieur, recherche et espace"
+180600058,EPA,PARC NATIONAL DU MERCANTOUR,Parcs nationaux,113,23,"Transition écologique, biodiversité et négociations internationales sur le climat et la nature"
+181300088,EPA,CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - AIX - MARSEILLE,Réseau des œuvres universitaires et scolaires,231,38,"Enseignement supérieur, recherche et espace"
+182020107,EPA,CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - CORTE,Réseau des œuvres universitaires et scolaires,231,38,"Enseignement supérieur, recherche et espace"
+183100064,EPA,AGENCE DE L'EAU ADOUR GARONNE,Agences de l'eau,113,23,"Transition écologique, biodiversité et négociations internationales sur le climat et la nature"
+183100072,EPA,CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - TOULOUSE,Réseau des œuvres universitaires et scolaires,231,38,"Enseignement supérieur, recherche et espace"
+183300086,EPA,CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - BORDEAUX,Réseau des œuvres universitaires et scolaires,231,38,"Enseignement supérieur, recherche et espace"
+183400084,EPA,CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - MONTPELLIER,Réseau des œuvres universitaires et scolaires,231,38,"Enseignement supérieur, recherche et espace"
+183500032,EPA,CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - RENNES,Réseau des œuvres universitaires et scolaires,231,38,"Enseignement supérieur, recherche et espace"
+183801562,EPA,CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - GRENOBLE,Réseau des œuvres universitaires et scolaires,231,38,"Enseignement supérieur, recherche et espace"
+184401321,EPA,CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - NANTES,Réseau des œuvres universitaires et scolaires,231,38,"Enseignement supérieur, recherche et espace"
+184500213,EPA,CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - ORLEANS - TOURS,Réseau des œuvres universitaires et scolaires,231,38,"Enseignement supérieur, recherche et espace"
+184503019,EPA,AGENCE DE L'EAU LOIRE-BRETAGNE,Agences de l'eau,113,23,"Transition écologique, biodiversité et négociations internationales sur le climat et la nature"
+184800050,EPA,PARC NATIONAL DES CEVENNES,Parcs nationaux,113,23,"Transition écologique, biodiversité et négociations internationales sur le climat et la nature"
+185102001,EPA,CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - REIMS,Réseau des œuvres universitaires et scolaires,231,38,"Enseignement supérieur, recherche et espace"
+185422102,EPA,CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - NANCY - METZ,Réseau des œuvres universitaires et scolaires,231,38,"Enseignement supérieur, recherche et espace"
+185703014,EPA,AGENCE DE L'EAU RHIN MEUSE,Agences de l'eau,113,23,"Transition écologique, biodiversité et négociations internationales sur le climat et la nature"
+185722949,GIP,GEODERIS,GEODERIS,181,23,"Transition écologique, biodiversité et négociations internationales sur le climat et la nature"
+185911500,EPA,CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - LILLE,Réseau des œuvres universitaires et scolaires,231,38,"Enseignement supérieur, recherche et espace"
+185911781,EPA,AGENCE DE L EAU ARTOIS PICARDIE,Agences de l'eau,113,23,"Transition écologique, biodiversité et négociations internationales sur le climat et la nature"
+186306973,EPA,CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - CLERMONT FERRAND,Réseau des œuvres universitaires et scolaires,231,38,"Enseignement supérieur, recherche et espace"
+186500047,EPA,PARC NATIONAL DES PYRENEES,Parcs nationaux,113,23,"Transition écologique, biodiversité et négociations internationales sur le climat et la nature"
+186706446,EPA,CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - STRASBOURG,Réseau des œuvres universitaires et scolaires,231,38,"Enseignement supérieur, recherche et espace"
+186901559,EPA,AGENCE DE L'EAU RHONE MEDITERRANEE ET CORSE,Agences de l'eau,113,23,"Transition écologique, biodiversité et négociations internationales sur le climat et la nature"
+186901567,EPA,CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - LYON,Réseau des œuvres universitaires et scolaires,231,38,"Enseignement supérieur, recherche et espace"
+187300033,EPA,PARC NATIONAL LA VANOISE,Parcs nationaux,113,23,"Transition écologique, biodiversité et négociations internationales sur le climat et la nature"
+187500061,EPA,CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - PARIS,Réseau des œuvres universitaires et scolaires,231,38,"Enseignement supérieur, recherche et espace"
+187500079,EPA,CHANCELLERIE DES UNIVERSITES DE PARIS,Opérateurs de soutien à l'enseignement supérieur et à la recherche,150,38,"Enseignement supérieur, recherche et espace"
+187500095,EPA,AGENCE DE L'EAU SEINE-NORMANDIE,Agences de l'eau,113,23,"Transition écologique, biodiversité et négociations internationales sur le climat et la nature"
+187512512,GIP,AGENCE ERASMUS+FRANCE/EDUCATION FORMATION,Opérateurs de soutien à l'enseignement supérieur et à la recherche,150,38,"Enseignement supérieur, recherche et espace"
+187512553,GIP,AGENCE FRANCAISE POUR LE DEVELOPPEMENT ET LA PROMOTION DE L'AGRICULTURE BIOLOGIQUE,GIP - BIO - Agence française pour le développement et la promotion de l'agriculture biologique,149,3,"Agriculture, agro-alimentaire et souveraineté alimentaire"
+187512702,GIP,BIBLIOTHEQUE UNIVERSITAIRE DES LANGUES ET CIVILISATIONS,Opérateurs de soutien à l'enseignement supérieur et à la recherche,150,38,"Enseignement supérieur, recherche et espace"
+187512777,GIP,INSTITUT NATIONAL DU CANCER,INCa - Institut National du Cancer,204,35,"Santé, familles, autonomie et personnes handicapées"
+187800081,EPA,CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - VERSAILLES,Réseau des œuvres universitaires et scolaires,231,38,"Enseignement supérieur, recherche et espace"
+188002000,EPA,CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - AMIENS,Réseau des œuvres universitaires et scolaires,231,38,"Enseignement supérieur, recherche et espace"
+188300057,EPA,PARC NATIONAL DE PORT CROS,Parcs nationaux,113,23,"Transition écologique, biodiversité et négociations internationales sur le climat et la nature"
+188600050,EPA,CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - POITIERS,Réseau des œuvres universitaires et scolaires,231,38,"Enseignement supérieur, recherche et espace"
+188719009,EPA,CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - LIMOGES,Réseau des œuvres universitaires et scolaires,231,38,"Enseignement supérieur, recherche et espace"
+189100142,GIP,GENOPOLE,Génopole,172,38,"Enseignement supérieur, recherche et espace"
+189400047,EPA,CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - CRETEIL,Réseau des œuvres universitaires et scolaires,231,38,"Enseignement supérieur, recherche et espace"
+189710023,EPA,CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - ANTILLES GUYANE,Réseau des œuvres universitaires et scolaires,231,38,"Enseignement supérieur, recherche et espace"
+189710080,EPA,PARC NATIONAL DE LA GUADELOUPE,Parcs nationaux,113,23,"Transition écologique, biodiversité et négociations internationales sur le climat et la nature"
+189740012,EPA,CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - REUNION,Réseau des œuvres universitaires et scolaires,231,38,"Enseignement supérieur, recherche et espace"
+190608364,EPA,EPA VILLA ARSON,Ecoles d'art en Région,361,2,Culture
+190615633,EPSCP,OBSERVATOIRE DE LA COTE D'AZUR,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+191010602,EPSCP,UNIVERSITE DE TECHNOLOGIE DE TROYES,Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+191302363,EPA,ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE MARSEILLE,Ecoles d'architecture - Ecoles nationales supérieures d'architecture,361,2,Culture
+191333400,EPSCP,ECOLE CENTRALE DE MARSEILLE,Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+191333426,EPA,ECOLE NATIONALE SUPERIEURE DE LA PHOTOGRAPHIE,Ecoles d'art en Région,361,2,Culture
+191333467,EPA,INSTITUT D'ETUDES POLITIQUES - AIX EN PROVENCE,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+191414085,EPSCP,UNIVERSITE DE CAEN,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+191417203,EPSCP,ECOLE NATIONALE SUPERIEURE INGENIEURS DE CAEN,Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+191700327,EPSCP,UNIVERSITE DE LA ROCHELLE,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+192026649,EPSCP,UNIVERSITE DE CORSE P PAOLI,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+192112373,EPSCP,Université Bourgogne Europe,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+192500825,EPSCP,ECOLE NATIONALE SUPERIEURE DE MECANIQUE ET DES MICROTECHNIQUES,Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+192512150,EPSCP,Université Marie et Louis Pasteur,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+192901197,EPSCP,Institut National Polytechnique de Bretagne,Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+192903466,EPSCP,Université Brest,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+193101433,EPA,ECOLE NATIONALE SUPERIEURE DE FORMATION DE L'ENSEIGNEMENT AGRICOLE,Ecoles d'enseignement supérieur agricole et vétérinaire,142,3,"Agriculture, agro-alimentaire et souveraineté alimentaire"
+193101508,EPA,ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE TOULOUSE,Ecoles d'architecture - Ecoles nationales supérieures d'architecture,361,2,Culture
+193101524,EPSCP,INSTITUT NATIONAL DES SCIENCES APPLIQUEES TOULOUSE,Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+193101532,EPA,ECOLE NATIONALE VETERINAIRE DE TOULOUSE,Ecoles d'enseignement supérieur agricole et vétérinaire,142,3,"Agriculture, agro-alimentaire et souveraineté alimentaire"
+193112562,EPSCP,ECOLE NATIONALE DE L'AVIATION CIVILE,ENAC - Ecole nationale de l'aviation civile,613,47,Transports
+193113818,EPSCP,INSTITUT NATIONAL POLYTECHNIQUE DE TOULOUSE,Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+193113834,EPSCP,UNIVERSITE TOULOUSE II,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+193113842,EPSCP,Université de Toulouse,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+193113867,EPA,INSTITUT D'ETUDES POLITIQUES - TOULOUSE,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+193301926,EPA,INSTITUT D'ETUDES POLITIQUES - BORDEAUX,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+193301991,EPA,ECOLE NATIONALE SUPERIEURE D ARCHITECTURE ET DE PAYSAGE DE BORDEAUX,Ecoles d'architecture - Ecoles nationales supérieures d'architecture,361,2,Culture
+193302031,EPA,ECOLE NATIONALE SUPERIEURE DES SCIENCES AGRONOMIQUES DE BORDEAUX AQUITAINE BORDEAUX SCIENCES AGRO,Ecoles d'enseignement supérieur agricole et vétérinaire,142,3,"Agriculture, agro-alimentaire et souveraineté alimentaire"
+193317666,EPSCP,UNIVERSITE BORDEAUX MONTAIGNE BORDEAUX III,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+193322393,EPA,ECOLE NATIONALE DE LA MAGISTRATURE,ENM - Ecole nationale de la magistrature,166,10,Justice
+193401122,EPSCP,ECOLE NATIONALE SUPERIEURE DE CHIMIE DE MONTPELLIER,Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+193401320,EPA,ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE MONTPELLIER,Ecoles d'architecture - Ecoles nationales supérieures d'architecture,361,2,Culture
+193410891,EPSCP,Université de Montpellier Paul-Valéry,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+193415940,EPA,CENTRE INFORMATIQUE NATIONAL DE L'ENSEIGNEMENT SUPERIEUR,Opérateurs de soutien à l'enseignement supérieur et à la recherche,150,38,"Enseignement supérieur, recherche et espace"
+193500774,EPSCP,ECOLE NATIONALE SUPERIEURE DE CHIMIE DE RENNES,Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+193500899,EPA,ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE BRETAGNE,Ecoles d'architecture - Ecoles nationales supérieures d'architecture,361,2,Culture
+193500972,EPSCP,INSTITUT NATIONAL DES SCIENCES APPLIQUEES RENNES,Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+193509379,EPSCP,UNIVERSITE RENNES II HAUTE BRETAGNE,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+193523172,EPA,INSTITUT D'ETUDES POLITIQUES - RENNES,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+193708005,EPSCP,UNIVERSITE DE TOURS FRANCOIS RABELAIS,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+193801347,EPA,INSTITUT D'ETUDES POLITIQUES - GRENOBLE,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+193801412,EPA,ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE GRENOBLE,Ecoles d'architecture - Ecoles nationales supérieures d'architecture,361,2,Culture
+193819125,EPSCP,INSTITUT POLYTECHNIQUE DE GRENOBLE,Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+194210951,EPSCP,Université Jean Monnet,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+194216149,EPA,ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE ST-ETIENNE,Ecoles d'architecture - Ecoles nationales supérieures d'architecture,361,2,Culture
+194401006,EPSCP,ECOLE CENTRALE DE NANTES,Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+194401048,EPA,ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE NANTES,Ecoles d'architecture - Ecoles nationales supérieures d'architecture,361,2,Culture
+194508552,EPSCP,UNIVERSITE D'ORLEANS,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+194909701,EPSCP,UNIVERSITE D'ANGERS,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+195112966,EPSCP,UNIVERSITE DE REIMS CHAMPAGNE-ARDENNE,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+195401351,EPA,ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE NANCY,Ecoles d'architecture - Ecoles nationales supérieures d'architecture,361,2,Culture
+195600853,EPA,ECOLE NATIONALE DE VOILE ET DES SPORTS NAUTIQUES,Ecoles nationales des sports,219,42,"Sports, jeunesse et vie associative"
+195617188,EPSCP,UNIVERSITE DE BRETAGNE SUD,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+195903372,EPA,ECOLE NATIONALE SUPERIEURE D ARCHITECTURE ET DE PAYSAGE DE LILLE,Ecoles d'architecture - Ecoles nationales supérieures d'architecture,361,2,Culture
+195903380,EPSCP,ECOLE NATIONALE SUPERIEURE DES ARTS ET INDUSTRIES TEXTILES,Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+195903497,EPSCP,CENTRALE LILLE INSTITUT,Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+195944038,EPSCP,UNIVERSITE DU LITTORAL,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+195958764,EPA,INSTITUT D ETUDES POLITIQUES - LILLE,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+196012231,EPSCP,UNIVERSITE DE TECHNOLOGIE DE COMPIEGNE,Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+196244016,EPSCP,UNIVERSITE D ARTOIS,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+196312870,EPA,ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE CLERMONT-FERRAND,Ecoles d'architecture - Ecoles nationales supérieures d'architecture,361,2,Culture
+196402515,EPSCP,UNIVERSITE DE PAU ET DU PAYS DE L'ADOUR,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+196500482,EPSCP,Université de technologie de Tarbes,Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+196604375,EPSCP,UNIVERSITE DE PERPIGNAN,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+196701866,EPA,ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE STRASBOURG,Ecoles d'architecture - Ecoles nationales supérieures d'architecture,361,2,Culture
+196701890,EPA,ECOLE NATIONALE DU GENIE DE L'EAU ET DE L'ENVIRONNEMENT DE STRASBOURG,Ecoles d'enseignement supérieur agricole et vétérinaire,142,3,"Agriculture, agro-alimentaire et souveraineté alimentaire"
+196727671,EPSCP,INSTITUT NATIONAL DES SCIENCES APPLIQUEES STRASBOURG,Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+196811665,EPSCP,UNIVERSITE DE MULHOUSE,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+196901730,EPA,INSTITUT D'ETUDES POLITIQUES DE LYON,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+196901847,EPA,ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE LYON,Ecoles d'architecture - Ecoles nationales supérieures d'architecture,361,2,Culture
+196901870,EPSCP,ECOLE CENTRALE DE LYON,Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+196901896,EPA,ECOLE NATIONALE SUPERIEURE DE LA POLICE,ENSPolice - Ecole nationale supérieure de la police,176,9,Intérieur
+196901920,EPSCP,INSTITUT NATIONAL DES SCIENCES APPLIQUEES LYON,Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+196917744,EPSCP,UNIVERSITE CLAUDE BERNARD LYON 1,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+196917751,EPSCP,UNIVERSITE LYON II LUMIERE,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+196924377,EPSCP,UNIVERSITE LYON 3 JEAN MOULIN,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+196924591,EPSCP,ECOLE NATIONALE SUPERIEURE DES SCIENCES DE L'INFORMATION ET DES BIBLIOTHEQUES,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+196931331,EPA,CONSERVATOIRE NATIONAL SUPERIEUR DE MUSIQUE ET DE DANSE DE LYON,CNSMD Lyon - Conservatoire national supérieur de musique et de danse de Lyon,361,2,Culture
+197209166,EPSCP,UNIVERSITE LE MANS,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+197308588,EPSCP,UNIVERSITE DE CHAMBERY,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+197400682,EPA,ECOLE NATIONALE DES SPORTS DE MONTAGNE,Ecoles nationales des sports,219,42,"Sports, jeunesse et vie associative"
+197500028,EPA,INSTITUT D'ADMINISTRATION DES ENTREPRISES DE PARIS,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+197500036,EPSCP,ECOLE NATIONALE SUPERIEURE DE TECHNIQUES AVANCEES,ENSTA - Ecole nationale supérieure de techniques avancées,144,70,Armées et anciens combattants
+197506611,EPA,ECOLE NATIONALE SUPERIEURE LOUIS LUMIERE,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+197507734,EPA,ECOLE NATIONALE SUPERIEURE DES ARTS ET TECHNIQUES DU THEATRE,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+197512346,EPA,INSTITUT NATIONAL DU PATRIMOINE,INP - Institut national du patrimoine,361,2,Culture
+197517170,EPSCP,UNIVERSITE PARIS 1 PANTHEON-SORBONNE,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+197517196,EPSCP,UNIVERSITE PARIS III SORBONNE NOUVELLE,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+197518756,EPA,ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE PARIS LA VILLETTE,Ecoles d'architecture - Ecoles nationales supérieures d'architecture,361,2,Culture
+197518772,EPA,ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE PARIS BELLEVILLE,Ecoles d'architecture - Ecoles nationales supérieures d'architecture,361,2,Culture
+197529050,EPA,CENTRE NATIONAL D'ENSEIGNEMENT A DISTANCE,CNED - Centre national d'enseignement à distance,214,6,Éducation nationale
+197534282,EPSCP,INSTITUT DE PHYSIQUE DU GLOBE DE PARIS,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+197534316,EPSCP,INSTITUT D'ETUDES POLITIQUES DE PARIS-SCIENCES PO,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+197534597,EPSCP,ECOLE NORMALE SUPERIEURE,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+197534639,EPA,Institut national du service public,INSP - Institut national du service public,129,12,Services du Premier ministre
+197534696,EPA,CONSERVATOIRE NATIONAL SUPERIEUR D'ART DRAMATIQUE,CNSAD - Conservatoire national supérieur d'art dramatique,361,2,Culture
+197534704,EPA,ECOLE NATIONALE SUPERIEURE DES ARTS DECORATIFS,ENSAD - Ecole nationale supérieure des arts décoratifs,361,2,Culture
+197534712,EPSCP,CONSERVATOIRE NATIONAL DES ARTS ET METIERS,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+197534720,EPSCP,ECOLE NATIONALE SUPERIEURE DES ARTS ET METIERS (ENSAM),Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+197534787,EPSCP,ECOLE NATIONALE DES CHARTES,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+197534803,EPSCP,COLLEGE DE FRANCE,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+197534860,EPSCP,ECOLE PRATIQUE DES HAUTES ETUDES,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+197534886,EPSCP,INSTITUT NATIONAL DES LANGUES ET CIVILISATIONS ORIENTALES,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+197534936,EPSCP,MINES PARIS TECH,Groupe Mines Télécom,192,21,"Économie, finances et souveraineté industrielle, énergétique et numérique"
+197534951,EPA,CONSERVATOIRE NATIONAL SUPERIEUR DE MUSIQUE ET DE DANSE DE PARIS,CNSMD Paris - Conservatoire national supérieur de musique et de danse de Paris,361,2,Culture
+197534969,EPSCP,OBSERVATOIRE DE PARIS,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+197535016,EPSCP,ECOLE NATIONALE DES PONTS ET CHAUSSEES,ENPC - Ecole nationale des Ponts et Chaussées,217,23,"Transition écologique, biodiversité et négociations internationales sur le climat et la nature"
+197536675,EPA,ECOLE NATIONALE SUPERIEURE BEAUX-ARTS,ENSBA - Ecole nationale supérieure des beaux-arts,361,2,Culture
+197537426,EPSCP,ECOLE DES HAUTES ETUDES EN SCIENCES SOCIALES,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+197546864,EPA,INSTITUT DES HAUTES ETUDES POUR LA DEFENSE NATIONALE,IHEDN - Institut des hautes études de Défense nationale,129,12,Services du Premier ministre
+197546872,EPA,ECOLE DU LOUVRE,Ecole du Louvre,361,2,Culture
+197546880,EPSCP,INSTITUT NATIONAL D' HISTOIRE DE L'ART,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+197546922,EPSCP,UNIVERSITE PARIS DAUPHINE,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+197601644,EPA,ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE NORMANDIE,Ecoles d'architecture - Ecoles nationales supérieures d'architecture,361,2,Culture
+197601651,EPSCP,INSTITUT NATIONAL DES SCIENCES APPLIQUEES ROUEN,Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+197619042,EPSCP,UNIVERSITE DE ROUEN-NORMANDIE,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+197627623,EPSCP,UNIVERSITE DU HAVRE,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+197804123,EPA,ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE VERSAILLES,Ecoles d'architecture - Ecoles nationales supérieures d'architecture,361,2,Culture
+197819444,EPSCP,UNIVERSITE VERSAILLES ST QUENTIN YVELINE,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+197820194,EPA,ECOLE NATIONALE SUPERIEURE DU PAYSAGE,Ecoles d'enseignement supérieur agricole et vétérinaire,142,3,"Agriculture, agro-alimentaire et souveraineté alimentaire"
+198013443,EPSCP,UNIVERSITE AMIENS PICARDIE JULES VERNE,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+198112013,EPSCP,INSTITUT NATIONAL UNIVERSITAIRE JEAN-FRANCOIS CHAMPOLLION,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+198307662,EPSCP,UNIVERSITE DE TOULON,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+198406852,EPSCP,UNIVERSITE AVIGNON ET DES PAYS DE VAUCLUSE,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+198600736,EPSCP,ECOLE NATIONALE SUPERIEURE MECANIQUE ET AEROTECHNIQUE,Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+198608564,EPSCP,UNIVERSITE DE POITIERS,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+198706699,EPSCP,UNIVERSITE DE LIMOGES,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+199003567,EPSCP,UNIVERSITE TECHNOLOGIE BELFORT MONTBELIARD,Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+199115684,EPSCP,ECOLE POLYTECHNIQUE,X - Ecole polytechnique,144,70,Armées et anciens combattants
+199119751,EPSCP,UNIVERSITE D'EVRY VAL D'ESSONNE,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+199212044,EPSCP,UNIVERSITE PARIS X,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+199306036,EPSCP,INSTITUT SUPERIEUR DE MECANIQUE DE PARIS,Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+199312380,EPSCP,UNIVERSITE PARIS XIII PARIS-NORD VILLETANEUSE,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+199318270,EPSCP,UNIVERSITE DE PARIS VIII.PARIS VINCENNES,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+199322306,EPA,ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE MARNE-VALLEE,Ecoles d'architecture - Ecoles nationales supérieures d'architecture,361,2,Culture
+199406075,EPSCP,ECOLE NORMALE SUPERIEURE PARIS-SACLAY,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+199406083,EPA,ECOLE NATIONALE VETERINAIRE D'ALFORT,Ecoles d'enseignement supérieur agricole et vétérinaire,142,3,"Agriculture, agro-alimentaire et souveraineté alimentaire"
+199411117,EPSCP,UNIVERSITE PARIS EST CRETEIL VAL DE MARNE,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+199513763,EPSCP,ECOLE NATIONALE SUPERIEURE DE L'ELECTRONIQUE ET DE SES APPLICATIONS,Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+199715855,EPSCP,UNIVERSITE DES ANTILLES,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+199744780,EPSCP,UNIVERSITE DE LA REUNION,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+199870015,EPSCP,UNIVERSITE DE LA POLYNESIE FRANCAISE,Universités et assimilés,150,38,"Enseignement supérieur, recherche et espace"
+200008357,EPA,PARC NATIONAL DE LA REUNION,Parcs nationaux,113,23,"Transition écologique, biodiversité et négociations internationales sur le climat et la nature"
+200008431,EPA,PARC AMAZONIEN DE GUYANE,Parcs nationaux,113,23,"Transition écologique, biodiversité et négociations internationales sur le climat et la nature"
+200090777,EPA,ETABLISSEMENT PUBLIC CHARGE DE LA CONSERVATION ET DE LA RESTAURATION DE LA CATHEDRALE NOTRE-DAME DE PARIS,EPRNDP - Etablissement public chargé de la conservation et de la restauration de la cathédrale Notre-Dame de Paris,175,2,Culture
+302977145,EPIC,COMEDIE FRANCAISE,Comédie Française,131,2,Culture
+306664863,Association,ENSEMBLE INTERCONTEMPORAIN,Ensemble intercontemporain,131,2,Culture
+313320244,EPIC,LABORATOIRE NATIONAL DE METROLOGIE ET D'ESSAIS,LNE - Laboratoire national de métrologie et d'essais,192,21,"Économie, finances et souveraineté industrielle, énergétique et numérique"
+330715368,EPIC,INSTITUT FRANCAIS DE RECHERCHE POUR L'EXPLOITATION DE LA MER,IFREMER - Institut français de recherche pour l'exploitation de la mer,172,38,"Enseignement supérieur, recherche et espace"
+331118760,EPIC,ECOLE NATIONALE SUPERIEURE DE CREATION INDUSTRIELLE,ENSCI - Ecole nationale supérieure de création industrielle,361,2,Culture
+331596270,EPIC,CENTRE DE COOPERATION INTERNATIONALE EN RECHERCHE AGRONOMIQUE POUR LE DEVELOPPEMENT,CIRAD - Centre de coopération internationale en recherche agronomique pour le développement,172,38,"Enseignement supérieur, recherche et espace"
+338840564,Association,ASSOCIATION DE COORDINATION TECHNIQUE POUR L'INDUSTRIE AGRO ALIMENTAIRE,Associations de coordination technique agricole et des industries agroalimentaires,142,3,"Agriculture, agro-alimentaire et souveraineté alimentaire"
+340709211,GIE,ATOUT FRANCE AGENCE FRANCAISE DE DEVELOPPEMENT TOURISTIQUE,Atout-France,134,21,"Économie, finances et souveraineté industrielle, énergétique et numérique"
+341372522,Association,CENTRE NATIONAL DES ARTS DU CIRQUE,CNAC - Centre national des arts du cirque,361,2,Culture
+381984921,EPIC,INSTITUT NATIONAL DE L'ENVIRONNEMENT INDUSTRIEL ET DES RISQUES,INERIS - Institut national de l'environnement industriel et des risques,181,23,"Transition écologique, biodiversité et négociations internationales sur le climat et la nature"
+385290309,EPIC,AGENCE DE L ENVIRONNEMENT ET DE LA MAITRISE DE L ENERGIE,ADEME - Agence de l'environnement et de la maîtrise de l'énergie,181,23,"Transition écologique, biodiversité et négociations internationales sur le climat et la nature"
+390199669,EPIC,AGENCE NATIONALE POUR LA GESTION DES DECHETS RADIOACTIFS,ANDRA - Agence nationale pour la gestion des déchets radioactifs,174,21,"Économie, finances et souveraineté industrielle, énergétique et numérique"
+391406956,EPIC,ETABLISSEMENT PUBLIC DU PARC ET DE LA GRANDE HALLE DE LA VILLETTE,EPPGHV - Etablissement public du parc et de la grande halle de la Villette,131,2,Culture
+391718970,EPIC,ETABLISSEMENT PUBLIC DE LA CITE DE LA MUSIQUE - PHILHARMONIE DE PARIS,EPCMPP - Etablissement public de la Cité de la musique - Philharmonie de Paris,131,2,Culture
+417822632,EPIC,CENTRE NATIONAL DE LA DANSE,CND - Centre national de la danse,131,2,Culture
+421506445,EPIC,ECOLE NATIONALE SUPRIEURE DES METIERS DE L'IMAGE ET DU SON,ENSMIS - Ecole nationale supérieure des métiers de l'image et du son,361,2,Culture
+451930051,EPIC,BUSINESS FRANCE,Business France,134,21,"Économie, finances et souveraineté industrielle, énergétique et numérique"
+478184906,EPIC,CITE DE L'ARCHITECTURE ET DU PATRIMOINE,CAPA - Cité de l'architecture et du patrimoine,175,2,Culture
+480179258,EPIC,THEATRE NATIONAL DE L'OPERA COMIQUE,Opéra comique,131,2,Culture
+519587851,EPIC,Universcience - ETABLISSEMENT PUBLIC DU PALAIS DE LA DECOUVERTE ET CITE DES SCIENCES ET DE L'INDUSTRIE,Universcience,361,2,Culture
+525046017,EPIC,Société des grands projets,SGP - Société des grands projets,203,47,Transports
+529715922,EPIC,INSTITUT FRANCAIS,Institut Français,185,1,Europe et affaires étrangères
+582056149,EPIC,BUREAU DE RECHERCHES GEOLOGIQUES ET MINIERES,BRGM - Bureau de recherches géologiques et minières,172,38,"Enseignement supérieur, recherche et espace"
+588502310,EPIC,THEATRE NATIONAL DE STRASBOURG,TNS - Théâtre national de Strasbourg,131,2,Culture
+662043116,EPIC,OFFICE NATIONAL DES FORETS,ONF - Office national des forêts,386,23,"Transition écologique, biodiversité et négociations internationales sur le climat et la nature"
+692039514,EPIC,THEATRE NATIONAL DE CHAILLOT,Chaillot – Théâtre national de la Danse,131,2,Culture
+692041585,EPIC,ETABLISSEMENT PUBLIC DE LA REUNION DES MUSEES NATIONAUX ET DU GRAND PALAIS DES CHAMPS-ELYSEES,Rmn-GP - Réunion des musées nationaux - Grand Palais,175,2,Culture
+752195438,EPIC,CAMPUS FRANCE,CAMPUS France,185,1,Europe et affaires étrangères
+775664105,Fondation,FONDATION MAISON DES SCIENCES DE L HOMME,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+775665912,EPIC,CENTRE NATIONAL D'ETUDES SPATIALES,CNES - Centre national d'études spatiales,193,38,"Enseignement supérieur, recherche et espace"
+775671464,Association,CINEMATHEQUE FRANCAISE,Cinémathèque française,334,2,Culture
+775685019,EPIC,COMMISSARIAT A L' ENERGIE ATOMIQUE ET AUX ENERGIES ALTERNATIVES,CEA - Commissariat à l'énergie atomique et aux énergies alternatives,172,38,"Enseignement supérieur, recherche et espace"
+775722879,EPIC,OFFICE NATIONAL D'ETUDES ET DE RECHERCHES AEROSPATIALES,ONERA - Office national d'études et de recherches aérospatiales,144,70,Armées et anciens combattants
+775729155,EPIC,INSTITUT FRANCAIS DU PETROLE ET DES ENERGIES NOUVELLES,IFPEN - IFP Energies Nouvelles,190,21,"Économie, finances et souveraineté industrielle, énergétique et numérique"
+784276180,EPIC,THEATRE NATIONAL DE L'ODEON,TNO - Théâtre national de l'Odéon,131,2,Culture
+784308249,Fondation,FONDATION NATIONALE SCIENCES POLITIQUES,Autres opérateurs d'enseignement supérieur et de recherche,150,38,"Enseignement supérieur, recherche et espace"
+784396079,EPIC,OPERA NATIONAL DE PARIS,Opéra national de Paris,131,2,Culture
+784523318,Association,ASSOCIATION DE COORDINATION TECHNIQUE AGRICOLE,Associations de coordination technique agricole et des industries agroalimentaires,142,3,"Agriculture, agro-alimentaire et souveraineté alimentaire"
+784616989,Association,INSTITUT D OPTIQUE THEORIQUE APPLIQUEE,Ecoles et formations d'ingénieurs,150,38,"Enseignement supérieur, recherche et espace"
+784804593,EPIC,THEATRE NATIONAL DE LA COLLINE,TNC - Théâtre national de la Colline,131,2,Culture
+788105245,Association,MUSEE DES ARTS DECORATIFS,Musée des arts décoratifs,175,2,Culture
+824228142,EPIC,AGENCE NATIONALE POUR LA FORMATION PROFESSIONNELLE DES ADULTES,AFPA - Agence nationale pour la formation professionnelle des adultes,103,36,Travail et solidarités
+853318459,SAS,PASS CULTURE,Pass Culture,361,2,Culture
+882539786,EPIC,CENTRE NATIONAL DE LA MUSIQUE,CNM - Centre national de la musique,334,2,Culture
+884439035,EPIC,ETABLISSEMENT PUBLIC DU MONT-SAINT-MICHEL,EPMSM - Etablissement public du Mont-Saint-Michel,175,2,Culture
+940431091,EPA,ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE LA REUNION,Ecoles d'architecture - Ecoles nationales supérieures d'architecture,361,2,Culture
+941636342,EPIC,Société de livraison des ouvrages olympiques Alpes 2030,SOLIDEO Alpes 2030,385,42,"Sports, jeunesse et vie associative"

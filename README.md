@@ -1,0 +1,74 @@
+# moteur-pays
+
+A country engine: a generic model of how a country works, its economy, its public money and its administration.
+France is the first case, never a special case written into the core. The United States, South Korea, Japan, Germany and
+Italy followed.
+
+## Status
+
+Opened on 2026-12-26. The first prototype answers one question: who lends to whom in France, and what becomes of the
+public debt if rates, growth or the primary balance change. It gives orders of magnitude for debate, not an official
+costing, and says « maquette non validée » until its four checks all pass.
+
+```
+python lancer.py scenarios/hausse-des-taux.toml   # run a scenario from its parameter file
+python lancer.py controles                        # the four checks
+python lancer.py atlas                            # build the atlas: institutions, and who pays what to whom, in sorties/atlas.html
+python lancer.py ecran                            # build the screens in sorties/: index.html, every country; plans.html, recovery plans; simulateur.html, a reform for France
+python lancer.py pays                             # the same calculations for every country, side by side
+python lancer.py plans                            # recovery plans for France, under seven schools of thought
+python lancer.py modeles                          # the same shocks as Mésange and ThreeME
+python lancer.py controles us                     # add a country code to any of the above (fr, de, it, us, jp, kr)
+python lancer.py pays parametres/base-commune.toml  # same, with a settings file: one definition of debt for all
+python lancer.py pays parametres/base-maastricht.toml  # the same, in the Maastricht definition
+python lancer.py branches                         # who depends on whom, in 38 branches (France and United States)
+python lancer.py circuit                          # what a measure does once households and firms react (France)
+python lancer.py menages tva=-0.5 prestations:modestes=0.5  # who gains, who loses, among 40 kinds of households (France)
+python lancer.py reforme                          # one file per reform: cost, winners and losers, activity, debt (France)
+python -m packs.us.extraire                       # refresh a country's data (fr, de, it, us, jp, kr)
+python -m packs.fr.budget_etat extraire           # refresh France's State budget; without `extraire`, rebuild from what is frozen
+python -m packs.fr.local extraire                 # the same for the accounts of local authorities
+python -m packs.fr.local commune <SIRET> <code>   # describe one city as a pack of its own, as for Angers
+python -m packs.fr.annuaire                       # directorates and independent authorities, from the public directory
+python -m modules.deliberation.exemple            # an invented reform, amended, voted and published
+python lancer.py cas-types                        # French taxes and benefits applied to typical households, before and after a reform
+python -m pytest                                  # tests (pytest needed, nothing else)
+```
+
+Running it needs Python 3.11 or later and no package.
+
+## Layout
+
+One folder per kind of object, as if a kit already existed, so that one can be drawn from it later. It is a proposal,
+easy to change; no generator is built.
+
+| Folder | Holds |
+|---|---|
+| `socle/` | the accounting base every country shares |
+| `packs/` | one folder per country: data extracts, calibration, published figures; how to add one is in its README |
+| `modules/` | the models that plug into the base |
+| `hypotheses/` | named sets of assumptions, with sources and ranges |
+| `regles/` | the law of each body: how it votes, meets, publishes and answers requests |
+| `parametres/` | settings: how debt is defined, and any country assumption to replace |
+| `plans/` | recovery plans: several measures with their calendar |
+| `reformes/` | reforms: the format of a plan, plus who gets or pays |
+| `scenarios/` | one parameter file per trial |
+| `ecran/` | the prototype's screens, until an app replaces them |
+
+## What is settled
+
+- **Generic core, countries as data.** What is true of France only lives in France's case.
+- **Data keeps its own licence.** `DONNEES.md` lists each source and its terms, apart from the code's.
+
+## Not decided
+
+The modelling method and the final name.
+
+## License
+
+[PolyForm Noncommercial 1.0.0](LICENSE.md): you may use, change and share this code for any noncommercial purpose.
+
+To use it in a paid product or service, or to sell it, ask for a commercial license first: open an issue in this
+repository.
+
+This covers the code. The data in `packs/` keeps its publishers' terms, listed in [DONNEES.md](DONNEES.md).

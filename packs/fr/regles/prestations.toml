@@ -1,0 +1,631 @@
+# Family and minimum-income benefits, per month. Housing aid, disability and child-support benefits are not written yet.
+
+# Prestations familiales, montants du mois après CRDS
+
+[parametres.af_deux]
+nom = "Allocations familiales, deux enfants"
+unite = "€"
+[[parametres.af_deux.versions]]
+debut = 2026-04-01
+valeur = 152.25
+source = "CSS, art. L. 521-1 et D. 521-1"
+lien = "https://www.cleiss.fr/docs/regimes/regime_france6_prestations-familiales.html"
+
+[parametres.af_suivant]
+nom = "Allocations familiales, par enfant à partir du troisième"
+unite = "€"
+[[parametres.af_suivant.versions]]
+debut = 2026-04-01
+valeur = 195.07
+source = "CSS, art. L. 521-1 et D. 521-1"
+lien = "https://www.caf.fr/sites/default/files/medias/911/Partenaires/Actualit%C3%A9s%20partenaires/Guide%20des%20prestations%202026.pdf"
+
+[parametres.af_age]
+nom = "Majoration pour âge"
+unite = "€"
+[[parametres.af_age.versions]]
+debut = 2026-04-01
+valeur = 76.13
+source = "CSS, art. L. 521-3 et D. 521-1"
+lien = "https://www.cleiss.fr/docs/regimes/regime_france6_prestations-familiales.html"
+
+[parametres.cf_simple]
+nom = "Complément familial"
+unite = "€"
+[[parametres.cf_simple.versions]]
+debut = 2026-04-01
+valeur = 198.16
+source = "CSS, art. L. 522-1 et D. 522-1"
+lien = "https://www.cleiss.fr/docs/regimes/regime_france6_prestations-familiales.html"
+
+[parametres.cf_majore]
+nom = "Complément familial majoré"
+unite = "€"
+[[parametres.cf_majore.versions]]
+debut = 2026-04-01
+valeur = 297.26
+source = "CSS, art. L. 522-3 et D. 522-2"
+lien = "https://www.cleiss.fr/docs/regimes/regime_france6_prestations-familiales.html"
+
+[parametres.ars_petit]
+nom = "Rentrée scolaire, 6 à 10 ans"
+unite = "€"
+[[parametres.ars_petit.versions]]
+debut = 2026-04-01
+valeur = 426.87
+source = "CSS, art. L. 543-1 et D. 543-1"
+lien = "https://www.cleiss.fr/docs/regimes/regime_france6_prestations-familiales.html"
+
+[parametres.ars_moyen]
+nom = "Rentrée scolaire, 11 à 14 ans"
+unite = "€"
+[[parametres.ars_moyen.versions]]
+debut = 2026-04-01
+valeur = 450.41
+source = "CSS, art. L. 543-1 et D. 543-1"
+lien = "https://www.cleiss.fr/docs/regimes/regime_france6_prestations-familiales.html"
+
+[parametres.ars_grand]
+nom = "Rentrée scolaire, 15 à 18 ans"
+unite = "€"
+[[parametres.ars_grand.versions]]
+debut = 2026-04-01
+valeur = 466.02
+source = "CSS, art. L. 543-1 et D. 543-1"
+lien = "https://www.cleiss.fr/docs/regimes/regime_france6_prestations-familiales.html"
+
+[parametres.af_plafond_1]
+nom = "Allocations familiales entières : plafond sans enfant"
+unite = "€"
+[[parametres.af_plafond_1.versions]]
+debut = 2026-01-01
+valeur = 66652
+source = "Instruction interministérielle DSS/2B/2025/177 du 18 décembre 2025"
+lien = "https://bulletins-officiels.social.gouv.fr/sites/textes-officiels/files/2025-12/SFHS2535630J_0.pdf"
+
+[parametres.af_plafond_2]
+nom = "Allocations familiales divisées par deux : plafond sans enfant"
+unite = "€"
+[[parametres.af_plafond_2.versions]]
+debut = 2026-01-01
+valeur = 93276
+source = "Instruction interministérielle DSS/2B/2025/177 du 18 décembre 2025"
+lien = "https://bulletins-officiels.social.gouv.fr/sites/textes-officiels/files/2025-12/SFHS2535630J_0.pdf"
+
+[parametres.af_plafond_enfant]
+nom = "Allocations familiales : plafond en plus par enfant"
+unite = "€"
+[[parametres.af_plafond_enfant.versions]]
+debut = 2026-01-01
+valeur = 6664
+source = "Instruction interministérielle DSS/2B/2025/177 du 18 décembre 2025"
+lien = "https://bulletins-officiels.social.gouv.fr/sites/textes-officiels/files/2025-12/SFHS2535630J_0.pdf"
+
+[parametres.cf_plafond]
+nom = "Complément familial : plafond d'un couple à un revenu, trois enfants"
+unite = "€"
+[[parametres.cf_plafond.versions]]
+debut = 2026-01-01
+valeur = 44735
+source = "Instruction interministérielle DSS/2B/2025/177 du 18 décembre 2025"
+lien = "https://bulletins-officiels.social.gouv.fr/sites/textes-officiels/files/2025-12/SFHS2535630J_0.pdf"
+
+[parametres.cf_plafond_double]
+nom = "Complément familial : plafond d'un parent isolé ou de deux revenus, trois enfants"
+unite = "€"
+[[parametres.cf_plafond_double.versions]]
+debut = 2026-01-01
+valeur = 54724
+source = "Instruction interministérielle DSS/2B/2025/177 du 18 décembre 2025"
+lien = "https://bulletins-officiels.social.gouv.fr/sites/textes-officiels/files/2025-12/SFHS2535630J_0.pdf"
+
+[parametres.cf_plafond_enfant]
+nom = "Complément familial : plafond en plus par enfant"
+unite = "€"
+[[parametres.cf_plafond_enfant.versions]]
+debut = 2026-01-01
+valeur = 7456
+source = "Instruction interministérielle DSS/2B/2025/177 du 18 décembre 2025"
+lien = "https://bulletins-officiels.social.gouv.fr/sites/textes-officiels/files/2025-12/SFHS2535630J_0.pdf"
+
+[parametres.cf_plafond_majore]
+nom = "Complément familial majoré : plafond d'un couple à un revenu"
+unite = "€"
+[[parametres.cf_plafond_majore.versions]]
+debut = 2026-01-01
+valeur = 22372
+source = "Instruction interministérielle DSS/2B/2025/177 du 18 décembre 2025"
+lien = "https://bulletins-officiels.social.gouv.fr/sites/textes-officiels/files/2025-12/SFHS2535630J_0.pdf"
+
+[parametres.cf_plafond_majore_double]
+nom = "Complément familial majoré : plafond d'un parent isolé ou de deux revenus"
+unite = "€"
+[[parametres.cf_plafond_majore_double.versions]]
+debut = 2026-01-01
+valeur = 27367
+source = "Instruction interministérielle DSS/2B/2025/177 du 18 décembre 2025"
+lien = "https://bulletins-officiels.social.gouv.fr/sites/textes-officiels/files/2025-12/SFHS2535630J_0.pdf"
+
+[parametres.ars_plafond]
+nom = "Rentrée scolaire : plafond sans enfant"
+unite = "€"
+[[parametres.ars_plafond.versions]]
+debut = 2026-01-01
+valeur = 22274
+source = "CSS, art. R. 543-5 ; un enfant, 28 956 €, moins un enfant"
+lien = "https://www.cleiss.fr/docs/regimes/regime_france6_prestations-familiales.html"
+
+[parametres.ars_plafond_enfant]
+nom = "Rentrée scolaire : plafond en plus par enfant"
+unite = "€"
+[[parametres.ars_plafond_enfant.versions]]
+debut = 2026-01-01
+valeur = 6682
+source = "CSS, art. R. 543-5"
+lien = "https://www.cleiss.fr/docs/regimes/regime_france6_prestations-familiales.html"
+
+[regles.enfant_af]
+nom = "Enfant de moins de 20 ans"
+entite = "individu"
+[[regles.enfant_af.versions]]
+debut = 2026-01-01
+formule = "enfant and age < 20"
+source = "CSS, art. L. 512-3 et R. 512-2"
+
+[regles.enfant_cf]
+nom = "Enfant de 3 à 20 ans"
+entite = "individu"
+[[regles.enfant_cf.versions]]
+debut = 2026-01-01
+formule = "enfant and age >= 3 and age < 21"
+source = "CSS, art. L. 522-1"
+
+[regles.enfant_age]
+nom = "Enfant ouvrant droit à la majoration pour âge"
+entite = "individu"
+[[regles.enfant_age.versions]]
+debut = 2026-01-01
+formule = "enfant_af and (age >= 18 or majoration_ancienne)"
+source = "CSS, art. L. 521-3"
+lien = "https://www.caf.fr/sites/default/files/medias/911/Partenaires/Actualit%C3%A9s%20partenaires/Guide%20des%20prestations%202026.pdf"
+
+[regles.ars_enfant]
+nom = "Allocation de rentrée de l'enfant"
+entite = "individu"
+[[regles.ars_enfant.versions]]
+debut = 2026-01-01
+formule = "0 if not enfant or age < 6 or age > 18 else (ars_petit if age <= 10 else (ars_moyen if age <= 14 else ars_grand))"
+source = "CSS, art. L. 543-1 et D. 543-1"
+lien = "https://www.cleiss.fr/docs/regimes/regime_france6_prestations-familiales.html"
+
+[regles.ayant_un_salaire]
+nom = "A un salaire"
+entite = "individu"
+[[regles.ayant_un_salaire.versions]]
+debut = 2026-01-01
+formule = "salaire_brut > 0 and not enfant"
+source = "Définition"
+
+[regles.revenus_doubles]
+nom = "Parent isolé, ou couple à deux revenus"
+entite = "foyer"
+[[regles.revenus_doubles.versions]]
+debut = 2026-01-01
+formule = "isole or compte(ayant_un_salaire) >= 2"
+source = "CSS, art. D. 522-1"
+
+[regles.af_diviseur]
+nom = "Allocations familiales : division selon le revenu"
+entite = "foyer"
+[[regles.af_diviseur.versions]]
+debut = 2026-01-01
+formule = "1 if revenu_net_global <= af_plafond_1 + af_plafond_enfant * compte(enfant_af) else (2 if revenu_net_global <= af_plafond_2 + af_plafond_enfant * compte(enfant_af) else 4)"
+source = "CSS, art. D. 521-1"
+lien = "https://bulletins-officiels.social.gouv.fr/sites/textes-officiels/files/2025-12/SFHS2535630J_0.pdf"
+
+[regles.allocations_familiales_base]
+nom = "Allocations familiales, hors majoration pour âge"
+entite = "foyer"
+[[regles.allocations_familiales_base.versions]]
+debut = 2026-01-01
+formule = "(af_deux + (compte(enfant_af) - 2) * af_suivant) / af_diviseur if compte(enfant_af) >= 2 else 0"
+source = "CSS, art. L. 521-1 et D. 521-1"
+lien = "https://www.cleiss.fr/docs/regimes/regime_france6_prestations-familiales.html"
+
+[regles.majoration_age]
+nom = "Majoration des allocations familiales pour âge"
+entite = "foyer"
+[[regles.majoration_age.versions]]
+debut = 2026-01-01
+formule = "(compte(enfant_age) if compte(enfant_af) >= 3 else min(1, max(0, compte(enfant_age) - 1))) * af_age / af_diviseur if compte(enfant_af) >= 2 else 0"
+source = "CSS, art. L. 521-3"
+lien = "https://www.cleiss.fr/docs/regimes/regime_france6_prestations-familiales.html"
+
+[regles.allocations_familiales]
+nom = "Allocations familiales"
+entite = "foyer"
+[[regles.allocations_familiales.versions]]
+debut = 2026-01-01
+formule = "allocations_familiales_base + majoration_age"
+source = "CSS, art. L. 521-1 et D. 521-1"
+lien = "https://www.cleiss.fr/docs/regimes/regime_france6_prestations-familiales.html"
+
+[regles.complement_familial]
+nom = "Complément familial"
+entite = "foyer"
+[[regles.complement_familial.versions]]
+debut = 2026-01-01
+formule = "0 if compte(enfant_cf) < 3 or compte(enfant_cf) < enfants else (cf_majore if revenu_net_global <= (cf_plafond_majore_double if revenus_doubles else cf_plafond_majore) + cf_plafond_enfant / 2 * (compte(enfant_cf) - 3) else (cf_simple if revenu_net_global <= (cf_plafond_double if revenus_doubles else cf_plafond) + cf_plafond_enfant * (compte(enfant_cf) - 3) else 0))"
+source = "CSS, art. L. 522-1, L. 522-3 et D. 522-1"
+lien = "https://bulletins-officiels.social.gouv.fr/sites/textes-officiels/files/2025-12/SFHS2535630J_0.pdf"
+
+[regles.rentree_scolaire]
+nom = "Allocation de rentrée scolaire de l'année"
+entite = "foyer"
+[[regles.rentree_scolaire.versions]]
+debut = 2026-01-01
+formule = "somme(ars_enfant) if revenu_net_global <= ars_plafond + ars_plafond_enfant * enfants else 0"
+source = "CSS, art. L. 543-1 et R. 543-5"
+lien = "https://www.cleiss.fr/docs/regimes/regime_france6_prestations-familiales.html"
+
+[parametres.paje_plein]
+nom = "Allocation de base du jeune enfant"
+unite = "€"
+[[parametres.paje_plein.versions]]
+debut = 2026-04-01
+valeur = 198.16
+source = "CSS, art. L. 531-3, D. 531-2 et R. 531-1"
+lien = "https://www.cleiss.fr/docs/regimes/regime_france6_prestations-familiales.html"
+
+[parametres.paje_partiel]
+nom = "Allocation de base du jeune enfant, taux partiel"
+unite = "€"
+[[parametres.paje_partiel.versions]]
+debut = 2026-04-01
+valeur = 99.09
+source = "CSS, art. L. 531-3, D. 531-2 et R. 531-1"
+lien = "https://www.cleiss.fr/docs/regimes/regime_france6_prestations-familiales.html"
+
+[parametres.paje_plein_1]
+nom = "Jeune enfant, taux plein : plafond d'un couple à un revenu, un enfant"
+unite = "€"
+[[parametres.paje_plein_1.versions]]
+debut = 2026-01-01
+valeur = 31066
+source = "Instruction interministérielle DSS/2B/2025/177 du 18 décembre 2025"
+lien = "https://bulletins-officiels.social.gouv.fr/sites/textes-officiels/files/2025-12/SFHS2535630J_0.pdf"
+
+[parametres.paje_plein_2]
+nom = "Jeune enfant, taux plein : plafond en plus au deuxième enfant"
+unite = "€"
+[[parametres.paje_plein_2.versions]]
+debut = 2026-01-01
+valeur = 6213
+source = "Instruction interministérielle DSS/2B/2025/177 du 18 décembre 2025"
+lien = "https://bulletins-officiels.social.gouv.fr/sites/textes-officiels/files/2025-12/SFHS2535630J_0.pdf"
+
+[parametres.paje_plein_3]
+nom = "Jeune enfant, taux plein : plafond en plus par enfant suivant"
+unite = "€"
+[[parametres.paje_plein_3.versions]]
+debut = 2026-01-01
+valeur = 7456
+source = "Instruction interministérielle DSS/2B/2025/177 du 18 décembre 2025"
+lien = "https://bulletins-officiels.social.gouv.fr/sites/textes-officiels/files/2025-12/SFHS2535630J_0.pdf"
+
+[parametres.paje_plein_double]
+nom = "Jeune enfant, taux plein : plafond en plus pour deux revenus ou un parent isolé"
+unite = "€"
+[[parametres.paje_plein_double.versions]]
+debut = 2026-01-01
+valeur = 9989
+source = "Instruction interministérielle DSS/2B/2025/177 du 18 décembre 2025"
+lien = "https://bulletins-officiels.social.gouv.fr/sites/textes-officiels/files/2025-12/SFHS2535630J_0.pdf"
+
+[regles.paje_plafond_plein]
+nom = "Jeune enfant, plafond du taux plein"
+entite = "foyer"
+[[regles.paje_plafond_plein.versions]]
+debut = 2026-01-01
+formule = "paje_plein_1 + (paje_plein_2 if enfants >= 2 else 0) + paje_plein_3 * max(0, enfants - 2) + (paje_plein_double if revenus_doubles else 0)"
+source = "CSS, art. L. 531-3, D. 531-2 et R. 531-1"
+lien = "https://bulletins-officiels.social.gouv.fr/sites/textes-officiels/files/2025-12/SFHS2535630J_0.pdf"
+
+[parametres.paje_partiel_1]
+nom = "Jeune enfant, taux partiel : plafond d'un couple à un revenu, un enfant"
+unite = "€"
+[[parametres.paje_partiel_1.versions]]
+debut = 2026-01-01
+valeur = 37118
+source = "Instruction interministérielle DSS/2B/2025/177 du 18 décembre 2025"
+lien = "https://bulletins-officiels.social.gouv.fr/sites/textes-officiels/files/2025-12/SFHS2535630J_0.pdf"
+
+[parametres.paje_partiel_2]
+nom = "Jeune enfant, taux partiel : plafond en plus au deuxième enfant"
+unite = "€"
+[[parametres.paje_partiel_2.versions]]
+debut = 2026-01-01
+valeur = 7424
+source = "Instruction interministérielle DSS/2B/2025/177 du 18 décembre 2025"
+lien = "https://bulletins-officiels.social.gouv.fr/sites/textes-officiels/files/2025-12/SFHS2535630J_0.pdf"
+
+[parametres.paje_partiel_3]
+nom = "Jeune enfant, taux partiel : plafond en plus par enfant suivant"
+unite = "€"
+[[parametres.paje_partiel_3.versions]]
+debut = 2026-01-01
+valeur = 8908
+source = "Instruction interministérielle DSS/2B/2025/177 du 18 décembre 2025"
+lien = "https://bulletins-officiels.social.gouv.fr/sites/textes-officiels/files/2025-12/SFHS2535630J_0.pdf"
+
+[parametres.paje_partiel_double]
+nom = "Jeune enfant, taux partiel : plafond en plus pour deux revenus ou un parent isolé"
+unite = "€"
+[[parametres.paje_partiel_double.versions]]
+debut = 2026-01-01
+valeur = 11936
+source = "Instruction interministérielle DSS/2B/2025/177 du 18 décembre 2025"
+lien = "https://bulletins-officiels.social.gouv.fr/sites/textes-officiels/files/2025-12/SFHS2535630J_0.pdf"
+
+[regles.paje_plafond_partiel]
+nom = "Jeune enfant, plafond du taux partiel"
+entite = "foyer"
+[[regles.paje_plafond_partiel.versions]]
+debut = 2026-01-01
+formule = "paje_partiel_1 + (paje_partiel_2 if enfants >= 2 else 0) + paje_partiel_3 * max(0, enfants - 2) + (paje_partiel_double if revenus_doubles else 0)"
+source = "CSS, art. L. 531-3, D. 531-2 et R. 531-1"
+lien = "https://bulletins-officiels.social.gouv.fr/sites/textes-officiels/files/2025-12/SFHS2535630J_0.pdf"
+
+[regles.petit_enfant]
+nom = "Enfant de moins de 3 ans"
+entite = "individu"
+[[regles.petit_enfant.versions]]
+debut = 2026-01-01
+formule = "enfant and age < 3"
+source = "CSS, art. L. 531-3 ; CASF, art. R. 262-1"
+
+[regles.allocation_jeune_enfant]
+nom = "Allocation de base du jeune enfant"
+entite = "foyer"
+[[regles.allocation_jeune_enfant.versions]]
+debut = 2026-01-01
+formule = "0 if compte(petit_enfant) == 0 else (paje_plein if revenu_net_global <= paje_plafond_plein else (paje_partiel if revenu_net_global <= paje_plafond_partiel else 0))"
+source = "CSS, art. L. 531-3, D. 531-2 et R. 531-1"
+lien = "https://www.cleiss.fr/docs/regimes/regime_france6_prestations-familiales.html"
+
+# Minimum vieillesse
+
+[parametres.aspa_seul]
+nom = "Minimum vieillesse, une personne"
+unite = "€"
+[[parametres.aspa_seul.versions]]
+debut = 2026-01-01
+valeur = 1043.59
+source = "CSS, art. D. 815-1"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F16871"
+
+[parametres.aspa_couple]
+nom = "Minimum vieillesse, un couple"
+unite = "€"
+[[parametres.aspa_couple.versions]]
+debut = 2026-01-01
+valeur = 1620.18
+source = "CSS, art. D. 815-1"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F16871"
+
+[regles.age_aspa]
+nom = "A l'âge du minimum vieillesse"
+entite = "individu"
+[[regles.age_aspa.versions]]
+debut = 2026-01-01
+formule = "age >= 65 and not enfant"
+source = "CSS, art. L. 815-1 et R. 815-1"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F16871"
+
+[regles.revenus_nets]
+nom = "Salaires et retraites nets du mois"
+entite = "foyer"
+[[regles.revenus_nets.versions]]
+debut = 2026-01-01
+formule = "somme(salaire_net) + somme(pension)"
+source = "Définition"
+
+[regles.minimum_vieillesse]
+nom = "Allocation de solidarité aux personnes âgées"
+entite = "foyer"
+[[regles.minimum_vieillesse.versions]]
+debut = 2026-01-01
+formule = "0 if compte(age_aspa) == 0 else max(0, min(aspa_couple - revenus_nets, aspa_couple if compte(age_aspa) >= 2 else aspa_seul) if couple else aspa_seul - revenus_nets)"
+source = "CSS, art. L. 815-1 et suivants, L. 815-9"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F16871"
+
+# RSA et prime d'activité
+
+[parametres.rsa_base]
+nom = "RSA, une personne"
+unite = "€"
+[[parametres.rsa_base.versions]]
+debut = 2026-04-01
+valeur = 651.69
+source = "CASF, art. L. 262-2 et D. 262-1"
+lien = "https://www.caf.fr/sites/default/files/medias/911/Partenaires/Actualit%C3%A9s%20partenaires/Guide%20des%20prestations%202026.pdf"
+
+[parametres.prime_base]
+nom = "Prime d'activité, une personne"
+unite = "€"
+[[parametres.prime_base.versions]]
+debut = 2026-04-01
+valeur = 638.28
+source = "CSS, art. L. 842-3 et D. 843-1 ; décret n° 2026-222 du 30 mars 2026"
+lien = "https://macalculatriceenligne.com/finance/prestations/calcul-prime-activite/"
+
+[parametres.prime_part]
+nom = "Part des revenus d'activité gardée par la prime"
+unite = "part"
+[[parametres.prime_part.versions]]
+debut = 2026-04-01
+valeur = 0.5985
+source = "CSS, art. L. 842-3 et D. 843-1"
+lien = "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2030%20-%20La%20prime%20d%27activit%C3%A9.pdf"
+
+[parametres.prime_bonification]
+nom = "Bonification maximale par travailleur"
+unite = "€"
+[[parametres.prime_bonification.versions]]
+debut = 2026-04-01
+valeur = 240.63
+source = "CSS, art. D. 843-2 ; décret n° 2026-222 du 30 mars 2026, lu dans une source secondaire"
+lien = "https://macalculatriceenligne.com/finance/prestations/calcul-prime-activite/"
+
+[parametres.prime_heures_min]
+nom = "Bonification : début, en heures de Smic"
+unite = "heures"
+[[parametres.prime_heures_min.versions]]
+debut = 2026-04-01
+valeur = 59
+source = "CSS, art. D. 843-2"
+lien = "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2030%20-%20La%20prime%20d%27activit%C3%A9.pdf"
+
+[parametres.prime_heures_max]
+nom = "Bonification : maximum, en heures de Smic"
+unite = "heures"
+[[parametres.prime_heures_max.versions]]
+debut = 2026-04-01
+valeur = 138
+source = "CSS, art. D. 843-2 ; décret n° 2026-222 du 30 mars 2026, lu dans une source secondaire"
+lien = "https://macalculatriceenligne.com/finance/prestations/calcul-prime-activite/"
+
+[parametres.prime_minimum]
+nom = "Prime en dessous de laquelle rien n'est versé"
+unite = "€"
+[[parametres.prime_minimum.versions]]
+debut = 2026-04-01
+valeur = 15
+source = "CSS, art. L. 842-3"
+lien = "https://www.caf.fr/sites/default/files/medias/911/Partenaires/Actualit%C3%A9s%20partenaires/Guide%20des%20prestations%202026.pdf"
+
+[parametres.logement_1]
+nom = "Forfait logement, une personne, en part du montant forfaitaire"
+unite = "part"
+[[parametres.logement_1.versions]]
+debut = 2026-04-01
+valeur = 0.12
+source = "CASF, art. R. 262-9 ; retrouvé à partir des montants publiés"
+lien = "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2023%20-%20Le%20revenu%20de%20solidarit%C3%A9%20active%20%28RSA%29.pdf"
+
+[parametres.logement_2]
+nom = "Forfait logement, deux personnes, en part du montant forfaitaire"
+unite = "part"
+[[parametres.logement_2.versions]]
+debut = 2026-04-01
+valeur = 0.16
+source = "CASF, art. R. 262-9 ; retrouvé à partir des montants publiés"
+lien = "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2023%20-%20Le%20revenu%20de%20solidarit%C3%A9%20active%20%28RSA%29.pdf"
+
+[parametres.logement_3]
+nom = "Forfait logement, trois personnes ou plus, en part du montant forfaitaire"
+unite = "part"
+[[parametres.logement_3.versions]]
+debut = 2026-04-01
+valeur = 0.165
+source = "CASF, art. R. 262-9 ; retrouvé à partir des montants publiés"
+lien = "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2023%20-%20Le%20revenu%20de%20solidarit%C3%A9%20active%20%28RSA%29.pdf"
+
+[regles.majoration_isolement]
+nom = "Parent isolé d'un enfant de moins de 3 ans"
+entite = "foyer"
+[[regles.majoration_isolement.versions]]
+debut = 2026-01-01
+formule = "isole and compte(petit_enfant) > 0"
+source = "CASF, art. L. 262-9"
+lien = "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2023%20-%20Le%20revenu%20de%20solidarit%C3%A9%20active%20%28RSA%29.pdf"
+
+[regles.echelle_sans_isolement]
+nom = "Taille du foyer, une personne comptant pour 1"
+entite = "foyer"
+[[regles.echelle_sans_isolement.versions]]
+debut = 2026-01-01
+formule = "(1.5 if couple else 1) + (0 if enfants == 0 else (0.3 if couple else 0.5) + (0.3 if enfants >= 2 else 0) + 0.4 * max(0, enfants - 2))"
+source = "CASF, art. R. 262-1"
+lien = "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2023%20-%20Le%20revenu%20de%20solidarit%C3%A9%20active%20%28RSA%29.pdf"
+
+[regles.echelle]
+nom = "Taille du foyer, majoration pour isolement comprise"
+entite = "foyer"
+[[regles.echelle.versions]]
+debut = 2026-01-01
+formule = "1.28412 + 0.42804 * enfants if majoration_isolement else echelle_sans_isolement"
+source = "CASF, art. R. 262-1 et D. 262-1"
+lien = "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2023%20-%20Le%20revenu%20de%20solidarit%C3%A9%20active%20%28RSA%29.pdf"
+
+[regles.forfait_logement]
+nom = "Avantage de logement, pour un montant forfaitaire de 1"
+entite = "foyer"
+[[regles.forfait_logement.versions]]
+debut = 2026-01-01
+formule = "0 if not aide_ou_sans_loyer else (logement_1 if nombre() == 1 else (logement_2 * 1.5 if nombre() == 2 else logement_3 * 1.8))"
+source = "CASF, art. R. 262-9"
+lien = "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2023%20-%20Le%20revenu%20de%20solidarit%C3%A9%20active%20%28RSA%29.pdf"
+
+[regles.ressources_foyer]
+nom = "Ressources du mois comptées pour le RSA et la prime, hors logement"
+entite = "foyer"
+[[regles.ressources_foyer.versions]]
+debut = 2026-01-01
+formule = "revenus_nets + allocations_familiales_base + min(complement_familial, cf_simple) + allocation_jeune_enfant + minimum_vieillesse"
+source = "CASF, art. R. 262-6 et R. 262-11"
+lien = "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2009%20-%20L%27assiette%20des%20ressources%20et%20la%20p%C3%A9riode%20de%20r%C3%A9f%C3%A9rence%20des%20prestations.pdf"
+
+[regles.rsa]
+nom = "RSA"
+entite = "foyer"
+[[regles.rsa.versions]]
+debut = 2026-01-01
+formule = "max(0, rsa_base * (echelle - forfait_logement) - ressources_foyer)"
+source = "CASF, art. L. 262-2"
+lien = "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2023%20-%20Le%20revenu%20de%20solidarit%C3%A9%20active%20%28RSA%29.pdf"
+
+[regles.bonification]
+nom = "Bonification de la prime d'activité"
+entite = "individu"
+[[regles.bonification.versions]]
+debut = 2026-01-01
+formule = "0 if enfant else prime_bonification * min(1, max(0, (salaire_net - prime_heures_min * smic_horaire) / ((prime_heures_max - prime_heures_min) * smic_horaire)))"
+source = "CSS, art. D. 843-2"
+lien = "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2030%20-%20La%20prime%20d%27activit%C3%A9.pdf"
+
+[regles.prime_calculee]
+nom = "Prime d'activité avant minimum"
+entite = "foyer"
+[[regles.prime_calculee.versions]]
+debut = 2026-01-01
+formule = "prime_base * echelle + prime_part * somme(salaire_net) + somme(bonification) - max(prime_base * echelle, ressources_foyer + prime_base * forfait_logement) if somme(salaire_net) > 0 else 0"
+source = "CSS, art. L. 842-3"
+lien = "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2030%20-%20La%20prime%20d%27activit%C3%A9.pdf"
+
+[regles.prime_activite]
+nom = "Prime d'activité"
+entite = "foyer"
+[[regles.prime_activite.versions]]
+debut = 2026-01-01
+formule = "prime_calculee if prime_calculee >= prime_minimum else 0"
+source = "CSS, art. L. 842-3 et R. 844-1 et suivants"
+lien = "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2030%20-%20La%20prime%20d%27activit%C3%A9.pdf"
+
+# Ce qui reste
+
+[regles.prestations]
+nom = "Prestations du mois"
+entite = "foyer"
+[[regles.prestations.versions]]
+debut = 2026-01-01
+formule = "allocations_familiales + complement_familial + allocation_jeune_enfant + rentree_scolaire / 12 + minimum_vieillesse + rsa + prime_activite"
+source = "Définition"
+
+[regles.revenu_disponible]
+nom = "Revenu disponible du mois, après impôt et prestations"
+entite = "foyer"
+[[regles.revenu_disponible.versions]]
+debut = 2026-01-01
+formule = "revenus_nets + prestations - impot_sur_le_revenu / 12"
+source = "Définition"

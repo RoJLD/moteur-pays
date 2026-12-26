@@ -1,0 +1,77 @@
+# The ECB Data Portal queries behind each frozen extract.
+# Why the ECB: it redistributes the accounts that each national statistics office and central bank compile for it.
+# {pays} is the ECB country code, {etat} the subsectors of government that the country has, and `producteur` says which of
+# the country's two producers compiles the table.
+# `q4_seulement` keeps year-end positions only, to keep the files small. Values are never changed.
+
+[apu]
+titre = "Comptes des administrations publiques et PIB, annuel"
+flux = "GFS"
+cle = "A.N.{pays}.W0.S1+S13+{etat}.S1...B9+D41+B1GQ+OTE+OTR..._Z+_T.XDC._Z.S.V.N._T"
+debut = "2009"
+producteur = "{institut}"
+
+[dette]
+titre = "Dette publique au sens de Maastricht, par sous-secteur et par détenteur, annuel"
+flux = "GFS"
+cle = "A.N.{pays}.W0+W1+W2.S13+{etat}.S1+S1U+S121+S12K+S12T+S12P.C.L.LE.GD.T+TS+S._Z.XDC._T.F.V.N._T"
+debut = "2009"
+producteur = "{institut} et {banque}"
+
+[ajustement]
+titre = "Écart publié entre variation de la dette et déficit, annuel"
+flux = "GFS"
+cle = "A.N.{pays}.W0.S13.S1._Z.N.GDXB9._Z._Z._Z.XDC._Z._X.V.N._T"
+debut = "2010"
+producteur = "{institut} et {banque}"
+
+[dette_trim]
+titre = "Dette publique au sens de Maastricht, trimestriel"
+flux = "GFS"
+cle = "Q.N.{pays}.W0.S13.S1.C.L.LE.GD.T._Z.XDC._T.F.V.N._T"
+debut = "2025-Q4"
+producteur = "{institut}"
+
+[flux]
+titre = "Comptes non financiers et financiers des secteurs institutionnels, trimestriel"
+flux = "QSA"
+cle = "Q.N.{pays}.W0+W1.S1+S11+S12+S1M+S13....B9+B6G+P3+P5+B9F+B1GQ+NP+D9+D8.._Z._Z+_T.XDC._T.S.V.N._T"
+debut = "2010-Q1"
+producteur = "{institut} et {banque}"
+
+[pib_trim]
+titre = "PIB en valeur, trimestriel brut"
+flux = "QSA"
+cle = "Q.N.{pays}.W0.S1.S1._Z.B.B1GQ._Z._Z._Z.XDC._T.S.V.N._T"
+debut = "2025-Q1"
+producteur = "{institut}"
+
+[stocks]
+titre = "Actifs et passifs financiers par secteur et par instrument, fin d'année"
+flux = "QSA"
+cle = "Q.N.{pays}.W0+W1.S1+S11+S12+S1M+S13.S1.N.A+L.LE.F+F1+F2+F3+F4+F5+F511+F52+F6+F7+F8._Z+T._Z.XDC._T.S.V.N._T"
+debut = "2010-Q4"
+q4_seulement = true
+producteur = "{banque}"
+
+[qui_a_qui]
+titre = "Titres, crédits, actions cotées et parts de fonds, par détenteur et par émetteur résidents, fin d'année"
+flux = "QSA"
+cle = "Q.N.{pays}.W2.S11+S12+S1M+S13.S11+S12+S1M+S13.N.A.LE.F3+F4+F511+F52._Z+T._Z.XDC._T.S.V.N._T"
+debut = "2010-Q4"
+q4_seulement = true
+producteur = "{banque}"
+
+[taux]
+titre = "Taux souverain à dix ans, mensuel"
+flux = "IRS"
+cle = "M.{pays}.L.L40.CI.0000.EUR.N.Z"
+debut = "2015-01"
+producteur = "BCE"
+
+[taux_court]
+titre = "Taux au jour le jour de la zone euro (€STR), quotidien"
+flux = "EST"
+cle = "B.EU000A2X2A25.WT"
+debut = "2025-01-01"
+producteur = "BCE"

@@ -1,0 +1,41 @@
+annee,de,vers,operation,montant,detail
+2026,S1M,branche_maladie,D61,107800,Cotisations sociales
+2026,S1M,branche_maladie,D5,57400,Contribution sociale généralisée
+2026,S1N,branche_maladie,D2,62500,Impôts et taxes affectés
+2026,S1N,branche_maladie,D61,3700,"Autres cotisations et contributions, dont celles de l'État employeur"
+2026,S13,branche_maladie,D73,6300,Transferts d'autres branches et organismes
+2026,S1N,branche_maladie,D7,17300,Autres produits
+2026,branche_maladie,S1M,D632,248400,Prestations
+2026,branche_maladie,S13,D73,10800,Transferts à d'autres branches et organismes
+2026,branche_maladie,S1N,P2,8300,Gestion et autres charges
+2026,S1M,branche_vieillesse,D61,171400,Cotisations sociales
+2026,S1M,branche_vieillesse,D5,22800,Contribution sociale généralisée
+2026,S1N,branche_vieillesse,D2,25900,Impôts et taxes affectés
+2026,S1N,branche_vieillesse,D61,61600,"Autres cotisations et contributions, dont celles de l'État employeur"
+2026,S13,branche_vieillesse,D73,21700,Transferts d'autres branches et organismes
+2026,S1N,branche_vieillesse,D7,1100,Autres produits
+2026,branche_vieillesse,S1M,D62,302300,Prestations
+2026,branche_vieillesse,S13,D73,2100,Transferts à d'autres branches et organismes
+2026,branche_vieillesse,S1N,P2,3100,Gestion et autres charges
+2026,S1M,branche_famille,D61,43000,Cotisations sociales
+2026,S1M,branche_famille,D5,13100,Contribution sociale généralisée
+2026,S1N,branche_famille,D2,1900,Impôts et taxes affectés
+2026,S1N,branche_famille,D61,1000,"Autres cotisations et contributions, dont celles de l'État employeur"
+2026,S13,branche_famille,D73,200,Transferts d'autres branches et organismes
+2026,S1N,branche_famille,D7,900,Autres produits
+2026,branche_famille,S1M,D62,41700,Prestations
+2026,branche_famille,S13,D73,14400,Transferts à d'autres branches et organismes
+2026,branche_famille,S1N,P2,3300,Gestion et autres charges
+2026,S1M,branche_accidents_travail,D61,15900,Cotisations sociales
+2026,S1N,branche_accidents_travail,D61,300,"Autres cotisations et contributions, dont celles de l'État employeur"
+2026,S13,branche_accidents_travail,D73,100,Transferts d'autres branches et organismes
+2026,S1N,branche_accidents_travail,D7,800,Autres produits
+2026,branche_accidents_travail,S1M,D62,14400,Prestations
+2026,branche_accidents_travail,S13,D73,2400,Transferts à d'autres branches et organismes
+2026,branche_accidents_travail,S1N,P2,1200,Gestion et autres charges
+2026,S1M,branche_autonomie,D5,37100,Contribution sociale généralisée
+2026,S1N,branche_autonomie,D2,1100,Impôts et taxes affectés
+2026,S1N,branche_autonomie,D61,3600,"Autres cotisations et contributions, dont celles de l'État employeur"
+2026,branche_autonomie,S1M,D632,35900,Prestations
+2026,branche_autonomie,S13,D73,7300,Transferts à d'autres branches et organismes
+2026,branche_autonomie,S1N,P2,300,Gestion et autres charges

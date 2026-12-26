@@ -1,0 +1,4 @@
+nom = "Décisions d'une association"
+source = "Exemple, à adapter aux statuts"
+types = { resolution = "RES", decision = "DEC" }
+formalites = ["publication"]

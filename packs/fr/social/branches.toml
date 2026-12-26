@@ -1,0 +1,110 @@
+# The branches of the basic social security schemes, which the social security budget is voted on, and the old-age fund.
+# A branch covers every basic scheme; the national fund that runs it is only its main body.
+# Amounts: branches_2025.csv holds the totals of the accounts of 2025 (bill approving them, article 1, checked against the
+# Senate's report); branches_2026.csv the table by kind in annex 3 of the bill for 2026, in billions with one decimal.
+
+[types_relation.pilote]
+nom = "pilote"
+inverse = "est pilotée par"
+
+[acteurs.branche_maladie]
+nom = "Branche maladie"
+nature = "systeme_social"
+echelon = "national"
+source = "Projet de loi portant approbation des comptes de la sécurité sociale de l'année 2025"
+
+[acteurs.branche_accidents_travail]
+nom = "Branche accidents du travail et maladies professionnelles"
+nature = "systeme_social"
+echelon = "national"
+source = "Projet de loi portant approbation des comptes de la sécurité sociale de l'année 2025"
+
+[acteurs.branche_vieillesse]
+nom = "Branche vieillesse"
+nature = "systeme_social"
+echelon = "national"
+source = "Projet de loi portant approbation des comptes de la sécurité sociale de l'année 2025"
+
+[acteurs.branche_famille]
+nom = "Branche famille"
+nature = "systeme_social"
+echelon = "national"
+source = "Projet de loi portant approbation des comptes de la sécurité sociale de l'année 2025"
+
+[acteurs.branche_autonomie]
+nom = "Branche autonomie"
+nature = "systeme_social"
+echelon = "national"
+source = "Projet de loi portant approbation des comptes de la sécurité sociale de l'année 2025"
+
+[acteurs.fsv]
+nom = "Fonds de solidarité vieillesse"
+nature = "caisse"
+echelon = "national"
+source = "Projet de loi portant approbation des comptes de la sécurité sociale de l'année 2025"
+
+[[relations]]
+type = "fait_partie_de"
+de = "branche_maladie"
+vers = "securite_sociale"
+source = "Projet de loi portant approbation des comptes de la sécurité sociale de l'année 2025"
+
+[[relations]]
+type = "pilote"
+de = "cnam"
+vers = "branche_maladie"
+source = "Projet de loi portant approbation des comptes de la sécurité sociale de l'année 2025"
+
+[[relations]]
+type = "fait_partie_de"
+de = "branche_accidents_travail"
+vers = "securite_sociale"
+source = "Projet de loi portant approbation des comptes de la sécurité sociale de l'année 2025"
+
+[[relations]]
+type = "pilote"
+de = "cnam"
+vers = "branche_accidents_travail"
+source = "Projet de loi portant approbation des comptes de la sécurité sociale de l'année 2025"
+
+[[relations]]
+type = "fait_partie_de"
+de = "branche_vieillesse"
+vers = "securite_sociale"
+source = "Projet de loi portant approbation des comptes de la sécurité sociale de l'année 2025"
+
+[[relations]]
+type = "pilote"
+de = "cnav"
+vers = "branche_vieillesse"
+source = "Projet de loi portant approbation des comptes de la sécurité sociale de l'année 2025"
+
+[[relations]]
+type = "fait_partie_de"
+de = "branche_famille"
+vers = "securite_sociale"
+source = "Projet de loi portant approbation des comptes de la sécurité sociale de l'année 2025"
+
+[[relations]]
+type = "pilote"
+de = "cnaf"
+vers = "branche_famille"
+source = "Projet de loi portant approbation des comptes de la sécurité sociale de l'année 2025"
+
+[[relations]]
+type = "fait_partie_de"
+de = "branche_autonomie"
+vers = "securite_sociale"
+source = "Projet de loi portant approbation des comptes de la sécurité sociale de l'année 2025"
+
+[[relations]]
+type = "pilote"
+de = "cnsa"
+vers = "branche_autonomie"
+source = "Projet de loi portant approbation des comptes de la sécurité sociale de l'année 2025"
+
+[[relations]]
+type = "fait_partie_de"
+de = "fsv"
+vers = "securite_sociale"
+source = "Projet de loi portant approbation des comptes de la sécurité sociale de l'année 2025"

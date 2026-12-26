@@ -1,0 +1,59 @@
+# Figures read on the publishers' own pages, to compare with the extracts and with the model. Bn EUR unless stated.
+
+[[chiffres]]
+objet = "Déficit public 2025"
+mesure = "deficit"
+periode = "2025"
+valeur = 132.1
+source = "Destatis, 21 octobre 2026 : https://www.destatis.de/DE/Themen/Wirtschaft/Volkswirtschaftliche-Gesamtrechnungen-Inlandsprodukt/Tabellen/eu-stabilitaetspakt-defizit-deutschland.html"
+
+[[chiffres]]
+objet = "Dette publique fin 2025"
+mesure = "dette"
+periode = "2025"
+valeur = 2845.97
+source = "Destatis, 21 octobre 2026 : https://www.destatis.de/DE/Themen/Wirtschaft/Volkswirtschaftliche-Gesamtrechnungen-Inlandsprodukt/Tabellen/eu-stabilitaetspakt-defizit-deutschland.html"
+
+[[chiffres]]
+objet = "Solde de l'État fédéral"
+mesure = "solde.S1311"
+periode = "2025"
+valeur = -85.27
+source = "Destatis, 21 octobre 2026 : https://www.destatis.de/DE/Themen/Wirtschaft/Volkswirtschaftliche-Gesamtrechnungen-Inlandsprodukt/Tabellen/eu-stabilitaetspakt-defizit-deutschland.html"
+
+[[chiffres]]
+objet = "Solde des Länder"
+mesure = "solde.S1312"
+periode = "2025"
+valeur = -14.6
+source = "Destatis, 21 octobre 2026 : https://www.destatis.de/DE/Themen/Wirtschaft/Volkswirtschaftliche-Gesamtrechnungen-Inlandsprodukt/Tabellen/eu-stabilitaetspakt-defizit-deutschland.html"
+
+[[chiffres]]
+objet = "Solde des communes"
+mesure = "solde.S1313"
+periode = "2025"
+valeur = -30.97
+source = "Destatis, 21 octobre 2026 : https://www.destatis.de/DE/Themen/Wirtschaft/Volkswirtschaftliche-Gesamtrechnungen-Inlandsprodukt/Tabellen/eu-stabilitaetspakt-defizit-deutschland.html"
+
+[[chiffres]]
+objet = "Solde de la sécurité sociale"
+mesure = "solde.S1314"
+periode = "2025"
+valeur = -1.26
+source = "Destatis, 21 octobre 2026 : https://www.destatis.de/DE/Themen/Wirtschaft/Volkswirtschaftliche-Gesamtrechnungen-Inlandsprodukt/Tabellen/eu-stabilitaetspakt-defizit-deutschland.html"
+
+[dette_attendue]
+annee = 2031
+ratio = 75.6  # % of GDP
+note = "Le déficit visé est celui du FMI, la croissance et les taux sont ceux de l'OCDE"
+source = "FMI, octobre 2026 : https://www.imf.org/external/datamapper/GGXWDG_NGDP"
+
+[choc]  # adverse r-g scenario: debt higher by so many points of GDP
+mesure = "dette"
+points = 0.5
+croissance = -0.5
+debut = 2026
+annee = 2036
+valeur = 6.9
+note = "Scénario défavorable de la Commission européenne, dont le fil de l'eau n'est pas le même"
+source = "Commission européenne, Debt Sustainability Monitor 2025, Institutional Paper 332, février 2026"

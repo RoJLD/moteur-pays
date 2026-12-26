@@ -1,0 +1,18 @@
+nom = "Demande de subvention d'une association"
+source = "Exemple, à adapter à l'institution qui accorde la subvention"
+delai = { mois = 3 }
+silence = "aucun"
+incomplet = "suspend"
+etapes = ["recevabilité", "avis de la commission"]
+champs = [
+    { code = "association", nom = "Nom de l'association" },
+    { code = "montant", nom = "Montant demandé", type = "nombre" },
+    { code = "objet", nom = "Objet", type = "choix", choix = ["projet", "fonctionnement"] },
+    { code = "debut", nom = "Début du projet", type = "date", obligatoire = false },
+]
+pieces = [
+    { code = "statuts", nom = "Statuts" },
+    { code = "comptes", nom = "Comptes du dernier exercice" },
+    { code = "devis", nom = "Devis", obligatoire = false },
+]
+recours = [{ code = "interne", nom = "Réexamen par le bureau", delai = { mois = 1 } }]

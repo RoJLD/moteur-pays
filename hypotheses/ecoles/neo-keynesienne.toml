@@ -1,0 +1,16 @@
+nom = "Néo-keynésienne"
+ordre = 3
+idee = "La demande compte à court terme, l'offre à long terme : une mesure pèse deux à cinq ans, puis son effet s'estompe."
+reaction_taux = "commission"
+age = "cor_tresor"
+
+[leviers]
+fonctionnement = "mesange_2026"
+investissement = "mesange_2017"
+pensions = "cor_tresor"
+prestations = "cor_tresor"
+tva = "mesange_2026"
+impot_menages = "mesange_menages"
+cotisations_employeurs = "mesange_2017"
+impot_societes = "ofce_societes"
+patrimoine = "avant_garde"

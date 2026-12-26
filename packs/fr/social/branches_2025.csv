@@ -1,0 +1,13 @@
+annee,de,vers,operation,montant,detail
+2025,S1N,branche_maladie,OTR,246700,
+2025,branche_maladie,S1N,OTE,262600,
+2025,S1N,branche_accidents_travail,OTR,17200,
+2025,branche_accidents_travail,S1N,OTE,17400,
+2025,S1N,branche_vieillesse,OTR,297000,
+2025,branche_vieillesse,S1N,OTE,304100,
+2025,S1N,branche_famille,OTR,59700,
+2025,branche_famille,S1N,OTE,58500,
+2025,S1N,branche_autonomie,OTR,41900,
+2025,branche_autonomie,S1N,OTE,41800,
+2025,S1N,fsv,OTR,21800,
+2025,fsv,S1N,OTE,21400,

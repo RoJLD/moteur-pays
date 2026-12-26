@@ -1,0 +1,6 @@
+nom = "10 milliards de construction en plus"
+hypothese = "La construction achète surtout en France : plus de 70 % de la dépense devrait y rester en revenus."
+pack = "fr"
+
+[demande]               # M EUR addressed to branches in the country, before taxes on products
+FZ = 10000

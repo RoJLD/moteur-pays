@@ -1,0 +1,5 @@
+nom = "Vote ordinaire de l'Assemblée nationale coréenne"
+source = "Corée du Sud, Constitution, article 49 : majorité des membres présente, majorité des présents, rejet en cas d'égalité"
+methode = "majorite"
+participation = "1/2"
+conditions = [{ part = "1/2", base = "presents" }]

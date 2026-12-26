@@ -1,0 +1,10 @@
+nom = "Départ à la retraite plus tardif"
+ordre = 4
+hypothese = "Deux ans de plus en huit ans réduisent la dette sous toutes les écoles, car l'activité augmente au lieu de baisser."
+ecrite_le = 2026-12-26
+
+[[mesures]]
+levier = "age"
+montant = 2
+debut = 2028
+annees = 8

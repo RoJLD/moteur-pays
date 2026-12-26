@@ -1,0 +1,966 @@
+{
+ "openfisca_france": "177.1.9",
+ "mois": "2026-09",
+ "cas": {
+  "seul sans revenu": {
+   "salaire_net": [
+    0.0
+   ],
+   "salaire_imposable": [
+    0.0
+   ],
+   "reduction_generale": [
+    0.0
+   ],
+   "bonification": [
+    0.0
+   ],
+   "allocations_familiales": 0.0,
+   "complement_familial": 0.0,
+   "allocation_jeune_enfant": 0.0,
+   "rsa": 651.69,
+   "prime_activite": 0.0,
+   "minimum_vieillesse": 0.0,
+   "cotisations_employeur": [
+    -0.0
+   ],
+   "rentree_scolaire": 0.0,
+   "impot_sur_le_revenu": -0.0,
+   "parts": 1.0
+  },
+  "seul sans revenu, logé": {
+   "salaire_net": [
+    0.0
+   ],
+   "salaire_imposable": [
+    0.0
+   ],
+   "reduction_generale": [
+    0.0
+   ],
+   "bonification": [
+    0.0
+   ],
+   "allocations_familiales": 0.0,
+   "complement_familial": 0.0,
+   "allocation_jeune_enfant": 0.0,
+   "rsa": 573.49,
+   "prime_activite": 0.0,
+   "minimum_vieillesse": 0.0,
+   "cotisations_employeur": [
+    -0.0
+   ],
+   "rentree_scolaire": 0.0,
+   "impot_sur_le_revenu": -0.0,
+   "parts": 1.0
+  },
+  "seul, 500 bruts": {
+   "salaire_net": [
+    395.8
+   ],
+   "salaire_imposable": [
+    410.05
+   ],
+   "reduction_generale": [
+    201.05
+   ],
+   "bonification": [
+    0.0
+   ],
+   "allocations_familiales": 0.0,
+   "complement_familial": 0.0,
+   "allocation_jeune_enfant": 0.0,
+   "rsa": 255.89,
+   "prime_activite": 236.89,
+   "minimum_vieillesse": 0.0,
+   "cotisations_employeur": [
+    199.93
+   ],
+   "rentree_scolaire": 0.0,
+   "impot_sur_le_revenu": -0.0,
+   "parts": 1.0
+  },
+  "seul, 1000 bruts": {
+   "salaire_net": [
+    791.6
+   ],
+   "salaire_imposable": [
+    820.09
+   ],
+   "reduction_generale": [
+    402.1
+   ],
+   "bonification": [
+    16.16
+   ],
+   "allocations_familiales": 0.0,
+   "complement_familial": 0.0,
+   "allocation_jeune_enfant": 0.0,
+   "rsa": 0.0,
+   "prime_activite": 336.61,
+   "minimum_vieillesse": 0.0,
+   "cotisations_employeur": [
+    399.86
+   ],
+   "rentree_scolaire": 0.0,
+   "impot_sur_le_revenu": -0.0,
+   "parts": 1.0
+  },
+  "seul, 1500 bruts": {
+   "salaire_net": [
+    1187.4
+   ],
+   "salaire_imposable": [
+    1230.14
+   ],
+   "reduction_generale": [
+    603.15
+   ],
+   "bonification": [
+    114.09
+   ],
+   "allocations_familiales": 0.0,
+   "complement_familial": 0.0,
+   "allocation_jeune_enfant": 0.0,
+   "rsa": 0.0,
+   "prime_activite": 275.64,
+   "minimum_vieillesse": 0.0,
+   "cotisations_employeur": [
+    599.79
+   ],
+   "rentree_scolaire": 0.0,
+   "impot_sur_le_revenu": -0.0,
+   "parts": 1.0
+  },
+  "seul, 1867.02 bruts": {
+   "salaire_net": [
+    1477.93
+   ],
+   "salaire_imposable": [
+    1531.12
+   ],
+   "reduction_generale": [
+    707.23
+   ],
+   "bonification": [
+    185.98
+   ],
+   "allocations_familiales": 0.0,
+   "complement_familial": 0.0,
+   "allocation_jeune_enfant": 0.0,
+   "rsa": 0.0,
+   "prime_activite": 230.88,
+   "minimum_vieillesse": 0.0,
+   "cotisations_employeur": [
+    746.54
+   ],
+   "rentree_scolaire": 0.0,
+   "impot_sur_le_revenu": -0.0,
+   "parts": 1.0
+  },
+  "seul, 2300 bruts": {
+   "salaire_net": [
+    1820.67
+   ],
+   "salaire_imposable": [
+    1886.21
+   ],
+   "reduction_generale": [
+    503.93
+   ],
+   "bonification": [
+    240.63
+   ],
+   "allocations_familiales": 0.0,
+   "complement_familial": 0.0,
+   "allocation_jeune_enfant": 0.0,
+   "rsa": 0.0,
+   "prime_activite": 147.91,
+   "minimum_vieillesse": 0.0,
+   "cotisations_employeur": [
+    919.68
+   ],
+   "rentree_scolaire": 0.0,
+   "impot_sur_le_revenu": 505.0,
+   "parts": 1.0
+  },
+  "seul, 3000 bruts": {
+   "salaire_net": [
+    2374.79
+   ],
+   "salaire_imposable": [
+    2460.27
+   ],
+   "reduction_generale": [
+    302.4
+   ],
+   "bonification": [
+    240.63
+   ],
+   "allocations_familiales": 0.0,
+   "complement_familial": 0.0,
+   "allocation_jeune_enfant": 0.0,
+   "rsa": 0.0,
+   "prime_activite": 0.0,
+   "minimum_vieillesse": 0.0,
+   "cotisations_employeur": [
+    1199.58
+   ],
+   "rentree_scolaire": 0.0,
+   "impot_sur_le_revenu": 1495.0,
+   "parts": 1.0
+  },
+  "seul, 4500 bruts": {
+   "salaire_net": [
+    3561.77
+   ],
+   "salaire_imposable": [
+    3689.98
+   ],
+   "reduction_generale": [
+    124.65
+   ],
+   "bonification": [
+    240.63
+   ],
+   "allocations_familiales": 0.0,
+   "complement_familial": 0.0,
+   "allocation_jeune_enfant": 0.0,
+   "rsa": 0.0,
+   "prime_activite": 0.0,
+   "minimum_vieillesse": 0.0,
+   "cotisations_employeur": [
+    1808.87
+   ],
+   "rentree_scolaire": 0.0,
+   "impot_sur_le_revenu": 5060.0,
+   "parts": 1.0
+  },
+  "seul, 8000 bruts": {
+   "salaire_net": [
+    6369.11
+   ],
+   "salaire_imposable": [
+    6597.05
+   ],
+   "reduction_generale": [
+    0.0
+   ],
+   "bonification": [
+    240.63
+   ],
+   "allocations_familiales": 0.0,
+   "complement_familial": 0.0,
+   "allocation_jeune_enfant": 0.0,
+   "rsa": 0.0,
+   "prime_activite": 0.0,
+   "minimum_vieillesse": 0.0,
+   "cotisations_employeur": [
+    3216.08
+   ],
+   "rentree_scolaire": 0.0,
+   "impot_sur_le_revenu": 14479.0,
+   "parts": 1.0
+  },
+  "seul, 20000 bruts": {
+   "salaire_net": [
+    15987.53
+   ],
+   "salaire_imposable": [
+    16559.39
+   ],
+   "reduction_generale": [
+    0.0
+   ],
+   "bonification": [
+    240.63
+   ],
+   "allocations_familiales": 0.0,
+   "complement_familial": 0.0,
+   "allocation_jeune_enfant": 0.0,
+   "rsa": 0.0,
+   "prime_activite": 0.0,
+   "minimum_vieillesse": 0.0,
+   "cotisations_employeur": [
+    7871.65
+   ],
+   "rentree_scolaire": 0.0,
+   "impot_sur_le_revenu": 59395.0,
+   "parts": 1.0
+  },
+  "seul au Smic, logé": {
+   "salaire_net": [
+    1477.93
+   ],
+   "salaire_imposable": [
+    1531.12
+   ],
+   "reduction_generale": [
+    707.23
+   ],
+   "bonification": [
+    185.98
+   ],
+   "allocations_familiales": 0.0,
+   "complement_familial": 0.0,
+   "allocation_jeune_enfant": 0.0,
+   "rsa": 0.0,
+   "prime_activite": 154.28,
+   "minimum_vieillesse": 0.0,
+   "cotisations_employeur": [
+    746.54
+   ],
+   "rentree_scolaire": 0.0,
+   "impot_sur_le_revenu": -0.0,
+   "parts": 1.0
+  },
+  "parent seul sans revenu, deux enfants": {
+   "salaire_net": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "salaire_imposable": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reduction_generale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bonification": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "allocations_familiales": 153.01,
+   "complement_familial": 0.0,
+   "allocation_jeune_enfant": 0.0,
+   "rsa": 1020.03,
+   "prime_activite": 0.0,
+   "minimum_vieillesse": 0.0,
+   "cotisations_employeur": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "rentree_scolaire": 429.01,
+   "impot_sur_le_revenu": -0.0,
+   "parts": 2.5
+  },
+  "parent seul au Smic, un enfant": {
+   "salaire_net": [
+    1477.93,
+    0.0
+   ],
+   "salaire_imposable": [
+    1531.12,
+    0.0
+   ],
+   "reduction_generale": [
+    707.23,
+    0.0
+   ],
+   "bonification": [
+    185.98,
+    0.0
+   ],
+   "allocations_familiales": 0.0,
+   "complement_familial": 0.0,
+   "allocation_jeune_enfant": 0.0,
+   "rsa": 0.0,
+   "prime_activite": 550.01,
+   "minimum_vieillesse": 0.0,
+   "cotisations_employeur": [
+    746.54,
+    -0.0
+   ],
+   "rentree_scolaire": 429.01,
+   "impot_sur_le_revenu": -0.0,
+   "parts": 2.0
+  },
+  "parent seul, 3000, deux enfants": {
+   "salaire_net": [
+    2374.79,
+    0.0,
+    0.0
+   ],
+   "salaire_imposable": [
+    2460.27,
+    0.0,
+    0.0
+   ],
+   "reduction_generale": [
+    302.4,
+    0.0,
+    0.0
+   ],
+   "bonification": [
+    240.63,
+    0.0,
+    0.0
+   ],
+   "allocations_familiales": 153.01,
+   "complement_familial": 0.0,
+   "allocation_jeune_enfant": 0.0,
+   "rsa": 0.0,
+   "prime_activite": 283.04,
+   "minimum_vieillesse": 0.0,
+   "cotisations_employeur": [
+    1199.58,
+    -0.0,
+    -0.0
+   ],
+   "rentree_scolaire": 881.68,
+   "impot_sur_le_revenu": -0.0,
+   "parts": 2.5
+  },
+  "parent seul, 6000, trois enfants": {
+   "salaire_net": [
+    4764.92,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "salaire_imposable": [
+    4935.87,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reduction_generale": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bonification": [
+    240.63,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "allocations_familiales": 425.57,
+   "complement_familial": 199.15,
+   "allocation_jeune_enfant": 0.0,
+   "rsa": 0.0,
+   "prime_activite": 0.0,
+   "minimum_vieillesse": 0.0,
+   "cotisations_employeur": [
+    2411.96,
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "rentree_scolaire": 0.0,
+   "impot_sur_le_revenu": 1134.0,
+   "parts": 3.5
+  },
+  "parent seul au Smic, bébé": {
+   "salaire_net": [
+    1477.93,
+    0.0
+   ],
+   "salaire_imposable": [
+    1531.12,
+    0.0
+   ],
+   "reduction_generale": [
+    707.23,
+    0.0
+   ],
+   "bonification": [
+    185.98,
+    0.0
+   ],
+   "allocations_familiales": 0.0,
+   "complement_familial": 0.0,
+   "allocation_jeune_enfant": 199.15,
+   "rsa": 0.0,
+   "prime_activite": 486.28,
+   "minimum_vieillesse": 0.0,
+   "cotisations_employeur": [
+    746.54,
+    -0.0
+   ],
+   "rentree_scolaire": 0.0,
+   "impot_sur_le_revenu": -0.0,
+   "parts": 2.0
+  },
+  "couple, 4000 et 2000, bébé et enfant": {
+   "salaire_net": [
+    3166.39,
+    1583.2,
+    0.0,
+    0.0
+   ],
+   "salaire_imposable": [
+    3280.36,
+    1640.18,
+    0.0,
+    0.0
+   ],
+   "reduction_generale": [
+    158.8,
+    635.6,
+    0.0,
+    0.0
+   ],
+   "bonification": [
+    240.63,
+    212.03,
+    0.0,
+    0.0
+   ],
+   "allocations_familiales": 153.01,
+   "complement_familial": 0.0,
+   "allocation_jeune_enfant": 99.58,
+   "rsa": 0.0,
+   "prime_activite": 0.0,
+   "minimum_vieillesse": 0.0,
+   "cotisations_employeur": [
+    1599.44,
+    799.72,
+    -0.0,
+    -0.0
+   ],
+   "rentree_scolaire": 0.0,
+   "impot_sur_le_revenu": 1448.0,
+   "parts": 3.0
+  },
+  "couple sans revenu, deux enfants": {
+   "salaire_net": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "salaire_imposable": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reduction_generale": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bonification": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "allocations_familiales": 153.01,
+   "complement_familial": 0.0,
+   "allocation_jeune_enfant": 0.0,
+   "rsa": 1215.54,
+   "prime_activite": 0.0,
+   "minimum_vieillesse": 0.0,
+   "cotisations_employeur": [
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "rentree_scolaire": 429.01,
+   "impot_sur_le_revenu": -0.0,
+   "parts": 3.0
+  },
+  "couple, un Smic, trois enfants": {
+   "salaire_net": [
+    1477.93,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "salaire_imposable": [
+    1531.12,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reduction_generale": [
+    707.23,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bonification": [
+    185.98,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "allocations_familiales": 349.06,
+   "complement_familial": 298.75,
+   "allocation_jeune_enfant": 0.0,
+   "rsa": 0.0,
+   "prime_activite": 640.08,
+   "minimum_vieillesse": 0.0,
+   "cotisations_employeur": [
+    746.54,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "rentree_scolaire": 881.68,
+   "impot_sur_le_revenu": -0.0,
+   "parts": 4.0
+  },
+  "couple, deux Smic, deux enfants": {
+   "salaire_net": [
+    1477.93,
+    1477.93,
+    0.0,
+    0.0
+   ],
+   "salaire_imposable": [
+    1531.12,
+    1531.12,
+    0.0,
+    0.0
+   ],
+   "reduction_generale": [
+    707.23,
+    707.23,
+    0.0,
+    0.0
+   ],
+   "bonification": [
+    185.98,
+    185.98,
+    0.0,
+    0.0
+   ],
+   "allocations_familiales": 153.01,
+   "complement_familial": 0.0,
+   "allocation_jeune_enfant": 0.0,
+   "rsa": 0.0,
+   "prime_activite": 372.57,
+   "minimum_vieillesse": 0.0,
+   "cotisations_employeur": [
+    746.54,
+    746.54,
+    -0.0,
+    -0.0
+   ],
+   "rentree_scolaire": 881.68,
+   "impot_sur_le_revenu": -0.0,
+   "parts": 3.0
+  },
+  "couple, deux Smic": {
+   "salaire_net": [
+    1477.93,
+    1477.93
+   ],
+   "salaire_imposable": [
+    1531.12,
+    1531.12
+   ],
+   "reduction_generale": [
+    707.23,
+    707.23
+   ],
+   "bonification": [
+    185.98,
+    185.98
+   ],
+   "allocations_familiales": 0.0,
+   "complement_familial": 0.0,
+   "allocation_jeune_enfant": 0.0,
+   "rsa": 0.0,
+   "prime_activite": 142.61,
+   "minimum_vieillesse": 0.0,
+   "cotisations_employeur": [
+    746.54,
+    746.54
+   ],
+   "rentree_scolaire": 0.0,
+   "impot_sur_le_revenu": 94.0,
+   "parts": 2.0
+  },
+  "couple, 3000 et 2500, deux enfants": {
+   "salaire_net": [
+    2374.79,
+    1978.99,
+    0.0,
+    0.0
+   ],
+   "salaire_imposable": [
+    2460.27,
+    2050.23,
+    0.0,
+    0.0
+   ],
+   "reduction_generale": [
+    302.4,
+    433.75,
+    0.0,
+    0.0
+   ],
+   "bonification": [
+    240.63,
+    240.63,
+    0.0,
+    0.0
+   ],
+   "allocations_familiales": 153.01,
+   "complement_familial": 0.0,
+   "allocation_jeune_enfant": 0.0,
+   "rsa": 0.0,
+   "prime_activite": 0.0,
+   "minimum_vieillesse": 0.0,
+   "cotisations_employeur": [
+    1199.58,
+    999.65,
+    -0.0,
+    -0.0
+   ],
+   "rentree_scolaire": 0.0,
+   "impot_sur_le_revenu": 741.0,
+   "parts": 3.0
+  },
+  "couple, 5000 et 4000, trois enfants": {
+   "salaire_net": [
+    3962.82,
+    3166.39,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "salaire_imposable": [
+    4105.28,
+    3280.36,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reduction_generale": [
+    109.0,
+    158.8,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bonification": [
+    240.63,
+    240.63,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "allocations_familiales": 425.57,
+   "complement_familial": 0.0,
+   "allocation_jeune_enfant": 0.0,
+   "rsa": 0.0,
+   "prime_activite": 0.0,
+   "minimum_vieillesse": 0.0,
+   "cotisations_employeur": [
+    2009.9,
+    1599.44,
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "rentree_scolaire": 0.0,
+   "impot_sur_le_revenu": 3670.0,
+   "parts": 4.0
+  },
+  "couple, 9000 et 6000, trois enfants": {
+   "salaire_net": [
+    7171.21,
+    4764.92,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "salaire_imposable": [
+    7427.64,
+    4935.87,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reduction_generale": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bonification": [
+    240.63,
+    240.63,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "allocations_familiales": 106.39,
+   "complement_familial": 0.0,
+   "allocation_jeune_enfant": 0.0,
+   "rsa": 0.0,
+   "prime_activite": 0.0,
+   "minimum_vieillesse": 0.0,
+   "cotisations_employeur": [
+    3618.14,
+    2411.96,
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "rentree_scolaire": 0.0,
+   "impot_sur_le_revenu": 19038.0,
+   "parts": 4.0
+  },
+  "retraité, 600": {
+   "salaire_net": [
+    0.0
+   ],
+   "salaire_imposable": [
+    0.0
+   ],
+   "reduction_generale": [
+    0.0
+   ],
+   "bonification": [
+    0.0
+   ],
+   "allocations_familiales": 0.0,
+   "complement_familial": 0.0,
+   "allocation_jeune_enfant": 0.0,
+   "rsa": 0.0,
+   "prime_activite": 0.0,
+   "minimum_vieillesse": 443.6,
+   "cotisations_employeur": [
+    -0.0
+   ],
+   "rentree_scolaire": 0.0,
+   "impot_sur_le_revenu": -0.0,
+   "parts": 1.0
+  },
+  "retraité, 1500": {
+   "salaire_net": [
+    0.0
+   ],
+   "salaire_imposable": [
+    0.0
+   ],
+   "reduction_generale": [
+    0.0
+   ],
+   "bonification": [
+    0.0
+   ],
+   "allocations_familiales": 0.0,
+   "complement_familial": 0.0,
+   "allocation_jeune_enfant": 0.0,
+   "rsa": 0.0,
+   "prime_activite": 0.0,
+   "minimum_vieillesse": 0.0,
+   "cotisations_employeur": [
+    -0.0
+   ],
+   "rentree_scolaire": 0.0,
+   "impot_sur_le_revenu": -0.0,
+   "parts": 1.0
+  },
+  "retraité, 3500": {
+   "salaire_net": [
+    0.0
+   ],
+   "salaire_imposable": [
+    0.0
+   ],
+   "reduction_generale": [
+    0.0
+   ],
+   "bonification": [
+    0.0
+   ],
+   "allocations_familiales": 0.0,
+   "complement_familial": 0.0,
+   "allocation_jeune_enfant": 0.0,
+   "rsa": 0.0,
+   "prime_activite": 0.0,
+   "minimum_vieillesse": 0.0,
+   "cotisations_employeur": [
+    -0.0
+   ],
+   "rentree_scolaire": 0.0,
+   "impot_sur_le_revenu": 4444.0,
+   "parts": 1.0
+  },
+  "couple de retraités, 1000 et 300": {
+   "salaire_net": [
+    0.0,
+    0.0
+   ],
+   "salaire_imposable": [
+    0.0,
+    0.0
+   ],
+   "reduction_generale": [
+    0.0,
+    0.0
+   ],
+   "bonification": [
+    0.0,
+    0.0
+   ],
+   "allocations_familiales": 0.0,
+   "complement_familial": 0.0,
+   "allocation_jeune_enfant": 0.0,
+   "rsa": 0.0,
+   "prime_activite": 0.0,
+   "minimum_vieillesse": 320.18,
+   "cotisations_employeur": [
+    -0.0,
+    -0.0
+   ],
+   "rentree_scolaire": 0.0,
+   "impot_sur_le_revenu": -0.0,
+   "parts": 2.0
+  },
+  "couple de retraités, 2200 et 1500": {
+   "salaire_net": [
+    0.0,
+    0.0
+   ],
+   "salaire_imposable": [
+    0.0,
+    0.0
+   ],
+   "reduction_generale": [
+    0.0,
+    0.0
+   ],
+   "bonification": [
+    0.0,
+    0.0
+   ],
+   "allocations_familiales": 0.0,
+   "complement_familial": 0.0,
+   "allocation_jeune_enfant": 0.0,
+   "rsa": 0.0,
+   "prime_activite": 0.0,
+   "minimum_vieillesse": 0.0,
+   "cotisations_employeur": [
+    -0.0,
+    -0.0
+   ],
+   "rentree_scolaire": 0.0,
+   "impot_sur_le_revenu": 1195.0,
+   "parts": 2.0
+  }
+ }
+}

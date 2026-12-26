@@ -1,0 +1,10 @@
+{
+  "etat": {
+    "titre": "api-lannuaire-administration",
+    "source": "https://api-lannuaire.service-public.fr/explore/dataset/api-lannuaire-administration/",
+    "licence": "Licence Ouverte 2.0",
+    "extrait_le": "2026-12-26",
+    "observations": 455,
+    "sha256": "27809115a2d4af49117cd60c0dff12ba13c8db0d2c03da1c698511554abadcd9"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "balances": {
+    "titre": "Balances comptables par catégorie de collectivité, budgets principaux",
+    "source": [
+      "https://data.economie.gouv.fr/explore/dataset/balances-comptables-des-communes-en-2025/",
+      "https://data.economie.gouv.fr/explore/dataset/balances-comptables-des-departements/",
+      "https://data.economie.gouv.fr/explore/dataset/balances-comptables-des-regions-/",
+      "https://data.economie.gouv.fr/explore/dataset/balances-comptables-des-groupements-a-fiscalite-propre-depuis-2010/"
+    ],
+    "licence": "Licence Ouverte 2.0",
+    "extrait_le": "2026-12-26",
+    "observations": 9405,
+    "sha256": "0236c49cb8d08c25c10eb0dcdee10a0cdf6e899dfea66e0bd830785b0ed3ae41"
+  }
+}

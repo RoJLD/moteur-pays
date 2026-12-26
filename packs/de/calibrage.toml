@@ -1,0 +1,35 @@
+# Starting point of the projection for Germany. Ratios are in % of GDP. Values are copied from the
+# extracts named in `source`, in ocde/extraits, and a test compares them.
+
+[projection]
+premiere_annee = 2026
+derniere_annee = 2035
+
+[deficit_vise]  # turned into a primary balance by the model, then held constant from the last year on
+2026 = 4.3
+2027 = 4.6
+2028 = 4.5
+2029 = 4.2
+2030 = 4.1
+2031 = 4.0
+source = "FMI, Perspectives de l'économie mondiale, octobre 2026 (extrait fmi)"
+
+[croissance_nominale]  # in %; the last year holds from then on
+2026 = 4.1
+2027 = 4.6
+2028 = 3.6
+2029 = 2.7
+source = "2026 à 2028 : OCDE, Perspectives n° 120 (extrait perspectives). Ensuite : croissance en volume et inflation de 2031 selon le FMI (extrait fmi)"
+
+[taux_long]  # on borrowing issued for more than a year, in %; the last year holds from then on
+2026 = 3.1
+2027 = 3.4
+2028 = 3.4
+source = "OCDE, Perspectives n° 120, taux à dix ans (extrait perspectives)"
+
+[taux_court]  # on borrowing issued for a year or less, in %; the last year holds from then on
+2025 = 2.2
+2026 = 2.4
+2027 = 2.8
+2028 = 2.6
+source = "OCDE, Perspectives n° 120, taux à trois mois (extrait perspectives)"

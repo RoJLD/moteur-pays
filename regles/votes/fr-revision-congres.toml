@@ -1,0 +1,4 @@
+nom = "Révision constitutionnelle par le Congrès"
+source = "France, Constitution, article 89 : trois cinquièmes des suffrages exprimés"
+methode = "majorite"
+conditions = [{ part = "3/5", strict = false }]

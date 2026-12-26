@@ -1,0 +1,74 @@
+# Figures read on the publishers' own pages, to compare with the extracts and with the model. Bn EUR unless stated.
+
+
+[[chiffres]]
+objet = "Déficit public 2025"
+mesure = "deficit"
+periode = "2025"
+valeur = 152.5
+note = "Page Insee de mai 2026 ; l'extrait est plus récent"
+source = "Insee Première n° 2106 : https://www.insee.fr/fr/statistiques/8997691?sommaire=8071406"
+
+[[chiffres]]
+objet = "Dette publique fin 2025"
+mesure = "dette"
+periode = "2025"
+valeur = 3460.5
+note = "L'Insee donne lui-même 3 460,1 depuis décembre 2026"
+source = "Insee Première n° 2106"
+
+[[chiffres]]
+objet = "Intérêts versés 2025"
+mesure = "interets"
+periode = "2025"
+valeur = 64.7
+note = "L'Insee publie ce montant hors correction Sifim"
+source = "Insee Première n° 2106"
+
+[[chiffres]]
+objet = "Solde de l'État et des organismes centraux"
+mesure = "solde.S1311"
+periode = "2025"
+valeur = -130.3  # State -128.1 and other central bodies -2.2
+source = "Insee Première n° 2106"
+
+[[chiffres]]
+objet = "Solde des collectivités locales"
+mesure = "solde.S1313"
+periode = "2025"
+valeur = -15.6
+source = "Insee Première n° 2106"
+
+[[chiffres]]
+objet = "Solde de la sécurité sociale"
+mesure = "solde.S1314"
+periode = "2025"
+valeur = -6.7
+note = "Page Insee de mai 2026"
+source = "Insee Première n° 2106"
+
+[[chiffres]]
+objet = "Dette publique fin septembre 2026"
+mesure = "dette"
+periode = "2026-Q3"
+valeur = 3631.2
+source = "Insee, 18 décembre 2026 : https://www.insee.fr/fr/statistiques/9203481"
+
+[dette_attendue]
+annee = 2027
+ratio = 122.0  # % of GDP
+note = "En dessous, car le modèle suppose que la dette ne monte que du déficit, sans opération de trésorerie"
+source = "Sénat, budget de 2027 : https://www.senat.fr/rap/l26-156-1/l26-156-117.html"
+
+[choc]  # what interest costs more, bn EUR
+mesure = "interets"
+points = 1.0
+debut = 2027
+annee = 2035
+valeur = 40.0
+note = "Au-dessus, car la dette du fil de l'eau continue de grossir jusqu'en 2035"
+source = "Sénat, budget de 2027 : https://www.senat.fr/rap/l26-156-1/l26-156-117.html"
+source_aft = "Agence France Trésor citée par le Sénat, dette de l'État seul : https://www.senat.fr/rap/l26-156-313/l26-156-3131.pdf"
+etat_an_1 = 3.4
+etat_an_5 = 22.5
+etat_an_9 = 33.0

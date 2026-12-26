@@ -1,0 +1,124 @@
+# Operations of the national accounts (SNA 2008, ESA 2010) that make up a government's revenue and spending.
+nom = "Opérations"
+source = "SCN 2008 et SEC 2010, chapitres 3 et 4"
+
+[postes.P1O]
+nom = "Ventes et production propre"
+
+[postes.P11]
+nom = "Ventes de biens et services"
+parent = "P1O"
+
+[postes.P12]
+nom = "Production pour son propre usage, sans paiement"
+parent = "P1O"
+
+[postes.P131]
+nom = "Droits et redevances payés par les usagers"
+parent = "P1O"
+
+[postes.P2]
+nom = "Achats courants"
+
+[postes.P5]
+nom = "Investissement"
+
+[postes.NP]
+nom = "Achats nets de terrains et d'autres actifs non produits"
+
+[postes.D1]
+nom = "Salaires et cotisations des agents"
+
+[postes.D2]
+nom = "Impôts sur la production et les importations"
+
+[postes.D211]
+nom = "TVA"
+parent = "D2"
+
+[postes.D29]
+nom = "Autres impôts sur la production"
+parent = "D2"
+
+[postes.D3]
+nom = "Subventions"
+
+[postes.D39]
+nom = "Subventions sur la production"
+parent = "D3"
+
+[postes.D4]
+nom = "Revenus de la propriété"
+
+[postes.D41]
+nom = "Intérêts"
+parent = "D4"
+
+[postes.D5]
+nom = "Impôts sur le revenu et le patrimoine"
+
+[postes.D51M]
+nom = "Impôts sur le revenu des ménages"
+parent = "D5"
+
+[postes.D51O]
+nom = "Impôts sur les bénéfices des sociétés"
+parent = "D5"
+
+[postes.D61]
+nom = "Cotisations sociales"
+
+[postes.D611]
+nom = "Cotisations des employeurs"
+parent = "D61"
+
+[postes.D613]
+nom = "Cotisations des ménages"
+parent = "D61"
+
+[postes.D62]
+nom = "Prestations sociales en espèces"
+
+[postes.D632]
+nom = "Soins et services remboursés ou payés aux ménages"
+
+[postes.D7]
+nom = "Autres transferts courants"
+
+[postes.D71]
+nom = "Primes d'assurance"
+parent = "D7"
+
+[postes.D73]
+nom = "Transferts entre administrations"
+parent = "D7"
+
+[postes.D74]
+nom = "Coopération internationale"
+parent = "D7"
+
+[postes.D75]
+nom = "Transferts divers, dont associations"
+parent = "D7"
+
+[postes.D76]
+nom = "Contribution au budget européen"
+parent = "D7"
+
+[postes.D8]
+nom = "Ajustement des droits à pension"
+
+[postes.D9]
+nom = "Transferts en capital"
+
+[postes.F4]
+nom = "Prêts et avances"
+
+[postes.F5]
+nom = "Participations et fonds propres"
+
+[postes.OTE]
+nom = "Dépenses dont la nature n'est pas publiée"
+
+[postes.OTR]
+nom = "Recettes dont la nature n'est pas publiée"

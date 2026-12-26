@@ -1,0 +1,6 @@
+nom = "États-Unis"
+monnaie = "$"
+code = "USA"            # the OECD's country code
+annees = [2021, 2024]   # 2021 is the last year with emissions for every branch
+arrondi = 10.0          # M USD
+emissions = "EMISSIONS_UNFCCC"  # estimated by the OECD: the reported accounts only have 12 branches. CO2 only

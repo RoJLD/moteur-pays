@@ -1,0 +1,5 @@
+nom = "Actes d'une commune"
+source = "France, code général des collectivités territoriales, article L. 2131-1 ; recours : code de justice administrative, article R. 421-1"
+types = { deliberation = "DEL", arrete = "ARR" }
+formalites = ["publication", "transmission"]  # transmission to the State's representative; some acts are exempt, not covered here
+recours = { mois = 2, franc = true, report = true }

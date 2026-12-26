@@ -1,0 +1,27 @@
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    if: ${{ !github.event.repository.private }}  # starts once the repository is public
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install pytest==9.1.1 ruff==0.16.9
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: python -m pytest -q -ra  # Node.js comes with the runner, so the browser model is tested too

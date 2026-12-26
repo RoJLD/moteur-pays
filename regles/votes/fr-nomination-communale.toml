@@ -1,0 +1,5 @@
+nom = "Nomination par un conseil municipal"
+source = "France, code général des collectivités territoriales, article L. 2121-21"
+methode = "election"
+tours = ["absolue", "absolue", "relative"]
+departage = ["ordre"]  # the older candidate wins: give the candidates from oldest to youngest

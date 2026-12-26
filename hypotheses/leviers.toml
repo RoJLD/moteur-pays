@@ -1,0 +1,62 @@
+# The measures a plan can hold, in the order they are shown. A positive amount improves the public balance: less spending
+# or more tax. A negative one does the opposite. `assiette` is what the measure bears on, read in packs/<code>/structure.
+
+[fonctionnement]
+nom = "Fonctionnement des services publics"
+plus = "Économies sur les salaires et les achats publics"
+moins = "Moyens supplémentaires"
+assiette = { natures = ["D1", "P2"] }
+
+[investissement]
+nom = "Investissement public"
+plus = "Moins d'investissement"
+moins = "Plus d'investissement"
+assiette = { natures = ["P51G"] }
+
+[pensions]
+nom = "Pensions de retraite"
+plus = "Pensions qui montent moins vite que les prix"
+moins = "Pensions revalorisées"
+assiette = { fonctions = ["GF1002"] }
+
+[prestations]
+nom = "Autres prestations versées aux ménages"
+plus = "Prestations réduites"
+moins = "Prestations augmentées"
+assiette = { fonctions = ["GF1001", "GF1003", "GF1004", "GF1005", "GF1006", "GF1007"] }
+
+[age]
+nom = "Âge de la retraite"
+plus = "Départ plus tardif"
+moins = "Départ plus précoce"
+unite = "an"
+
+[tva]
+nom = "TVA"
+plus = "TVA augmentée"
+moins = "TVA baissée"
+assiette = { impots = ["T_5111"] }
+
+[impot_menages]
+nom = "Impôt sur le revenu et CSG"
+plus = "Impôt augmenté"
+moins = "Impôt baissé"
+assiette = { impots = ["T_1100"] }
+
+[cotisations_employeurs]
+nom = "Cotisations des employeurs"
+plus = "Cotisations augmentées"
+moins = "Cotisations baissées"
+assiette = { impots = ["T_2200"] }
+
+[impot_societes]
+nom = "Impôt sur les sociétés"
+plus = "Impôt augmenté"
+moins = "Impôt baissé"
+assiette = { impots = ["T_1200"] }
+
+[patrimoine]
+nom = "Impôts sur le patrimoine"
+plus = "Impôts augmentés"
+moins = "Impôts baissés"
+assiette = { impots = ["T_4000"] }

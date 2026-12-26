@@ -1,0 +1,21 @@
+# Read by hand to check modules/menages. Never used in a calculation.
+
+[prelevements_directs]
+source = "Insee, Redistribution monétaire, novembre 2025, revenus 2024"
+url = "https://www.insee.fr/fr/statistiques/8612544"
+unite = "euros par an et par unité de consommation"
+QG1 = 590
+QG2 = 1570
+QG3 = 2780
+QG4 = 4690
+QG5 = 16550
+
+[niveau_de_vie]
+source = "Insee, Redistribution monétaire, novembre 2025, revenus 2024"
+url = "https://www.insee.fr/fr/statistiques/8612544"
+unite = "euros par an et par unité de consommation, après redistribution"
+QG1 = 14100
+QG2 = 21110
+QG3 = 26740
+QG4 = 33880
+QG5 = 58690

@@ -1,0 +1,7 @@
+nom = "Première tranche d'impôt à 14 % au lieu de 11 %"
+raison = "Voir qui la paie parmi les cas types"
+
+[[baremes.impot_revenu.versions]]
+debut = 2026-09-01
+tranches = [[0, 0], [11600, 0.14], [29579, 0.30], [84577, 0.41], [181917, 0.45]]
+source = "Essai, aucun texte"

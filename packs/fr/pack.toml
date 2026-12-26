@@ -1,0 +1,89 @@
+format = 1
+nom = "France"
+monnaie = "€"
+institutions = ["institutions.toml", "budget/operateurs.toml", "social/branches.toml", "annuaire/administrations.toml"]
+
+[programmes]
+liste = "budget/programmes.toml"
+fonctions = "budget/fonctions.toml"
+
+# The files of the budget are written by packs/fr/budget_etat.py.
+[jeux.budget_projet_2025]
+nom = "Projet de budget de l'État pour 2025, par ministère"
+source = "Projet de loi de finances pour 2025, dépenses selon destination et recettes du budget général, data.economie.gouv.fr"
+etape = "prevu"
+fichier = "budget/projet_2025.csv"
+
+[jeux.budget_execute_2024]
+nom = "Budget de l'État exécuté en 2024, par programme"
+source = "Rapport sur l'impact environnemental du budget de l'État annexé au projet de loi de finances pour 2026, data.economie.gouv.fr"
+etape = "execute"
+fichier = "budget/execution_2024.csv"
+
+[jeux.budget_vote_2025]
+nom = "Budget de l'État voté pour 2025, par programme"
+source = "Rapport sur l'impact environnemental du budget de l'État annexé au projet de loi de finances pour 2026, data.economie.gouv.fr"
+etape = "vote"
+fichier = "budget/loi_2025.csv"
+
+[jeux.budget_projet_2026]
+nom = "Projet de budget de l'État pour 2026, par programme"
+source = "Rapport sur l'impact environnemental du budget de l'État annexé au projet de loi de finances pour 2026, data.economie.gouv.fr"
+etape = "prevu"
+fichier = "budget/projet_2026.csv"
+
+[jeux.operateurs_vote_2026]
+nom = "Ce que l'État verse à ses opérateurs, loi de finances pour 2026"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027, data.economie.gouv.fr"
+etape = "vote"
+fichier = "budget/operateurs_2026.csv"
+
+[jeux.operateurs_projet_2027]
+nom = "Ce que l'État verse à ses opérateurs, projet pour 2027"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027, data.economie.gouv.fr"
+etape = "prevu"
+fichier = "budget/operateurs_2027.csv"
+
+# The local accounts are written by packs/fr/local.py. One set for each kind of authority: both sides declare what they pay
+# each other, so these sets are never added up.
+[jeux.communes_2025]
+nom = "Comptes des communes, 2025"
+source = "Balances comptables des communes, budgets principaux, data.economie.gouv.fr"
+etape = "execute"
+fichier = "local/communes_2025.csv"
+
+[jeux.departements_2025]
+nom = "Comptes des départements et de la métropole de Lyon, 2025"
+source = "Balances comptables des départements, budgets principaux, data.economie.gouv.fr"
+etape = "execute"
+fichier = "local/departements_2025.csv"
+
+[jeux.regions_2025]
+nom = "Comptes des régions et collectivités uniques, 2025"
+source = "Balances comptables des régions, budgets principaux, data.economie.gouv.fr"
+etape = "execute"
+fichier = "local/regions_2025.csv"
+
+[jeux.intercommunalites_2025]
+nom = "Comptes des intercommunalités à fiscalité propre, 2025"
+source = "Balances comptables des groupements à fiscalité propre, budgets principaux, data.economie.gouv.fr"
+etape = "execute"
+fichier = "local/intercommunalites_2025.csv"
+
+[jeux.sociale_2025]
+nom = "Comptes de la Sécurité sociale par branche, 2025"
+source = "Projet de loi portant approbation des comptes de la sécurité sociale de l'année 2025, https://www.senat.fr/tableau-historique/pjl25-727.html"
+etape = "execute"
+fichier = "social/branches_2025.csv"
+
+[jeux.sociale_2026]
+nom = "Budget de la Sécurité sociale par branche, projet pour 2026"
+source = "Projet de loi de financement de la sécurité sociale pour 2026, annexe 3, tableau 5"
+etape = "prevu"
+fichier = "social/branches_2026.csv"
+
+[jeux.associations_2020]
+nom = "Subventions de l'État aux associations, versées en 2020"
+source = "Annexe Effort financier de l'État en faveur des associations au projet de loi de finances pour 2022, data.economie.gouv.fr"
+etape = "execute"
+fichier = "budget/associations_2020.csv"

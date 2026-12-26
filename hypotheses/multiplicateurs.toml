@@ -1,0 +1,20 @@
+# The prototype's only behavioural assumption: how much GDP is lost, for good, per point of GDP of primary effort.
+# Range and values: https://fipeco.fr/fiche/Leffet-multiplicateur-dune-variation-du-déficit-public
+
+[faible]
+nom = "Effet faible"
+valeur = 0.3
+source = "Bas de la fourchette de 0,3 à 1,7 relevée par Fipeco à un horizon de 1 à 5 ans"
+qui = "Lecture proche des écoles de l'offre et de l'orthodoxie budgétaire"
+
+[central]
+nom = "Effet moyen"
+valeur = 0.9
+source = "Mésange (Insee et DG Trésor, 2017), toutes dépenses publiques, à 5 ans, cité par Fipeco"
+qui = "Lecture proche des modèles des institutions"
+
+[fort]
+nom = "Effet fort"
+valeur = 1.7
+source = "Haut de la fourchette de 0,3 à 1,7 relevée par Fipeco"
+qui = "Lecture proche des écoles de la demande"

@@ -1,0 +1,16 @@
+nom = "Investir, payé par le cinquième le plus aisé"
+hypothese = "L'activité monte nettement, car les plus aisés ne portent qu'une partie de la demande ; le circuit surestime la baisse de leur consommation, puisqu'il fait réagir tous les ménages pareil."
+ecrite_le = 2026-12-26
+
+[[mesures]]
+levier = "investissement"
+montant = -0.5
+debut = 2027
+annees = 2
+
+[[mesures]]
+levier = "impot_menages"
+montant = 0.5
+debut = 2027
+annees = 2
+part = "aises"

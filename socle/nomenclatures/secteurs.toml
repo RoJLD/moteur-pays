@@ -1,0 +1,53 @@
+# Institutional sectors of the national accounts (SNA 2008, ESA 2010).
+# RDM is this repository's own code for the rest of the world, S2 in the source. S1N is the source's code for "not sectorised".
+nom = "Secteurs institutionnels"
+source = "SCN 2008 et SEC 2010, chapitre 2"
+
+[postes.S1]
+nom = "Économie nationale"
+
+[postes.S11]
+nom = "Entreprises"
+parent = "S1"
+
+[postes.S12]
+nom = "Banques, assurances et fonds"
+parent = "S1"
+
+[postes.S13]
+nom = "Administrations publiques"
+parent = "S1"
+
+[postes.S1311]
+nom = "Administration centrale"
+parent = "S13"
+
+[postes.S1312]
+nom = "États fédérés"
+parent = "S13"
+
+[postes.S1313]
+nom = "Administrations locales"
+parent = "S13"
+
+[postes.S1314]
+nom = "Sécurité sociale"
+parent = "S13"
+
+[postes.S1M]
+nom = "Ménages"
+parent = "S1"
+
+[postes.S14]
+nom = "Ménages au sens strict"
+parent = "S1M"
+
+[postes.S15]
+nom = "Associations au service des ménages"
+parent = "S1M"
+
+[postes.RDM]
+nom = "Reste du monde"
+
+[postes.S1N]
+nom = "Contrepartie non publiée"

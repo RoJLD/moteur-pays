@@ -1,0 +1,3225 @@
+# Written by packs/fr/budget_etat.py from the extracts. Do not edit.
+
+[types_relation.chef_de_file]
+nom = "est le ministère chef de file de"
+inverse = "a pour ministère chef de file"
+
+[acteurs.acmoss]
+nom = "ACMOSS - Agence des Communications Mobiles Opérationnelles de Sécurité et de Secours"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130030851" }
+
+[acteurs.ademe]
+nom = "ADEME - Agence de l'environnement et de la maîtrise de l'énergie"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "385290309" }
+
+[acteurs.aefe]
+nom = "AEFE - Agence pour l'enseignement français à l'étranger"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180006082" }
+
+[acteurs.afitf]
+nom = "AFITF - Agence de financement des infrastructures de transport de France"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180092553" }
+
+[acteurs.afpa]
+nom = "AFPA - Agence nationale pour la formation professionnelle des adultes"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "824228142" }
+
+[acteurs.afr]
+nom = "AFR - Académie de France à Rome"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180046187" }
+
+[acteurs.agrasc]
+nom = "AGRASC - Agence de gestion et de recouvrement des avoirs saisis et confisqués"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130014442" }
+
+[acteurs.anact]
+nom = "ANACT - Agence nationale pour l'amélioration des conditions de travail"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180037012" }
+
+[acteurs.anah]
+nom = "ANAH - Agence nationale de l'habitat"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180067027" }
+
+[acteurs.ancols]
+nom = "ANCOLS - Agence nationale de contrôle du logement social"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130020464" }
+
+[acteurs.anct]
+nom = "ANCT - Agence nationale de la cohésion des territoires"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130026032" }
+
+[acteurs.andra]
+nom = "ANDRA - Agence nationale pour la gestion des déchets radioactifs"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "390199669" }
+
+[acteurs.anfr]
+nom = "ANFr - Agence nationale des fréquences"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180053027" }
+
+[acteurs.angdm]
+nom = "ANGDM - Agence nationale pour la garantie des droits des mineurs"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180092538" }
+
+[acteurs.anr]
+nom = "ANR - Agence nationale de la recherche"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130002504" }
+
+[acteurs.ans]
+nom = "ANS - Agence nationale du sport"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130025281" }
+
+[acteurs.ansc]
+nom = "ANSC - Agence nationale du numérique de la sécurité civile"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130024417" }
+
+[acteurs.anses]
+nom = "ANSéS - Agence nationale de sécurité sanitaire, de l'alimentation, de l'environnement et du travail"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130012024" }
+
+[acteurs.antai]
+nom = "ANTAI - Agence nationale de traitement automatisé des infractions"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130014541" }
+
+[acteurs.ants]
+nom = "ANTS - Agence nationale des titres sécurisés"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130003262" }
+
+[acteurs.apij]
+nom = "APIJ - Agence publique pour l'immobilier de la Justice"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180092256" }
+
+[acteurs.ars]
+nom = "ARS - Agences régionales de santé"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+nombre = 18
+
+[acteurs.asc]
+nom = "ASC - Agence du service civique"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130011844" }
+
+[acteurs.asp]
+nom = "ASP - Agence de services et de paiement"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130006372" }
+
+[acteurs.academie_des_technologies]
+nom = "Académie des technologies"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130003320" }
+
+[acteurs.agences_de_l_eau]
+nom = "Agences de l'eau"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+nombre = 6
+
+[acteurs.associations_de_coordination_technique_agricole_et_des_industries_agroalimentaires]
+nom = "Associations de coordination technique agricole et des industries agroalimentaires"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+nombre = 2
+
+[acteurs.atout_france]
+nom = "Atout-France"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "340709211" }
+
+[acteurs.autres_operateurs_d_enseignement_superieur_et_de_recherche]
+nom = "Autres opérateurs d'enseignement supérieur et de recherche"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+nombre = 37
+
+[acteurs.bpi]
+nom = "BPI - Bibliothèque publique d'information"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180043093" }
+
+[acteurs.brgm]
+nom = "BRGM - Bureau de recherches géologiques et minières"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "582056149" }
+
+[acteurs.bnf]
+nom = "BnF - Bibliothèque nationale de France"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180046252" }
+
+[acteurs.business_france]
+nom = "Business France"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "451930051" }
+
+[acteurs.campus_france]
+nom = "CAMPUS France"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "752195438" }
+
+[acteurs.capa]
+nom = "CAPA - Cité de l'architecture et du patrimoine"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "478184906" }
+
+[acteurs.cea]
+nom = "CEA - Commissariat à l'énergie atomique et aux énergies alternatives"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "775685019" }
+
+[acteurs.celrl]
+nom = "CELRL - Conservatoire de l'espace littoral et des rivages lacustres"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180005019" }
+
+[acteurs.cerema]
+nom = "CEREMA - Centre d'études et d'expertise sur les risques, l'environnement, la mobilité et l'aménagement"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130018310" }
+
+[acteurs.cereq]
+nom = "CEREQ - Centre d'Etudes et de Recherches sur les Qualifications"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180043036" }
+
+[acteurs.cglls]
+nom = "CGLLS - Caisse de garantie du logement locatif social"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180092272" }
+
+[acteurs.cirad]
+nom = "CIRAD - Centre de coopération internationale en recherche agronomique pour le développement"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "331596270" }
+
+[acteurs.cmn]
+nom = "CMN - Centre des monuments nationaux"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180046013" }
+
+[acteurs.cnac]
+nom = "CNAC - Centre national des arts du cirque"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "341372522" }
+
+[acteurs.cnac_gp]
+nom = "CNAC-GP - Centre national d'art et de culture - Georges Pompidou"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180046021" }
+
+[acteurs.cnap]
+nom = "CNAP - Centre national des arts plastiques"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180046054" }
+
+[acteurs.cnaps]
+nom = "CNAPS - Conseil national des activités privées de sécurité"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130015712" }
+
+[acteurs.cnc]
+nom = "CNC - Centre national du cinéma et de l'image animée"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180046039" }
+
+[acteurs.cnd]
+nom = "CND - Centre national de la danse"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "417822632" }
+
+[acteurs.cned]
+nom = "CNED - Centre national d'enseignement à distance"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "197529050" }
+
+[acteurs.cnes]
+nom = "CNES - Centre national d'études spatiales"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "775665912" }
+
+[acteurs.cnl]
+nom = "CNL - Centre national du livre"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180046047" }
+
+[acteurs.cnm]
+nom = "CNM - Centre national de la musique"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "882539786" }
+
+[acteurs.cnpf]
+nom = "CNPF - Centre national de la propriété forestière"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180092355" }
+
+[acteurs.cnrs]
+nom = "CNRS - Centre national de la recherche scientifique"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180089013" }
+
+[acteurs.cnsad]
+nom = "CNSAD - Conservatoire national supérieur d'art dramatique"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "197534696" }
+
+[acteurs.cnsmd_lyon]
+nom = "CNSMD Lyon - Conservatoire national supérieur de musique et de danse de Lyon"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "196931331" }
+
+[acteurs.cnsmd_paris]
+nom = "CNSMD Paris - Conservatoire national supérieur de musique et de danse de Paris"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "197534951" }
+
+[acteurs.chaillot]
+nom = "Chaillot – Théâtre national de la Danse"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "692039514" }
+
+[acteurs.cinematheque_francaise]
+nom = "Cinémathèque française"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "775671464" }
+
+[acteurs.communautes_d_universites_et_d_etablissements]
+nom = "Communautés d'universités et d'établissements"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+nombre = 3
+
+[acteurs.comedie_francaise]
+nom = "Comédie Française"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "302977145" }
+
+[acteurs.ecpad]
+nom = "ECPAD - Etablissement de communication et de production audiovisuelle de la défense"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180092231" }
+
+[acteurs.enac]
+nom = "ENAC - Ecole nationale de l'aviation civile"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "193112562" }
+
+[acteurs.enap]
+nom = "ENAP - Ecole nationale de l'administration pénitentiaire"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180092199" }
+
+[acteurs.enim]
+nom = "ENIM - Etablissement national des invalides de la marine"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180065021" }
+
+[acteurs.enm]
+nom = "ENM - Ecole nationale de la magistrature"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "193322393" }
+
+[acteurs.enpc]
+nom = "ENPC - Ecole nationale des Ponts et Chaussées"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "197535016" }
+
+[acteurs.ensad]
+nom = "ENSAD - Ecole nationale supérieure des arts décoratifs"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "197534704" }
+
+[acteurs.ensba]
+nom = "ENSBA - Ecole nationale supérieure des beaux-arts"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "197536675" }
+
+[acteurs.ensci]
+nom = "ENSCI - Ecole nationale supérieure de création industrielle"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "331118760" }
+
+[acteurs.ensm]
+nom = "ENSM - Ecole nationale supérieure maritime"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130013097" }
+
+[acteurs.ensmis]
+nom = "ENSMIS - Ecole nationale supérieure des métiers de l'image et du son"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "421506445" }
+
+[acteurs.enspolice]
+nom = "ENSPolice - Ecole nationale supérieure de la police"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "196901896" }
+
+[acteurs.ensta]
+nom = "ENSTA - Ecole nationale supérieure de techniques avancées"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "197500036" }
+
+[acteurs.entpe]
+nom = "ENTPE - Ecole nationale des travaux publics de l'Etat"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130002884" }
+
+[acteurs.epcmpp]
+nom = "EPCMPP - Etablissement public de la Cité de la musique - Philharmonie de Paris"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "391718970" }
+
+[acteurs.epide]
+nom = "EPIDE - Etablissement pour l'insertion dans l'emploi"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180092595" }
+
+[acteurs.epmqb]
+nom = "EPMQB - Etablissement public du musée du quai Branly"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180092140" }
+
+[acteurs.epmsm]
+nom = "EPMSM - Etablissement public du Mont-Saint-Michel"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "884439035" }
+
+[acteurs.eppd]
+nom = "EPPD - Etablissement public du palais de la porte Dorée"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130002728" }
+
+[acteurs.eppghv]
+nom = "EPPGHV - Etablissement public du parc et de la grande halle de la Villette"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "391406956" }
+
+[acteurs.eprndp]
+nom = "EPRNDP - Etablissement public chargé de la conservation et de la restauration de la cathédrale Notre-Dame de Paris"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "200090777" }
+
+[acteurs.epsf]
+nom = "EPSF - Etablissement public de sécurité ferroviaire"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130001316" }
+
+[acteurs.epv]
+nom = "EPV - Etablissement public du musée et du domaine national de Versailles"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180046260" }
+
+[acteurs.ecole_de_l_air_et_de_l_espace]
+nom = "Ecole de l'air et de l'espace"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130024540" }
+
+[acteurs.ecole_du_louvre]
+nom = "Ecole du Louvre"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "197546872" }
+
+[acteurs.ecole_navale]
+nom = "Ecole navale"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "150000966" }
+
+[acteurs.ecoles_d_architecture]
+nom = "Ecoles d'architecture - Ecoles nationales supérieures d'architecture"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+nombre = 21
+
+[acteurs.ecoles_d_art_en_region]
+nom = "Ecoles d'art en Région"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+nombre = 7
+
+[acteurs.ecoles_d_enseignement_superieur_agricole_et_veterinaire]
+nom = "Ecoles d'enseignement supérieur agricole et vétérinaire"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+nombre = 10
+
+[acteurs.ecoles_et_formations_d_ingenieurs]
+nom = "Ecoles et formations d'ingénieurs"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+nombre = 33
+
+[acteurs.ecoles_nationales_des_sports]
+nom = "Ecoles nationales des sports"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+nombre = 2
+
+[acteurs.ensemble_intercontemporain]
+nom = "Ensemble intercontemporain"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "306664863" }
+
+[acteurs.etablissement_public_du_marais_poitevin]
+nom = "Etablissement public du Marais poitevin"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130015001" }
+
+[acteurs.etablissement_public_du_chateau_de_fontainebleau]
+nom = "Etablissement public du château de Fontainebleau"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130006513" }
+
+[acteurs.fei]
+nom = "FEI – France éducation international"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180043069" }
+
+[acteurs.fnap]
+nom = "FNAP - Fonds national des aides à la pierre"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130022551" }
+
+[acteurs.france_competences]
+nom = "France Compétences"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130024565" }
+
+[acteurs.franceagrimer]
+nom = "FranceAgriMer"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130006364" }
+
+[acteurs.g_isp]
+nom = "G-ISP - Groupe des instituts du service public"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "101134013" }
+
+[acteurs.geoderis]
+nom = "GEODERIS"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "185722949" }
+
+[acteurs.gip]
+nom = "GIP - BIO - Agence française pour le développement et la promotion de l'agriculture biologique"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "187512553" }
+
+[acteurs.gip_les_entreprises_s_engagent]
+nom = "GIP Les entreprises s’engagent"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130030190" }
+
+[acteurs.gip_plateforme_de_l_inclusion]
+nom = "GIP Plateforme de l’inclusion"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130030133" }
+
+[acteurs.grande_chancellerie_de_la_legion_d_honneur]
+nom = "Grande Chancellerie de la Légion d'Honneur"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180000010" }
+
+[acteurs.groupe_ensae_ensai]
+nom = "Groupe ENSAE-ENSAI - Groupe des écoles nationales d'économie et statistique"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130014228" }
+
+[acteurs.groupe_mines_telecom]
+nom = "Groupe Mines Télécom"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+nombre = 2
+
+[acteurs.genopole]
+nom = "Génopole"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "189100142" }
+
+[acteurs.ifce]
+nom = "IFCE - Institut français du cheval et de l'équitation"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130010440" }
+
+[acteurs.ifpen]
+nom = "IFPEN - IFP Energies Nouvelles"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "775729155" }
+
+[acteurs.ifremer]
+nom = "IFREMER - Institut français de recherche pour l'exploitation de la mer"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "330715368" }
+
+[acteurs.ign]
+nom = "IGN - Institut national de l'information géographique et forestière"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180067019" }
+
+[acteurs.ihedn]
+nom = "IHEDN - Institut des hautes études de Défense nationale"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "197546864" }
+
+[acteurs.inao]
+nom = "INAO - Institut national de l'origine et de la qualité"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130002702" }
+
+[acteurs.inca]
+nom = "INCa - Institut National du Cancer"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "187512777" }
+
+[acteurs.ined]
+nom = "INED - Institut national d'études démographiques"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180037020" }
+
+[acteurs.ineris]
+nom = "INERIS - Institut national de l'environnement industriel et des risques"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "381984921" }
+
+[acteurs.infoma]
+nom = "INFOMA - Institut national de formation des personnels du ministère de l'agriculture"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180092033" }
+
+[acteurs.ini]
+nom = "INI - Institution nationale des Invalides"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180007023" }
+
+[acteurs.inp]
+nom = "INP - Institut national du patrimoine"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "197512346" }
+
+[acteurs.inpi]
+nom = "INPI - Institut national de la propriété industrielle"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180080012" }
+
+[acteurs.inrae]
+nom = "INRAE - Institut national pour la recherche en agriculture, alimentation et environnement"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180070039" }
+
+[acteurs.inrap]
+nom = "INRAP - Institut national de recherches archéologiques préventives"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180092264" }
+
+[acteurs.inria]
+nom = "INRIA - Institut national de recherche en informatique et en automatique"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180089047" }
+
+[acteurs.insep]
+nom = "INSEP - Institut national du sport, de l'expertise et de la performance"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130010804" }
+
+[acteurs.inserm]
+nom = "INSERM - Institut national de la santé et de la recherche médicale"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180036048" }
+
+[acteurs.insp]
+nom = "INSP - Institut national du service public"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "197534639" }
+
+[acteurs.intefp]
+nom = "INTEFP - Institut national du travail, de l'emploi et de la formation professionnelle"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130000136" }
+
+[acteurs.ipev]
+nom = "IPEV - Institut polaire français Paul-Emile Victor"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180089369" }
+
+[acteurs.ipp]
+nom = "IPP - Institut Polytechnique de Paris"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130025620" }
+
+[acteurs.irb]
+nom = "IRB – Institut Robert Badinter"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180089500" }
+
+[acteurs.ird]
+nom = "IRD - Institut de recherche pour le développement"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180006025" }
+
+[acteurs.isae]
+nom = "ISAE - Institut supérieur de l'aéronautique et de l'espace"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130004278" }
+
+[acteurs.institut_francais]
+nom = "Institut Français"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "529715922" }
+
+[acteurs.ladom]
+nom = "LADOM - L'agence de l'Outre-mer pour la mobilité"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130021959" }
+
+[acteurs.lne]
+nom = "LNE - Laboratoire national de métrologie et d'essais"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "313320244" }
+
+[acteurs.mns]
+nom = "MNS - Musée national du sport"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130002645" }
+
+[acteurs.manufactures_nationales_mobilier_sevres]
+nom = "Manufactures nationales, Mobilier-Sèvres"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130008857" }
+
+[acteurs.mucem]
+nom = "MuCEM - Musée des civilisations de l'Europe et de la Méditerranée"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130017890" }
+
+[acteurs.musee_guimet]
+nom = "Musée Guimet"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180092454" }
+
+[acteurs.musee_henner_moreau]
+nom = "Musée Henner-Moreau"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130023088" }
+
+[acteurs.musee_picasso]
+nom = "Musée Picasso"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130012172" }
+
+[acteurs.musee_d_orsay_et_musee_de_l_orangerie]
+nom = "Musée d'Orsay et musée de l'Orangerie"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180092447" }
+
+[acteurs.musee_de_l_air_et_de_l_espace]
+nom = "Musée de l'air et de l'espace"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180090052" }
+
+[acteurs.musee_de_l_armee]
+nom = "Musée de l'armée"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180090011" }
+
+[acteurs.musee_des_arts_decoratifs]
+nom = "Musée des arts décoratifs"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "788105245" }
+
+[acteurs.musee_du_louvre]
+nom = "Musée du Louvre"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180046237" }
+
+[acteurs.musee_national_de_la_marine]
+nom = "Musée national de la marine"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180090029" }
+
+[acteurs.meteo_france]
+nom = "Météo-France"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180060030" }
+
+[acteurs.odeadom]
+nom = "ODEADOM - Office de développement de l'économie agricole d'Outre-mer"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130006547" }
+
+[acteurs.ofb]
+nom = "OFB - Office français de la biodiversité"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130025919" }
+
+[acteurs.ofdt]
+nom = "OFDT - Observatoire Français des Drogues et des Tendances addictives"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180036105" }
+
+[acteurs.ofii]
+nom = "OFII - Office français de l'immigration et de l'intégration"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180034027" }
+
+[acteurs.ofpra]
+nom = "OFPRA - Office français de protection des réfugiés et apatrides"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180006033" }
+
+[acteurs.onera]
+nom = "ONERA - Office national d'études et de recherches aérospatiales"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "775722879" }
+
+[acteurs.onf]
+nom = "ONF - Office national des forêts"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "662043116" }
+
+[acteurs.onisep]
+nom = "ONISEP - Office national d'information sur les enseignements et les professions"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180043028" }
+
+[acteurs.onacvg]
+nom = "ONaCVG - Office nationale des combattants et victimes de guerre"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180007015" }
+
+[acteurs.oppic]
+nom = "OPPIC - Opérateur du patrimoine et des projets immobiliers de la Culture"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180092082" }
+
+[acteurs.opera_comique]
+nom = "Opéra comique"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "480179258" }
+
+[acteurs.opera_national_de_paris]
+nom = "Opéra national de Paris"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "784396079" }
+
+[acteurs.operateurs_de_soutien_a_l_enseignement_superieur_et_a_la_recherche]
+nom = "Opérateurs de soutien à l'enseignement supérieur et à la recherche"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+nombre = 12
+
+[acteurs.ordre_de_la_liberation]
+nom = "Ordre de la Libération - Conseil National des communes « Compagnons de la libération »"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180000028" }
+
+[acteurs.parcs_nationaux]
+nom = "Parcs nationaux"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+nombre = 11
+
+[acteurs.pass_culture]
+nom = "Pass Culture"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "853318459" }
+
+[acteurs.rmn_gp]
+nom = "Rmn-GP - Réunion des musées nationaux - Grand Palais"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "692041585" }
+
+[acteurs.reseau_canope]
+nom = "Réseau Canopé"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "180043010" }
+
+[acteurs.reseau_des_uvres_universitaires_et_scolaires]
+nom = "Réseau des œuvres universitaires et scolaires"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+nombre = 27
+
+[acteurs.sgp]
+nom = "SGP - Société des grands projets"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "525046017" }
+
+[acteurs.shom]
+nom = "SHOM - Service hydrographique et océanographique de la marine"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130003981" }
+
+[acteurs.solideo_alpes_2030]
+nom = "SOLIDEO Alpes 2030"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "941636342" }
+
+[acteurs.tnc]
+nom = "TNC - Théâtre national de la Colline"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "784804593" }
+
+[acteurs.tno]
+nom = "TNO - Théâtre national de l'Odéon"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "784276180" }
+
+[acteurs.tns]
+nom = "TNS - Théâtre national de Strasbourg"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "588502310" }
+
+[acteurs.universcience]
+nom = "Universcience"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "519587851" }
+
+[acteurs.universites_et_assimiles]
+nom = "Universités et assimilés"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+nombre = 71
+
+[acteurs.vnf]
+nom = "VNF - Voies navigables de France"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "130017791" }
+
+[acteurs.x]
+nom = "X - Ecole polytechnique"
+nature = "operateur"
+echelon = "national"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+identifiants = { siren = "199115684" }
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_interieur"
+vers = "acmoss"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "acmoss"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_ecologie"
+vers = "ademe"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ademe"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_affaires_etrangeres"
+vers = "aefe"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "aefe"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_transports"
+vers = "afitf"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "afitf"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_travail"
+vers = "afpa"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "afpa"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "afr"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_justice"
+vers = "agrasc"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "agrasc"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_travail"
+vers = "anact"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "anact"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_ville"
+vers = "anah"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "anah"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_ville"
+vers = "ancols"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ancols"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_territoires"
+vers = "anct"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "anct"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_economie"
+vers = "andra"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_economie"
+vers = "anfr"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "anfr"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_economie"
+vers = "angdm"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_superieur"
+vers = "anr"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "anr"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_sports"
+vers = "ans"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ans"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_interieur"
+vers = "ansc"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ansc"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_agriculture"
+vers = "anses"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "anses"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_interieur"
+vers = "antai"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "antai"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_interieur"
+vers = "ants"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ants"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_justice"
+vers = "apij"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "apij"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_travail"
+vers = "ars"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ars"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_sports"
+vers = "asc"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "asc"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_agriculture"
+vers = "asp"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "asp"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_superieur"
+vers = "academie_des_technologies"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "academie_des_technologies"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_ecologie"
+vers = "agences_de_l_eau"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_agriculture"
+vers = "associations_de_coordination_technique_agricole_et_des_industries_agroalimentaires"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "associations_de_coordination_technique_agricole_et_des_industries_agroalimentaires"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_economie"
+vers = "atout_france"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_superieur"
+vers = "autres_operateurs_d_enseignement_superieur_et_de_recherche"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "bpi"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "bpi"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_superieur"
+vers = "brgm"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "brgm"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "bnf"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "bnf"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_economie"
+vers = "business_france"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "business_france"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_affaires_etrangeres"
+vers = "campus_france"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "campus_france"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "capa"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "capa"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_superieur"
+vers = "cea"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "cea"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_ecologie"
+vers = "celrl"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "celrl"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_ecologie"
+vers = "cerema"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "cerema"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_education"
+vers = "cereq"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "cereq"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_ville"
+vers = "cglls"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "cglls"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_superieur"
+vers = "cirad"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "cirad"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "cmn"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "cmn"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "cnac"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "cnac"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "cnac_gp"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "cnac_gp"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "cnap"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "cnap"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_interieur"
+vers = "cnaps"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "cnaps"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "cnc"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "cnc"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "cnd"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "cnd"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_education"
+vers = "cned"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "cned"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_superieur"
+vers = "cnes"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "cnes"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "cnl"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "cnl"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "cnm"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "cnm"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_ecologie"
+vers = "cnpf"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "cnpf"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_superieur"
+vers = "cnrs"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "cnrs"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "cnsad"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "cnsad"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "cnsmd_lyon"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "cnsmd_lyon"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "cnsmd_paris"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "cnsmd_paris"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "chaillot"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "chaillot"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "cinematheque_francaise"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "cinematheque_francaise"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_superieur"
+vers = "communautes_d_universites_et_d_etablissements"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "comedie_francaise"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "comedie_francaise"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_armees"
+vers = "ecpad"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ecpad"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_transports"
+vers = "enac"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "enac"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_justice"
+vers = "enap"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "enap"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_ecologie"
+vers = "enim"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_justice"
+vers = "enm"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "enm"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_ecologie"
+vers = "enpc"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "enpc"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "ensad"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ensad"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "ensba"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ensba"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "ensci"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ensci"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_ecologie"
+vers = "ensm"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ensm"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "ensmis"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ensmis"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_interieur"
+vers = "enspolice"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "enspolice"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_armees"
+vers = "ensta"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ensta"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_ecologie"
+vers = "entpe"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "entpe"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "epcmpp"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "epcmpp"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_travail"
+vers = "epide"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "epide"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "epmqb"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "epmqb"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "epmsm"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "epmsm"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "eppd"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "eppd"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "eppghv"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "eppghv"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "eprndp"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "eprndp"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_transports"
+vers = "epsf"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "epsf"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "epv"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_armees"
+vers = "ecole_de_l_air_et_de_l_espace"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ecole_de_l_air_et_de_l_espace"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "ecole_du_louvre"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ecole_du_louvre"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_armees"
+vers = "ecole_navale"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ecole_navale"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "ecoles_d_architecture"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ecoles_d_architecture"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "ecoles_d_art_en_region"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ecoles_d_art_en_region"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_agriculture"
+vers = "ecoles_d_enseignement_superieur_agricole_et_veterinaire"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_superieur"
+vers = "ecoles_et_formations_d_ingenieurs"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ecoles_et_formations_d_ingenieurs"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_sports"
+vers = "ecoles_nationales_des_sports"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ecoles_nationales_des_sports"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "ensemble_intercontemporain"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_ecologie"
+vers = "etablissement_public_du_marais_poitevin"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "etablissement_public_du_chateau_de_fontainebleau"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "etablissement_public_du_chateau_de_fontainebleau"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_education"
+vers = "fei"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "fei"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_ville"
+vers = "fnap"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "fnap"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_travail"
+vers = "france_competences"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "france_competences"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_travail"
+vers = "france_travail"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_agriculture"
+vers = "franceagrimer"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "franceagrimer"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_comptes_publics"
+vers = "g_isp"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_ecologie"
+vers = "geoderis"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_agriculture"
+vers = "gip"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "gip"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_travail"
+vers = "gip_les_entreprises_s_engagent"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_travail"
+vers = "gip_plateforme_de_l_inclusion"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "premier_ministre"
+vers = "grande_chancellerie_de_la_legion_d_honneur"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "grande_chancellerie_de_la_legion_d_honneur"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_economie"
+vers = "groupe_ensae_ensai"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "groupe_ensae_ensai"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_economie"
+vers = "groupe_mines_telecom"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "groupe_mines_telecom"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_superieur"
+vers = "genopole"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_agriculture"
+vers = "ifce"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ifce"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_economie"
+vers = "ifpen"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ifpen"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_superieur"
+vers = "ifremer"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ifremer"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_ecologie"
+vers = "ign"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ign"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "premier_ministre"
+vers = "ihedn"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ihedn"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_agriculture"
+vers = "inao"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "inao"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_sante"
+vers = "inca"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "inca"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_superieur"
+vers = "ined"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ined"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_ecologie"
+vers = "ineris"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ineris"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_agriculture"
+vers = "infoma"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "infoma"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_armees"
+vers = "ini"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "inp"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "inp"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_economie"
+vers = "inpi"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "inpi"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_superieur"
+vers = "inrae"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "inrae"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "inrap"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "inrap"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_superieur"
+vers = "inria"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "inria"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_sports"
+vers = "insep"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "insep"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_superieur"
+vers = "inserm"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "inserm"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "premier_ministre"
+vers = "insp"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "insp"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_travail"
+vers = "intefp"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "intefp"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_superieur"
+vers = "ipev"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_armees"
+vers = "ipp"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ipp"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_justice"
+vers = "irb"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "irb"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_superieur"
+vers = "ird"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ird"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_armees"
+vers = "isae"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "isae"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_affaires_etrangeres"
+vers = "institut_francais"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "institut_francais"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_outre_mer"
+vers = "ladom"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ladom"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_economie"
+vers = "lne"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_sports"
+vers = "mns"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "mns"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "manufactures_nationales_mobilier_sevres"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "manufactures_nationales_mobilier_sevres"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "mucem"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "mucem"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "musee_guimet"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "musee_guimet"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "musee_henner_moreau"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "musee_henner_moreau"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "musee_picasso"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "musee_picasso"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "musee_d_orsay_et_musee_de_l_orangerie"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_armees"
+vers = "musee_de_l_air_et_de_l_espace"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "musee_de_l_air_et_de_l_espace"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_armees"
+vers = "musee_de_l_armee"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "musee_de_l_armee"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "musee_des_arts_decoratifs"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "musee_des_arts_decoratifs"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "musee_du_louvre"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "musee_du_louvre"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_armees"
+vers = "musee_national_de_la_marine"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "musee_national_de_la_marine"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_ecologie"
+vers = "meteo_france"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "meteo_france"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_agriculture"
+vers = "odeadom"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "odeadom"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_ecologie"
+vers = "ofb"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ofb"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "premier_ministre"
+vers = "ofdt"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ofdt"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_interieur"
+vers = "ofii"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ofii"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_interieur"
+vers = "ofpra"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ofpra"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_armees"
+vers = "onera"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "onera"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_ecologie"
+vers = "onf"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "onf"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_education"
+vers = "onisep"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "onisep"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_armees"
+vers = "onacvg"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "onacvg"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "oppic"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "oppic"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "opera_comique"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "opera_comique"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "opera_national_de_paris"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "opera_national_de_paris"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_superieur"
+vers = "operateurs_de_soutien_a_l_enseignement_superieur_et_a_la_recherche"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_armees"
+vers = "ordre_de_la_liberation"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ordre_de_la_liberation"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_ecologie"
+vers = "parcs_nationaux"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "parcs_nationaux"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "pass_culture"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "rmn_gp"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_education"
+vers = "reseau_canope"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "reseau_canope"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_superieur"
+vers = "reseau_des_uvres_universitaires_et_scolaires"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_transports"
+vers = "sgp"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_armees"
+vers = "shom"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "shom"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_sports"
+vers = "solideo_alpes_2030"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "tnc"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "tnc"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "tno"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "tno"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "tns"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "tns"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_culture"
+vers = "universcience"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "universcience"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_superieur"
+vers = "universites_et_assimiles"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_transports"
+vers = "vnf"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "vnf"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "chef_de_file"
+de = "ministere_armees"
+vers = "x"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"
+
+[[relations]]
+type = "fait_partie_de"
+de = "x"
+vers = "etat"
+source = "Annexe Opérateurs de l'État au projet de loi de finances pour 2027"

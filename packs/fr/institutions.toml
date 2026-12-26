@@ -1,0 +1,1175 @@
+# France's institutions: a first description, by kind rather than one by one. Every entry has its source; missing dates are
+# listed by `lacunes()`. Operators come from budget/operateurs.toml, directorates and
+# independent authorities from annuaire/administrations.toml. Cities are not described one by one, except as their own pack.
+# Many article numbers were first written from memory. Checked since, on public pages that quote or sum them up: social
+# security L. 111-1 and L. 223-5; labour L. 5312-1, L. 5427-1 and L. 6121-2; education L. 213-2 and L. 214-6; transport
+# L. 1231-1; local government L. 2224-13 and L. 5210-1. The other articles of these codes, of the town planning code and of
+# the road code are still to be read. The rest comes from the pages named in `source`.
+
+[echelons.europeen]
+nom = "Européen"
+rang = 0
+
+[echelons.national]
+nom = "National"
+rang = 1
+
+[echelons.regional]
+nom = "Régional"
+rang = 2
+
+[echelons.departemental]
+nom = "Départemental"
+rang = 3
+
+[echelons.intercommunal]
+nom = "Intercommunal"
+rang = 4
+
+[echelons.communal]
+nom = "Communal"
+rang = 5
+
+[natures.organisation]
+nom = "Organisation internationale"
+
+[natures.etat]
+nom = "État"
+
+[natures.organe]
+nom = "Organe"
+
+[natures.juridiction]
+nom = "Juridiction ou organe de contrôle"
+
+[natures.ministere]
+nom = "Ministère"
+
+[natures.systeme_social]
+nom = "Ensemble de protection sociale"
+
+[natures.caisse]
+nom = "Caisse ou régime"
+
+[natures.operateur]
+nom = "Opérateur"
+
+[natures.ensemble]
+nom = "Ensemble de collectivités"
+
+[natures.collectivite]
+nom = "Collectivité territoriale"
+
+[natures.groupement]
+nom = "Groupement de collectivités"
+
+[competences.norme]
+nom = "Loi et contrôle"
+
+[competences.loi]
+nom = "Vote de la loi"
+parent = "norme"
+fonction = "GF0101"
+
+[competences.budget]
+nom = "Budget et comptes publics"
+parent = "norme"
+fonction = "GF0101"
+
+[competences.constitutionnalite]
+nom = "Conformité à la Constitution"
+parent = "norme"
+
+[competences.controle_comptes]
+nom = "Contrôle des comptes publics"
+parent = "norme"
+fonction = "GF0101"
+
+[competences.regalien]
+nom = "Missions régaliennes"
+
+[competences.defense]
+nom = "Défense"
+parent = "regalien"
+fonction = "GF02"
+
+[competences.police]
+nom = "Sécurité intérieure"
+parent = "regalien"
+fonction = "GF0301"
+
+[competences.justice]
+nom = "Justice"
+parent = "regalien"
+fonction = "GF0303"
+
+[competences.diplomatie]
+nom = "Diplomatie"
+parent = "regalien"
+fonction = "GF0101"
+
+[competences.etat_civil]
+nom = "État civil"
+
+[competences.enseignement]
+nom = "Enseignement"
+fonction = "GF09"
+
+[competences.programmes]
+nom = "Programmes et enseignants"
+parent = "enseignement"
+
+[competences.ecoles]
+nom = "Bâtiments des écoles"
+parent = "enseignement"
+fonction = "GF0901"
+
+[competences.colleges]
+nom = "Bâtiments des collèges"
+parent = "enseignement"
+fonction = "GF0902"
+
+[competences.lycees]
+nom = "Bâtiments des lycées"
+parent = "enseignement"
+fonction = "GF0902"
+
+[competences.superieur]
+nom = "Enseignement supérieur et recherche"
+parent = "enseignement"
+fonction = "GF0904"
+
+[competences.sante]
+nom = "Santé"
+fonction = "GF07"
+
+[competences.assurance_maladie]
+nom = "Assurance maladie"
+parent = "sante"
+fonction = "GF07"
+
+[competences.social]
+nom = "Protection sociale"
+fonction = "GF10"
+
+[competences.retraites]
+nom = "Retraites"
+parent = "social"
+fonction = "GF1002"
+
+[competences.famille]
+nom = "Prestations familiales"
+parent = "social"
+fonction = "GF1004"
+
+[competences.autonomie]
+nom = "Autonomie des personnes âgées ou handicapées"
+parent = "social"
+fonction = "GF1001"
+
+[competences.aide_enfance]
+nom = "Aide sociale à l'enfance"
+parent = "social"
+fonction = "GF1004"
+
+[competences.rsa]
+nom = "Revenu de solidarité active"
+parent = "social"
+fonction = "GF1007"
+
+[competences.chomage]
+nom = "Assurance chômage"
+parent = "social"
+fonction = "GF1005"
+
+[competences.recouvrement]
+nom = "Collecte des cotisations"
+parent = "social"
+
+[competences.emploi]
+nom = "Accompagnement vers l'emploi"
+fonction = "GF0401"
+
+[competences.formation]
+nom = "Formation professionnelle"
+fonction = "GF0905"
+
+[competences.economie]
+nom = "Développement économique"
+fonction = "GF04"
+
+[competences.agriculture]
+nom = "Agriculture"
+fonction = "GF0402"
+
+[competences.transports]
+nom = "Transports"
+fonction = "GF0405"
+
+[competences.transports_urbains]
+nom = "Transports urbains"
+parent = "transports"
+fonction = "GF0405"
+
+[competences.trains_regionaux]
+nom = "Trains régionaux"
+parent = "transports"
+fonction = "GF0405"
+
+[competences.routes_departementales]
+nom = "Routes départementales"
+parent = "transports"
+fonction = "GF0405"
+
+[competences.environnement]
+nom = "Environnement"
+fonction = "GF05"
+
+[competences.dechets]
+nom = "Collecte des déchets"
+parent = "environnement"
+fonction = "GF0501"
+
+[competences.eau]
+nom = "Eau et assainissement"
+fonction = "GF0603"
+
+[competences.urbanisme]
+nom = "Urbanisme"
+fonction = "GF0602"
+
+[competences.logement]
+nom = "Logement et ville"
+fonction = "GF06"
+
+[competences.culture]
+nom = "Culture"
+fonction = "GF0802"
+
+[competences.sports]
+nom = "Sports et vie associative"
+fonction = "GF0801"
+
+[acteurs.ue]
+nom = "Union européenne"
+nature = "organisation"
+echelon = "europeen"
+secteur = "RDM"
+debut = 1993-11-01
+source = "Traité sur l'Union européenne, entré en vigueur le 1er novembre 1993"
+
+[acteurs.etat]
+nom = "État et ses organismes"
+nature = "etat"
+echelon = "national"
+secteur = "S1311"
+source = "Constitution du 4 octobre 1958"
+
+[acteurs.president]
+nom = "Président de la République"
+nature = "organe"
+echelon = "national"
+debut = 1958-10-04
+source = "Constitution du 4 octobre 1958, titre II"
+
+[acteurs.gouvernement]
+nom = "Gouvernement"
+nature = "organe"
+echelon = "national"
+debut = 1958-10-04
+source = "Constitution du 4 octobre 1958, art. 20"
+
+[acteurs.premier_ministre]
+nom = "Premier ministre"
+nature = "organe"
+echelon = "national"
+debut = 1958-10-04
+source = "Constitution du 4 octobre 1958, art. 21"
+
+[acteurs.parlement]
+nom = "Parlement"
+nature = "organe"
+echelon = "national"
+debut = 1958-10-04
+source = "Constitution du 4 octobre 1958, art. 24"
+
+[acteurs.assemblee_nationale]
+nom = "Assemblée nationale"
+nature = "organe"
+echelon = "national"
+debut = 1958-10-04
+source = "Constitution du 4 octobre 1958, art. 24"
+
+[acteurs.senat]
+nom = "Sénat"
+nature = "organe"
+echelon = "national"
+debut = 1958-10-04
+source = "Constitution du 4 octobre 1958, art. 24"
+
+[acteurs.conseil_constitutionnel]
+nom = "Conseil constitutionnel"
+nature = "juridiction"
+echelon = "national"
+debut = 1958-10-04
+source = "Constitution du 4 octobre 1958, titre VII"
+
+[acteurs.cour_des_comptes]
+nom = "Cour des comptes"
+nature = "juridiction"
+echelon = "national"
+debut = 1807-09-16
+source = "Loi du 16 septembre 1807"
+
+[acteurs.conseil_etat]
+nom = "Conseil d'État"
+nature = "juridiction"
+echelon = "national"
+source = "Constitution du 4 octobre 1958, art. 37 à 39"
+
+[acteurs.ministere_interieur]
+nom = "Ministère de l'Intérieur"
+nature = "ministere"
+echelon = "national"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[acteurs.ministere_armees]
+nom = "Ministère des Armées et des Anciens combattants"
+nature = "ministere"
+echelon = "national"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[acteurs.ministere_travail]
+nom = "Ministère du Travail et des Solidarités"
+nature = "ministere"
+echelon = "national"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[acteurs.ministere_ecologie]
+nom = "Ministère de la Transition écologique, de la Biodiversité et des Négociations internationales sur le climat et la nature"
+nature = "ministere"
+echelon = "national"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[acteurs.ministere_justice]
+nom = "Ministère de la Justice"
+nature = "ministere"
+echelon = "national"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[acteurs.ministere_economie]
+nom = "Ministère de l'Économie, des Finances et de la Souveraineté industrielle, énergétique et numérique"
+nature = "ministere"
+echelon = "national"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[acteurs.ministere_pme]
+nom = "Ministère des Petites et moyennes entreprises, du Commerce, de l'Artisanat, du Tourisme et du Pouvoir d'achat"
+nature = "ministere"
+echelon = "national"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[acteurs.ministere_agriculture]
+nom = "Ministère de l'Agriculture, de l'Agro-alimentaire et de la Souveraineté alimentaire"
+nature = "ministere"
+echelon = "national"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[acteurs.ministere_education]
+nom = "Ministère de l'Éducation nationale"
+nature = "ministere"
+echelon = "national"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[acteurs.ministere_affaires_etrangeres]
+nom = "Ministère de l'Europe et des Affaires étrangères"
+nature = "ministere"
+echelon = "national"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[acteurs.ministere_sante]
+nom = "Ministère de la Santé, des Familles, de l'Autonomie et des Personnes handicapées"
+nature = "ministere"
+echelon = "national"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[acteurs.ministere_culture]
+nom = "Ministère de la Culture"
+nature = "ministere"
+echelon = "national"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[acteurs.ministere_outre_mer]
+nom = "Ministère des Outre-mer"
+nature = "ministere"
+echelon = "national"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[acteurs.ministere_territoires]
+nom = "Ministère de l'Aménagement du territoire et de la Décentralisation"
+nature = "ministere"
+echelon = "national"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[acteurs.ministere_comptes_publics]
+nom = "Ministère de l'Action et des Comptes publics"
+nature = "ministere"
+echelon = "national"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[acteurs.ministere_superieur]
+nom = "Ministère de l'Enseignement supérieur, de la Recherche et de l'Espace"
+nature = "ministere"
+echelon = "national"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[acteurs.ministere_sports]
+nom = "Ministère des Sports, de la Jeunesse et de la Vie associative"
+nature = "ministere"
+echelon = "national"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[acteurs.ministere_transports]
+nom = "Ministère des Transports"
+nature = "ministere"
+echelon = "national"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[acteurs.ministere_ville]
+nom = "Ministère de la Ville et du Logement"
+nature = "ministere"
+echelon = "national"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[acteurs.securite_sociale]
+nom = "Sécurité sociale et assurance chômage"
+nature = "systeme_social"
+echelon = "national"
+secteur = "S1314"
+source = "Code de la sécurité sociale, art. L. 111-1"
+
+[acteurs.cnam]
+nom = "Caisse nationale de l'assurance maladie"
+nature = "caisse"
+echelon = "national"
+source = "Code de la sécurité sociale, art. L. 221-1"
+
+[acteurs.cnav]
+nom = "Caisse nationale d'assurance vieillesse"
+nature = "caisse"
+echelon = "national"
+source = "Code de la sécurité sociale, art. L. 222-1"
+
+[acteurs.cnaf]
+nom = "Caisse nationale des allocations familiales"
+nature = "caisse"
+echelon = "national"
+source = "Code de la sécurité sociale, art. L. 223-1"
+
+[acteurs.cnsa]
+nom = "Caisse nationale de solidarité pour l'autonomie"
+nature = "caisse"
+echelon = "national"
+source = "Code de la sécurité sociale, art. L. 223-5"
+
+[acteurs.urssaf]
+nom = "Urssaf Caisse nationale"
+nature = "caisse"
+echelon = "national"
+source = "Code de la sécurité sociale, art. L. 225-1"
+
+[acteurs.unedic]
+nom = "Unédic"
+nature = "caisse"
+echelon = "national"
+source = "Code du travail, art. L. 5427-1"
+
+[acteurs.pole_emploi]
+nom = "Pôle emploi"
+nature = "operateur"
+echelon = "national"
+debut = 2008-12-19
+fin = 2024-01-01
+source = "Loi n° 2008-126 du 13 février 2008"
+
+[acteurs.france_travail]
+nom = "France Travail"
+nature = "operateur"
+echelon = "national"
+debut = 2024-01-01
+source = "Loi n° 2023-1196 du 18 décembre 2023"
+
+[acteurs.collectivites]
+nom = "Collectivités locales et leurs organismes"
+nature = "ensemble"
+echelon = "regional"
+secteur = "S1313"
+source = "Constitution du 4 octobre 1958, titre XII"
+
+[acteurs.regions]
+nom = "Régions et collectivités uniques"
+nature = "collectivite"
+echelon = "regional"
+nombre = 18
+source = "DGCL, Chiffres clés 2024"
+
+[acteurs.departements]
+nom = "Départements"
+nature = "collectivite"
+echelon = "departemental"
+nombre = 101
+source = "DGCL, Chiffres clés 2024"
+
+[acteurs.intercommunalites]
+nom = "Intercommunalités à fiscalité propre"
+nature = "groupement"
+echelon = "intercommunal"
+nombre = 1252
+source = "DGCL, bulletin statistique n° 206, au 1er janvier 2026"
+
+[acteurs.communes]
+nom = "Communes"
+nature = "collectivite"
+echelon = "communal"
+nombre = 34875
+source = "DGCL, bulletin statistique n° 206, au 1er janvier 2026"
+
+[acteurs.conseils_regionaux]
+nom = "Conseils régionaux"
+nature = "organe"
+echelon = "regional"
+source = "Code général des collectivités territoriales, art. L. 4131-1"
+
+[acteurs.conseils_departementaux]
+nom = "Conseils départementaux"
+nature = "organe"
+echelon = "departemental"
+source = "Code général des collectivités territoriales, art. L. 3121-1"
+
+[acteurs.conseils_communautaires]
+nom = "Conseils communautaires"
+nature = "organe"
+echelon = "intercommunal"
+source = "Code général des collectivités territoriales, art. L. 5211-6"
+
+[acteurs.conseils_municipaux]
+nom = "Conseils municipaux"
+nature = "organe"
+echelon = "communal"
+source = "Code général des collectivités territoriales, art. L. 2121-1"
+
+[acteurs.maires]
+nom = "Maires"
+nature = "organe"
+echelon = "communal"
+source = "Code général des collectivités territoriales, art. L. 2122-1"
+
+[[attributions]]
+acteur = "parlement"
+competence = "loi"
+role = "decide"
+source = "Constitution du 4 octobre 1958, art. 24 et 34"
+
+[[attributions]]
+acteur = "parlement"
+competence = "budget"
+role = "decide"
+source = "Constitution du 4 octobre 1958, art. 47"
+
+[[attributions]]
+acteur = "gouvernement"
+competence = "loi"
+role = "execute"
+source = "Constitution du 4 octobre 1958, art. 20 et 21"
+
+[[attributions]]
+acteur = "conseil_constitutionnel"
+competence = "constitutionnalite"
+role = "decide"
+source = "Constitution du 4 octobre 1958, art. 61"
+
+[[attributions]]
+acteur = "cour_des_comptes"
+competence = "controle_comptes"
+role = "controle"
+source = "Constitution du 4 octobre 1958, art. 47-2"
+
+[[attributions]]
+acteur = "ministere_comptes_publics"
+competence = "budget"
+role = "decide"
+source = "Intitulé du ministère, info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[attributions]]
+acteur = "ministere_armees"
+competence = "defense"
+role = "decide"
+source = "Intitulé du ministère, info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[attributions]]
+acteur = "ministere_interieur"
+competence = "police"
+role = "decide"
+source = "Intitulé du ministère, info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[attributions]]
+acteur = "ministere_justice"
+competence = "justice"
+role = "decide"
+source = "Intitulé du ministère, info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[attributions]]
+acteur = "ministere_affaires_etrangeres"
+competence = "diplomatie"
+role = "decide"
+source = "Intitulé du ministère, info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[attributions]]
+acteur = "ministere_education"
+competence = "programmes"
+role = "decide"
+source = "Intitulé du ministère, info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[attributions]]
+acteur = "ministere_superieur"
+competence = "superieur"
+role = "decide"
+source = "Intitulé du ministère, info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[attributions]]
+acteur = "ministere_sante"
+competence = "sante"
+role = "decide"
+source = "Intitulé du ministère, info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[attributions]]
+acteur = "ministere_travail"
+competence = "emploi"
+role = "decide"
+source = "Intitulé du ministère, info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[attributions]]
+acteur = "ministere_economie"
+competence = "economie"
+role = "decide"
+source = "Intitulé du ministère, info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[attributions]]
+acteur = "ministere_agriculture"
+competence = "agriculture"
+role = "decide"
+source = "Intitulé du ministère, info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[attributions]]
+acteur = "ministere_transports"
+competence = "transports"
+role = "decide"
+source = "Intitulé du ministère, info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[attributions]]
+acteur = "ministere_ecologie"
+competence = "environnement"
+role = "decide"
+source = "Intitulé du ministère, info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[attributions]]
+acteur = "ministere_ville"
+competence = "logement"
+role = "decide"
+source = "Intitulé du ministère, info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[attributions]]
+acteur = "ministere_culture"
+competence = "culture"
+role = "decide"
+source = "Intitulé du ministère, info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[attributions]]
+acteur = "ministere_sports"
+competence = "sports"
+role = "decide"
+source = "Intitulé du ministère, info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[attributions]]
+acteur = "cnam"
+competence = "assurance_maladie"
+role = "execute"
+source = "Code de la sécurité sociale, art. L. 221-1"
+
+[[attributions]]
+acteur = "cnav"
+competence = "retraites"
+role = "execute"
+source = "Code de la sécurité sociale, art. L. 222-1"
+
+[[attributions]]
+acteur = "cnaf"
+competence = "famille"
+role = "execute"
+source = "Code de la sécurité sociale, art. L. 223-1"
+
+[[attributions]]
+acteur = "cnsa"
+competence = "autonomie"
+role = "finance"
+source = "Code de la sécurité sociale, art. L. 223-5"
+
+[[attributions]]
+acteur = "urssaf"
+competence = "recouvrement"
+role = "execute"
+source = "Code de la sécurité sociale, art. L. 225-1"
+
+[[attributions]]
+acteur = "unedic"
+competence = "chomage"
+role = "execute"
+source = "Code du travail, art. L. 5427-1"
+
+[[attributions]]
+acteur = "france_travail"
+competence = "emploi"
+role = "execute"
+source = "Code du travail, art. L. 5312-1"
+
+[[attributions]]
+acteur = "communes"
+competence = "ecoles"
+role = "decide"
+source = "Code de l'éducation, art. L. 212-4"
+
+[[attributions]]
+acteur = "communes"
+competence = "etat_civil"
+role = "execute"
+source = "Code général des collectivités territoriales, art. L. 2122-32"
+
+[[attributions]]
+acteur = "communes"
+competence = "urbanisme"
+role = "decide"
+source = "Code de l'urbanisme, art. L. 153-1 et L. 422-1"
+
+[[attributions]]
+acteur = "intercommunalites"
+competence = "urbanisme"
+role = "decide"
+source = "Code de l'urbanisme, art. L. 153-1"
+
+[[attributions]]
+acteur = "intercommunalites"
+competence = "dechets"
+role = "execute"
+source = "Code général des collectivités territoriales, art. L. 2224-13"
+
+[[attributions]]
+acteur = "intercommunalites"
+competence = "transports_urbains"
+role = "decide"
+source = "Code des transports, art. L. 1231-1"
+
+[[attributions]]
+acteur = "intercommunalites"
+competence = "eau"
+role = "decide"
+source = "DGCL, tableau de répartition des compétences, juillet 2025"
+
+[[attributions]]
+acteur = "communes"
+competence = "eau"
+role = "decide"
+source = "DGCL, tableau de répartition des compétences, juillet 2025"
+
+[[attributions]]
+acteur = "departements"
+competence = "colleges"
+role = "decide"
+source = "Code de l'éducation, art. L. 213-2"
+
+[[attributions]]
+acteur = "departements"
+competence = "aide_enfance"
+role = "decide"
+source = "DGCL, tableau de répartition des compétences, juillet 2025"
+
+[[attributions]]
+acteur = "departements"
+competence = "rsa"
+role = "finance"
+source = "DGCL, tableau de répartition des compétences, juillet 2025"
+
+[[attributions]]
+acteur = "departements"
+competence = "autonomie"
+role = "execute"
+source = "DGCL, tableau de répartition des compétences, juillet 2025"
+
+[[attributions]]
+acteur = "departements"
+competence = "routes_departementales"
+role = "decide"
+source = "Code de la voirie routière, art. L. 131-1"
+
+[[attributions]]
+acteur = "regions"
+competence = "lycees"
+role = "decide"
+source = "Code de l'éducation, art. L. 214-6"
+
+[[attributions]]
+acteur = "regions"
+competence = "formation"
+role = "decide"
+source = "Code du travail, art. L. 6121-2"
+
+[[attributions]]
+acteur = "regions"
+competence = "economie"
+role = "decide"
+source = "Code général des collectivités territoriales, art. L. 4251-12"
+
+[[attributions]]
+acteur = "regions"
+competence = "trains_regionaux"
+role = "decide"
+source = "Code des transports, art. L. 2121-3"
+
+[[relations]]
+type = "fait_partie_de"
+de = "gouvernement"
+vers = "etat"
+source = "Constitution du 4 octobre 1958"
+
+[[relations]]
+type = "fait_partie_de"
+de = "premier_ministre"
+vers = "gouvernement"
+source = "Constitution du 4 octobre 1958, art. 21"
+
+[[relations]]
+type = "fait_partie_de"
+de = "parlement"
+vers = "etat"
+source = "Constitution du 4 octobre 1958"
+
+[[relations]]
+type = "fait_partie_de"
+de = "president"
+vers = "etat"
+source = "Constitution du 4 octobre 1958"
+
+[[relations]]
+type = "fait_partie_de"
+de = "assemblee_nationale"
+vers = "parlement"
+source = "Constitution du 4 octobre 1958, art. 24"
+
+[[relations]]
+type = "fait_partie_de"
+de = "senat"
+vers = "parlement"
+source = "Constitution du 4 octobre 1958, art. 24"
+
+[[relations]]
+type = "fait_partie_de"
+de = "conseil_constitutionnel"
+vers = "etat"
+source = "Constitution du 4 octobre 1958"
+
+[[relations]]
+type = "fait_partie_de"
+de = "cour_des_comptes"
+vers = "etat"
+source = "Constitution du 4 octobre 1958, art. 47-2"
+
+[[relations]]
+type = "fait_partie_de"
+de = "conseil_etat"
+vers = "etat"
+source = "Constitution du 4 octobre 1958"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ministere_interieur"
+vers = "gouvernement"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ministere_armees"
+vers = "gouvernement"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ministere_travail"
+vers = "gouvernement"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ministere_ecologie"
+vers = "gouvernement"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ministere_justice"
+vers = "gouvernement"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ministere_economie"
+vers = "gouvernement"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ministere_pme"
+vers = "gouvernement"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ministere_agriculture"
+vers = "gouvernement"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ministere_education"
+vers = "gouvernement"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ministere_affaires_etrangeres"
+vers = "gouvernement"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ministere_sante"
+vers = "gouvernement"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ministere_culture"
+vers = "gouvernement"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ministere_outre_mer"
+vers = "gouvernement"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ministere_territoires"
+vers = "gouvernement"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ministere_comptes_publics"
+vers = "gouvernement"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ministere_superieur"
+vers = "gouvernement"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ministere_sports"
+vers = "gouvernement"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ministere_transports"
+vers = "gouvernement"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ministere_ville"
+vers = "gouvernement"
+source = "info.gouv.fr, composition du Gouvernement, page du 26 février 2026"
+
+[[relations]]
+type = "fait_partie_de"
+de = "cnam"
+vers = "securite_sociale"
+source = "Code de la sécurité sociale, livre II"
+
+[[relations]]
+type = "fait_partie_de"
+de = "cnav"
+vers = "securite_sociale"
+source = "Code de la sécurité sociale, livre II"
+
+[[relations]]
+type = "fait_partie_de"
+de = "cnaf"
+vers = "securite_sociale"
+source = "Code de la sécurité sociale, livre II"
+
+[[relations]]
+type = "fait_partie_de"
+de = "cnsa"
+vers = "securite_sociale"
+source = "Code de la sécurité sociale, livre II"
+
+[[relations]]
+type = "fait_partie_de"
+de = "urssaf"
+vers = "securite_sociale"
+source = "Code de la sécurité sociale, livre II"
+
+[[relations]]
+type = "fait_partie_de"
+de = "unedic"
+vers = "securite_sociale"
+source = "Insee, secteur des administrations de sécurité sociale"
+
+[[relations]]
+type = "fait_partie_de"
+de = "regions"
+vers = "collectivites"
+source = "Constitution du 4 octobre 1958, art. 72"
+
+[[relations]]
+type = "fait_partie_de"
+de = "departements"
+vers = "collectivites"
+source = "Constitution du 4 octobre 1958, art. 72"
+
+[[relations]]
+type = "fait_partie_de"
+de = "communes"
+vers = "collectivites"
+source = "Constitution du 4 octobre 1958, art. 72"
+
+[[relations]]
+type = "fait_partie_de"
+de = "intercommunalites"
+vers = "collectivites"
+source = "Code général des collectivités territoriales, art. L. 5210-1-1"
+
+[[relations]]
+type = "fait_partie_de"
+de = "conseils_regionaux"
+vers = "regions"
+source = "Code général des collectivités territoriales, art. L. 4131-1"
+
+[[relations]]
+type = "fait_partie_de"
+de = "conseils_departementaux"
+vers = "departements"
+source = "Code général des collectivités territoriales, art. L. 3121-1"
+
+[[relations]]
+type = "fait_partie_de"
+de = "conseils_communautaires"
+vers = "intercommunalites"
+source = "Code général des collectivités territoriales, art. L. 5211-6"
+
+[[relations]]
+type = "fait_partie_de"
+de = "conseils_municipaux"
+vers = "communes"
+source = "Code général des collectivités territoriales, art. L. 2121-1"
+
+[[relations]]
+type = "fait_partie_de"
+de = "maires"
+vers = "communes"
+source = "Code général des collectivités territoriales, art. L. 2122-1"
+
+[[relations]]
+type = "membre_de"
+de = "communes"
+vers = "intercommunalites"
+source = "Code général des collectivités territoriales, art. L. 5210-1"
+
+[[relations]]
+type = "membre_de"
+de = "etat"
+vers = "ue"
+source = "Traité sur l'Union européenne"
+
+[[relations]]
+type = "succede_a"
+de = "france_travail"
+vers = "pole_emploi"
+debut = 2024-01-01
+source = "Loi n° 2023-1196 du 18 décembre 2023"
+
+[[relations]]
+type = "nomme"
+de = "president"
+vers = "premier_ministre"
+debut = 1958-10-04
+source = "Constitution du 4 octobre 1958, art. 8"
+
+[[relations]]
+type = "nomme"
+de = "president"
+vers = "conseil_constitutionnel"
+debut = 1958-10-04
+source = "Constitution du 4 octobre 1958, art. 56, trois membres sur neuf"
+
+[[relations]]
+type = "controle"
+de = "parlement"
+vers = "gouvernement"
+debut = 1958-10-04
+source = "Constitution du 4 octobre 1958, art. 24"
+
+[[relations]]
+type = "elit"
+de = "conseils_municipaux"
+vers = "maires"
+source = "Code général des collectivités territoriales, art. L. 2122-4"
+
+[[relations]]
+type = "tutelle"
+de = "ministere_sante"
+vers = "cnam"
+source = "solidarites.gouv.fr, la sécurité sociale : fonctionnement, branches et caisses"
+
+[[relations]]
+type = "tutelle"
+de = "ministere_sante"
+vers = "cnav"
+source = "solidarites.gouv.fr, la sécurité sociale : fonctionnement, branches et caisses"
+
+[[relations]]
+type = "tutelle"
+de = "ministere_sante"
+vers = "cnaf"
+source = "solidarites.gouv.fr, la sécurité sociale : fonctionnement, branches et caisses"
+
+[[relations]]
+type = "tutelle"
+de = "ministere_sante"
+vers = "cnsa"
+source = "solidarites.gouv.fr, la sécurité sociale : fonctionnement, branches et caisses"
+
+[[relations]]
+type = "tutelle"
+de = "ministere_sante"
+vers = "urssaf"
+source = "solidarites.gouv.fr, la sécurité sociale : fonctionnement, branches et caisses"
+
+[[relations]]
+type = "tutelle"
+de = "ministere_travail"
+vers = "france_travail"
+source = "Code du travail, art. L. 5312-1"

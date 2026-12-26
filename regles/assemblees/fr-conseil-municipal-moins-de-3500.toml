@@ -1,0 +1,7 @@
+nom = "Conseil municipal d'une commune de moins de 3 500 habitants"
+source = "France, code général des collectivités territoriales, articles L. 2121-11 (convocation), L. 2121-17 (quorum), L. 2121-20 (pouvoirs)"
+convocation = { jours = 3, franc = true }
+urgence = { jours = 1, franc = true }
+quorum = "1/2"  # more than half of the members in office, counted again for each item
+seconde_convocation = 3
+pouvoirs = 1

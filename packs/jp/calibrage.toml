@@ -1,0 +1,43 @@
+# Starting point of the projection for Japan. Ratios are in % of GDP. Values are copied from the extracts named in
+# `source`, and a test compares them. It starts from the end of 2024, the last year of the government accounts.
+
+[projection]
+premiere_annee = 2025
+derniere_annee = 2035
+
+[deficit_vise]  # turned into a primary balance by the model, then held constant from the last year on
+2025 = 0.7
+2026 = 1.4
+2027 = 2.1
+2028 = 2.7
+2029 = 3.2
+2030 = 3.6
+2031 = 4.0
+source = "FMI, Perspectives de l'économie mondiale, octobre 2026 (extrait fmi)"
+
+[croissance_nominale]  # in %; the last year holds from then on
+2025 = 4.6
+2026 = 3.5
+2027 = 3.0
+2028 = 2.9
+2029 = 2.6
+source = "2025 à 2028 : OCDE, Perspectives n° 120 (extrait perspectives). Ensuite : croissance en volume et inflation de 2031 selon le FMI (extrait fmi)"
+
+[taux_long]  # on borrowing issued for more than a year, in %; the last year holds from then on
+2025 = 1.5
+2026 = 2.6
+2027 = 3.3
+2028 = 3.4
+source = "OCDE, Perspectives n° 120, taux à dix ans (extrait perspectives)"
+
+[taux_court]  # on borrowing issued for a year or less, in %; the last year holds from then on
+2024 = 0.3
+2025 = 0.8
+2026 = 1.4
+2027 = 2.0
+2028 = 2.2
+source = "OCDE, Perspectives n° 120, taux à trois mois (extrait perspectives)"
+
+[placements]  # borrowed beyond the deficit, in % of GDP; the last year holds from then on
+2025 = 1.2
+source = "Excédent de la sécurité sociale en 2024, supposé constant (extrait apu), comme pour la Corée du Sud : il est placé et ne rembourse pas la dette"

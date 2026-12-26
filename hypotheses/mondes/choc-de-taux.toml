@@ -1,0 +1,14 @@
+nom = "Taux plus hauts de 2 points"
+ordre = 1
+description = "Les nouveaux emprunts coûtent 2 points de plus à partir de 2027, quelle que soit la dette. Ampleur choisie pour l'essai."
+
+[series.taux_an]  # in % or points, one value per year
+2027 = 2
+2028 = 2
+2029 = 2
+2030 = 2
+2031 = 2
+2032 = 2
+2033 = 2
+2034 = 2
+2035 = 2

@@ -1,0 +1,129 @@
+# packs
+
+One folder per country. `commun.py` freezes and reads extracts for any source. `ocde.py` turns the OECD's tables into the
+accounting base, for any member country. `bce.py` does the same with the ECB,
+which has more detail for the euro area: France, Germany and Italy read it, and take only the outlook from the OECD.
+
+## The pack format
+
+`pack.toml` names the country and lists its files: institutions, and one table per publication of flows. `format.py` gives
+every field and reads a pack with `lire_pack(folder, *reforms)`. Only the name and the currency are required, so a pack can
+start small. An institution such as a city can be a pack of its own: with `parent = "fr"` it keeps France's vocabulary and
+institutions, and adds its own.
+
+`flux_publics.py` adds what each level of government receives and pays, for any OECD country, in `<code>/flux/`.
+
+A budget has its own words. `[programmes]` in `pack.toml` names the country's list of missions and programmes, and the
+table that ties each programme to a function of government (COFOG); an entry then carries its `programme`, and
+`Pack.par_fonction(entries)` adds them up by function. `rapprochement.toml` sets a level's budgets beside its national
+accounts, with the reasons for the gap; `rapprochement.py` computes the gap.
+
+## France's budgets
+
+| Files | Hold | Source |
+|---|---|---|
+| `fr/budget/` | the State by programme: spent 2024, voted 2025, proposed 2026; by ministry and revenue, proposed 2025; what each operator receives, 2026 and 2027; grants to associations, 2020 | data.economie.gouv.fr |
+| `fr/local/` | municipalities, departments, regions and groupings, spent 2025 | data.economie.gouv.fr |
+| `fr/social/` | social security by branch, spent 2025 and proposed 2026 | the two social security bills |
+| `fr/communes/angers/` | one city, spent 2025 | data.economie.gouv.fr |
+| `fr/annuaire/` | directorates and independent authorities | api-lannuaire.service-public.fr |
+
+What to know before using them:
+
+- **State, by programme.** The source leaves out debt interest, tax refunds and the pension contributions paid by each
+  programme. Only the 2025 bill by ministry has them. Special accounts are in neither.
+- **Programme to function.** `fr/budget/fonctions.toml` is our own reading, one function per programme. It is not official.
+- **Local authorities.** Main budgets only. Water, transport or waste often sit in annex budgets.
+- **Social security.** The figures were copied from the bills' tables by hand, then checked by their totals.
+- **Public contracts are left out.** Awards give a ceiling over several years, often repeated by each buyer in a group. They
+  add up to 415 bn EUR for 2025, one buyer alone to 101, so they are not payments.
+
+## Adding a euro area country
+
+`pack.py` names the country, its government subsectors and its two producers; the queries are in `bce_series.toml`. Then
+`calibrage.toml` and `publies.toml`, as below. `it/` is the shortest example.
+
+## Adding another OECD country
+
+0. `pack.toml`, and the country's OECD code in `flux_publics.py`.
+
+1. `pack.py`: name, currency, OECD code, subsectors, and what its accounts do differently.
+2. `extraire.py`: the list of tables, plus any national source.
+3. `calibrage.toml` and `publies.toml`: starting assumptions, and figures read elsewhere to check against.
+
+`kr/` is the shortest example. Nothing else had to be copied from France, so there is no generator.
+
+## What cannot be compared as is
+
+| | France | United States | South Korea | Japan |
+|---|---|---|---|---|
+| Debt, by default | Maastricht: deposits, securities, loans | all liabilities but pensions | all liabilities but pensions | all liabilities but pensions |
+| Debt 2025, % of GDP | 116, or 124 in the scope of the others | 124 | 53 | 206 |
+| Last year of debt | 2025, extract | 2025, extract | 2025, read in the press and rounded | 2025, extract |
+| Last year of government accounts | 2025 | 2025 | 2025 | 2024, so the projection starts in 2025 |
+| Interest | as published | without what is imputed on public pensions, 0.6 point of GDP | as published | as published |
+| Do the accounts balance? | yes | no: gaps of up to 0.7 point of GDP for income, 4.4 for finance | yes | nearly: up to 0.3 point for income |
+| Who lends to whom | published | not at the OECD | not at the OECD | not at the OECD |
+| Deficit ahead | Senate | IMF | IMF | IMF |
+| Growth and rates ahead | Government, Senate | OECD, then IMF | OECD, then IMF | OECD, then IMF |
+| Multipliers | French estimates | French estimates, for lack of better | French estimates, for lack of better | French estimates, for lack of better |
+
+`python lancer.py pays parametres/base-commune.toml` counts debt the same way everywhere.
+
+**Germany and Italy** read the same tables as France, so everything France publishes is there, with these differences:
+
+| | Germany | Italy |
+|---|---|---|
+| Debt 2025, % of GDP | 63 | 137 |
+| Debt in the wider scope | not published: the OECD's total is the Maastricht one, without trade credits | same |
+| Who lends to whom | loans from 2010, the rest from 2013 | loans from 2010, the rest from 2012; shares that financial companies hold in each other are withheld |
+| Do the accounts balance? | yes, but for 13 M EUR in 2015 in the financial balances | yes |
+| Deficit, growth and rates ahead | IMF, OECD | IMF, OECD |
+
+No definition covers the six countries: `base-maastricht.toml` leaves South Korea out, `base-commune.toml` leaves Germany and
+Italy out. A missing country is named, never estimated.
+
+France in the wider scope: OECD, quarterly public sector debt, end of 2025, 3,713 bn EUR.
+
+## Where the model does not hold yet
+
+Each check says what it judges: published figures compared with each other ("source"), or the model compared with an
+outside estimate ("calcul"). Tolerances have not moved since the first version.
+
+- **South Korea.** Rates, growth and balances alone would have brought the debt to 23 % of GDP in 2025; it was 53 %. Money
+  was borrowed without paying for a deficit. The pension funds' surplus, invested, explains 17 points. The government's
+  other claims, where its lending is probably filed since the OECD shows no loan by it, bring the total to 54 %. The two
+  may overlap, and single years still miss by up to 4.7 points. The 2031 projection stays 10 points under the IMF's.
+- **United States.** On the debt held by the public, the one the Congressional Budget Office counts, a rate rise adds 4.5
+  points of GDP against its 4.2. On the whole public debt it adds 5.9: the first comparison mixed two debts. The 2025 deficit
+  is 6.5 % of GDP at the OECD's accounts and 7.1 % at the IMF.
+- **Japan.** The first projected year, 2025, comes within 1.5 points of the debt since published. A rate rise costs 4.8
+  trillion yen in 2029 on ordinary government bonds, against 3.8 for the Ministry of Finance: 26 % too much, for 25 %
+  allowed. The ministry counts payments of the fiscal year and the model counts interest as it accrues, which may explain it
+  but is not proven. The 2031 debt is 9 points above the IMF's.
+- **Italy.** The 2031 debt is 5 points below the IMF's. The housing tax credits of 2020 to 2024 are still being paid, which
+  raises the debt in 2026 and 2027 without raising the deficit, and the model does not count them. Its answer to the
+  European Commission's adverse scenario is close: 12.0 points of GDP in 2036 against 13.5, and 6.8 against 6.9 for Germany.
+- **Pension surpluses.** Japan supports the reading made for South Korea without completing it: since 2016 the surplus of
+  social security covers 7 of the 10 points borrowed beyond the deficit there, and 15 of 27 in South Korea.
+
+## Spending, taxes, population and living conditions
+
+`structure.py` reads the same OECD tables for every country, frozen in `<code>/structure/`: public spending by function
+(COFOG codes, `GF01` to `GF10` and their detail) and by kind, taxes by category, population by age up to 2070, and nine
+indicators to read beside the debt. `python -m packs.structure kr` refreshes one country; a new one is a line in `PAYS`.
+
+A plan can lower the debt and worsen the rest: the indicators are shown side by side and never merged into one score.
+Not every series is up to date: emissions stop in 2022 for the United States, poverty in 2021 for Japan.
+
+## Branches of activity
+
+`<code>/branches/pays.toml` is all a country needs: its OECD code and the years. `python -m packs.ocde_branches <code>` then
+freezes the tables beside it. France (2019, 2021, 2022) and the United States (2021, 2024) are in. South Korea publishes no
+such table at the OECD; Japan's does not tell imports from home products, so neither is in.
+
+## Households
+
+`menages.py` reads the OECD's distributional accounts, by fifth of income and by kind of household, frozen in `<code>/menages/`.
+France only, 2022: neither the United States nor South Korea gives, for its latest year, households by income and kind together.
+By kind of household the published amounts per consumption unit are divided by the whole country's units, so they are not used.

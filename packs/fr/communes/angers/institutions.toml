@@ -1,0 +1,15 @@
+# Written by packs/fr/local.py from the extract. Add the municipality's own bodies in another file.
+
+[acteurs.angers]
+nom = "Angers"
+nature = "collectivite"
+echelon = "communal"
+modele = "communes"
+source = "Balance comptable 2025, présentation croisée nature-fonction, data.economie.gouv.fr"
+identifiants = { siret = "21490007800012", insee = "49007" }
+
+[[relations]]
+type = "fait_partie_de"
+de = "angers"
+vers = "collectivites"
+source = "Balance comptable 2025, présentation croisée nature-fonction, data.economie.gouv.fr"

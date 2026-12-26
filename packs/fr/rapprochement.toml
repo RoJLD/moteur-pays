@@ -1,0 +1,38 @@
+# Each level's own books beside the national accounts. The reasons are known differences of scope; none is given an amount
+# here, so the gap stays a gap until someone breaks it down.
+
+[[lignes]]
+nom = "État, budget exécuté en 2024"
+secteur = "S1311"
+annee = 2024
+jeux = ["budget_execute_2024"]
+dedans = ["etat"]
+hors_budgets = ["CAS", "CCF"]
+raisons = [
+    "la source ne donne ni la charge de la dette, ni les remboursements d'impôts, ni la part des pensions payée par chaque programme",
+    "les comptes nationaux ajoutent les opérateurs, comme les universités, et ce qu'ils dépensent sur leurs ressources propres",
+    "ils comptent une dépense quand elle est due, pas quand elle est payée",
+]
+
+[[lignes]]
+nom = "Sécurité sociale, régimes de base et fonds de solidarité vieillesse, 2025"
+secteur = "S1314"
+annee = 2025
+jeux = ["sociale_2025"]
+dedans = ["branche_maladie", "branche_accidents_travail", "branche_vieillesse", "branche_famille", "branche_autonomie", "fsv"]
+doubles = 39_800 # the branches and the fund add up to 705.8 billion, the published total without transfers is 666.0
+raisons = [
+    "les comptes nationaux ajoutent l'assurance chômage, les retraites complémentaires et les hôpitaux publics",
+]
+
+[[lignes]]
+nom = "Collectivités locales, budgets principaux de 2025"
+secteur = "S1313"
+annee = 2025
+jeux = ["communes_2025", "departements_2025", "regions_2025", "intercommunalites_2025"]
+dedans = ["communes", "departements", "regions", "intercommunalites", "S1313"]
+raisons = [
+    "les comptes nationaux ajoutent les syndicats, les centres d'action sociale, les services d'incendie, les collèges et les lycées",
+    "les budgets annexes ne sont pas lus ici",
+    "les versements d'une collectivité à une autre sont retirés quand le compte dit à qui ils vont",
+]

@@ -1,0 +1,12 @@
+# Written by packs/fr/local.py from the extract. Add the municipality's own bodies in another file.
+format = 1
+nom = "Angers"
+monnaie = "€"
+parent = "fr"
+institutions = ["institutions.toml"]
+
+[jeux.budget]
+nom = "Budget principal exécuté en 2025"
+source = "Balance comptable 2025, présentation croisée nature-fonction, data.economie.gouv.fr"
+etape = "execute"
+fichier = "budget.csv"

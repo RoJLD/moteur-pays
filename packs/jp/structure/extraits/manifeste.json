@@ -1,0 +1,112 @@
+{
+  "fonctions": {
+    "titre": "Dépenses des administrations publiques par fonction, annuel",
+    "source": "OCDE, jeu DF_TABLE11",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC10@DF_TABLE11,1.1/A.JPN.S13..D.OTE...XDC....?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 1280,
+    "sha256": "fea1fd9d385267b4f847b142f459d551bf176ebef156405b06ada54984572bbe"
+  },
+  "natures": {
+    "titre": "Dépenses des administrations publiques par fonction et par nature, annuel",
+    "source": "OCDE, jeu DF_TABLE11",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC10@DF_TABLE11,1.1/A.JPN.S13..D.D1+P2+D62+D632+P51G..GF01+GF02+GF03+GF04+GF05+GF06+GF07+GF08+GF09+GF10+_T.XDC....?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 880,
+    "sha256": "840f0b23c86987bbdc66a1b1ee07e5c192aecbc8349712c6c1ce36d28251d632"
+  },
+  "impots": {
+    "titre": "Impôts et cotisations sociales par catégorie, toutes administrations, annuel",
+    "source": "OCDE, jeu DF_RSOECD",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_REV_COMP_OECD@DF_RSOECD,2.0/JPN.TAX_REV.S13.._T.XDC.A?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 871,
+    "sha256": "de233f0a62d2982241fa61f23e96dd5a0764eb3999e600e5da04add8c911a10b"
+  },
+  "population": {
+    "titre": "Population par groupe d'âge, observée, annuel",
+    "source": "OCDE, jeu DF_POP_HIST",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_POPULATION@DF_POP_HIST,1.0/JPN.POP.PS._T..?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 408,
+    "sha256": "4bf9278ae317ac037c94f439388182057b10f7525b1f2564df68dde44453d091"
+  },
+  "population_projetee": {
+    "titre": "Population par groupe d'âge, projetée, annuel",
+    "source": "OCDE, jeu DF_POP_PROJ",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_POPULATION@DF_POP_PROJ,1.0/JPN.POP.PS._T..?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 1128,
+    "sha256": "f001e35ce361bb67e80f8ad0d9d85bd908cb927a85be0f41eb46b50ead41c847"
+  },
+  "emploi": {
+    "titre": "Taux de chômage et taux d'emploi, annuel",
+    "source": "OCDE, jeu DF_IALFS_INDIC",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_LFS@DF_IALFS_INDIC,1.0/JPN.UNE_LF+EMP_WAP...N._T.Y_GE15+Y15T64+Y55T64..A?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 102,
+    "sha256": "9c00f64899e66798391324f150d7285b0d9dd98e1444b89e25455123f9e1b5ad"
+  },
+  "productivite": {
+    "titre": "PIB par heure travaillée, à prix et parités de pouvoir d'achat constants, annuel",
+    "source": "OCDE, jeu DF_PDB",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PDB@DF_PDB,2.0/JPN.A.GDPHRS._T.USD_PPP_H.LR.N..?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 17,
+    "sha256": "f41e637bb2731b46f556b606478fb0e8eb0fa2101a72dde21af8c29a1444fff8"
+  },
+  "exterieur": {
+    "titre": "Solde des transactions courantes, % du PIB, annuel",
+    "source": "OCDE, jeu DF_BOP",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_BOP@DF_BOP,1.1/JPN.WXD.CA.B..A.PT_B1GQ.?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 17,
+    "sha256": "2870b84f5393730b8a6bacab8e72f36002388c781721b4ebb936d3285e14dcd9"
+  },
+  "industrie": {
+    "titre": "Valeur ajoutée de l'industrie manufacturière et de toute l'économie, annuel",
+    "source": "OCDE, jeu DF_TABLE6",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE6,2.0/A.JPN...B1G..C+_T..XDC.V.N.?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 32,
+    "sha256": "b33160dc5249990e6c5a9d0a66d266de319df339538bba52070c2efe099aae3f"
+  },
+  "inegalites": {
+    "titre": "Indice de Gini et taux de pauvreté à 50 % du revenu médian, annuel",
+    "source": "OCDE, jeu DF_IDD",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.WISE.INE,DSD_WISE_IDD@DF_IDD,1.0/JPN.A.INC_DISP_GINI+PR_INC_DISP..0_TO_1+PT_POP._T.METH2012.D_CUR.?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 6,
+    "sha256": "be67edb3b308ff25807e0a926b03e4b8c4e34ac1221622584676cf7b988b4ef5"
+  },
+  "emissions": {
+    "titre": "Émissions de gaz à effet de serre du territoire, hors forêts, par habitant, annuel",
+    "source": "OCDE, jeu DF_AIR_GHG",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.ENV.EPI,DSD_AIR_GHG@DF_AIR_GHG,1.0/JPN.A.GHG._T.KG_CO2E_PS?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 16,
+    "sha256": "b86edb5cf72c5f7125b215281cc223aa43daac045d4060175eee05b2625630d0"
+  }
+}

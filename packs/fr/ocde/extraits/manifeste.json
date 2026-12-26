@@ -1,0 +1,22 @@
+{
+  "dette": {
+    "titre": "Dette publique consolidée en valeur nominale, par instrument, échéance et résidence du créancier, trimestriel",
+    "source": "OCDE, jeu DF_T7PSD_Q",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC20@DF_T7PSD_Q,1.1/Q..FRA..S13+S1311...L.LE...XDC......INST+RES?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 2588,
+    "sha256": "135d3e3ec796db1de6eca41f1aae80598092f1227a20e237a006048b89259246"
+  },
+  "flux_dette": {
+    "titre": "Endettement net des administrations publiques, consolidé, annuel",
+    "source": "OCDE, jeu DF_T610GOV_A",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC20@DF_T610GOV_A,1.1/A..FRA..S13...L.F.F+F2+F3+F4+F6._Z+T.XDC......?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 85,
+    "sha256": "45e647d8993a4049a930dda77964b5e0042a7c95c8efaccf8c018a076c395744"
+  }
+}

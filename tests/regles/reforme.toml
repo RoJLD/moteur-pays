@@ -1,0 +1,8 @@
+nom = "Un impôt plus fort en haut, pendant deux ans"
+raison = "Essayer une réforme qui prend fin"
+
+[[baremes.impot.versions]]
+debut = 2026-01-01
+fin = 2028-01-01
+tranches = [[0, 0], [10000, 0.1], [20000, 0.4]]
+source = "Projet fictif, art. 1"

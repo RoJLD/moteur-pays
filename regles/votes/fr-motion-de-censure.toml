@@ -1,0 +1,4 @@
+nom = "Motion de censure"
+source = "France, Constitution, article 49, alinéa 2 : seuls comptent les votes favorables, sur les membres de l'Assemblée"
+methode = "majorite"
+conditions = [{ part = "1/2", base = "membres" }]

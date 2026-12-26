@@ -1,0 +1,4 @@
+nom = "Unanimité du Conseil de l'Union européenne"
+source = "Traité sur le fonctionnement de l'Union européenne, article 238 : une abstention n'empêche pas l'unanimité"
+methode = "majorite"
+conditions = [{ part = 1, strict = false }]

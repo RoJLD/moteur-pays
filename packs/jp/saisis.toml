@@ -1,0 +1,6 @@
+# Read on a publisher's page because no extract has it.
+
+[part_refinancee]  # share of the bonds issued for more than a year that falls due within a year
+2024 = 0.1031
+source = "Ministère des Finances du Japon, Debt Management Report 2025, fin mars 2025 : 149,45 milliers de milliards de yens arrivent à échéance dans l'année, dont 42,5 de titres courts, sur 1 079,7 : https://www.mof.go.jp/jgbs/publication/debt_management_report/2025/saimu2025-3-ho.pdf"
+limite = "Dette de l'État seul. Le montant de 149,45 est lu sur un graphique ; les titres courts viennent du rapport de 2026"

@@ -1,0 +1,157 @@
+code_ligne_recettes,type_de_recettes,libelle,montant_recettes_plf
+1101.0,Recettes fiscales,Impôt sur le revenu,120191487848.0
+1201.0,Recettes fiscales,Autres impôts directs perçus par voie d'émission de rôles,2898900000.0
+1301.0,Recettes fiscales,Impôt sur les sociétés,79769187030.0
+1302.0,Recettes fiscales,Contribution sociale sur les bénéfices des sociétés,1575000000.0
+1303.0,Recettes fiscales,Contribution de la Caisse des dépôts et consignations représentative de l'impôt sur les sociétés,305000000.0
+1401.0,Recettes fiscales,Retenues à la source sur certains bénéfices non commerciaux et de l'impôt sur le revenu,1129220099.0
+1402.0,Recettes fiscales,Retenues à la source et prélèvements sur les revenus de capitaux mobiliers et le prélèvement sur les bons anonymes,5100000000.0
+1404.0,Recettes fiscales,Précompte dû par les sociétés au titre de certains bénéfices distribués (loi n°65-566 du 12 juillet 1965 art 3),0.0
+1405.0,Recettes fiscales,Prélèvement exceptionnel de 25% sur les distributions de bénéfices,1135409.0
+1406.0,Recettes fiscales,Impôt sur la fortune immobilière,2440168282.0
+1407.0,Recettes fiscales,"Taxe sur les locaux à usage de bureaux, les locaux commerciaux et de stockage",17109309.0
+1408.0,Recettes fiscales,Prélèvements sur les entreprises d'assurance,158744849.0
+1410.0,Recettes fiscales,Cotisation minimale de taxe professionnelle,822828.0
+1411.0,Recettes fiscales,Cotisations perçues au titre de la participation des employeurs à l'effort de construction,27125061.0
+1412.0,Recettes fiscales,Taxe de participation des employeurs au financement de la formation professionnelle continue,45424898.0
+1413.0,Recettes fiscales,"Taxe forfaitaire sur les métaux précieux, les bijoux, les objets d'art, de collection et d'antiquité",118765117.0
+1415.0,Recettes fiscales,Contribution des institutions financières,0.0
+1416.0,Recettes fiscales,Taxe sur les surfaces commerciales,235548971.0
+1421.0,Recettes fiscales,Cotisation nationale de péréquation de taxe professionnelle,1204927.0
+1427.0,Recettes fiscales,Prélèvements de solidarité,15143897939.0
+1430.0,Recettes fiscales,Taxe sur les services numériques,774000000.0
+1431.0,Recettes fiscales,Taxe d’habitation sur les résidences principales,0.0
+1440.0,Recettes fiscales,Contribution différentielle applicable à certains contribuables titulaires de très hauts revenus,2000000000.0
+1441.0,Recettes fiscales,Contribution exceptionnelle sur les bénéfices des grandes entreprises,8000000000.0
+1497.0,Recettes fiscales,Cotisation sur la valeur ajoutée des entreprises,4024859056.0
+1498.0,Recettes fiscales,Cotisation foncière des entreprises,2292405.0
+1499.0,Recettes fiscales,Recettes diverses,1214507508.0
+1501.0,Recettes fiscales,Taxe intérieure de consommation sur les produits énergétiques,18057961535.0
+1601.0,Recettes fiscales,Taxe sur la valeur ajoutée,189900692697.0
+1701.0,Recettes fiscales,"Mutations à titre onéreux de créances, rentes, prix d'offices",556019250.0
+1702.0,Recettes fiscales,Mutations à titre onéreux de fonds de commerce,257224977.0
+1703.0,Recettes fiscales,Mutations à titre onéreux de meubles corporels,767182.0
+1704.0,Recettes fiscales,Mutations à titre onéreux d'immeubles et droits immobiliers,97184782.0
+1705.0,Recettes fiscales,Mutations à titre gratuit entre vifs (donations),4133191843.0
+1706.0,Recettes fiscales,Mutations à titre gratuit par décès,15652012042.0
+1707.0,Recettes fiscales,Contribution de sécurité immobilière,736945916.0
+1711.0,Recettes fiscales,Autres conventions et actes civils,478961752.0
+1713.0,Recettes fiscales,Taxe de publicité foncière,652831584.0
+1714.0,Recettes fiscales,Prélèvement sur les sommes versées par les organismes d'assurances et assimilés à raison des contrats d'assurances en cas de décès,432276113.0
+1716.0,Recettes fiscales,Recettes diverses et pénalités,203337545.0
+1721.0,Recettes fiscales,Timbre unique,519574167.0
+1723.0,Recettes fiscales,Actes et écrits assujettis au timbre de dimension,0.0
+1726.0,Recettes fiscales,Produit de la taxe additionnelle à la taxe sur les certifications d'immatriculation des véhicules,1386347815.0
+1752.0,Recettes fiscales,Contribution sur la rente infra-marginale de la production d'électricité,40000000.0
+1753.0,Recettes fiscales,Autres taxes intérieures,7813755967.0
+1754.0,Recettes fiscales,Autres droits et recettes accessoires,4563414.0
+1755.0,Recettes fiscales,Amendes et confiscations,42491019.0
+1756.0,Recettes fiscales,Taxe générale sur les activités polluantes,1294000000.0
+1761.0,Recettes fiscales,Taxe et droits de consommation sur les tabacs,67000000.0
+1768.0,Recettes fiscales,Taxe spéciale sur certains véhicules routiers,179916298.0
+1769.0,Recettes fiscales,Autres droits et recettes à différents titres,117846375.0
+1773.0,Recettes fiscales,Taxe sur les achats de viande,0.0
+1774.0,Recettes fiscales,Taxe spéciale sur la publicité télévisée,0.0
+1776.0,Recettes fiscales,Redevances sanitaires d'abattage et de découpage,50590568.0
+1777.0,Recettes fiscales,Taxe sur certaines dépenses de publicité,17912746.0
+1780.0,Recettes fiscales,Taxe de l'aviation civile,0.0
+1781.0,Recettes fiscales,Taxe sur les installations nucléaires de base,559619337.0
+1782.0,Recettes fiscales,Taxes sur les stations et liaisons radioélectriques privées,25381183.0
+1785.0,Recettes fiscales,Produits des jeux exploités par la Française des jeux (hors paris sportifs),2966713149.0
+1786.0,Recettes fiscales,Prélèvements sur le produit des jeux dans les casinos,973694127.0
+1787.0,Recettes fiscales,Prélèvement sur le produit brut des paris hippiques,402004649.0
+1788.0,Recettes fiscales,Prélèvement sur les paris sportifs,954511690.0
+1789.0,Recettes fiscales,Prélèvement sur les jeux de cercle en ligne,125722211.0
+1796.0,Recettes fiscales,Taxe sur les rachats d'actions,200000000.0
+1797.0,Recettes fiscales,Taxe sur les transactions financières,1868000000.0
+1798.0,Recettes fiscales,Impositions forfaitaires sur les entreprises de réseaux (affectation temporaire à l'Etat en 2010),0.0
+1799.0,Recettes fiscales,Autres taxes,4406000000.0
+2110.0,Recettes non fiscales,Produits des participations de l'État dans des entreprises financières,1466600000.0
+2116.0,Recettes non fiscales,Produits des participations de l'État dans des entreprises non financières et bénéfices des établissements publics non financiers,4471576000.0
+2199.0,Recettes non fiscales,Autres dividendes et recettes assimilées,14782135.0
+2201.0,Recettes non fiscales,Revenus du domaine public non militaire,911048926.0
+2202.0,Recettes non fiscales,Autres revenus du domaine public,10663417.0
+2203.0,Recettes non fiscales,Revenus du domaine privé,381550885.0
+2204.0,Recettes non fiscales,Redevances d'usage des fréquences radioélectriques,319000000.0
+2211.0,Recettes non fiscales,Produit de la cession d'éléments du patrimoine immobilier de l'État,0.0
+2212.0,Recettes non fiscales,Autres produits de cessions d'actifs,0.0
+2299.0,Recettes non fiscales,Autres revenus du Domaine,1417700.0
+2301.0,Recettes non fiscales,Remboursement par l'Union européenne des frais d'assiette et de perception des impôts et taxes perçus au profit de son budget,666601658.0
+2303.0,Recettes non fiscales,Autres frais d'assiette et de recouvrement,1086406723.0
+2304.0,Recettes non fiscales,Rémunération des prestations assurées par les services du Trésor Public au titre de la collecte de l'épargne,37271523.0
+2305.0,Recettes non fiscales,Produits de la vente de divers biens,17197.0
+2306.0,Recettes non fiscales,Produits de la vente de divers services,3584747.0
+2399.0,Recettes non fiscales,Autres recettes diverses,746674386.0
+2401.0,Recettes non fiscales,Intérêts des prêts à des banques et à des États étrangers,352000000.0
+2402.0,Recettes non fiscales,Intérêts des prêts du fonds de développement économique et social,37681547.0
+2403.0,Recettes non fiscales,Prêts et avances à divers services de l’État ou organismes gérant des services publics,73055824.0
+2409.0,Recettes non fiscales,Intérêts des autres prêts et avances,130000000.0
+2411.0,Recettes non fiscales,Avances remboursables sous conditions consenties à l'aviation civile,100900000.0
+2412.0,Recettes non fiscales,Autres avances remboursables sous conditions,0.0
+2413.0,Recettes non fiscales,Reversement au titre des créances garanties par l'État,6814348.0
+2499.0,Recettes non fiscales,"Autres remboursements d'avances, de prêts et d'autres créances immobilisées",566800000.0
+2501.0,Recettes non fiscales,Produits des amendes de la police de la circulation et du stationnement routiers,769878190.0
+2502.0,Recettes non fiscales,Produits des amendes prononcées par les autorités de la concurrence,727988735.0
+2503.0,Recettes non fiscales,Produits des amendes prononcées par les autres autorités administratives indépendantes,116389224.0
+2504.0,Recettes non fiscales,Recouvrements poursuivis à l'initiative de l'agence judiciaire de l'Etat,13132803.0
+2505.0,Recettes non fiscales,Produit des autres amendes et condamnations pécuniaires,1092052409.0
+2510.0,Recettes non fiscales,Frais de poursuite,6702896.0
+2511.0,Recettes non fiscales,Frais de justice et d'instance,8324591.0
+2512.0,Recettes non fiscales,Intérêts moratoires,2462.0
+2513.0,Recettes non fiscales,Pénalités,3192099.0
+2601.0,Recettes non fiscales,Reversements de Natixis,1879848.0
+2602.0,Recettes non fiscales,Reversements au titre des procédures de soutien financier au commerce extérieur,697800000.0
+2603.0,Recettes non fiscales,Prélèvements sur les fonds d'épargne gérés par la Caisse des Dépôts et Consignations,200000000.0
+2604.0,Recettes non fiscales,Divers produits de la rémunération de la garantie de l'État,287883000.0
+2611.0,Recettes non fiscales,Produits des chancelleries diplomatiques et consulaires,289355000.0
+2612.0,Recettes non fiscales,Redevances et divers produits pour frais de contrôle et de gestion,13891205.0
+2613.0,Recettes non fiscales,Prélèvement effectué sur les salaires des conservateurs des hypothèques,0.0
+2614.0,Recettes non fiscales,Prélèvements effectués dans le cadre de la directive épargne,0.0
+2615.0,Recettes non fiscales,Commissions et frais de trésorerie perçus par l'État dans le cadre de son activité régalienne,51438.0
+2616.0,Recettes non fiscales,Frais d'inscription,6862538.0
+2617.0,Recettes non fiscales,Recouvrement des indemnisations versées par l'État au titre des expulsions locatives,6793774.0
+2618.0,Recettes non fiscales,Remboursement des frais de scolarité et accessoires,5820497.0
+2620.0,Recettes non fiscales,Récupération d'indus,62606602.0
+2621.0,Recettes non fiscales,Recouvrements après admission en non-valeur,118369920.0
+2622.0,Recettes non fiscales,Divers versements de l'Union européenne,3262000000.0
+2623.0,Recettes non fiscales,Reversements de fonds sur les dépenses des ministères ne donnant pas lieu à rétablissement de crédits,52771551.0
+2624.0,Recettes non fiscales,Intérêts divers (hors immobilisations financières),40036983.0
+2625.0,Recettes non fiscales,Recettes diverses en provenance de l'étranger,2894148.0
+2626.0,Recettes non fiscales,Remboursement de certaines exonérations de taxe foncière sur les propriétés non bâties (art.109 de la loi de finances pour 1992),3670958.0
+2627.0,Recettes non fiscales,Soulte sur reprise de dette et recettes assimilées,0.0
+2697.0,Recettes non fiscales,Recettes accidentelles,412162094.0
+2698.0,Recettes non fiscales,Produits divers,497741018.0
+2699.0,Recettes non fiscales,Autres produits divers,463847213.0
+3101.0,Prélèvements sur les recettes de l'État au profit des collectivités territoriales,Prélèvement sur les recettes de l'État au titre de la dotation globale de fonctionnement,27244686833.0
+3103.0,Prélèvements sur les recettes de l'État au profit des collectivités territoriales,Prélèvement sur les recettes de l'État au titre de la dotation spéciale pour le logement des instituteurs,4253232.0
+3104.0,Prélèvements sur les recettes de l'État au profit des collectivités territoriales,Dotation de compensation des pertes de bases de la taxe professionnelle et de redevance des mines des communes et de leurs groupements,30000000.0
+3106.0,Prélèvements sur les recettes de l'État au profit des collectivités territoriales,Prélèvement sur les recettes de l'État au profit du Fonds de compensation pour la taxe sur la valeur ajoutée (FCTVA),6846000000.0
+3107.0,Prélèvements sur les recettes de l'État au profit des collectivités territoriales,Prélèvement sur les recettes de l'État au titre de la compensation d'exonérations relatives à la fiscalité locale,710856803.0
+3108.0,Prélèvements sur les recettes de l'État au profit des collectivités territoriales,Dotation élu local,123506000.0
+3109.0,Prélèvements sur les recettes de l'État au profit des collectivités territoriales,Prélèvement sur les recettes de l'État au profit de la collectivité de Corse,42946742.0
+3111.0,Prélèvements sur les recettes de l'État au profit des collectivités territoriales,Fonds de mobilisation départementale pour l'insertion,431738376.0
+3112.0,Prélèvements sur les recettes de l'État au profit des collectivités territoriales,Dotation départementale d'équipement des collèges,326317000.0
+3113.0,Prélèvements sur les recettes de l'État au profit des collectivités territoriales,Dotation régionale d'équipement scolaire,661186000.0
+3118.0,Prélèvements sur les recettes de l'État au profit des collectivités territoriales,Dotation globale de construction et d'équipement scolaire,2686000.0
+3119.0,Prélèvements sur les recettes de l'État au profit des collectivités territoriales,Dotation de compensation de la réforme de la taxe professionnelle (régions),278463770.0
+3120.0,Prélèvements sur les recettes de l'État au profit des collectivités territoriales,Dotation de compensation de la réforme de la taxe professionnelle (départements),1204315500.0
+3121.0,Prélèvements sur les recettes de l'État au profit des collectivités territoriales,Dotation de compensation de la réforme de la taxe professionnelle (établissements publics de coopération intercommunale),740565262.0
+3122.0,Prélèvements sur les recettes de l'État au profit des collectivités territoriales,Dotation de compensation de la réforme de la taxe professionnelle (communes),187975518.0
+3123.0,Prélèvements sur les recettes de l'État au profit des collectivités territoriales,Dotation pour transferts de compensations d'exonérations de fiscalité directe locale,378003970.0
+3130.0,Prélèvements sur les recettes de l'État au profit des collectivités territoriales,Dotation de compensation de la réforme de la taxe sur les logements vacants pour les communes et les établissements publics de coopération intercommunale percevant la taxe d'habitation sur les logements vacants,4000000.0
+3131.0,Prélèvements sur les recettes de l'État au profit des collectivités territoriales,Dotation de compensation liée au processus de départementalisation de Mayotte,107000000.0
+3133.0,Prélèvements sur les recettes de l'État au profit des collectivités territoriales,Fonds de compensation des nuisances aéroportuaires,6822000.0
+3134.0,Prélèvements sur les recettes de l'État au profit des collectivités territoriales,Dotation de garantie des reversements des fonds départementaux de taxe professionnelle,214278401.0
+3135.0,Prélèvements sur les recettes de l'État au profit des collectivités territoriales,Prélèvement sur les recettes de l'État au titre de la compensation des pertes de recettes liées au relèvement du seuil d'assujettissement des entreprises au versement transport,48020650.0
+3136.0,Prélèvements sur les recettes de l'État au profit des collectivités territoriales,Prélèvement sur les recettes de l’État au profit de la collectivité territoriale de Guyane,27000000.0
+3137.0,Prélèvements sur les recettes de l'État au profit des collectivités territoriales,Prélèvement sur les recettes de l'État au profit des régions au titre de la neutralisation financière de la réforme de l'apprentissage,122559085.0
+3138.0,Prélèvements sur les recettes de l'État au profit des collectivités territoriales,Prélèvement sur les recettes de l'État au titre de la dotation globale d'autonomie de la Polynésie française,90552000.0
+3145.0,Prélèvements sur les recettes de l'État au profit des collectivités territoriales,Prélèvement sur les recettes de l'État au titre de la compensation de la réduction de 50 % des valeurs locatives de taxe foncière sur les propriétés bâties et de cotisation foncière des entreprises des locaux industriels,4291098809.0
+3146.0,Prélèvements sur les recettes de l'État au profit des collectivités territoriales,Prélèvement sur les recettes de l'État au titre de la compensation des communes et des établissements publics de coopération intercommunale contributeurs au fonds national de garantie individuelle des ressources (FNGIR) subissant une perte de base de cotisation foncière des entreprises,3000000.0
+3158.0,Prélèvements sur les recettes de l'État au profit des collectivités territoriales,"Prélèvement sur les recettes de l’État au titre du soutien exceptionnel, au titre de l’année 2023, pour les collectivités territoriales face à la croissance des prix de l’énergie",0.0
+3159.0,Prélèvements sur les recettes de l'État au profit des collectivités territoriales,Prélèvement sur les recettes de l'État au titre de la compensation de la réforme de 2023 de la taxe sur les logements vacants pour les communes et les établissements publics de coopération intercommunale percevant la taxe d'habitation sur les logements vacants,33366000.0
+3160.0,Prélèvements sur les recettes de l'État au profit des collectivités territoriales,Prélèvement sur les recettes de l'État en faveur des communes nouvelles,24400000.0
+3161.0,Prélèvements sur les recettes de l'État au profit des collectivités territoriales,Prélèvement sur les recettes de l'État visant à abonder le fonds de sauvegarde des départements pour l'année 2024,0.0
+3162.0,Prélèvements sur les recettes de l'État au profit des collectivités territoriales,Prélèvement sur les recettes de l'État destiné à compenser les pertes de recettes résultant de l'exonération de taxe foncière sur les propriétés bâties,0.0
+3163.0,Prélèvements sur les recettes de l'État au profit des collectivités territoriales,Prélèvement sur les recettes de l'État au titre de la compensation et du lissage des pertes exceptionnelles de recettes de taxe foncière sur les propriétés bâties,3300000.0
+3201.0,Prélèvement sur les recettes de l'État au profit de l'Union européenne,Prélèvement sur les recettes de l'État au profit du budget de l'Union européenne,23320855052.0

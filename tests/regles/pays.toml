@@ -1,0 +1,88 @@
+# An imaginary country, to test the engine. None of these figures is real.
+
+[entites.personne]
+nom = "Personne"
+
+[entites.foyer]
+nom = "Foyer"
+membres = "personne"
+
+[donnees.salaire]
+nom = "Salaire de l'année"
+entite = "personne"
+defaut = 0
+
+[donnees.enfant]
+nom = "Enfant à charge"
+entite = "personne"
+defaut = false
+
+[donnees.loyer]
+nom = "Loyer de l'année"
+entite = "foyer"
+
+[parametres.abattement]
+nom = "Abattement sur les salaires"
+[[parametres.abattement.versions]]
+debut = 2020-01-01
+valeur = 0.1
+source = "Code fictif, art. 1"
+
+[parametres.plafond_aide]
+nom = "Plafond de l'aide au logement"
+unite = "€"
+[[parametres.plafond_aide.versions]]
+debut = 2020-01-01
+valeur = 1200
+source = "Code fictif, art. 5, version de 2020"
+[[parametres.plafond_aide.versions]]
+debut = 2026-01-01
+valeur = 1500
+source = "Code fictif, art. 5, version de 2026"
+
+[baremes.impot]
+nom = "Barème de l'impôt"
+[[baremes.impot.versions]]
+debut = 2020-01-01
+tranches = [[0, 0], [10000, 0.1], [30000, 0.3]]
+source = "Code fictif, art. 2"
+
+[regles.revenu]
+nom = "Revenu imposable"
+entite = "foyer"
+[[regles.revenu.versions]]
+debut = 2020-01-01
+formule = "somme(salaire) * (1 - abattement)"
+source = "Code fictif, art. 1"
+
+[regles.parts]
+nom = "Nombre de parts"
+entite = "foyer"
+[[regles.parts.versions]]
+debut = 2020-01-01
+formule = "nombre() - 0.5 * compte(enfant)"
+source = "Code fictif, art. 3"
+
+[regles.impot_du]
+nom = "Impôt dû"
+entite = "foyer"
+[[regles.impot_du.versions]]
+debut = 2020-01-01
+formule = "arrondi(bareme(impot, revenu / parts) * parts)"
+source = "Code fictif, art. 4"
+
+[regles.aide]
+nom = "Aide au logement"
+entite = "foyer"
+[[regles.aide.versions]]
+debut = 2022-07-01
+formule = "min(loyer * 0.2, plafond_aide) if revenu < 40000 else 0"
+source = "Code fictif, art. 5"
+
+[regles.part_du_revenu]
+nom = "Part de la personne dans le revenu du foyer"
+entite = "personne"
+[[regles.part_du_revenu.versions]]
+debut = 2020-01-01
+formule = "salaire * (1 - abattement) / foyer.revenu if foyer.revenu > 0 else 0"
+source = "Code fictif, art. 6"

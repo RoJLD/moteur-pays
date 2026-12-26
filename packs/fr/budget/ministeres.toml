@@ -1,0 +1,29 @@
+# The State numbers its ministries, and the number usually outlives a change of name. Each one is tied here to the
+# ministry of the government described in institutions.toml. Checked by name against the finance bills for 2025 and 2027.
+
+[ministeres]
+1 = "ministere_affaires_etrangeres"
+2 = "ministere_culture"
+3 = "ministere_agriculture"
+6 = "ministere_education"
+7 = "ministere_comptes_publics"
+9 = "ministere_interieur"
+10 = "ministere_justice"
+12 = "premier_ministre"
+21 = "ministere_economie"
+23 = "ministere_ecologie"
+35 = "ministere_sante"
+36 = "ministere_travail"
+38 = "ministere_superieur"
+39 = "ministere_ville"
+42 = "ministere_sports"
+44 = "ministere_outre_mer"
+45 = "ministere_territoires"
+47 = "ministere_transports"
+70 = "ministere_armees"
+# Two ministries of the 2025 bill no longer exist: their programmes go to the closest one of today. This is our choice.
+50 = "ministere_comptes_publics" # civil service, simplification and transformation of public action
+56 = "ministere_travail" # solidarity, autonomy and equality between women and men
+
+[programmes]
+157 = "ministere_sante" # disability and dependency: in the title of the ministry of health since

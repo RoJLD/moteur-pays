@@ -1,0 +1,40 @@
+# Starting point of the projection for South Korea. Ratios are in % of GDP. Values are copied from the
+# extracts named in `source`, and a test compares them.
+
+[projection]
+premiere_annee = 2026
+derniere_annee = 2035
+
+[deficit_vise]  # turned into a primary balance by the model, then held constant from the last year on; negative is a surplus
+2026 = 1.3
+2027 = -1.4
+2028 = -0.5
+2029 = -0.1
+2030 = 0.1
+2031 = 0.3
+source = "FMI, Perspectives de l'économie mondiale, octobre 2026 (extrait fmi)"
+
+[croissance_nominale]  # in %; the last year holds from then on
+2026 = 23.6
+2027 = 8.5
+2028 = 5.9
+2029 = 3.9
+source = "2026 à 2028 : OCDE, Perspectives n° 120 (extrait perspectives). Ensuite : croissance en volume et inflation de 2031 selon le FMI (extrait fmi)"
+
+[taux_long]  # on borrowing issued for more than a year, in %; the last year holds from then on
+2026 = 4.1
+2027 = 4.3
+2028 = 4.3
+source = "OCDE, Perspectives n° 120, taux à dix ans (extrait perspectives)"
+
+[taux_court]  # on borrowing issued for a year or less, in %; the last year holds from then on
+2025 = 2.7
+2026 = 3.0
+2027 = 3.5
+2028 = 3.6
+source = "OCDE, Perspectives n° 120, taux à trois mois (extrait perspectives)"
+
+[placements]  # borrowed beyond the deficit, in % of GDP; the last year holds from then on
+2026 = 1.2
+source = "Excédent de la sécurité sociale en 2025, supposé constant (extrait apu). Il est placé par les fonds de retraite et ne rembourse pas la dette"
+limite = "Cet excédent baisse depuis 2012 avec le vieillissement, et il n'explique pas toute la hausse passée de la dette"

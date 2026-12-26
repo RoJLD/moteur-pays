@@ -1,0 +1,422 @@
+annee,de,vers,operation,montant,fonction,detail,programme
+2027,ministere_affaires_etrangeres,aefe,D73,398.638,,Subvention pour charges de service public,185
+2027,ministere_affaires_etrangeres,aefe,D73,106.145,,Transferts,151
+2027,ministere_affaires_etrangeres,aefe,D73,3.950,,Transferts,185
+2027,ministere_affaires_etrangeres,campus_france,D73,3.383,,Subvention pour charges de service public,185
+2027,ministere_affaires_etrangeres,campus_france,D73,53.323,,Transferts,185
+2027,ministere_affaires_etrangeres,institut_francais,D73,25.522,,Subvention pour charges de service public,185
+2027,ministere_agriculture,ademe,D73,2.961,,Transferts,149
+2027,ministere_agriculture,anses,D73,69.932,,Subvention pour charges de service public,206
+2027,ministere_agriculture,anses,D73,0.130,,Transferts,206
+2027,ministere_agriculture,anses,D9,0.300,,Subvention d'investissement,206
+2027,ministere_agriculture,asp,D73,141.370,,Subvention pour charges de service public,149
+2027,ministere_agriculture,asp,D73,583.827,,Transferts,149
+2027,ministere_agriculture,asp,D73,44.607,,Transferts,775
+2027,ministere_agriculture,asp,D73,1.000,,Transferts,776
+2027,ministere_agriculture,asp,D9,67.195,,Subvention d'investissement,149
+2027,ministere_agriculture,associations_de_coordination_technique_agricole_et_des_industries_agroalimentaires,D73,0.704,,Subvention pour charges de service public,142
+2027,ministere_agriculture,associations_de_coordination_technique_agricole_et_des_industries_agroalimentaires,D73,3.953,,Transferts,142
+2027,ministere_agriculture,associations_de_coordination_technique_agricole_et_des_industries_agroalimentaires,D73,5.038,,Transferts,776
+2027,ministere_agriculture,business_france,D73,2.942,,Subvention pour charges de service public,149
+2027,ministere_agriculture,business_france,D73,0.494,,Transferts,149
+2027,ministere_agriculture,cirad,D73,1.497,,Transferts,206
+2027,ministere_agriculture,cnpf,D73,0.620,,Transferts,206
+2027,ministere_agriculture,ecoles_d_enseignement_superieur_agricole_et_veterinaire,D73,51.970,,Subvention pour charges de service public,142
+2027,ministere_agriculture,ecoles_d_enseignement_superieur_agricole_et_veterinaire,D73,5.642,,Transferts,142
+2027,ministere_agriculture,ecoles_d_enseignement_superieur_agricole_et_veterinaire,D73,1.125,,Transferts,206
+2027,ministere_agriculture,ecoles_d_enseignement_superieur_agricole_et_veterinaire,D9,14.053,,Subvention d'investissement,142
+2027,ministere_agriculture,franceagrimer,D73,91.343,,Subvention pour charges de service public,149
+2027,ministere_agriculture,franceagrimer,D73,8.927,,Subvention pour charges de service public,206
+2027,ministere_agriculture,franceagrimer,D73,65.576,,Transferts,149
+2027,ministere_agriculture,franceagrimer,D73,8.400,,Transferts,775
+2027,ministere_agriculture,franceagrimer,D73,19.465,,Transferts,776
+2027,ministere_agriculture,franceagrimer,D9,6.116,,Subvention d'investissement,149
+2027,ministere_agriculture,gip,D73,3.697,,Subvention pour charges de service public,149
+2027,ministere_agriculture,gip,D73,8.800,,Transferts,149
+2027,ministere_agriculture,ifce,D73,31.046,,Subvention pour charges de service public,149
+2027,ministere_agriculture,ifce,D73,2.100,,Transferts,149
+2027,ministere_agriculture,ifremer,D73,3.032,,Subvention pour charges de service public,206
+2027,ministere_agriculture,inao,D73,18.680,,Subvention pour charges de service public,149
+2027,ministere_agriculture,infoma,D73,0.975,,Subvention pour charges de service public,215
+2027,ministere_agriculture,infoma,D73,0.012,,Transferts,206
+2027,ministere_agriculture,inrae,D73,22.197,,Subvention pour charges de service public,142
+2027,ministere_agriculture,inrae,D73,0.858,,Transferts,206
+2027,ministere_agriculture,odeadom,D73,5.120,,Subvention pour charges de service public,149
+2027,ministere_agriculture,odeadom,D73,96.920,,Transferts,149
+2027,ministere_agriculture,ofb,D73,1.112,,Subvention pour charges de service public,206
+2027,ministere_agriculture,onf,D73,1.060,,Transferts,206
+2027,ministere_agriculture,reseau_des_uvres_universitaires_et_scolaires,D73,30.745,,Transferts,142
+2027,ministere_agriculture,universites_et_assimiles,D73,0.320,,Transferts,206
+2027,ministere_armees,cea,D73,29.264,,Subvention pour charges de service public,212
+2027,ministere_armees,ecole_de_l_air_et_de_l_espace,D73,29.119,,Subvention pour charges de service public,178
+2027,ministere_armees,ecole_de_l_air_et_de_l_espace,D9,2.449,,Subvention d'investissement,178
+2027,ministere_armees,ecole_navale,D73,37.386,,Subvention pour charges de service public,178
+2027,ministere_armees,ecole_navale,D9,2.040,,Subvention d'investissement,178
+2027,ministere_armees,ecpad,D73,23.293,,Subvention pour charges de service public,212
+2027,ministere_armees,ecpad,D9,1.500,,Subvention d'investissement,212
+2027,ministere_armees,ensta,D73,40.425,,Subvention pour charges de service public,144
+2027,ministere_armees,ensta,D9,9.080,,Subvention d'investissement,144
+2027,ministere_armees,ini,D73,14.438,,Subvention pour charges de service public,169
+2027,ministere_armees,ipp,D73,5.672,,Subvention pour charges de service public,144
+2027,ministere_armees,isae,D73,46.277,,Subvention pour charges de service public,144
+2027,ministere_armees,isae,D9,5.121,,Subvention d'investissement,144
+2027,ministere_armees,musee_de_l_air_et_de_l_espace,D73,11.355,,Subvention pour charges de service public,212
+2027,ministere_armees,musee_de_l_air_et_de_l_espace,D9,5.856,,Subvention d'investissement,212
+2027,ministere_armees,musee_de_l_armee,D73,10.313,,Subvention pour charges de service public,212
+2027,ministere_armees,musee_de_l_armee,D9,8.023,,Subvention d'investissement,212
+2027,ministere_armees,musee_national_de_la_marine,D73,12.503,,Subvention pour charges de service public,212
+2027,ministere_armees,musee_national_de_la_marine,D9,7.903,,Subvention d'investissement,212
+2027,ministere_armees,onacvg,D73,58.951,,Subvention pour charges de service public,169
+2027,ministere_armees,onacvg,D73,109.646,,Transferts,169
+2027,ministere_armees,onacvg,D9,6.950,,Subvention d'investissement,169
+2027,ministere_armees,onera,D73,118.246,,Subvention pour charges de service public,144
+2027,ministere_armees,onera,D9,49.277,,Subvention d'investissement,144
+2027,ministere_armees,ordre_de_la_liberation,D73,1.739,,Subvention pour charges de service public,169
+2027,ministere_armees,shom,D73,47.653,,Subvention pour charges de service public,212
+2027,ministere_armees,shom,D9,2.102,,Subvention d'investissement,212
+2027,ministere_armees,x,D73,110.684,,Subvention pour charges de service public,144
+2027,ministere_armees,x,D9,25.604,,Subvention d'investissement,144
+2027,ministere_comptes_publics,cnrs,D9,1.547,,Subvention d'investissement,348
+2027,ministere_comptes_publics,ecoles_d_architecture,D9,1.598,,Subvention d'investissement,348
+2027,ministere_comptes_publics,g_isp,D73,52.315,,Subvention pour charges de service public,148
+2027,ministere_comptes_publics,g_isp,D73,2.850,,Transferts,148
+2027,ministere_comptes_publics,reseau_des_uvres_universitaires_et_scolaires,D9,0.500,,Subvention d'investissement,348
+2027,ministere_comptes_publics,universites_et_assimiles,D9,12.600,,Subvention d'investissement,348
+2027,ministere_culture,afr,D73,4.968,,Subvention pour charges de service public,131
+2027,ministere_culture,afr,D9,0.700,,Subvention d'investissement,131
+2027,ministere_culture,afr,D9,0.822,,Subvention d'investissement,175
+2027,ministere_culture,autres_operateurs_d_enseignement_superieur_et_de_recherche,D73,4.014,,Subvention pour charges de service public,175
+2027,ministere_culture,autres_operateurs_d_enseignement_superieur_et_de_recherche,D73,0.284,,Subvention pour charges de service public,361
+2027,ministere_culture,autres_operateurs_d_enseignement_superieur_et_de_recherche,D9,0.122,,Subvention d'investissement,175
+2027,ministere_culture,bnf,D73,216.505,,Subvention pour charges de service public,334
+2027,ministere_culture,bnf,D9,35.048,,Subvention d'investissement,334
+2027,ministere_culture,bpi,D73,7.602,,Subvention pour charges de service public,334
+2027,ministere_culture,bpi,D9,7.403,,Subvention d'investissement,334
+2027,ministere_culture,capa,D73,18.546,,Subvention pour charges de service public,175
+2027,ministere_culture,capa,D9,2.030,,Subvention d'investissement,175
+2027,ministere_culture,chaillot,D73,14.122,,Subvention pour charges de service public,131
+2027,ministere_culture,chaillot,D9,0.658,,Subvention d'investissement,131
+2027,ministere_culture,cmn,D73,43.136,,Subvention pour charges de service public,175
+2027,ministere_culture,cmn,D9,24.612,,Subvention d'investissement,175
+2027,ministere_culture,cnac,D73,3.427,,Subvention pour charges de service public,361
+2027,ministere_culture,cnac,D9,0.020,,Subvention d'investissement,361
+2027,ministere_culture,cnac_gp,D73,78.698,,Subvention pour charges de service public,175
+2027,ministere_culture,cnac_gp,D9,51.147,,Subvention d'investissement,175
+2027,ministere_culture,cnap,D73,8.650,,Subvention pour charges de service public,131
+2027,ministere_culture,cnap,D9,2.133,,Subvention d'investissement,131
+2027,ministere_culture,cnd,D73,9.900,,Subvention pour charges de service public,131
+2027,ministere_culture,cnd,D9,0.481,,Subvention d'investissement,131
+2027,ministere_culture,cnl,D73,22.140,,Subvention pour charges de service public,334
+2027,ministere_culture,cnl,D9,0.082,,Subvention d'investissement,334
+2027,ministere_culture,cnm,D73,19.837,,Subvention pour charges de service public,334
+2027,ministere_culture,cnsad,D73,5.212,,Subvention pour charges de service public,361
+2027,ministere_culture,cnsad,D9,0.025,,Subvention d'investissement,361
+2027,ministere_culture,cnsmd_lyon,D73,15.211,,Subvention pour charges de service public,361
+2027,ministere_culture,cnsmd_lyon,D9,0.900,,Subvention d'investissement,361
+2027,ministere_culture,cnsmd_paris,D73,28.630,,Subvention pour charges de service public,361
+2027,ministere_culture,cnsmd_paris,D9,0.080,,Subvention d'investissement,361
+2027,ministere_culture,comedie_francaise,D73,27.704,,Subvention pour charges de service public,131
+2027,ministere_culture,comedie_francaise,D9,0.641,,Subvention d'investissement,131
+2027,ministere_culture,ecole_du_louvre,D73,1.923,,Subvention pour charges de service public,361
+2027,ministere_culture,ecole_du_louvre,D9,0.117,,Subvention d'investissement,361
+2027,ministere_culture,ecoles_d_architecture,D73,59.486,,Subvention pour charges de service public,361
+2027,ministere_culture,ecoles_d_architecture,D9,2.570,,Subvention d'investissement,361
+2027,ministere_culture,ecoles_d_art_en_region,D73,12.718,,Subvention pour charges de service public,361
+2027,ministere_culture,ecoles_d_art_en_region,D9,0.451,,Subvention d'investissement,361
+2027,ministere_culture,ensad,D73,12.463,,Subvention pour charges de service public,361
+2027,ministere_culture,ensad,D9,0.600,,Subvention d'investissement,361
+2027,ministere_culture,ensba,D73,9.658,,Subvention pour charges de service public,361
+2027,ministere_culture,ensba,D9,0.800,,Subvention d'investissement,361
+2027,ministere_culture,ensci,D73,4.361,,Subvention pour charges de service public,361
+2027,ministere_culture,ensci,D9,0.050,,Subvention d'investissement,361
+2027,ministere_culture,epcmpp,D73,48.716,,Subvention pour charges de service public,131
+2027,ministere_culture,epcmpp,D9,1.316,,Subvention d'investissement,131
+2027,ministere_culture,epmqb,D73,23.168,,Subvention pour charges de service public,175
+2027,ministere_culture,epmqb,D9,0.799,,Subvention d'investissement,175
+2027,ministere_culture,eppd,D73,5.156,,Subvention pour charges de service public,175
+2027,ministere_culture,eppd,D9,3.114,,Subvention d'investissement,175
+2027,ministere_culture,eppghv,D73,22.498,,Subvention pour charges de service public,131
+2027,ministere_culture,eppghv,D73,1.643,,Subvention pour charges de service public,361
+2027,ministere_culture,eppghv,D9,4.084,,Subvention d'investissement,131
+2027,ministere_culture,eprndp,D73,2.507,,Subvention pour charges de service public,175
+2027,ministere_culture,epv,D73,33.916,,Subvention pour charges de service public,175
+2027,ministere_culture,epv,D9,21.164,,Subvention d'investissement,175
+2027,ministere_culture,etablissement_public_du_chateau_de_fontainebleau,D73,3.447,,Subvention pour charges de service public,175
+2027,ministere_culture,etablissement_public_du_chateau_de_fontainebleau,D9,2.223,,Subvention d'investissement,175
+2027,ministere_culture,inp,D73,7.898,,Subvention pour charges de service public,361
+2027,ministere_culture,inp,D9,0.047,,Subvention d'investissement,361
+2027,ministere_culture,inrap,D73,95.634,,Subvention pour charges de service public,175
+2027,ministere_culture,inrap,D73,0.492,,Subvention pour charges de service public,361
+2027,ministere_culture,inrap,D9,1.458,,Subvention d'investissement,175
+2027,ministere_culture,manufactures_nationales_mobilier_sevres,D73,53.854,,Subvention pour charges de service public,131
+2027,ministere_culture,manufactures_nationales_mobilier_sevres,D9,3.882,,Subvention d'investissement,131
+2027,ministere_culture,mucem,D73,19.157,,Subvention pour charges de service public,175
+2027,ministere_culture,mucem,D9,0.395,,Subvention d'investissement,175
+2027,ministere_culture,musee_d_orsay_et_musee_de_l_orangerie,D73,36.658,,Subvention pour charges de service public,175
+2027,ministere_culture,musee_des_arts_decoratifs,D73,14.980,,Subvention pour charges de service public,175
+2027,ministere_culture,musee_des_arts_decoratifs,D9,1.196,,Subvention d'investissement,175
+2027,ministere_culture,musee_du_louvre,D73,88.383,,Subvention pour charges de service public,175
+2027,ministere_culture,musee_guimet,D73,4.610,,Subvention pour charges de service public,175
+2027,ministere_culture,musee_guimet,D9,1.256,,Subvention d'investissement,175
+2027,ministere_culture,musee_henner_moreau,D73,1.050,,Subvention pour charges de service public,175
+2027,ministere_culture,musee_henner_moreau,D9,0.052,,Subvention d'investissement,175
+2027,ministere_culture,musee_picasso,D73,5.004,,Subvention pour charges de service public,175
+2027,ministere_culture,musee_picasso,D9,0.371,,Subvention d'investissement,175
+2027,ministere_culture,opera_comique,D73,13.067,,Subvention pour charges de service public,131
+2027,ministere_culture,opera_comique,D9,0.454,,Subvention d'investissement,131
+2027,ministere_culture,opera_national_de_paris,D73,105.633,,Subvention pour charges de service public,131
+2027,ministere_culture,opera_national_de_paris,D9,4.536,,Subvention d'investissement,131
+2027,ministere_culture,oppic,D73,12.537,,Subvention pour charges de service public,224
+2027,ministere_culture,pass_culture,D73,26.379,,Subvention pour charges de service public,361
+2027,ministere_culture,pass_culture,D73,111.121,,Transferts,361
+2027,ministere_culture,rmn_gp,D73,22.917,,Subvention pour charges de service public,175
+2027,ministere_culture,tnc,D73,10.489,,Subvention pour charges de service public,131
+2027,ministere_culture,tnc,D9,0.509,,Subvention d'investissement,131
+2027,ministere_culture,tno,D73,13.721,,Subvention pour charges de service public,131
+2027,ministere_culture,tno,D9,0.495,,Subvention d'investissement,131
+2027,ministere_culture,tns,D73,10.816,,Subvention pour charges de service public,131
+2027,ministere_culture,tns,D9,0.454,,Subvention d'investissement,131
+2027,ministere_culture,universcience,D73,103.811,,Subvention pour charges de service public,361
+2027,ministere_culture,universcience,D9,13.029,,Subvention d'investissement,361
+2027,ministere_ecologie,ademe,D73,975.446,,Subvention pour charges de service public,181
+2027,ministere_ecologie,ademe,D73,160.694,,Transferts,181
+2027,ministere_ecologie,ademe,D73,19.612,,Transferts,386
+2027,ministere_ecologie,anses,D73,10.884,,Subvention pour charges de service public,181
+2027,ministere_ecologie,asp,D73,13.600,,Transferts,113
+2027,ministere_ecologie,asp,D73,35.344,,Transferts,386
+2027,ministere_ecologie,autres_operateurs_d_enseignement_superieur_et_de_recherche,D73,4.760,,Subvention pour charges de service public,113
+2027,ministere_ecologie,autres_operateurs_d_enseignement_superieur_et_de_recherche,D73,0.175,,Transferts,113
+2027,ministere_ecologie,brgm,D73,4.569,,Subvention pour charges de service public,113
+2027,ministere_ecologie,brgm,D73,34.698,,Subvention pour charges de service public,181
+2027,ministere_ecologie,brgm,D73,1.007,,Transferts,113
+2027,ministere_ecologie,brgm,D9,0.950,,Subvention d'investissement,113
+2027,ministere_ecologie,cea,D73,0.010,,Transferts,113
+2027,ministere_ecologie,celrl,D73,0.500,,Transferts,113
+2027,ministere_ecologie,celrl,D9,1.000,,Subvention d'investissement,113
+2027,ministere_ecologie,cerema,D73,185.640,,Subvention pour charges de service public,159
+2027,ministere_ecologie,cerema,D73,1.337,,Transferts,113
+2027,ministere_ecologie,cnpf,D73,16.622,,Subvention pour charges de service public,386
+2027,ministere_ecologie,cnpf,D73,0.759,,Transferts,113
+2027,ministere_ecologie,cnrs,D73,0.120,,Transferts,113
+2027,ministere_ecologie,ecoles_d_architecture,D73,0.133,,Transferts,113
+2027,ministere_ecologie,ecoles_d_enseignement_superieur_agricole_et_veterinaire,D73,0.275,,Transferts,113
+2027,ministere_ecologie,ecoles_et_formations_d_ingenieurs,D73,0.058,,Transferts,113
+2027,ministere_ecologie,enim,D73,11.167,,Subvention pour charges de service public,197
+2027,ministere_ecologie,enim,D73,775.745,,Transferts,197
+2027,ministere_ecologie,enim,D73,5.250,,Transferts,205
+2027,ministere_ecologie,enpc,D73,31.935,,Subvention pour charges de service public,217
+2027,ministere_ecologie,enpc,D9,1.400,,Subvention d'investissement,217
+2027,ministere_ecologie,ensm,D73,24.249,,Subvention pour charges de service public,205
+2027,ministere_ecologie,entpe,D73,24.826,,Subvention pour charges de service public,217
+2027,ministere_ecologie,etablissement_public_du_marais_poitevin,D73,0.573,,Subvention pour charges de service public,113
+2027,ministere_ecologie,franceagrimer,D73,3.664,,Subvention pour charges de service public,205
+2027,ministere_ecologie,franceagrimer,D73,41.717,,Transferts,205
+2027,ministere_ecologie,geoderis,D73,6.021,,Subvention pour charges de service public,181
+2027,ministere_ecologie,ifremer,D73,4.400,,Subvention pour charges de service public,205
+2027,ministere_ecologie,ifremer,D73,1.450,,Transferts,113
+2027,ministere_ecologie,ifremer,D73,0.840,,Transferts,205
+2027,ministere_ecologie,ign,D73,102.130,,Subvention pour charges de service public,159
+2027,ministere_ecologie,ign,D73,1.088,,Transferts,113
+2027,ministere_ecologie,ign,D73,7.629,,Transferts,386
+2027,ministere_ecologie,ineris,D73,38.771,,Subvention pour charges de service public,181
+2027,ministere_ecologie,ineris,D73,0.640,,Transferts,113
+2027,ministere_ecologie,inrae,D73,2.093,,Subvention pour charges de service public,181
+2027,ministere_ecologie,inrae,D73,1.311,,Transferts,113
+2027,ministere_ecologie,meteo_france,D73,238.510,,Subvention pour charges de service public,159
+2027,ministere_ecologie,meteo_france,D73,0.752,,Subvention pour charges de service public,181
+2027,ministere_ecologie,meteo_france,D73,0.110,,Transferts,113
+2027,ministere_ecologie,meteo_france,D9,2.800,,Subvention d'investissement,181
+2027,ministere_ecologie,ofb,D73,114.351,,Subvention pour charges de service public,113
+2027,ministere_ecologie,ofb,D73,1.434,,Transferts,113
+2027,ministere_ecologie,onf,D73,5.497,,Subvention pour charges de service public,181
+2027,ministere_ecologie,onf,D73,180.474,,Subvention pour charges de service public,386
+2027,ministere_ecologie,onf,D73,19.285,,Transferts,113
+2027,ministere_ecologie,onf,D73,80.735,,Transferts,386
+2027,ministere_ecologie,parcs_nationaux,D73,1.351,,Transferts,113
+2027,ministere_ecologie,parcs_nationaux,D9,5.235,,Subvention d'investissement,113
+2027,ministere_ecologie,shom,D73,0.100,,Transferts,113
+2027,ministere_ecologie,universites_et_assimiles,D73,0.762,,Subvention pour charges de service public,113
+2027,ministere_ecologie,universites_et_assimiles,D73,83.794,,Subvention pour charges de service public,159
+2027,ministere_ecologie,universites_et_assimiles,D73,0.171,,Transferts,113
+2027,ministere_economie,andra,D73,3.200,,Subvention pour charges de service public,174
+2027,ministere_economie,anfr,D73,38.987,,Subvention pour charges de service public,134
+2027,ministere_economie,angdm,D73,10.938,,Subvention pour charges de service public,174
+2027,ministere_economie,angdm,D73,182.900,,Transferts,174
+2027,ministere_economie,asp,D73,749.000,,Transferts,174
+2027,ministere_economie,atout_france,D73,22.363,,Subvention pour charges de service public,134
+2027,ministere_economie,business_france,D73,86.024,,Subvention pour charges de service public,134
+2027,ministere_economie,cea,D73,1372.002,,Subvention pour charges de service public,190
+2027,ministere_economie,ecoles_et_formations_d_ingenieurs,D73,8.819,,Subvention pour charges de service public,192
+2027,ministere_economie,ensci,D73,1.624,,Subvention pour charges de service public,192
+2027,ministere_economie,groupe_ensae_ensai,D73,23.016,,Subvention pour charges de service public,192
+2027,ministere_economie,groupe_ensae_ensai,D73,0.972,,Transferts,192
+2027,ministere_economie,groupe_mines_telecom,D73,292.435,,Subvention pour charges de service public,192
+2027,ministere_economie,groupe_mines_telecom,D73,6.775,,Transferts,192
+2027,ministere_economie,groupe_mines_telecom,D9,3.600,,Subvention d'investissement,192
+2027,ministere_economie,ifpen,D73,118.794,,Subvention pour charges de service public,190
+2027,ministere_economie,ipp,D73,1.993,,Subvention pour charges de service public,192
+2027,ministere_economie,lne,D73,16.080,,Subvention pour charges de service public,192
+2027,ministere_economie,lne,D73,4.549,,Transferts,192
+2027,ministere_economie,lne,D9,2.307,,Subvention d'investissement,192
+2027,ministere_economie,onf,D73,0.500,,Transferts,174
+2027,ministere_education,cereq,D73,6.083,,Subvention pour charges de service public,214
+2027,ministere_education,cned,D73,22.473,,Subvention pour charges de service public,214
+2027,ministere_education,eppd,D73,3.348,,Subvention pour charges de service public,214
+2027,ministere_education,eppd,D9,0.958,,Subvention d'investissement,214
+2027,ministere_education,fei,D73,0.390,,Subvention pour charges de service public,214
+2027,ministere_education,onisep,D73,18.198,,Subvention pour charges de service public,214
+2027,ministere_education,pass_culture,D73,55.266,,Transferts,230
+2027,ministere_education,reseau_canope,D73,79.731,,Subvention pour charges de service public,214
+2027,ministere_interieur,acmoss,D73,60.000,,Subvention pour charges de service public,216
+2027,ministere_interieur,acmoss,D9,13.000,,Subvention d'investissement,216
+2027,ministere_interieur,ansc,D73,17.073,,Subvention pour charges de service public,161
+2027,ministere_interieur,antai,D73,42.502,,Subvention pour charges de service public,751
+2027,ministere_interieur,antai,D73,25.181,,Subvention pour charges de service public,753
+2027,ministere_interieur,antai,D9,15.000,,Subvention d'investissement,751
+2027,ministere_interieur,antai,D9,1.000,,Subvention d'investissement,753
+2027,ministere_interieur,ants,D73,29.500,,Transferts,354
+2027,ministere_interieur,cerema,D73,0.573,,Transferts,207
+2027,ministere_interieur,cnaps,D73,18.071,,Subvention pour charges de service public,216
+2027,ministere_interieur,cnaps,D9,0.300,,Subvention d'investissement,216
+2027,ministere_interieur,enspolice,D73,32.400,,Subvention pour charges de service public,176
+2027,ministere_interieur,enspolice,D9,3.000,,Subvention d'investissement,176
+2027,ministere_interieur,ofii,D73,228.151,,Subvention pour charges de service public,104
+2027,ministere_interieur,ofii,D73,4.322,,Subvention pour charges de service public,303
+2027,ministere_interieur,ofii,D73,17.872,,Transferts,104
+2027,ministere_interieur,ofii,D73,264.976,,Transferts,303
+2027,ministere_interieur,ofii,D9,9.500,,Subvention d'investissement,104
+2027,ministere_interieur,ofpra,D73,104.343,,Subvention pour charges de service public,303
+2027,ministere_interieur,ofpra,D9,1.875,,Subvention d'investissement,303
+2027,ministere_interieur,universites_et_assimiles,D73,1.000,,Transferts,207
+2027,ministere_justice,agrasc,D73,10.885,,Subvention pour charges de service public,310
+2027,ministere_justice,agrasc,D9,0.425,,Subvention d'investissement,310
+2027,ministere_justice,apij,D73,18.430,,Subvention pour charges de service public,310
+2027,ministere_justice,apij,D9,0.470,,Subvention d'investissement,310
+2027,ministere_justice,cnrs,D73,0.103,,Subvention pour charges de service public,310
+2027,ministere_justice,enap,D73,34.500,,Subvention pour charges de service public,107
+2027,ministere_justice,enm,D73,47.000,,Subvention pour charges de service public,166
+2027,ministere_justice,irb,D73,0.654,,Subvention pour charges de service public,310
+2027,ministere_justice,irb,D73,0.470,,Transferts,310
+2027,ministere_justice,irb,D9,0.025,,Subvention d'investissement,310
+2027,ministere_outre_mer,asp,D73,2.000,,Transferts,123
+2027,ministere_outre_mer,atout_france,D73,0.200,,Transferts,123
+2027,ministere_outre_mer,celrl,D73,0.050,,Transferts,123
+2027,ministere_outre_mer,cerema,D73,0.020,,Transferts,123
+2027,ministere_outre_mer,cirad,D73,0.050,,Transferts,123
+2027,ministere_outre_mer,cnrs,D73,0.010,,Transferts,123
+2027,ministere_outre_mer,ladom,D73,11.667,,Subvention pour charges de service public,138
+2027,ministere_outre_mer,ladom,D73,55.152,,Transferts,123
+2027,ministere_outre_mer,ladom,D73,6.622,,Transferts,138
+2027,ministere_outre_mer,odeadom,D73,6.000,,Transferts,123
+2027,ministere_outre_mer,onf,D73,2.500,,Transferts,123
+2027,ministere_outre_mer,parcs_nationaux,D73,0.020,,Transferts,123
+2027,ministere_outre_mer,universites_et_assimiles,D73,0.500,,Transferts,123
+2027,ministere_sante,anses,D73,23.835,,Subvention pour charges de service public,204
+2027,ministere_sante,inca,D73,39.274,,Subvention pour charges de service public,204
+2027,ministere_sports,ans,D73,6.947,,Subvention pour charges de service public,219
+2027,ministere_sports,ans,D73,156.551,,Transferts,219
+2027,ministere_sports,asc,D73,34.166,,Subvention pour charges de service public,163
+2027,ministere_sports,asc,D73,450.572,,Transferts,163
+2027,ministere_sports,ecoles_nationales_des_sports,D73,13.498,,Subvention pour charges de service public,219
+2027,ministere_sports,ecoles_nationales_des_sports,D9,2.452,,Subvention d'investissement,219
+2027,ministere_sports,ifce,D73,7.128,,Subvention pour charges de service public,219
+2027,ministere_sports,insep,D73,26.160,,Subvention pour charges de service public,219
+2027,ministere_sports,insep,D9,1.590,,Subvention d'investissement,219
+2027,ministere_sports,mns,D73,0.447,,Subvention pour charges de service public,219
+2027,ministere_sports,solideo_alpes_2030,D73,16.000,,Subvention pour charges de service public,385
+2027,ministere_sports,solideo_alpes_2030,D73,11.973,,Transferts,385
+2027,ministere_sports,solideo_alpes_2030,D9,33.627,,Subvention d'investissement,385
+2027,ministere_superieur,academie_des_technologies,D73,1.357,,Subvention pour charges de service public,172
+2027,ministere_superieur,anr,D73,39.958,,Subvention pour charges de service public,172
+2027,ministere_superieur,anr,D73,997.986,,Transferts,172
+2027,ministere_superieur,autres_operateurs_d_enseignement_superieur_et_de_recherche,D73,924.899,,Subvention pour charges de service public,150
+2027,ministere_superieur,autres_operateurs_d_enseignement_superieur_et_de_recherche,D73,0.730,,Subvention pour charges de service public,231
+2027,ministere_superieur,autres_operateurs_d_enseignement_superieur_et_de_recherche,D73,0.872,,Transferts,150
+2027,ministere_superieur,autres_operateurs_d_enseignement_superieur_et_de_recherche,D9,31.993,,Subvention d'investissement,150
+2027,ministere_superieur,brgm,D73,57.034,,Subvention pour charges de service public,172
+2027,ministere_superieur,campus_france,D73,1.653,,Subvention pour charges de service public,150
+2027,ministere_superieur,campus_france,D73,0.338,,Transferts,150
+2027,ministere_superieur,cea,D73,560.551,,Subvention pour charges de service public,172
+2027,ministere_superieur,cea,D73,212.552,,Transferts,172
+2027,ministere_superieur,cirad,D73,141.291,,Subvention pour charges de service public,172
+2027,ministere_superieur,cnes,D73,776.621,,Subvention pour charges de service public,193
+2027,ministere_superieur,cnes,D73,1029.160,,Transferts,193
+2027,ministere_superieur,cnes,D9,91.347,,Subvention d'investissement,193
+2027,ministere_superieur,cnrs,D73,1.380,,Subvention pour charges de service public,150
+2027,ministere_superieur,cnrs,D73,3127.018,,Subvention pour charges de service public,172
+2027,ministere_superieur,cnrs,D73,74.232,,Transferts,172
+2027,ministere_superieur,communautes_d_universites_et_d_etablissements,D73,30.934,,Subvention pour charges de service public,150
+2027,ministere_superieur,communautes_d_universites_et_d_etablissements,D73,0.286,,Subvention pour charges de service public,231
+2027,ministere_superieur,ecoles_d_enseignement_superieur_agricole_et_veterinaire,D73,1.321,,Subvention pour charges de service public,150
+2027,ministere_superieur,ecoles_et_formations_d_ingenieurs,D73,948.731,,Subvention pour charges de service public,150
+2027,ministere_superieur,ecoles_et_formations_d_ingenieurs,D73,2.710,,Subvention pour charges de service public,231
+2027,ministere_superieur,ecoles_et_formations_d_ingenieurs,D9,14.572,,Subvention d'investissement,150
+2027,ministere_superieur,enpc,D73,0.344,,Subvention pour charges de service public,150
+2027,ministere_superieur,epmqb,D73,22.393,,Subvention pour charges de service public,150
+2027,ministere_superieur,epmqb,D9,0.300,,Subvention d'investissement,150
+2027,ministere_superieur,genopole,D73,2.942,,Subvention pour charges de service public,172
+2027,ministere_superieur,groupe_mines_telecom,D73,0.467,,Subvention pour charges de service public,150
+2027,ministere_superieur,ifremer,D73,211.730,,Subvention pour charges de service public,172
+2027,ministere_superieur,inca,D73,73.150,,Transferts,172
+2027,ministere_superieur,ined,D73,19.350,,Subvention pour charges de service public,172
+2027,ministere_superieur,inrae,D73,884.144,,Subvention pour charges de service public,172
+2027,ministere_superieur,inria,D73,212.772,,Subvention pour charges de service public,172
+2027,ministere_superieur,inserm,D73,749.203,,Subvention pour charges de service public,172
+2027,ministere_superieur,ipp,D73,0.717,,Subvention pour charges de service public,150
+2027,ministere_superieur,ird,D73,231.887,,Subvention pour charges de service public,172
+2027,ministere_superieur,isae,D73,0.057,,Subvention pour charges de service public,150
+2027,ministere_superieur,meteo_france,D73,66.693,,Transferts,193
+2027,ministere_superieur,onisep,D73,1.084,,Subvention pour charges de service public,150
+2027,ministere_superieur,operateurs_de_soutien_a_l_enseignement_superieur_et_a_la_recherche,D73,64.794,,Subvention pour charges de service public,150
+2027,ministere_superieur,operateurs_de_soutien_a_l_enseignement_superieur_et_a_la_recherche,D73,10.305,,Subvention pour charges de service public,172
+2027,ministere_superieur,reseau_des_uvres_universitaires_et_scolaires,D73,0.019,,Subvention pour charges de service public,150
+2027,ministere_superieur,reseau_des_uvres_universitaires_et_scolaires,D73,665.078,,Subvention pour charges de service public,231
+2027,ministere_superieur,reseau_des_uvres_universitaires_et_scolaires,D73,67.880,,Transferts,231
+2027,ministere_superieur,reseau_des_uvres_universitaires_et_scolaires,D9,8.597,,Subvention d'investissement,150
+2027,ministere_superieur,reseau_des_uvres_universitaires_et_scolaires,D9,119.720,,Subvention d'investissement,231
+2027,ministere_superieur,universcience,D73,0.023,,Subvention pour charges de service public,150
+2027,ministere_superieur,universites_et_assimiles,D73,12743.713,,Subvention pour charges de service public,150
+2027,ministere_superieur,universites_et_assimiles,D73,62.086,,Subvention pour charges de service public,231
+2027,ministere_superieur,universites_et_assimiles,D9,310.759,,Subvention d'investissement,150
+2027,ministere_superieur,x,D73,6.013,,Subvention pour charges de service public,150
+2027,ministere_territoires,anct,D73,52.646,,Subvention pour charges de service public,112
+2027,ministere_territoires,anct,D73,1.200,,Transferts,112
+2027,ministere_territoires,anct,D9,3.000,,Subvention d'investissement,112
+2027,ministere_territoires,business_france,D73,1.000,,Subvention pour charges de service public,112
+2027,ministere_transports,enac,D73,111.213,,Subvention pour charges de service public,613
+2027,ministere_transports,enac,D9,15.434,,Subvention d'investissement,613
+2027,ministere_transports,epsf,D73,14.367,,Subvention pour charges de service public,203
+2027,ministere_transports,vnf,D73,249.746,,Subvention pour charges de service public,203
+2027,ministere_travail,afpa,D73,180.603,,Subvention pour charges de service public,103
+2027,ministere_travail,anact,D73,11.250,,Subvention pour charges de service public,111
+2027,ministere_travail,anact,D73,7.495,,Transferts,103
+2027,ministere_travail,anact,D73,3.000,,Transferts,111
+2027,ministere_travail,anses,D73,7.790,,Subvention pour charges de service public,111
+2027,ministere_travail,ars,D73,630.439,,Subvention pour charges de service public,155
+2027,ministere_travail,asp,D73,57.345,,Subvention pour charges de service public,102
+2027,ministere_travail,asp,D73,2402.668,,Transferts,102
+2027,ministere_travail,asp,D73,2175.879,,Transferts,103
+2027,ministere_travail,epide,D73,75.461,,Subvention pour charges de service public,102
+2027,ministere_travail,epide,D73,11.911,,Transferts,102
+2027,ministere_travail,epide,D9,16.899,,Subvention d'investissement,102
+2027,ministere_travail,france_travail,D73,952.363,,Subvention pour charges de service public,102
+2027,ministere_travail,france_travail,D73,2171.131,,Transferts,102
+2027,ministere_travail,france_travail,D73,77.249,,Transferts,103
+2027,ministere_travail,franceagrimer,D73,3.509,,Subvention pour charges de service public,304
+2027,ministere_travail,gip_les_entreprises_s_engagent,D73,4.924,,Subvention pour charges de service public,103
+2027,ministere_travail,intefp,D73,14.359,,Subvention pour charges de service public,155
+2027,ministere_ville,anah,D73,149.490,,Subvention pour charges de service public,135
+2027,ministere_ville,anah,D73,1057.234,,Transferts,135
+2027,ministere_ville,anah,D9,26.200,,Subvention d'investissement,135
+2027,premier_ministre,ademe,D73,18.018,,Transferts,422
+2027,premier_ministre,ademe,D73,220.000,,Transferts,424
+2027,premier_ministre,anr,D73,81.000,,Transferts,421
+2027,premier_ministre,anr,D73,7.182,,Transferts,422
+2027,premier_ministre,anr,D73,803.000,,Transferts,424
+2027,premier_ministre,anr,D73,355.000,,Transferts,425
+2027,premier_ministre,grande_chancellerie_de_la_legion_d_honneur,D73,28.167,,Subvention pour charges de service public,129
+2027,premier_ministre,grande_chancellerie_de_la_legion_d_honneur,D9,2.491,,Subvention d'investissement,129
+2027,premier_ministre,ihedn,D73,6.697,,Subvention pour charges de service public,129
+2027,premier_ministre,insp,D73,40.373,,Subvention pour charges de service public,129
+2027,premier_ministre,ofdt,D73,2.087,,Subvention pour charges de service public,129
+2027,premier_ministre,ofdt,D73,0.100,,Transferts,129

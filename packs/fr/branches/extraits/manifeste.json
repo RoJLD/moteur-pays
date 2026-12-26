@@ -1,0 +1,72 @@
+{
+  "emplois_interieurs": {
+    "titre": "Emplois de la production intérieure par produit, aux prix de base",
+    "source": "OCDE, jeu DF_USEBP_T1611",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASU@DF_USEBP_T1611,2.0/A.FRA.P2+P3S14DC+P3S15+P3S13+P5+P6.A+B+C10T12+C13T15+C16+C17+C18+C19+C20+C21+C22+C23+C24+C25+C26+C27+C28+C29+C30+C31_32+C33+D+E+F+G+H+I+J58+J59_60+J61+J62_63+K+L+M69_70+M71+M72+M73+M74_75+N+O+P+Q86+Q87_88+R+S+T+U+_Z.CPA08_A+CPA08_B+CPA08_C10T12+CPA08_C13T15+CPA08_C16+CPA08_C17+CPA08_C18+CPA08_C19+CPA08_C20+CPA08_C21+CPA08_C22+CPA08_C23+CPA08_C24+CPA08_C25+CPA08_C26+CPA08_C27+CPA08_C28+CPA08_C29+CPA08_C30+CPA08_C31_32+CPA08_C33+CPA08_D+CPA08_E+CPA08_F+CPA08_G+CPA08_H+CPA08_I+CPA08_J58+CPA08_J59_60+CPA08_J61+CPA08_J62_63+CPA08_K+CPA08_L+CPA08_M69_70+CPA08_M71+CPA08_M72+CPA08_M73+CPA08_M74_75+CPA08_N+CPA08_O+CPA08_P+CPA08_Q86+CPA08_Q87_88+CPA08_R+CPA08_S+CPA08_T+CPA08_U..B.V.?startPeriod=2019&endPeriod=2022&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 5957,
+    "sha256": "da47043c97431561bdac5821baeb022056c911c67e101c497c12c0981f897a9f"
+  },
+  "emplois_importes": {
+    "titre": "Emplois des produits importés, aux prix de base",
+    "source": "OCDE, jeu DF_USEBP_T1612",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASU@DF_USEBP_T1612,2.0/A.FRA.P2+P3S14DC+P3S15+P3S13+P5+P6.A+B+C10T12+C13T15+C16+C17+C18+C19+C20+C21+C22+C23+C24+C25+C26+C27+C28+C29+C30+C31_32+C33+D+E+F+G+H+I+J58+J59_60+J61+J62_63+K+L+M69_70+M71+M72+M73+M74_75+N+O+P+Q86+Q87_88+R+S+T+U+_Z.CPA08_A+CPA08_B+CPA08_C10T12+CPA08_C13T15+CPA08_C16+CPA08_C17+CPA08_C18+CPA08_C19+CPA08_C20+CPA08_C21+CPA08_C22+CPA08_C23+CPA08_C24+CPA08_C25+CPA08_C26+CPA08_C27+CPA08_C28+CPA08_C29+CPA08_C30+CPA08_C31_32+CPA08_C33+CPA08_D+CPA08_E+CPA08_F+CPA08_G+CPA08_H+CPA08_I+CPA08_J58+CPA08_J59_60+CPA08_J61+CPA08_J62_63+CPA08_K+CPA08_L+CPA08_M69_70+CPA08_M71+CPA08_M72+CPA08_M73+CPA08_M74_75+CPA08_N+CPA08_O+CPA08_P+CPA08_Q86+CPA08_Q87_88+CPA08_R+CPA08_S+CPA08_T+CPA08_U+_X..B.V.?startPeriod=2019&endPeriod=2022&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 5298,
+    "sha256": "aedf70db13ada1cbe2bf5a382a71226dfc79db647ecdf64595479308b4737b89"
+  },
+  "production": {
+    "titre": "Production par branche et par produit, aux prix de base",
+    "source": "OCDE, jeu DF_SUPPLY_T1500",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASU@DF_SUPPLY_T1500,2.0/A.FRA.P1+P7ADJ.A+B+C10T12+C13T15+C16+C17+C18+C19+C20+C21+C22+C23+C24+C25+C26+C27+C28+C29+C30+C31_32+C33+D+E+F+G+H+I+J58+J59_60+J61+J62_63+K+L+M69_70+M71+M72+M73+M74_75+N+O+P+Q86+Q87_88+R+S+T+U+_Z.CPA08_A+CPA08_B+CPA08_C10T12+CPA08_C13T15+CPA08_C16+CPA08_C17+CPA08_C18+CPA08_C19+CPA08_C20+CPA08_C21+CPA08_C22+CPA08_C23+CPA08_C24+CPA08_C25+CPA08_C26+CPA08_C27+CPA08_C28+CPA08_C29+CPA08_C30+CPA08_C31_32+CPA08_C33+CPA08_D+CPA08_E+CPA08_F+CPA08_G+CPA08_H+CPA08_I+CPA08_J58+CPA08_J59_60+CPA08_J61+CPA08_J62_63+CPA08_K+CPA08_L+CPA08_M69_70+CPA08_M71+CPA08_M72+CPA08_M73+CPA08_M74_75+CPA08_N+CPA08_O+CPA08_P+CPA08_Q86+CPA08_Q87_88+CPA08_R+CPA08_S+CPA08_T+CPA08_U+_X..B.V.?startPeriod=2019&endPeriod=2022&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 466,
+    "sha256": "66af829f86058fe6de349b7a503e81143926a6edaa7c25248b70e94df5d9657c"
+  },
+  "comptes": {
+    "titre": "Production, achats, valeur ajoutée et salaires par branche",
+    "source": "OCDE, jeu DF_USEVA_T1600",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASU@DF_USEVA_T1600,2.0/A.FRA.P1+P2+B1G+D1.A+B+C10T12+C13T15+C16+C17+C18+C19+C20+C21+C22+C23+C24+C25+C26+C27+C28+C29+C30+C31_32+C33+D+E+F+G+H+I+J58+J59_60+J61+J62_63+K+L+M69_70+M71+M72+M73+M74_75+N+O+P+Q86+Q87_88+R+S+T+U._T...V.?startPeriod=2019&endPeriod=2022&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 549,
+    "sha256": "aae7be886464671a77193589ffa9980d55b2ff5adf79436d2b643d33078abc18"
+  },
+  "prix_payes": {
+    "titre": "Demande finale aux prix payés, tous produits",
+    "source": "OCDE, jeu DF_USEPP_T1600",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASU@DF_USEPP_T1600,2.0/A.FRA.P3S14DC+P3S15+P3S13+P5+P6._Z._T..O.V.?startPeriod=2019&endPeriod=2022&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 15,
+    "sha256": "ca72adabe588fe8785cfb31b570f11d6626c00c6bd7918e88aba4a6700a7219d"
+  },
+  "contenu_publie": {
+    "titre": "Part du pays dans la valeur ajoutée de sa consommation ; Part du pays dans la valeur ajoutée de son investissement ; Part du pays dans la valeur ajoutée de sa demande finale intérieure ; Part étrangère dans la valeur ajoutée des exportations, en %",
+    "source": "OCDE, TiVA édition 2026",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINSH@DF_MAINSH,1.2/CONS_VA_SH+GFCF_VA_SH+FD_VA_SH+EXGR_FVA.FRA._T.D+W..A?startPeriod=2019&endPeriod=2022&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 12,
+    "sha256": "8a91594c49db41fddcfabf4aab007832d14b8901b30c80deb77736c0e3e4da13"
+  },
+  "emissions": {
+    "source": "OCDE, jeu DF_AEA",
+    "titre": "Émissions des résidents par branche et des ménages, en tonnes d'équivalent CO2",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD.SEEA,DSD_AEA@DF_AEA,1.2/FRA.A.EMISSIONS.T_CO2E.N.A+B+C10T12+C13T15+C16+C17+C18+C19+C20+C21+C22+C23+C24+C25+C26+C27+C28+C29+C30+C31_32+C33+D+E+F+G+H+I+J58+J59_60+J61+J62_63+K+L+M69_70+M71+M72+M73+M74_75+N+O+P+Q86+Q87_88+R+S+T+U+HH.GHG+CO2.RES.EMISSIONS_SEEA.?startPeriod=2019&endPeriod=2022&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 288,
+    "sha256": "03b5e01a845d49e0168434c8445e873c457968c4c4afb3c4859c3ef3e75b6d3f"
+  }
+}

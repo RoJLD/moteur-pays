@@ -1,0 +1,4 @@
+nom = "Révision constitutionnelle, vote de l'Assemblée nationale coréenne"
+source = "Corée du Sud, Constitution, article 130 : deux tiers du total des membres"
+methode = "majorite"
+conditions = [{ part = "2/3", base = "membres", strict = false }]

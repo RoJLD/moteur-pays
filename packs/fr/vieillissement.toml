@@ -1,0 +1,19 @@
+# What ageing adds to public spending, in points of GDP since 2025, before any new measure. Straight lines between years.
+
+[publie]
+nom = "Projections officielles"
+source = "Retraites : COR, juin 2026, scénario de référence, https://www.cor-retraites.fr/sites/default/files/2026-06/Synth%C3%A8se_RA_2026.pdf. Reste : Haut-commissariat à la stratégie et au plan, octobre 2026, de 2025 à 2050, https://www.strategie-plan.gouv.fr/files/files/Publications/2026/2026-10-02%20-%20DT%20Fipu%20%C3%A0%20horizon%202050/HCSP-2026-DT-FIPU-02octobre9h14h-FINAL-COUV.pdf"
+limite = "Seuls les points d'arrivée de 2050 sont publiés pour la santé, l'autonomie, l'école et la famille : la ligne droite est une hypothèse"
+[publie.postes]
+retraites = { 2025 = 0.0, 2030 = 0.0, 2045 = 0.1 }
+sante = { 2025 = 0.0, 2050 = 1.4 }
+autonomie = { 2025 = 0.0, 2050 = 0.4 }
+ecole = { 2025 = 0.0, 2050 = -0.6 }
+famille = { 2025 = 0.0, 2050 = -0.4 }
+
+[demographie]
+nom = "Sans freinage des pensions"
+source = "Pensions de 2024 (fonction GF1002) multipliées par la hausse du nombre de personnes de 65 ans et plus par personne de 20 à 64 ans (extraits de l'OCDE). Autres postes : projections officielles"
+limite = "Borne haute : ni recul de l'âge de départ, ni pensions qui montent moins vite que les salaires, alors que les règles actuelles prévoient les deux"
+reprend = "publie"
+mecanique = "retraites"

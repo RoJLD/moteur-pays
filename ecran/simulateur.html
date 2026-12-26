@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulateur de réforme</title>
+<meta name="claude:search" content="Simulateur de réforme pour la France. On règle des montants, TVA, impôts, cotisations, prestations, et on lit le coût, l'activité, l'emploi et la dette jusqu'en 2035, puis qui gagne et qui perd parmi quarante groupes de ménages. On change aussi les règles, RSA, prime d'activité, barème de l'impôt, et on lit le revenu de quinze ménages types.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#eef2f2);--mute:light-dark(#565d63,#a3afb1);--rule:light-dark(#d5d9da,#2c383b);--teal:light-dark(#0b5d63,#4fb3b9);--teal2:light-dark(#0b5d63,#0a474c);--wash:light-dark(#e9f1f1,#142225);--btn:light-dark(#fff,#0d1416);--a:light-dark(#257de0,#338ced);--b:light-dark(#f47230,#e76624);--neg:light-dark(#b3541e,#e08a52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(28px,4vw,56px) max(5vw,16px)}section>*,header>*{max-width:1240px;margin-inline:auto}
+.wash{background:var(--wash)}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.12;margin-block:0 12px;text-wrap:balance}
+h1{font-size:clamp(30px,4.2vw,46px)}h2{font-size:clamp(25px,3vw,34px)}h3{font-size:16px;margin:0 0 6px}
+p{margin:0 auto 16px}p>span{display:block;max-width:70ch}.mute,small{color:var(--mute)}small{font-size:14px}a{color:var(--teal)}
+.etat{display:inline-block;border:1px solid var(--neg);border-radius:4px;padding:4px 10px;font-size:14px;margin-bottom:18px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+svg{display:block;width:100%;overflow:visible}svg text{font:13px Inter,system-ui,sans-serif;fill:var(--mute)}svg text.n{fill:var(--ink)}
+.boutons{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button,select{font:inherit;color:var(--ink);background:var(--btn);border:1px solid var(--mute);border-radius:6px;min-height:44px;padding:8px 14px;cursor:pointer;max-width:100%}
+button[aria-pressed=true]{background:var(--teal2);border-color:var(--teal2);color:#fff}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.point{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px}.point.a{background:var(--a)}.point.b{background:var(--b)}
+.tiret{display:inline-block;width:20px;border-top:2px dashed var(--mute);margin-right:7px;vertical-align:middle}
+.legende{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin:0 auto 12px}
+.mesure{border-top:1px solid var(--rule);padding:10px 0 6px}.mesure label{display:flex;justify-content:space-between;gap:12px;font-weight:500}.mesure output{font-weight:600;white-space:nowrap}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--teal);cursor:pointer}
+.mesure small{display:block;margin-top:-6px}.dates{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;align-items:center;margin:4px 0 8px}.dates select{padding:4px 8px;font-size:16px}
+.reglages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px 28px}.reglages label{display:block;font-weight:500}.reglages select{width:100%;margin:6px 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--rule);font-weight:400}th{font-weight:600;font-size:14px;vertical-align:bottom}th:first-child,td:first-child{text-align:left;font-weight:500}
+details{border-top:1px solid var(--rule);padding:12px 0}summary{cursor:pointer;font-weight:600;min-height:32px}details ul{padding-left:20px}details li{margin:6px 0}
+#bulle{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:8px 11px;border-radius:6px;max-width:270px;z-index:9;white-space:pre-line}
+@media(max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 6px}th{font-size:13px}.scroll .name{position:sticky;left:0;background:var(--bg)}}
+.tuiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:18px 28px;margin-top:8px}.tuile{border-top:2px solid var(--teal);padding-top:10px}.tuile b{display:block;font-size:28px;font-weight:600;line-height:1.2}.tuile span{font-size:14px;color:var(--mute)}
+.courbes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:34px 44px}
+.barres{display:grid;gap:2px}.ligne{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr) 6.5em;gap:14px;align-items:center;min-height:36px;border:0;background:none;width:100%;text-align:left;padding:0;border-radius:4px}
+.ligne>:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}.piste{position:relative;height:16px}.piste::before{content:"";position:absolute;left:var(--z);top:-10px;bottom:-10px;border-left:1px solid var(--mute)}
+.piste i{position:absolute;top:0;height:16px}.piste i.a{background:var(--a);border-radius:0 4px 4px 0}.piste i.b{background:var(--b);border-radius:4px 0 0 4px}
+button.ligne:hover{background:var(--wash)}
+.regles{display:grid;gap:4px}.regle{display:grid;grid-template-columns:minmax(0,1fr) 8.5em 44px;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--rule)}.regle small{display:block}
+.regle span.champ{display:flex;align-items:center;gap:6px}input[type=number]{font:inherit;color:var(--ink);background:var(--btn);border:1px solid var(--mute);border-radius:6px;min-height:44px;padding:6px 8px;width:100%;font-variant-numeric:tabular-nums}
+.regle.change input{border:2px solid var(--teal);font-weight:600}.regle button{padding:0;width:44px}
+#bareme td input{min-width:6em}#bareme td{padding:5px 6px}
+.compose{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px 20px;margin-bottom:18px;align-items:end}.compose label{font-weight:500}.compose select,.compose input{width:100%;margin-top:4px}
+tr.fort td{font-weight:600}
+@media(max-width:600px){.ligne{grid-template-columns:minmax(0,1fr) auto;row-gap:4px;padding:8px 0}.ligne>:nth-child(2){grid-row:2;grid-column:1/3}.piste::before{top:-2px;bottom:-2px}}
+</style></head><body><main>
+<header>
+<p class="etat">Maquette non validée : des ordres de grandeur pour débattre, pas un chiffrage officiel</p>
+<h1 id="titre"></h1>
+<h3>Partir d'une réforme</h3><div class="boutons" id="choix" role="group" aria-label="Réforme de départ"></div>
+<p class="mute"><span id="hypothese"></span></p>
+<div class="tuiles" id="tuiles"></div>
+</header>
+<section class="wash"><h2>Pour tout le pays : combien</h2>
+<p><span>Un montant positif améliore les comptes publics avant toute réaction. Un montant négatif dépense plus ou prélève moins. 1 point de PIB vaut environ <b id="un-point"></b> en 2025.</span></p>
+<div class="duo" id="mesures" style="gap:0 clamp(24px,4vw,56px)"></div>
+<div class="boutons" style="margin-top:18px"><button type="button" id="zero">Remettre les montants à zéro</button></div><p id="sans-montant" class="mute">Aucun montant : réglez-en un pour lire l'activité, la dette, puis les gagnants et les perdants.</p></section>
+<section id="s-activite"><h2>Ce que deviennent l'activité et la dette</h2>
+<p><span>Écart avec la même année sans réforme. Un euro reçu est dépensé, gagné par un autre, puis taxé : c'est ce circuit que les courbes suivent. La bande grise va de la plus basse à la plus haute des sept écoles économiques, qui lisent le même plan dans des études publiées.</span></p>
+<div class="legende"><span><i class="point a"></i>La réforme, lue par le circuit</span><span><i style="display:inline-block;width:20px;height:11px;margin-right:7px;background:var(--rule)"></i>Les sept écoles</span></div>
+<div class="courbes" id="courbes"></div>
+<details style="margin-top:26px"><summary>Les mêmes résultats en chiffres</summary><div class="scroll"><table id="t-annees"></table></div></details></section>
+<section class="wash" id="s-menages"><h2 id="t-menages">Qui gagne, qui perd</h2>
+<p><span>Pouvoir d'achat, en % du revenu disponible. Ce sont des moyennes de groupes estimés à partir de totaux publiés : dans chacun, des ménages gagnent et d'autres perdent.</span></p>
+<div class="boutons" id="quand" role="group" aria-label="Moment"></div>
+<div class="duo"><div><h3>Selon le niveau de vie</h3><div class="barres" id="b-quintiles"></div></div><div><h3>Selon la situation de famille</h3><div class="barres" id="b-types"></div></div></div>
+<p style="margin-top:18px"><small id="n-menages"></small></p></section>
+<section><h2>Pour chacun : quelles règles</h2>
+<p><span>Changez un chiffre de la loi et lisez ce que quinze ménages types gagnent ou perdent chaque mois. Ces règles et les montants plus haut ne sont pas reliés : personne ici ne compte combien de ménages une règle concerne, donc son coût total n'est pas calculé.</span></p>
+<div class="duo"><div><h3>Les chiffres de la loi, en <span id="jour"></span></h3><div class="regles" id="regles"></div>
+<label for="ajouter" style="display:block;margin-top:14px;font-weight:500">Changer un autre chiffre</label><select id="ajouter" style="width:100%"></select>
+<h3 style="margin-top:26px">Barème de l'impôt sur le revenu, par part et par an</h3><div class="scroll"><table id="bareme"></table></div>
+<div class="boutons" style="margin-top:14px"><button type="button" id="loi">Revenir à la loi actuelle</button></div></div>
+<div><h3>Gain ou perte par mois, en euros</h3><div class="barres" id="b-cas"></div><p style="margin-top:12px"><small>Choisir un ménage pour en voir le détail. Des exemples, pas une moyenne. L'aide au logement n'est pas comptée.</small></p></div></div></section>
+<section class="wash"><h2>Un ménage en détail</h2>
+<div class="compose" id="compose"></div>
+<div class="duo"><div class="scroll"><table id="detail" style="--bg:var(--wash)"></table></div>
+<div><h3 id="t-salaire"></h3><div class="legende"><span><i class="tiret"></i>Loi actuelle</span><span><i class="point a"></i>Avec vos règles</span></div><svg id="salaire" height="260" role="img" aria-label="Revenu disponible selon le salaire brut"></svg><p style="margin-top:10px"><small id="n-salaire"></small></p></div></div></section>
+<section><h2>Garder, vérifier, contester</h2>
+<div class="duo"><div><p>La réforme tient dans un fichier. Rangé dans <code>reformes/</code>, il se relit avec <code>python lancer.py reforme</code>.</p><div class="boutons"><button type="button" id="copier">Copier le fichier de la réforme</button></div>
+<details><summary>D'où vient chaque chiffre de la loi</summary><ul id="sources"></ul></details></div>
+<div><h3>Ce qui manque</h3><ul><li>Les règles viennent de pages officielles, pas du texte de loi, et ont été comparées à OpenFisca sur 28 cas.</li><li>Pas d'aide au logement, d'allocation pour adulte handicapé, de crédit d'impôt ni de revenu du capital dans les ménages types. Salariés non cadres du privé.</li><li>Le circuit donne la même réaction à tous les ménages : il surestime l'effet d'un impôt sur les plus aisés et sous-estime celui d'une aide aux plus modestes.</li><li>Il ne reproduit pas tout : après un an, il donne aux services publics un effet sur l'activité presque deux fois plus fort que le modèle Mésange, et une baisse de TVA y rembourse son coût en dix ans, ce que Mésange ne trouve pas.</li><li>L'âge de la retraite n'est pas dans le circuit : l'écran des plans de redressement le traite.</li></ul></div></div></section>
+</main><div id="bulle" hidden></div>
+<script>
+/*MOTEUR*/
+const D=/*DONNEES*/null;
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const n=(x,d=0)=>(x<0&&+x.toFixed(d)?'−':'')+Math.abs(x).toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const signe=(x,d=0)=>(+x.toFixed(d)>0?'+':'')+n(x,d);
+const fin2=x=>Math.abs(x*10-Math.round(x*10))>1e-6?2:1;
+const A=D.trajectoire.annees,FIN=A.at(-1),K=Object.keys(D.leviers),PT=D.depart.pib/1e5,LOI=D.loi;
+const CHOIX=['impot_menages','prestations','pensions','patrimoine'];
+const vide=k=>({montant:0,debut:2027,annees:2,fin:null,part:D.correspondances[k][1]});
+const depuis=(code,r)=>({code,nom:r.nom,hypothese:r.hypothese,m:Object.fromEntries(K.map(k=>[k,{...vide(k),...(r.mesures.find(m=>m.levier===k)||{})}])),regles:JSON.parse(JSON.stringify(r.regles))});
+const REF=Object.keys(D.reformes),AISE={nom:'Aucune réforme',hypothese:'',mesures:[],regles:{parametres:{},baremes:{}}};
+let E={...depuis('tva-contre-prime',D.reformes['tva-contre-prime']),quand:'apres',ajoutes:[],cas:'parent_smic',menage:null},R;
+const actives=()=>K.filter(k=>E.m[k].montant).map(k=>({...E.m[k],levier:k}));
+const presse=(id,k)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===String(k)));
+const boutons=(id,o,agir)=>{$(id).innerHTML=o.map(([k,v])=>`<button type="button" data-k="${esc(k)}">${esc(v)}</button>`).join('');$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)agir(b.dataset.k)})};
+const bulle=$('bulle'),dire=(e,t)=>{bulle.textContent=t;bulle.hidden=false;const r=bulle.getBoundingClientRect();bulle.style.left=Math.max(8,Math.min(e.clientX+14,innerWidth-r.width-8))+'px';bulle.style.top=Math.max(8,e.clientY-r.height-12)+'px'};
+document.addEventListener('pointermove',e=>{const t=e.target.closest?.('[data-t]');t?dire(e,t.dataset.t):e.target.closest?.('svg[data-x]')||(bulle.hidden=true)});
+document.addEventListener('scroll',()=>bulle.hidden=true,true);
+const pasDe=e=>{for(let p=.01;;p*=10)for(const k of[1,2,5])if(e/(p*k)<=5)return p*k};
+const grad=(v,pas)=>n(v,Math.max(0,-Math.floor(Math.log10(pas)+1e-9)));
+
+// A line chart. `series`: [{x, y, couleur, tiret}]; `bande`: [low, high] for each x; `lire`: the tooltip at one x.
+function tracer(svg,{xs,series,bande,reperes,lire,zero,annees}){
+  const w=svg.clientWidth,h=+svg.getAttribute('height'),vs=[...series.flatMap(s=>s.y),...(bande||[]).flat(),...(zero?[0]:[])];
+  let a=Math.min(...vs),b=Math.max(...vs);if(b-a<.02){a-=.05;b+=.05}
+  const pas=pasDe(b-a),y0=Math.floor(a/pas+1e-9)*pas,y1=Math.ceil(b/pas-1e-9)*pas,g=52,X=x=>g+(x-xs[0])/(xs.at(-1)-xs[0])*(w-g-12),Y=v=>h-24-(v-y0)/(y1-y0)*(h-36);
+  let o='';for(let i=0;i<=Math.round((y1-y0)/pas);i++){const v=y0+i*pas,nul=Math.abs(v)<pas/9;o+=`<line x1="${g}" x2="${w-12}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--${nul&&zero?'mute':'rule'})"/><text x="${g-8}" y="${Y(v)+4}" text-anchor="end">${grad(nul?0:v,pas)}</text>`}
+  if(bande)o+=`<path d="${xs.map((x,i)=>(i?'L':'M')+X(x)+' '+Y(bande[i][1])).join('')}${xs.map((x,i)=>'L'+X(x)+' '+Y(bande[i][0])).reverse().join('')}Z" fill="var(--rule)" opacity=".75"/>`;
+  reperes.forEach((x,i)=>o+=`<text x="${X(x)}" y="${h-4}" text-anchor="${i===reperes.length-1?'end':i?'middle':'start'}">${annees?x:n(x)}</text>`);
+  series.forEach(s=>o+=`<path d="${xs.map((x,i)=>(i?'L':'M')+X(x).toFixed(1)+' '+Y(s.y[i]).toFixed(1)).join('')}" fill="none" stroke="var(--${s.couleur})" stroke-width="${s.tiret?2:2.5}" stroke-linejoin="round" ${s.tiret?'stroke-dasharray="5 4"':''}/>`);
+  svg.innerHTML=o+`<line class="v" y1="12" y2="${h-24}" stroke="var(--ink)" visibility="hidden"/>`;svg.dataset.x='';
+  svg.onpointermove=e=>{const r=svg.getBoundingClientRect(),v=xs[0]+(e.clientX-r.left-g)/(w-g-12)*(xs.at(-1)-xs[0]);let i=0;xs.forEach((x,j)=>{if(Math.abs(x-v)<Math.abs(xs[i]-v))i=j});const l=svg.querySelector('.v');l.setAttribute('x1',X(xs[i]));l.setAttribute('x2',X(xs[i]));l.setAttribute('visibility','visible');dire(e,lire(i))};
+  svg.onpointerleave=()=>{svg.querySelector('.v')?.setAttribute('visibility','hidden');bulle.hidden=true};
+}
+// Diverging bars around zero, one shared scale for every list drawn together.
+function barres(id,lignes,{d,u,max,bouton}){
+  const lo=Math.min(0,...max),hi=Math.max(0,...max),e=hi-lo||1,z=hi===lo?0:-lo/e*100;
+  $(id).innerHTML=lignes.map(([k,nom,v,t])=>{const nul=!+v.toFixed(d),l=nul?0:Math.abs(v)/e*100,b=bouton?`button type="button" data-k="${esc(k)}" aria-label="${esc(nom)} : ${signe(v,d)} ${u}, voir le détail"`:'div';
+    return`<${b} class="ligne" data-t="${esc(t)}"><span>${esc(nom)}</span><span class="piste" style="--z:${z}%"><i class="${v<0?'b':'a'}" style="left:${v<0?z-l:z}%;width:${l}%"></i></span><span>${signe(v,d)} ${u}</span></${bouton?'button':'div'}>`}).join('');
+}
+
+const COURBES=[['pib','Activité (PIB)','%',0],['dette','Dette publique','points de PIB',1],['emploi','Emploi','%'],['solde_public','Solde public, avant intérêts','points de PIB']];
+function pays(){
+  const ms=actives();for(const i of['s-activite','s-menages','tuiles'])$(i).hidden=!ms.length;$('sans-montant').hidden=!!ms.length;
+  R=reformer(D,ms);const ec=D.ecoles.map(e=>lireParEcole(D,ms,e)),f=R.activite.at(-1);
+  if(ms.length)COURBES.forEach(([k,nom,u,i])=>{const b=i!==undefined?A.map((_,t)=>[Math.min(...ec.map(e=>e[t][i])),Math.max(...ec.map(e=>e[t][i]))]):null;
+    tracer($('c-'+k),{xs:A,zero:true,annees:true,bande:b,reperes:[A[0],2030,FIN],series:[{y:R.activite.map(e=>e[k]),couleur:'a'}],lire:t=>`${A[t]}, ${u}\nCircuit : ${signe(R.activite[t][k],2)}`+(b?`\nÉcoles : de ${signe(b[t][0],2)} à ${signe(b[t][1],2)}`:'')})});
+  $('t-annees').innerHTML='<thead><tr><th class="name">Année</th><th>PIB, %</th><th>Emploi, %</th><th>Prix, %</th><th>Solde public, points</th><th>Dette, points</th></tr></thead><tbody>'+R.activite.map(e=>`<tr><td class="name">${e.annee}</td>${['pib','emploi','prix_consommation','solde_public','dette'].map(k=>`<td>${signe(e[k],2)}</td>`).join('')}</tr>`).join('')+'</tbody>';
+  const[g,p]=gagnantsPerdants(D,R[E.quand]),q=E.quand==='depart'?'le premier jour':'en '+FIN;
+  $('tuiles').innerHTML=[[Math.abs(R.cout)<.005?'0 Md€':n(Math.abs(R.cout)*PT,0)+' Md€',Math.abs(R.cout)<.005?'Équilibrée avant toute réaction':R.cout>0?'de coût par an, avant toute réaction':'rapportés par an, avant toute réaction'],[signe(f.pib,1)+' %',`d'activité en ${FIN}`],[signe(f.emploi,1)+' %',`d'emplois en ${FIN}`],[signe(f.dette,1),`${Math.abs(f.dette)>=2?'points':'point'} de PIB de dette en ${FIN}`],[`${n(g)} % · ${n(p)} %`,`des ménages dans un groupe qui gagne, puis qui perd, ${q}`]].map(([v,t])=>`<div class="tuile"><b>${v}</b><span>${t}</span></div>`).join('');
+  const cout=Math.abs(R.cout)<.005?'est équilibrée au départ':R.cout>0?`coûte ${n(R.cout*PT)} Md€ par an au départ`:`rapporte ${n(-R.cout*PT)} Md€ par an au départ`,de=Math.abs(f.dette)<.05?'ne change pas la dette':`${f.dette>0?'ajoute':'retire'} ${n(Math.abs(f.dette),1)} point${Math.abs(f.dette)>=2?'s':''} de PIB à la dette`;
+  const regles=Object.keys(E.regles.parametres).length+Object.keys(E.regles.baremes).length;
+  $('titre').textContent=ms.length?`Cette réforme ${cout} et ${de} en ${FIN}`:regles?'Cette réforme change des règles : lisez ce que quinze ménages y gagnent ou perdent':'Décrivez une réforme, lisez ce qu’elle change';
+  $('hypothese').textContent=E.hypothese?'Hypothèse écrite avant le calcul : '+E.hypothese:'';
+  presse('choix',E.code);presse('quand',E.quand);menages(q);
+}
+function menages(q){
+  const v=R[E.quand],s=[D.quintiles,D.types].map((noms,c)=>{const x=resumerGroupes(D,v,c),y=resumerGroupes(D,R.services,c);return Object.entries(noms).map(([k,nom])=>[k,nom,x[k][1],`${nom}\n${signe(x[k][0])} € par an et par unité de consommation`+(Math.abs(y[k][0])>=1?`\nServices publics reçus : ${signe(y[k][0])} €`:'')])}),max=s.flat().map(l=>l[2]);
+  barres('b-quintiles',s[0],{d:1,u:'%',max});barres('b-types',s[1],{d:1,u:'%',max});
+  const x=s[0].map(l=>l[2]),t=.05;
+  $('t-menages').textContent=x.every(y=>Math.abs(y)<t)?'Qui gagne, qui perd':x[0]>t&&x[4]<-t?`Les plus modestes gagnent, les plus aisés perdent, ${q}`:x[0]<-t&&x[4]>t?`Les plus modestes perdent, les plus aisés gagnent, ${q}`:x.every(y=>y>=-t)?`Aucun niveau de vie ne perd en moyenne, ${q}`:x.every(y=>y<=t)?`Aucun niveau de vie ne gagne en moyenne, ${q}`:`Des gagnants et des perdants, ${q}`;
+  $('n-menages').textContent=(E.quand==='depart'?'Avant toute réaction, avec une TVA entièrement répercutée dans les prix. Une baisse de cotisations ou un chantier public ne donne encore rien aux ménages.':'Les salaires et les prestations ont rattrapé les prix : sans cela, les gains seraient plus faibles. Les salaires en plus vont à ceux qui en ont déjà, donc les gains des plus modestes sont sous-estimés quand l’emploi monte.')+` Ménages de ${D.annee_menages}. Le montant en euros par unité de consommation apparaît au survol.`;
+}
+
+const borne=k=>[-3,Math.max(1,Math.min(3,Math.floor(D.assiettes[k]))),.05];
+function editeur(){
+  const ans=(x,y,v,t)=>Array.from({length:y-x+1},(_,i)=>`<option value="${x+i}" ${x+i===v?'selected':''}>${t(x+i)}</option>`).join('');
+  $('mesures').innerHTML=K.map(k=>{const[a,b,s]=borne(k),m=E.m[k];return`<div class="mesure"><label for="m-${k}"><span>${esc(D.leviers[k].nom)}</span><output id="o-${k}"></output></label><input type="range" id="m-${k}" data-m="${k}" min="${a}" max="${b}" step="${s}" value="${m.montant}"><small id="n-${k}"></small>
+    <div class="dates" id="d-${k}"><label for="deb-${k}">Dès</label><select id="deb-${k}" data-deb="${k}">${ans(2027,2034,m.debut,x=>x)}</select><label for="ans-${k}">étalé sur</label><select id="ans-${k}" data-ans="${k}">${ans(1,10,m.annees,x=>x+' an'+(x>1?'s':''))}</select>${CHOIX.includes(k)?`<label for="p-${k}">réparti</label><select id="p-${k}" data-part="${k}">${Object.entries(D.parts).map(([c,t])=>`<option value="${c}" ${c===m.part?'selected':''}>${esc(t)}</option>`).join('')}</select>`:''}</div></div>`}).join('');
+  legendes();
+}
+function legendes(){K.forEach(k=>{const l=D.leviers[k],v=E.m[k].montant;$('o-'+k).textContent=v?signe(v,fin2(v))+' pt':'aucun';$('n-'+k).textContent=v?`${v>0?l.plus:l.moins}, ${v>0?'rapporte':'coûte'} ${n(Math.abs(v)*PT)} Md€ par an avant réaction.`:`Pèse ${n(D.assiettes[k],1)} % du PIB.`;$('d-'+k).hidden=!v})}
+
+const pct=p=>p.unite==='part',vue=(p,v)=>pct(p)?+(v*100).toPrecision(10):v,court=v=>n(v,Math.min(3,(String(v).split('.')[1]||'').length));
+function reglesEditeur(){
+  const l=[...new Set([...D.vedettes,...Object.keys(E.regles.parametres),...E.ajoutes])];
+  $('regles').innerHTML=l.map(k=>{const p=LOI.parametres[k],c=k in E.regles.parametres;return`<div class="regle${c?' change':''}" id="r-${k}"><label for="i-${k}">${esc(p.nom)}<small>aujourd'hui ${court(vue(p,p.valeur))}${pct(p)?' %':p.unite?' '+esc(p.unite):''}</small></label><span class="champ"><input type="number" id="i-${k}" data-p="${k}" min="0" step="any" value="${vue(p,E.regles.parametres[k]??p.valeur)}">${pct(p)?'%':esc(p.unite==='€'?'€':'')}</span><button type="button" data-r="${k}" aria-label="Revenir à la loi : ${esc(p.nom)}" title="Revenir à la loi" ${c?'':'hidden'}>↺</button></div>`}).join('');
+  $('ajouter').innerHTML='<option value="">Choisir parmi '+(Object.keys(LOI.parametres).length-l.length)+' chiffres</option>'+Object.entries(LOI.parametres).filter(([k])=>!l.includes(k)).map(([k,p])=>`<option value="${k}">${esc(p.nom)}</option>`).join('');
+  const b=E.regles.baremes.impot_revenu??LOI.baremes.impot_revenu.valeur,r=LOI.baremes.impot_revenu.valeur;
+  $('bareme').innerHTML='<thead><tr><th>Au-dessus de, en €</th><th>Taux, en %</th></tr></thead><tbody>'+b.map(([s,t],i)=>`<tr>${[[s,0],[t*100,1]].map(([v,j])=>`<td><input type="number" min="0" step="any" data-b="${i}" data-c="${j}" value="${+(+v).toPrecision(8)}" aria-label="${j?'Taux':'Seuil'} de la tranche ${i+1}, aujourd'hui ${j?n(r[i][1]*100):n(r[i][0])}" ${!i&&!j?'disabled':''}></td>`).join('')}</tr>`).join('')+'</tbody>';
+}
+const revenu=(c,ch)=>calculerFoyer(LOI,ch,personnesDe(LOI,c),foyerDe(c));
+const casOuvert=()=>E.menage??D.cas_types[E.cas];
+function individus(){
+  const l=Object.entries(D.cas_types).map(([k,c])=>{const a=revenu(c)('revenu_disponible','foyer'),b=revenu(c,E.regles)('revenu_disponible','foyer');return[k,c.nom,b-a,`${c.nom}\nAujourd'hui : ${n(a)} € par mois\nAvec vos règles : ${n(b)} €`]});
+  barres('b-cas',l,{d:0,u:'€',max:l.map(x=>x[2]),bouton:true});detail();
+}
+function composer(){
+  const c=casOuvert(),p=personnesDe(LOI,c),ad=p.filter(x=>!x.enfant),retr=ad.some(x=>x.pension),v=x=>x?.pension??x?.salaire_brut??0;
+  $('compose').innerHTML=`<label>Ménage<select data-g="cas">${Object.entries(D.cas_types).map(([k,x])=>`<option value="${k}" ${!E.menage&&k===E.cas?'selected':''}>${esc(x.nom)}</option>`).join('')}<option value="" ${E.menage?'selected':''}>À composer</option></select></label>
+  <label>Situation<select data-g="couple"><option value="">Une personne</option><option value="1" ${ad.length>1?'selected':''}>Un couple marié ou pacsé</option></select></label>
+  <label>Revenu<select data-g="retraite"><option value="">Salaires bruts</option><option value="1" ${retr?'selected':''}>Retraites, 65 ans et plus</option></select></label>
+  <label>Première personne, €/mois<input type="number" min="0" step="50" data-g="un" value="${v(ad[0])}"></label>
+  ${ad.length>1?`<label>Seconde personne, €/mois<input type="number" min="0" step="50" data-g="deux" value="${v(ad[1])}"></label>`:''}
+  <label>Âges des enfants<input type="text" inputmode="numeric" data-g="enfants" value="${c.enfants.join(', ')}" placeholder="5, 8" style="font:inherit;color:var(--ink);background:var(--btn);border:1px solid var(--mute);border-radius:6px;min-height:44px;padding:6px 8px"></label>`;
+}
+function detail(){
+  const c=casOuvert(),a=revenu(c),b=revenu(c,E.regles),p=personnesDe(LOI,c),tot=(f,r)=>p.reduce((t,x,i)=>t+(x.enfant?0:+f(r,i)),0);
+  const L=[['Salaires bruts',f=>tot(f,'salaire_brut')],['Cotisations du salarié, CSG et CRDS',f=>-tot(f,'cotisations_salarie')-tot(f,'csg_crds')],['Retraites',f=>tot(f,'pension')],['Impôt sur le revenu',f=>-f('impot_sur_le_revenu','foyer')/12],...['allocations_familiales','complement_familial','allocation_jeune_enfant'].map(k=>[LOI.regles[k].nom,f=>f(k,'foyer')]),['Rentrée scolaire, par mois',f=>f('rentree_scolaire','foyer')/12],...['minimum_vieillesse','rsa','prime_activite'].map(k=>[LOI.regles[k].nom,f=>f(k,'foyer')])].map(([t,f])=>[t,f(a),f(b)]).filter(([,x,y])=>Math.abs(x)>.5||Math.abs(y)>.5);
+  L.push(['Revenu disponible',a('revenu_disponible','foyer'),b('revenu_disponible','foyer'),1]);const ea=tot(a,'cout_du_travail'),eb=tot(b,'cout_du_travail');if(ea)L.push(['Coût pour l’employeur',ea,eb]);
+  $('detail').innerHTML='<thead><tr><th class="name">Euros par mois</th><th>Loi actuelle</th><th>Vos règles</th><th>Écart</th></tr></thead><tbody>'+L.map(([t,x,y,f])=>`<tr${f?' class="fort"':''}><td class="name">${esc(t)}</td><td>${n(x)}</td><td>${n(y)}</td><td>${signe(y-x)}</td></tr>`).join('')+'</tbody>';
+  const adultes=p.filter(x=>!x.enfant),retr=adultes.some(x=>x.pension),cle=retr?'pension':'salaire_brut',xs=Array.from({length:61},(_,i)=>i*100),f=ch=>xs.map(s=>calculerFoyer(LOI,ch,[{...p[0],[cle]:s},...p.slice(1)],foyerDe(c))('revenu_disponible','foyer')),y=[f(),f(E.regles)];
+  $('t-salaire').textContent=`Revenu disponible quand ${retr?'la première retraite':'le premier salaire brut'} change, € par mois`;
+  tracer($('salaire'),{xs,reperes:[0,2000,4000,6000],series:[{y:y[1],couleur:'a'},{y:y[0],couleur:'mute',tiret:true}],lire:i=>`${retr?'Retraite':'Salaire brut'} : ${n(xs[i])} €\nLoi actuelle : ${n(y[0][i])} €\nVos règles : ${n(y[1][i])} €`});
+  const ecart=y[1].map((v,i)=>v-y[0][i]),m=ecart.reduce((j,v,i)=>Math.abs(v)>Math.abs(ecart[j])?i:j,0);
+  $('n-salaire').textContent=Math.abs(ecart[m])<.5?'Vos règles ne changent rien pour ce ménage, quel que soit ce revenu.':`L'écart est le plus grand à ${n(xs[m])} € : ${signe(ecart[m])} € par mois.`;
+}
+
+const toml=()=>{const q=s=>JSON.stringify(s),jour=new Date().toLocaleDateString('sv'),ms=actives(),P=Object.entries(E.regles.parametres),B=Object.entries(E.regles.baremes),nom=E.code?E.nom:'Ma réforme',v=(g,k,c,x)=>`\n[[${g}.${k}.versions]]\ndebut = ${D.jour}\n${c} = ${x}\nsource = "Essai, aucun texte"\n`;
+  return`# reformes/ma-reforme.toml\nnom = ${q(nom)}\nhypothese = ${q(E.hypothese||'À écrire avant de lire le résultat')}\necrite_le = ${jour}\n${P.length+B.length?'regles = ["regles/ma-reforme.toml"]\n':''}`+ms.map(m=>`\n[[mesures]]\nlevier = "${m.levier}"\nmontant = ${m.montant.toFixed(2)}\ndebut = ${m.debut}\nannees = ${m.annees}\n${m.fin!=null?`fin = ${m.fin}\n`:''}${CHOIX.includes(m.levier)?`part = "${m.part}"\n`:''}`).join('')+(P.length+B.length?`\n\n# reformes/regles/ma-reforme.toml, dans un second fichier\nnom = ${q(nom)}\n`+P.map(([k,x])=>v('parametres',k,'valeur',x)).join('')+B.map(([k,x])=>v('baremes',k,'tranches',JSON.stringify(x))).join(''):'')};
+const garder=()=>window.claude?.hot?.snapshot(()=>E);
+const perso=()=>{if(E.code){E.code='';E.nom='Ma réforme';E.hypothese=''}};
+const tout=()=>{editeur();reglesEditeur();composer();pays();individus()};
+boutons('choix',[...REF.map(k=>[k,D.reformes[k].nom]),['rien','Aucune']],k=>{Object.assign(E,depuis(k,D.reformes[k]||AISE));tout();garder()});
+boutons('quand',[['depart','Le premier jour'],['apres','En '+FIN+', une fois l’économie ajustée']],k=>{E.quand=k;pays();garder()});
+$('mesures').addEventListener('input',e=>{const d=e.target.dataset,v=e.target.value;perso();if(d.m)E.m[d.m].montant=+v;if(d.deb)E.m[d.deb].debut=+v;if(d.ans)E.m[d.ans].annees=+v;if(d.part)E.m[d.part].part=v;const k=d.m||d.deb||d.ans,m=E.m[k];if(m&&m.fin!=null&&m.fin<m.debut+m.annees-1)m.fin=null;legendes();pays();garder()});
+$('zero').onclick=()=>{perso();K.forEach(k=>E.m[k]=vide(k));editeur();pays();garder()};
+$('regles').addEventListener('input',e=>{const k=e.target.dataset.p;if(!k)return;const p=LOI.parametres[k],x=e.target.value===''?p.valeur:Math.max(0,pct(p)?+(+e.target.value/100).toPrecision(10):+e.target.value);perso();x===p.valeur?delete E.regles.parametres[k]:E.regles.parametres[k]=x;const c=k in E.regles.parametres;if(!E.ajoutes.includes(k))E.ajoutes.push(k);$('r-'+k).classList.toggle('change',c);$('r-'+k).querySelector('button').hidden=!c;pays();individus();garder()});
+$('regles').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.r;if(!k)return;perso();delete E.regles.parametres[k];reglesEditeur();pays();individus();$('i-'+k)?.focus();garder()});
+$('ajouter').onchange=e=>{const k=e.target.value;if(k){E.ajoutes.push(k);reglesEditeur();$('i-'+k).focus();garder()}};
+$('bareme').addEventListener('change',e=>{const{b,c}=e.target.dataset,r=LOI.baremes.impot_revenu.valeur,x=JSON.parse(JSON.stringify(E.regles.baremes.impot_revenu??r));x[b][c]=e.target.value===''?r[b][c]:+c?+(+e.target.value/100).toPrecision(8):+e.target.value;
+  const ordre=x.every(([s],i)=>!i||s>x[i-1][0]);e.target.setCustomValidity(ordre?'':'Chaque seuil doit dépasser le précédent');if(!ordre){e.target.reportValidity();return}perso();JSON.stringify(x)===JSON.stringify(r)?delete E.regles.baremes.impot_revenu:E.regles.baremes.impot_revenu=x;pays();individus();garder()});
+$('loi').onclick=()=>{perso();E.regles={parametres:{},baremes:{}};E.ajoutes=[];reglesEditeur();pays();individus();garder()};
+$('b-cas').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.k;if(k){E.cas=k;E.menage=null;composer();detail();$('compose').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});garder()}});
+$('compose').addEventListener('change',e=>{const g=e.target.dataset.g,val=k=>$('compose').querySelector(`[data-g=${k}]`)?.value??'';if(g==='cas'&&e.target.value){E.cas=e.target.value;E.menage=null}else{const r=val('retraite'),pers=x=>r?{pension:Math.max(0,+x||0),age:70}:{salaire_brut:Math.max(0,+x||0)};E.menage={nom:'Ménage composé',adultes:[pers(val('un')),...(val('couple')?[pers(val('deux'))]:[])],enfants:val('enfants').split(/[^0-9]+/).filter(Boolean).map(Number).filter(a=>a<=20),foyer:[]}}composer();detail();garder()});
+$('copier').onclick=async()=>{const b=$('copier');try{await navigator.clipboard.writeText(toml());b.textContent='Fichier copié'}catch{b.textContent='Copie refusée par le navigateur'}setTimeout(()=>b.textContent='Copier le fichier de la réforme',2500)};
+$('un-point').textContent=n(PT)+' Md€';$('jour').textContent=new Date(D.jour).toLocaleDateString('fr-FR',{month:'long',year:'numeric',timeZone:'UTC'});
+$('sources').innerHTML=[...Object.values(LOI.parametres),...Object.values(LOI.baremes)].map(p=>`<li>${esc(p.nom)} : <small>${esc(p.source)}, <a href="${esc(p.lien)}">lu ici</a></small></li>`).join('');
+$('courbes').innerHTML=COURBES.map(([k,nom,u])=>`<div><h3>${nom}, ${u}</h3><svg id="c-${k}" height="210" role="img" aria-label="${nom}, écart avec la situation sans réforme, ${u}"></svg></div>`).join('');
+const debut=d=>{if(d?.regles)E={...E,...d};tout();let l=innerWidth;new ResizeObserver(()=>{if(innerWidth!==l){l=innerWidth;pays();detail()}}).observe(document.body)};
+window.claude?.hot?.ready?window.claude.hot.ready(debut):debut(window.claude?.hot?.data);
+}
+</script></body></html>

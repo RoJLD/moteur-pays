@@ -1,0 +1,260 @@
+# Income tax due in 2026. The scale applies to last year's income: wages are taken as unchanged from one year to the next.
+# No tax credit, no reduction, no other income, no surtax on high incomes.
+[baremes.impot_revenu]
+nom = "Barème de l'impôt sur le revenu, par part"
+[[baremes.impot_revenu.versions]]
+debut = 2026-01-01
+tranches = [[0, 0], [11600, 0.11], [29579, 0.30], [84577, 0.41], [181917, 0.45]]
+source = "CGI, art. 197, loi n° 2026-103 du 19 février 2026, art. 4"
+lien = "https://bofip.impots.gouv.fr/doctrine/BOI-IR-LIQ-20-10"
+
+[parametres.frais_taux]
+nom = "Déduction pour frais professionnels"
+unite = "part"
+[[parametres.frais_taux.versions]]
+debut = 2026-01-01
+valeur = 0.1
+source = "CGI, art. 83, 3°"
+lien = "https://simulateur-ir-ifi.impots.gouv.fr/calcul_impot/2026/aides/frais.htm"
+
+[parametres.frais_min]
+nom = "Déduction pour frais professionnels, au moins"
+unite = "€"
+[[parametres.frais_min.versions]]
+debut = 2026-01-01
+valeur = 509
+source = "CGI, art. 83, 3°"
+lien = "https://simulateur-ir-ifi.impots.gouv.fr/calcul_impot/2026/aides/frais.htm"
+
+[parametres.frais_max]
+nom = "Déduction pour frais professionnels, au plus"
+unite = "€"
+[[parametres.frais_max.versions]]
+debut = 2026-01-01
+valeur = 14555
+source = "CGI, art. 83, 3°"
+lien = "https://simulateur-ir-ifi.impots.gouv.fr/calcul_impot/2026/aides/frais.htm"
+
+[parametres.pension_min]
+nom = "Abattement sur les retraites, au moins, par personne"
+unite = "€"
+[[parametres.pension_min.versions]]
+debut = 2026-01-01
+valeur = 454
+source = "CGI, art. 158, 5, a"
+lien = "https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/aide_memoire.pdf"
+
+[parametres.pension_max]
+nom = "Abattement sur les retraites, au plus, par foyer"
+unite = "€"
+[[parametres.pension_max.versions]]
+debut = 2026-01-01
+valeur = 4439
+source = "CGI, art. 158, 5, a"
+lien = "https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/aide_memoire.pdf"
+
+[parametres.plafond_demi_part]
+nom = "Avantage maximal d'une demi-part"
+unite = "€"
+[[parametres.plafond_demi_part.versions]]
+debut = 2026-01-01
+valeur = 1807
+source = "CGI, art. 197, I, 2"
+lien = "https://bofip.impots.gouv.fr/bofip/2494-PGP.html/identifiant%3DBOI-IR-LIQ-20-20-20-20260407"
+
+[parametres.plafond_parent_isole]
+nom = "Avantage maximal de la première part d'enfant d'un parent isolé"
+unite = "€"
+[[parametres.plafond_parent_isole.versions]]
+debut = 2026-01-01
+valeur = 4262
+source = "CGI, art. 197, I, 2"
+lien = "https://bofip.impots.gouv.fr/bofip/2494-PGP.html/identifiant%3DBOI-IR-LIQ-20-20-20-20260407"
+
+[parametres.decote_seul]
+nom = "Décote, une personne"
+unite = "€"
+[[parametres.decote_seul.versions]]
+debut = 2026-01-01
+valeur = 897
+source = "CGI, art. 197, I, 4"
+lien = "https://bofip.impots.gouv.fr/doctrine/BOI-IR-LIQ-20-20-30"
+
+[parametres.decote_couple]
+nom = "Décote, un couple"
+unite = "€"
+[[parametres.decote_couple.versions]]
+debut = 2026-01-01
+valeur = 1483
+source = "CGI, art. 197, I, 4"
+lien = "https://bofip.impots.gouv.fr/doctrine/BOI-IR-LIQ-20-20-30"
+
+[parametres.decote_taux]
+nom = "Décote, part de l'impôt"
+unite = "part"
+[[parametres.decote_taux.versions]]
+debut = 2026-01-01
+valeur = 0.4525
+source = "CGI, art. 197, I, 4"
+lien = "https://bofip.impots.gouv.fr/doctrine/BOI-IR-LIQ-20-20-30"
+
+[parametres.impot_minimum]
+nom = "Impôt en dessous duquel rien n'est demandé"
+unite = "€"
+[[parametres.impot_minimum.versions]]
+debut = 2026-01-01
+valeur = 61
+source = "CGI, art. 1657"
+lien = "https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/21-calcul_impot_369a382.pdf"
+
+[regles.salaire_apres_frais]
+nom = "Salaire de l'année après frais professionnels"
+entite = "individu"
+[[regles.salaire_apres_frais.versions]]
+debut = 2026-01-01
+formule = "12 * salaire_imposable - min(12 * salaire_imposable, frais_max, max(frais_min, 12 * salaire_imposable * frais_taux))"
+source = "CGI, art. 83, 3°"
+lien = "https://simulateur-ir-ifi.impots.gouv.fr/calcul_impot/2026/aides/frais.htm"
+
+[regles.abattement_pension]
+nom = "Abattement sur la retraite, avant plafond du foyer"
+entite = "individu"
+[[regles.abattement_pension.versions]]
+debut = 2026-01-01
+formule = "min(12 * pension, max(pension_min, 12 * pension * frais_taux))"
+source = "CGI, art. 158, 5, a"
+lien = "https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/aide_memoire.pdf"
+
+[parametres.aines_plafond_1]
+nom = "Abattement des 65 ans et plus : premier plafond de revenu"
+unite = "€"
+[[parametres.aines_plafond_1.versions]]
+debut = 2026-01-01
+valeur = 17670
+source = "CGI, art. 157 bis"
+lien = "https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/aide_memoire.pdf"
+
+[parametres.aines_plafond_2]
+nom = "Abattement des 65 ans et plus : second plafond de revenu"
+unite = "€"
+[[parametres.aines_plafond_2.versions]]
+debut = 2026-01-01
+valeur = 28430
+source = "CGI, art. 157 bis"
+lien = "https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/aide_memoire.pdf"
+
+[parametres.aines_1]
+nom = "Abattement des 65 ans et plus, sous le premier plafond"
+unite = "€"
+[[parametres.aines_1.versions]]
+debut = 2026-01-01
+valeur = 2822
+source = "CGI, art. 157 bis"
+lien = "https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/aide_memoire.pdf"
+
+[parametres.aines_2]
+nom = "Abattement des 65 ans et plus, sous le second plafond"
+unite = "€"
+[[parametres.aines_2.versions]]
+debut = 2026-01-01
+valeur = 1411
+source = "CGI, art. 157 bis"
+lien = "https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/aide_memoire.pdf"
+
+[regles.aine]
+nom = "A 65 ans ou plus"
+entite = "individu"
+[[regles.aine.versions]]
+debut = 2026-01-01
+formule = "age >= 65"
+source = "CGI, art. 157 bis"
+lien = "https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/aide_memoire.pdf"
+
+[regles.revenu_net_global]
+nom = "Revenu net global"
+entite = "foyer"
+[[regles.revenu_net_global.versions]]
+debut = 2026-01-01
+formule = "arrondi(somme(salaire_apres_frais) + 12 * somme(pension) - min(pension_max, somme(abattement_pension)))"
+source = "CGI, art. 13 et 158"
+
+[regles.revenu_imposable]
+nom = "Revenu net imposable"
+entite = "foyer"
+[[regles.revenu_imposable.versions]]
+debut = 2026-01-01
+formule = "max(0, revenu_net_global - compte(aine) * (aines_1 if revenu_net_global <= aines_plafond_1 else (aines_2 if revenu_net_global <= aines_plafond_2 else 0)))"
+source = "CGI, art. 157 bis"
+lien = "https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/aide_memoire.pdf"
+
+[regles.parts_adultes]
+nom = "Parts des adultes"
+entite = "foyer"
+[[regles.parts_adultes.versions]]
+debut = 2026-01-01
+formule = "2 if couple else 1"
+source = "CGI, art. 194"
+lien = "https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/21-calcul_impot_369a382.pdf"
+
+[regles.parts]
+nom = "Nombre de parts"
+entite = "foyer"
+[[regles.parts.versions]]
+debut = 2026-01-01
+formule = "parts_adultes + min(enfants, 2) * 0.5 + max(0, enfants - 2) + (0.5 if isole else 0)"
+source = "CGI, art. 194"
+lien = "https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/21-calcul_impot_369a382.pdf"
+
+[regles.impot_avec_enfants]
+nom = "Impôt avec toutes les parts"
+entite = "foyer"
+[[regles.impot_avec_enfants.versions]]
+debut = 2026-01-01
+formule = "bareme(impot_revenu, revenu_imposable / parts) * parts"
+source = "CGI, art. 193 et 197"
+lien = "https://bofip.impots.gouv.fr/doctrine/BOI-IR-LIQ-20-10"
+
+[regles.impot_sans_enfants]
+nom = "Impôt sans les parts des enfants"
+entite = "foyer"
+[[regles.impot_sans_enfants.versions]]
+debut = 2026-01-01
+formule = "bareme(impot_revenu, revenu_imposable / parts_adultes) * parts_adultes"
+source = "CGI, art. 197, I, 2"
+lien = "https://bofip.impots.gouv.fr/bofip/2494-PGP.html/identifiant%3DBOI-IR-LIQ-20-20-20-20260407"
+
+[regles.avantage_maximal]
+nom = "Avantage maximal des enfants"
+entite = "foyer"
+[[regles.avantage_maximal.versions]]
+debut = 2026-01-01
+formule = "plafond_parent_isole + max(0, 2 * (parts - parts_adultes) - 2) * plafond_demi_part if isole else 2 * (parts - parts_adultes) * plafond_demi_part"
+source = "CGI, art. 197, I, 2"
+lien = "https://bofip.impots.gouv.fr/bofip/2494-PGP.html/identifiant%3DBOI-IR-LIQ-20-20-20-20260407"
+
+[regles.impot_brut]
+nom = "Impôt brut"
+entite = "foyer"
+[[regles.impot_brut.versions]]
+debut = 2026-01-01
+formule = "arrondi(max(impot_avec_enfants, impot_sans_enfants - avantage_maximal))"
+source = "CGI, art. 197, I"
+lien = "https://bofip.impots.gouv.fr/bofip/2494-PGP.html/identifiant%3DBOI-IR-LIQ-20-20-20-20260407"
+
+[regles.decote]
+nom = "Décote"
+entite = "foyer"
+[[regles.decote.versions]]
+debut = 2026-01-01
+formule = "min(impot_brut, max(0, arrondi((decote_couple if couple else decote_seul) - decote_taux * impot_brut)))"
+source = "CGI, art. 197, I, 4"
+lien = "https://bofip.impots.gouv.fr/doctrine/BOI-IR-LIQ-20-20-30"
+
+[regles.impot_sur_le_revenu]
+nom = "Impôt sur le revenu de l'année"
+entite = "foyer"
+[[regles.impot_sur_le_revenu.versions]]
+debut = 2026-01-01
+formule = "impot_brut - decote if impot_brut - decote >= impot_minimum else 0"
+source = "CGI, art. 197 et 1657"
+lien = "https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/21-calcul_impot_369a382.pdf"

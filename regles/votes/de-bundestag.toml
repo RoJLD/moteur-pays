@@ -1,0 +1,4 @@
+nom = "Vote ordinaire du Bundestag"
+source = "Allemagne, règlement du Bundestag, § 48 : majorité simple, abstentions non comptées, rejet en cas d'égalité"
+methode = "majorite"
+conditions = [{ part = "1/2" }]

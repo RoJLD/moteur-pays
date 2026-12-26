@@ -1,0 +1,22 @@
+{
+  "perspectives": {
+    "titre": "Perspectives économiques de l'OCDE n° 120, décembre 2026, annuel",
+    "source": "OCDE, jeu DF_EO",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.ECO.MAD,DSD_EO@DF_EO,1.6/DEU.GDP+NLGQ+IRL+IRS+GGFLQ.A?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 100,
+    "sha256": "13fc60796a6968b4d145001959574572ceaf7f2694361faaa6029b7944a55bc1"
+  },
+  "fmi": {
+    "titre": "Perspectives de l'économie mondiale, octobre 2026 : Dette publique brute, % du PIB ; Solde public, % du PIB ; Croissance en volume, % ; Inflation, %",
+    "source": "FMI, DataMapper",
+    "producteur": "FMI",
+    "licence": "Réutilisation avec mention de la source : https://www.imf.org/en/about/copyright-and-terms",
+    "url": "https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP|GGXCNL_NGDP|NGDP_RPCH|PCPIPCH/DEU",
+    "extrait_le": "2026-12-26",
+    "observations": 92,
+    "sha256": "4615db58ceebf2275656235cb82f8ce9846f159fdd5e454a22082b2c5b1534a3"
+  }
+}

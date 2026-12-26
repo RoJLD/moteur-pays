@@ -1,0 +1,10 @@
+nom = "Une taxe de 100 euros par tonne, en plus de ce qui se paie déjà"
+hypothese = "Les ménages paieront plus par ce qu'ils achètent que par ce qu'ils brûlent, et l'agriculture sera la plus touchée."
+pack = "fr"
+
+[taxe_carbone]
+prix = 100              # EUR per tonne of CO2 equivalent
+gaz = "GHG"             # or CO2, the only one published for the United States
+menages = true          # also tax what households burn themselves
+exonerees = []          # branch codes left out
+frontieres = false      # also tax imports, as if they were made as they are in the country

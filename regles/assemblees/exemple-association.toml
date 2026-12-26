@@ -1,0 +1,8 @@
+nom = "Assemblée générale d'une association"
+source = "Exemple : en France, la loi de 1901 laisse les statuts fixer ces règles"
+convocation = { jours = 15 }
+quorum = "1/4"
+quorum_strict = false
+quorum_representes = true
+seconde_convocation = 15
+pouvoirs = 2

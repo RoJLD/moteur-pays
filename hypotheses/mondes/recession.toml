@@ -1,0 +1,13 @@
+nom = "Récession soudaine"
+ordre = 2
+description = "L'activité tombe 5 % sous sa trajectoire en 2028, puis en regagne une partie. L'ampleur est une hypothèse, plus forte que la récession de 2009, plus faible que celle de 2020."
+
+[series.activite_an]  # in % or points, one value per year
+2028 = -5
+2029 = -4
+2030 = -3
+2031 = -2
+2032 = -2
+2033 = -2
+2034 = -2
+2035 = -2

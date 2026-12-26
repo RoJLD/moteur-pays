@@ -1,0 +1,16 @@
+nom = "Offre"
+ordre = 1
+idee = "L'activité vient du travail et des entreprises : baisser la dépense coûte peu, taxer le travail et le capital coûte cher."
+reaction_taux = "commission"
+age = "cor_imip"
+
+[leviers]
+fonctionnement = "alesina"
+investissement = "alesina"
+pensions = "cor_imip"
+prestations = "cor_imip"
+tva = "gechert_moyen"
+impot_menages = "alesina"
+cotisations_employeurs = "cor_tresor"
+impot_societes = "alesina"
+patrimoine = "avant_garde_haut"

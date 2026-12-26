@@ -1,0 +1,9 @@
+nom = "Effort budgétaire"
+pack = "fr"
+hypothese = "Un effort de 3 points de PIB en six ans freine la dette si l'effet sur l'activité est faible, et beaucoup moins s'il est fort."
+ecrite_le = 2026-12-26
+
+[choc]
+debut_effort = 2028
+effort = 0.5  # points of GDP added to the primary balance each year
+annees = 6

@@ -1,0 +1,98 @@
+"""Read a scenario file, run it under every multiplier, and say what it gives."""
+
+import tomllib
+from dataclasses import dataclass, replace
+from importlib import import_module
+from pathlib import Path
+from types import ModuleType
+
+from modules.dette_publique.dynamique import Annee, Depart, Reglages, Trajectoire, projeter
+from modules.dette_publique.parametres import ORIGINE, Parametres
+
+RACINE = Path(__file__).parents[2]
+
+
+@dataclass(frozen=True)
+class Resultat:
+    nom: str
+    hypothese: str
+    reglages: Reglages
+    reference: list[Annee]
+    par_multiplicateur: dict[str, list[Annee]]
+
+
+def multiplicateurs() -> dict:
+    return tomllib.loads((RACINE / "hypotheses" / "multiplicateurs.toml").read_text(encoding="utf-8"))
+
+
+def charger_pack(nom: str) -> ModuleType:
+    return import_module(f"packs.{nom}.pack")
+
+
+def base(nom_pack: str, fin: int | None = None, p: Parametres = ORIGINE) -> tuple[Depart, Trajectoire]:
+    """The pack's starting point and calibration; `fin` extends the projection, its last values held.
+
+    `p` picks the definition of debt and replaces assumptions.
+    """
+    pack = charger_pack(nom_pack)
+    perimetre = p.perimetre_de(pack)
+    c, k = pack.charger(perimetre), p.calibrage(nom_pack, pack)
+    annees = tuple(range(k["projection"]["premiere_annee"], (fin or k["projection"]["derniere_annee"]) + 1))
+    a = annees[0] - 1
+
+    def serie(nom: str) -> tuple[float, ...]:
+        """One value per year: the year's own, else the last one given before it, else the first one given."""
+        connus = {int(x): v / 100 for x, v in k[nom].items() if x.isdigit()}
+        return tuple(connus[max((c for c in connus if c <= x), default=min(connus))] for x in annees)
+
+    vise = {int(x): v / 100 for x, v in k["deficit_vise"].items() if x.isdigit()}
+    depart = Depart(
+        a, c.apu[a].pib, c.apu[a].dette, c.apu[a].interets, c.apu[a - 1].dette,
+        *pack.maturites(a, perimetre), k["taux_court"].get(str(a), pack.toml("calibrage.toml")["taux_court"][str(a)]) / 100, c.apu[a].recettes / c.apu[a].pib,
+    )  # fmt: skip
+    trajectoire = Trajectoire(
+        annees,
+        serie("croissance_nominale"),
+        serie("taux_long"),
+        serie("taux_court"),
+        tuple(vise.get(x) for x in annees),
+        serie("placements") if "placements" in k else (),
+    )
+    return depart, trajectoire
+
+
+def lire_reglages(choc: dict) -> Reglages:
+    inconnus = set(choc) - {"debut", "taux", "croissance", "debut_effort", "effort", "annees"}
+    if inconnus:
+        raise ValueError(f"unknown settings: {', '.join(sorted(inconnus))}")
+    if ({"taux", "croissance"} & set(choc)) and "debut" not in choc:
+        raise ValueError("a change in rates or growth needs its first year, `debut`")
+    if len({"debut_effort", "effort", "annees"} & set(choc)) not in (0, 3):
+        raise ValueError("`debut_effort`, `effort` and `annees` go together")
+    return Reglages(
+        debut=choc.get("debut", 0),
+        taux=choc.get("taux", 0.0) / 100,
+        croissance=choc.get("croissance", 0.0) / 100,
+        debut_effort=choc.get("debut_effort", 0),
+        effort=choc.get("effort", 0.0) / 100,
+        annees=choc.get("annees", 0),
+    )
+
+
+def lancer(chemin: Path, nom_pack: str | None = None, p: Parametres = ORIGINE) -> Resultat:
+    """Run a scenario file on its own country, or on `nom_pack` to compare."""
+    fiche = tomllib.loads(chemin.read_text(encoding="utf-8"))
+    if not fiche.get("hypothese"):
+        raise ValueError(f"{chemin.name}: write the hypothesis before running the scenario")
+    depart, trajectoire = base(nom_pack or fiche["pack"], p=p)
+    reglages = lire_reglages(fiche.get("choc", {}))
+    return Resultat(
+        fiche["nom"],
+        fiche["hypothese"],
+        reglages,
+        projeter(depart, trajectoire),
+        {
+            nom: projeter(depart, trajectoire, replace(reglages, multiplicateur=m["valeur"]))
+            for nom, m in multiplicateurs().items()
+        },
+    )

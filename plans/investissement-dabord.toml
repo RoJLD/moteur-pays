@@ -1,0 +1,28 @@
+nom = "Investissement d'abord"
+ordre = 3
+hypothese = "Un point de PIB investi dès 2027, puis le même effort de trois points : la dette finit plus haut qu'avec l'effort seul, sauf pour les écoles qui prêtent un fort effet à l'investissement."
+ecrite_le = 2026-12-26
+
+[[mesures]]
+levier = "investissement"
+montant = -1.0
+debut = 2027
+annees = 2
+
+[[mesures]]
+levier = "fonctionnement"
+montant = 1.0
+debut = 2029
+annees = 5
+
+[[mesures]]
+levier = "tva"
+montant = 1.0
+debut = 2029
+annees = 5
+
+[[mesures]]
+levier = "impot_menages"
+montant = 1.0
+debut = 2029
+annees = 5

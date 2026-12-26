@@ -1,0 +1,2196 @@
+# Written by packs/fr/annuaire.py from the public directory. Do not edit.
+
+[natures.administration]
+nom = "Direction ou service de l'État"
+
+[natures.autorite]
+nom = "Autorité indépendante"
+
+[natures.conseil]
+nom = "Conseil ou commission"
+
+[types_relation.rattache]
+nom = "est rattaché à"
+inverse = "a pour organisme rattaché"
+
+[acteurs.agence_francaise_de_lutte_contre_le_dopage]
+nom = "Agence française de lutte contre le dopage (AFLD)"
+nature = "autorite"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/b75b5492-adde-4bb0-a0bd-864f826fc5b9"
+
+[acteurs.agence_ministerielle_pour_l_intelligence_artificielle_de_defense]
+nom = "Agence ministérielle pour l'intelligence artificielle de défense"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/a934533c-9e91-46b1-a04b-2f70e7039700"
+
+[acteurs.agence_pour_l_informatique_financiere_de_l_etat]
+nom = "Agence pour l'informatique financière de l'État"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/04de2e93-42c9-475b-a284-9322c79591c3"
+
+[acteurs.ambassades_et_consulats_de_france_ministere_charge_des_affaires_etrangeres]
+nom = "Ambassades et consulats de France - Ministère chargé des Affaires étrangères"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/aca16d45-fa59-43f1-bfe4-1526d0854747"
+
+[acteurs.autorite_de_controle_des_nuisances_aeroportuaires]
+nom = "Autorité de contrôle des nuisances aéroportuaires"
+nature = "autorite"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/3f2b1594-e8af-41a6-a470-80c97f7b40be"
+
+[acteurs.autorite_de_la_concurrence]
+nom = "Autorité de la concurrence"
+nature = "autorite"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/9c7e6b7c-b793-40b2-a19b-a7dfeaa4792e"
+
+[acteurs.autorite_de_regulation_de_la_communication_audiovisuelle_et_numerique]
+nom = "Autorité de régulation de la communication audiovisuelle et numérique (Arcom)"
+nature = "autorite"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/d3bb7765-389c-488f-8f39-9a30f005c15b"
+
+[acteurs.autorite_de_regulation_des_communications_electroniques_des_postes_et_de_la_distribution_de_la_presse]
+nom = "Autorité de régulation des communications électroniques, des postes et de la distribution de la presse (ARCEP)"
+nature = "autorite"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/dcb1b07e-82e0-4ac9-809e-eff760af96e3"
+
+[acteurs.autorite_de_regulation_des_transports]
+nom = "Autorité de régulation des transports"
+nature = "autorite"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/a35d5a8a-7f19-44c6-8db0-bf0281456100"
+
+[acteurs.autorite_de_surete_nucleaire_et_de_radioprotection]
+nom = "Autorité de sûreté nucléaire et de radioprotection"
+nature = "autorite"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/01883cad-3b59-4e61-a7af-778c6ade7748"
+identifiants = { siren = "440546018" }
+
+[acteurs.autorite_des_marches_financiers]
+nom = "Autorité des marchés financiers"
+nature = "autorite"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/b34412d8-8ae3-42df-8805-a20c32bc8584"
+
+[acteurs.autorite_nationale_des_jeux]
+nom = "Autorité nationale des jeux"
+nature = "autorite"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/5d844ebb-0278-47d1-875c-9381dd02e445"
+
+[acteurs.banque_de_france]
+nom = "Banque de France"
+nature = "organe"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/institutions-juridictions/15c373bd-3034-4296-a990-533d0238a6ab"
+
+[acteurs.bureau_du_cabinet_de_la_ministre_des_outre_mer]
+nom = "Bureau du cabinet de la ministre des Outre-mer"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/0591ff91-8d06-41cc-a139-69b872fdd404"
+
+[acteurs.bureau_du_ministre_de_l_education_nationale]
+nom = "Bureau du ministre de l'Éducation nationale"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/58838e6c-ffef-46a2-8427-73f6ce062464"
+
+[acteurs.caisse_des_depots_et_consignations]
+nom = "Caisse des dépôts et consignations"
+nature = "juridiction"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/institutions-juridictions/20b442d5-1447-44db-a2f9-e7f7462e804d"
+
+[acteurs.comite_d_histoire_des_ministeres_charges_de_la_jeunesse_et_des_sports]
+nom = "Comité d'histoire des ministères chargés de la Jeunesse et des Sports"
+nature = "conseil"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/c226076f-3d2e-44ea-bc01-1b9f156b3dca"
+
+[acteurs.comite_d_indemnisation_des_victimes_des_essais_nucleaires]
+nom = "Comité d'indemnisation des victimes des essais nucléaires"
+nature = "autorite"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/1221a8d4-a524-42ef-9767-add4d2b0cde5"
+
+[acteurs.comite_interministeriel_du_controle_et_de_l_audit_internes]
+nom = "Comité interministériel du contrôle et de l'audit internes (secrétariat)"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/bc28a445-0404-49cb-ae30-8834c40b0259"
+
+[acteurs.comite_interministeriel_pour_la_reconstruction_des_iles_de_saint_barthelemy_et_de_saint_martin]
+nom = "Comité interministériel pour la reconstruction des îles de Saint-Barthélemy et de Saint-Martin"
+nature = "conseil"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/652cf97c-cf49-4ffc-8fab-87b8ffd0049e"
+
+[acteurs.commissariat_au_numerique_de_defense]
+nom = "Commissariat au numérique de défense"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/cb1ce028-ccf1-42e0-9381-6afc2b506ad8"
+
+[acteurs.commissariat_general_au_developpement_durable]
+nom = "Commissariat général au développement durable (CGDD)"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/bfe880bd-eb83-4922-a676-421a2bf01960"
+identifiants = { siren = "130005721" }
+
+[acteurs.commission_d_acces_aux_documents_administratifs]
+nom = "Commission d'accès aux documents administratifs"
+nature = "autorite"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/08dc354d-87d2-4b70-9fe3-044969aab4fa"
+
+[acteurs.commission_de_regulation_de_l_energie]
+nom = "Commission de régulation de l'énergie"
+nature = "autorite"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/088a9028-dfcd-431b-acf8-2e99d70d0c65"
+
+[acteurs.commission_du_secret_de_la_defense_nationale]
+nom = "Commission du secret de la défense nationale"
+nature = "autorite"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/1dc7dfec-59f1-4b5d-8590-148802439fe5"
+
+[acteurs.commission_nationale_d_evaluation_des_politiques_de_l_etat_outre_mer]
+nom = "Commission nationale d'évaluation des politiques de l'État outre-mer"
+nature = "conseil"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/5a4a641f-8d54-4201-89df-26086f33718b"
+
+[acteurs.commission_nationale_de_controle_des_techniques_de_renseignement]
+nom = "Commission nationale de contrôle des techniques de renseignement"
+nature = "autorite"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/e5c7226e-a87e-4b1d-8c32-eb3aadecb213"
+
+[acteurs.commission_nationale_de_l_informatique_et_des_libertes]
+nom = "Commission nationale de l'informatique et des libertés"
+nature = "autorite"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/785c85d5-8400-4545-9a0b-9fa47b23ef6e"
+identifiants = { siren = "110000122" }
+
+[acteurs.commission_nationale_des_comptes_de_campagne_et_des_financements_politiques]
+nom = "Commission nationale des comptes de campagne et des financements politiques"
+nature = "autorite"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/9bee7a63-09e4-4d69-b38f-324208a86086"
+
+[acteurs.commission_nationale_du_debat_public]
+nom = "Commission nationale du débat public (CNDP)"
+nature = "autorite"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/e63f08bc-532f-4afd-8fcc-adb0e6965980"
+
+[acteurs.conseil_superieur_de_la_magistrature]
+nom = "Conseil supérieur de la magistrature"
+nature = "organe"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/institutions-juridictions/f354c570-1a88-478c-8637-6f2e4f44e83b"
+
+[acteurs.conseil_economique_social_et_environnemental]
+nom = "Conseil économique, social et environnemental (CESE)"
+nature = "organe"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/institutions-juridictions/f15a80e8-f453-4745-a03e-6aeabc998e2c"
+
+[acteurs.controleur_general_des_lieux_de_privation_de_liberte]
+nom = "Contrôleur général des lieux de privation de liberté (CGLPL)"
+nature = "autorite"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/ef9e5e6e-5937-4509-98b6-e2365166537c"
+
+[acteurs.coordonnateur_interministeriel_pour_l_egalite_entre_les_femmes_et_les_hommes_en_outre_mer]
+nom = "Coordonnateur interministériel pour l'égalité entre les femmes et les hommes en outre-mer"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/cd7d2822-d6b9-421f-9a55-eb8a16135671"
+
+[acteurs.cour_de_cassation]
+nom = "Cour de cassation"
+nature = "juridiction"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/institutions-juridictions/c67a8733-b51c-49c4-9b5f-d319ddcb5df6"
+
+[acteurs.cour_de_justice_de_la_republique]
+nom = "Cour de justice de la République"
+nature = "juridiction"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/institutions-juridictions/c24a4549-49a3-45bd-be9c-ea08266cabd9"
+
+[acteurs.cour_nationale_du_droit_d_asile]
+nom = "Cour nationale du droit d'asile"
+nature = "juridiction"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/institutions-juridictions/9b240c4d-14e3-4066-8f14-de09c687d63a"
+
+[acteurs.direction_de_l_union_europeenne]
+nom = "Direction de l'Union européenne"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/a5e76c57-2cc1-468b-863c-08805134bd23"
+identifiants = { siren = "130002256" }
+
+[acteurs.direction_de_l_animation_de_la_recherche_des_etudes_et_des_statistiques]
+nom = "Direction de l'animation de la recherche, des études et des statistiques (DARES)"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/febe0dee-52f0-47b0-b0c1-af440a0abd2d"
+identifiants = { siren = "120037056" }
+
+[acteurs.direction_de_l_information_legale_et_administrative]
+nom = "Direction de l'information légale et administrative"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/0001945a-3c57-4271-b3cd-38ce8ff2c696"
+identifiants = { siren = "130009186" }
+
+[acteurs.direction_de_la_communication_et_de_la_presse_porte_parole_du_ministere_des_affaires_etrangeres]
+nom = "Direction de la communication et de la presse, porte-parole du ministère des Affaires étrangères"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/c2893ebd-86e5-4f0f-9953-9718d6bbc08e"
+identifiants = { siren = "120006044" }
+
+[acteurs.direction_de_la_jeunesse_de_l_education_populaire_et_de_la_vie_associative]
+nom = "Direction de la jeunesse, de l'éducation populaire et de la vie associative (DJEPVA)"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/de0ee565-03c7-4fd0-ae74-6e61d88a3520"
+identifiants = { siren = "120041017" }
+
+[acteurs.direction_de_la_protection_des_installations_moyens_et_activites_de_la_defense]
+nom = "Direction de la protection des installations, moyens et activités de la Défense (DPID)"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/e06ffcc7-4dee-442b-8ce1-fd50b50168de"
+
+[acteurs.direction_de_la_protection_judiciaire_de_la_jeunesse]
+nom = "Direction de la protection judiciaire de la jeunesse"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/a2c32e80-39d1-4045-8cc3-f813650529ce"
+identifiants = { siren = "120013016" }
+
+[acteurs.direction_de_la_recherche_des_etudes_de_l_evaluation_et_des_statistiques]
+nom = "Direction de la recherche, des études, de l'évaluation et des statistiques"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/929f8575-51b3-4977-8dcb-147b756de677"
+identifiants = { siren = "120000161" }
+
+[acteurs.direction_de_la_securite_aeronautique_d_etat]
+nom = "Direction de la sécurité aéronautique d'État"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/0b33d6ec-b147-4b6b-b790-9780ac357ce2"
+
+[acteurs.direction_de_la_securite_sociale]
+nom = "Direction de la sécurité sociale"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/bc9e1ff5-82d2-4e9f-ab39-bc70c7765984"
+identifiants = { siren = "120035019" }
+
+[acteurs.direction_des_francais_a_l_etranger_et_de_l_administration_consulaire]
+nom = "Direction des Français à l'étranger et de l'administration consulaire"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/d0311e3f-5937-4739-9125-2548073015cb"
+identifiants = { siren = "120006051" }
+
+[acteurs.direction_des_achats_de_l_etat]
+nom = "Direction des achats de l'État (DAE)"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/f471f3d5-13bf-452e-9484-42ef60c9e5a3"
+identifiants = { siren = "130022205" }
+
+[acteurs.direction_des_affaires_civiles_et_du_sceau]
+nom = "Direction des affaires civiles et du sceau"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/d831b7f7-f943-4277-a265-ce85bd9efb62"
+identifiants = { siren = "120010012" }
+
+[acteurs.direction_des_affaires_criminelles_et_des_graces]
+nom = "Direction des affaires criminelles et des grâces"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/b8932afe-a7b7-49bb-91b2-cdce7b9f5054"
+identifiants = { siren = "120010020" }
+
+[acteurs.direction_des_affaires_juridiques_ministere_des_affaires_etrangeres]
+nom = "Direction des affaires juridiques - ministère des Affaires étrangères"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/3ba866fc-f3db-4404-8a88-6164d6595093"
+identifiants = { siren = "120006069" }
+
+[acteurs.direction_des_archives]
+nom = "Direction des archives"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/57a16548-22ca-404d-8541-544a2b0f8291"
+identifiants = { siren = "120006028" }
+
+[acteurs.direction_des_services_administratifs_et_financiers]
+nom = "Direction des services administratifs et financiers"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/7d7e533d-b739-45f6-9476-d490a55232fe"
+identifiants = { siren = "120001037" }
+
+[acteurs.direction_des_services_judiciaires]
+nom = "Direction des services judiciaires"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/8f6c2da1-b29e-4333-a9c2-7129d3245115"
+identifiants = { siren = "120011010" }
+
+[acteurs.direction_des_sports]
+nom = "Direction des sports"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/5a60414c-e5f4-4099-ac0f-dd0ad238bf60"
+identifiants = { siren = "120041025" }
+
+[acteurs.direction_du_budget]
+nom = "Direction du budget"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/17a2d344-7828-4496-ad67-7e6414593980"
+identifiants = { siren = "120021019" }
+
+[acteurs.direction_du_numerique_ministere_charge_des_affaires_etrangeres]
+nom = "Direction du numérique - ministère chargé des Affaires étrangères"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/0db9e8cc-055d-4e85-bfe7-e94e04bec9c0"
+
+[acteurs.direction_du_protocole_d_etat_et_des_evenements_diplomatiques]
+nom = "Direction du protocole d'État et des événements diplomatiques"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/a0e0dd4e-a994-4ae5-88f0-1223d75bb9c9"
+identifiants = { siren = "120006036" }
+
+[acteurs.direction_du_renseignement_et_de_la_securite_de_la_defense]
+nom = "Direction du renseignement et de la sécurité de la défense"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/63775e98-6605-4cd1-8178-84a7c9365b7e"
+
+[acteurs.direction_generale_de_l_institut_national_de_la_statistique_et_des_etudes_economiques]
+nom = "Direction générale de l'Institut national de la statistique et des études économiques"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/278bf3d4-9cf3-4a36-a317-ec56fb0abc52"
+identifiants = { siren = "120027016" }
+
+[acteurs.direction_generale_de_l_administration_et_de_la_fonction_publique]
+nom = "Direction générale de l'administration et de la fonction publique"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/5c499713-9859-43ef-b596-e56bdf4619bd"
+identifiants = { siren = "120002019" }
+
+[acteurs.direction_generale_de_l_administration_et_de_la_modernisation_du_ministere_de_l_europe_et_des_affaires_etrangeres]
+nom = "Direction générale de l'administration et de la modernisation du ministère de l'Europe et des Affaires étrangères"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/8cbba310-e0be-4f3e-86e4-2c6d478dce9e"
+identifiants = { siren = "120006010" }
+
+[acteurs.direction_generale_de_l_administration_penitentiaire]
+nom = "Direction générale de l'administration pénitentiaire"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/6d2d38aa-7890-4a74-b9c3-905cc011c910"
+identifiants = { siren = "120012018" }
+
+[acteurs.direction_generale_de_l_alimentation]
+nom = "Direction générale de l'alimentation (DGAL)"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/b89cdad4-ec51-4b1a-a338-2619e1826cc9"
+identifiants = { siren = "120079017" }
+
+[acteurs.direction_generale_de_l_amenagement_du_logement_et_de_la_nature]
+nom = "Direction générale de l'aménagement, du logement et de la nature"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/a9d74a58-2f71-4781-9aad-74eb02eb71a3"
+identifiants = { siren = "120067012" }
+
+[acteurs.direction_generale_de_l_armement]
+nom = "Direction générale de l'armement"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/b930c079-f072-49f3-bccb-012b5a4b90f8"
+
+[acteurs.direction_generale_de_l_aviation_civile]
+nom = "Direction générale de l'aviation civile"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/0aed72f5-21ba-42da-9f16-01a529b3df14"
+identifiants = { siren = "120064019" }
+
+[acteurs.direction_generale_de_l_enseignement_et_de_la_recherche]
+nom = "Direction générale de l'enseignement et de la recherche"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/0364fe3b-432d-48c3-bf71-9e3564374f07"
+identifiants = { siren = "120074018" }
+
+[acteurs.direction_generale_de_l_enseignement_scolaire]
+nom = "Direction générale de l'enseignement scolaire"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/ad5de5b3-6b27-434b-8f03-9346353a5958"
+identifiants = { siren = "130011927" }
+
+[acteurs.direction_generale_de_l_enseignement_superieur_et_de_l_insertion_professionnelle]
+nom = "Direction générale de l'enseignement supérieur et de l'insertion professionnelle"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/1e77fc12-eabc-4afb-a185-5cd917633b7e"
+identifiants = { siren = "120044029" }
+
+[acteurs.direction_generale_de_l_offre_de_soins]
+nom = "Direction générale de l'offre de soins"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/0c6fc100-b8de-4300-a57c-b71d0cb1bb9b"
+identifiants = { siren = "130019300" }
+
+[acteurs.direction_generale_de_l_energie_et_du_climat]
+nom = "Direction générale de l'énergie et du climat (DGEC)"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/f2376984-6956-4e6b-b621-4da4ede53dc8"
+identifiants = { siren = "120087010" }
+
+[acteurs.direction_generale_de_la_concurrence_de_la_consommation_et_de_la_repression_des_fraudes]
+nom = "Direction générale de la concurrence, de la consommation et de la répression des fraudes"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/3d5a61d8-431a-4eea-9e22-7703c0fb891c"
+identifiants = { siren = "120025036" }
+
+[acteurs.direction_generale_de_la_creation_artistique]
+nom = "Direction générale de la création artistique"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/5f50e835-0f83-47c2-adcb-abcb1f7fbb3c"
+identifiants = { siren = "120000047" }
+
+[acteurs.direction_generale_de_la_democratie_culturelle_des_enseignements_et_de_la_recherche]
+nom = "Direction générale de la démocratie culturelle, des enseignements et de la recherche"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/3a40a3cc-73cf-4222-85d5-17af20424724"
+identifiants = { siren = "130030455" }
+
+[acteurs.direction_generale_de_la_gendarmerie_nationale]
+nom = "Direction générale de la gendarmerie nationale (DGGN)"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/ccfd1487-59f3-4866-bf1e-340d7eea4be5"
+
+[acteurs.direction_generale_de_la_mondialisation]
+nom = "Direction générale de la mondialisation"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/90157e87-b6b0-4024-aecf-f4ff939ad93c"
+identifiants = { siren = "130012594" }
+
+[acteurs.direction_generale_de_la_performance_economique_et_environnementale_des_entreprises]
+nom = "Direction générale de la performance économique et environnementale des entreprises (DGPE)"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/d0f13e89-9a7d-4728-8a8c-8645ddfd55c7"
+identifiants = { siren = "130007206" }
+
+[acteurs.direction_generale_de_la_police_nationale]
+nom = "Direction générale de la police nationale (DGPN)"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/d94861cf-4aa1-4bee-bb5a-01ea8a1799bc"
+identifiants = { siren = "120015011" }
+
+[acteurs.direction_generale_de_la_prevention_des_risques]
+nom = "Direction générale de la prévention des risques"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/9d2b584b-a219-4c78-bbd3-a85386cdc275"
+identifiants = { siren = "120068051" }
+
+[acteurs.direction_generale_de_la_recherche_et_de_l_innovation]
+nom = "Direction générale de la recherche et de l'innovation"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/57d7f511-4b5b-406d-a503-0296dbff692e"
+identifiants = { siren = "120000088" }
+
+[acteurs.direction_generale_de_la_recherche_de_l_innovation_et_du_numerique_en_sante]
+nom = "Direction générale de la recherche, de l'innovation et du numérique en santé"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/bbcb53b6-3dde-4b88-92db-67b9f785a748"
+identifiants = { siren = "130031206" }
+
+[acteurs.direction_generale_de_la_sante]
+nom = "Direction générale de la santé"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/6155ec60-1ccc-4d82-a252-d9e5814bfe18"
+identifiants = { siren = "120036017" }
+
+[acteurs.direction_generale_de_la_securite_civile_et_de_la_gestion_des_crises]
+nom = "Direction générale de la sécurité civile et de la gestion des crises"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/07698e91-2d43-4e6d-aff4-2ad51780ece7"
+identifiants = { siren = "120015045" }
+
+[acteurs.direction_generale_de_la_securite_exterieure]
+nom = "Direction générale de la sécurité extérieure"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/8f38f98e-4005-4f6e-8cf0-57dfea8c3b1c"
+
+[acteurs.direction_generale_de_la_securite_interieure]
+nom = "Direction générale de la sécurité intérieure"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/67e44e83-e608-436d-8ebc-7dc228a6a263"
+identifiants = { siren = "130020605" }
+
+[acteurs.direction_generale_des_outre_mer]
+nom = "Direction générale des Outre-mer (DGOM)"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/e59580c2-5627-4f84-98c5-1be196e84afe"
+identifiants = { siren = "130012693" }
+
+[acteurs.direction_generale_des_affaires_maritimes_de_la_peche_et_de_l_aquaculture]
+nom = "Direction générale des affaires maritimes, de la pêche et de l'aquaculture (DGAMPA)"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/b7b3f127-bc9d-47de-8094-cb38525dcfb8"
+identifiants = { siren = "130030018" }
+
+[acteurs.direction_generale_des_affaires_politiques_et_de_securite]
+nom = "Direction générale des affaires politiques et de sécurité"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/350a9646-92de-47ca-87bc-cd223bdb47ef"
+identifiants = { siren = "120006077" }
+
+[acteurs.direction_generale_des_collectivites_locales]
+nom = "Direction générale des collectivités locales"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/497be2c4-d0ac-43e5-a186-2a2d881c1050"
+identifiants = { siren = "120014022" }
+
+[acteurs.direction_generale_des_douanes_et_droits_indirects]
+nom = "Direction générale des douanes et droits indirects"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/7e776411-ee48-4510-b87c-0544793056ec"
+identifiants = { siren = "120023015" }
+
+[acteurs.direction_generale_des_entreprises]
+nom = "Direction générale des entreprises (DGE)"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/c29540a1-a126-434d-a6dc-a0236eefeec6"
+identifiants = { siren = "130006018" }
+
+[acteurs.direction_generale_des_finances_publiques]
+nom = "Direction générale des finances publiques"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/80515340-0ad9-4293-9348-35d7eb005fc7"
+identifiants = { siren = "130004955" }
+
+[acteurs.direction_generale_des_infrastructures_des_transports_et_des_mobilites]
+nom = "Direction générale des infrastructures, des transports et des mobilités"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/a7b757b3-7b6c-48b8-a84d-abba3802be3b"
+identifiants = { siren = "120000187" }
+
+[acteurs.direction_generale_des_medias_et_des_industries_culturelles]
+nom = "Direction générale des médias et des industries culturelles"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/a3145603-85f7-4511-a241-b0b2181d4d7e"
+identifiants = { siren = "120047014" }
+
+[acteurs.direction_generale_des_patrimoines_et_de_l_architecture]
+nom = "Direction générale des patrimoines et de l'architecture"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/b4a32de6-8e32-4e92-b0f2-13c926f7e09c"
+identifiants = { siren = "120046149" }
+
+[acteurs.direction_generale_des_relations_internationales_et_de_la_strategie]
+nom = "Direction générale des relations internationales et de la stratégie"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/4518ba1c-d3bf-416b-af22-dffbfc10b095"
+
+[acteurs.direction_generale_des_etrangers_en_france]
+nom = "Direction générale des étrangers en France (DGEF)"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/f47c8cbd-126b-4bd7-b6a3-99d20212c67b"
+identifiants = { siren = "130017593" }
+
+[acteurs.direction_generale_du_tresor]
+nom = "Direction générale du Trésor"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/1ff5db06-e981-48a4-91cf-5cc314b4a493"
+identifiants = { siren = "120000328" }
+
+[acteurs.direction_generale_du_travail]
+nom = "Direction générale du travail"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/f2a207a4-bf6d-4cce-a16c-48479beb1f6e"
+identifiants = { siren = "120037015" }
+
+[acteurs.direction_interministerielle_de_la_transformation_publique]
+nom = "Direction interministérielle de la transformation publique (DITP)"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/c1c38bcd-449f-47e5-9207-a9b573597a55"
+identifiants = { siren = "130025273" }
+
+[acteurs.direction_interministerielle_du_numerique]
+nom = "Direction interministérielle du numérique (DINUM)"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/d1a97841-b4bf-46df-a089-1003e4e266b4"
+identifiants = { siren = "130025265" }
+
+[acteurs.defenseur_des_droits]
+nom = "Défenseur des droits"
+nature = "autorite"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/1867f065-c823-4362-8d0f-8ca6b011a10f"
+
+[acteurs.delegation_de_programme_interministerielle_au_nouveau_nucleaire]
+nom = "Délégation de programme interministérielle au nouveau nucléaire"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/678fa789-28e0-4985-b48f-23e3ccf5f2e7"
+identifiants = { siren = "130030539" }
+
+[acteurs.delegation_generale_a_l_emploi_et_a_la_formation_professionnelle]
+nom = "Délégation générale à l'emploi et à la formation professionnelle (DGEFP)"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/ca9d0a5d-896a-4473-ac9c-5f619b0a12ad"
+identifiants = { siren = "120000153" }
+
+[acteurs.delegation_generale_a_la_langue_francaise_et_aux_langues_de_france]
+nom = "Délégation générale à la langue française et aux langues de France (DGLFLF)"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/c1b5c0b2-be6b-4aa7-94b8-c925a92fe4af"
+identifiants = { siren = "120000146" }
+
+[acteurs.delegation_interministerielle_aux_approvisionnements_en_minerais_et_metaux_strategiques]
+nom = "Délégation interministérielle aux approvisionnements en minerais et métaux stratégiques"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/d13da51e-8b5e-4ca4-bdaf-5ffc5fa66178"
+
+[acteurs.delegation_interministerielle_aux_jeux_olympiques_et_paralympiques]
+nom = "Délégation interministérielle aux jeux Olympiques et Paralympiques (DIJOP)"
+nature = "operateur"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/fc573099-4a39-462e-841a-aab457f0a364"
+identifiants = { siren = "934662933" }
+
+[acteurs.delegation_interministerielle_a_l_hebergement_et_a_l_acces_au_logement]
+nom = "Délégation interministérielle à l'hébergement et à l'accès au logement"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/a66b3932-b91e-441b-8ecb-f4de7a01b5a8"
+identifiants = { siren = "130014814" }
+
+[acteurs.delegation_interministerielle_a_la_prevention_et_a_la_lutte_contre_la_pauvrete]
+nom = "Délégation interministérielle à la prévention et à la lutte contre la pauvreté"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/18360362-c494-4b52-acab-aa09c5ab7268"
+
+[acteurs.delegation_interministerielle_a_la_sante_mentale_et_a_la_psychiatrie]
+nom = "Délégation interministérielle à la santé mentale et à la psychiatrie"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/937cc045-74a6-4083-82da-7adeaf7a1773"
+
+[acteurs.delegation_interministerielle_a_la_strategie_nationale_pour_les_troubles_du_neuro_developpement]
+nom = "Délégation interministérielle à la stratégie nationale pour les troubles du neuro-développement"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/45555d37-a2a0-47ea-976d-b1cd2f9c2037"
+
+[acteurs.delegation_a_l_information_et_a_la_communication_de_la_defense]
+nom = "Délégation à l'information et à la communication de la défense (DICOD)"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/c2406326-9064-48fd-91aa-e124e542bddf"
+
+[acteurs.delegation_a_la_securite_routiere]
+nom = "Délégation à la sécurité routière"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/9924e178-b19d-4861-a619-159a07730330"
+identifiants = { siren = "120061023" }
+
+[acteurs.delegue_interministeriel_au_developpement_de_la_vallee_de_la_seine]
+nom = "Délégué interministériel au développement de la vallée de la Seine"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/8f6219f8-cea3-4884-9d51-0095ab1c90b1"
+identifiants = { siren = "130022304" }
+
+[acteurs.delegue_interministeriel_au_developpement_durable]
+nom = "Délégué interministériel au développement durable"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/80df1a0b-319a-419b-9b70-ec2441a02d61"
+
+[acteurs.delegue_interministeriel_aux_archives_de_france]
+nom = "Délégué interministériel aux Archives de France"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/0969d6c7-52a7-46f4-8c10-616723b23658"
+
+[acteurs.delegue_interministeriel_a_l_accessibilite]
+nom = "Délégué interministériel à l'accessibilité"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/9a6ac7b1-f773-44df-9fdb-9a84079b7aa7"
+
+[acteurs.delegue_interministeriel_a_la_foret_au_bois_et_a_ses_usages]
+nom = "Délégué interministériel à la forêt, au bois et à ses usages"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/bdd256b8-1ec3-4d4d-afa7-54b2344b45ac"
+
+[acteurs.delegue_interministeriel_a_la_jeunesse]
+nom = "Délégué interministériel à la jeunesse"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/649649c0-87ea-4782-92a5-ff8ea836581f"
+
+[acteurs.delegue_interministeriel_a_la_mixite_sociale_dans_l_habitat]
+nom = "Délégué interministériel à la mixité sociale dans l'habitat"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/0740946a-83eb-4139-a84b-b5f6ec0d4e03"
+identifiants = { siren = "130022288" }
+
+[acteurs.deleguee_ministerielle_en_charge_de_la_lutte_contre_les_violences_dans_le_sport]
+nom = "Déléguée ministérielle en charge de la lutte contre les violences dans le sport"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/0e99d121-56f6-4a37-9170-826e513272c8"
+
+[acteurs.groupement_interministeriel_de_controle]
+nom = "Groupement interministériel de contrôle"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/1afc131b-7405-4f05-a481-878e4e1ee1af"
+
+[acteurs.haut_commissaire_a_l_enfance]
+nom = "Haut Commissaire à l'enfance"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/b327c640-15b2-4a28-b72e-24e0b61d2a00"
+
+[acteurs.haut_conseil_de_l_evaluation_de_la_recherche_et_de_l_enseignement_superieur]
+nom = "Haut Conseil de l'évaluation de la recherche et de l'enseignement supérieur (HCERES)"
+nature = "autorite"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/eaac22f0-39f1-450b-939a-398c2bda95f5"
+
+[acteurs.haut_conseil_du_travail_social]
+nom = "Haut Conseil du travail social"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/be540240-4868-4702-b461-1e8b3eb7d0c2"
+
+[acteurs.haut_conseil_pour_l_avenir_de_l_assurance_maladie]
+nom = "Haut Conseil pour l'avenir de l'assurance maladie"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/2987d432-3091-48c8-8577-3375d76da86b"
+
+[acteurs.haut_fonctionnaire_correspondant_de_defense_et_de_securite_affaires_etrangeres]
+nom = "Haut fonctionnaire correspondant de défense et de sécurité - Affaires étrangères"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/6732bb81-8f3b-4747-b630-b2ce3d811d9f"
+identifiants = { siren = "130020225" }
+
+[acteurs.haut_fonctionnaire_de_defense_et_de_securite_ministere_de_la_transformation_et_de_la_fonction_publiques_de_l_intelligence_artificielle_et_du_numerique]
+nom = "Haut fonctionnaire de défense et de sécurité - Ministère de la Transformation et de la Fonction publiques, de l'Intelligence artificielle et du Numérique"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/4b174d8c-0844-40cd-9421-73e4458743ef"
+
+[acteurs.haut_fonctionnaire_de_defense_et_de_securite_ministere_de_la_transition_ecologique]
+nom = "Haut fonctionnaire de défense et de sécurité - Ministère de la Transition écologique"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/603b77dd-0524-4bd9-bc91-f9e28c6d404b"
+
+[acteurs.haut_fonctionnaire_de_defense_et_de_securite_ministere_de_la_sante_des_familles_de_l_autonomie_et_des_personnes_handicapees]
+nom = "Haut fonctionnaire de défense et de sécurité - Ministère de la santé, des familles, de l'autonomie et des personnes handicapées"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/bb1da712-15a3-4c84-a8c6-f8573250e218"
+
+[acteurs.haut_fonctionnaire_de_defense_et_de_securite_ministere_des_armees_et_des_anciens_combattants]
+nom = "Haut fonctionnaire de défense et de sécurité - Ministère des Armées et des Anciens combattants"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/8dbbd52f-f261-4fba-89ad-78161dc1e349"
+
+[acteurs.haut_commissariat_a_la_strategie_et_au_plan]
+nom = "Haut-Commissariat à la stratégie et au plan"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/90e3eadf-908f-4573-8263-2c0a53c06040"
+identifiants = { siren = "130018260" }
+
+[acteurs.haute_autorite_pour_la_transparence_de_la_vie_publique]
+nom = "Haute Autorité pour la transparence de la vie publique"
+nature = "autorite"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/6b3a3ea8-2808-4246-9be8-61ce80e569fd"
+
+[acteurs.haute_autorite_de_l_audit]
+nom = "Haute autorité de l'audit"
+nature = "autorite"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/5ab11965-858e-4fb3-8240-bb9b0d5591d0"
+
+[acteurs.haute_autorite_de_sante]
+nom = "Haute autorité de santé (HAS)"
+nature = "autorite"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/df118fe7-bb5e-49f9-8ff0-3fdcaa4011f1"
+
+[acteurs.inspection_generale_de_l_environnement_et_du_developpement_durable]
+nom = "Inspection générale de l'environnement et du développement durable (IGEDD)"
+nature = "conseil"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/cc5a8b09-8d83-4ca3-a3d3-cb25c48596f6"
+identifiants = { siren = "130019995" }
+
+[acteurs.inspection_generale_de_l_education_du_sport_et_de_la_recherche]
+nom = "Inspection générale de l'éducation, du sport et de la recherche"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/6f375714-976a-43cd-940f-69665883dd19"
+identifiants = { siren = "130026834" }
+
+[acteurs.inspection_generale_des_affaires_maritimes]
+nom = "Inspection générale des affaires maritimes"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/b549b6f5-76b3-4ac6-9b45-c732cd3078c0"
+identifiants = { siren = "130019490" }
+
+[acteurs.inspection_generale_des_affaires_sociales]
+nom = "Inspection générale des affaires sociales"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/9903022e-4a0a-4377-aca1-f6c027f6d918"
+identifiants = { siren = "120030036" }
+
+[acteurs.institut_de_france]
+nom = "Institut de France"
+nature = "organe"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/institutions-juridictions/f1455abd-1242-4112-8ba5-04bb19e5ca1a"
+identifiants = { siren = "180044042" }
+
+[acteurs.mission_interministerielle_de_coordination_anti_fraude]
+nom = "Mission interministérielle de coordination anti-fraude"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/e1445961-a7f4-4dcd-b9ba-90bffcf70955"
+
+[acteurs.mission_interministerielle_de_lutte_contre_les_drogues_et_les_conduites_addictives]
+nom = "Mission interministérielle de lutte contre les drogues et les conduites addictives"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/07fefc42-5c02-451e-a33a-44aead3f655c"
+
+[acteurs.mediateur_des_entreprises]
+nom = "Médiateur des entreprises"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/88a644d5-0b2a-463f-a885-963a3a36a291"
+
+[acteurs.mediateur_national_de_l_energie]
+nom = "Médiateur national de l'énergie"
+nature = "autorite"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/8ba3f5d5-74ab-48aa-afe6-04aba6fd2d2b"
+
+[acteurs.presidence_de_la_republique]
+nom = "Présidence de la République"
+nature = "organe"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/institutions-juridictions/1ad32e5b-c83c-472d-b3cc-6d7453f88b36"
+identifiants = { siren = "100000017" }
+
+[acteurs.secretariat_du_comite_interministeriel_du_handicap]
+nom = "Secrétariat du comité interministériel du handicap"
+nature = "conseil"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/32017bd9-b7fa-4802-bfe8-7db8efc54a77"
+
+[acteurs.secretariat_general]
+nom = "Secrétariat général"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/933d1654-93c8-4feb-a3da-73b4b1d83a44"
+identifiants = { siren = "130019318" }
+
+[acteurs.secretariat_general_de_l_education_nationale]
+nom = "Secrétariat général de l'Éducation nationale"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/e48fc16a-caac-42e1-ab45-b1f5980e6a48"
+identifiants = { siren = "130011935" }
+
+[acteurs.secretariat_general_de_la_defense_et_de_la_securite_nationale]
+nom = "Secrétariat général de la défense et de la sécurité nationale"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/bce35003-da80-4f7b-abf7-51ed29887969"
+identifiants = { siren = "120001029" }
+
+[acteurs.secretariat_general_de_la_mer]
+nom = "Secrétariat général de la mer"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/253f3753-d559-4fcc-bb88-09b84baf02bf"
+identifiants = { siren = "130019268" }
+
+[acteurs.secretariat_general_des_affaires_europeennes]
+nom = "Secrétariat général des affaires européennes (SGAE)"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/e0759da9-8e80-4e1f-8b18-58e730450ccf"
+
+[acteurs.secretariat_general_des_ministeres_charges_des_affaires_sociales]
+nom = "Secrétariat général des ministères chargés des affaires sociales"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/dea0f571-7e95-4ebb-8d3d-c0fde9bd3baf"
+identifiants = { siren = "130006802" }
+
+[acteurs.secretariat_general_des_ministeres_economiques_et_financiers]
+nom = "Secrétariat général des ministères économiques et financiers"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/10a0d66c-b610-4278-b4cc-97393d2010a5"
+identifiants = { siren = "130013345" }
+
+[acteurs.secretariat_general_du_gouvernement]
+nom = "Secrétariat général du Gouvernement"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/070f6bea-c361-48c5-9a9a-e8e6b8eacd4d"
+identifiants = { siren = "120001011" }
+
+[acteurs.secretariat_general_du_ministere_de_l_europe_et_des_affaires_etrangeres]
+nom = "Secrétariat général du ministère de l'Europe et des Affaires étrangères"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/6363b210-6838-4dec-b4db-d0492b4fba3b"
+identifiants = { siren = "130019391" }
+
+[acteurs.secretariat_general_du_ministere_de_l_interieur]
+nom = "Secrétariat général du ministère de l'Intérieur"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/d78e2322-84cc-429a-9079-c350ced9e2dd"
+identifiants = { siren = "130019730" }
+
+[acteurs.secretariat_general_du_ministere_de_la_justice]
+nom = "Secrétariat général du ministère de la Justice"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/984aebad-eb66-4ef9-9f0f-06dffab96923"
+identifiants = { siren = "130005093" }
+
+[acteurs.secretariat_general_du_ministere_de_la_transition_ecologique]
+nom = "Secrétariat général du ministère de la Transition écologique"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/e7b05d23-4d86-400a-b8cf-38d8f40dbfff"
+identifiants = { siren = "130019540" }
+
+[acteurs.secretariat_general_du_ministere_de_l_agriculture_de_l_agro_alimentaire_et_de_la_souverainete_alimentaire]
+nom = "Secrétariat général du ministère de l’Agriculture, de l'Agro-alimentaire et de la Souveraineté alimentaire"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/34be58a8-ff91-4d81-9304-207b66c74e24"
+identifiants = { siren = "130012610" }
+
+[acteurs.secretariat_general_pour_l_administration]
+nom = "Secrétariat général pour l'administration (SGA)"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/b7d94899-8a61-432f-a5a3-e7d0707a34b1"
+
+[acteurs.secretariat_general_pour_l_investissement]
+nom = "Secrétariat général pour l'investissement"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/5874d8ce-be64-4b4d-9d2d-1eb7009d2aaf"
+identifiants = { siren = "130019201" }
+
+[acteurs.secretariat_general_a_la_planification_ecologique]
+nom = "Secrétariat général à la planification écologique"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/6af2c8c4-bdf7-405c-bd9e-ed48dad83b96"
+identifiants = { siren = "130030364" }
+
+[acteurs.service_traitement_du_renseignement_et_action_contre_les_circuits_financiers_clandestins]
+nom = "Service Traitement du renseignement et action contre les circuits financiers clandestins (TRACFIN)"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/e2a18b6a-e677-409d-b8b6-f75178c24a76"
+
+[acteurs.service_d_information_du_gouvernement]
+nom = "Service d'information du Gouvernement"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/28697faa-754a-4e03-9934-35dfd92828f0"
+identifiants = { siren = "120001011" }
+
+[acteurs.service_de_controle_budgetaire_et_comptable_ministeriel]
+nom = "Service de contrôle budgétaire et comptable ministériel (SCBCM) - Economie et finances"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/b7b34d8e-2c60-4908-bffc-1864c761f11c"
+identifiants = { siren = "130019482" }
+
+[acteurs.service_de_controle_budgetaire_et_comptable_ministeriel_premier_ministre]
+nom = "Service de contrôle budgétaire et comptable ministériel - Premier ministre"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/47fa62ba-5316-4b5d-8b72-46efd65456ab"
+identifiants = { siren = "130020514" }
+
+[acteurs.sous_direction_des_cabinets]
+nom = "Sous-direction des cabinets"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/99eae277-c01d-44c4-ae98-54154bed7b71"
+
+[acteurs.tribunal_des_conflits]
+nom = "Tribunal des conflits"
+nature = "juridiction"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/institutions-juridictions/4fa84ef9-e65b-4b8a-87f0-58567eaaed22"
+
+[acteurs.etat_major_de_l_armee_de_l_air_et_de_l_espace]
+nom = "État-major de l'armée de l'air et de l'espace"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/6c2248ec-78e4-4009-abd7-b11e1e053f29"
+
+[acteurs.etat_major_de_l_armee_de_terre]
+nom = "État-major de l'armée de terre"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/d352dc27-92e0-49ca-8503-13e7b868071c"
+
+[acteurs.etat_major_de_la_marine]
+nom = "État-major de la marine"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/e4857d24-0bbc-460b-b50e-a9811c6de0f8"
+
+[acteurs.etat_major_des_armees]
+nom = "État-major des armées"
+nature = "administration"
+echelon = "national"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/6ffda729-a382-47ce-8c7b-b39d67797adb"
+
+[[relations]]
+type = "fait_partie_de"
+de = "agence_francaise_de_lutte_contre_le_dopage"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/b75b5492-adde-4bb0-a0bd-864f826fc5b9"
+
+[[relations]]
+type = "fait_partie_de"
+de = "agence_ministerielle_pour_l_intelligence_artificielle_de_defense"
+vers = "ministere_armees"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/a934533c-9e91-46b1-a04b-2f70e7039700"
+
+[[relations]]
+type = "fait_partie_de"
+de = "agence_pour_l_informatique_financiere_de_l_etat"
+vers = "ministere_comptes_publics"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/04de2e93-42c9-475b-a284-9322c79591c3"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ambassades_et_consulats_de_france_ministere_charge_des_affaires_etrangeres"
+vers = "ministere_affaires_etrangeres"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/aca16d45-fa59-43f1-bfe4-1526d0854747"
+
+[[relations]]
+type = "fait_partie_de"
+de = "autorite_de_controle_des_nuisances_aeroportuaires"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/3f2b1594-e8af-41a6-a470-80c97f7b40be"
+
+[[relations]]
+type = "fait_partie_de"
+de = "autorite_de_la_concurrence"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/9c7e6b7c-b793-40b2-a19b-a7dfeaa4792e"
+
+[[relations]]
+type = "fait_partie_de"
+de = "autorite_de_regulation_de_la_communication_audiovisuelle_et_numerique"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/d3bb7765-389c-488f-8f39-9a30f005c15b"
+
+[[relations]]
+type = "fait_partie_de"
+de = "autorite_de_regulation_des_communications_electroniques_des_postes_et_de_la_distribution_de_la_presse"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/dcb1b07e-82e0-4ac9-809e-eff760af96e3"
+
+[[relations]]
+type = "fait_partie_de"
+de = "autorite_de_regulation_des_transports"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/a35d5a8a-7f19-44c6-8db0-bf0281456100"
+
+[[relations]]
+type = "fait_partie_de"
+de = "autorite_de_surete_nucleaire_et_de_radioprotection"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/01883cad-3b59-4e61-a7af-778c6ade7748"
+
+[[relations]]
+type = "fait_partie_de"
+de = "autorite_des_marches_financiers"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/b34412d8-8ae3-42df-8805-a20c32bc8584"
+
+[[relations]]
+type = "fait_partie_de"
+de = "autorite_nationale_des_jeux"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/5d844ebb-0278-47d1-875c-9381dd02e445"
+
+[[relations]]
+type = "fait_partie_de"
+de = "banque_de_france"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/institutions-juridictions/15c373bd-3034-4296-a990-533d0238a6ab"
+
+[[relations]]
+type = "fait_partie_de"
+de = "bureau_du_cabinet_de_la_ministre_des_outre_mer"
+vers = "ministere_outre_mer"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/0591ff91-8d06-41cc-a139-69b872fdd404"
+
+[[relations]]
+type = "fait_partie_de"
+de = "bureau_du_ministre_de_l_education_nationale"
+vers = "ministere_education"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/58838e6c-ffef-46a2-8427-73f6ce062464"
+
+[[relations]]
+type = "fait_partie_de"
+de = "caisse_des_depots_et_consignations"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/institutions-juridictions/20b442d5-1447-44db-a2f9-e7f7462e804d"
+
+[[relations]]
+type = "rattache"
+de = "comite_d_histoire_des_ministeres_charges_de_la_jeunesse_et_des_sports"
+vers = "ministere_sports"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/c226076f-3d2e-44ea-bc01-1b9f156b3dca"
+
+[[relations]]
+type = "fait_partie_de"
+de = "comite_d_indemnisation_des_victimes_des_essais_nucleaires"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/1221a8d4-a524-42ef-9767-add4d2b0cde5"
+
+[[relations]]
+type = "fait_partie_de"
+de = "comite_interministeriel_du_controle_et_de_l_audit_internes"
+vers = "ministere_comptes_publics"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/bc28a445-0404-49cb-ae30-8834c40b0259"
+
+[[relations]]
+type = "rattache"
+de = "comite_interministeriel_pour_la_reconstruction_des_iles_de_saint_barthelemy_et_de_saint_martin"
+vers = "ministere_outre_mer"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/652cf97c-cf49-4ffc-8fab-87b8ffd0049e"
+
+[[relations]]
+type = "fait_partie_de"
+de = "commissariat_au_numerique_de_defense"
+vers = "ministere_armees"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/cb1ce028-ccf1-42e0-9381-6afc2b506ad8"
+
+[[relations]]
+type = "fait_partie_de"
+de = "commissariat_general_au_developpement_durable"
+vers = "ministere_ecologie"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/bfe880bd-eb83-4922-a676-421a2bf01960"
+
+[[relations]]
+type = "fait_partie_de"
+de = "commission_d_acces_aux_documents_administratifs"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/08dc354d-87d2-4b70-9fe3-044969aab4fa"
+
+[[relations]]
+type = "fait_partie_de"
+de = "commission_de_regulation_de_l_energie"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/088a9028-dfcd-431b-acf8-2e99d70d0c65"
+
+[[relations]]
+type = "fait_partie_de"
+de = "commission_du_secret_de_la_defense_nationale"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/1dc7dfec-59f1-4b5d-8590-148802439fe5"
+
+[[relations]]
+type = "rattache"
+de = "commission_nationale_d_evaluation_des_politiques_de_l_etat_outre_mer"
+vers = "ministere_outre_mer"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/5a4a641f-8d54-4201-89df-26086f33718b"
+
+[[relations]]
+type = "fait_partie_de"
+de = "commission_nationale_de_controle_des_techniques_de_renseignement"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/e5c7226e-a87e-4b1d-8c32-eb3aadecb213"
+
+[[relations]]
+type = "fait_partie_de"
+de = "commission_nationale_de_l_informatique_et_des_libertes"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/785c85d5-8400-4545-9a0b-9fa47b23ef6e"
+
+[[relations]]
+type = "fait_partie_de"
+de = "commission_nationale_des_comptes_de_campagne_et_des_financements_politiques"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/9bee7a63-09e4-4d69-b38f-324208a86086"
+
+[[relations]]
+type = "fait_partie_de"
+de = "commission_nationale_du_debat_public"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/e63f08bc-532f-4afd-8fcc-adb0e6965980"
+
+[[relations]]
+type = "fait_partie_de"
+de = "conseil_superieur_de_la_magistrature"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/institutions-juridictions/f354c570-1a88-478c-8637-6f2e4f44e83b"
+
+[[relations]]
+type = "fait_partie_de"
+de = "conseil_economique_social_et_environnemental"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/institutions-juridictions/f15a80e8-f453-4745-a03e-6aeabc998e2c"
+
+[[relations]]
+type = "fait_partie_de"
+de = "controleur_general_des_lieux_de_privation_de_liberte"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/ef9e5e6e-5937-4509-98b6-e2365166537c"
+
+[[relations]]
+type = "fait_partie_de"
+de = "coordonnateur_interministeriel_pour_l_egalite_entre_les_femmes_et_les_hommes_en_outre_mer"
+vers = "ministere_outre_mer"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/cd7d2822-d6b9-421f-9a55-eb8a16135671"
+
+[[relations]]
+type = "fait_partie_de"
+de = "cour_de_cassation"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/institutions-juridictions/c67a8733-b51c-49c4-9b5f-d319ddcb5df6"
+
+[[relations]]
+type = "fait_partie_de"
+de = "cour_de_justice_de_la_republique"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/institutions-juridictions/c24a4549-49a3-45bd-be9c-ea08266cabd9"
+
+[[relations]]
+type = "fait_partie_de"
+de = "cour_nationale_du_droit_d_asile"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/institutions-juridictions/9b240c4d-14e3-4066-8f14-de09c687d63a"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_de_l_union_europeenne"
+vers = "ministere_affaires_etrangeres"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/a5e76c57-2cc1-468b-863c-08805134bd23"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_de_l_animation_de_la_recherche_des_etudes_et_des_statistiques"
+vers = "ministere_travail"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/febe0dee-52f0-47b0-b0c1-af440a0abd2d"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_de_l_information_legale_et_administrative"
+vers = "premier_ministre"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/0001945a-3c57-4271-b3cd-38ce8ff2c696"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_de_la_communication_et_de_la_presse_porte_parole_du_ministere_des_affaires_etrangeres"
+vers = "ministere_affaires_etrangeres"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/c2893ebd-86e5-4f0f-9953-9718d6bbc08e"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_de_la_jeunesse_de_l_education_populaire_et_de_la_vie_associative"
+vers = "ministere_sports"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/de0ee565-03c7-4fd0-ae74-6e61d88a3520"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_de_la_protection_des_installations_moyens_et_activites_de_la_defense"
+vers = "ministere_armees"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/e06ffcc7-4dee-442b-8ce1-fd50b50168de"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_de_la_protection_judiciaire_de_la_jeunesse"
+vers = "ministere_justice"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/a2c32e80-39d1-4045-8cc3-f813650529ce"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_de_la_recherche_des_etudes_de_l_evaluation_et_des_statistiques"
+vers = "ministere_travail"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/929f8575-51b3-4977-8dcb-147b756de677"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_de_la_securite_aeronautique_d_etat"
+vers = "ministere_armees"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/0b33d6ec-b147-4b6b-b790-9780ac357ce2"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_de_la_securite_sociale"
+vers = "ministere_travail"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/bc9e1ff5-82d2-4e9f-ab39-bc70c7765984"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_des_francais_a_l_etranger_et_de_l_administration_consulaire"
+vers = "ministere_affaires_etrangeres"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/d0311e3f-5937-4739-9125-2548073015cb"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_des_achats_de_l_etat"
+vers = "ministere_comptes_publics"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/f471f3d5-13bf-452e-9484-42ef60c9e5a3"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_des_affaires_civiles_et_du_sceau"
+vers = "ministere_justice"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/d831b7f7-f943-4277-a265-ce85bd9efb62"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_des_affaires_criminelles_et_des_graces"
+vers = "ministere_justice"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/b8932afe-a7b7-49bb-91b2-cdce7b9f5054"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_des_affaires_juridiques_ministere_des_affaires_etrangeres"
+vers = "ministere_affaires_etrangeres"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/3ba866fc-f3db-4404-8a88-6164d6595093"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_des_archives"
+vers = "ministere_affaires_etrangeres"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/57a16548-22ca-404d-8541-544a2b0f8291"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_des_services_administratifs_et_financiers"
+vers = "premier_ministre"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/7d7e533d-b739-45f6-9476-d490a55232fe"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_des_services_judiciaires"
+vers = "ministere_justice"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/8f6c2da1-b29e-4333-a9c2-7129d3245115"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_des_sports"
+vers = "ministere_sports"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/5a60414c-e5f4-4099-ac0f-dd0ad238bf60"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_du_budget"
+vers = "ministere_comptes_publics"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/17a2d344-7828-4496-ad67-7e6414593980"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_du_numerique_ministere_charge_des_affaires_etrangeres"
+vers = "ministere_affaires_etrangeres"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/0db9e8cc-055d-4e85-bfe7-e94e04bec9c0"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_du_protocole_d_etat_et_des_evenements_diplomatiques"
+vers = "ministere_affaires_etrangeres"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/a0e0dd4e-a994-4ae5-88f0-1223d75bb9c9"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_du_renseignement_et_de_la_securite_de_la_defense"
+vers = "ministere_armees"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/63775e98-6605-4cd1-8178-84a7c9365b7e"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_de_l_institut_national_de_la_statistique_et_des_etudes_economiques"
+vers = "ministere_economie"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/278bf3d4-9cf3-4a36-a317-ec56fb0abc52"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_de_l_administration_et_de_la_fonction_publique"
+vers = "ministere_comptes_publics"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/5c499713-9859-43ef-b596-e56bdf4619bd"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_de_l_administration_et_de_la_modernisation_du_ministere_de_l_europe_et_des_affaires_etrangeres"
+vers = "ministere_affaires_etrangeres"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/8cbba310-e0be-4f3e-86e4-2c6d478dce9e"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_de_l_administration_penitentiaire"
+vers = "ministere_justice"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/6d2d38aa-7890-4a74-b9c3-905cc011c910"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_de_l_alimentation"
+vers = "ministere_agriculture"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/b89cdad4-ec51-4b1a-a338-2619e1826cc9"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_de_l_amenagement_du_logement_et_de_la_nature"
+vers = "ministere_ecologie"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/a9d74a58-2f71-4781-9aad-74eb02eb71a3"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_de_l_armement"
+vers = "ministere_armees"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/b930c079-f072-49f3-bccb-012b5a4b90f8"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_de_l_aviation_civile"
+vers = "ministere_transports"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/0aed72f5-21ba-42da-9f16-01a529b3df14"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_de_l_enseignement_et_de_la_recherche"
+vers = "ministere_agriculture"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/0364fe3b-432d-48c3-bf71-9e3564374f07"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_de_l_enseignement_scolaire"
+vers = "ministere_education"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/ad5de5b3-6b27-434b-8f03-9346353a5958"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_de_l_enseignement_superieur_et_de_l_insertion_professionnelle"
+vers = "ministere_superieur"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/1e77fc12-eabc-4afb-a185-5cd917633b7e"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_de_l_offre_de_soins"
+vers = "ministere_sante"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/0c6fc100-b8de-4300-a57c-b71d0cb1bb9b"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_de_l_energie_et_du_climat"
+vers = "ministere_ecologie"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/f2376984-6956-4e6b-b621-4da4ede53dc8"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_de_la_concurrence_de_la_consommation_et_de_la_repression_des_fraudes"
+vers = "ministere_economie"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/3d5a61d8-431a-4eea-9e22-7703c0fb891c"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_de_la_creation_artistique"
+vers = "ministere_culture"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/5f50e835-0f83-47c2-adcb-abcb1f7fbb3c"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_de_la_democratie_culturelle_des_enseignements_et_de_la_recherche"
+vers = "ministere_culture"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/3a40a3cc-73cf-4222-85d5-17af20424724"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_de_la_gendarmerie_nationale"
+vers = "ministere_interieur"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/ccfd1487-59f3-4866-bf1e-340d7eea4be5"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_de_la_mondialisation"
+vers = "ministere_affaires_etrangeres"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/90157e87-b6b0-4024-aecf-f4ff939ad93c"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_de_la_performance_economique_et_environnementale_des_entreprises"
+vers = "ministere_agriculture"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/d0f13e89-9a7d-4728-8a8c-8645ddfd55c7"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_de_la_police_nationale"
+vers = "ministere_interieur"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/d94861cf-4aa1-4bee-bb5a-01ea8a1799bc"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_de_la_prevention_des_risques"
+vers = "ministere_ecologie"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/9d2b584b-a219-4c78-bbd3-a85386cdc275"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_de_la_recherche_et_de_l_innovation"
+vers = "ministere_superieur"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/57d7f511-4b5b-406d-a503-0296dbff692e"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_de_la_recherche_de_l_innovation_et_du_numerique_en_sante"
+vers = "ministere_sante"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/bbcb53b6-3dde-4b88-92db-67b9f785a748"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_de_la_sante"
+vers = "ministere_sante"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/6155ec60-1ccc-4d82-a252-d9e5814bfe18"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_de_la_securite_civile_et_de_la_gestion_des_crises"
+vers = "ministere_interieur"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/07698e91-2d43-4e6d-aff4-2ad51780ece7"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_de_la_securite_exterieure"
+vers = "ministere_armees"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/8f38f98e-4005-4f6e-8cf0-57dfea8c3b1c"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_de_la_securite_interieure"
+vers = "ministere_interieur"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/67e44e83-e608-436d-8ebc-7dc228a6a263"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_des_outre_mer"
+vers = "ministere_outre_mer"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/e59580c2-5627-4f84-98c5-1be196e84afe"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_des_affaires_maritimes_de_la_peche_et_de_l_aquaculture"
+vers = "ministere_ecologie"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/b7b3f127-bc9d-47de-8094-cb38525dcfb8"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_des_affaires_politiques_et_de_securite"
+vers = "ministere_affaires_etrangeres"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/350a9646-92de-47ca-87bc-cd223bdb47ef"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_des_collectivites_locales"
+vers = "ministere_territoires"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/497be2c4-d0ac-43e5-a186-2a2d881c1050"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_des_douanes_et_droits_indirects"
+vers = "ministere_comptes_publics"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/7e776411-ee48-4510-b87c-0544793056ec"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_des_entreprises"
+vers = "ministere_economie"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/c29540a1-a126-434d-a6dc-a0236eefeec6"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_des_finances_publiques"
+vers = "ministere_comptes_publics"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/80515340-0ad9-4293-9348-35d7eb005fc7"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_des_infrastructures_des_transports_et_des_mobilites"
+vers = "ministere_transports"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/a7b757b3-7b6c-48b8-a84d-abba3802be3b"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_des_medias_et_des_industries_culturelles"
+vers = "ministere_culture"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/a3145603-85f7-4511-a241-b0b2181d4d7e"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_des_patrimoines_et_de_l_architecture"
+vers = "ministere_culture"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/b4a32de6-8e32-4e92-b0f2-13c926f7e09c"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_des_relations_internationales_et_de_la_strategie"
+vers = "ministere_armees"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/4518ba1c-d3bf-416b-af22-dffbfc10b095"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_des_etrangers_en_france"
+vers = "ministere_interieur"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/f47c8cbd-126b-4bd7-b6a3-99d20212c67b"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_du_tresor"
+vers = "ministere_economie"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/1ff5db06-e981-48a4-91cf-5cc314b4a493"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_generale_du_travail"
+vers = "ministere_travail"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/f2a207a4-bf6d-4cce-a16c-48479beb1f6e"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_interministerielle_de_la_transformation_publique"
+vers = "ministere_comptes_publics"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/c1c38bcd-449f-47e5-9207-a9b573597a55"
+
+[[relations]]
+type = "fait_partie_de"
+de = "direction_interministerielle_du_numerique"
+vers = "ministere_comptes_publics"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/d1a97841-b4bf-46df-a089-1003e4e266b4"
+
+[[relations]]
+type = "fait_partie_de"
+de = "defenseur_des_droits"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/1867f065-c823-4362-8d0f-8ca6b011a10f"
+
+[[relations]]
+type = "fait_partie_de"
+de = "delegation_de_programme_interministerielle_au_nouveau_nucleaire"
+vers = "premier_ministre"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/678fa789-28e0-4985-b48f-23e3ccf5f2e7"
+
+[[relations]]
+type = "fait_partie_de"
+de = "delegation_generale_a_l_emploi_et_a_la_formation_professionnelle"
+vers = "ministere_travail"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/ca9d0a5d-896a-4473-ac9c-5f619b0a12ad"
+
+[[relations]]
+type = "fait_partie_de"
+de = "delegation_generale_a_la_langue_francaise_et_aux_langues_de_france"
+vers = "ministere_culture"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/c1b5c0b2-be6b-4aa7-94b8-c925a92fe4af"
+
+[[relations]]
+type = "fait_partie_de"
+de = "delegation_interministerielle_aux_approvisionnements_en_minerais_et_metaux_strategiques"
+vers = "premier_ministre"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/d13da51e-8b5e-4ca4-bdaf-5ffc5fa66178"
+
+[[relations]]
+type = "rattache"
+de = "delegation_interministerielle_aux_jeux_olympiques_et_paralympiques"
+vers = "premier_ministre"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/fc573099-4a39-462e-841a-aab457f0a364"
+
+[[relations]]
+type = "fait_partie_de"
+de = "delegation_interministerielle_a_l_hebergement_et_a_l_acces_au_logement"
+vers = "ministere_ville"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/a66b3932-b91e-441b-8ecb-f4de7a01b5a8"
+
+[[relations]]
+type = "fait_partie_de"
+de = "delegation_interministerielle_a_la_prevention_et_a_la_lutte_contre_la_pauvrete"
+vers = "ministere_travail"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/18360362-c494-4b52-acab-aa09c5ab7268"
+
+[[relations]]
+type = "fait_partie_de"
+de = "delegation_interministerielle_a_la_sante_mentale_et_a_la_psychiatrie"
+vers = "ministere_sante"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/937cc045-74a6-4083-82da-7adeaf7a1773"
+
+[[relations]]
+type = "fait_partie_de"
+de = "delegation_interministerielle_a_la_strategie_nationale_pour_les_troubles_du_neuro_developpement"
+vers = "ministere_sante"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/45555d37-a2a0-47ea-976d-b1cd2f9c2037"
+
+[[relations]]
+type = "fait_partie_de"
+de = "delegation_a_l_information_et_a_la_communication_de_la_defense"
+vers = "ministere_armees"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/c2406326-9064-48fd-91aa-e124e542bddf"
+
+[[relations]]
+type = "fait_partie_de"
+de = "delegation_a_la_securite_routiere"
+vers = "ministere_interieur"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/9924e178-b19d-4861-a619-159a07730330"
+
+[[relations]]
+type = "fait_partie_de"
+de = "delegue_interministeriel_au_developpement_de_la_vallee_de_la_seine"
+vers = "premier_ministre"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/8f6219f8-cea3-4884-9d51-0095ab1c90b1"
+
+[[relations]]
+type = "fait_partie_de"
+de = "delegue_interministeriel_au_developpement_durable"
+vers = "premier_ministre"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/80df1a0b-319a-419b-9b70-ec2441a02d61"
+
+[[relations]]
+type = "fait_partie_de"
+de = "delegue_interministeriel_aux_archives_de_france"
+vers = "premier_ministre"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/0969d6c7-52a7-46f4-8c10-616723b23658"
+
+[[relations]]
+type = "fait_partie_de"
+de = "delegue_interministeriel_a_l_accessibilite"
+vers = "ministere_sante"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/9a6ac7b1-f773-44df-9fdb-9a84079b7aa7"
+
+[[relations]]
+type = "fait_partie_de"
+de = "delegue_interministeriel_a_la_foret_au_bois_et_a_ses_usages"
+vers = "premier_ministre"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/bdd256b8-1ec3-4d4d-afa7-54b2344b45ac"
+
+[[relations]]
+type = "fait_partie_de"
+de = "delegue_interministeriel_a_la_jeunesse"
+vers = "premier_ministre"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/649649c0-87ea-4782-92a5-ff8ea836581f"
+
+[[relations]]
+type = "fait_partie_de"
+de = "delegue_interministeriel_a_la_mixite_sociale_dans_l_habitat"
+vers = "premier_ministre"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/0740946a-83eb-4139-a84b-b5f6ec0d4e03"
+
+[[relations]]
+type = "fait_partie_de"
+de = "deleguee_ministerielle_en_charge_de_la_lutte_contre_les_violences_dans_le_sport"
+vers = "ministere_sports"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/0e99d121-56f6-4a37-9170-826e513272c8"
+
+[[relations]]
+type = "fait_partie_de"
+de = "groupement_interministeriel_de_controle"
+vers = "premier_ministre"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/1afc131b-7405-4f05-a481-878e4e1ee1af"
+
+[[relations]]
+type = "fait_partie_de"
+de = "haut_commissaire_a_l_enfance"
+vers = "ministere_travail"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/b327c640-15b2-4a28-b72e-24e0b61d2a00"
+
+[[relations]]
+type = "fait_partie_de"
+de = "haut_conseil_de_l_evaluation_de_la_recherche_et_de_l_enseignement_superieur"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/eaac22f0-39f1-450b-939a-398c2bda95f5"
+
+[[relations]]
+type = "fait_partie_de"
+de = "haut_conseil_du_travail_social"
+vers = "ministere_travail"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/be540240-4868-4702-b461-1e8b3eb7d0c2"
+
+[[relations]]
+type = "fait_partie_de"
+de = "haut_conseil_pour_l_avenir_de_l_assurance_maladie"
+vers = "ministere_sante"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/2987d432-3091-48c8-8577-3375d76da86b"
+
+[[relations]]
+type = "fait_partie_de"
+de = "haut_fonctionnaire_correspondant_de_defense_et_de_securite_affaires_etrangeres"
+vers = "ministere_affaires_etrangeres"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/6732bb81-8f3b-4747-b630-b2ce3d811d9f"
+
+[[relations]]
+type = "fait_partie_de"
+de = "haut_fonctionnaire_de_defense_et_de_securite_ministere_de_la_transformation_et_de_la_fonction_publiques_de_l_intelligence_artificielle_et_du_numerique"
+vers = "ministere_comptes_publics"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/4b174d8c-0844-40cd-9421-73e4458743ef"
+
+[[relations]]
+type = "fait_partie_de"
+de = "haut_fonctionnaire_de_defense_et_de_securite_ministere_de_la_transition_ecologique"
+vers = "ministere_ecologie"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/603b77dd-0524-4bd9-bc91-f9e28c6d404b"
+
+[[relations]]
+type = "fait_partie_de"
+de = "haut_fonctionnaire_de_defense_et_de_securite_ministere_de_la_sante_des_familles_de_l_autonomie_et_des_personnes_handicapees"
+vers = "ministere_sante"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/bb1da712-15a3-4c84-a8c6-f8573250e218"
+
+[[relations]]
+type = "fait_partie_de"
+de = "haut_fonctionnaire_de_defense_et_de_securite_ministere_des_armees_et_des_anciens_combattants"
+vers = "ministere_armees"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/8dbbd52f-f261-4fba-89ad-78161dc1e349"
+
+[[relations]]
+type = "fait_partie_de"
+de = "haut_commissariat_a_la_strategie_et_au_plan"
+vers = "premier_ministre"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/90e3eadf-908f-4573-8263-2c0a53c06040"
+
+[[relations]]
+type = "fait_partie_de"
+de = "haute_autorite_pour_la_transparence_de_la_vie_publique"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/6b3a3ea8-2808-4246-9be8-61ce80e569fd"
+
+[[relations]]
+type = "fait_partie_de"
+de = "haute_autorite_de_l_audit"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/5ab11965-858e-4fb3-8240-bb9b0d5591d0"
+
+[[relations]]
+type = "fait_partie_de"
+de = "haute_autorite_de_sante"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/df118fe7-bb5e-49f9-8ff0-3fdcaa4011f1"
+
+[[relations]]
+type = "rattache"
+de = "inspection_generale_de_l_environnement_et_du_developpement_durable"
+vers = "ministere_ecologie"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/cc5a8b09-8d83-4ca3-a3d3-cb25c48596f6"
+
+[[relations]]
+type = "fait_partie_de"
+de = "inspection_generale_de_l_education_du_sport_et_de_la_recherche"
+vers = "ministere_education"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/6f375714-976a-43cd-940f-69665883dd19"
+
+[[relations]]
+type = "fait_partie_de"
+de = "inspection_generale_des_affaires_maritimes"
+vers = "ministere_ecologie"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/b549b6f5-76b3-4ac6-9b45-c732cd3078c0"
+
+[[relations]]
+type = "fait_partie_de"
+de = "inspection_generale_des_affaires_sociales"
+vers = "ministere_travail"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/9903022e-4a0a-4377-aca1-f6c027f6d918"
+
+[[relations]]
+type = "fait_partie_de"
+de = "institut_de_france"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/institutions-juridictions/f1455abd-1242-4112-8ba5-04bb19e5ca1a"
+
+[[relations]]
+type = "fait_partie_de"
+de = "mission_interministerielle_de_coordination_anti_fraude"
+vers = "ministere_comptes_publics"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/e1445961-a7f4-4dcd-b9ba-90bffcf70955"
+
+[[relations]]
+type = "fait_partie_de"
+de = "mission_interministerielle_de_lutte_contre_les_drogues_et_les_conduites_addictives"
+vers = "premier_ministre"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/07fefc42-5c02-451e-a33a-44aead3f655c"
+
+[[relations]]
+type = "fait_partie_de"
+de = "mediateur_des_entreprises"
+vers = "ministere_economie"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/88a644d5-0b2a-463f-a885-963a3a36a291"
+
+[[relations]]
+type = "fait_partie_de"
+de = "mediateur_national_de_l_energie"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/autorites-independantes/8ba3f5d5-74ab-48aa-afe6-04aba6fd2d2b"
+
+[[relations]]
+type = "fait_partie_de"
+de = "presidence_de_la_republique"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/institutions-juridictions/1ad32e5b-c83c-472d-b3cc-6d7453f88b36"
+
+[[relations]]
+type = "rattache"
+de = "secretariat_du_comite_interministeriel_du_handicap"
+vers = "ministere_sante"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/32017bd9-b7fa-4802-bfe8-7db8efc54a77"
+
+[[relations]]
+type = "fait_partie_de"
+de = "secretariat_general"
+vers = "ministere_culture"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/933d1654-93c8-4feb-a3da-73b4b1d83a44"
+
+[[relations]]
+type = "fait_partie_de"
+de = "secretariat_general_de_l_education_nationale"
+vers = "ministere_education"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/e48fc16a-caac-42e1-ab45-b1f5980e6a48"
+
+[[relations]]
+type = "fait_partie_de"
+de = "secretariat_general_de_la_defense_et_de_la_securite_nationale"
+vers = "premier_ministre"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/bce35003-da80-4f7b-abf7-51ed29887969"
+
+[[relations]]
+type = "fait_partie_de"
+de = "secretariat_general_de_la_mer"
+vers = "premier_ministre"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/253f3753-d559-4fcc-bb88-09b84baf02bf"
+
+[[relations]]
+type = "fait_partie_de"
+de = "secretariat_general_des_affaires_europeennes"
+vers = "premier_ministre"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/e0759da9-8e80-4e1f-8b18-58e730450ccf"
+
+[[relations]]
+type = "fait_partie_de"
+de = "secretariat_general_des_ministeres_charges_des_affaires_sociales"
+vers = "ministere_travail"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/dea0f571-7e95-4ebb-8d3d-c0fde9bd3baf"
+
+[[relations]]
+type = "fait_partie_de"
+de = "secretariat_general_des_ministeres_economiques_et_financiers"
+vers = "ministere_economie"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/10a0d66c-b610-4278-b4cc-97393d2010a5"
+
+[[relations]]
+type = "fait_partie_de"
+de = "secretariat_general_du_gouvernement"
+vers = "premier_ministre"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/070f6bea-c361-48c5-9a9a-e8e6b8eacd4d"
+
+[[relations]]
+type = "fait_partie_de"
+de = "secretariat_general_du_ministere_de_l_europe_et_des_affaires_etrangeres"
+vers = "ministere_affaires_etrangeres"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/6363b210-6838-4dec-b4db-d0492b4fba3b"
+
+[[relations]]
+type = "fait_partie_de"
+de = "secretariat_general_du_ministere_de_l_interieur"
+vers = "ministere_interieur"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/d78e2322-84cc-429a-9079-c350ced9e2dd"
+
+[[relations]]
+type = "fait_partie_de"
+de = "secretariat_general_du_ministere_de_la_justice"
+vers = "ministere_justice"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/984aebad-eb66-4ef9-9f0f-06dffab96923"
+
+[[relations]]
+type = "fait_partie_de"
+de = "secretariat_general_du_ministere_de_la_transition_ecologique"
+vers = "ministere_ecologie"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/e7b05d23-4d86-400a-b8cf-38d8f40dbfff"
+
+[[relations]]
+type = "fait_partie_de"
+de = "secretariat_general_du_ministere_de_l_agriculture_de_l_agro_alimentaire_et_de_la_souverainete_alimentaire"
+vers = "ministere_agriculture"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/34be58a8-ff91-4d81-9304-207b66c74e24"
+
+[[relations]]
+type = "fait_partie_de"
+de = "secretariat_general_pour_l_administration"
+vers = "ministere_armees"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/b7d94899-8a61-432f-a5a3-e7d0707a34b1"
+
+[[relations]]
+type = "fait_partie_de"
+de = "secretariat_general_pour_l_investissement"
+vers = "premier_ministre"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/5874d8ce-be64-4b4d-9d2d-1eb7009d2aaf"
+
+[[relations]]
+type = "fait_partie_de"
+de = "secretariat_general_a_la_planification_ecologique"
+vers = "premier_ministre"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/6af2c8c4-bdf7-405c-bd9e-ed48dad83b96"
+
+[[relations]]
+type = "fait_partie_de"
+de = "service_traitement_du_renseignement_et_action_contre_les_circuits_financiers_clandestins"
+vers = "ministere_comptes_publics"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/e2a18b6a-e677-409d-b8b6-f75178c24a76"
+
+[[relations]]
+type = "fait_partie_de"
+de = "service_d_information_du_gouvernement"
+vers = "premier_ministre"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/28697faa-754a-4e03-9934-35dfd92828f0"
+
+[[relations]]
+type = "fait_partie_de"
+de = "service_de_controle_budgetaire_et_comptable_ministeriel"
+vers = "ministere_comptes_publics"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/b7b34d8e-2c60-4908-bffc-1864c761f11c"
+
+[[relations]]
+type = "fait_partie_de"
+de = "service_de_controle_budgetaire_et_comptable_ministeriel_premier_ministre"
+vers = "premier_ministre"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/47fa62ba-5316-4b5d-8b72-46efd65456ab"
+
+[[relations]]
+type = "fait_partie_de"
+de = "sous_direction_des_cabinets"
+vers = "ministere_armees"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/99eae277-c01d-44c4-ae98-54154bed7b71"
+
+[[relations]]
+type = "fait_partie_de"
+de = "tribunal_des_conflits"
+vers = "etat"
+source = "https://lannuaire.service-public.gouv.fr/institutions-juridictions/4fa84ef9-e65b-4b8a-87f0-58567eaaed22"
+
+[[relations]]
+type = "fait_partie_de"
+de = "etat_major_de_l_armee_de_l_air_et_de_l_espace"
+vers = "ministere_armees"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/6c2248ec-78e4-4009-abd7-b11e1e053f29"
+
+[[relations]]
+type = "fait_partie_de"
+de = "etat_major_de_l_armee_de_terre"
+vers = "ministere_armees"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/d352dc27-92e0-49ca-8503-13e7b868071c"
+
+[[relations]]
+type = "fait_partie_de"
+de = "etat_major_de_la_marine"
+vers = "ministere_armees"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/e4857d24-0bbc-460b-b50e-a9811c6de0f8"
+
+[[relations]]
+type = "fait_partie_de"
+de = "etat_major_des_armees"
+vers = "ministere_armees"
+source = "https://lannuaire.service-public.gouv.fr/gouvernement/6ffda729-a382-47ce-8c7b-b39d67797adb"

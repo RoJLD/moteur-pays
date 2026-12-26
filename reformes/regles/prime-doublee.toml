@@ -1,0 +1,7 @@
+nom = "Doubler la bonification de la prime d'activité"
+raison = "Voir jusqu'où un travailleur au Smic garde ce gain, et à partir de quel salaire il disparaît"
+
+[[parametres.prime_bonification.versions]]
+debut = 2026-09-01
+valeur = 481.26
+source = "Essai, aucun texte"

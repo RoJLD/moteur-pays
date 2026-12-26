@@ -1,0 +1,42 @@
+{
+  "revenus_quintile": {
+    "titre": "Revenus et prélèvements des ménages par cinquième de niveau de vie",
+    "source": "OCDE, jeu DF_INC_INC",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_EGDNA_INC_INC@DF_INC_INC,1.0/A.FRA..D1+B2A3G+D4+D5+D61+D62+D7+B6G+D63...XDC+XDC_CU.......?startPeriod=2021&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 384,
+    "sha256": "af8b396256a9fb623cf3384a15c28d111b17c3211a9b00dc3b5794d7ee9cc24d"
+  },
+  "revenus_type": {
+    "titre": "Revenus et prélèvements des ménages par type de ménage",
+    "source": "OCDE, jeu DF_INC_HHT",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_EGDNA_INC_HHT@DF_INC_HHT,1.0/A.FRA..D1+B2A3G+D4+D5+D61+D62+D7+B6G+D63...XDC+XDC_CU.......?startPeriod=2021&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 576,
+    "sha256": "447e5dbe6f5c70cd504034b9dc26a662dd7016e20731e5b239357ca6fd2591ab"
+  },
+  "consommation_quintile": {
+    "titre": "Consommation des ménages par cinquième de niveau de vie",
+    "source": "OCDE, jeu DF_CONS_INC",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_EGDNA_CONS_INC@DF_CONS_INC,1.0/A.FRA.P31DC...XDC..........?startPeriod=2021&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 72,
+    "sha256": "1a0a21f69c52b0c8219d12021bff570ef52c2b8ba620f43bbc4f1b4de14c79fc"
+  },
+  "effectifs": {
+    "titre": "Nombre de ménages, par cinquième et par type",
+    "source": "OCDE, jeu DF_SOCIODEMOGRAPHIC_HHTYPE",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_EGDNA_SOCDEM@DF_SOCIODEMOGRAPHIC_HHTYPE,1.0/A.FRA.....HH........?startPeriod=2021&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 108,
+    "sha256": "598747fe9ef308805ccfc18ec8201d5f4cd420a6d88709b14e0ffafd5630a600"
+  }
+}

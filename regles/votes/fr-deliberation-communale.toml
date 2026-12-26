@@ -1,0 +1,5 @@
+nom = "Délibération d'un conseil municipal"
+source = "France, code général des collectivités territoriales, article L. 2121-20"
+methode = "majorite"
+voix_preponderante = true
+conditions = [{ part = "1/2" }]

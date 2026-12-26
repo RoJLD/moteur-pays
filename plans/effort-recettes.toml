@@ -1,0 +1,28 @@
+nom = "Effort par les recettes"
+ordre = 2
+hypothese = "Le même effort par l'impôt fait mieux que par la dépense pour les écoles de la demande, et moins bien pour l'offre et l'orthodoxie."
+ecrite_le = 2026-12-26
+
+[[mesures]]
+levier = "tva"
+montant = 1.0
+debut = 2028
+annees = 6
+
+[[mesures]]
+levier = "impot_menages"
+montant = 1.0
+debut = 2028
+annees = 6
+
+[[mesures]]
+levier = "impot_societes"
+montant = 0.5
+debut = 2028
+annees = 6
+
+[[mesures]]
+levier = "patrimoine"
+montant = 0.5
+debut = 2028
+annees = 6

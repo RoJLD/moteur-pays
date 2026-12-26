@@ -1,0 +1,32 @@
+# Figures read on the publishers' own pages, to compare with the extracts and with the model. Bn EUR unless stated.
+
+[[chiffres]]
+objet = "Déficit public 2025"
+mesure = "deficit"
+periode = "2025"
+valeur = 69.736
+source = "Istat, 21 octobre 2026 : https://www.istat.it/comunicato-stampa/notifica-dellindebitamento-netto-e-del-debito-delle-amministrazioni-pubbliche-secondo-il-trattato-di-maastricht-anni-2022-2025-2/"
+
+[[chiffres]]
+objet = "Dette publique fin 2025"
+mesure = "dette"
+periode = "2025"
+valeur = 3097.093
+source = "Istat, 21 octobre 2026 : https://www.istat.it/comunicato-stampa/notifica-dellindebitamento-netto-e-del-debito-delle-amministrazioni-pubbliche-secondo-il-trattato-di-maastricht-anni-2022-2025-2/"
+
+[dette_attendue]
+annee = 2031
+ratio = 135.6  # % of GDP
+note = "Le modèle ne compte pas les crédits d'impôt immobiliers de 2020 à 2024, qui font encore monter la dette italienne en 2026 et 2027 sans creuser le déficit"
+source = "FMI, octobre 2026 : https://www.imf.org/external/datamapper/GGXWDG_NGDP"
+source_note = "Ministère italien de l'Économie, Documento programmatico di finanza pubblica 2026 : https://www.dirittobancario.it/wp-content/uploads/2026/10/Documento-programmatico-di-finanza-pubblica-2026-MEF-06-ottobre-2026-1.pdf"
+
+[choc]  # adverse r-g scenario: debt higher by so many points of GDP
+mesure = "dette"
+points = 0.5
+croissance = -0.5
+debut = 2026
+annee = 2036
+valeur = 13.5
+note = "Scénario défavorable de la Commission européenne, dont le fil de l'eau n'est pas le même"
+source = "Commission européenne, Debt Sustainability Monitor 2025, Institutional Paper 332, février 2026"

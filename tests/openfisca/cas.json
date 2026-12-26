@@ -1,0 +1,428 @@
+{
+ "seul sans revenu": {
+  "individus": [
+   {
+    "salaire_brut": 0,
+    "salaire_imposable": 0.0
+   }
+  ],
+  "couple": false
+ },
+ "seul sans revenu, logé": {
+  "individus": [
+   {
+    "salaire_brut": 0,
+    "salaire_imposable": 0.0
+   }
+  ],
+  "couple": false,
+  "aide_ou_sans_loyer": true
+ },
+ "seul, 500 bruts": {
+  "individus": [
+   {
+    "salaire_brut": 500,
+    "salaire_imposable": 410.04
+   }
+  ],
+  "couple": false
+ },
+ "seul, 1000 bruts": {
+  "individus": [
+   {
+    "salaire_brut": 1000,
+    "salaire_imposable": 820.09
+   }
+  ],
+  "couple": false
+ },
+ "seul, 1500 bruts": {
+  "individus": [
+   {
+    "salaire_brut": 1500,
+    "salaire_imposable": 1230.13
+   }
+  ],
+  "couple": false
+ },
+ "seul, 1867.02 bruts": {
+  "individus": [
+   {
+    "salaire_brut": 1867.02,
+    "salaire_imposable": 1531.12
+   }
+  ],
+  "couple": false
+ },
+ "seul, 2300 bruts": {
+  "individus": [
+   {
+    "salaire_brut": 2300,
+    "salaire_imposable": 1886.21
+   }
+  ],
+  "couple": false
+ },
+ "seul, 3000 bruts": {
+  "individus": [
+   {
+    "salaire_brut": 3000,
+    "salaire_imposable": 2460.27
+   }
+  ],
+  "couple": false
+ },
+ "seul, 4500 bruts": {
+  "individus": [
+   {
+    "salaire_brut": 4500,
+    "salaire_imposable": 3690.0
+   }
+  ],
+  "couple": false
+ },
+ "seul, 8000 bruts": {
+  "individus": [
+   {
+    "salaire_brut": 8000,
+    "salaire_imposable": 6597.06
+   }
+  ],
+  "couple": false
+ },
+ "seul, 20000 bruts": {
+  "individus": [
+   {
+    "salaire_brut": 20000,
+    "salaire_imposable": 16559.4
+   }
+  ],
+  "couple": false
+ },
+ "seul au Smic, logé": {
+  "individus": [
+   {
+    "salaire_brut": 1867.02,
+    "salaire_imposable": 1531.12
+   }
+  ],
+  "couple": false,
+  "aide_ou_sans_loyer": true
+ },
+ "parent seul sans revenu, deux enfants": {
+  "individus": [
+   {
+    "salaire_brut": 0,
+    "salaire_imposable": 0.0
+   },
+   {
+    "enfant": true,
+    "age": 5
+   },
+   {
+    "enfant": true,
+    "age": 8
+   }
+  ],
+  "couple": false
+ },
+ "parent seul au Smic, un enfant": {
+  "individus": [
+   {
+    "salaire_brut": 1867.02,
+    "salaire_imposable": 1531.12
+   },
+   {
+    "enfant": true,
+    "age": 8
+   }
+  ],
+  "couple": false
+ },
+ "parent seul, 3000, deux enfants": {
+  "individus": [
+   {
+    "salaire_brut": 3000,
+    "salaire_imposable": 2460.27
+   },
+   {
+    "enfant": true,
+    "age": 8
+   },
+   {
+    "enfant": true,
+    "age": 12
+   }
+  ],
+  "couple": false
+ },
+ "parent seul, 6000, trois enfants": {
+  "individus": [
+   {
+    "salaire_brut": 6000,
+    "salaire_imposable": 4935.88
+   },
+   {
+    "enfant": true,
+    "age": 8
+   },
+   {
+    "enfant": true,
+    "age": 12
+   },
+   {
+    "enfant": true,
+    "age": 16,
+    "majoration_ancienne": true
+   }
+  ],
+  "couple": false
+ },
+ "parent seul au Smic, bébé": {
+  "individus": [
+   {
+    "salaire_brut": 1867.02,
+    "salaire_imposable": 1531.12
+   },
+   {
+    "enfant": true,
+    "age": 1
+   }
+  ],
+  "couple": false
+ },
+ "couple, 4000 et 2000, bébé et enfant": {
+  "individus": [
+   {
+    "salaire_brut": 4000,
+    "salaire_imposable": 3280.36
+   },
+   {
+    "salaire_brut": 2000,
+    "salaire_imposable": 1640.18
+   },
+   {
+    "enfant": true,
+    "age": 1
+   },
+   {
+    "enfant": true,
+    "age": 5
+   }
+  ],
+  "couple": true
+ },
+ "couple sans revenu, deux enfants": {
+  "individus": [
+   {
+    "salaire_brut": 0,
+    "salaire_imposable": 0.0
+   },
+   {
+    "salaire_brut": 0,
+    "salaire_imposable": 0.0
+   },
+   {
+    "enfant": true,
+    "age": 5
+   },
+   {
+    "enfant": true,
+    "age": 8
+   }
+  ],
+  "couple": true
+ },
+ "couple, un Smic, trois enfants": {
+  "individus": [
+   {
+    "salaire_brut": 1867.02,
+    "salaire_imposable": 1531.12
+   },
+   {
+    "salaire_brut": 0,
+    "salaire_imposable": 0.0
+   },
+   {
+    "enfant": true,
+    "age": 4
+   },
+   {
+    "enfant": true,
+    "age": 8
+   },
+   {
+    "enfant": true,
+    "age": 12
+   }
+  ],
+  "couple": true
+ },
+ "couple, deux Smic, deux enfants": {
+  "individus": [
+   {
+    "salaire_brut": 1867.02,
+    "salaire_imposable": 1531.12
+   },
+   {
+    "salaire_brut": 1867.02,
+    "salaire_imposable": 1531.12
+   },
+   {
+    "enfant": true,
+    "age": 7
+   },
+   {
+    "enfant": true,
+    "age": 12
+   }
+  ],
+  "couple": true
+ },
+ "couple, deux Smic": {
+  "individus": [
+   {
+    "salaire_brut": 1867.02,
+    "salaire_imposable": 1531.12
+   },
+   {
+    "salaire_brut": 1867.02,
+    "salaire_imposable": 1531.12
+   }
+  ],
+  "couple": true
+ },
+ "couple, 3000 et 2500, deux enfants": {
+  "individus": [
+   {
+    "salaire_brut": 3000,
+    "salaire_imposable": 2460.27
+   },
+   {
+    "salaire_brut": 2500,
+    "salaire_imposable": 2050.22
+   },
+   {
+    "enfant": true,
+    "age": 7
+   },
+   {
+    "enfant": true,
+    "age": 12
+   }
+  ],
+  "couple": true
+ },
+ "couple, 5000 et 4000, trois enfants": {
+  "individus": [
+   {
+    "salaire_brut": 5000,
+    "salaire_imposable": 4105.29
+   },
+   {
+    "salaire_brut": 4000,
+    "salaire_imposable": 3280.36
+   },
+   {
+    "enfant": true,
+    "age": 7
+   },
+   {
+    "enfant": true,
+    "age": 12
+   },
+   {
+    "enfant": true,
+    "age": 19,
+    "majoration_ancienne": true
+   }
+  ],
+  "couple": true
+ },
+ "couple, 9000 et 6000, trois enfants": {
+  "individus": [
+   {
+    "salaire_brut": 9000,
+    "salaire_imposable": 7427.65
+   },
+   {
+    "salaire_brut": 6000,
+    "salaire_imposable": 4935.88
+   },
+   {
+    "enfant": true,
+    "age": 7
+   },
+   {
+    "enfant": true,
+    "age": 12
+   },
+   {
+    "enfant": true,
+    "age": 15,
+    "majoration_ancienne": true
+   }
+  ],
+  "couple": true
+ },
+ "retraité, 600": {
+  "individus": [
+   {
+    "pension": 600,
+    "age": 70,
+    "salaire_imposable": 0.0
+   }
+  ],
+  "couple": false
+ },
+ "retraité, 1500": {
+  "individus": [
+   {
+    "pension": 1500,
+    "age": 70,
+    "salaire_imposable": 0.0
+   }
+  ],
+  "couple": false
+ },
+ "retraité, 3500": {
+  "individus": [
+   {
+    "pension": 3500,
+    "age": 70,
+    "salaire_imposable": 0.0
+   }
+  ],
+  "couple": false
+ },
+ "couple de retraités, 1000 et 300": {
+  "individus": [
+   {
+    "pension": 1000,
+    "age": 70,
+    "salaire_imposable": 0.0
+   },
+   {
+    "pension": 300,
+    "age": 70,
+    "salaire_imposable": 0.0
+   }
+  ],
+  "couple": true
+ },
+ "couple de retraités, 2200 et 1500": {
+  "individus": [
+   {
+    "pension": 2200,
+    "age": 70,
+    "salaire_imposable": 0.0
+   },
+   {
+    "pension": 1500,
+    "age": 70,
+    "salaire_imposable": 0.0
+   }
+  ],
+  "couple": true
+ }
+}

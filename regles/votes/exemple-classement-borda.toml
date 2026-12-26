@@ -1,0 +1,5 @@
+nom = "Choix entre plusieurs options, par points"
+source = "Exemple, à adapter aux statuts du groupe"
+methode = "classement"
+calcul = "borda"
+departage = ["premiers_choix", "tirage"]

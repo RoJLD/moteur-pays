@@ -1,0 +1,65 @@
+// A reform read by the circuit and by the forty groups of households. tests/test_simulateur.py keeps it identical to
+// modules/reformes and modules/menages. `mesures`: [{levier, montant, debut, annees, fin, part}], amounts as in plans/.
+function marchesDe(D, mesures) {
+  const premiere = D.trajectoire.annees[0], sortie = [];
+  for (const m of mesures) {
+    const [mesure, part] = D.correspondances[m.levier];
+    const poser = (annee, x) => sortie.push({ mesure, part: m.part || part, an: Math.max(0, annee - premiere), montant: -x });
+    for (let i = 0; i < m.annees; i++) poser(m.debut + i, m.montant / m.annees);
+    if (m.fin != null) poser(m.fin + 1, -m.montant);
+  }
+  return sortie;
+}
+
+function reformer(D, mesures) {
+  const annees = D.trajectoire.annees, T = annees.length, marches = marchesDe(D, mesures);
+  const activite = annees.map((annee, t) => {
+    const e = { annee, pib: 0, emploi: 0, prix_consommation: 0, solde_public: 0, pib_valeur: 0 };
+    for (const m of marches)
+      if (t >= m.an) for (const x in D.noyaux.activite[m.mesure]) e[x] += m.montant * D.noyaux.activite[m.mesure][x][t - m.an];
+    return e;
+  });
+  const prix = activite.map((e) => (e.pib_valeur - e.pib) / 100);
+  const solde_an = activite.map((e) => (e.solde_public - D.depart.recettes * e.pib) / 100);
+  const avec = projeter(D.depart, D.trajectoire, {
+    solde_an, activite_an: activite.map((e) => e.pib / 100), prix_an: prix.map((p, i) => (1 + p) / (1 + (i ? prix[i - 1] : 0)) - 1),
+  });
+  const sans = projeter(D.depart, D.trajectoire);
+  activite.forEach((e, i) => { e.dette = 100 * (avec[i].ratio - sans[i].ratio); e.ratio = 100 * avec[i].ratio; });
+
+  const depart = D.groupes.map(() => 0), apres = [...depart], services = [...depart];
+  let cout = 0;
+  for (const m of marches) {
+    if (m.an >= T) continue;
+    const jour = D.noyaux.depart[m.mesure], aujourdhui = jour.actuelle, choisie = jour[m.part] || aujourdhui, plus_tard = D.noyaux.apres[m.mesure][T - 1 - m.an];
+    cout += m.montant;
+    D.groupes.forEach((_, i) => {
+      depart[i] += m.montant * choisie[i];
+      apres[i] += m.montant * (plus_tard[i] + choisie[i] - aujourdhui[i]);
+      if (m.mesure === "fonctionnement") services[i] += m.montant * D.noyaux.services[i];
+    });
+  }
+  return { activite, cout, depart, apres, services };
+}
+
+// {fifth or kind: [euros a year per consumption unit, % of income]}. `champ`: 0 for the fifth, 1 for the kind.
+function resumerGroupes(D, argent, champ) {
+  const s = {};
+  D.groupes.forEach((g, i) => {
+    const x = (s[g[champ]] ||= [0, 0, 0]);
+    x[0] += argent[i]; x[1] += g[3]; x[2] += g[4];
+  });
+  return Object.fromEntries(Object.entries(s).map(([k, [a, u, r]]) => [k, [(1e6 * a) / u, (100 * a) / r]]));
+}
+// Share of households, in %, whose group gains, then loses, more than 0.1 % of its income.
+function gagnantsPerdants(D, argent) {
+  const total = D.groupes.reduce((t, g) => t + g[2], 0), part = (test) => (100 * D.groupes.reduce((t, g, i) => t + (test((100 * argent[i]) / g[4]) ? g[2] : 0), 0)) / total;
+  return [part((x) => x > 0.1), part((x) => x < -0.1)];
+}
+// The same reform read by one school of hypotheses/ecoles: [GDP in %, debt in points], each year.
+function lireParEcole(D, mesures, ecole) {
+  const a = D.trajectoire.annees, zero = a.map(() => 0);
+  const monde = { activite_an: zero, croissance_an: zero, prix_an: zero, taux_an: zero, emprunts_an: zero, part_indexee: 0, repercussion_prix: 1 };
+  const [avec, sans] = [mesures, []].map((m) => projeter(D.depart, D.trajectoire, reglagesDuPlan(m, ecole, monde, D.vieux, a, D.depart.recettes)));
+  return avec.map((x, i) => [100 * (x.pib / sans[i].pib - 1), 100 * (x.ratio - sans[i].ratio)]);
+}

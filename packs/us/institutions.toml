@@ -1,0 +1,638 @@
+# The United States' institutions: a minimal description, to check that the model is not only French.
+# Texts are cited, not all read again; missing dates are listed by `lacunes()`. The accounts merge the states with local
+# governments, hence `states_and_local`.
+
+[echelons.federal]
+nom = "Fédéral"
+rang = 0
+
+[echelons.state]
+nom = "État fédéré"
+rang = 1
+
+[echelons.local]
+nom = "Local"
+rang = 2
+
+[natures.etat]
+nom = "État fédéral"
+
+[natures.organe]
+nom = "Organe"
+
+[natures.juridiction]
+nom = "Juridiction"
+
+[natures.departement]
+nom = "Département"
+
+[natures.agence]
+nom = "Agence indépendante"
+
+[natures.ensemble]
+nom = "Ensemble de collectivités"
+
+[natures.etat_federe]
+nom = "État fédéré"
+
+[natures.collectivite]
+nom = "Collectivité locale"
+
+[competences.norme]
+nom = "Loi et contrôle"
+
+[competences.loi]
+nom = "Vote de la loi fédérale"
+parent = "norme"
+fonction = "GF0101"
+
+[competences.budget]
+nom = "Budget fédéral"
+parent = "norme"
+fonction = "GF0101"
+
+[competences.constitutionnalite]
+nom = "Interprétation de la Constitution"
+parent = "norme"
+
+[competences.defense]
+nom = "Défense"
+fonction = "GF02"
+
+[competences.diplomatie]
+nom = "Diplomatie"
+fonction = "GF0101"
+
+[competences.impots]
+nom = "Impôts fédéraux et dette"
+fonction = "GF0101"
+
+[competences.justice]
+nom = "Justice"
+fonction = "GF0303"
+
+[competences.enseignement]
+nom = "Enseignement"
+fonction = "GF09"
+
+[competences.aide_ecoles]
+nom = "Aides fédérales aux écoles et étudiants"
+parent = "enseignement"
+fonction = "GF09"
+
+[competences.ecoles]
+nom = "Écoles publiques"
+parent = "enseignement"
+fonction = "GF09"
+
+[competences.sante]
+nom = "Santé"
+fonction = "GF07"
+
+[competences.medicare]
+nom = "Medicare, assurance maladie des plus de 65 ans"
+parent = "sante"
+fonction = "GF07"
+
+[competences.medicaid]
+nom = "Medicaid, assurance maladie des ménages modestes"
+parent = "sante"
+fonction = "GF07"
+
+[competences.retraites]
+nom = "Retraites et invalidité (Social Security)"
+fonction = "GF1002"
+
+[competences.anciens_combattants]
+nom = "Anciens combattants"
+fonction = "GF10"
+
+[competences.logement]
+nom = "Logement"
+fonction = "GF06"
+
+[competences.transports]
+nom = "Transports"
+fonction = "GF0405"
+
+[competences.energie]
+nom = "Énergie"
+fonction = "GF0403"
+
+[competences.agriculture]
+nom = "Agriculture"
+fonction = "GF0402"
+
+[competences.emploi]
+nom = "Travail et emploi"
+fonction = "GF0401"
+
+[competences.commerce]
+nom = "Commerce"
+fonction = "GF0401"
+
+[competences.terres]
+nom = "Terres et parcs fédéraux"
+fonction = "GF0504"
+
+[competences.securite_interieure]
+nom = "Sécurité intérieure et frontières"
+fonction = "GF03"
+
+[acteurs.federal]
+nom = "État fédéral"
+nature = "etat"
+echelon = "federal"
+secteur = "S1311"
+source = "U.S. Constitution"
+
+[acteurs.congress]
+nom = "Congrès"
+nature = "organe"
+echelon = "federal"
+debut = 1789-03-04
+source = "U.S. Constitution, art. I"
+
+[acteurs.house]
+nom = "Chambre des représentants"
+nature = "organe"
+echelon = "federal"
+debut = 1789-03-04
+source = "U.S. Constitution, art. I"
+
+[acteurs.senate]
+nom = "Sénat"
+nature = "organe"
+echelon = "federal"
+debut = 1789-03-04
+source = "U.S. Constitution, art. I"
+
+[acteurs.president]
+nom = "Président"
+nature = "organe"
+echelon = "federal"
+debut = 1789-04-30
+source = "U.S. Constitution, art. II"
+
+[acteurs.supreme_court]
+nom = "Cour suprême"
+nature = "juridiction"
+echelon = "federal"
+source = "U.S. Constitution, art. III"
+
+[acteurs.department_state]
+nom = "Département d'État"
+nature = "departement"
+echelon = "federal"
+source = "5 U.S.C. § 101"
+
+[acteurs.department_treasury]
+nom = "Département du Trésor"
+nature = "departement"
+echelon = "federal"
+source = "5 U.S.C. § 101"
+
+[acteurs.department_defense]
+nom = "Département de la Défense"
+nature = "departement"
+echelon = "federal"
+source = "5 U.S.C. § 101"
+
+[acteurs.department_justice]
+nom = "Département de la Justice"
+nature = "departement"
+echelon = "federal"
+source = "5 U.S.C. § 101"
+
+[acteurs.department_interior]
+nom = "Département de l'Intérieur"
+nature = "departement"
+echelon = "federal"
+source = "5 U.S.C. § 101"
+
+[acteurs.department_agriculture]
+nom = "Département de l'Agriculture"
+nature = "departement"
+echelon = "federal"
+source = "5 U.S.C. § 101"
+
+[acteurs.department_commerce]
+nom = "Département du Commerce"
+nature = "departement"
+echelon = "federal"
+source = "5 U.S.C. § 101"
+
+[acteurs.department_labor]
+nom = "Département du Travail"
+nature = "departement"
+echelon = "federal"
+source = "5 U.S.C. § 101"
+
+[acteurs.department_health]
+nom = "Département de la Santé et des Services sociaux"
+nature = "departement"
+echelon = "federal"
+source = "5 U.S.C. § 101"
+
+[acteurs.department_housing]
+nom = "Département du Logement et du Développement urbain"
+nature = "departement"
+echelon = "federal"
+source = "5 U.S.C. § 101"
+
+[acteurs.department_transportation]
+nom = "Département des Transports"
+nature = "departement"
+echelon = "federal"
+source = "5 U.S.C. § 101"
+
+[acteurs.department_energy]
+nom = "Département de l'Énergie"
+nature = "departement"
+echelon = "federal"
+source = "5 U.S.C. § 101"
+
+[acteurs.department_education]
+nom = "Département de l'Éducation"
+nature = "departement"
+echelon = "federal"
+source = "5 U.S.C. § 101"
+
+[acteurs.department_veterans]
+nom = "Département des Anciens combattants"
+nature = "departement"
+echelon = "federal"
+source = "5 U.S.C. § 101"
+
+[acteurs.department_homeland]
+nom = "Département de la Sécurité intérieure"
+nature = "departement"
+echelon = "federal"
+source = "5 U.S.C. § 101"
+
+[acteurs.ssa]
+nom = "Administration de la sécurité sociale"
+nature = "agence"
+echelon = "federal"
+debut = 1995-03-31
+source = "42 U.S.C. § 901 ; agence indépendante depuis le 31 mars 1995"
+
+[acteurs.states_and_local]
+nom = "États et collectivités locales"
+nature = "ensemble"
+echelon = "state"
+secteur = "S1312"
+source = "U.S. Constitution, 10th Amendment"
+
+[acteurs.states]
+nom = "États"
+nature = "etat_federe"
+echelon = "state"
+nombre = 50
+source = "U.S. Constitution, 10th Amendment"
+
+[acteurs.counties]
+nom = "Comtés"
+nature = "collectivite"
+echelon = "local"
+nombre = 3031
+source = "U.S. Census Bureau, 2022 Census of Governments"
+
+[acteurs.municipalities]
+nom = "Municipalités et townships"
+nature = "collectivite"
+echelon = "local"
+nombre = 35705
+source = "U.S. Census Bureau, 2022 Census of Governments"
+
+[acteurs.school_districts]
+nom = "Districts scolaires indépendants"
+nature = "collectivite"
+echelon = "local"
+nombre = 12546
+source = "U.S. Census Bureau, 2022 Census of Governments"
+
+[acteurs.special_districts]
+nom = "Autres districts spécialisés"
+nature = "collectivite"
+echelon = "local"
+nombre = 39555
+source = "U.S. Census Bureau, 2022 Census of Governments"
+
+[[attributions]]
+acteur = "congress"
+competence = "loi"
+role = "decide"
+source = "U.S. Constitution, art. I, sec. 1"
+
+[[attributions]]
+acteur = "congress"
+competence = "budget"
+role = "decide"
+source = "U.S. Constitution, art. I, sec. 9"
+
+[[attributions]]
+acteur = "president"
+competence = "loi"
+role = "execute"
+source = "U.S. Constitution, art. II, sec. 3"
+
+[[attributions]]
+acteur = "supreme_court"
+competence = "constitutionnalite"
+role = "decide"
+source = "U.S. Constitution, art. III"
+
+[[attributions]]
+acteur = "department_state"
+competence = "diplomatie"
+role = "execute"
+source = "Intitulé du département, 5 U.S.C. § 101"
+
+[[attributions]]
+acteur = "department_treasury"
+competence = "impots"
+role = "execute"
+source = "Intitulé du département, 5 U.S.C. § 101"
+
+[[attributions]]
+acteur = "department_defense"
+competence = "defense"
+role = "execute"
+source = "Intitulé du département, 5 U.S.C. § 101"
+
+[[attributions]]
+acteur = "department_justice"
+competence = "justice"
+role = "execute"
+source = "Intitulé du département, 5 U.S.C. § 101"
+
+[[attributions]]
+acteur = "department_interior"
+competence = "terres"
+role = "execute"
+source = "Intitulé du département, 5 U.S.C. § 101"
+
+[[attributions]]
+acteur = "department_agriculture"
+competence = "agriculture"
+role = "execute"
+source = "Intitulé du département, 5 U.S.C. § 101"
+
+[[attributions]]
+acteur = "department_commerce"
+competence = "commerce"
+role = "execute"
+source = "Intitulé du département, 5 U.S.C. § 101"
+
+[[attributions]]
+acteur = "department_labor"
+competence = "emploi"
+role = "execute"
+source = "Intitulé du département, 5 U.S.C. § 101"
+
+[[attributions]]
+acteur = "department_housing"
+competence = "logement"
+role = "execute"
+source = "Intitulé du département, 5 U.S.C. § 101"
+
+[[attributions]]
+acteur = "department_transportation"
+competence = "transports"
+role = "execute"
+source = "Intitulé du département, 5 U.S.C. § 101"
+
+[[attributions]]
+acteur = "department_energy"
+competence = "energie"
+role = "execute"
+source = "Intitulé du département, 5 U.S.C. § 101"
+
+[[attributions]]
+acteur = "department_education"
+competence = "aide_ecoles"
+role = "execute"
+source = "Intitulé du département, 5 U.S.C. § 101"
+
+[[attributions]]
+acteur = "department_veterans"
+competence = "anciens_combattants"
+role = "execute"
+source = "Intitulé du département, 5 U.S.C. § 101"
+
+[[attributions]]
+acteur = "department_homeland"
+competence = "securite_interieure"
+role = "execute"
+source = "Intitulé du département, 5 U.S.C. § 101"
+
+[[attributions]]
+acteur = "department_health"
+competence = "medicare"
+role = "execute"
+source = "42 U.S.C. § 1395 et suivants"
+
+[[attributions]]
+acteur = "department_health"
+competence = "medicaid"
+role = "finance"
+source = "42 U.S.C. § 1396 et suivants"
+
+[[attributions]]
+acteur = "states"
+competence = "medicaid"
+role = "execute"
+source = "42 U.S.C. § 1396 et suivants"
+
+[[attributions]]
+acteur = "states"
+competence = "medicaid"
+role = "finance"
+source = "42 U.S.C. § 1396 et suivants"
+
+[[attributions]]
+acteur = "ssa"
+competence = "retraites"
+role = "execute"
+source = "42 U.S.C. § 901"
+
+[[attributions]]
+acteur = "states"
+competence = "ecoles"
+role = "decide"
+source = "U.S. Constitution, 10th Amendment"
+
+[[attributions]]
+acteur = "school_districts"
+competence = "ecoles"
+role = "execute"
+source = "U.S. Census Bureau, 2022 Census of Governments"
+
+[[relations]]
+type = "fait_partie_de"
+de = "congress"
+vers = "federal"
+source = "U.S. Constitution"
+
+[[relations]]
+type = "fait_partie_de"
+de = "president"
+vers = "federal"
+source = "U.S. Constitution"
+
+[[relations]]
+type = "fait_partie_de"
+de = "supreme_court"
+vers = "federal"
+source = "U.S. Constitution"
+
+[[relations]]
+type = "fait_partie_de"
+de = "house"
+vers = "congress"
+source = "U.S. Constitution, art. I, sec. 1"
+
+[[relations]]
+type = "fait_partie_de"
+de = "senate"
+vers = "congress"
+source = "U.S. Constitution, art. I, sec. 1"
+
+[[relations]]
+type = "fait_partie_de"
+de = "department_state"
+vers = "federal"
+source = "5 U.S.C. § 101"
+
+[[relations]]
+type = "fait_partie_de"
+de = "department_treasury"
+vers = "federal"
+source = "5 U.S.C. § 101"
+
+[[relations]]
+type = "fait_partie_de"
+de = "department_defense"
+vers = "federal"
+source = "5 U.S.C. § 101"
+
+[[relations]]
+type = "fait_partie_de"
+de = "department_justice"
+vers = "federal"
+source = "5 U.S.C. § 101"
+
+[[relations]]
+type = "fait_partie_de"
+de = "department_interior"
+vers = "federal"
+source = "5 U.S.C. § 101"
+
+[[relations]]
+type = "fait_partie_de"
+de = "department_agriculture"
+vers = "federal"
+source = "5 U.S.C. § 101"
+
+[[relations]]
+type = "fait_partie_de"
+de = "department_commerce"
+vers = "federal"
+source = "5 U.S.C. § 101"
+
+[[relations]]
+type = "fait_partie_de"
+de = "department_labor"
+vers = "federal"
+source = "5 U.S.C. § 101"
+
+[[relations]]
+type = "fait_partie_de"
+de = "department_health"
+vers = "federal"
+source = "5 U.S.C. § 101"
+
+[[relations]]
+type = "fait_partie_de"
+de = "department_housing"
+vers = "federal"
+source = "5 U.S.C. § 101"
+
+[[relations]]
+type = "fait_partie_de"
+de = "department_transportation"
+vers = "federal"
+source = "5 U.S.C. § 101"
+
+[[relations]]
+type = "fait_partie_de"
+de = "department_energy"
+vers = "federal"
+source = "5 U.S.C. § 101"
+
+[[relations]]
+type = "fait_partie_de"
+de = "department_education"
+vers = "federal"
+source = "5 U.S.C. § 101"
+
+[[relations]]
+type = "fait_partie_de"
+de = "department_veterans"
+vers = "federal"
+source = "5 U.S.C. § 101"
+
+[[relations]]
+type = "fait_partie_de"
+de = "department_homeland"
+vers = "federal"
+source = "5 U.S.C. § 101"
+
+[[relations]]
+type = "fait_partie_de"
+de = "ssa"
+vers = "federal"
+source = "42 U.S.C. § 901"
+
+[[relations]]
+type = "fait_partie_de"
+de = "states"
+vers = "states_and_local"
+source = "Comptes nationaux américains, qui réunissent ces niveaux"
+
+[[relations]]
+type = "fait_partie_de"
+de = "counties"
+vers = "states_and_local"
+source = "Comptes nationaux américains, qui réunissent ces niveaux"
+
+[[relations]]
+type = "fait_partie_de"
+de = "municipalities"
+vers = "states_and_local"
+source = "Comptes nationaux américains, qui réunissent ces niveaux"
+
+[[relations]]
+type = "fait_partie_de"
+de = "school_districts"
+vers = "states_and_local"
+source = "Comptes nationaux américains, qui réunissent ces niveaux"
+
+[[relations]]
+type = "fait_partie_de"
+de = "special_districts"
+vers = "states_and_local"
+source = "Comptes nationaux américains, qui réunissent ces niveaux"
+
+[[relations]]
+type = "nomme"
+de = "president"
+vers = "supreme_court"
+source = "U.S. Constitution, art. II, sec. 2"
+
+[[relations]]
+type = "controle"
+de = "congress"
+vers = "president"
+source = "U.S. Constitution, art. I"

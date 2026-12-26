@@ -1,0 +1,5 @@
+nom = "Choix entre plusieurs options, par duels"
+source = "Exemple, à adapter aux statuts du groupe"
+methode = "classement"
+calcul = "condorcet"
+departage = ["premiers_choix", "tirage"]

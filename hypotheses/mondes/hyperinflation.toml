@@ -1,0 +1,20 @@
+nom = "Hyperinflation"
+ordre = 4
+description = "Les prix montent de 50 % puis 100 % et 50 % en plus de la hausse prévue, et l'activité tombe de 10 %. La dette fond parce que l'épargne placée en titres publics fond avec elle, ce que ce calcul ne montre pas. Les taux ne suivent pas les prix : c'est la condition pour que la dette fonde. Ampleurs choisies pour l'essai."
+repercussion_prix = 0
+
+[series.prix_an]  # in % or points, one value per year
+2028 = 50
+2029 = 100
+2030 = 50
+2031 = 10
+
+[series.activite_an]  # in % or points, one value per year
+2028 = -5
+2029 = -10
+2030 = -10
+2031 = -8
+2032 = -6
+2033 = -6
+2034 = -6
+2035 = -6

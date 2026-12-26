@@ -1,0 +1,122 @@
+{
+  "pib": {
+    "titre": "PIB en valeur, annuel",
+    "source": "OCDE, jeu DF_TABLE1",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE1,2.0/A.USA...B1GQ....XDC.V..T0102?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 17,
+    "sha256": "e703bc6524fcd99243168d13b3f6533c91408ab10ecaf5319b3e528a625dc91c"
+  },
+  "apu": {
+    "titre": "Solde, intérêts, recettes et dépenses des administrations publiques, annuel",
+    "source": "OCDE, jeu DF_TABLE12",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC10@DF_TABLE12,1.1/A.USA.S13+S1311+S1312+S1313+S1314...B9+D41+OTE+OTR...XDC....?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 255,
+    "sha256": "bf5d5ad1c6441011400b9deb5087f7e06998c56f8535c7b99474a742da564ad8"
+  },
+  "dette": {
+    "titre": "Dette publique consolidée en valeur nominale, par instrument, échéance et résidence du créancier, trimestriel",
+    "source": "OCDE, jeu DF_T7PSD_Q",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC20@DF_T7PSD_Q,1.1/Q..USA..S13+S1311...L.LE...XDC......INST+RES?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 3010,
+    "sha256": "7cf69c5c7717a423ab8aa53b22a958b21fbbb06af5b1f98d6d8ba4e928581d7e"
+  },
+  "flux_dette": {
+    "titre": "Endettement net des administrations publiques, consolidé, annuel",
+    "source": "OCDE, jeu DF_T610GOV_A",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC20@DF_T610GOV_A,1.1/A..USA..S13...L.F.F+F2+F3+F4+F6._Z+T.XDC......?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 85,
+    "sha256": "486ddbd74d74192d9237b2cab5360c5ff3ee57ea3abc10677b7f2b05e154878d"
+  },
+  "comptes": {
+    "titre": "Comptes non financiers par secteur, annuel",
+    "source": "OCDE, jeu DF_TABLE14",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC10@DF_TABLE14,1.1/A.USA.S1+S11+S12+S13+S1M+S2...B6G+P3+P5+D8+D9+NP+B9...XDC....?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 680,
+    "sha256": "a0d807a132e0caf65816ff4a4bd53042f953580e6bc190d06e0604029afc7ab1"
+  },
+  "financiers": {
+    "titre": "Soldes des comptes financiers par secteur, annuel",
+    "source": "OCDE, jeu DF_T620R_A",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC20@DF_T620R_A,1.1/A..USA..S11+S12+S13+S1M+S2...N.F.B9F..XDC......?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 85,
+    "sha256": "d313eb7be837c6ee0d696022122145285b90a4fb0141a74468d324b16764b2f6"
+  },
+  "stocks": {
+    "titre": "Actifs et passifs financiers par secteur et par instrument, fin d'année",
+    "source": "OCDE, jeu DF_T720R_A",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC20@DF_T720R_A,1.1/A..USA..S11+S12+S13+S1M+S2...A+L.LE.F+F1+F2+F3+F4+F5+F511+F52+F6+F7+F8._Z+T.XDC......?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 1590,
+    "sha256": "c5c0b8a0da8b543439db18fca12a148e0be3d0d0ae0ae4ef3b439435cda7c2a6"
+  },
+  "perspectives": {
+    "titre": "Perspectives économiques de l'OCDE n° 120, décembre 2026, annuel",
+    "source": "OCDE, jeu DF_EO",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.ECO.MAD,DSD_EO@DF_EO,1.6/USA.GDP+NLGQ+IRL+IRS+GGFLQ.A?startPeriod=2009&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-26",
+    "observations": 100,
+    "sha256": "7b92012858c3e9c72263f42a345f239b1e0cc4acd1ff8587c19fb9f9d3b7c6d5"
+  },
+  "fmi": {
+    "titre": "Perspectives de l'économie mondiale, octobre 2026 : Dette publique brute, % du PIB ; Solde public, % du PIB ; Croissance en volume, % ; Inflation, %",
+    "source": "FMI, DataMapper",
+    "producteur": "FMI",
+    "licence": "Réutilisation avec mention de la source : https://www.imf.org/en/about/copyright-and-terms",
+    "url": "https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP|GGXCNL_NGDP|NGDP_RPCH|PCPIPCH/USA",
+    "extrait_le": "2026-12-26",
+    "observations": 92,
+    "sha256": "8de3394cdce8abe73e76710d865b893ca327b40765c67bbb1749fe50a204a0fe"
+  },
+  "ecart_statistique": {
+    "titre": "Écart statistique entre production et revenu, annuel",
+    "source": "BEA, comptes nationaux (NIPA), via DBnomics",
+    "producteur": "BEA",
+    "licence": "Domaine public (administration fédérale américaine)",
+    "url": "https://api.db.nomics.world/v22/series/BEA/NIPA-T10705/A030RC-A",
+    "extrait_le": "2026-12-26",
+    "observations": 17,
+    "sha256": "52a44c5920c4d49d28b3b8f334ad5a4f4669113bf2237269758785a6a423405d"
+  },
+  "retraites": {
+    "titre": "Intérêts imputés sur les engagements de retraite publics, annuel",
+    "source": "BEA, comptes nationaux (NIPA), via DBnomics",
+    "producteur": "BEA",
+    "licence": "Domaine public (administration fédérale américaine)",
+    "url": "https://api.db.nomics.world/v22/series/BEA/NIPA-T72300/Y282RC-A https://api.db.nomics.world/v22/series/BEA/NIPA-T72400/Y315RC-A",
+    "extrait_le": "2026-12-26",
+    "observations": 34,
+    "sha256": "ea3c07c1b46b6dfa32134731761e830f6c8dfce1eceac10be0de8772206cbdf6"
+  },
+  "echeances": {
+    "titre": "Titres négociables du Trésor émis pour plus d'un an, additionnés par année d'échéance",
+    "source": "Trésor américain, Monthly Statement of the Public Debt",
+    "producteur": "Trésor américain",
+    "licence": "Domaine public (administration fédérale américaine)",
+    "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/debt/mspd/mspd_table_3_market?filter=record_date:eq:2025-12-31&page[size]=5000",
+    "extrait_le": "2026-12-26",
+    "observations": 30,
+    "sha256": "5805015a1f9ae37dc40cd6b258fc0bff3d6dc43cefb7279097ec3d4dc21b0117"
+  }
+}

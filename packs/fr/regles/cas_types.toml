@@ -1,0 +1,69 @@
+# Typical households, for reading what a rule changes. Amounts per month, before contributions; wages are given in Smic.
+# None of them is an average or a frequent case: they show how the rules work.
+
+[seul_sans_revenu]
+nom = "Personne seule sans revenu"
+adultes = [{}]
+
+[seul_smic]
+nom = "Personne seule au Smic"
+adultes = [{ smic = 1.0 }]
+
+[seul_mi_temps]
+nom = "Personne seule, mi-temps au Smic"
+adultes = [{ smic = 0.5 }]
+
+[seul_median]
+nom = "Personne seule, 1,6 Smic"
+adultes = [{ smic = 1.6 }]
+
+[seul_cadre]
+nom = "Personne seule, 4 Smic"
+adultes = [{ smic = 4.0 }]
+
+[parent_mi_temps]
+nom = "Parent seul, mi-temps au Smic, deux enfants"
+adultes = [{ smic = 0.5 }]
+enfants = [5, 8]
+
+[parent_smic]
+nom = "Parent seul au Smic, deux enfants"
+adultes = [{ smic = 1.0 }]
+enfants = [5, 8]
+
+[couple_sans_revenu]
+nom = "Couple sans revenu, deux enfants"
+adultes = [{}, {}]
+enfants = [5, 8]
+
+[couple_un_smic]
+nom = "Couple, un seul Smic, deux enfants"
+adultes = [{ smic = 1.0 }, {}]
+enfants = [5, 8]
+
+[couple_deux_smic]
+nom = "Couple, deux Smic, deux enfants"
+adultes = [{ smic = 1.0 }, { smic = 1.0 }]
+enfants = [5, 8]
+
+[couple_moyen]
+nom = "Couple, 1,6 et 1,3 Smic, trois enfants"
+adultes = [{ smic = 1.6 }, { smic = 1.3 }]
+enfants = [4, 8, 12]
+
+[couple_aise]
+nom = "Couple, 5 et 3 Smic, deux enfants"
+adultes = [{ smic = 5.0 }, { smic = 3.0 }]
+enfants = [8, 12]
+
+[retraite_modeste]
+nom = "Retraité seul, 700 € de retraite"
+adultes = [{ pension = 700, age = 70 }]
+
+[retraite_moyen]
+nom = "Retraité seul, 1 600 € de retraite"
+adultes = [{ pension = 1600, age = 70 }]
+
+[retraites_couple]
+nom = "Couple de retraités, 2 200 et 1 400 €"
+adultes = [{ pension = 2200, age = 70 }, { pension = 1400, age = 70 }]

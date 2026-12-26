@@ -1,0 +1,144 @@
+# How the local authorities' accounts (M57 chart) read as flows. The longest matching prefix applies.
+# Source of the wording: M57 developed chart of accounts of 1 January 2025,
+# https://collectivites-locales.gouv.fr/files/finances-locales/M57/IBC%202025/M57D_Plan_de_comptes_01012025_vdef.pdf
+# The operation and the other party are our reading of each account. `autre` is left out when the account does not say who.
+# Accounts are net payments in classes 2 and 6, net receipts elsewhere; `sens` corrects that, and "deux" keeps both sides.
+
+[comptes]
+# Current spending
+60 = { nom = "Achats et variation des stocks", operation = "P2" }
+61 = { nom = "Services extérieurs", operation = "P2" }
+62 = { nom = "Autres services extérieurs", operation = "P2" }
+63 = { nom = "Impôts et taxes payés", operation = "D29" }
+64 = { nom = "Personnel", operation = "D1", autre = "S1M" }
+651 = { nom = "Aides à la personne", operation = "D62", autre = "S1M" }
+6517 = { nom = "Revenu de solidarité active", operation = "D62", autre = "S1M" }
+652 = { nom = "Frais de séjour et d'hébergement", operation = "D632", autre = "S1M" }
+653 = { nom = "Indemnités et formation des élus", operation = "D1", autre = "S1M" }
+654 = { nom = "Créances perdues", operation = "D7" }
+655 = { nom = "Contributions obligatoires", operation = "D73", autre = "S1313" }
+6551 = { nom = "Fonctionnement des collèges et lycées", operation = "D73", autre = "S13" }
+65512 = { nom = "Collèges et lycées privés", operation = "D75" }
+6553 = { nom = "Service d'incendie", operation = "D73", autre = "S1313" }
+6558 = { nom = "Autres contributions obligatoires", operation = "D7" }
+656 = { nom = "Participations", operation = "D7" }
+6561 = { nom = "Participations aux organismes de regroupement", operation = "D73", autre = "S1313" }
+657 = { nom = "Subventions", operation = "D7" }
+65731 = { nom = "Subventions à l'État", operation = "D73", autre = "etat" }
+65732 = { nom = "Subventions aux régions", operation = "D73", autre = "regions" }
+65733 = { nom = "Subventions aux départements", operation = "D73", autre = "departements" }
+65734 = { nom = "Subventions aux communes", operation = "D73", autre = "communes" }
+65735 = { nom = "Subventions aux groupements", operation = "D73", autre = "intercommunalites" }
+65736 = { nom = "Subventions aux établissements rattachés", operation = "D73", autre = "S1313" }
+65738 = { nom = "Subventions à d'autres organismes publics", operation = "D73", autre = "S13" }
+65741 = { nom = "Subventions aux ménages", operation = "D75", autre = "S1M" }
+65742 = { nom = "Subventions aux entreprises", operation = "D3", autre = "S11" }
+65748 = { nom = "Subventions aux associations et autres organismes privés", operation = "D75" }
+658 = { nom = "Charges diverses", operation = "D7" }
+66 = { nom = "Intérêts et charges financières", operation = "D41" }
+67 = { nom = "Charges spécifiques", operation = "D7" }
+# Investment
+20 = { nom = "Études et logiciels", operation = "P5" }
+204 = { nom = "Subventions d'équipement", operation = "D9" }
+20411 = { nom = "Subventions d'équipement à l'État", operation = "D9", autre = "etat" }
+20412 = { nom = "Subventions d'équipement aux régions", operation = "D9", autre = "regions" }
+20413 = { nom = "Subventions d'équipement aux départements", operation = "D9", autre = "departements" }
+20414 = { nom = "Subventions d'équipement aux communes", operation = "D9", autre = "communes" }
+20415 = { nom = "Subventions d'équipement aux groupements", operation = "D9", autre = "intercommunalites" }
+2046 = { nom = "Attributions de compensation d'investissement", operation = "D9", autre = "intercommunalites" }
+21 = { nom = "Acquisitions et travaux", operation = "P5" }
+211 = { nom = "Terrains", operation = "NP" }
+23 = { nom = "Travaux en cours", operation = "P5" }
+26 = { nom = "Participations", operation = "F5" }
+27 = { nom = "Prêts accordés", operation = "F4", sens = "deux" }
+# Current receipts
+70 = { nom = "Ventes de services et redevances", operation = "P11" }
+7084 = { nom = "Personnel mis à disposition", operation = "P11", autre = "S13" }
+731 = { nom = "Impôts locaux", operation = "D29" }
+73111 = { nom = "Taxes foncières et taxe d'habitation, cotisation foncière des entreprises", operation = "D29" }
+7312 = { nom = "Droits de mutation et publicité foncière", operation = "D29" }
+7313 = { nom = "Taxes liées à l'urbanisme, aux déchets et à l'environnement", operation = "D29" }
+7314 = { nom = "Taxes sur l'énergie", operation = "D2" }
+7315 = { nom = "Taxes sur les transports et les véhicules", operation = "D2" }
+7317 = { nom = "Taxes sur les activités de services", operation = "D2" }
+732 = { nom = "Impôts reversés entre collectivités", operation = "D73", autre = "S1313" }
+73211 = { nom = "Attribution de compensation", operation = "D73", autre = "intercommunalites" }
+73212 = { nom = "Dotation de solidarité communautaire", operation = "D73", autre = "intercommunalites" }
+73214 = { nom = "Attribution de compensation de la cotisation sur la valeur ajoutée", operation = "D73", autre = "regions" }
+7324 = { nom = "Frais de gestion de la taxe foncière", operation = "D73", autre = "etat" }
+733 = { nom = "Taxes et fonds propres à l'Île-de-France", operation = "D29" }
+7333 = { nom = "Fonds de solidarité d'Île-de-France", operation = "D73", autre = "S1313" }
+734 = { nom = "Taxes de Corse et d'outre-mer", operation = "D2" }
+735 = { nom = "Part de TVA reversée par l'État", operation = "D73", autre = "etat" }
+738 = { nom = "Autres impôts", operation = "D2" }
+739 = { nom = "Impôts reversés à d'autres collectivités", operation = "D73", autre = "S1313", sens = "depense" }
+73921 = { nom = "Impôts reversés entre collectivités", operation = "D73", autre = "S1313", sens = "depense" }
+739211 = { nom = "Attribution de compensation", operation = "D73", sens = "depense", autre = "communes" }
+739212 = { nom = "Dotation de solidarité communautaire", operation = "D73", sens = "depense", autre = "communes" }
+741 = { nom = "Dotation globale de fonctionnement", operation = "D73", autre = "etat" }
+742 = { nom = "Dotations pour les élus locaux", operation = "D73", autre = "etat" }
+743 = { nom = "Dotation pour les instituteurs", operation = "D73", autre = "etat" }
+744 = { nom = "Remboursement de TVA", operation = "D73", autre = "etat" }
+745 = { nom = "Dotation de formation professionnelle", operation = "D73", autre = "etat" }
+746 = { nom = "Dotation générale de décentralisation", operation = "D73", autre = "etat" }
+7471 = { nom = "Participations de l'État", operation = "D73", autre = "etat" }
+7472 = { nom = "Participations des régions", operation = "D73", autre = "regions" }
+7473 = { nom = "Participations des départements", operation = "D73", autre = "departements" }
+7474 = { nom = "Participations des communes", operation = "D73", autre = "communes" }
+7475 = { nom = "Participations des groupements", operation = "D73", autre = "intercommunalites" }
+7476 = { nom = "Participations de la Sécurité sociale", operation = "D73", autre = "securite_sociale" }
+7477 = { nom = "Fonds européens", operation = "D74", autre = "ue" }
+7478 = { nom = "Autres participations", operation = "D7" }
+74781 = { nom = "Concours de la Caisse nationale de solidarité pour l'autonomie", operation = "D73", autre = "cnsa" }
+74783 = { nom = "Fonds de mobilisation départementale pour l'insertion", operation = "D73", autre = "etat" }
+748 = { nom = "Compensations de l'État", operation = "D73", autre = "etat" }
+74836 = { nom = "Fonds départemental de péréquation de la taxe professionnelle", operation = "D73", autre = "S1313" }
+7486 = { nom = "Dotation d'équilibre de la métropole du Grand Paris", operation = "D73", autre = "S1313" }
+7487 = { nom = "Dotations des arrondissements et communes associées", operation = "D73", autre = "S1313" }
+7488 = { nom = "Autres attributions", operation = "D7" }
+75 = { nom = "Autres produits de gestion", operation = "D7" }
+752 = { nom = "Loyers", operation = "P11" }
+76 = { nom = "Produits financiers", operation = "D4" }
+77 = { nom = "Produits spécifiques", operation = "D7" }
+775 = { nom = "Ventes de biens", operation = "NP" }
+# Investment receipts
+10222 = { nom = "Remboursement de TVA sur l'investissement", operation = "D9", autre = "etat" }
+10223 = { nom = "Part de taxe sur les carburants", operation = "D9", autre = "etat" }
+10226 = { nom = "Taxe d'aménagement", operation = "D2" }
+13 = { nom = "Subventions d'investissement reçues", operation = "D9" }
+1311 = { nom = "Subventions d'investissement de l'État", operation = "D9", autre = "etat" }
+1321 = { nom = "Subventions d'investissement de l'État", operation = "D9", autre = "etat" }
+1312 = { nom = "Subventions d'investissement des régions", operation = "D9", autre = "regions" }
+1322 = { nom = "Subventions d'investissement des régions", operation = "D9", autre = "regions" }
+1313 = { nom = "Subventions d'investissement des départements", operation = "D9", autre = "departements" }
+1323 = { nom = "Subventions d'investissement des départements", operation = "D9", autre = "departements" }
+1314 = { nom = "Subventions d'investissement des communes", operation = "D9", autre = "communes" }
+1324 = { nom = "Subventions d'investissement des communes", operation = "D9", autre = "communes" }
+1315 = { nom = "Subventions d'investissement des groupements", operation = "D9", autre = "intercommunalites" }
+1325 = { nom = "Subventions d'investissement des groupements", operation = "D9", autre = "intercommunalites" }
+1317 = { nom = "Fonds européens d'investissement", operation = "D9", autre = "ue" }
+1327 = { nom = "Fonds européens d'investissement", operation = "D9", autre = "ue" }
+133 = { nom = "Dotations d'équipement", operation = "D9", autre = "etat" }
+134 = { nom = "Dotations d'équipement", operation = "D9", autre = "etat" }
+# Debt
+16 = { nom = "Emprunts", operation = "F4", autre = "S12", sens = "deux" }
+
+# Left out: they move no money, or repeat money already counted.
+[hors_flux]
+68 = "Amortissements et provisions"
+78 = "Reprises sur provisions"
+106 = "Affectation du résultat des années passées"
+139 = "Subventions d'investissement reprises au résultat"
+
+# Functions of the M57 chart, by first digits, into the shared list. Ours too.
+[fonctions]
+0 = "GF01"
+1 = "GF03"
+2 = "GF09"
+3 = "GF08"
+4 = "GF10"
+41 = "GF07"
+5 = "GF06"
+6 = "GF04"
+7 = "GF05"
+8 = "GF0405"

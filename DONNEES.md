@@ -1,0 +1,17 @@
+# Data: sources and terms
+
+The figures in `packs/` are public statistics, not the author's work. They keep their publishers' terms, whatever the licence of
+the code. Each `extraits/manifeste.json` gives the source, licence, address, date and digest of every extract beside it.
+
+| Publisher | Where | Terms |
+|---|---|---|
+| OECD | `ocde/`, `structure/`, `flux/`, `branches/`, `menages/`, and the extracts of `us`, `jp`, `kr` | CC BY 4.0, source to cite: https://www.oecd.org/en/about/terms-conditions.html |
+| ECB, with Insee, Banque de France, Destatis, Bundesbank, Istat, Banca d'Italia | `extraits/` of `fr`, `de`, `it` | free reuse, source quoted, statistics not modified: https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html |
+| IMF | `fmi.csv` | reuse with attribution; commercial reuse needs the IMF's permission: https://www.imf.org/en/about/copyright-and-terms |
+| BEA and US Treasury | `packs/us/extraits/` | public domain |
+| French ministries, public directory | `packs/fr/budget/`, `local/`, `communes/`, `annuaire/` | Licence Ouverte 2.0 |
+| Official French pages (taxes, benefits, contributions) | `packs/fr/regles/` | rates and amounts retyped, each with its address; three come from an unofficial site |
+| OpenFisca-France | `tests/openfisca/resultats.json` | its answers to our test cases only; OpenFisca itself is under the AGPL and is not included |
+
+`extraits/` holds observations as published, reduced to the series used. The files beside them, and every result, are computed or
+retyped here: they are not the publishers' and do not commit them. Figures quoted from a study or a page name it on the spot.

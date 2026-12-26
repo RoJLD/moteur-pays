@@ -1,0 +1,13 @@
+{
+  "balance": {
+    "nom": "Angers",
+    "siret": "21490007800012",
+    "insee": "49007",
+    "titre": "balances-comptables-des-collectivites-et-des-etablissements-publics-locaux-avec-la-presentation-croisee-nature-fonction-2025",
+    "source": "https://data.economie.gouv.fr/explore/dataset/balances-comptables-des-collectivites-et-des-etablissements-publics-locaux-avec-la-presentation-croisee-nature-fonction-2025/",
+    "licence": "Licence Ouverte 2.0",
+    "extrait_le": "2026-12-26",
+    "observations": 1672,
+    "sha256": "d6b71df44021241a4d3e4f8fe8ead5a604b863f38558be8f1d60b9710e245785"
+  }
+}

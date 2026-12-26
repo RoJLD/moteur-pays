@@ -1,0 +1,23 @@
+nom = "Crise de dette"
+ordre = 3
+description = "Les prêteurs exigent 4 points de plus en 2028 et 2029, puis se calment peu à peu, et l'activité recule de 3 %. Ampleurs choisies pour l'essai."
+
+[series.taux_an]  # in % or points, one value per year
+2028 = 4
+2029 = 4
+2030 = 3
+2031 = 2
+2032 = 1
+2033 = 1
+2034 = 1
+2035 = 1
+
+[series.activite_an]  # in % or points, one value per year
+2028 = -2
+2029 = -3
+2030 = -3
+2031 = -2
+2032 = -2
+2033 = -2
+2034 = -2
+2035 = -2

@@ -1,0 +1,15 @@
+nom = "Moins de cotisations, plus de TVA"
+hypothese = "Tous les ménages perdent le premier jour, les modestes davantage ; l'emploi et les exportations montent ensuite."
+ecrite_le = 2026-12-26
+
+[[mesures]]
+levier = "cotisations_employeurs"
+montant = -1.0
+debut = 2027
+annees = 2
+
+[[mesures]]
+levier = "tva"
+montant = 1.0
+debut = 2027
+annees = 2

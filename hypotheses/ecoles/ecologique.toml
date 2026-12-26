@@ -1,0 +1,17 @@
+nom = "Écologique"
+ordre = 6
+idee = "L'investissement public prépare la transition, et taxer la consommation pèse surtout sur l'activité polluante."
+limites = "Incomplète : ni le carbone, ni les dégâts du climat, ni l'énergie ne sont représentés. Le PIB n'est pas non plus la mesure que cette école retient"
+reaction_taux = "commission"
+age = "cor_ofce"
+
+[leviers]
+fonctionnement = "threeme_2026"
+investissement = "gechert_creux"
+pensions = "cor_ofce"
+prestations = "cor_ofce"
+tva = "threeme_2026"
+impot_menages = "mesange_menages"
+cotisations_employeurs = "cor_ofce"
+impot_societes = "ofce_societes"
+patrimoine = "avant_garde"

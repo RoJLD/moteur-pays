@@ -1,0 +1,14 @@
+nom = "Le baril de pétrole prend 10 euros"
+hypothese = "La Banque de France trouve 0,3 à 0,4 point de prix à la consommation : le calcul devrait donner le même ordre."
+pack = "fr"
+annee = 2021
+
+# 7.33 barrels per tonne of oil equivalent, times the 34.7 Mtoe of crude and 46.0 Mtoe of refined products imported in 2021
+# (SDES, Bilan énergétique 2021), times 10 EUR: 2,544 and 3,372 M EUR. Divided by the 38,375 and 30,778 M EUR of imports of
+# each heading in that year's tables. The first heading also holds gas, whose price does not move here.
+[prix_importations]
+BZ = 0.0663
+CD = 0.1096
+
+[reglages]
+tva = 0.2

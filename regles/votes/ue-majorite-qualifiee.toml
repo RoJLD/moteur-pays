@@ -1,0 +1,15 @@
+nom = "Majorité qualifiée du Conseil de l'Union européenne"
+source = "Traité sur l'Union européenne, article 16 : 55 % des États, 65 % de la population, quatre États au moins pour bloquer"
+methode = "majorite"
+
+[[conditions]]
+part = "55/100"
+base = "membres"
+strict = false
+
+[[conditions]]
+part = "65/100"
+base = "membres"
+strict = false
+poids = "population"
+minorite_de_blocage = 4

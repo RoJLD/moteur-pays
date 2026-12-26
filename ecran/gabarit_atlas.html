@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas des institutions</title>
+<meta name="claude:search" content="Atlas des institutions et des flux d'argent public de la France, des États-Unis, du Japon et de la Corée du Sud. On choisit un pays et une année, on suit l'argent des impôts jusqu'aux dépenses dans un diagramme de flux, et on ouvre une institution pour voir ses compétences, ses liens et ce qu'elle reçoit et verse.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#eef2f2);--mute:light-dark(#565d63,#a3afb1);--rule:light-dark(#d5d9da,#2c383b);--teal:light-dark(#0b5d63,#4fb3b9);--teal2:light-dark(#0b5d63,#0a474c);--wash:light-dark(#e9f1f1,#142124);--btn:light-dark(#fff,#18262a);--neutre:light-dark(#8d989b,#6c7a7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(24px,3.4vw,48px) max(5vw,16px)}section>*,header>*{max-width:1240px;margin-inline:auto}
+.wash{background:var(--wash)}
+h1,h2,h3.t{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1;margin-block:0 12px;text-wrap:balance}
+h1{font-size:clamp(30px,4.2vw,46px)}h2{font-size:clamp(25px,3vw,34px)}h3.t{font-size:26px}h4{font-size:15px;margin:22px 0 6px}
+p{margin:0 auto 14px}p>span{display:block;max-width:70ch}.mute,small{color:var(--mute)}small{font-size:14px}
+.barreau{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;margin-bottom:22px}
+.boutons{display:flex;flex-wrap:wrap;gap:8px}
+button,select,input[type=search]{font:inherit;color:var(--ink);background:var(--btn);border:1px solid var(--mute);border-radius:6px;min-height:44px;padding:8px 14px}
+button,select{cursor:pointer}button[aria-pressed=true]{background:var(--teal2);border-color:var(--teal2);color:#fff}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.annee{display:flex;flex:1 1 280px;max-width:460px;align-items:center;gap:14px}.annee input{flex:1;height:44px;accent-color:var(--teal);cursor:pointer}.annee output{font:400 26px "Libre Caslon Text",Georgia,serif;font-variant-numeric:lining-nums}
+svg{display:block;width:100%;overflow:visible}svg text{font:13px Inter,system-ui,sans-serif;fill:var(--ink)}svg .m{fill:var(--mute)}svg [data-n]{cursor:pointer}
+[hidden]{display:none!important}.duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:start}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 36px}
+.barre{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:6px 0;font-size:15px}.barre i{grid-column:1/-1;display:block;height:10px;background:var(--teal);border-radius:0 4px 4px 0;min-width:2px}.barre i.neg{background:var(--neutre)}.barre b{font-weight:500;font-variant-numeric:tabular-nums}
+.filtres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}.filtres label{font-size:14px;font-weight:500}.filtres>*>*{display:block;width:100%;margin-top:4px}
+#liste{max-height:620px;overflow-y:auto;border-block:1px solid var(--rule)}#liste h4{margin:14px 0 4px;color:var(--mute);font-weight:500}
+#liste button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px}#liste button:hover{background:var(--wash)}#liste button[aria-pressed=true]{background:var(--teal2)}
+ul{margin:0;padding:0;list-style:none}li{padding:8px 0;border-top:1px solid var(--rule)}li small{display:block}
+.lien{border:0;background:none;padding:0;min-height:0;color:var(--teal);text-decoration:underline;text-underline-offset:3px;text-align:left}
+#bulle{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:8px 11px;border-radius:6px;max-width:280px;z-index:9;white-space:pre-line}
+.scroll{overflow-x:auto}.ecart{display:inline-block;width:70px;height:8px;margin-right:8px;vertical-align:middle;text-align:left}.ecart i{display:block;height:8px;background:var(--teal);border-radius:0 3px 3px 0}.ecart i.neg{background:var(--neutre)}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--rule)}th:first-child,td:first-child{text-align:left}summary{cursor:pointer;min-height:44px;padding-top:10px;font-weight:500}
+@media(max-width:800px){.duo{grid-template-columns:minmax(0,1fr)}#liste{max-height:320px}}
+@media(max-width:560px){.ecart{display:none}.pair,.filtres{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header>
+<div class="barreau"><div class="boutons" id="pays" role="group" aria-label="Pays"></div>
+<div class="annee"><label for="annee">Année</label><input type="range" id="annee" step="1"><output id="o-annee"></output></div></div>
+<h1 id="titre"></h1>
+<p class="mute"><span id="chapeau"></span></p>
+<svg id="carte" role="img" aria-label="Diagramme des recettes et des dépenses de chaque niveau d'administration"></svg>
+<p class="mute" style="margin-top:14px"><small id="n-carte"></small></p>
+<details><summary>Voir les chiffres en tableau</summary><div class="scroll"><table id="table"></table></div></details>
+</header>
+<section class="wash"><h2>Ce que les niveaux se versent entre eux</h2><p><span id="n-entre"></span></p><div class="pair" id="entre"></div></section>
+<section id="s-atlas"><h2>Ouvrir une institution</h2>
+<p id="vide"><span>Les institutions de ce pays ne sont pas encore décrites. Seuls ses flux d'argent le sont.</span></p>
+<div class="duo" id="atlas"><div>
+<div class="filtres"><label for="cherche">Chercher<input type="search" id="cherche" autocomplete="off"></label><label for="competence">Compétence<select id="competence"></select></label></div>
+<div id="liste"></div></div><div id="fiche" aria-live="polite"></div></div></section>
+<section class="wash" id="s-etat"><h2 id="t-etat"></h2><p><span id="n-etat"></span></p><div class="scroll"><table id="missions"></table></div></section>
+<section id="s-pays"><h2>Comparer les pays</h2><p><span id="n-pays"></span></p><div class="scroll"><table id="compare"></table></div></section>
+<section class="wash" id="s-rap"><h2>Les budgets face aux comptes nationaux</h2><p><span>Chaque niveau tient ses propres comptes. Les comptes nationaux les refont tous selon une même règle. L'écart entre les deux reste affiché.</span></p><div id="rap"></div></section>
+<section><h2>Ce qui manque encore</h2><div class="pair" id="manque"></div></section>
+<div id="bulle" hidden></div>
+<script>
+const D=/*DONNEES*/null;
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const n=(x,d=0)=>(x<0&&+x.toFixed(d)?'−':'')+Math.abs(x).toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+let code='fr',annee,choix='',niveau='',livre='',P,I;
+const fr=()=>code==='fr',montant=x=>fr()&&Math.abs(x)<1?n(x*1e3,Math.abs(x)<.01?1:0)+' M€':n(x,Math.abs(x)<10?1:0)+' '+P.unite;
+const nomDe=c=>P.niveaux[c]||(c==='S13'?'Une autre administration':D.secteurs[c]);
+const jour=()=>annee+'-12-31',vaut=([a,b])=>(!a||a<=jour())&&(!b||jour()<b);
+const flux=()=>P.flux[annee],niveaux=()=>Object.keys(P.niveaux),interne=c=>c==='S13'||c in P.niveaux;
+const somme=l=>l.reduce((s,x)=>s+x[3],0);
+const grouper=(l,cle)=>{const m=new Map();l.forEach(x=>m.set(cle(x),(m.get(cle(x))||0)+x[3]));return[...m].sort((a,b)=>b[1]-a[1])};
+
+// The picture: what comes in on the left, the levels in the middle, what goes out on the right.
+const ENTREES=['D2','D5','D61','P1O'],SORTIES=['D62','D632','D1','P2','P5','D4'];
+function colonnes(){
+  const dehors=flux().filter(x=>interne(x[0])!==interne(x[1])),trier=(sens,liste)=>{const c={};for(const x of dehors){const niv=x[sens?1:0];if(!(niv in P.niveaux))continue;const r=P.racines[x[2]],k=liste.includes(r)?r:'autres';((c[k]??={})[niv]=(c[k][niv]||0)+x[3])}return[...liste,'autres'].filter(k=>c[k]).map(k=>[k,c[k]])};
+  return[trier(1,ENTREES),trier(0,SORTIES)];
+}
+const libelle=(k,g)=>k==='autres'?(g?'Autres recettes':'Autres dépenses'):k==='D4'?'Intérêts':D.operations[k];
+function carte(){
+  const svg=$('carte'),w=svg.clientWidth,etroit=w<640,h=etroit?620:520,[g,d]=colonnes(),N=niveaux(),e=10;
+  const lg=etroit?w*.31:210,X=[lg,w/2-(etroit?12:16),w-lg],W=[8,etroit?24:32,8];
+  const pos=x=>Math.max(0,x),tot=o=>Object.values(o).reduce((s,x)=>s+pos(x),0);
+  const recu=c=>g.reduce((s,[,o])=>s+pos(o[c]||0),0),verse=c=>d.reduce((s,[,o])=>s+pos(o[c]||0),0);
+  const T=Math.max(g.reduce((s,[,o])=>s+tot(o),0),d.reduce((s,[,o])=>s+tot(o),0),N.reduce((s,c)=>s+Math.max(recu(c),verse(c)),0));
+  const place=(etroit?38:30),k=(h-20-Math.max(g.length,d.length,N.length)*place)/T;
+  const empile=l=>{const libre=h-20-l.reduce((s,[,v])=>s+v*k,0),pas=libre/l.length;let y=10+pas/2;return Object.fromEntries(l.map(([c,v])=>{const r=[c,{y,h:v*k}];y+=v*k+pas;return r}))};
+  const G=empile(g.map(([c,o])=>[c,tot(o)])),M=empile(N.map(c=>[c,Math.max(recu(c),verse(c))])),R=empile(d.map(([c,o])=>[c,tot(o)]));
+  let o='';const bas={},ruban=(x0,y0,x1,y1,ep,c,t)=>{const m=(x0+x1)/2,on=!niveau||niveau===c;return`<path data-n="${c}" data-t="${esc(t)}" d="M${x0} ${y0}C${m} ${y0} ${m} ${y1} ${x1} ${y1}v${ep}C${m} ${y1+ep} ${m} ${y0+ep} ${x0} ${y0+ep}Z" fill="${on?'var(--teal)':'var(--neutre)'}" opacity="${niveau?(on?.5:.13):.26}"/>`};
+  for(const[cote,l,B]of[[0,g,G],[1,d,R]]){const mil=Object.fromEntries(N.map(c=>[c,M[c].y]));for(const[c,v]of l){let y=B[c].y;for(const m of N){const x=pos(v[m]||0)*k;if(!x)continue;const t=`${libelle(c,!cote)}\n${cote?P.niveaux[m]+' verse':P.niveaux[m]+' reçoit'} ${montant(v[m])}`;o+=cote?ruban(X[1]+W[1],mil[m],X[2],y,x,m,t):ruban(X[0]+W[0],y,X[1],mil[m],x,m,t);y+=x;mil[m]+=x}}}
+  const texte=(x,y,s,v,a)=>{const max=etroit?14:30,mots=s.split(' '),li=[''];for(const m of mots){if((li.at(-1)+' '+m).trim().length>max&&li.at(-1))li.push(m);else li[li.length-1]=(li.at(-1)+' '+m).trim()}const y0=y-li.length*7.5+4;return li.map((q,i)=>`<text x="${x}" y="${y0+i*15}" text-anchor="${a}">${esc(q)}</text>`).join('')+`<text class="m" x="${x}" y="${y0+li.length*15}" text-anchor="${a}">${v}</text>`};
+  for(const[c,v]of g)o+=`<rect x="${X[0]}" y="${G[c].y}" width="${W[0]}" height="${Math.max(1,G[c].h)}" fill="var(--ink)"/>`+texte(X[0]-10,G[c].y+G[c].h/2,libelle(c,1),montant(tot(v)),'end');
+  for(const[c,v]of d)o+=`<rect x="${X[2]}" y="${R[c].y}" width="${W[2]}" height="${Math.max(1,R[c].h)}" fill="var(--ink)"/>`+texte(X[2]+W[2]+10,R[c].y+R[c].h/2,libelle(c,0),montant(tot(v)),'start');
+  for(const c of N){const b=M[c];o+=`<rect data-n="${c}" data-t="${esc(P.niveaux[c]+'\nReçoit de l\'extérieur '+montant(recu(c))+'\nVerse à l\'extérieur '+montant(verse(c)))}" x="${X[1]}" y="${b.y}" width="${W[1]}" height="${b.h}" fill="var(--teal2)"/><text x="${w/2}" y="${b.y-8}" text-anchor="middle" style="font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:4px">${esc(P.niveaux[c])}</text>`}
+  svg.setAttribute('height',h);svg.innerHTML=o;
+  svg.onclick=ev=>{const c=ev.target.closest('[data-n]')?.dataset.n||'';niveau=niveau===c?'':c;carte()};
+  $('table').innerHTML=`<thead><tr><th>${P.unite}</th>${N.map(c=>`<th>${esc(P.niveaux[c])}</th>`).join('')}</tr></thead><tbody>`+[[1,g],[0,d]].map(([r,l])=>l.map(([c,v])=>`<tr><td>${r?'Reçu':'Versé'} : ${esc(libelle(c,r).toLowerCase())}</td>${N.map(m=>`<td>${n(v[m]||0,1)}</td>`).join('')}</tr>`).join('')).join('')+'</tbody>';
+}
+function entete(){
+  const N=niveaux(),dehors=flux().filter(x=>interne(x[0])!==interne(x[1])),dep=dehors.filter(x=>x[0] in P.niveaux),part=grouper(dep,x=>x[0])[0];
+  const soc=somme(dep.filter(x=>['D62','D632'].includes(P.racines[x[2]])));
+  $('titre').textContent=`${P.nom} : sur 100 ${code==='fr'?'euros':code==='us'?'dollars':code==='jp'?'yens':'wons'} de dépense publique, ${n(100*soc/P.depense[annee])} vont aux prestations et aux soins`;
+  $('chapeau').textContent=(P.ecarts[annee]<.05?`Le niveau qui verse le plus : ${P.niveaux[part[0]]}, ${n(100*part[1]/somme(dep))} % des dépenses de ${annee}. `:'')+`À gauche, d'où vient l'argent ; à droite, où il va. Touchez un niveau pour suivre ses flux.`;
+  const ec=100*P.ecarts[annee];
+  $('n-carte').textContent=`Source : ${P.source}. Les transferts entre niveaux sont montrés plus bas. `+(Math.abs(ec)<.05?'Le total des dépenses retombe sur le total publié.':`Attention : la somme des niveaux dépasse le total publié de ${n(ec,1)} %, `+(code==='kr'?"car la source ne dit pas ce que les niveaux se versent : ces montants sont comptés deux fois, dans « autres ».":code==='us'?"car la source ne dit pas à qui vont les aides fédérales à l'investissement.":"sans explication confirmée à ce stade.")).replace('dépasse le total publié de −','reste sous le total publié de ');
+}
+const barres=(l,max)=>l.map(([a,v,t])=>`<div class="barre"${t?` data-t="${esc(t)}"`:''}><span>${esc(a)}</span><b>${montant(v)}</b><i class="${v<0?'neg':''}" style="width:${100*Math.abs(v)/max}%"></i></div>`).join('');
+function entre(){
+  const l=grouper(flux().filter(x=>x[0] in P.niveaux&&x[1] in P.niveaux),x=>x[0]+'>'+x[1]).filter(x=>x[1]>0),ec=flux().filter(x=>x[4]&&Math.abs(x[3])>.05*(l[0]?.[1]||0));
+  $('n-entre').textContent=l.length?'Dotations, subventions et intérêts, selon le payeur.'+(ec.length?" Les receveurs ne déclarent pas les mêmes montants : "+ec.map(x=>`${nomDe(x[1])}, ${x[3]>0?'+':''}${montant(x[3])}`).join(' ; ')+'.':''):'La source ne publie pas ces transferts pour ce pays.';
+  $('entre').innerHTML=barres(l.map(([k,v])=>[k.split('>').map(nomDe).join(' → '),v]),l[0]?.[1]);
+}
+function liste(){
+  const q=$('cherche').value.trim().toLocaleLowerCase('fr'),c=$('competence').value,plat=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('fr');
+  const sous=new Set([c]);for(let i=0;i<9;i++)for(const[k,[,p]]of Object.entries(I.competences))if(sous.has(p))sous.add(k);
+  const tenants=c&&new Set(I.attributions.filter(x=>sous.has(x[1])&&vaut(x[4])).map(x=>x[0]));
+  const ok=Object.entries(I.acteurs).filter(([k,a])=>vaut(a.dates)&&(!q||plat(a.nom).includes(plat(q)))&&(!c||tenants.has(k)));
+  $('liste').innerHTML=I.echelons.map(([e,nom])=>{const l=ok.filter(([,a])=>a.echelon===e);return l.length?`<h4>${esc(nom)}</h4>`+l.map(([k,a])=>`<button type="button" data-a="${k}" aria-pressed="${k===choix}">${esc(a.nom)}${a.nombre?` <small style="color:inherit">(${n(a.nombre)})</small>`:''}</button>`).join(''):''}).join('')||'<p class="mute" style="padding:14px 0">Aucune institution ne correspond à cette date.</p>';
+}
+const racine=p=>{while(P.programmes[p][1])p=P.programmes[p][1];return p};
+const reduire=g=>{const haut=g.slice(0,8),reste=g.slice(8).reduce((t,x)=>t+x[1],0);return[...haut,...(Math.abs(reste)>5e-4?[[`${g.length-8} autres`,reste]]:[])]};
+// The State's books are kept by ministry: opening the State opens every body that is part of it.
+function ensemble(c,a){const E=new Set([c]);if(a.nature==='etat')for(let i=0;i<9;i++)for(const[t,de,vers]of I.relations)if(t==='fait_partie_de'&&E.has(vers))E.add(de);return E}
+function livresDe(c,a){
+  const E=ensemble(c,a),l=Object.entries(P.livres).map(([k,x])=>{const siens=x.flux.filter(y=>E.has(y[0])!==E.has(y[1]));return{k,x,part:siens.length/x.flux.length,total:siens.reduce((t,y)=>t+Math.abs(y[3]),0)}}).filter(y=>y.part);
+  // An institution's own books are enough when they exist; otherwise, what the others say they pay it or receive from it.
+  const propres=l.filter(y=>y.part>.9);return(propres.length?propres:l).sort((p,q)=>q.total-p.total).map(y=>[y.k,y.x])}
+function fiche(){
+  let a=I.acteurs[choix];if(!a||!vaut(a.dates)){choix=Object.keys(I.acteurs).find(k=>I.acteurs[k].secteur&&I.acteurs[k].secteur in P.niveaux);a=I.acteurs[choix]}
+  const date=s=>{const[y,m,j]=s.split('-');return new Date(+y,m-1,+j).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})},lien=k=>`<button type="button" class="lien" data-a="${k}">${esc(I.acteurs[k].nom)}</button>`;
+  const comp=I.attributions.filter(x=>x[0]===choix&&vaut(x[4])),liens=new Map();
+  for(const[t,de,vers,src,d]of I.relations)if(vaut(d)&&(de===choix||vers===choix)){const autre=de===choix?vers:de;if(t!=='succede_a'&&!vaut(I.acteurs[autre].dates))continue;const m=I.types[t][de===choix?0:1];liens.set(m,[...(liens.get(m)||[]),autre])}
+  let h=`<h3 class="t">${esc(a.nom)}</h3><p class="mute"><span>${esc(I.natures[a.nature])}, échelon ${esc(I.echelons.find(e=>e[0]===a.echelon)[1].toLowerCase())}${a.nombre?`, ${n(a.nombre)} au total`:''}. ${a.dates[0]?`Depuis le ${date(a.dates[0])}`:'Date de création à documenter'}${a.dates[1]?`, jusqu'au ${date(a.dates[1])}`:''}.</span><small>Source : ${esc(a.source||'à documenter')}</small></p>`;
+  const s=a.compte,livres=livresDe(choix,a),national=a.secteur&&a.secteur in P.niveaux;
+  if(!livres.some(([k])=>k===livre))livre=national?'':(livres[0]?.[0]||'');
+  const colonnes2=(r,v,an,gr,gv)=>{const br=reduire(gr),bv=reduire(gv),max=Math.max(...[...br,...bv].map(x=>Math.abs(x[1])),1e-9);return`<div class="pair">${[['Reçoit',r,br],['Verse',v,bv]].filter(x=>x[2].length).map(([t,l,g])=>`<div><h4>${t} ${montant(somme(l))} en ${an}</h4>${barres(g,max)}</div>`).join('')}</div>`};
+  if(livres.length+(national?1:0)>1)h+=`<label for="livre" style="font-size:14px;font-weight:500">Comptes à lire<select id="livre" style="display:block;width:100%;margin:4px 0 6px">${national?`<option value="">Comptes nationaux, ${annee}</option>`:''}${livres.map(([k,x])=>`<option value="${k}"${k===livre?' selected':''}>${esc(x.nom)}</option>`).join('')}</select></label>`;
+  if(livre){
+    const x=P.livres[livre],E=ensemble(choix,a),vu=y=>!y[5]||racine(y[5])==='BG',tous=x.flux.filter(y=>E.has(y[0])!==E.has(y[1])),l=tous.filter(vu),cle=(y,i)=>{const autre=y[i];return autre in I.acteurs&&(livre.startsWith('operateurs')||!y[4])?(i?'À : ':'De : ')+I.acteurs[autre].nom:y[5]&&i?(a.nature==='etat'?P.programmes[P.programmes[y[5]][1]][0]:P.programmes[y[5]][0]):y[4]||(autre in I.acteurs?(i?'À : ':'De : ')+I.acteurs[autre].nom:D.operations[y[2]])};
+    const r=l.filter(y=>E.has(y[1])),v=l.filter(y=>E.has(y[0]));
+    h+=colonnes2(r,v,x.annee,grouper(r,y=>cle(y,0)),grouper(v,y=>cle(y,1)))+`<p class="mute"><small>Montants ${esc(x.etape)}s. ${tous.length>l.length?'Budget général seulement : les comptes spéciaux et les avances sont à part. ':''}Source : ${esc(x.source)}${l.some(y=>y[2]==='F4')?' Emprunts et remboursements compris.':''}</small></p>`;
+  }else if(national){
+    const r=flux().filter(x=>x[1]===s&&!x[4]),v=flux().filter(x=>x[0]===s&&!x[4]),bloc=(l,i)=>grouper(l,x=>interne(x[i])?(i?'À : ':'De : ')+nomDe(x[i]):D.operations[P.racines[x[2]]]);
+    h+=colonnes2(r,v,annee,bloc(r,0),bloc(v,1));
+  }else{
+    const p=Object.keys(I.acteurs).find(k=>I.acteurs[k].secteur===s);
+    h+=`<h4>Budget</h4><p class="mute"><span>${s in P.niveaux?`Son budget propre n'est pas publié à part ou pas encore chargé. Il est compris dans celui de ${lien(p)}.`:"Son budget n'est pas encore chargé."}</span></p>`;
+  }
+  h+=`<h4>Compétences</h4>`+(comp.length?`<ul>${comp.map(([,c,r,src])=>`<li>${esc(I.competences[c][0])}, <b style="font-weight:500">${esc(I.roles[r])}</b><small>${esc(src||'')}</small></li>`).join('')}</ul>`:'<p class="mute">Aucune compétence propre décrite.</p>');
+  if(liens.size)h+=`<h4>Liens</h4><ul>${[...liens].map(([m,l])=>`<li><small>${esc(m[0].toUpperCase()+m.slice(1))}</small>${l.length>12?`<details><summary>Voir les ${l.length}</summary>${l.map(lien).join(', ')}</details>`:l.map(lien).join(', ')}</li>`).join('')}</ul>`;
+  $('fiche').innerHTML=h;
+}
+function manque(){
+  $('manque').innerHTML=[I?`<p><b>Des dates.</b> ${n(P.lacunes)} entrées décrites, institutions, compétences ou liens, n'ont pas encore de date de début. L'atlas les suppose alors en vigueur toute la période.</p>`:'<p><b>Les institutions.</b> Elles restent à décrire pour ce pays.</p>',
+  fr()?"<p><b>Une partie des budgets.</b> Les syndicats de communes, les budgets annexes, les hôpitaux, l'assurance chômage et les retraites complémentaires ne sont pas encore chargés.</p>":'<p><b>Le détail des budgets.</b> Les montants sont connus par niveau, pas encore par ministère, caisse, collectivité ou opérateur.</p>',
+  fr()?"<p><b>Les marchés publics.</b> La source publie des plafonds et des attributions, parfois répétés, pas des paiements : ils ne sont pas mêlés aux flux.</p>":'',
+  "<p><b>L'autre partie de certains paiements.</b> La source donne le montant des achats ou de la TVA sans dire qui les reçoit ou les paie.</p>",
+  code==='fr'?"<p><b>Des textes à relire.</b> Une partie des articles de code cités vient de mémoire et doit être vérifiée sur Légifrance.</p>":code==='us'?"<p><b>Des textes à relire.</b> Les lois américaines citées n'ont pas toutes été relues à la source.</p>":''].join('');
+}
+function etat(){
+  const m=P.missions;$('s-etat').hidden=!m.length;if(!m.length)return;
+  const T=[1,2,3].map(i=>m.reduce((t,x)=>t+x[i],0)),haut=[...m].sort((a,b)=>(b[3]-b[2])-(a[3]-a[2])),plus=haut[0],moins=haut.at(-1),max=Math.max(...m.map(x=>Math.abs(x[3]-x[2])));
+  $('t-etat').textContent=`Le budget de l'État : ${plus[0]} gagne ${montant(plus[3]-plus[2])} dans le projet pour 2026, ${moins[0]} perd ${montant(moins[2]-moins[3])}`;
+  $('n-etat').textContent="Budget général par mission, en crédits de paiement, sans la charge de la dette, les remboursements d'impôts ni les cotisations de retraite des agents de l'État, que cette source laisse de côté. Des changements de périmètre expliquent une partie des écarts d'une année à l'autre.";
+  $('missions').innerHTML=`<thead><tr><th>Mission, en Md€</th><th>Exécuté 2024</th><th>Voté 2025</th><th>Projet 2026</th><th>2026 face à 2025</th></tr></thead><tbody>`+m.filter(x=>x.slice(1).some(v=>Math.abs(v)>=.05)).map(x=>{const e=x[3]-x[2];return`<tr><td>${esc(x[0])}</td>${[1,2,3].map(i=>`<td>${n(x[i],1)}</td>`).join('')}<td><span class="ecart"><i class="${e<0?'neg':''}" style="width:${50*Math.abs(e)/max}%"></i></span>${e>0?'+':''}${n(e,1)}</td></tr>`}).join('')+`<tr style="font-weight:600"><td>Total</td>${T.map(v=>`<td>${n(v,1)}</td>`).join('')}<td>${T[2]>T[1]?'+':''}${n(T[2]-T[1],1)}</td></tr></tbody>`;
+}
+const NATURES=[['Prestations et soins',['D62','D632']],['Salaires des agents',['D1']],['Achats courants',['P2']],['Investissement',['P5','NP']],['Intérêts',['D4']],['Subventions aux entreprises',['D3']]];
+function comparer(){
+  const l=Object.entries(D.pays).map(([k,p])=>{const an=Math.max(...Object.keys(p.flux).filter(a=>a<=annee&&p.pib[a])),dep=p.flux[an].filter(x=>(x[0]==='S13'||x[0] in p.niveaux)&&!(x[1]==='S13'||x[1] in p.niveaux)),part=ops=>100*dep.filter(x=>ops.includes(p.racines[x[2]])).reduce((t,x)=>t+x[3],0)/p.pib[an],cote=NATURES.map(([,o])=>part(o)),total=100*p.depense[an]/p.pib[an];return{k,nom:p.nom,an,cote,total,reste:total-cote.reduce((a,b)=>a+b,0)}});
+  const L=[...NATURES.map(([t],i)=>[t,l.map(x=>x.cote[i])]),['Le reste',l.map(x=>x.reste)],['Dépense publique totale',l.map(x=>x.total)]],max=Math.max(...L.slice(0,-1).flatMap(x=>x[1]));
+  $('n-pays').textContent=`Part du PIB dépensée, tous niveaux d'administration réunis, selon les comptes nationaux de l'OCDE. L'année est la plus récente publiée jusqu'à ${annee}. Aux États-Unis, une large part de la santé et des retraites passe par des assurances privées, hors de ces chiffres.`;
+  $('compare').innerHTML=`<thead><tr><th>En % du PIB</th>${l.map(x=>`<th>${esc(x.nom)}<br><small>${x.an}</small></th>`).join('')}</tr></thead><tbody>`+L.map(([t,v],i)=>`<tr${i===L.length-1?' style="font-weight:600"':''}><td>${t}</td>${v.map(x=>`<td>${i===L.length-1?'':`<span class="ecart"><i style="width:${100*Math.max(0,x)/max}%"></i></span>`}${n(x,1)}</td>`).join('')}</tr>`).join('')+'</tbody>';
+}
+function rap(){
+  const l=P.rapprochement;$('s-rap').hidden=!l.length;const max=Math.max(...l.map(x=>x.comptes));
+  $('rap').innerHTML=l.map(x=>`<div class="duo" style="margin-bottom:26px"><div><h4>${esc(x.nom)}</h4>${barres([['Ses propres comptes',x.budgets],['Comptes nationaux du niveau',x.comptes]],max)}</div><div><h4>Écart de ${montant(x.budgets-x.comptes)}</h4><ul>${x.raisons.map(r=>`<li>${esc(r[0].toUpperCase()+r.slice(1))}.</li>`).join('')}</ul></div></div>`).join('');
+}
+function tout(){
+  P=D.pays[code];I=P.institutions;const ans=Object.keys(P.flux).map(Number),r=$('annee');r.min=ans[0];r.max=ans.at(-1);annee=Math.min(Math.max(annee||ans.at(-1),ans[0]),ans.at(-1));r.value=annee;$('o-annee').textContent=annee;
+  entete();carte();entre();manque();etat();comparer();rap();$('atlas').hidden=!I;$('vide').hidden=!!I;if(I){fiche();liste()}
+}
+function pays(c){code=c;niveau='';choix='';livre='';P=D.pays[c];I=P.institutions;document.querySelectorAll('#pays button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===c));$('cherche').value='';
+  if(I)$('competence').innerHTML='<option value="">Toutes</option>'+Object.entries(I.competences).filter(([,x])=>!x[1]).map(([k,x])=>`<option value="${k}">${esc(x[0])}</option>`+Object.entries(I.competences).filter(([,y])=>y[1]===k).map(([j,y])=>`<option value="${j}">\u2003${esc(y[0])}</option>`).join('')).join('');tout()}
+$('pays').innerHTML=Object.entries(D.pays).map(([k,p])=>`<button type="button" data-k="${k}">${esc(p.nom)}</button>`).join('');
+$('pays').onclick=e=>{const b=e.target.closest('button');if(b)pays(b.dataset.k)};
+$('annee').oninput=e=>{annee=+e.target.value;tout()};$('cherche').oninput=liste;$('competence').onchange=liste;
+$('fiche').addEventListener('change',e=>{if(e.target.id==='livre'){livre=e.target.value||'';if(!livre)livre='';fiche();$('livre').focus()}});$('s-atlas').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const loin=innerWidth<=800||b.classList.contains('lien');choix=b.dataset.a;livre='';fiche();const y=$('liste').scrollTop;liste();$('liste').scrollTop=y;if(loin)$('fiche').scrollIntoView({block:'start'})});
+const bulle=$('bulle');document.addEventListener('pointermove',e=>{const t=e.target.closest?.('[data-t]');if(!t){bulle.hidden=true;return}bulle.textContent=t.dataset.t;bulle.hidden=false;const r=bulle.getBoundingClientRect();bulle.style.left=Math.max(8,Math.min(e.clientX+14,innerWidth-r.width-8))+'px';bulle.style.top=Math.max(8,e.clientY-r.height-12)+'px'});
+document.addEventListener('scroll',()=>bulle.hidden=true,true);
+pays('fr');let large=0;const ro=new ResizeObserver(()=>{const w=$('carte').clientWidth;if(w!==large){large=w;carte()}});ro.observe($('carte'));
+}
+</script></body></html>

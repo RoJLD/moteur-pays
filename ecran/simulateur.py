@@ -1,0 +1,137 @@
+"""What the simulator page needs to compute a reform by itself: the circuit, forty kinds of households, and the dated rules.
+
+The circuit is linear: the effect of a reform is the sum of the effects of its steps, each scaled by its amount and shifted to
+its year. The page therefore holds the answer to one point of each measure, not the model.
+"""
+
+import ast
+from dataclasses import asdict
+
+from modules.circuit.calage import lire_comportements
+from modules.circuit.economie import lire_economie
+from modules.circuit.modele import MESURES, simuler
+from modules.dette_publique.scenarios import base, charger_pack
+from modules.menages.effets import AU_CHOIX, CLES, Part, apres_reactions, au_depart, pib
+from modules.menages.population import construire
+from modules.plans.hypotheses import ecoles, leviers
+from modules.plans.plan import assiettes, vieillissement
+from modules.reformes.reforme import CORRESPONDANCES, Reforme, reformes
+from modules.regles.cas_types import JOUR, lire_cas_types, loi_du_pays
+from modules.regles.legislation import Legislation
+from packs.menages import QUINTILES, TYPES
+
+SUIVIS = ("pib", "emploi", "prix_consommation", "solde_public", "pib_valeur")
+# Shown first on the page; every other figure of the law can be added.
+VEDETTES = (
+    "rsa_base", "prime_bonification", "prime_part", "af_deux", "aspa_seul", "aspa_couple",
+    "csg_non_deductible", "vieillesse_plafonnee", "reduction_grande", "plafond_demi_part",
+)  # fmt: skip
+SYMBOLES = {
+    ast.Add: "+", ast.Sub: "-", ast.Mult: "*", ast.Div: "/",
+    ast.Lt: "<", ast.LtE: "<=", ast.Gt: ">", ast.GtE: ">=", ast.Eq: "==", ast.NotEq: "!=",
+}  # fmt: skip
+
+
+def _court(x: float) -> float:
+    return float(f"{x:.9g}")
+
+
+def noyaux(pays: str) -> dict:
+    """One point of GDP of each measure: activity year after year, then euros gained by each group of households."""
+    eco, c, pop = lire_economie(pays), lire_comportements(), construire(pays)
+    n = len(base(pays)[1].annees)
+    activite, apres, depart = {}, {}, {}
+    for m in MESURES:
+        etats = simuler(eco, c, {m: (1.0,)}, n)
+        activite[m] = {x: [_court(getattr(e, x)) for e in etats] for x in SUIVIS}
+        apres[m] = [[_court(e.argent) for e in apres_reactions(pop, eco, etat, [Part(m, 1.0)])] for etat in etats]
+        effets = {cle: au_depart(pop, [Part(m, 1.0, cle)]) for cle in (CLES if m in AU_CHOIX else ("actuelle",))}
+        depart[m] = {cle: [_court(e.argent) for e in x] for cle, x in effets.items()}
+    services = [_court(e.services) for e in au_depart(pop, [Part("fonctionnement", 1.0)])]
+    return {"activite": activite, "depart": depart, "apres": apres, "services": services}
+
+
+def arbre(n: ast.expr) -> list:
+    """A formula, already checked when it was read, as lists that ecran/regles.js walks through."""
+    match n:
+        case ast.Constant():
+            return ["nb", float(n.value)]
+        case ast.Name():
+            return ["nom", n.id]
+        case ast.Attribute():
+            return ["groupe", n.value.id, n.attr]
+        case ast.BinOp():
+            return ["op", SYMBOLES[type(n.op)], arbre(n.left), arbre(n.right)]
+        case ast.UnaryOp():
+            return ["neg" if isinstance(n.op, ast.USub) else "non", arbre(n.operand)]
+        case ast.BoolOp():
+            return ["et" if isinstance(n.op, ast.And) else "ou", *map(arbre, n.values)]
+        case ast.IfExp():
+            return ["si", arbre(n.test), arbre(n.body), arbre(n.orelse)]
+        case ast.Compare():
+            return ["compare", [SYMBOLES[type(o)] for o in n.ops], [arbre(x) for x in (n.left, *n.comparators)]]
+        case ast.Call():
+            sur_un_nom = n.func.id in ("bareme", "somme", "compte")
+            return ["appel", n.func.id, n.args[0].id if sur_un_nom else None, [arbre(a) for a in n.args[sur_un_nom:]]]
+    raise AssertionError(n)
+
+
+def loi_js(loi: Legislation) -> dict:
+    """The rules in force on the day of the typical households."""
+
+    def texte(t, contenu) -> dict:
+        v = t.au(JOUR)
+        return {"nom": t.nom, "unite": t.unite, "source": v.source, "lien": v.lien, "valeur": contenu(v.contenu)}
+
+    return {
+        "entites": {k: e.membres for k, e in loi.entites.items()},
+        "donnees": {k: {"entite": d.entite, "defaut": d.defaut} for k, d in loi.donnees.items()},
+        "parametres": {k: texte(t, float) for k, t in loi.parametres.items()},
+        "baremes": {k: texte(t, list) for k, t in loi.baremes.items()},
+        "regles": {k: texte(t, lambda f: arbre(f.arbre)) | {"entite": t.entite} for k, t in loi.regles.items()},
+    }
+
+
+def _ecarts_de_regles(r: Reforme) -> dict:
+    """The figures and scales a reform changes. Changed formulas would need the page to be rebuilt: none so far."""
+    avant, apres = loi_js(loi_du_pays(r.plan.pays)), loi_js(loi_du_pays(r.plan.pays, *r.regles))
+    if any(apres["regles"][k]["valeur"] != avant["regles"].get(k, {}).get("valeur") for k in apres["regles"]):
+        raise ValueError(f"{r.plan.nom}: the page changes figures, not formulas")
+    return {
+        genre: {k: v["valeur"] for k, v in apres[genre].items() if v["valeur"] != avant[genre][k]["valeur"]}
+        for genre in ("parametres", "baremes")
+    }
+
+
+def reforme_js(r: Reforme) -> dict:
+    mesures = [asdict(m) | {"part": cle} for m, cle in zip(r.plan.mesures, r.parts, strict=True)]
+    return {"nom": r.plan.nom, "hypothese": r.plan.hypothese, "mesures": mesures, "regles": _ecarts_de_regles(r)}
+
+
+def donnees_simulateur(pays: str = "fr") -> dict:
+    depart, t = base(pays)
+    pop = construire(pays)
+    vieux = vieillissement(pays, "publie", t.annees).values()
+    return {
+        "pays": charger_pack(pays).NOM,
+        "depart": asdict(depart),
+        "trajectoire": asdict(t),
+        "vieux": [sum(p[i] for p in vieux) / 100 for i in range(len(t.annees))],
+        "leviers": {k: v for k, v in leviers().items() if k in CORRESPONDANCES},
+        "assiettes": assiettes(pays),
+        "correspondances": CORRESPONDANCES,
+        "parts": CLES,
+        "ecoles": [asdict(e) for e in ecoles().values()],
+        "noyaux": noyaux(pays),
+        "groupes": [[g.quintile, g.type, g.menages, g.unites, _court(g.revenu)] for g in pop.groupes],
+        "annee_menages": pop.annee,
+        "pib_menages": pib(pop),
+        "quintiles": QUINTILES,
+        "types": TYPES,
+        "loi": loi_js(loi_du_pays(pays)),
+        "jour": JOUR,
+        "vedettes": VEDETTES,
+        "cas_types": {k: asdict(c) for k, c in lire_cas_types(pays).items()},
+        # A reform with its own reactions needs the circuit itself: only the command line reads it.
+        "reformes": {k: reforme_js(r) for k, r in reformes().items() if not r.reactions and r.plan.pays == pays},
+    }

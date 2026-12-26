@@ -1,0 +1,4 @@
+nom = "Doubler la bonification de la prime d'activité"
+hypothese = "Les salariés proches du Smic gagnent, ceux qui n'ont pas de travail ou une retraite ne gagnent rien."
+ecrite_le = 2026-12-26
+regles = ["regles/prime-doublee.toml"]

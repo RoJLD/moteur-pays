@@ -1,0 +1,128 @@
+# modules
+
+Pieces that plug into the base: a macroeconomic model, taxes and benefits, public debt. One folder each.
+
+`dette_publique/` projects the public debt. Short debt follows the short rate at once; longer debt keeps its old coupons
+until it falls due, so a rate rise bites slowly. The primary balance is constant after the last targeted deficit. An effort
+costs activity through one multiplier, and that loss is permanent, which is the unfavourable case. `placements` is what a country borrows
+beyond its deficit to hold assets; it is zero unless its calibration says otherwise. Not modelled:
+what `plans/` adds below.
+
+`plans/` reads a recovery plan under one school of thought. Each measure acts on GDP by its age, as a study measured it, and
+that loss may fade, unlike the single multiplier above. It also adds what `dette_publique` leaves out by default: rates that
+rise with the debt, ageing, indexed bonds, cash reserves (`emprunts_an`). With all of them off, it gives the same baseline.
+
+`python lancer.py modeles` gives the engine the GDP path of Mésange or ThreeME and compares the public balance found.
+Spending comes within 0.15 point of GDP of both. A VAT cut costs 0.3 point too much against Mésange, and lower employer
+contributions 0.4: the engine misses what jobs and prices bring back to the budget, so it is too harsh on tax cuts, and too
+kind to tax rises.
+
+`branches/` tells who depends on whom among 38 branches: suppliers, customers, imports, and what a demand sets in motion. It is
+Leontief's model: fixed recipes, no shortage, income not spent again.
+
+```
+python lancer.py branches [fr|us]          # every branch: weight, pull on the others, imports, exports
+python lancer.py branches CL               # one branch
+python lancer.py branches scenarios/branches/plan-construction.toml
+python lancer.py branches importations     # what households, government, investment and exports contain
+python lancer.py branches carbone          # emissions of each branch, and for whom
+python lancer.py branches scenarios/branches/petrole-plus-10-euros.toml
+python lancer.py branches scenarios/branches/taxe-carbone-100-euros.toml
+python lancer.py branches controles us
+```
+
+Prices travel the same way: a dearer import or a carbon tax raises costs branch after branch, and every euro is traced to who
+pays it. Quantities and wages do not react, so it is the bill before anyone adapts. Emissions abroad are not counted, and a tax
+at the border assumes that imports are made as they are at home.
+
+Its checks do not all pass. Foreign content matches Insee and the OECD within 2 points for domestic demand as a whole,
+and Insee for French exports. It is 3 points above the OECD for French investment, and 4 to 6 points above it for exports. Why
+is not established; the OECD works from its own world table. A barrel 10 EUR dearer gives 0.29 point of household spending,
+against 0.31 to 0.36 at Banque de France. Emissions for domestic demand are 6 to 8 % above Insee's.
+
+## The circuit
+
+`circuit/` makes activity a result instead of a figure typed in. Households, firms, banks, government and the rest of the world
+pay each other; every payment has a payer and a receiver, so the five balances add up to zero. A measure moves income or costs,
+then spending, jobs, wages, prices and foreign trade answer. France only: it is the only country read here that publishes both its
+branches and its cash benefits.
+
+```
+python lancer.py circuit                              # seven measures, 1 point of GDP each
+python lancer.py circuit cotisations_employeurs       # year by year, debt included, and who pays whom
+python lancer.py circuit tva=-0.5 prestations=0.5     # several at once; a negative amount brings money in
+python lancer.py circuit tva retour_au_travail=0.6    # another reaction for this run
+python lancer.py circuit reactions                    # the 18 reactions, their ranges and sources
+python lancer.py circuit controles
+```
+
+Firms hire when labour costs less and invest when sales rise or capital costs less. Sizes come from the country's accounts. Most
+long-run reactions are read in Mésange 2017; nine others, mostly speeds, are fitted on two of its variants, and four of those end
+up at the edge of their range. So agreement with these two variants (GDP and public balance, within 0.3 point over ten years)
+proves little.
+
+The two variants left out of the fit do not pass. Public services raise GDP by 1.5 % the first year against 0.8 in Mésange 2026.
+A VAT cut follows Mésange for two years, then pays for itself by year ten, which Mésange does not find: it leaves a loss of 0.4
+point. The circuit is therefore too kind to tax cuts, where `dette_publique` alone is too harsh. Jobs are not compared.
+
+Left out: central bank, interest rates that answer to debt, effect of wealth on spending, skills, public jobs apart from private
+ones, and what public investment adds to productivity.
+
+## Who gains, who loses
+
+`menages/` splits France's households into forty groups, five levels of income by eight family situations. How many there are in
+each is published; their wages, taxes and benefits are estimated so that every published total is found again, by income and by
+family. Only the OECD's public tables are used, no survey file.
+
+`python lancer.py menages tva=-0.5 prestations:modestes=0.5` gives the gain or loss of each group on day one, then after five
+years once the circuit has moved wages, prices and jobs. A group's gain is an average: inside it some gain and others lose, and
+nothing here says how many. New jobs are shared like today's wages, so the unemployed who find one are not seen. Wages and
+benefits follow prices fully after five years, VAT included, which is favourable to households.
+
+Against Insee's survey, shares of income and of direct taxes come within 2 points for each fifth, but one: the top fifth pays
+59 % of direct taxes here and 63 % at Insee. VAT by product is our reading of the legal rates.
+
+`reformes/` reads one file per reform, in the format of `plans/`, and gives all of it at once: see `reformes/README.md`. The
+circuit gives every household the same reaction, so taxing the rich slows spending too much, and helping the poor lifts it too
+little.
+
+## Dated rules
+
+`regles/` applies taxes and benefits written as TOML, each version dated and tied to its article. France's
+own, as of September 2026, are in `packs/fr/regles/`; `tests/regles/` holds an imaginary country that shows the whole format.
+
+```
+python lancer.py cas-types                                     # fifteen French households: net wage, taxes, benefits
+python lancer.py cas-types reformes/regles/prime-doublee.toml  # who gains or loses under other rules
+python lancer.py cas-types couple_un_smic                      # one household, every step down to the article
+python lancer.py cas-types salaire parent_smic                 # what is kept of a pay rise, as the wage goes up
+```
+
+```toml
+[parametres.plafond_aide]            # a figure; [baremes.x] is a scale, with tranches = [[threshold, rate], ...]
+nom = "Plafond de l'aide au logement"
+[[parametres.plafond_aide.versions]]
+debut = 2026-01-01                   # runs until the next version, or until `fin`, excluded
+valeur = 1500
+source = "Code fictif, art. 5"       # `lien` can hold its address
+
+[regles.aide]
+nom = "Aide au logement"
+entite = "foyer"
+[[regles.aide.versions]]
+debut = 2022-07-01
+formule = "min(loyer * 0.2, plafond_aide) if revenu < 40000 else 0"
+source = "Code fictif, art. 5"
+```
+
+- A formula reads the data, rules and figures of its own entity, `foyer.revenu` from the group a person belongs to, and
+  `somme(salaire)`, `compte(enfant)` or `nombre()` over a group's members. Also: `bareme(impot, x)`, `min`, `max`, `abs`,
+  `arrondi(x, pas)`, `tronque(x, pas)`, `puissance(x, n)`, `and`, `or`, `not`. Anything else is refused.
+- A reform is a file read after the country's: it wins while it is in force, even over a later version already voted.
+- A rule not in force that day gives 0. A figure or a scale not in force that day is an error.
+- `python lancer.py regles tests/regles/cas.toml` explains each result down to the data, then compares with the reform.
+
+`deliberation/` turns a proposal into a decision that can be checked: `textes` (compare, amend, keep arguments on their
+passage), `votes`, `assemblees` (notice, quorum, minutes) and `actes` (a register whose past cannot change unnoticed).
+`demarches/` follows a request from its form to the appeal. Both read the law of each body in `regles/`; `reglement.py` holds
+what they share. Not done yet: accounts and proof of who signed or voted, screens, entitlement to what is asked.

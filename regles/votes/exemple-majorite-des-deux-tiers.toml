@@ -1,0 +1,4 @@
+nom = "Majorité des deux tiers"
+source = "Exemple, à adapter aux statuts du groupe"
+methode = "majorite"
+conditions = [{ part = "2/3", strict = false }]

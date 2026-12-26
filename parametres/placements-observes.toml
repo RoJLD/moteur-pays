@@ -1,0 +1,19 @@
+nom = "Même définition, et l'emprunt au-delà du déficit prolongé au rythme passé"
+raison = "Voir ce que devient la dette si chaque pays continue d'emprunter au-delà de son déficit autant qu'en moyenne depuis 2016. C'est un prolongement du passé, pas une explication."
+perimetre = "large"
+
+[fr.placements]
+2026 = 0.3
+source = "Moyenne 2016 à 2025 de la hausse de la dette moins le déficit, en % du PIB (extraits)"
+
+[us.placements]
+2026 = 0.4
+source = "Moyenne 2016 à 2025 de la hausse de la dette moins le déficit, en % du PIB (extraits)"
+
+[kr.placements]
+2026 = 3.3
+source = "Moyenne 2016 à 2025 de la hausse de la dette moins le déficit, en % du PIB (extraits)"
+
+[jp.placements]
+2025 = 1.3
+source = "Moyenne 2016 à 2024 de la hausse de la dette moins le déficit, en % du PIB (extraits)"

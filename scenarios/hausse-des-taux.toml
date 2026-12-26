@@ -1,0 +1,8 @@
+nom = "Taux plus hauts de 1 point"
+pack = "fr"
+hypothese = "La charge d'intérêts monte peu la première année puis s'alourdit d'année en année, vers 40 Md€ de plus à terme."
+ecrite_le = 2026-12-26
+
+[choc]
+debut = 2027
+taux = 1.0  # points added to the rate on new borrowing

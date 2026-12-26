@@ -1,0 +1,866 @@
+annee,de,vers,operation,montant,fonction,detail,programme
+2025,S11,etat,D51O,305.000,,Contribution de la Caisse des dépôts et consignations représentative de l'impôt sur les sociétés,
+2025,S11,etat,D51O,8000.000,,Contribution exceptionnelle sur les bénéfices des grandes entreprises,
+2025,S11,etat,D51O,1575.000,,Contribution sociale sur les bénéfices des sociétés,
+2025,S11,etat,D51O,79769.187,,Impôt sur les sociétés,
+2025,S1M,etat,D5,2440.168,,Impôt sur la fortune immobilière,
+2025,S1M,etat,D51M,120191.488,,Impôt sur le revenu,
+2025,S1M,etat,D9,4133.192,,Mutations à titre gratuit entre vifs (donations),
+2025,S1M,etat,D9,15652.012,,Mutations à titre gratuit par décès,
+2025,S1N,etat,D2,42.491,,Amendes et confiscations,
+2025,S1N,etat,D2,478.962,,Autres conventions et actes civils,
+2025,S1N,etat,D2,4.563,,Autres droits et recettes accessoires,
+2025,S1N,etat,D2,117.846,,Autres droits et recettes à différents titres,
+2025,S1N,etat,D2,4406.000,,Autres taxes,
+2025,S1N,etat,D2,7813.756,,Autres taxes intérieures,
+2025,S1N,etat,D2,736.946,,Contribution de sécurité immobilière,
+2025,S1N,etat,D2,40.000,,Contribution sur la rente infra-marginale de la production d'électricité,
+2025,S1N,etat,D2,97.185,,Mutations à titre onéreux d'immeubles et droits immobiliers,
+2025,S1N,etat,D2,556.019,,"Mutations à titre onéreux de créances, rentes, prix d'offices",
+2025,S1N,etat,D2,257.225,,Mutations à titre onéreux de fonds de commerce,
+2025,S1N,etat,D2,0.767,,Mutations à titre onéreux de meubles corporels,
+2025,S1N,etat,D2,1386.348,,Produit de la taxe additionnelle à la taxe sur les certifications d'immatriculation des véhicules,
+2025,S1N,etat,D2,2966.713,,Produits des jeux exploités par la Française des jeux (hors paris sportifs),
+2025,S1N,etat,D2,402.005,,Prélèvement sur le produit brut des paris hippiques,
+2025,S1N,etat,D2,125.722,,Prélèvement sur les jeux de cercle en ligne,
+2025,S1N,etat,D2,954.512,,Prélèvement sur les paris sportifs,
+2025,S1N,etat,D2,432.276,,Prélèvement sur les sommes versées par les organismes d'assurances et assimilés à raison des contrats d'assurances en cas de décès,
+2025,S1N,etat,D2,973.694,,Prélèvements sur le produit des jeux dans les casinos,
+2025,S1N,etat,D2,203.338,,Recettes diverses et pénalités,
+2025,S1N,etat,D2,50.591,,Redevances sanitaires d'abattage et de découpage,
+2025,S1N,etat,D2,652.832,,Taxe de publicité foncière,
+2025,S1N,etat,D2,67.000,,Taxe et droits de consommation sur les tabacs,
+2025,S1N,etat,D2,1294.000,,Taxe générale sur les activités polluantes,
+2025,S1N,etat,D2,18057.962,,Taxe intérieure de consommation sur les produits énergétiques,
+2025,S1N,etat,D2,179.916,,Taxe spéciale sur certains véhicules routiers,
+2025,S1N,etat,D2,17.913,,Taxe sur certaines dépenses de publicité,
+2025,S1N,etat,D2,559.619,,Taxe sur les installations nucléaires de base,
+2025,S1N,etat,D2,200.000,,Taxe sur les rachats d'actions,
+2025,S1N,etat,D2,1868.000,,Taxe sur les transactions financières,
+2025,S1N,etat,D2,25.381,,Taxes sur les stations et liaisons radioélectriques privées,
+2025,S1N,etat,D2,519.574,,Timbre unique,
+2025,S1N,etat,D211,189900.693,,Taxe sur la valeur ajoutée,
+2025,S1N,etat,D4,14.782,,Autres dividendes et recettes assimilées,
+2025,S1N,etat,D4,1.418,,Autres revenus du Domaine,
+2025,S1N,etat,D4,10.663,,Autres revenus du domaine public,
+2025,S1N,etat,D4,1466.600,,Produits des participations de l'État dans des entreprises financières,
+2025,S1N,etat,D4,4471.576,,Produits des participations de l'État dans des entreprises non financières et bénéfices des établissements publics non financiers,
+2025,S1N,etat,D4,319.000,,Redevances d'usage des fréquences radioélectriques,
+2025,S1N,etat,D4,381.551,,Revenus du domaine privé,
+2025,S1N,etat,D4,911.049,,Revenus du domaine public non militaire,
+2025,S1N,etat,D41,130.000,,Intérêts des autres prêts et avances,
+2025,S1N,etat,D41,37.682,,Intérêts des prêts du fonds de développement économique et social,
+2025,S1N,etat,D41,352.000,,Intérêts des prêts à des banques et à des États étrangers,
+2025,S1N,etat,D41,73.056,,Prêts et avances à divers services de l’État ou organismes gérant des services publics,
+2025,S1N,etat,D5,2898.900,,Autres impôts directs perçus par voie d'émission de rôles,
+2025,S1N,etat,D5,2000.000,,Contribution différentielle applicable à certains contribuables titulaires de très hauts revenus,
+2025,S1N,etat,D5,2.292,,Cotisation foncière des entreprises,
+2025,S1N,etat,D5,0.823,,Cotisation minimale de taxe professionnelle,
+2025,S1N,etat,D5,1.205,,Cotisation nationale de péréquation de taxe professionnelle,
+2025,S1N,etat,D5,4024.859,,Cotisation sur la valeur ajoutée des entreprises,
+2025,S1N,etat,D5,27.125,,Cotisations perçues au titre de la participation des employeurs à l'effort de construction,
+2025,S1N,etat,D5,1.135,,Prélèvement exceptionnel de 25% sur les distributions de bénéfices,
+2025,S1N,etat,D5,15143.898,,Prélèvements de solidarité,
+2025,S1N,etat,D5,158.745,,Prélèvements sur les entreprises d'assurance,
+2025,S1N,etat,D5,1214.508,,Recettes diverses,
+2025,S1N,etat,D5,5100.000,,Retenues à la source et prélèvements sur les revenus de capitaux mobiliers et le prélèvement sur les bons anonymes,
+2025,S1N,etat,D5,1129.220,,Retenues à la source sur certains bénéfices non commerciaux et de l'impôt sur le revenu,
+2025,S1N,etat,D5,45.425,,Taxe de participation des employeurs au financement de la formation professionnelle continue,
+2025,S1N,etat,D5,118.765,,"Taxe forfaitaire sur les métaux précieux, les bijoux, les objets d'art, de collection et d'antiquité",
+2025,S1N,etat,D5,17.109,,"Taxe sur les locaux à usage de bureaux, les locaux commerciaux et de stockage",
+2025,S1N,etat,D5,774.000,,Taxe sur les services numériques,
+2025,S1N,etat,D5,235.549,,Taxe sur les surfaces commerciales,
+2025,S1N,etat,D7,463.847,,Autres produits divers,
+2025,S1N,etat,D7,0.051,,Commissions et frais de trésorerie perçus par l'État dans le cadre de son activité régalienne,
+2025,S1N,etat,D7,287.883,,Divers produits de la rémunération de la garantie de l'État,
+2025,S1N,etat,D7,6.863,,Frais d'inscription,
+2025,S1N,etat,D7,8.325,,Frais de justice et d'instance,
+2025,S1N,etat,D7,6.703,,Frais de poursuite,
+2025,S1N,etat,D7,40.037,,Intérêts divers (hors immobilisations financières),
+2025,S1N,etat,D7,0.002,,Intérêts moratoires,
+2025,S1N,etat,D7,1092.052,,Produit des autres amendes et condamnations pécuniaires,
+2025,S1N,etat,D7,769.878,,Produits des amendes de la police de la circulation et du stationnement routiers,
+2025,S1N,etat,D7,727.989,,Produits des amendes prononcées par les autorités de la concurrence,
+2025,S1N,etat,D7,116.389,,Produits des amendes prononcées par les autres autorités administratives indépendantes,
+2025,S1N,etat,D7,289.355,,Produits des chancelleries diplomatiques et consulaires,
+2025,S1N,etat,D7,497.741,,Produits divers,
+2025,S1N,etat,D7,200.000,,Prélèvements sur les fonds d'épargne gérés par la Caisse des Dépôts et Consignations,
+2025,S1N,etat,D7,3.192,,Pénalités,
+2025,S1N,etat,D7,412.162,,Recettes accidentelles,
+2025,S1N,etat,D7,2.894,,Recettes diverses en provenance de l'étranger,
+2025,S1N,etat,D7,6.794,,Recouvrement des indemnisations versées par l'État au titre des expulsions locatives,
+2025,S1N,etat,D7,118.370,,Recouvrements après admission en non-valeur,
+2025,S1N,etat,D7,13.133,,Recouvrements poursuivis à l'initiative de l'agence judiciaire de l'Etat,
+2025,S1N,etat,D7,13.891,,Redevances et divers produits pour frais de contrôle et de gestion,
+2025,S1N,etat,D7,3.671,,Remboursement de certaines exonérations de taxe foncière sur les propriétés non bâties (art.109 de la loi de finances pour 1992),
+2025,S1N,etat,D7,5.820,,Remboursement des frais de scolarité et accessoires,
+2025,S1N,etat,D7,697.800,,Reversements au titre des procédures de soutien financier au commerce extérieur,
+2025,S1N,etat,D7,1.880,,Reversements de Natixis,
+2025,S1N,etat,D7,52.772,,Reversements de fonds sur les dépenses des ministères ne donnant pas lieu à rétablissement de crédits,
+2025,S1N,etat,D7,62.607,,Récupération d'indus,
+2025,S1N,etat,F4,566.800,,"Autres remboursements d'avances, de prêts et d'autres créances immobilisées",
+2025,S1N,etat,F4,100.900,,Avances remboursables sous conditions consenties à l'aviation civile,
+2025,S1N,etat,F4,6.814,,Reversement au titre des créances garanties par l'État,
+2025,S1N,etat,P11,1086.407,,Autres frais d'assiette et de recouvrement,
+2025,S1N,etat,P11,746.674,,Autres recettes diverses,
+2025,S1N,etat,P11,0.017,,Produits de la vente de divers biens,
+2025,S1N,etat,P11,3.585,,Produits de la vente de divers services,
+2025,S1N,etat,P11,37.272,,Rémunération des prestations assurées par les services du Trésor Public au titre de la collecte de l'épargne,
+2025,etat,S1313,D73,187.976,GF0108,Dotation de compensation de la réforme de la taxe professionnelle (communes),
+2025,etat,S1313,D73,1204.315,GF0108,Dotation de compensation de la réforme de la taxe professionnelle (départements),
+2025,etat,S1313,D73,278.464,GF0108,Dotation de compensation de la réforme de la taxe professionnelle (régions),
+2025,etat,S1313,D73,740.565,GF0108,Dotation de compensation de la réforme de la taxe professionnelle (établissements publics de coopération intercommunale),
+2025,etat,S1313,D73,4.000,GF0108,Dotation de compensation de la réforme de la taxe sur les logements vacants pour les communes et les établissements publics de coopération intercommunale percevant la taxe d'habitation sur les logements vacants,
+2025,etat,S1313,D73,30.000,GF0108,Dotation de compensation des pertes de bases de la taxe professionnelle et de redevance des mines des communes et de leurs groupements,
+2025,etat,S1313,D73,107.000,GF0108,Dotation de compensation liée au processus de départementalisation de Mayotte,
+2025,etat,S1313,D73,214.278,GF0108,Dotation de garantie des reversements des fonds départementaux de taxe professionnelle,
+2025,etat,S1313,D73,326.317,GF0108,Dotation départementale d'équipement des collèges,
+2025,etat,S1313,D73,2.686,GF0108,Dotation globale de construction et d'équipement scolaire,
+2025,etat,S1313,D73,378.004,GF0108,Dotation pour transferts de compensations d'exonérations de fiscalité directe locale,
+2025,etat,S1313,D73,661.186,GF0108,Dotation régionale d'équipement scolaire,
+2025,etat,S1313,D73,123.506,GF0108,Dotation élu local,
+2025,etat,S1313,D73,6.822,GF0108,Fonds de compensation des nuisances aéroportuaires,
+2025,etat,S1313,D73,431.738,GF0108,Fonds de mobilisation départementale pour l'insertion,
+2025,etat,S1313,D73,42.947,GF0108,Prélèvement sur les recettes de l'État au profit de la collectivité de Corse,
+2025,etat,S1313,D73,122.559,GF0108,Prélèvement sur les recettes de l'État au profit des régions au titre de la neutralisation financière de la réforme de l'apprentissage,
+2025,etat,S1313,D73,6846.000,GF0108,Prélèvement sur les recettes de l'État au profit du Fonds de compensation pour la taxe sur la valeur ajoutée (FCTVA),
+2025,etat,S1313,D73,710.857,GF0108,Prélèvement sur les recettes de l'État au titre de la compensation d'exonérations relatives à la fiscalité locale,
+2025,etat,S1313,D73,4291.099,GF0108,Prélèvement sur les recettes de l'État au titre de la compensation de la réduction de 50 % des valeurs locatives de taxe foncière sur les propriétés bâties et de cotisation foncière des entreprises des locaux industriels,
+2025,etat,S1313,D73,33.366,GF0108,Prélèvement sur les recettes de l'État au titre de la compensation de la réforme de 2023 de la taxe sur les logements vacants pour les communes et les établissements publics de coopération intercommunale percevant la taxe d'habitation sur les logements vacants,
+2025,etat,S1313,D73,3.000,GF0108,Prélèvement sur les recettes de l'État au titre de la compensation des communes et des établissements publics de coopération intercommunale contributeurs au fonds national de garantie individuelle des ressources (FNGIR) subissant une perte de base de cotisation foncière des entreprises,
+2025,etat,S1313,D73,48.021,GF0108,Prélèvement sur les recettes de l'État au titre de la compensation des pertes de recettes liées au relèvement du seuil d'assujettissement des entreprises au versement transport,
+2025,etat,S1313,D73,3.300,GF0108,Prélèvement sur les recettes de l'État au titre de la compensation et du lissage des pertes exceptionnelles de recettes de taxe foncière sur les propriétés bâties,
+2025,etat,S1313,D73,90.552,GF0108,Prélèvement sur les recettes de l'État au titre de la dotation globale d'autonomie de la Polynésie française,
+2025,etat,S1313,D73,27244.687,GF0108,Prélèvement sur les recettes de l'État au titre de la dotation globale de fonctionnement,
+2025,etat,S1313,D73,4.253,GF0108,Prélèvement sur les recettes de l'État au titre de la dotation spéciale pour le logement des instituteurs,
+2025,etat,S1313,D73,24.400,GF0108,Prélèvement sur les recettes de l'État en faveur des communes nouvelles,
+2025,etat,S1313,D73,27.000,GF0108,Prélèvement sur les recettes de l’État au profit de la collectivité territoriale de Guyane,
+2025,etat,ue,D76,23320.855,GF0108,Prélèvement sur les recettes de l'État au profit du budget de l'Union européenne,
+2025,ministere_affaires_etrangeres,S11,D3,88.214,,Transferts aux entreprises,209
+2025,ministere_affaires_etrangeres,S11,D3,738.000,,Transferts aux entreprises,384
+2025,ministere_affaires_etrangeres,S1313,D73,7.000,,Transferts aux collectivités territoriales,209
+2025,ministere_affaires_etrangeres,S1M,D1,9.754,,Prestations sociales et allocations diverses aux agents,105
+2025,ministere_affaires_etrangeres,S1M,D1,1057.738,,Rémunérations,105
+2025,ministere_affaires_etrangeres,S1M,D62,5.007,,Transferts aux ménages,105
+2025,ministere_affaires_etrangeres,S1M,D62,130.000,,Transferts aux ménages,151
+2025,ministere_affaires_etrangeres,S1M,D62,82.637,,Transferts aux ménages,185
+2025,ministere_affaires_etrangeres,S1M,D62,7.881,,Transferts aux ménages,209
+2025,ministere_affaires_etrangeres,S1N,D1,276.273,,Cotisations de l'employeur,105
+2025,ministere_affaires_etrangeres,S1N,D73,470.733,,Subventions pour charges de service public,185
+2025,ministere_affaires_etrangeres,S1N,D75,849.668,,Transferts aux autres collectivités,105
+2025,ministere_affaires_etrangeres,S1N,D75,3.978,,Transferts aux autres collectivités,151
+2025,ministere_affaires_etrangeres,S1N,D75,72.973,,Transferts aux autres collectivités,185
+2025,ministere_affaires_etrangeres,S1N,D75,2297.068,,Transferts aux autres collectivités,209
+2025,ministere_affaires_etrangeres,S1N,D75,140.328,,Transferts aux autres collectivités,370
+2025,ministere_affaires_etrangeres,S1N,P2,397.778,,Fonctionnement,105
+2025,ministere_affaires_etrangeres,S1N,P2,22.953,,Fonctionnement,151
+2025,ministere_affaires_etrangeres,S1N,P2,49.592,,Fonctionnement,185
+2025,ministere_affaires_etrangeres,S1N,P2,9.800,,Fonctionnement,209
+2025,ministere_affaires_etrangeres,S1N,P5,103.427,,Investissement corporel,105
+2025,ministere_agriculture,S11,D3,1388.424,,Transferts aux entreprises,149
+2025,ministere_agriculture,S11,D3,31.207,,Transferts aux entreprises,206
+2025,ministere_agriculture,S11,D3,448.500,,Transferts aux entreprises,381
+2025,ministere_agriculture,S1313,D73,62.649,,Transferts aux collectivités territoriales,143
+2025,ministere_agriculture,S1313,D73,167.667,,Transferts aux collectivités territoriales,149
+2025,ministere_agriculture,S1313,D73,0.028,,Transferts aux collectivités territoriales,206
+2025,ministere_agriculture,S1313,D73,0.500,,Transferts aux collectivités territoriales,215
+2025,ministere_agriculture,S1M,D1,1.931,,Prestations sociales et allocations diverses aux agents,142
+2025,ministere_agriculture,S1M,D1,8.687,,Prestations sociales et allocations diverses aux agents,143
+2025,ministere_agriculture,S1M,D1,2.501,,Prestations sociales et allocations diverses aux agents,206
+2025,ministere_agriculture,S1M,D1,7.785,,Prestations sociales et allocations diverses aux agents,215
+2025,ministere_agriculture,S1M,D1,152.708,,Rémunérations,142
+2025,ministere_agriculture,S1M,D1,751.535,,Rémunérations,143
+2025,ministere_agriculture,S1M,D1,233.929,,Rémunérations,206
+2025,ministere_agriculture,S1M,D1,369.397,,Rémunérations,215
+2025,ministere_agriculture,S1M,D62,35.462,,Transferts aux ménages,142
+2025,ministere_agriculture,S1M,D62,89.888,,Transferts aux ménages,143
+2025,ministere_agriculture,S1M,D62,5.338,,Transferts aux ménages,149
+2025,ministere_agriculture,S1N,D1,106.441,,Cotisations de l'employeur,142
+2025,ministere_agriculture,S1N,D1,416.099,,Cotisations de l'employeur,143
+2025,ministere_agriculture,S1N,D1,122.350,,Cotisations de l'employeur,206
+2025,ministere_agriculture,S1N,D1,198.068,,Cotisations de l'employeur,215
+2025,ministere_agriculture,S1N,D73,77.161,,Subventions pour charges de service public,142
+2025,ministere_agriculture,S1N,D73,497.644,,Subventions pour charges de service public,149
+2025,ministere_agriculture,S1N,D73,78.901,,Subventions pour charges de service public,206
+2025,ministere_agriculture,S1N,D73,1.175,,Subventions pour charges de service public,215
+2025,ministere_agriculture,S1N,D75,39.303,,Transferts aux autres collectivités,142
+2025,ministere_agriculture,S1N,D75,390.504,,Transferts aux autres collectivités,143
+2025,ministere_agriculture,S1N,D75,190.501,,Transferts aux autres collectivités,149
+2025,ministere_agriculture,S1N,D75,204.479,,Transferts aux autres collectivités,206
+2025,ministere_agriculture,S1N,D75,67.856,,Transferts aux autres collectivités,775
+2025,ministere_agriculture,S1N,D75,77.570,,Transferts aux autres collectivités,776
+2025,ministere_agriculture,S1N,D9,18.372,,Subventions pour charges d'investissement,142
+2025,ministere_agriculture,S1N,D9,54.225,,Subventions pour charges d'investissement,149
+2025,ministere_agriculture,S1N,D9,2.000,,Subventions pour charges d'investissement,206
+2025,ministere_agriculture,S1N,F5,0.722,,Dotations en fonds propres,143
+2025,ministere_agriculture,S1N,P2,0.150,,Fonctionnement,142
+2025,ministere_agriculture,S1N,P2,10.970,,Fonctionnement,143
+2025,ministere_agriculture,S1N,P2,141.574,,Fonctionnement,149
+2025,ministere_agriculture,S1N,P2,180.227,,Fonctionnement,206
+2025,ministere_agriculture,S1N,P2,65.749,,Fonctionnement,215
+2025,ministere_agriculture,S1N,P2,0.074,,Fonctionnement,775
+2025,ministere_agriculture,S1N,P2,0.500,,Fonctionnement,776
+2025,ministere_agriculture,S1N,P5,13.100,,Investissement corporel,149
+2025,ministere_agriculture,S1N,P5,11.655,,Investissement corporel,215
+2025,ministere_agriculture,S1N,P5,4.860,,Investissement incorporel,206
+2025,ministere_agriculture,S1N,P5,13.860,,Investissement incorporel,215
+2025,ministere_armees,S11,D3,0.416,,Transferts aux entreprises,144
+2025,ministere_armees,S11,D3,0.152,,Transferts aux entreprises,212
+2025,ministere_armees,S1313,D73,0.950,,Transferts aux collectivités territoriales,169
+2025,ministere_armees,S1313,D73,4.741,,Transferts aux collectivités territoriales,212
+2025,ministere_armees,S1M,D1,395.495,,Prestations sociales et allocations diverses aux agents,212
+2025,ministere_armees,S1M,D1,11768.667,,Rémunérations,212
+2025,ministere_armees,S1M,D62,0.068,,Transferts aux ménages,144
+2025,ministere_armees,S1M,D62,1649.284,,Transferts aux ménages,169
+2025,ministere_armees,S1M,D62,382.345,,Transferts aux ménages,178
+2025,ministere_armees,S1M,D62,0.538,,Transferts aux ménages,212
+2025,ministere_armees,S1N,D1,11062.383,,Cotisations de l'employeur,212
+2025,ministere_armees,S1N,D73,320.290,,Subventions pour charges de service public,144
+2025,ministere_armees,S1N,D73,81.895,,Subventions pour charges de service public,169
+2025,ministere_armees,S1N,D73,65.876,,Subventions pour charges de service public,178
+2025,ministere_armees,S1N,D73,137.249,,Subventions pour charges de service public,191
+2025,ministere_armees,S1N,D73,131.477,,Subventions pour charges de service public,212
+2025,ministere_armees,S1N,D75,132.113,,Transferts aux autres collectivités,144
+2025,ministere_armees,S1N,D75,352.111,,Transferts aux autres collectivités,146
+2025,ministere_armees,S1N,D75,18.392,,Transferts aux autres collectivités,169
+2025,ministere_armees,S1N,D75,37.900,,Transferts aux autres collectivités,178
+2025,ministere_armees,S1N,D75,12.865,,Transferts aux autres collectivités,212
+2025,ministere_armees,S1N,D9,50.086,,Subventions pour charges d'investissement,144
+2025,ministere_armees,S1N,D9,11.940,,Subventions pour charges d'investissement,169
+2025,ministere_armees,S1N,D9,1.955,,Subventions pour charges d'investissement,178
+2025,ministere_armees,S1N,D9,12.770,,Subventions pour charges d'investissement,191
+2025,ministere_armees,S1N,D9,36.851,,Subventions pour charges d'investissement,212
+2025,ministere_armees,S1N,P2,1325.337,,Fonctionnement,144
+2025,ministere_armees,S1N,P2,3957.746,,Fonctionnement,146
+2025,ministere_armees,S1N,P2,57.977,,Fonctionnement,169
+2025,ministere_armees,S1N,P2,11321.602,,Fonctionnement,178
+2025,ministere_armees,S1N,P2,701.334,,Fonctionnement,212
+2025,ministere_armees,S1N,P5,240.470,,Investissement corporel,144
+2025,ministere_armees,S1N,P5,14379.662,,Investissement corporel,146
+2025,ministere_armees,S1N,P5,0.180,,Investissement corporel,169
+2025,ministere_armees,S1N,P5,2502.579,,Investissement corporel,178
+2025,ministere_armees,S1N,P5,749.290,,Investissement corporel,212
+2025,ministere_armees,S1N,P5,7.443,,Investissement incorporel,144
+2025,ministere_armees,S1N,P5,5.813,,Investissement incorporel,178
+2025,ministere_armees,S1N,P5,55.937,,Investissement incorporel,212
+2025,ministere_comptes_publics,S11,D3,111489.622,,Transferts aux entreprises,200
+2025,ministere_comptes_publics,S11,D3,1422.000,,Transferts aux entreprises,201
+2025,ministere_comptes_publics,S11,D3,59.100,,Transferts aux entreprises,302
+2025,ministere_comptes_publics,S11,D3,50.000,,Transferts aux entreprises,362
+2025,ministere_comptes_publics,S11,D3,13.537,,Transferts aux entreprises,363
+2025,ministere_comptes_publics,S1313,D73,0.010,,Transferts aux collectivités territoriales,156
+2025,ministere_comptes_publics,S1313,D73,2976.825,,Transferts aux collectivités territoriales,201
+2025,ministere_comptes_publics,S1313,D73,0.250,,Transferts aux collectivités territoriales,349
+2025,ministere_comptes_publics,S1M,D1,55.346,,Prestations sociales et allocations diverses aux agents,156
+2025,ministere_comptes_publics,S1M,D1,10.394,,Prestations sociales et allocations diverses aux agents,218
+2025,ministere_comptes_publics,S1M,D1,6.458,,Prestations sociales et allocations diverses aux agents,302
+2025,ministere_comptes_publics,S1M,D1,0.623,,Prestations sociales et allocations diverses aux agents,368
+2025,ministere_comptes_publics,S1M,D1,64312.778,,Prestations sociales et allocations diverses aux agents,741
+2025,ministere_comptes_publics,S1M,D1,2082.610,,Prestations sociales et allocations diverses aux agents,742
+2025,ministere_comptes_publics,S1M,D1,17.000,,Prestations sociales et allocations diverses aux agents,743
+2025,ministere_comptes_publics,S1M,D1,0.276,,Rémunérations,148
+2025,ministere_comptes_publics,S1M,D1,4204.735,,Rémunérations,156
+2025,ministere_comptes_publics,S1M,D1,318.590,,Rémunérations,218
+2025,ministere_comptes_publics,S1M,D1,851.842,,Rémunérations,302
+2025,ministere_comptes_publics,S1M,D1,1.500,,Rémunérations,349
+2025,ministere_comptes_publics,S1M,D1,35.943,,Rémunérations,368
+2025,ministere_comptes_publics,S1M,D1,70.000,,Rémunérations,551
+2025,ministere_comptes_publics,S1M,D62,17.864,,Transferts aux ménages,148
+2025,ministere_comptes_publics,S1M,D62,22.802,,Transferts aux ménages,195
+2025,ministere_comptes_publics,S1M,D62,12.990,,Transferts aux ménages,198
+2025,ministere_comptes_publics,S1M,D62,25204.116,,Transferts aux ménages,200
+2025,ministere_comptes_publics,S1M,D62,4.000,,Transferts aux ménages,302
+2025,ministere_comptes_publics,S1M,D62,0.100,,Transferts aux ménages,741
+2025,ministere_comptes_publics,S1M,D62,1232.468,,Transferts aux ménages,743
+2025,ministere_comptes_publics,S1N,D1,0.014,,Cotisations de l'employeur,148
+2025,ministere_comptes_publics,S1N,D1,2711.284,,Cotisations de l'employeur,156
+2025,ministere_comptes_publics,S1N,D1,199.104,,Cotisations de l'employeur,218
+2025,ministere_comptes_publics,S1N,D1,517.192,,Cotisations de l'employeur,302
+2025,ministere_comptes_publics,S1N,D1,17.363,,Cotisations de l'employeur,368
+2025,ministere_comptes_publics,S1N,D1,827.628,,Cotisations de l'employeur,741
+2025,ministere_comptes_publics,S1N,D7,125.662,,Dotations des pouvoirs publics,501
+2025,ministere_comptes_publics,S1N,D7,617.978,,Dotations des pouvoirs publics,511
+2025,ministere_comptes_publics,S1N,D7,359.480,,Dotations des pouvoirs publics,521
+2025,ministere_comptes_publics,S1N,D7,16.850,,Dotations des pouvoirs publics,531
+2025,ministere_comptes_publics,S1N,D7,0.984,,Dotations des pouvoirs publics,533
+2025,ministere_comptes_publics,S1N,D7,35.553,,Dotations des pouvoirs publics,541
+2025,ministere_comptes_publics,S1N,D73,51.374,,Subventions pour charges de service public,148
+2025,ministere_comptes_publics,S1N,D75,29.441,,Transferts aux autres collectivités,148
+2025,ministere_comptes_publics,S1N,D75,0.467,,Transferts aux autres collectivités,156
+2025,ministere_comptes_publics,S1N,D75,1006.404,,Transferts aux autres collectivités,195
+2025,ministere_comptes_publics,S1N,D75,4169.024,,Transferts aux autres collectivités,198
+2025,ministere_comptes_publics,S1N,D75,2390.233,,Transferts aux autres collectivités,200
+2025,ministere_comptes_publics,S1N,D75,0.350,,Transferts aux autres collectivités,218
+2025,ministere_comptes_publics,S1N,D75,1.725,,Transferts aux autres collectivités,302
+2025,ministere_comptes_publics,S1N,D75,30.400,,Transferts aux autres collectivités,349
+2025,ministere_comptes_publics,S1N,D75,50.000,,Transferts aux autres collectivités,362
+2025,ministere_comptes_publics,S1N,D75,2.800,,Transferts aux autres collectivités,741
+2025,ministere_comptes_publics,S1N,D9,54.204,,Subventions pour charges d'investissement,348
+2025,ministere_comptes_publics,S1N,D9,3.000,,Subventions pour charges d'investissement,723
+2025,ministere_comptes_publics,S1N,F4,0.448,,Prêts et avances,218
+2025,ministere_comptes_publics,S1N,F4,134087.166,,Prêts et avances,833
+2025,ministere_comptes_publics,S1N,P2,166.076,,Fonctionnement,148
+2025,ministere_comptes_publics,S1N,P2,1088.146,,Fonctionnement,156
+2025,ministere_comptes_publics,S1N,P2,4.934,,Fonctionnement,195
+2025,ministere_comptes_publics,S1N,P2,3658.000,,Fonctionnement,200
+2025,ministere_comptes_publics,S1N,P2,407.692,,Fonctionnement,218
+2025,ministere_comptes_publics,S1N,P2,248.265,,Fonctionnement,302
+2025,ministere_comptes_publics,S1N,P2,21.500,,Fonctionnement,348
+2025,ministere_comptes_publics,S1N,P2,56.247,,Fonctionnement,349
+2025,ministere_comptes_publics,S1N,P2,7.040,,Fonctionnement,363
+2025,ministere_comptes_publics,S1N,P2,125.000,,Fonctionnement,552
+2025,ministere_comptes_publics,S1N,P2,127.000,,Fonctionnement,723
+2025,ministere_comptes_publics,S1N,P2,0.350,,Fonctionnement,741
+2025,ministere_comptes_publics,S1N,P2,7.401,,Fonctionnement,742
+2025,ministere_comptes_publics,S1N,P2,0.494,,Fonctionnement,743
+2025,ministere_comptes_publics,S1N,P2,724.878,,Fonctionnement,755
+2025,ministere_comptes_publics,S1N,P5,11.647,,Investissement corporel,148
+2025,ministere_comptes_publics,S1N,P5,71.256,,Investissement corporel,156
+2025,ministere_comptes_publics,S1N,P5,47.264,,Investissement corporel,218
+2025,ministere_comptes_publics,S1N,P5,63.751,,Investissement corporel,302
+2025,ministere_comptes_publics,S1N,P5,284.596,,Investissement corporel,348
+2025,ministere_comptes_publics,S1N,P5,15.000,,Investissement corporel,349
+2025,ministere_comptes_publics,S1N,P5,41.531,,Investissement corporel,363
+2025,ministere_comptes_publics,S1N,P5,210.000,,Investissement corporel,723
+2025,ministere_comptes_publics,S1N,P5,0.087,,Investissement incorporel,148
+2025,ministere_comptes_publics,S1N,P5,78.240,,Investissement incorporel,156
+2025,ministere_comptes_publics,S1N,P5,25.854,,Investissement incorporel,302
+2025,ministere_comptes_publics,S1N,P5,6.173,,Investissement incorporel,349
+2025,ministere_comptes_publics,S1N,P5,6.891,,Investissement incorporel,363
+2025,ministere_culture,S11,D3,179.660,,Transferts aux entreprises,131
+2025,ministere_culture,S11,D3,15.892,,Transferts aux entreprises,175
+2025,ministere_culture,S11,D3,313.857,,Transferts aux entreprises,180
+2025,ministere_culture,S11,D3,6.600,,Transferts aux entreprises,334
+2025,ministere_culture,S11,D3,210.500,,Transferts aux entreprises,361
+2025,ministere_culture,S11,D3,2548.827,,Transferts aux entreprises,372
+2025,ministere_culture,S11,D3,298.115,,Transferts aux entreprises,373
+2025,ministere_culture,S11,D3,660.134,,Transferts aux entreprises,374
+2025,ministere_culture,S11,D3,302.884,,Transferts aux entreprises,375
+2025,ministere_culture,S11,D3,104.961,,Transferts aux entreprises,376
+2025,ministere_culture,S11,D3,84.242,,Transferts aux entreprises,377
+2025,ministere_culture,S11,D3,30.000,,Transferts aux entreprises,383
+2025,ministere_culture,S1313,D73,60.782,,Transferts aux collectivités territoriales,131
+2025,ministere_culture,S1313,D73,179.065,,Transferts aux collectivités territoriales,175
+2025,ministere_culture,S1313,D73,80.189,,Transferts aux collectivités territoriales,361
+2025,ministere_culture,S1M,D1,7.324,,Prestations sociales et allocations diverses aux agents,224
+2025,ministere_culture,S1M,D1,471.993,,Rémunérations,224
+2025,ministere_culture,S1M,D62,1.137,,Transferts aux ménages,131
+2025,ministere_culture,S1M,D62,20.730,,Transferts aux ménages,175
+2025,ministere_culture,S1M,D62,37.675,,Transferts aux ménages,361
+2025,ministere_culture,S1N,D1,277.223,,Cotisations de l'employeur,224
+2025,ministere_culture,S1N,D73,331.243,,Subventions pour charges de service public,131
+2025,ministere_culture,S1N,D73,532.654,,Subventions pour charges de service public,175
+2025,ministere_culture,S1N,D73,12.577,,Subventions pour charges de service public,224
+2025,ministere_culture,S1N,D73,279.257,,Subventions pour charges de service public,334
+2025,ministere_culture,S1N,D73,266.673,,Subventions pour charges de service public,361
+2025,ministere_culture,S1N,D75,386.521,,Transferts aux autres collectivités,131
+2025,ministere_culture,S1N,D75,91.054,,Transferts aux autres collectivités,175
+2025,ministere_culture,S1N,D75,28.715,,Transferts aux autres collectivités,180
+2025,ministere_culture,S1N,D75,11.475,,Transferts aux autres collectivités,224
+2025,ministere_culture,S1N,D75,24.665,,Transferts aux autres collectivités,334
+2025,ministere_culture,S1N,D75,162.038,,Transferts aux autres collectivités,361
+2025,ministere_culture,S1N,D9,23.871,,Subventions pour charges d'investissement,131
+2025,ministere_culture,S1N,D9,110.886,,Subventions pour charges d'investissement,175
+2025,ministere_culture,S1N,D9,36.229,,Subventions pour charges d'investissement,334
+2025,ministere_culture,S1N,D9,17.424,,Subventions pour charges d'investissement,361
+2025,ministere_culture,S1N,F5,2.755,,Dotations en fonds propres,175
+2025,ministere_culture,S1N,P2,61.965,,Fonctionnement,175
+2025,ministere_culture,S1N,P2,23.093,,Fonctionnement,180
+2025,ministere_culture,S1N,P2,74.999,,Fonctionnement,224
+2025,ministere_culture,S1N,P2,11.244,,Fonctionnement,334
+2025,ministere_culture,S1N,P2,1.997,,Fonctionnement,361
+2025,ministere_culture,S1N,P5,57.969,,Investissement corporel,131
+2025,ministere_culture,S1N,P5,186.068,,Investissement corporel,175
+2025,ministere_culture,S1N,P5,4.479,,Investissement corporel,224
+2025,ministere_culture,S1N,P5,30.988,,Investissement corporel,361
+2025,ministere_culture,S1N,P5,9.270,,Investissement incorporel,224
+2025,ministere_ecologie,S11,D3,16.562,,Transferts aux entreprises,113
+2025,ministere_ecologie,S11,D3,31.280,,Transferts aux entreprises,174
+2025,ministere_ecologie,S11,D3,34.496,,Transferts aux entreprises,181
+2025,ministere_ecologie,S11,D3,35.426,,Transferts aux entreprises,190
+2025,ministere_ecologie,S11,D3,6663.500,,Transferts aux entreprises,345
+2025,ministere_ecologie,S1313,D73,58.723,,Transferts aux collectivités territoriales,113
+2025,ministere_ecologie,S1313,D73,20.100,,Transferts aux collectivités territoriales,174
+2025,ministere_ecologie,S1313,D73,144.969,,Transferts aux collectivités territoriales,181
+2025,ministere_ecologie,S1313,D73,356.300,,Transferts aux collectivités territoriales,793
+2025,ministere_ecologie,S1313,D73,3.000,,Transferts aux collectivités territoriales,794
+2025,ministere_ecologie,S1M,D1,4.510,,Prestations sociales et allocations diverses aux agents,235
+2025,ministere_ecologie,S1M,D1,152.006,,Rémunérations,235
+2025,ministere_ecologie,S1M,D62,0.019,,Transferts aux ménages,113
+2025,ministere_ecologie,S1M,D62,1753.748,,Transferts aux ménages,174
+2025,ministere_ecologie,S1M,D62,6.400,,Transferts aux ménages,181
+2025,ministere_ecologie,S1N,D1,69.956,,Cotisations de l'employeur,235
+2025,ministere_ecologie,S1N,D73,129.055,,Subventions pour charges de service public,113
+2025,ministere_ecologie,S1N,D73,500.578,,Subventions pour charges de service public,159
+2025,ministere_ecologie,S1N,D73,15.640,,Subventions pour charges de service public,174
+2025,ministere_ecologie,S1N,D73,993.552,,Subventions pour charges de service public,181
+2025,ministere_ecologie,S1N,D73,1557.382,,Subventions pour charges de service public,190
+2025,ministere_ecologie,S1N,D75,197.584,,Transferts aux autres collectivités,113
+2025,ministere_ecologie,S1N,D75,6.319,,Transferts aux autres collectivités,159
+2025,ministere_ecologie,S1N,D75,67.142,,Transferts aux autres collectivités,174
+2025,ministere_ecologie,S1N,D75,27.727,,Transferts aux autres collectivités,181
+2025,ministere_ecologie,S1N,D75,1.595,,Transferts aux autres collectivités,235
+2025,ministere_ecologie,S1N,D9,2.838,,Subventions pour charges d'investissement,113
+2025,ministere_ecologie,S1N,F4,19.164,,Prêts et avances,190
+2025,ministere_ecologie,S1N,F5,16.223,,Dotations en fonds propres,190
+2025,ministere_ecologie,S1N,P2,40.646,,Fonctionnement,113
+2025,ministere_ecologie,S1N,P2,12.447,,Fonctionnement,159
+2025,ministere_ecologie,S1N,P2,220.104,,Fonctionnement,174
+2025,ministere_ecologie,S1N,P2,84.235,,Fonctionnement,181
+2025,ministere_ecologie,S1N,P2,119.827,,Fonctionnement,235
+2025,ministere_ecologie,S1N,P2,0.700,,Fonctionnement,793
+2025,ministere_ecologie,S1N,P5,0.151,,Investissement corporel,113
+2025,ministere_ecologie,S1N,P5,17.186,,Investissement corporel,181
+2025,ministere_ecologie,S1N,P5,16.485,,Investissement corporel,235
+2025,ministere_ecologie,S1N,P5,0.011,,Investissement incorporel,113
+2025,ministere_ecologie,S1N,P5,0.100,,Investissement incorporel,181
+2025,ministere_ecologie,S1N,P5,0.815,,Investissement incorporel,235
+2025,ministere_economie,S11,D3,9.200,,Transferts aux entreprises,110
+2025,ministere_economie,S11,D3,1739.123,,Transferts aux entreprises,134
+2025,ministere_economie,S11,D3,285.828,,Transferts aux entreprises,305
+2025,ministere_economie,S1313,D73,2.000,,Transferts aux collectivités territoriales,110
+2025,ministere_economie,S1313,D73,20.100,,Transferts aux collectivités territoriales,220
+2025,ministere_economie,S1313,D73,247.830,,Transferts aux collectivités territoriales,343
+2025,ministere_economie,S1M,D1,5.332,,Prestations sociales et allocations diverses aux agents,134
+2025,ministere_economie,S1M,D1,3.223,,Prestations sociales et allocations diverses aux agents,220
+2025,ministere_economie,S1M,D1,1.287,,Prestations sociales et allocations diverses aux agents,305
+2025,ministere_economie,S1M,D1,266.449,,Rémunérations,134
+2025,ministere_economie,S1M,D1,251.427,,Rémunérations,220
+2025,ministere_economie,S1M,D1,112.723,,Rémunérations,305
+2025,ministere_economie,S1M,D62,118.055,,Transferts aux ménages,145
+2025,ministere_economie,S1M,D62,7.747,,Transferts aux ménages,192
+2025,ministere_economie,S1N,D1,142.276,,Cotisations de l'employeur,134
+2025,ministere_economie,S1N,D1,147.051,,Cotisations de l'employeur,220
+2025,ministere_economie,S1N,D1,35.253,,Cotisations de l'employeur,305
+2025,ministere_economie,S1N,D41,671.000,,Charges financières diverses,117
+2025,ministere_economie,S1N,D41,692.000,,Charges financières diverses,355
+2025,ministere_economie,S1N,D41,53536.000,,Intérêts de la dette négociable,117
+2025,ministere_economie,S1N,D73,158.172,,Subventions pour charges de service public,134
+2025,ministere_economie,S1N,D73,351.727,,Subventions pour charges de service public,192
+2025,ministere_economie,S1N,D73,713.325,,Subventions pour charges de service public,193
+2025,ministere_economie,S1N,D75,927.316,,Transferts aux autres collectivités,110
+2025,ministere_economie,S1N,D75,27.632,,Transferts aux autres collectivités,134
+2025,ministere_economie,S1N,D75,5.208,,Transferts aux autres collectivités,192
+2025,ministere_economie,S1N,D75,1118.668,,Transferts aux autres collectivités,193
+2025,ministere_economie,S1N,D75,1.710,,Transferts aux autres collectivités,305
+2025,ministere_economie,S1N,D75,180.947,,Transferts aux autres collectivités,344
+2025,ministere_economie,S1N,D9,985.273,,Appels en garantie,114
+2025,ministere_economie,S1N,D9,6.477,,Subventions pour charges d'investissement,192
+2025,ministere_economie,S1N,D9,83.686,,Subventions pour charges d'investissement,193
+2025,ministere_economie,S1N,F4,0.019,,Prêts et avances,134
+2025,ministere_economie,S1N,F4,145.000,,Prêts et avances,365
+2025,ministere_economie,S1N,F4,10000.000,,Prêts et avances,821
+2025,ministere_economie,S1N,F4,260.000,,Prêts et avances,823
+2025,ministere_economie,S1N,F4,73.164,,Prêts et avances,824
+2025,ministere_economie,S1N,F4,15.000,,Prêts et avances,825
+2025,ministere_economie,S1N,F4,70.000,,Prêts et avances,830
+2025,ministere_economie,S1N,F4,6.000,,Prêts et avances,832
+2025,ministere_economie,S1N,F4,758.303,,Prêts et avances,851
+2025,ministere_economie,S1N,F4,64.885,,Prêts et avances,852
+2025,ministere_economie,S1N,F4,145.000,,Prêts et avances,853
+2025,ministere_economie,S1N,F4,0.050,,Prêts et avances,861
+2025,ministere_economie,S1N,F4,25.000,,Prêts et avances,862
+2025,ministere_economie,S1N,F5,5153.480,,Dotations en fonds propres,369
+2025,ministere_economie,S1N,F5,773.228,,Participations financières,110
+2025,ministere_economie,S1N,F5,4415.500,,Participations financières,731
+2025,ministere_economie,S1N,F5,5153.480,,Participations financières,732
+2025,ministere_economie,S1N,P2,8.930,,Fonctionnement,110
+2025,ministere_economie,S1N,P2,118.536,,Fonctionnement,134
+2025,ministere_economie,S1N,P2,1.320,,Fonctionnement,145
+2025,ministere_economie,S1N,P2,51.530,,Fonctionnement,220
+2025,ministere_economie,S1N,P2,269.119,,Fonctionnement,305
+2025,ministere_economie,S1N,P2,0.090,,Fonctionnement,344
+2025,ministere_economie,S1N,P5,0.200,,Investissement incorporel,134
+2025,ministere_education,S11,D3,71.872,,Transferts aux entreprises,230
+2025,ministere_education,S1313,D73,1.000,,Transferts aux collectivités territoriales,139
+2025,ministere_education,S1313,D73,130.028,,Transferts aux collectivités territoriales,141
+2025,ministere_education,S1313,D73,8.823,,Transferts aux collectivités territoriales,214
+2025,ministere_education,S1313,D73,1640.228,,Transferts aux collectivités territoriales,230
+2025,ministere_education,S1M,D1,61.073,,Prestations sociales et allocations diverses aux agents,139
+2025,ministere_education,S1M,D1,191.730,,Prestations sociales et allocations diverses aux agents,140
+2025,ministere_education,S1M,D1,212.415,,Prestations sociales et allocations diverses aux agents,141
+2025,ministere_education,S1M,D1,56.464,,Prestations sociales et allocations diverses aux agents,214
+2025,ministere_education,S1M,D1,40.417,,Prestations sociales et allocations diverses aux agents,230
+2025,ministere_education,S1M,D1,5787.164,,Rémunérations,139
+2025,ministere_education,S1M,D1,15081.220,,Rémunérations,140
+2025,ministere_education,S1M,D1,22412.325,,Rémunérations,141
+2025,ministere_education,S1M,D1,1312.890,,Rémunérations,214
+2025,ministere_education,S1M,D1,3715.377,,Rémunérations,230
+2025,ministere_education,S1M,D62,147.220,,Transferts aux ménages,139
+2025,ministere_education,S1M,D62,265.654,,Transferts aux ménages,141
+2025,ministere_education,S1M,D62,838.661,,Transferts aux ménages,230
+2025,ministere_education,S1N,D1,2167.511,,Cotisations de l'employeur,139
+2025,ministere_education,S1N,D1,12155.627,,Cotisations de l'employeur,140
+2025,ministere_education,S1N,D1,16420.517,,Cotisations de l'employeur,141
+2025,ministere_education,S1N,D1,778.129,,Cotisations de l'employeur,214
+2025,ministere_education,S1N,D1,1726.879,,Cotisations de l'employeur,230
+2025,ministere_education,S1N,D73,154.430,,Subventions pour charges de service public,214
+2025,ministere_education,S1N,D75,769.077,,Transferts aux autres collectivités,139
+2025,ministere_education,S1N,D75,8.886,,Transferts aux autres collectivités,140
+2025,ministere_education,S1N,D75,16.220,,Transferts aux autres collectivités,141
+2025,ministere_education,S1N,D75,2.601,,Transferts aux autres collectivités,214
+2025,ministere_education,S1N,D75,67.833,,Transferts aux autres collectivités,230
+2025,ministere_education,S1N,D9,1.355,,Subventions pour charges d'investissement,214
+2025,ministere_education,S1N,P2,5.140,,Fonctionnement,139
+2025,ministere_education,S1N,P2,53.444,,Fonctionnement,140
+2025,ministere_education,S1N,P2,65.947,,Fonctionnement,141
+2025,ministere_education,S1N,P2,510.931,,Fonctionnement,214
+2025,ministere_education,S1N,P2,51.797,,Fonctionnement,230
+2025,ministere_education,S1N,P5,155.197,,Investissement corporel,214
+2025,ministere_interieur,S11,D3,1.000,,Transferts aux entreprises,207
+2025,ministere_interieur,S11,D3,10.520,,Transferts aux entreprises,303
+2025,ministere_interieur,S1313,D73,4.000,,Transferts aux collectivités territoriales,104
+2025,ministere_interieur,S1313,D73,12.000,,Transferts aux collectivités territoriales,152
+2025,ministere_interieur,S1313,D73,110.551,,Transferts aux collectivités territoriales,161
+2025,ministere_interieur,S1313,D73,29.000,,Transferts aux collectivités territoriales,176
+2025,ministere_interieur,S1313,D73,56.996,,Transferts aux collectivités territoriales,216
+2025,ministere_interieur,S1313,D73,0.450,,Transferts aux collectivités territoriales,232
+2025,ministere_interieur,S1M,D1,35.877,,Prestations sociales et allocations diverses aux agents,152
+2025,ministere_interieur,S1M,D1,1.444,,Prestations sociales et allocations diverses aux agents,161
+2025,ministere_interieur,S1M,D1,65.403,,Prestations sociales et allocations diverses aux agents,176
+2025,ministere_interieur,S1M,D1,11.598,,Prestations sociales et allocations diverses aux agents,216
+2025,ministere_interieur,S1M,D1,0.243,,Prestations sociales et allocations diverses aux agents,232
+2025,ministere_interieur,S1M,D1,19.125,,Prestations sociales et allocations diverses aux agents,354
+2025,ministere_interieur,S1M,D1,4510.823,,Rémunérations,152
+2025,ministere_interieur,S1M,D1,144.232,,Rémunérations,161
+2025,ministere_interieur,S1M,D1,6812.855,,Rémunérations,176
+2025,ministere_interieur,S1M,D1,519.777,,Rémunérations,216
+2025,ministere_interieur,S1M,D1,3.646,,Rémunérations,232
+2025,ministere_interieur,S1M,D1,1292.992,,Rémunérations,354
+2025,ministere_interieur,S1M,D62,17.073,,Transferts aux ménages,104
+2025,ministere_interieur,S1M,D62,29.300,,Transferts aux ménages,161
+2025,ministere_interieur,S1M,D62,4.000,,Transferts aux ménages,207
+2025,ministere_interieur,S1M,D62,353.558,,Transferts aux ménages,303
+2025,ministere_interieur,S1N,D1,4460.003,,Cotisations de l'employeur,152
+2025,ministere_interieur,S1N,D1,95.843,,Cotisations de l'employeur,161
+2025,ministere_interieur,S1N,D1,4730.039,,Cotisations de l'employeur,176
+2025,ministere_interieur,S1N,D1,349.592,,Cotisations de l'employeur,216
+2025,ministere_interieur,S1N,D1,1.475,,Cotisations de l'employeur,232
+2025,ministere_interieur,S1N,D1,772.603,,Cotisations de l'employeur,354
+2025,ministere_interieur,S1N,D73,249.304,,Subventions pour charges de service public,104
+2025,ministere_interieur,S1N,D73,9.494,,Subventions pour charges de service public,161
+2025,ministere_interieur,S1N,D73,35.121,,Subventions pour charges de service public,176
+2025,ministere_interieur,S1N,D73,33.943,,Subventions pour charges de service public,216
+2025,ministere_interieur,S1N,D73,102.319,,Subventions pour charges de service public,303
+2025,ministere_interieur,S1N,D73,83.302,,Subventions pour charges de service public,751
+2025,ministere_interieur,S1N,D73,25.200,,Subventions pour charges de service public,753
+2025,ministere_interieur,S1N,D75,39.189,,Transferts aux autres collectivités,104
+2025,ministere_interieur,S1N,D75,67.669,,Transferts aux autres collectivités,161
+2025,ministere_interieur,S1N,D75,5.779,,Transferts aux autres collectivités,176
+2025,ministere_interieur,S1N,D75,6.818,,Transferts aux autres collectivités,207
+2025,ministere_interieur,S1N,D75,39.133,,Transferts aux autres collectivités,216
+2025,ministere_interieur,S1N,D75,68.671,,Transferts aux autres collectivités,232
+2025,ministere_interieur,S1N,D75,967.991,,Transferts aux autres collectivités,303
+2025,ministere_interieur,S1N,D9,9.450,,Subventions pour charges d'investissement,104
+2025,ministere_interieur,S1N,D9,2.300,,Subventions pour charges d'investissement,176
+2025,ministere_interieur,S1N,D9,49.788,,Subventions pour charges d'investissement,216
+2025,ministere_interieur,S1N,D9,0.842,,Subventions pour charges d'investissement,303
+2025,ministere_interieur,S1N,D9,15.000,,Subventions pour charges d'investissement,751
+2025,ministere_interieur,S1N,D9,1.000,,Subventions pour charges d'investissement,753
+2025,ministere_interieur,S1N,F5,2.669,,Dotations en fonds propres,161
+2025,ministere_interieur,S1N,P2,47.407,,Fonctionnement,104
+2025,ministere_interieur,S1N,P2,1592.984,,Fonctionnement,152
+2025,ministere_interieur,S1N,P2,231.455,,Fonctionnement,161
+2025,ministere_interieur,S1N,P2,1229.874,,Fonctionnement,176
+2025,ministere_interieur,S1N,P2,64.596,,Fonctionnement,207
+2025,ministere_interieur,S1N,P2,489.140,,Fonctionnement,216
+2025,ministere_interieur,S1N,P2,25.779,,Fonctionnement,232
+2025,ministere_interieur,S1N,P2,168.952,,Fonctionnement,303
+2025,ministere_interieur,S1N,P2,493.915,,Fonctionnement,354
+2025,ministere_interieur,S1N,P2,178.288,,Fonctionnement,751
+2025,ministere_interieur,S1N,P5,319.153,,Investissement corporel,152
+2025,ministere_interieur,S1N,P5,138.696,,Investissement corporel,161
+2025,ministere_interieur,S1N,P5,424.498,,Investissement corporel,176
+2025,ministere_interieur,S1N,P5,6.701,,Investissement corporel,207
+2025,ministere_interieur,S1N,P5,599.270,,Investissement corporel,216
+2025,ministere_interieur,S1N,P5,77.148,,Investissement corporel,303
+2025,ministere_interieur,S1N,P5,87.018,,Investissement corporel,354
+2025,ministere_interieur,S1N,P5,59.750,,Investissement corporel,751
+2025,ministere_interieur,S1N,P5,35.233,,Investissement incorporel,176
+2025,ministere_interieur,S1N,P5,45.791,,Investissement incorporel,216
+2025,ministere_justice,S11,D3,54.000,,Transferts aux entreprises,101
+2025,ministere_justice,S1313,D73,0.310,,Transferts aux collectivités territoriales,101
+2025,ministere_justice,S1M,D1,24.678,,Prestations sociales et allocations diverses aux agents,107
+2025,ministere_justice,S1M,D1,12.905,,Prestations sociales et allocations diverses aux agents,166
+2025,ministere_justice,S1M,D1,9.596,,Prestations sociales et allocations diverses aux agents,182
+2025,ministere_justice,S1M,D1,5.117,,Prestations sociales et allocations diverses aux agents,310
+2025,ministere_justice,S1M,D1,0.026,,Prestations sociales et allocations diverses aux agents,335
+2025,ministere_justice,S1M,D1,1942.829,,Rémunérations,107
+2025,ministere_justice,S1M,D1,1864.748,,Rémunérations,166
+2025,ministere_justice,S1M,D1,417.492,,Rémunérations,182
+2025,ministere_justice,S1M,D1,162.665,,Rémunérations,310
+2025,ministere_justice,S1M,D1,2.563,,Rémunérations,335
+2025,ministere_justice,S1M,D62,660.852,,Transferts aux ménages,101
+2025,ministere_justice,S1M,D62,7.023,,Transferts aux ménages,107
+2025,ministere_justice,S1M,D62,6.765,,Transferts aux ménages,182
+2025,ministere_justice,S1N,D1,1380.122,,Cotisations de l'employeur,107
+2025,ministere_justice,S1N,D1,1155.827,,Cotisations de l'employeur,166
+2025,ministere_justice,S1N,D1,259.326,,Cotisations de l'employeur,182
+2025,ministere_justice,S1N,D1,79.849,,Cotisations de l'employeur,310
+2025,ministere_justice,S1N,D1,0.880,,Cotisations de l'employeur,335
+2025,ministere_justice,S1N,D73,36.260,,Subventions pour charges de service public,107
+2025,ministere_justice,S1N,D73,49.000,,Subventions pour charges de service public,166
+2025,ministere_justice,S1N,D73,30.442,,Subventions pour charges de service public,310
+2025,ministere_justice,S1N,D75,69.904,,Transferts aux autres collectivités,101
+2025,ministere_justice,S1N,D75,8.000,,Transferts aux autres collectivités,107
+2025,ministere_justice,S1N,D75,4.354,,Transferts aux autres collectivités,166
+2025,ministere_justice,S1N,D75,305.463,,Transferts aux autres collectivités,182
+2025,ministere_justice,S1N,D75,1.526,,Transferts aux autres collectivités,310
+2025,ministere_justice,S1N,D9,0.920,,Subventions pour charges d'investissement,310
+2025,ministere_justice,S1N,P2,13.065,,Fonctionnement,101
+2025,ministere_justice,S1N,P2,1221.062,,Fonctionnement,107
+2025,ministere_justice,S1N,P2,1211.677,,Fonctionnement,166
+2025,ministere_justice,S1N,P2,104.147,,Fonctionnement,182
+2025,ministere_justice,S1N,P2,385.955,,Fonctionnement,310
+2025,ministere_justice,S1N,P2,2.445,,Fonctionnement,335
+2025,ministere_justice,S1N,P5,622.440,,Investissement corporel,107
+2025,ministere_justice,S1N,P5,268.601,,Investissement corporel,166
+2025,ministere_justice,S1N,P5,38.165,,Investissement corporel,182
+2025,ministere_justice,S1N,P5,20.072,,Investissement corporel,310
+2025,ministere_justice,S1N,P5,18.020,,Investissement incorporel,310
+2025,ministere_outre_mer,S11,D3,129.359,,Transferts aux entreprises,123
+2025,ministere_outre_mer,S11,D3,1648.334,,Transferts aux entreprises,138
+2025,ministere_outre_mer,S1313,D73,342.082,,Transferts aux collectivités territoriales,123
+2025,ministere_outre_mer,S1313,D73,7.561,,Transferts aux collectivités territoriales,138
+2025,ministere_outre_mer,S1M,D1,4.428,,Prestations sociales et allocations diverses aux agents,138
+2025,ministere_outre_mer,S1M,D1,134.564,,Rémunérations,138
+2025,ministere_outre_mer,S1M,D62,96.888,,Transferts aux ménages,123
+2025,ministere_outre_mer,S1M,D62,7.311,,Transferts aux ménages,138
+2025,ministere_outre_mer,S1N,D1,73.687,,Cotisations de l'employeur,138
+2025,ministere_outre_mer,S1N,D73,6.283,,Subventions pour charges de service public,138
+2025,ministere_outre_mer,S1N,D75,33.448,,Transferts aux autres collectivités,123
+2025,ministere_outre_mer,S1N,D75,5.359,,Transferts aux autres collectivités,138
+2025,ministere_outre_mer,S1N,P2,3.982,,Fonctionnement,123
+2025,ministere_outre_mer,S1N,P2,47.349,,Fonctionnement,138
+2025,ministere_outre_mer,S1N,P5,14.422,,Investissement corporel,138
+2025,ministere_sante,S1M,D1,0.700,,Rémunérations,204
+2025,ministere_sante,S1M,D62,15959.845,,Transferts aux ménages,157
+2025,ministere_sante,S1M,D62,1327.592,,Transferts aux ménages,183
+2025,ministere_sante,S1M,D62,30.379,,Transferts aux ménages,204
+2025,ministere_sante,S1N,D73,59.521,,Subventions pour charges de service public,204
+2025,ministere_sante,S1N,D75,64.026,,Transferts aux autres collectivités,157
+2025,ministere_sante,S1N,D75,63.781,,Transferts aux autres collectivités,204
+2025,ministere_sante,S1N,P2,1.700,,Fonctionnement,157
+2025,ministere_sante,S1N,P2,67.348,,Fonctionnement,204
+2025,ministere_sante,S1N,P2,94.000,,Fonctionnement,379
+2025,ministere_sports,S11,D3,0.272,,Transferts aux entreprises,219
+2025,ministere_sports,S11,D3,10.000,,Transferts aux entreprises,350
+2025,ministere_sports,S1313,D73,0.835,,Transferts aux collectivités territoriales,163
+2025,ministere_sports,S1313,D73,75.670,,Transferts aux collectivités territoriales,219
+2025,ministere_sports,S1313,D73,2.400,,Transferts aux collectivités territoriales,350
+2025,ministere_sports,S1M,D1,0.536,,Prestations sociales et allocations diverses aux agents,219
+2025,ministere_sports,S1M,D1,27.324,,Rémunérations,163
+2025,ministere_sports,S1M,D1,79.490,,Rémunérations,219
+2025,ministere_sports,S1M,D62,7.410,,Transferts aux ménages,219
+2025,ministere_sports,S1N,D1,52.356,,Cotisations de l'employeur,219
+2025,ministere_sports,S1N,D73,599.959,,Subventions pour charges de service public,163
+2025,ministere_sports,S1N,D73,57.404,,Subventions pour charges de service public,219
+2025,ministere_sports,S1N,D73,3.253,,Subventions pour charges de service public,350
+2025,ministere_sports,S1N,D75,202.541,,Transferts aux autres collectivités,163
+2025,ministere_sports,S1N,D75,292.615,,Transferts aux autres collectivités,219
+2025,ministere_sports,S1N,D75,23.552,,Transferts aux autres collectivités,350
+2025,ministere_sports,S1N,D9,3.197,,Subventions pour charges d'investissement,219
+2025,ministere_sports,S1N,P2,106.642,,Fonctionnement,163
+2025,ministere_sports,S1N,P2,19.728,,Fonctionnement,219
+2025,ministere_sports,S1N,P5,4.473,,Investissement corporel,219
+2025,ministere_sports,S1N,P5,9.000,,Investissement corporel,350
+2025,ministere_superieur,S11,D3,89.125,,Transferts aux entreprises,172
+2025,ministere_superieur,S11,D3,4.159,,Transferts aux entreprises,231
+2025,ministere_superieur,S1313,D73,1.260,,Transferts aux collectivités territoriales,172
+2025,ministere_superieur,S1M,D1,4.737,,Prestations sociales et allocations diverses aux agents,150
+2025,ministere_superieur,S1M,D1,260.899,,Rémunérations,150
+2025,ministere_superieur,S1M,D62,0.647,,Transferts aux ménages,172
+2025,ministere_superieur,S1M,D62,2495.569,,Transferts aux ménages,231
+2025,ministere_superieur,S1N,D1,173.057,,Cotisations de l'employeur,150
+2025,ministere_superieur,S1N,D73,14380.805,,Subventions pour charges de service public,150
+2025,ministere_superieur,S1N,D73,6241.552,,Subventions pour charges de service public,172
+2025,ministere_superieur,S1N,D73,600.165,,Subventions pour charges de service public,231
+2025,ministere_superieur,S1N,D75,161.879,,Transferts aux autres collectivités,150
+2025,ministere_superieur,S1N,D75,1767.622,,Transferts aux autres collectivités,172
+2025,ministere_superieur,S1N,D75,39.211,,Transferts aux autres collectivités,231
+2025,ministere_superieur,S1N,D9,219.217,,Subventions pour charges d'investissement,150
+2025,ministere_superieur,S1N,D9,114.898,,Subventions pour charges d'investissement,172
+2025,ministere_superieur,S1N,D9,89.720,,Subventions pour charges d'investissement,231
+2025,ministere_superieur,S1N,F5,39.202,,Dotations en fonds propres,150
+2025,ministere_superieur,S1N,P2,10.378,,Fonctionnement,150
+2025,ministere_superieur,S1N,P2,35.460,,Fonctionnement,172
+2025,ministere_superieur,S1N,P2,3.385,,Fonctionnement,231
+2025,ministere_superieur,S1N,P5,29.505,,Investissement corporel,150
+2025,ministere_superieur,S1N,P5,9.243,,Investissement corporel,172
+2025,ministere_superieur,S1N,P5,17.433,,Investissement corporel,231
+2025,ministere_territoires,S11,D3,3.105,,Transferts aux entreprises,112
+2025,ministere_territoires,S11,D3,3634.876,,Transferts aux entreprises,203
+2025,ministere_territoires,S11,D3,111.346,,Transferts aux entreprises,205
+2025,ministere_territoires,S1313,D73,129.072,,Transferts aux collectivités territoriales,112
+2025,ministere_territoires,S1313,D73,3746.208,,Transferts aux collectivités territoriales,119
+2025,ministere_territoires,S1313,D73,303.276,,Transferts aux collectivités territoriales,122
+2025,ministere_territoires,S1313,D73,59.248,,Transferts aux collectivités territoriales,203
+2025,ministere_territoires,S1313,D73,10.070,,Transferts aux collectivités territoriales,205
+2025,ministere_territoires,S1313,D73,1137.917,,Transferts aux collectivités territoriales,380
+2025,ministere_territoires,S1313,D73,776.778,,Transferts aux collectivités territoriales,754
+2025,ministere_territoires,S1M,D1,42.870,,Prestations sociales et allocations diverses aux agents,217
+2025,ministere_territoires,S1M,D1,14.222,,Prestations sociales et allocations diverses aux agents,613
+2025,ministere_territoires,S1M,D1,6.000,,Rémunérations,112
+2025,ministere_territoires,S1M,D1,1705.400,,Rémunérations,217
+2025,ministere_territoires,S1M,D1,963.520,,Rémunérations,613
+2025,ministere_territoires,S1M,D62,760.878,,Transferts aux ménages,197
+2025,ministere_territoires,S1M,D62,2.299,,Transferts aux ménages,205
+2025,ministere_territoires,S1N,D1,2.107,,Cotisations de l'employeur,112
+2025,ministere_territoires,S1N,D1,1191.413,,Cotisations de l'employeur,217
+2025,ministere_territoires,S1N,D1,420.253,,Cotisations de l'employeur,613
+2025,ministere_territoires,S1N,D41,21.140,,Intérêts de la dette négociable,613
+2025,ministere_territoires,S1N,D73,68.461,,Subventions pour charges de service public,112
+2025,ministere_territoires,S1N,D73,12.995,,Subventions pour charges de service public,197
+2025,ministere_territoires,S1N,D73,281.898,,Subventions pour charges de service public,203
+2025,ministere_territoires,S1N,D73,32.308,,Subventions pour charges de service public,205
+2025,ministere_territoires,S1N,D73,54.576,,Subventions pour charges de service public,217
+2025,ministere_territoires,S1N,D73,105.915,,Subventions pour charges de service public,613
+2025,ministere_territoires,S1N,D75,4.990,,Transferts aux autres collectivités,197
+2025,ministere_territoires,S1N,D75,163.795,,Transferts aux autres collectivités,203
+2025,ministere_territoires,S1N,D75,16.448,,Transferts aux autres collectivités,205
+2025,ministere_territoires,S1N,D75,6.971,,Transferts aux autres collectivités,217
+2025,ministere_territoires,S1N,D75,0.036,,Transferts aux autres collectivités,612
+2025,ministere_territoires,S1N,D75,0.145,,Transferts aux autres collectivités,613
+2025,ministere_territoires,S1N,D75,4.250,,Transferts aux autres collectivités,614
+2025,ministere_territoires,S1N,D9,3.000,,Subventions pour charges d'investissement,112
+2025,ministere_territoires,S1N,D9,2.000,,Subventions pour charges d'investissement,205
+2025,ministere_territoires,S1N,D9,3.200,,Subventions pour charges d'investissement,217
+2025,ministere_territoires,S1N,D9,4.824,,Subventions pour charges d'investissement,613
+2025,ministere_territoires,S1N,F4,225.500,,Prêts et avances,869
+2025,ministere_territoires,S1N,P2,0.600,,Fonctionnement,122
+2025,ministere_territoires,S1N,P2,286.003,,Fonctionnement,203
+2025,ministere_territoires,S1N,P2,45.632,,Fonctionnement,205
+2025,ministere_territoires,S1N,P2,178.837,,Fonctionnement,217
+2025,ministere_territoires,S1N,P2,5.000,,Fonctionnement,380
+2025,ministere_territoires,S1N,P2,460.548,,Fonctionnement,612
+2025,ministere_territoires,S1N,P2,61.300,,Fonctionnement,613
+2025,ministere_territoires,S1N,P2,37.249,,Fonctionnement,614
+2025,ministere_territoires,S1N,P5,49.417,,Investissement corporel,203
+2025,ministere_territoires,S1N,P5,28.836,,Investissement corporel,205
+2025,ministere_territoires,S1N,P5,32.043,,Investissement corporel,217
+2025,ministere_territoires,S1N,P5,10.545,,Investissement incorporel,122
+2025,ministere_territoires,S1N,P5,11.733,,Investissement incorporel,205
+2025,ministere_territoires,S1N,P5,215.000,,Investissement incorporel,612
+2025,ministere_territoires,S1N,P5,44.589,,Investissement incorporel,613
+2025,ministere_territoires,S1N,P5,11.127,,Investissement incorporel,614
+2025,ministere_travail,S11,D3,866.081,,Transferts aux entreprises,102
+2025,ministere_travail,S11,D3,7460.917,,Transferts aux entreprises,103
+2025,ministere_travail,S11,D3,2.719,,Transferts aux entreprises,111
+2025,ministere_travail,S11,D3,120.945,,Transferts aux entreprises,304
+2025,ministere_travail,S1313,D73,162.200,,Transferts aux collectivités territoriales,102
+2025,ministere_travail,S1313,D73,370.793,,Transferts aux collectivités territoriales,103
+2025,ministere_travail,S1313,D73,0.800,,Transferts aux collectivités territoriales,137
+2025,ministere_travail,S1313,D73,319.228,,Transferts aux collectivités territoriales,304
+2025,ministere_travail,S1M,D1,9.822,,Prestations sociales et allocations diverses aux agents,155
+2025,ministere_travail,S1M,D1,674.475,,Rémunérations,155
+2025,ministere_travail,S1M,D1,3.400,,Rémunérations,304
+2025,ministere_travail,S1M,D62,2636.525,,Transferts aux ménages,102
+2025,ministere_travail,S1M,D62,1423.497,,Transferts aux ménages,103
+2025,ministere_travail,S1M,D62,0.380,,Transferts aux ménages,111
+2025,ministere_travail,S1M,D62,22.525,,Transferts aux ménages,137
+2025,ministere_travail,S1M,D62,12603.268,,Transferts aux ménages,304
+2025,ministere_travail,S1N,D1,387.773,,Cotisations de l'employeur,155
+2025,ministere_travail,S1N,D73,1497.648,,Subventions pour charges de service public,102
+2025,ministere_travail,S1N,D73,2153.990,,Subventions pour charges de service public,103
+2025,ministere_travail,S1N,D73,19.290,,Subventions pour charges de service public,111
+2025,ministere_travail,S1N,D73,636.380,,Subventions pour charges de service public,155
+2025,ministere_travail,S1N,D73,8.458,,Subventions pour charges de service public,304
+2025,ministere_travail,S1N,D75,2005.794,,Transferts aux autres collectivités,102
+2025,ministere_travail,S1N,D75,909.475,,Transferts aux autres collectivités,103
+2025,ministere_travail,S1N,D75,53.258,,Transferts aux autres collectivités,111
+2025,ministere_travail,S1N,D75,60.308,,Transferts aux autres collectivités,137
+2025,ministere_travail,S1N,D75,3.250,,Transferts aux autres collectivités,155
+2025,ministere_travail,S1N,D75,1203.114,,Transferts aux autres collectivités,304
+2025,ministere_travail,S1N,D9,40.458,,Subventions pour charges d'investissement,102
+2025,ministere_travail,S1N,P2,7.934,,Fonctionnement,111
+2025,ministere_travail,S1N,P2,1.484,,Fonctionnement,137
+2025,ministere_travail,S1N,P2,244.306,,Fonctionnement,155
+2025,ministere_travail,S1N,P2,4.500,,Fonctionnement,304
+2025,ministere_travail,S1N,P5,66.023,,Investissement corporel,155
+2025,ministere_ville,S11,D3,79.137,,Transferts aux entreprises,135
+2025,ministere_ville,S11,D3,0.669,,Transferts aux entreprises,147
+2025,ministere_ville,S1313,D73,18.281,,Transferts aux collectivités territoriales,135
+2025,ministere_ville,S1313,D73,159.132,,Transferts aux collectivités territoriales,147
+2025,ministere_ville,S1M,D1,13.805,,Rémunérations,147
+2025,ministere_ville,S1M,D62,17006.184,,Transferts aux ménages,109
+2025,ministere_ville,S1M,D62,2529.601,,Transferts aux ménages,135
+2025,ministere_ville,S1M,D62,0.500,,Transferts aux ménages,147
+2025,ministere_ville,S1N,D1,5.338,,Cotisations de l'employeur,147
+2025,ministere_ville,S1N,D73,35.955,,Subventions pour charges de service public,147
+2025,ministere_ville,S1N,D75,9.400,,Transferts aux autres collectivités,109
+2025,ministere_ville,S1N,D75,255.292,,Transferts aux autres collectivités,135
+2025,ministere_ville,S1N,D75,332.180,,Transferts aux autres collectivités,147
+2025,ministere_ville,S1N,D75,2928.040,,Transferts aux autres collectivités,177
+2025,ministere_ville,S1N,P2,110.314,,Fonctionnement,135
+2025,ministere_ville,S1N,P2,2.000,,Fonctionnement,147
+2025,ministere_ville,S1N,P2,2.859,,Fonctionnement,177
+2025,ministere_ville,S1N,P5,3.198,,Investissement incorporel,135
+2025,premier_ministre,S11,D3,6.935,,Transferts aux entreprises,162
+2025,premier_ministre,S11,D3,0.015,,Transferts aux entreprises,308
+2025,premier_ministre,S11,D3,23.200,,Transferts aux entreprises,422
+2025,premier_ministre,S11,D3,50.010,,Transferts aux entreprises,423
+2025,premier_ministre,S11,D3,3502.400,,Transferts aux entreprises,424
+2025,premier_ministre,S11,D3,463.634,,Transferts aux entreprises,425
+2025,premier_ministre,S1313,D73,5.806,,Transferts aux collectivités territoriales,162
+2025,premier_ministre,S1M,D1,0.278,,Prestations sociales et allocations diverses aux agents,126
+2025,premier_ministre,S1M,D1,6.911,,Prestations sociales et allocations diverses aux agents,129
+2025,premier_ministre,S1M,D1,0.018,,Prestations sociales et allocations diverses aux agents,158
+2025,premier_ministre,S1M,D1,2.241,,Prestations sociales et allocations diverses aux agents,164
+2025,premier_ministre,S1M,D1,3.432,,Prestations sociales et allocations diverses aux agents,165
+2025,premier_ministre,S1M,D1,1.348,,Prestations sociales et allocations diverses aux agents,308
+2025,premier_ministre,S1M,D1,21.741,,Prestations sociales et allocations diverses aux agents,624
+2025,premier_ministre,S1M,D1,22.222,,Rémunérations,126
+2025,premier_ministre,S1M,D1,204.999,,Rémunérations,129
+2025,premier_ministre,S1M,D1,1.100,,Rémunérations,158
+2025,premier_ministre,S1M,D1,151.821,,Rémunérations,164
+2025,premier_ministre,S1M,D1,291.737,,Rémunérations,165
+2025,premier_ministre,S1M,D1,47.343,,Rémunérations,308
+2025,premier_ministre,S1M,D1,30.226,,Rémunérations,624
+2025,premier_ministre,S1M,D62,14.000,,Transferts aux ménages,129
+2025,premier_ministre,S1M,D62,83.300,,Transferts aux ménages,158
+2025,premier_ministre,S1M,D62,0.070,,Transferts aux ménages,308
+2025,premier_ministre,S1N,D1,5.278,,Cotisations de l'employeur,126
+2025,premier_ministre,S1N,D1,88.116,,Cotisations de l'employeur,129
+2025,premier_ministre,S1N,D1,0.471,,Cotisations de l'employeur,158
+2025,premier_ministre,S1N,D1,80.683,,Cotisations de l'employeur,164
+2025,premier_ministre,S1N,D1,163.133,,Cotisations de l'employeur,165
+2025,premier_ministre,S1N,D1,19.364,,Cotisations de l'employeur,308
+2025,premier_ministre,S1N,D1,14.812,,Cotisations de l'employeur,624
+2025,premier_ministre,S1N,D73,79.609,,Subventions pour charges de service public,129
+2025,premier_ministre,S1N,D73,0.345,,Subventions pour charges de service public,162
+2025,premier_ministre,S1N,D75,42.107,,Transferts aux autres collectivités,129
+2025,premier_ministre,S1N,D75,61.688,,Transferts aux autres collectivités,162
+2025,premier_ministre,S1N,D75,0.074,,Transferts aux autres collectivités,164
+2025,premier_ministre,S1N,D75,51.236,,Transferts aux autres collectivités,308
+2025,premier_ministre,S1N,D75,219.000,,Transferts aux autres collectivités,421
+2025,premier_ministre,S1N,D75,15.000,,Transferts aux autres collectivités,422
+2025,premier_ministre,S1N,D75,61.000,,Transferts aux autres collectivités,424
+2025,premier_ministre,S1N,D75,120.000,,Transferts aux autres collectivités,425
+2025,premier_ministre,S1N,D9,2.993,,Subventions pour charges d'investissement,129
+2025,premier_ministre,S1N,F4,5.000,,Prêts et avances,422
+2025,premier_ministre,S1N,F4,35.750,,Prêts et avances,423
+2025,premier_ministre,S1N,P2,7.078,,Fonctionnement,126
+2025,premier_ministre,S1N,P2,351.794,,Fonctionnement,129
+2025,premier_ministre,S1N,P2,0.465,,Fonctionnement,158
+2025,premier_ministre,S1N,P2,2.824,,Fonctionnement,162
+2025,premier_ministre,S1N,P2,25.696,,Fonctionnement,164
+2025,premier_ministre,S1N,P2,80.255,,Fonctionnement,165
+2025,premier_ministre,S1N,P2,22.059,,Fonctionnement,308
+2025,premier_ministre,S1N,P2,200.000,,Fonctionnement,422
+2025,premier_ministre,S1N,P2,100.000,,Fonctionnement,423
+2025,premier_ministre,S1N,P2,810.006,,Fonctionnement,424
+2025,premier_ministre,S1N,P2,195.000,,Fonctionnement,425
+2025,premier_ministre,S1N,P2,32.154,,Fonctionnement,623
+2025,premier_ministre,S1N,P2,36.425,,Fonctionnement,624
+2025,premier_ministre,S1N,P5,127.811,,Investissement corporel,129
+2025,premier_ministre,S1N,P5,0.135,,Investissement corporel,164
+2025,premier_ministre,S1N,P5,59.176,,Investissement corporel,165
+2025,premier_ministre,S1N,P5,0.020,,Investissement corporel,308
+2025,premier_ministre,S1N,P5,1.735,,Investissement corporel,623
+2025,premier_ministre,S1N,P5,4.626,,Investissement corporel,624
+2025,premier_ministre,S1N,P5,5.989,,Investissement incorporel,129
+2025,premier_ministre,S1N,P5,0.240,,Investissement incorporel,164
+2025,premier_ministre,S1N,P5,6.247,,Investissement incorporel,165
+2025,premier_ministre,S1N,P5,8.865,,Investissement incorporel,623
+2025,ue,etat,D74,3262.000,,Divers versements de l'Union européenne,
+2025,ue,etat,P11,666.602,,Remboursement par l'Union européenne des frais d'assiette et de perception des impôts et taxes perçus au profit de son budget,
