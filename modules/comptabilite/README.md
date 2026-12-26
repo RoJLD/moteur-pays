@@ -57,8 +57,8 @@ This is not certified accounting software, and no accountant or public finance o
 - The French charts are extracts, with shortened wording. Rules come from official guides, read in December 2026, not all from
   the code itself. Which account faces an expense, and which loan accounts count as principal, are our reading.
 - Municipalities: one main budget. Not done: annex budgets, multi-year authorisations, sales of assets, prior-year orders
-  cancelled, petty cash officers, and the official file formats (Totem, PES). The public accountant keeps the official books: this
-  prepares and checks, it does not replace them.
+  cancelled, petty cash officers, a different share of credits to move in each section, and the official file formats (Totem,
+  PES). The public accountant keeps the official books: this prepares and checks, it does not replace them.
 - Associations: no depreciation schedule, no VAT, no payroll, no tax receipt. Equipment bought for a project is not taken off
   the money set aside for it.
 - The chained register shows a change; it does not prevent one. Publish its last fingerprint elsewhere.

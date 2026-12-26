@@ -176,8 +176,9 @@ def test_the_mayor_moves_credits_within_limits():
     with pytest.raises(Irregularite, match="limités"):
         c.virer(2027, d(3), "611", "65748", 1, "maire")
     c.virer(2027, d(3), "611", "60612", 20_000, "maire")  # inside a chapter, no limit
-    with pytest.raises(Irregularite, match="même section"):
-        c.virer(2027, d(3), "611", "2151", 1, "maire")
+    for ailleurs in ("2151", "023"):  # the other section, or the transfer that balances it
+        with pytest.raises(Irregularite, match="même section"):
+            c.virer(2027, d(3), "611", ailleurs, 1, "maire")
 
 
 def test_the_council_cannot_delegate_more_than_the_law():

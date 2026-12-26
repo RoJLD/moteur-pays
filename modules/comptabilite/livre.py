@@ -298,15 +298,14 @@ class Comptes:
         if not x.vote:
             raise Irregularite(f"Le budget {x.nom} n'est pas encore voté")
         a, b = (situer(self.regles, DEPENSE, c) for c in (de, vers))
-        section = self.regles.chapitres[a[1]].section
-        if self.regles.chapitres[b[1]].section != section:
-            raise Irregularite("Un virement reste dans la même section")
+        if not {a[1], b[1]} <= reels(self.regles, section := self.regles.chapitres[a[1]].section) and a[1] != b[1]:
+            raise Irregularite("Un virement déplace des dépenses réelles de la même section")
         if x.credits.get(a, 0) < m:
             raise Irregularite(f"Compte {de} : {self._dit(x.credits.get(a, 0))} de crédits seulement")
         if a[1] != b[1]:
             if touches := {a[1], b[1]} & set(regle.exclus if regle else ()):
                 raise Irregularite(f"Chapitre {', '.join(sorted(touches))} : seul un vote peut en déplacer les crédits")
-            plafond = int(x.delegation * total(x.credits, DEPENSE, reels(self.regles, section)))
+            plafond = int(x.delegation * total(ajouter(x.credits, x.restes), DEPENSE, reels(self.regles, section)))
             if x.vires[section] + m > plafond:
                 raise Irregularite(f"Virements sans vote limités à {self._dit(plafond)} pour cette section")
             if self.regles.limitatif and self.disponible(annee, a[1]) < m:
