@@ -18,5 +18,25 @@
     "extrait_le": "2026-12-26",
     "observations": 231,
     "sha256": "ffcce90c1d95088e9e344b137be106f53dd194a0d58876c24b4cec6185abfdc5"
+  },
+  "creances": {
+    "titre": "Titres de dette des administrations publiques d'un pays détenus par les résidents d'un autre, en dollars",
+    "source": "FMI, Enquête coordonnée sur les investissements de portefeuille (CPIS), lue sur DBnomics",
+    "producteur": "FMI",
+    "licence": "Réutilisation avec mention de la source : https://www.imf.org/en/about/copyright-and-terms",
+    "url": "https://api.db.nomics.world/v22/series/IMF/CPIS?observations=1&limit=1000&dimensions=%7B%22FREQ%22%3A%5B%22A%22%5D%2C%22INDICATOR%22%3A%5B%22I_A_D_T_T_BP6_USD%22%5D%2C%22REF_SECTOR%22%3A%5B%22T%22%5D%2C%22COUNTERPART_SECTOR%22%3A%5B%22GG%22%5D%2C%22REF_AREA%22%3A%5B%22DE%22%2C%22FR%22%2C%22IT%22%2C%22JP%22%2C%22KR%22%2C%22US%22%5D%2C%22COUNTERPART_AREA%22%3A%5B%22DE%22%2C%22FR%22%2C%22IT%22%2C%22JP%22%2C%22KR%22%2C%22US%22%5D%7D",
+    "extrait_le": "2026-12-26",
+    "observations": 180,
+    "sha256": "a73ea43d67a8185eefdea625d660509c62f65a9ee6e899c14c047e08d37003d2"
+  },
+  "changes": {
+    "titre": "Taux de change de fin d'année, en unités de monnaie nationale pour un dollar",
+    "source": "FMI, Statistiques financières internationales (IFS), lues sur DBnomics",
+    "producteur": "FMI",
+    "licence": "Réutilisation avec mention de la source : https://www.imf.org/en/about/copyright-and-terms",
+    "url": "https://api.db.nomics.world/v22/series/IMF/IFS/A.U2+JP+KR.ENDE_XDC_USD_RATE?observations=1",
+    "extrait_le": "2026-12-26",
+    "observations": 30,
+    "sha256": "d4eafbc05c2898e29d46972873c74001d0dd87615ed64337d8465d8c6cd77458"
   }
 }

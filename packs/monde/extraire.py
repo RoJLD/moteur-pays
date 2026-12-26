@@ -1,20 +1,25 @@
 """Freeze what no country owns: who sells how much to whom, and each country's trade beside its GDP.
 
-python -m packs.monde.extraire
+python -m packs.monde.extraire [table ...]
 
 The trade table is the OECD's, already balanced: what one country reports as sold is what the other reports as bought.
+Who holds whose public debt is the IMF's survey of portfolio investment, read through DBnomics, which republishes it.
 """
 
 import csv
 import io
+import json
+import sys
+from urllib.parse import quote
 
-from packs.monde.donnees import DOSSIER, MONDE, registre, unions
+from packs.monde.donnees import DOSSIER, MONDE, monnaies, registre, unions
 from packs.ocde import API, LICENCES, telecharger
 
 DEBUT = "2015"
 # The 2026 edition is served from this address; the usual one answers with an error.
 API_COMMERCE = "https://sdmx.oecd.org/sti-public/rest/data"
 CSV = "application/vnd.sdmx.data+csv; charset=utf-8"
+DBNOMICS = "https://api.db.nomics.world/v22/series/IMF"
 
 
 def _lignes(url: str) -> list[dict[str, str]]:
@@ -60,8 +65,69 @@ def echanges(codes: list[str]) -> dict:
     return DOSSIER.figer_table("echanges", champs, sorted(tuple(x[c] for c in champs) for x in lignes), fiche)
 
 
+def _series(url: str) -> list[dict]:
+    reponse = json.loads(telecharger(url))["series"]
+    if reponse["num_found"] > len(reponse["docs"]):
+        raise RuntimeError(f"{url}: {reponse['num_found']} series, only {len(reponse['docs'])} returned")
+    return reponse["docs"]
+
+
+def creances(codes: list[str]) -> dict:
+    """Debt securities issued by one country's general government and held by another's residents, in US dollars.
+
+    A holder that does not tell the IMF who issued what it holds has no line: nothing is put in its place.
+    """
+    filtre = {"FREQ": ["A"], "INDICATOR": ["I_A_D_T_T_BP6_USD"], "REF_SECTOR": ["T"], "COUNTERPART_SECTOR": ["GG"]}
+    url = f"{DBNOMICS}/CPIS?observations=1&limit=1000&dimensions=" + quote(
+        json.dumps(filtre | {"REF_AREA": codes, "COUNTERPART_AREA": codes}, separators=(",", ":"))
+    )
+    lignes = []
+    for serie in _series(url):
+        detenteur, emetteur = serie["dimensions"]["REF_AREA"], serie["dimensions"]["COUNTERPART_AREA"]
+        for annee, valeur in zip(serie["period"], serie["value"], strict=True):
+            if valeur != "NA" and annee >= DEBUT and detenteur != emetteur:
+                lignes.append((detenteur, emetteur, annee, repr(float(valeur))))
+    fiche = {
+        "titre": "Titres de dette des administrations publiques d'un pays détenus par les résidents d'un autre, en dollars",
+        "source": "FMI, Enquête coordonnée sur les investissements de portefeuille (CPIS), lue sur DBnomics",
+        "producteur": "FMI",
+        "licence": LICENCES["FMI"],
+        "url": url,
+    }
+    return DOSSIER.figer_table("creances", ("HOLDER", "ISSUER", "TIME_PERIOD", "OBS_VALUE"), sorted(lignes), fiche)
+
+
+def changes() -> dict:
+    """Units of each currency for one US dollar at the end of the year."""
+    zones = monnaies()["zone_fmi"]
+    lignes = []
+    for monnaie, zone in zones.items():
+        (serie,) = _series(f"{DBNOMICS}/IFS/A.{zone}.ENDE_XDC_USD_RATE?observations=1")
+        lignes += [
+            (monnaie, annee, repr(float(valeur)))
+            for annee, valeur in zip(serie["period"], serie["value"], strict=True)
+            if valeur != "NA" and annee >= DEBUT
+        ]
+    fiche = {
+        "titre": "Taux de change de fin d'année, en unités de monnaie nationale pour un dollar",
+        "source": "FMI, Statistiques financières internationales (IFS), lues sur DBnomics",
+        "producteur": "FMI",
+        "licence": LICENCES["FMI"],
+        "url": f"{DBNOMICS}/IFS/A.{'+'.join(zones.values())}.ENDE_XDC_USD_RATE?observations=1",
+    }
+    return DOSSIER.figer_table("changes", ("CURRENCY", "TIME_PERIOD", "OBS_VALUE"), sorted(lignes), fiche)
+
+
 if __name__ == "__main__":
     isos = sorted(x["iso"] for x in registre().values())
     zones = sorted(x["iso"] for x in unions().values())  # a union has a GDP, and no trade table of its own
-    DOSSIER.ecrire_manifeste({"commerce": commerce(isos), "echanges": echanges(isos + zones)})
-    print(f"{len(isos)} pays figés dans {DOSSIER.racine / 'extraits'}")
+    tables = {
+        "commerce": lambda: commerce(isos),
+        "echanges": lambda: echanges(isos + zones),
+        "creances": lambda: creances(sorted(x["iso2"] for x in registre().values())),
+        "changes": changes,
+    }
+    # Naming tables freezes those only and leaves the others as they are.
+    choisies = sys.argv[1:] or list(tables)
+    DOSSIER.ecrire_manifeste((DOSSIER.manifeste() if sys.argv[1:] else {}) | {nom: tables[nom]() for nom in choisies})
+    print(f"{', '.join(choisies)} : {len(isos)} pays figés dans {DOSSIER.racine / 'extraits'}")

@@ -279,6 +279,23 @@ python lancer.py monde scenarios/monde/emprunt-commun.toml       # the same spen
 In both cases France and Germany stay above 3 % of deficit in each of the ten years, with or without the spending, and their
 debt rises; Italy's falls, by less than the point a year asked.
 
+Every run also shows who holds whose public debt, from the IMF's survey of portfolio investment at the end of 2023: the
+share of each country's debt in the hands of each partner's residents, what that is worth against the holder's GDP, and the
+interest that moves between countries with the scenario. German residents hold 3.2 % of France's public debt and Italian
+residents 2.4 %; French residents hold 2.7 % of Italy's, which is 2.8 % of French GDP. Japan and South Korea do not tell the
+IMF who issued what their residents hold: they have no line, and nothing is put in its place. This is a reading of the
+results, not a link: holders keep their share, are paid the debt's average rate, and no one sells. A rise of one country's
+rate because another's debt worries lenders is not modelled: no sourced figure for it has been read yet.
+
+```
+python lancer.py monde scenarios/monde/qui-detient-la-dette.toml  # three stimuli, a shared rate: who gets the interest
+```
+
+With the three stimuli and the shared rate, the extra interest one of the three pays the residents of another in 2035 is
+at most 0.003 % of the receiver's GDP, under the 0.02 % written before the run. France pays Germany's residents more than
+it receives, as written. Written too: France receives more from Italy than it pays. It did not hold, narrowly: 72 against
+79 million dollars.
+
 The ECB's EAGLE model finds under 0.1 % for the rest of the euro area after such a German stimulus when interest rates
 react, and 0.25 % at most when they are held. That estimate is for the rest of the euro area, not France, and its model has
 prices: the comparison gives an order of magnitude and no more.
