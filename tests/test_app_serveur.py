@@ -13,7 +13,7 @@ from app.magasin import Magasin
 from app.pages import md, nommer
 from app.serveur import serveur
 from tests.test_app_cles import Appareil
-from tests.test_app_groupe import REGLES
+from tests.test_app_groupe import PRIME, REGLES
 
 
 class Navigateur:
@@ -23,7 +23,8 @@ class Navigateur:
         self.port, self.appareil, self.biscuit, self.jeton = port, Appareil(secret), None, ""
 
     def demander(self, methode, chemin, champs=None, **entetes):
-        c = http.client.HTTPConnection("127.0.0.1", self.port, timeout=10)
+        # The first visit to /simulateur builds the page: 6 to 9 seconds on a fast machine, more on a busy one.
+        c = http.client.HTTPConnection("127.0.0.1", self.port, timeout=60)
         entetes = {"Host": f"localhost:{self.port}"} | {k.replace("_", "-"): v for k, v in entetes.items()}
         if self.biscuit:
             entetes["Cookie"] = self.biscuit
@@ -245,3 +246,134 @@ def test_the_small_markdown():
     assert (
         md("# T\n\na **b** <i>\n- `c`\n- d") == "<h2>T</h2><p>a <b>b</b> &lt;i&gt;</p><ul><li><code>c</code></li><li>d</li></ul>"
     )
+
+
+def test_acting_for_an_organisation_from_the_pages(essai):
+    g, (alix, noa, *_) = essai
+    noa_ = noa_id(g)
+    alix.lire("/membres")
+    alix.faire("/organisations", nom="Club <b>", role="membre", personne=noa_)
+    club = next(c for c, nom in g.m.noms().items() if nom == "Club <b>")
+    assert "Représentée par Noa" in alix.lire("/membres")
+    assert alix.envoyer("/moi/agir", pour=club)[0].status == 409
+    noa.faire("/moi/agir", pour=club)
+    assert "Vous agissez au nom de Club &lt;b&gt;" in noa.lire("/")
+    noa.faire("/propositions", titre="Au nom du club", corps="Un texte.")
+    assert list(g.etat.propositions.values())[-1].auteur == club
+    assert noa.envoyer("/roles", personne=noa_, role="presidence")[0].status == 409
+    alix.faire("/pouvoirs/clore", code="d2", retour="membres")
+    assert "Vous agissez" not in noa.lire("/")  # back to oneself as soon as it ends
+
+
+def test_delegating_from_one_s_page(essai):
+    g, (alix, noa, *_) = essai
+    assert "Déléguer" not in noa.lire("/moi")
+    assert "Déléguer" in alix.lire("/moi")
+    alix.faire(
+        "/delegations",
+        personne=noa_id(g),
+        droit=["publier"],
+        fin=str(g.m.aujourdhui().replace(day=1).replace(year=g.m.aujourdhui().year + 1)),
+    )
+    assert g.peut(noa_id(g), "publier") and "De Alix" in noa.lire("/moi")
+    noa.faire("/pouvoirs/clore", code="d2")
+    assert not g.peut(noa_id(g), "publier")
+
+
+def test_participation_from_the_pages(essai):
+    _, (alix, noa, *_) = essai
+    assert "Éclairer le chemin" in noa.lire("/participation")
+    noa.faire("/petitions/T1/signer")
+    assert "doit répondre au plus tard" in noa.lire("/petitions/T1")
+    alix.faire("/petitions/T1/repondre", propos="Une lampe <b>solaire</b>.")
+    assert "&lt;b&gt;solaire" in noa.lire("/petitions/T1")
+    lien = noa.faire("/propositions", origine="T1", titre="Éclairer", corps="Une lampe est posée.")
+    assert 'href="/petitions/T1"' in noa.lire(lien) and lien in noa.lire("/petitions/T1")
+    noa.faire("/consultations/C1/repondre", r0="Lundi")
+    assert "Votre réponse est déposée" in noa.lire("/consultations/C1")
+    r, page = alix.envoyer("/consultations", titre="X", fin="2099-01-01", q0="Où ?", g0="un", o0="ici")
+    assert r.status == 409 and "deux réponses différentes" in page and "Où ?" in page
+    assert alix.envoyer("/consultations", titre="X", fin="2099-01-01", q0="Où ?", g0="x")[0].status == 409
+    alix.faire("/consultations", titre="X", fin="2099-01-01", q0="Où ?", g0="un", o0="ici\r\nlà", q1="Pourquoi ?", g1="libre")
+    alix.lire("/consultations/C2")
+    noa.faire("/budgets/B1/projets", titre="Une fresque", cout="2 500")
+    alix.faire("/budgets/B1/ecarter", projet="J2", motif="Trop de bruit")
+    alix.faire("/budgets/B1/voter")
+    noa.lire("/budgets/B1")
+    noa.faire("/budgets/B1/choisir", projet=["J1", "J4"])
+    alix.faire("/budgets/B1/clore")
+    assert "3\u202f700" in noa.lire("/budgets/B1")
+    assert "Une fresque, pour 2500 euros." in noa.lire("/propositions/nouvelle?depuis=B1")
+    for page in ("/petitions/nouvelle", "/consultations/nouvelle", "/budgets/nouveau"):
+        alix.lire(page)
+    for page in ("/petitions/T9", "/budgets/C1", "/petitions/T1/voler"):
+        assert noa.demander("GET", page)[0].status == 404
+    assert noa.demander("GET", "/propositions/nouvelle?depuis=B9")[0].status == 409
+
+
+def test_a_coded_rule_from_the_pages(essai):
+    _, (_, noa, *_) = essai
+    lien = noa.faire("/propositions", titre="Prime", corps="Elle vaut 481,26 euros, et le taux 3 %.", reforme=PRIME)
+    page = noa.lire(lien)
+    assert "Bonification maximale" in page and "240,63" in page and "Article 1, alinéa 1" in page
+    assert "ne reprend pas : 3\u00a0% (article 1, alinéa 1)" in page
+    assert noa.demander("GET", f"{lien}/regle.toml")[0].status == 409
+    lien = noa.faire("/propositions", titre="Prime", corps="Elle est doublée.", reforme=PRIME)
+    assert "Le texte ne dit pas 481,26" in noa.lire(lien)
+    assert noa.envoyer(f"{lien}/regle", reforme=PRIME)[0].status == 409
+
+
+def envoyer_fichier(nav, chemin, contenu, nom="a.bin", **champs):
+    marque = "----marque42"
+    morceaux = [
+        f'--{marque}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
+        for k, v in ({"jeton": nav.jeton} | champs).items()
+    ]
+    tete = f'--{marque}\r\nContent-Disposition: form-data; name="fichier"; filename="{nom}"\r\nContent-Type: text/html\r\n\r\n'
+    corps = b"".join(morceaux) + tete.encode() + contenu + f"\r\n--{marque}--\r\n".encode()
+    c = http.client.HTTPConnection("127.0.0.1", nav.port, timeout=10)
+    entetes = {
+        "Origin": f"http://localhost:{nav.port}",
+        "Host": f"localhost:{nav.port}",
+        "Content-Type": f"multipart/form-data; boundary={marque}",
+    }
+    c.request("POST", chemin, corps, entetes | ({"Cookie": nav.biscuit} if nav.biscuit else {}))
+    r = c.getresponse()
+    return r, r.read().decode()
+
+
+def test_a_file_goes_in_and_out_unchanged(essai):
+    g, (alix, noa, *_) = essai
+    alix.lire("/documents")
+    contenu = b"\r\n--faux\r\n\x00\xff<script>alert(1)</script>" + b"x" * 1_000_000 + b"\r\n"
+    r, _ = envoyer_fichier(alix, "/documents", contenu, "é\u202f<b>.html", titre="Une <b>page", serie="courant", depart="")
+    lien = r.getheader("Location")
+    assert r.status == 303 and "Une &lt;b&gt;page" in noa.lire(lien)
+    c = http.client.HTTPConnection("127.0.0.1", noa.port, timeout=10)
+    c.request("GET", f"{lien}/fichier", headers={"Host": f"localhost:{noa.port}", "Cookie": noa.biscuit})
+    r = c.getresponse()
+    assert r.read() == contenu and r.getheader("Content-Type") == "application/octet-stream"
+    assert r.getheader("Content-Disposition") == "attachment; filename*=UTF-8''%C3%A9%3Cb%3E.html"
+    assert "identique" in envoyer_fichier(noa, "/documents/verifier", contenu)[1]
+    assert "n'est aucun" in envoyer_fichier(noa, "/documents/verifier", contenu[:-1])[1]
+    assert "evenement" in noa.lire(f"{lien}/preuve.json")
+    assert envoyer_fichier(noa, "/documents", b"x", titre="x", serie="courant")[0].status == 409
+    assert alix.envoyer(f"{lien}/eliminer")[0].status == 409
+    alix.faire(f"{lien}/geler", motif="Litige")
+    assert "Litige" in noa.lire(lien) and g.etat.documents["D2"].gel
+
+
+def test_only_people_signed_in_send_large_files(essai):
+    _, (_, noa, *_) = essai
+    noa.lire("/documents")
+    inconnu = Navigateur(noa.port)
+    assert inconnu.demander("POST", "/documents", {}, Content_Length="1000000")[0].status == 413
+    assert noa.demander("POST", "/propositions", {}, Content_Length="1000000")[0].status == 413
+    assert noa.demander("POST", "/documents", {}, Content_Length="30000000")[0].status == 413
+
+
+def test_the_search_page(essai):
+    _, (_, noa, *_) = essai
+    page = noa.lire("/recherche?q=four+partage")
+    assert "<b>four</b> partagé" in page and "Compte rendu" in page
+    assert 'value="&quot;&gt;&lt;b&gt;"' in noa.lire("/recherche?q=%22%3E%3Cb%3E")

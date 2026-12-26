@@ -1,6 +1,8 @@
 nom = "Droits d'un groupe qui débat et décide"
 source = "Exemple, à adapter aux statuts du groupe"
 fondateur = ["organisateur", "membre", "presidence", "secretariat"]
+delegables = ["presider", "signer", "publier", "archiver", "correspondre"]
+delegation_max = { mois = 12 }
 
 [roles.organisateur]
 nom = "Organisation"
@@ -8,7 +10,7 @@ droits = ["lire", "organiser"]
 
 [roles.membre]
 nom = "Membre"
-droits = ["lire", "proposer", "amender", "debattre", "voter"]
+droits = ["lire", "proposer", "amender", "debattre", "voter", "participer"]
 
 [roles.presidence]
 nom = "Présidence"
@@ -16,8 +18,12 @@ droits = ["lire", "presider", "signer"]
 
 [roles.secretariat]
 nom = "Secrétariat"
-droits = ["lire", "publier"]
+droits = ["lire", "publier", "archiver", "correspondre"]
 
 [roles.observateur]
 nom = "Observation"
 droits = ["lire"]
+
+[roles.participant]
+nom = "Participation"
+droits = ["lire", "participer"]

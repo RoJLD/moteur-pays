@@ -1,0 +1,29 @@
+# What the frozen tables of this folder leave out, and figures that modules/territoires is held against.
+# The 96 departments of metropolitan France: overseas, Insee publishes this decomposition of incomes for two departments only.
+
+[energie]
+titre = "Émissions directes d'un ménage, en tonnes d'équivalent CO2 par an, moyenne de tous les ménages, 2023"
+source = "SDES, L'empreinte carbone de la consommation d'énergie des ménages, Théma essentiel 41, août 2025"
+url = "https://www.ecologie.gouv.fr/sites/default/files/publications/thema_essentiel_41_empreinte_carbone_consommation_energie_menage_aout2025.pdf"
+voiture = 2.3
+gaz = 0.6
+fioul = 0.3
+limite = "Le tableau publié ne sépare pas clairement l'émission directe du fioul : 0,3 est son total"
+
+[energie.voitures]
+titre = "Voitures d'un ménage qui en déclare deux ou plus"
+valeur = 2.2
+source = "Choix : quelques ménages en ont trois"
+
+[publie.paris]
+nom = "Énergies fossiles dans les dépenses à Paris et en petite couronne, comparées à la moyenne nationale"
+publie = 0.52
+source = "Insee Analyses 117, 2026, figure 1a : 3,2 % contre 6,1 %, à âge, famille et niveau de vie égaux"
+url = "https://www.insee.fr/fr/statistiques/8887123"
+departements = ["75", "92", "93", "94"]
+
+[metropole]
+titre = "Part de la métropole dans le revenu disponible des ménages, 2020"
+part = 0.9775
+source = "Insee, comptes régionaux des ménages, base 2014 : 1 461 936 M€ sur 1 495 633"
+url = "https://www.insee.fr/fr/statistiques/5404038"

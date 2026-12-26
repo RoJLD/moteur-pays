@@ -1,0 +1,22 @@
+nom = "Documents d'un groupe"
+source = "Exemple, à adapter aux statuts du groupe"
+
+[series.fondation]
+nom = "Statuts et règles"
+depart = "Date du document"
+source = "Exemple"
+
+[series.courant]
+nom = "Comptes rendus, rapports, courrier"
+depart = "Date du document"
+duree = { mois = 60 }
+sort = "trier"
+source = "Exemple"
+
+[series.personnel]
+nom = "Documents sur une personne"
+depart = "Fin de son adhésion"
+duree = { mois = 24 }
+sort = "eliminer"
+reserve = true
+source = "Exemple"
