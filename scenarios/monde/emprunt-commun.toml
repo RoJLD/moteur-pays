@@ -1,0 +1,12 @@
+nom = "La même relance, payée par un emprunt commun"
+hypothese = "À dépense égale, l'emprunt commun coûte moins à l'Italie et plus à l'Allemagne que trois emprunts nationaux. Part de dette commune comprise, l'écart avec le scénario national reste sous 0,2 point de PIB de dette en 2035 pour chacun des trois pays."
+ecrite_le = 2026-12-26
+pays = ["fr", "de", "it", "us", "jp", "kr"]
+annee_commerce = 2023
+unions = ["zone_euro"]
+
+# The union borrows and hands the money to its members to spend, each by its share of the union's GDP. Each member then
+# pays its share of the interest. Amounts chosen to match scenarios/monde/relances-nationales.toml.
+[emprunt.zone_euro.montant_an]  # points of the union's GDP
+2027 = 1.0
+2028 = 1.0

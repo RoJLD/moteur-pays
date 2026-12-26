@@ -1,0 +1,18 @@
+nom = "Trois relances nationales"
+hypothese = "Quand la France, l'Allemagne et l'Italie dépensent chacune 1 point de PIB pendant deux ans en empruntant seules, l'Italie paie le plus cher : sa dette de 2035 monte de plus de 2 points de PIB, celle de l'Allemagne de moins."
+ecrite_le = 2026-12-26
+pays = ["fr", "de", "it", "us", "jp", "kr"]
+annee_commerce = 2023
+unions = ["zone_euro"]  # named to read the union's budget rules; the shared rate stays off
+
+[choc.fr.solde_an]  # points of GDP added to the primary balance; negative when the country spends more
+2027 = -1.0
+2028 = -1.0
+
+[choc.de.solde_an]
+2027 = -1.0
+2028 = -1.0
+
+[choc.it.solde_an]
+2027 = -1.0
+2028 = -1.0
