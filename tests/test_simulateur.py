@@ -12,7 +12,16 @@ from ecran.simulateur import donnees_simulateur, reforme_js
 from modules.circuit.lecture import dette
 from modules.menages.effets import apres_reactions, au_depart, economie, perdants, resumer
 from modules.menages.population import construire
-from modules.reformes.reforme import RACINE, activite, anticipee, chiffree, lire_reforme, reformes, selon_les_ecoles
+from modules.reformes.reforme import (
+    RACINE,
+    activite,
+    anticipee,
+    chiffree,
+    lire_reforme,
+    reformes,
+    selon_la_naissance,
+    selon_les_ecoles,
+)
 from modules.regles.cas_types import FOYER, JOUR, calculer, lire_cas_types, loi_du_pays
 from modules.regles.formules import arrondi, tronque
 
@@ -66,6 +75,7 @@ def test_the_page_finds_the_same_activity_debt_and_households(donnees, tmp_path)
     essais = [r for r in reformes().values() if r.plan.mesures] + [lire_reforme(tmp_path / "essai.toml")]
     calcul = """R.map(m => { const r = reformer(D, m); return {...r,
         quintiles: resumerGroupes(D, r.apres, 0), types: resumerGroupes(D, r.depart, 1), parts: gagnantsPerdants(D, r.apres),
+        naissances: parNaissance(D, m),
         ecoles: Object.fromEntries(D.ecoles.map(e => [e.nom, lireParEcole(D, m, e).at(-1)]))}})"""
     lus = node(calcul, D=donnees, R=[reforme_js(r)["mesures"] for r in essais])
     pop = construire("fr")
@@ -86,6 +96,9 @@ def test_the_page_finds_the_same_activity_debt_and_households(donnees, tmp_path)
         for k, v in resumer(depart, "type").items():
             assert js["types"][k] == pytest.approx(v, abs=1e-3)
         assert js["parts"] == pytest.approx(perdants(apres))
+        effets, points = selon_la_naissance(r)
+        assert js["naissances"]["effets"] == pytest.approx(list(effets.values()), rel=0.01, abs=20)
+        assert js["naissances"]["dette"] == pytest.approx(points, abs=0.1)
         for nom, v in selon_les_ecoles(r).items():
             assert js["ecoles"][nom] == pytest.approx(v, abs=1e-9)
 

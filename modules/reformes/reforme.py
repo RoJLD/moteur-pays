@@ -129,14 +129,19 @@ POSTES = {
 }
 
 
+def poste(mesure: str, part: str | tuple[float, ...]) -> tuple[str, float]:
+    """(item of the accounts by age, sign of a measure that costs the public purse)."""
+    cle = "retraites" if mesure == "prestations" and part == "retraites" else POSTES[mesure]
+    return cle, 1.0 if cle in DEPENSES else -1.0
+
+
 def selon_la_naissance(r: Reforme) -> tuple[dict[int, float], float]:
     """({year of birth: euros won or lost over the rest of life}, points of debt in 2070), before any effect on activity."""
     fin, ajouts = base(r.plan.pays)[1].annees[-1], {}
     for i, a in enumerate(range(DEPART, fin + 1)):
         for p in r.montants(a):
-            poste = "retraites" if p.mesure == "prestations" and p.cle == "retraites" else POSTES[p.mesure]
-            serie = ajouts.setdefault(poste, [0.0] * (fin + 1 - DEPART))
-            serie[i] += p.montant if poste in DEPENSES else -p.montant
+            cle, signe = poste(p.mesure, p.cle)
+            ajouts.setdefault(cle, [0.0] * (fin + 1 - DEPART))[i] += signe * p.montant
     return par_naissance(r.plan.pays, {k: tuple(v) for k, v in ajouts.items()})
 
 

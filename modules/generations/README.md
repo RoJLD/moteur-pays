@@ -17,7 +17,8 @@ python lancer.py generations controles                    # against published pr
 - `modele.py`: work, pensions, spending, revenue and debt, by age and year.
 - `lecture.py`: accounts by year of birth, size of each lever, published figures.
 - Data in `packs/fr/generations/`: seven population projections, and profiles by age retyped from their publishers.
-- `python lancer.py reforme <file>` ends with the same reading of a reform: who wins and loses by year of birth, and the debt of 2070.
+- `python lancer.py reforme <file>` ends with the same reading of a reform: who wins and loses by year of birth, and the debt of 2070. The
+  simulator page shows the same (`python lancer.py ecran`), from the effect of one point of GDP of each measure.
 
 A pension follows its generation: granted at a level that slips behind wages (`decrochage`), then indexed on prices. Levers rise over
 ten years from 2028.

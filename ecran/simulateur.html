@@ -67,6 +67,9 @@ tr.fort td{font-weight:600}
 <div class="boutons" id="quand" role="group" aria-label="Moment"></div>
 <div class="duo"><div><h3>Selon le niveau de vie</h3><div class="barres" id="b-quintiles"></div></div><div><h3>Selon la situation de famille</h3><div class="barres" id="b-types"></div></div></div>
 <p style="margin-top:18px"><small id="n-menages"></small></p></section>
+<section id="s-naissances"><h2 id="t-naissances">Qui gagne, qui perd selon l'année de naissance</h2>
+<p><span>Par personne, sur tout le reste de la vie à partir de 2026, en euros ramenés aux salaires de 2025. On suppose que la réforme dure et que l'activité ne réagit pas.</span></p>
+<div class="duo"><div class="barres" id="b-naissances"></div><div><h3 id="t-reste"></h3><p><span id="n-reste"></span></p><p><small>Moyennes par génération : les écarts entre riches et modestes, femmes et hommes, métiers pénibles ou non n'y sont pas. Le calcul suit la population projetée par l'Insee jusqu'en 2070 et retrouve 23 résultats publiés sur 25, dont le déficit et la dette de 2050 du Haut-commissariat au plan. Il donne trop de retraites en 2070 : 16,2 % du PIB contre 15,3 % pour le Conseil d'orientation des retraites.</small></p></div></div></section>
 <section><h2>Pour chacun : quelles règles</h2>
 <p><span>Changez un chiffre de la loi et lisez ce que quinze ménages types gagnent ou perdent chaque mois. Le coût total est compté sur 4 100 foyers inventés, pondérés pour retrouver les totaux publiés. Il s'ajoute aux montants plus haut dès 2027, donc à l'activité, à la dette et aux gagnants.</span></p>
 <div id="cout-regles" aria-live="polite"></div>
@@ -139,7 +142,7 @@ function coutRegles(){
   z.innerHTML=!p.length?'<p>Ces règles ne changent presque rien aux comptes publics.</p>':`<h3>${Math.abs(t)<50?'Ces règles s’équilibrent':'Vos règles : '+(t>0?'un coût de ':'un gain de ')+n(Math.abs(t)/1000,Math.abs(t)<9950?1:0)+' Md€ par an'}</h3><p>${p.length>1?p.map(([k,x])=>`${esc(D.foyers.noms[k])} : ${md(x)}`).join('. ')+'. ':''}Gagnent : ${f(COUT.gagnants)}. Perdent : ${f(COUT.perdants)}.</p><p><small>En euros de 2026, sur une année pleine, si personne ne change de conduite. Rejoué sur six chiffrages officiels, ce calcul en retrouve cinq à moins de 25 % près. Il compte trop de gagnants : 4,1 millions au lieu de 2,8 pour la hausse de la prime d’activité d’avril 2026.</small></p>`;
 }
 function pays(){
-  coutRegles();const ms=[...actives(),...COUT.mesures];for(const i of['s-activite','s-menages','tuiles'])$(i).hidden=!ms.length;$('sans-montant').hidden=!!ms.length;
+  coutRegles();const ms=[...actives(),...COUT.mesures];for(const i of['s-activite','s-menages','s-naissances','tuiles'])$(i).hidden=!ms.length;$('sans-montant').hidden=!!ms.length;
   R=reformer(D,ms);const ec=D.ecoles.map(e=>lireParEcole(D,ms,e)),f=R.activite.at(-1);
   if(ms.length)COURBES.forEach(([k,nom,u,i])=>{const b=i!==undefined?A.map((_,t)=>[Math.min(...ec.map(e=>e[t][i])),Math.max(...ec.map(e=>e[t][i]))]):null;
     tracer($('c-'+k),{xs:A,zero:true,annees:true,bande:b,reperes:[A[0],2030,FIN],series:[{y:R.activite.map(e=>e[k]),couleur:'a'},...(k+'_dsge' in R.activite[0]?[{y:R.activite.map(e=>e[k+'_dsge']),couleur:'mute',tiret:1}]:[])],lire:t=>`${A[t]}, ${u}\nCircuit : ${signe(R.activite[t][k],2)}`+(k+'_dsge' in R.activite[t]?`\nDSGE : ${signe(R.activite[t][k+'_dsge'],2)}`:'')+(b?`\nÉcoles : de ${signe(b[t][0],2)} à ${signe(b[t][1],2)}`:'')})});
@@ -150,7 +153,15 @@ function pays(){
   const regles=Object.keys(E.regles.parametres).length+Object.keys(E.regles.baremes).length;
   $('titre').textContent=ms.length?`Cette réforme ${cout} et ${de} en ${FIN}`:regles?'Cette réforme change des règles sans coût mesurable':'Décrivez une réforme, lisez ce qu’elle change';
   $('hypothese').textContent=E.hypothese?'Hypothèse écrite avant le calcul : '+E.hypothese:'';
-  presse('choix',E.code);presse('quand',E.quand);menages(q);
+  presse('choix',E.code);presse('quand',E.quand);menages(q);generations(ms);
+}
+function generations(ms){
+  const g=parNaissance(D,ms),l=D.naissances.annees.map((a,i)=>[a,'Nés en '+a,Math.round(g.effets[i]/100)*100,`Personnes nées en ${a}\n${signe(g.effets[i])} € sur le reste de la vie`]),v=l.map(x=>x[2]),S=500;
+  barres('b-naissances',l,{d:0,u:'€',max:v});
+  const vieux=v[0],jeune=v[6];
+  $('t-naissances').textContent=vieux<-S&&jeune>S?'Les plus âgés perdent, les plus jeunes gagnent':vieux>S&&jeune<-S?'Les plus âgés gagnent, les plus jeunes perdent':v.every(x=>x>=-S)&&v.some(x=>x>S)?'Aucune génération ne perd sur le reste de sa vie':v.every(x=>x<=S)&&v.some(x=>x<-S)?'Aucune génération ne gagne sur le reste de sa vie':vieux<-S?'Les plus âgés perdent, les plus jeunes ne voient presque rien':vieux>S?'Les plus âgés gagnent, les plus jeunes ne voient presque rien':'Qui gagne, qui perd selon l’année de naissance';
+  const d=g.dette;$('t-reste').textContent=Math.abs(d)<.5?'Aucune dette laissée en plus en 2070':`${signe(d)} points de PIB de dette en 2070`;
+  $('n-reste').textContent=d>=.5?'Cette dette n’est comptée dans aucune barre : elle reste à payer par ceux qui vivront alors.':d<=-.5?'Cet allègement n’est compté dans aucune barre : il profite à ceux qui vivront alors.':'Ce que les uns gagnent, les autres le paient de leur vivant.';
 }
 function menages(q){
   const v=R[E.quand],s=[D.quintiles,D.types].map((noms,c)=>{const x=resumerGroupes(D,v,c),y=resumerGroupes(D,R.services,c);return Object.entries(noms).map(([k,nom])=>[k,nom,x[k][1],`${nom}\n${signe(x[k][0])} € par an et par unité de consommation`+(Math.abs(y[k][0])>=1?`\nServices publics reçus : ${signe(y[k][0])} €`:'')])}),max=s.flat().map(l=>l[2]);
