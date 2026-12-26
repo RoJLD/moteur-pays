@@ -18,6 +18,7 @@ the code. Each `extraits/manifeste.json` gives the source, licence, address, dat
 | OECD (emissions, development aid), IMF (Fiscal Monitor) | `traites/extraits/` | as for the OECD and the IMF above |
 | NATO (defence spending), read in its 2025 tables, then on two press pages for 2025 and 2026 | `traites/saisies/` | figures retyped, each with its address |
 | UN, WTO, NATO, Council of the EU, IMF (membership, contributions, populations, votes) | `packs/organisations/` | figures retyped, sources in each `pack.toml` and `decisions.toml`; UN and WTO accession dates read on Wikipedia, IMF votes in an arXiv article |
+| Insee (incomes, housing, jobs by department, regional accounts), SDES | `packs/fr/territoires/` | Licence Ouverte 2.0; two figures of SDES and one of Insee are quoted with their address in `territoires.toml` |
 | OpenFisca-France | `tests/openfisca/resultats.json` | its answers to our test cases only; OpenFisca itself is under the AGPL and is not included |
 
 `extraits/` holds observations as published, reduced to the series used. The files beside them, and every result, are computed or

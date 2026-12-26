@@ -43,6 +43,9 @@ python lancer.py generations                      # pensions, care and debt unti
 python lancer.py organisations                    # who belongs, pays and decides in the UN, IMF, EU, NATO and WTO
 python lancer.py traites                          # who promised what in seven texts, and who keeps it
 python lancer.py faillites                        # which shock makes firms fail, and how far it travels (France)
+python lancer.py equilibre carbone=100            # which branches grow or shrink once prices have moved
+python lancer.py territoires carbone=100 rendu    # which French departments win or lose, in money and jobs
+python lancer.py prospective                      # France in 2070 under several climates, populations and productivities
 python -m pytest                                  # tests (pytest needed, nothing else)
 ```
 

@@ -11,6 +11,8 @@ Every contested value has a source, and studies are never averaged: a school nam
 | `mondes/` | what happens whatever the plan: rate shock, recession, debt crisis, hyperinflation. Their sizes are chosen, not estimated |
 | `generations.toml` | the next 45 years by age; `generations_publies.toml` holds the projections it is held against |
 | `faillites.toml` | how firms, customers and banks behave; `faillites_publiees.toml` holds the figures they are held against |
+| `equilibre.toml` | how easily buyers, workers and machines turn elsewhere when prices move; `equilibre_publies.toml` holds the figures it is held against |
+| `prospective.toml` | long futures: climates, populations, productivities, and the worlds put together from them |
 | `multiplicateurs.toml` | the single multiplier of the debt screen, older and simpler |
 
 ## How to read them
