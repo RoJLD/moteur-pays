@@ -21,7 +21,7 @@ function partager(D, part) {
 function reformer(D, mesures) {
   const annees = D.trajectoire.annees, T = annees.length, marches = marchesDe(D, mesures);
   const activite = annees.map((annee, t) => {
-    const e = { annee, pib: 0, emploi: 0, prix_consommation: 0, solde_public: 0, pib_valeur: 0 };
+    const e = { annee, pib: 0, emploi: 0, prix_consommation: 0, solde_public: 0, pib_valeur: 0, pib_dsge: 0, emploi_dsge: 0 };
     for (const m of marches)
       if (t >= m.an) for (const x in D.noyaux.activite[m.mesure]) e[x] += m.montant * D.noyaux.activite[m.mesure][x][t - m.an];
     return e;

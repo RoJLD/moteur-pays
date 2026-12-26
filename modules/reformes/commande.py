@@ -15,7 +15,7 @@ from modules.foyers.cout import afficher_cout
 from modules.menages.commande import afficher_effets, decrire
 from modules.menages.effets import apres_reactions, au_depart, perdants, pib, resumer
 from modules.menages.population import construire
-from modules.reformes.reforme import Reforme, activite, chiffree, lire_reforme, reformes, selon_les_ecoles
+from modules.reformes.reforme import Reforme, activite, anticipee, chiffree, lire_reforme, reformes, selon_les_ecoles
 from modules.regles.cas_types import afficher_reforme
 from modules.regles.commande import lancer_regles
 
@@ -70,9 +70,11 @@ def afficher_montants(r: Reforme) -> None:
     afficher_effets(au_depart(pop, parts), apres_reactions(pop, eco, etats[-1], parts), len(annees))
     print(f"\nLe même plan lu par chaque école, en {annees[-1]} : PIB en %, dette en points")
     print(f"  {'Circuit ci-dessus':34}{_signe(etats[-1].pib):>7}{_signe(dette(r.plan.pays, etats)[-1][1]):>8}")
+    print(f"  {'DSGE : chacun anticipe':34}{_signe(anticipee(r)[-1][0]):>7}{'':>8}")
     for nom, (activite_, points) in selon_les_ecoles(r).items():
         print(f"  {nom:34}{_signe(activite_):>7}{_signe(points):>8}")
     print("Les écoles lisent des études ; elles ne savent pas à qui va l'argent, qui ne change donc pas leur réponse")
+    print("Le DSGE suppose que chacun remboursera la dette et le sait : il ne dit donc rien de la dette elle-même")
 
 
 def comparer() -> None:

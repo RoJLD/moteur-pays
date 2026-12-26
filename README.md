@@ -33,6 +33,7 @@ python -m packs.fr.annuaire                       # directorates and independent
 python -m modules.deliberation.exemple            # an invented reform, amended, voted and published
 python lancer.py cas-types                        # French taxes and benefits applied to typical households, before and after a reform
 python lancer.py cout                             # what new rules cost, checked against official costings
+python lancer.py dsge                             # the same measures when households and firms look ahead
 python -m pytest                                  # tests (pytest needed, nothing else)
 ```
 

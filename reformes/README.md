@@ -1,7 +1,7 @@
 # reformes
 
 One reform per file. `python lancer.py reforme` sets them side by side; give it a file to read one in full: cost, activity,
-debt, winners and losers, what each school of thought would say, and typical cases when rules are given.
+debt, winners and losers, what a DSGE model and each school of thought would say, and typical cases when rules are given.
 
 It is the format of `plans/` with four settings more, so any plan can be read as a reform.
 

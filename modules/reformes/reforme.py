@@ -11,6 +11,7 @@ from modules.circuit.calage import lire_comportements
 from modules.circuit.economie import lire_economie
 from modules.circuit.modele import Etat, simuler
 from modules.dette_publique.scenarios import base
+from modules.dsge.lecture import reponse
 from modules.foyers.cout import Cout, chiffrer
 from modules.menages.effets import Part
 from modules.plans.hypotheses import RACINE, ecoles
@@ -105,6 +106,13 @@ def activite(r: Reforme) -> tuple[tuple[int, ...], list[Etat]]:
             serie = series.setdefault(p.mesure, (0.0,) * len(annees))
             series[p.mesure] = (*serie[:i], serie[i] + p.montant, *serie[i + 1 :])
     return annees, simuler(lire_economie(r.plan.pays), lire_comportements(r.reactions), series, len(annees))
+
+
+def anticipee(r: Reforme) -> list[tuple[float, float]]:
+    """(GDP, hours worked) in % each year when everyone looks ahead: modules/dsge. Each step surprises on the day it starts."""
+    annees = base(r.plan.pays)[1].annees
+    marches = [(CORRESPONDANCES[m.levier][0], max(0, debut - annees[0]), -x) for m in r.plan.mesures for debut, x in m.marches()]
+    return reponse(r.plan.pays, marches, len(annees))
 
 
 def selon_les_ecoles(r: Reforme) -> dict[str, tuple[float, float]]:

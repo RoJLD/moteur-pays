@@ -12,7 +12,7 @@ from ecran.simulateur import donnees_simulateur, reforme_js
 from modules.circuit.lecture import dette
 from modules.menages.effets import apres_reactions, au_depart, economie, perdants, resumer
 from modules.menages.population import construire
-from modules.reformes.reforme import RACINE, activite, chiffree, lire_reforme, reformes, selon_les_ecoles
+from modules.reformes.reforme import RACINE, activite, anticipee, chiffree, lire_reforme, reformes, selon_les_ecoles
 from modules.regles.cas_types import FOYER, JOUR, calculer, lire_cas_types, loi_du_pays
 from modules.regles.formules import arrondi, tronque
 
@@ -75,6 +75,8 @@ def test_the_page_finds_the_same_activity_debt_and_households(donnees, tmp_path)
             for champ in ("pib", "emploi", "prix_consommation", "solde_public"):
                 assert x[champ] == pytest.approx(getattr(e, champ), abs=1e-6)
             assert (x["annee"], x["dette"]) == (d[0], pytest.approx(d[1], abs=1e-6))
+        anticipe = [(x["pib_dsge"], x["emploi_dsge"]) for x in js["activite"]]
+        assert [v for x in anticipe for v in x] == pytest.approx([v for x in anticipee(r) for v in x], abs=1e-6)
         parts = r.montants(annees[-1])
         depart, apres = au_depart(pop, parts), apres_reactions(pop, economie(pop), etats[-1], parts)
         assert js["cout"] == pytest.approx(sum(p.montant for p in parts), abs=1e-9)

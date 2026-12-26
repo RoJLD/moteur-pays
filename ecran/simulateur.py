@@ -11,6 +11,7 @@ from modules.circuit.calage import lire_comportements
 from modules.circuit.economie import lire_economie
 from modules.circuit.modele import MESURES, simuler
 from modules.dette_publique.scenarios import base, charger_pack
+from modules.dsge.lecture import reponse
 from modules.foyers.cout import NOMS, SEUIL, cinquiemes
 from modules.foyers.cout import pib as pib_des_regles
 from modules.foyers.echantillon import AGE_RSA, hypotheses, lire_echantillon
@@ -50,6 +51,9 @@ def noyaux(pays: str) -> dict:
         apres[m] = [[_court(e.argent) for e in apres_reactions(pop, eco, etat, [Part(m, 1.0)])] for etat in etats]
         effets = {cle: au_depart(pop, [Part(m, 1.0, cle)]) for cle in (CLES if m in AU_CHOIX else ("actuelle",))}
         depart[m] = {cle: [_court(e.argent) for e in x] for cle, x in effets.items()}
+    anticipe = {m: list(zip(*reponse(pays, [(m, 0, 1.0)], n), strict=True)) for m in MESURES}
+    for m, (pib_, heures) in anticipe.items():
+        activite[m] |= {"pib_dsge": [_court(x) for x in pib_], "emploi_dsge": [_court(x) for x in heures]}
     services = [_court(e.services) for e in au_depart(pop, [Part("fonctionnement", 1.0)])]
     return {"activite": activite, "depart": depart, "apres": apres, "services": services}
 

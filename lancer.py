@@ -9,6 +9,7 @@ python lancer.py cas-types       # France's own rules applied to typical househo
 python lancer.py cout            # what a change of rules costs, and who gains (see modules/foyers/README.md)
 python lancer.py branches        # who depends on whom, in 38 branches (see modules/branches/commande.py)
 python lancer.py circuit         # what a measure does once everyone has reacted (see modules/circuit/commande.py)
+python lancer.py dsge            # the same measures when everyone looks ahead (see modules/dsge/commande.py)
 python lancer.py menages         # who gains and who loses, by income and family (see modules/menages/commande.py)
 python lancer.py reforme         # one file for a reform: cost, winners and losers, activity, debt (see reformes/README.md)
 python lancer.py plans                       # every recovery plan under every school of thought
@@ -145,6 +146,10 @@ def main() -> int:
         from modules.regles.cas_types import lancer_cas_types
 
         return lancer_cas_types(options)
+    if demande == "dsge":
+        from modules.dsge.commande import lancer_dsge
+
+        return lancer_dsge(options)
     if demande == "cout":
         from modules.foyers.cout import lancer_cout
 
