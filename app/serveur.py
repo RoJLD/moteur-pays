@@ -8,6 +8,7 @@ import hmac
 import io
 import json
 import re
+import threading
 from datetime import date
 from http import HTTPStatus
 from http.cookies import CookieError, SimpleCookie
@@ -16,17 +17,21 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from app.cles import CleRefusee, b64, de_b64, verifier_connexion, verifier_creation
-from app.groupe import Groupe
+from app.documents import FICHIER_MAX
+from app.groupe import DOSSIERS, Groupe
 from app.pages import Pages
 from modules.reglement import Irregularite
 
 ICI = Path(__file__).parent
 CORPS_MAX = 400_000
+ENVOIS = {"/documents", "/documents/verifier"}  # where files are sent, and larger bodies accepted from people signed in
 SECURITE = {
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
     "Referrer-Policy": "same-origin",
     "Cache-Control": "no-store",
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "Cross-Origin-Resource-Policy": "same-origin",
 }
 CSP = "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
 # The simulator is one page with its code and data inside.
@@ -44,8 +49,24 @@ class Repondu(Exception):
 
 
 class Formulaire:
-    def __init__(self, corps: str):
-        self.champs = parse_qs(corps, keep_blank_values=True, max_num_fields=200)
+    def __init__(self, corps: bytes, genre: str = ""):
+        self.champs, self.fichiers = {}, {}
+        if m := re.fullmatch(r'multipart/form-data; ?boundary="?([^"\r\n]{1,70})"?', genre):
+            self._morceaux(corps, m[1].encode())
+        else:
+            self.champs = parse_qs(corps.decode("utf-8"), keep_blank_values=True, max_num_fields=200)
+
+    def _morceaux(self, corps: bytes, limite: bytes) -> None:
+        """What a form with a file sends: parts between two marks, each with its own headers. Bytes are kept as they are."""
+        for morceau in (b"\r\n" + corps).split(b"\r\n--" + limite)[1:21]:
+            entete, separe, contenu = morceau.partition(b"\r\n\r\n")
+            m = re.search(r'form-data; name="([^"]*)"(?:; filename="([^"]*)")?', entete.decode("utf-8"))
+            if not separe or not m:
+                continue
+            if m[2] is None:
+                self.champs.setdefault(m[1], []).append(contenu.decode("utf-8"))
+            else:
+                self.fichiers[m[1]] = (m[2].replace("%22", '"'), contenu)
 
     def __getitem__(self, nom: str) -> str:
         return self.champs.get(nom, [""])[0]
@@ -71,13 +92,16 @@ class App:
         self.fondation = fondation  # printed in the terminal: only whoever started the app can create the group
         self.essai = essai or {}
         self._simulateur: str | None = None
+        self._construction = threading.Lock()
 
     def simulateur(self) -> str:
-        if self._simulateur is None:
-            from ecran.construire import construire_simulateur
+        """Built once. It takes several seconds, so the app starts on it before anyone asks."""
+        with self._construction:
+            if self._simulateur is None:
+                from ecran.construire import construire_simulateur
 
-            self._simulateur = construire_simulateur().read_text(encoding="utf-8")
-        return self._simulateur
+                self._simulateur = construire_simulateur().read_text(encoding="utf-8")
+            return self._simulateur
 
 
 def routes(methode: str, motif: str):
@@ -108,10 +132,10 @@ class Requete(BaseHTTPRequestHandler):
 
     def _traiter(self, methode: str) -> None:
         a = self.app
-        self.compte = self.jeton = self.secret = None
+        self.compte = self.pour = self.jeton = self.secret = None
         self.en_json = self.path.startswith("/cles/") or self.headers.get("Sec-Fetch-Mode") == "cors"
         try:
-            corps = self._corps() if methode == "POST" else ""
+            corps = self._corps() if methode == "POST" else b""
             if self.headers.get("Host") not in a.hotes:
                 raise Refus(HTTPStatus.MISDIRECTED_REQUEST, "Adresse inconnue", f"Ouvrez {a.origine}")
             if methode == "POST" and self.headers.get("Origin") != a.origine:
@@ -122,8 +146,9 @@ class Requete(BaseHTTPRequestHandler):
                 for m, motif, f in ROUTES:
                     if m == methode and (x := motif.match(chemin)):
                         if methode == "POST":
-                            self.formulaire = Formulaire(corps)
-                        f(self, *x.groups())
+                            self.formulaire = self._formulaire(corps)
+                        with a.g.agissant(self.compte, self.pour):
+                            f(self, *x.groups())
                         return
             raise Refus(HTTPStatus.NOT_FOUND, "Page introuvable", "Cette adresse ne mène à rien")
         except Repondu:
@@ -135,42 +160,72 @@ class Requete(BaseHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError, TimeoutError):
             self.close_connection = True
 
-    def _corps(self) -> str:
+    def _formulaire(self, corps: bytes) -> Formulaire:
+        try:
+            return Formulaire(corps, self.headers.get("Content-Type", ""))
+        except ValueError as e:  # not UTF-8, or too many fields
+            raise Refus(HTTPStatus.BAD_REQUEST, "Envoi illisible", "Réessayez") from e
+
+    def _corps(self) -> bytes:
         try:
             taille = int(self.headers.get("Content-Length", ""))
         except ValueError:
             taille = -1
-        if not 0 <= taille <= CORPS_MAX or self.headers.get("Transfer-Encoding"):
+        limite = CORPS_MAX
+        if self.path in ENVOIS and self.app.m.session(self._biscuit()):
+            limite += FICHIER_MAX
+        if not 0 <= taille <= limite or self.headers.get("Transfer-Encoding"):
             self.close_connection = True  # what was not read must not be taken for the next request
-            raise Refus(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, "Envoi trop long", "Raccourcissez votre texte")
-        try:
-            return self.rfile.read(taille).decode("utf-8")
-        except UnicodeDecodeError as e:
-            raise Refus(HTTPStatus.BAD_REQUEST, "Envoi illisible", "Réessayez") from e
+            raise Refus(
+                HTTPStatus.REQUEST_ENTITY_TOO_LARGE,
+                "Envoi trop long",
+                "Raccourcissez votre texte, ou choisissez un fichier plus léger",
+            )
+        return self.rfile.read(taille)
 
-    def _reconnaitre(self) -> None:
+    def _biscuit(self) -> str:
         try:
             biscuit = SimpleCookie(self.headers.get("Cookie", "")).get("session")
         except CookieError:
-            biscuit = None
-        if biscuit and (s := self.app.m.session(biscuit.value)):
-            self.compte, self.jeton, self.secret = s["compte"], s["jeton"], biscuit.value
+            return ""
+        return biscuit.value if biscuit else ""
+
+    def _reconnaitre(self) -> None:
+        secret = self._biscuit()
+        if s := self.app.m.session(secret):
+            self.compte, self.jeton, self.secret = s["compte"], s["jeton"], secret
+            if s["pour"] in self.app.g.representees(self.compte):
+                self.pour = s["pour"]
 
     # --- Checks made at the start of a page or an action
+
+    @property
+    def qui(self) -> str:
+        """Whoever the action is from: the person, or the organisation they act for."""
+        return self.pour or self.compte
 
     def lecteur(self) -> str:
         if self.compte is None:
             self.vers("/entree" if self.app.g.etat.nom else "/journal")
             raise Repondu
-        if not self.app.g.peut(self.compte, "lire"):
+        if not self.app.g.peut(self.qui, "lire"):
             raise Refus(HTTPStatus.FORBIDDEN, "Accès réservé", "Vous n'avez plus de rôle dans ce groupe")
-        return self.compte
+        return self.qui
 
     def auteur(self) -> str:
         """Whoever acts: signed in, and from a form this app gave them."""
         if self.compte is None or not hmac.compare_digest(self.formulaire["jeton"].encode(), self.jeton.encode()):
             raise Refus(HTTPStatus.FORBIDDEN, "Session terminée", "Entrez à nouveau, puis réessayez")
+        return self.qui
+
+    def personne(self) -> str:
+        """The same, for what a person does in their own name whatever organisation they act for: accounts and roles."""
+        self.auteur()
         return self.compte
+
+    def question(self, nom: str) -> str:
+        """What follows `?` in the address."""
+        return parse_qs(urlsplit(self.path).query).get(nom, [""])[0]
 
     # --- Answers
 
@@ -286,7 +341,7 @@ def _fonder(r: Requete) -> None:
     cle = _nouvelle_cle(r)
     with a.m.ecriture():
         compte = a.m.creer_compte(f["nom"])
-        a.g.fonder(f["groupe"], {g: f[g] for g in ("droits", "assemblee", "vote", "actes")}, compte)
+        a.g.fonder(f["groupe"], {g: f[g] for g in DOSSIERS}, compte)
         a.m.ajouter_cle(compte, *cle)
         biscuit = r.entrer(compte, "compte ouvert")
     a.fondation = None
@@ -342,7 +397,8 @@ def _simulateur(r: Requete) -> None:
 
 @routes("GET", r"/propositions/nouvelle")
 def _nouvelle(r: Requete) -> None:
-    r.html(r.app.pages.nouvelle_proposition(r.lecteur(), r.jeton))
+    compte, depuis = r.lecteur(), r.question("depuis")
+    r.html(r.app.pages.nouvelle_proposition(compte, r.jeton, r.app.g.brouillon(depuis) if depuis else None))
 
 
 def _saisie(r: Requete) -> dict:
@@ -351,7 +407,7 @@ def _saisie(r: Requete) -> dict:
 
 @routes("POST", r"/propositions")
 def _proposer(r: Requete) -> None:
-    compte, s = r.auteur(), _saisie(r)
+    compte, s = r.auteur(), _saisie(r) | {"origine": r.formulaire["origine"]}
     try:
         code = r.app.g.proposer(compte, **s)
     except Irregularite as e:  # give back what was typed
@@ -412,6 +468,18 @@ def _signer(r: Requete, code: str) -> None:
     f = r.formulaire
     r.app.g.signer(r.auteur(), code, f["type"], f["qualite"], f.tous("abroge"))
     r.vers(f"/propositions/{code}")
+
+
+@routes("POST", r"/propositions/(P\d+)/regle")
+def _accorder(r: Requete, code: str) -> None:
+    r.app.g.accorder_regle(r.auteur(), code, r.formulaire["reforme"])
+    r.vers(f"/propositions/{code}")
+
+
+@routes("GET", r"/propositions/(P\d+)/regle\.toml")
+def _regle(r: Requete, code: str) -> None:
+    r.lecteur()
+    r.fichier(r.app.g.regle_codee(code), "application/toml", f"{_trouver(r, code).numero}.toml")
 
 
 @routes("POST", r"/actes/formalite")
@@ -496,45 +564,80 @@ def _agir(r: Requete, code: str, action: str) -> None:
 
 @routes("GET", r"/membres")
 def _membres(r: Requete) -> None:
-    r.html(r.app.pages.membres(r.lecteur(), r.jeton))
+    r.html(r.app.pages.membres(r.lecteur() and r.compte, r.jeton))
 
 
 @routes("POST", r"/invitations")
 def _inviter(r: Requete) -> None:
-    compte = r.auteur()
+    compte = r.personne()
     lien = f"{r.app.origine}/invitation#{r.app.g.inviter(compte, r.formulaire.tous('role'))}"
     r.html(r.app.pages.membres(compte, r.jeton, lien=lien))
 
 
 @routes("POST", r"/retours")
 def _retour(r: Requete) -> None:
-    compte = r.auteur()
+    compte = r.personne()
     lien = f"{r.app.origine}/retour#{r.app.g.rouvrir(compte, r.formulaire['personne'])}"
     r.html(r.app.pages.membres(compte, r.jeton, lien=lien))
 
 
 @routes("POST", r"/liens/revoquer")
 def _revoquer(r: Requete) -> None:
-    r.app.g.revoquer(r.auteur(), r.formulaire["id"])
+    r.app.g.revoquer(r.personne(), r.formulaire["id"])
     r.vers("/membres")
 
 
 @routes("POST", r"/roles")
 def _donner(r: Requete) -> None:
     f = r.formulaire
-    r.app.g.donner_role(r.auteur(), f["personne"], f["role"], f.jour("debut"), f.jour("fin"))
+    r.app.g.donner_role(r.personne(), f["personne"], f["role"], f.jour("debut"), f.jour("fin"))
     r.vers("/membres")
 
 
 @routes("POST", r"/roles/retirer")
 def _reprendre(r: Requete) -> None:
-    r.app.g.retirer_role(r.auteur(), r.formulaire["code"])
+    r.app.g.retirer_role(r.personne(), r.formulaire["code"])
     r.vers("/membres")
+
+
+@routes("POST", r"/organisations")
+def _organisation(r: Requete) -> None:
+    f = r.formulaire
+    r.app.g.creer_organisation(r.personne(), f["nom"], f["role"], f["personne"])
+    r.vers("/membres")
+
+
+@routes("POST", r"/representations")
+def _representer(r: Requete) -> None:
+    f = r.formulaire
+    r.app.g.representer(r.personne(), f["organisation"], f["personne"], f.jour("debut"), f.jour("fin"))
+    r.vers("/membres")
+
+
+@routes("POST", r"/pouvoirs/clore")
+def _cesser(r: Requete) -> None:
+    r.app.g.cesser(r.personne(), r.formulaire["code"])
+    r.vers("/membres" if r.formulaire["retour"] == "membres" else "/moi")
+
+
+@routes("POST", r"/delegations")
+def _deleguer(r: Requete) -> None:
+    f = r.formulaire
+    r.app.g.deleguer(r.personne(), f["personne"], f.tous("droit"), f.jour("fin"), f.jour("debut"))
+    r.vers("/moi")
+
+
+@routes("POST", r"/moi/agir")
+def _agir_pour(r: Requete) -> None:
+    compte, pour = r.personne(), r.formulaire["pour"] or None
+    with r.app.g.agissant(compte, pour):
+        r.app.m.agir_pour(r.secret, pour)
+    r.vers("/")
 
 
 @routes("GET", r"/acces\.csv")
 def _acces(r: Requete) -> None:
-    r.app.g.etat.mandats.exiger(r.lecteur(), "organiser", r.app.m.aujourdhui())
+    r.app.g.etat.mandats.exiger(r.lecteur() and r.compte, "organiser", r.app.m.aujourdhui())
     noms, sortie = r.app.m.noms(), io.StringIO()
     ecrire = csv.writer(sortie, delimiter=";", lineterminator="\n")
     ecrire.writerow(["instant", "compte", "par", "action"])
@@ -558,12 +661,12 @@ def _moi(r: Requete) -> None:
     if r.compte is None:
         r.vers("/entree")
     else:
-        r.html(r.app.pages.moi(r.compte, r.jeton))
+        r.html(r.app.pages.moi(r.compte, r.jeton, r.pour))
 
 
 @routes("POST", r"/moi/cles")
 def _ajouter_cle(r: Requete) -> None:
-    compte = r.auteur()
+    compte = r.personne()
     r.app.m.ajouter_cle(compte, *_nouvelle_cle(r))
     r.app.m.tracer("clé ajoutée", compte)
     r.json({"vers": "/moi"})
@@ -571,7 +674,7 @@ def _ajouter_cle(r: Requete) -> None:
 
 @routes("POST", r"/moi/cles/retirer")
 def _retirer_cle(r: Requete) -> None:
-    compte = r.auteur()
+    compte = r.personne()
     r.app.m.retirer_cle(compte, r.formulaire["cle"])
     r.app.m.tracer("clé retirée", compte)
     r.vers("/moi")
@@ -579,24 +682,30 @@ def _retirer_cle(r: Requete) -> None:
 
 @routes("POST", r"/sortie")
 def _sortir(r: Requete) -> None:
-    r.auteur()
+    r.personne()
     r.app.m.fermer_session(r.secret)
     r.vers("/entree", Set_Cookie="session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0")
 
 
 @routes("POST", r"/moi/sorties")
 def _sortir_partout(r: Requete) -> None:
-    r.app.m.fermer_sessions(r.auteur())
+    r.app.m.fermer_sessions(r.personne())
     r.vers("/entree")
 
 
 @routes("POST", r"/moi/fermer")
 def _fermer(r: Requete) -> None:
-    compte = r.auteur()
+    compte = r.personne()
     if r.formulaire["certain"] != "oui":
         raise Irregularite("Cochez la case pour confirmer")
     r.app.g.partir(compte)
     r.vers("/entree")
+
+
+import app.routes_boite
+import app.routes_documents
+import app.routes_donnees
+import app.routes_participation  # noqa: F401
 
 
 def serveur(groupe: Groupe, port: int, fondation: str | None = None, essai: dict | None = None) -> ThreadingHTTPServer:

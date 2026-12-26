@@ -1,0 +1,65 @@
+nom = "Conservation des documents d'une association en France"
+source = "Service-public.fr, fiche F32081, lue le 26/12/2026 : durées minimales, liste indicative. Le sort final est notre proposition"
+
+[series.fondation]
+nom = "Statuts, récépissés, règlement intérieur"
+depart = "Date du document"
+source = "Fiche F32081 : durée de vie de l'association, sans limite conseillée"
+
+[series.assemblees]
+nom = "Convocations, feuilles de présence, procès-verbaux, rapports"
+depart = "Date de l'assemblée"
+duree = { mois = 60 }
+sort = "conserver"
+source = "Fiche F32081 : 5 ans au moins"
+
+[series.comptabilite]
+nom = "Comptes annuels, livres et pièces comptables"
+depart = "Fin de l'exercice"
+duree = { mois = 120 }
+sort = "trier"
+source = "Code de commerce, art. L123-22"
+
+[series.fiscal]
+nom = "Déclarations, justificatifs d'impôts, doubles des reçus de dons"
+depart = "Dernière opération mentionnée"
+duree = { mois = 72 }
+sort = "eliminer"
+source = "Livre des procédures fiscales, art. L102 B"
+
+[series.subventions]
+nom = "Conventions de subvention et justificatifs d'utilisation"
+depart = "Fin de l'action subventionnée"
+duree = { mois = 120 }
+sort = "trier"
+source = "Fiche F32081 : 10 ans au moins"
+
+[series.adherents]
+nom = "Bulletins d'adhésion et correspondance avec un membre"
+depart = "Fin de l'adhésion"
+duree = { mois = 60 }
+sort = "eliminer"
+reserve = true
+source = "Fiche F32081 : 5 ans possibles pour la preuve, pas au-delà du nécessaire"
+
+[series.paie]
+nom = "Bulletins de paie, contrats de travail"
+depart = "Fin du contrat"
+duree = { mois = 60 }
+sort = "eliminer"
+reserve = true
+source = "Code du travail, art. L3243-4 ; Code civil, art. 2224"
+
+[series.baux]
+nom = "Baux, états des lieux, quittances"
+depart = "Fin du contrat"
+duree = { mois = 60 }
+sort = "eliminer"
+source = "Fiche F32081 : durée du contrat et 5 ans"
+
+[series.assurance]
+nom = "Contrats d'assurance"
+depart = "Fin du contrat"
+duree = { mois = 24 }
+sort = "eliminer"
+source = "Fiche F32081 : durée du contrat et 2 ans"
