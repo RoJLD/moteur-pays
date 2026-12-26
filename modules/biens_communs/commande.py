@@ -36,19 +36,23 @@ def afficher_essai(essai: Essai) -> None:
     debut, fin = x.annees[0], x.annees[-1]
     sans, avec = x.dates(x.sans), x.dates(x.avec)
     print(f"\nCe qui reste début {debut} avant chaque seuil, et le mois où c'est épuisé")
-    print(f"{'':10}{'reste':>10}{'usage tenu à son niveau':>26}{'avec les baisses':>20}{'gagné':>16}")
+    print(f"{'':10}{'reste':>10}{'usage tenu à son niveau':>26}{'avec les baisses':>20}{'gagné':>20}")
     for seuil, reste in x.seuils.items():
         a, b = sans[seuil], avec[seuil]
         gagne = "" if a is None else f"plus de {duree(fin + 1 - a)}" if b is None else duree(b - a)
-        print(f"{seuil:10}{reste:10.0f}{date(a, fin):>26}{date(b, fin):>20}{gagne:>16}")
+        print(f"{seuil:10}{reste:10.0f}{date(a, fin):>26}{date(b, fin):>20}{gagne:>20}")
     tenu = ", ".join(f"{a - debut:.1f} ans pour {s}" for s, a in sans.items() if a is not None)
     publie = ", ".join(str(s["annees_publiees"]) for s in fiche["seuils"].values())
     print(f"À usage tenu : {tenu}. Publié : environ {publie} ans. {fiche['source']}.")
     dernier = list(x.seuils)[-1]
+    evite = {
+        c: cumul(x.annees, x.sans[c], avec[dernier]) - cumul(x.annees, x.avec[c], avec[dernier])
+        for c in x.niveaux
+        if c in essai.efforts
+    }
     print(f"\nCe que chacun évite d'ici à l'épuisement du seuil {dernier}, ou à {fin} s'il tient, en {fiche['unite']}")
-    for c in (c for c in x.niveaux if c in essai.efforts):
-        evite = cumul(x.annees, x.sans[c], avec[dernier]) - cumul(x.annees, x.avec[c], avec[dernier])
-        print(f"{noms[c]:16}{evite:10.0f}{100 * evite / x.seuils[dernier]:7.1f} % de ce qui restait")
+    for c, y in evite.items():
+        print(f"{noms[c]:16}{y:10.0f}{100 * y / sum(evite.values()):7.1f} % de ce qui est évité")
     print("\nChacun reste au niveau de la dernière année mesurée s'il ne fait pas d'effort : ni croissance, ni tendance,")
     print("ni lien avec l'activité des pays, ni coût de la baisse. Maquette, pas un chiffrage.")
 

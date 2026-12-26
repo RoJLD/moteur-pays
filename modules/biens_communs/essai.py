@@ -51,7 +51,9 @@ def lire_essai(chemin: Path) -> Essai:
     efforts = {}
     for qui, e in x.get("effort", {}).items():
         if set(e) != {"des", "baisse_an"} or qui not in {*x["pays"], RESTE, TOUS}:
-            raise ValueError(f"{chemin.name}: an effort is `[effort.<user>]` with `des` and `baisse_an`, for a user of the scenario")
+            raise ValueError(
+                f"{chemin.name}: an effort is `[effort.<user>]` with `des` and `baisse_an`, for a user of the scenario"
+            )
         if not 0 <= e["baisse_an"] < 100:
             raise ValueError(f"{chemin.name}: {qui} cannot cut {e['baisse_an']} % a year")
         for cible in (*x["pays"], RESTE) if qui == TOUS else (qui,):
