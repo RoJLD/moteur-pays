@@ -1,0 +1,10 @@
+nom = "Aide au logement"
+source = "France, code de la construction et de l'habitation : due à partir du mois qui suit la demande, versée le 5 du mois suivant, ressources revues tous les trois mois. Le barème de retenue du trop-perçu demande des revenus que le formulaire n'a pas : la retenue est à convenir"
+demarche = "fr-aide-au-logement"
+payeur = "etat"
+programme = "109"
+debut = "mois suivant"
+jour = 5
+declaration = 3
+avant_retenue = { jours = 20 }
+prescription = { mois = 24 }

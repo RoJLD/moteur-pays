@@ -1,0 +1,9 @@
+nom = "Relance américaine"
+hypothese = "Une dépense publique américaine de 1 point de PIB pendant deux ans relève le PIB de chacun des cinq autres pays de moins de 0,2 %. La Corée du Sud est la plus touchée, la France la moins."
+ecrite_le = 2026-12-26
+pays = ["fr", "de", "it", "us", "jp", "kr"]
+annee_commerce = 2023
+
+[choc.us.solde_an]  # points of GDP added to the primary balance; negative when the country spends more
+2027 = -1.0
+2028 = -1.0

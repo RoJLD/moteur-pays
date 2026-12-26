@@ -53,3 +53,5 @@ What the real survey would add, and this does not have:
 - Rare cases, such as a disabled parent alone. Crossings that Insee does not publish are supposed, not observed.
 - Those who do not claim a benefit are ranked as if they got the average of it.
 - Overseas departments, students living alone and households of several families are not in these tables or not in the sample.
+
+The simulator page moves the same levels of living for the rules changed there (`python lancer.py ecran`).

@@ -1,0 +1,37 @@
+# What a family branch may hold back each month from RSA and prime d'activité to recover an overpayment. Read on 26 December 2026
+# in a secondary source. The thresholds were found again from the published totals. Rent and housing benefit are not counted here.
+
+[parametres.retenue_forfait]
+nom = "Retenue la plus faible"
+unite = "€ par mois"
+[[parametres.retenue_forfait.versions]]
+debut = 2026-01-01
+valeur = 57
+source = "CSS, art. D. 553-1"
+lien = "https://www.aide-sociale.fr/caf-trop-percu/"
+
+[baremes.retenue]
+nom = "Retenue selon le revenu pondéré"
+[[baremes.retenue.versions]]
+debut = 2026-01-01
+tranches = [[0, 0], [306, 0.25], [458, 0.35], [683, 0.45], [912, 0.6]]
+source = "CSS, art. D. 553-1"
+lien = "https://www.aide-sociale.fr/caf-trop-percu/"
+
+[regles.revenu_pondere]
+nom = "Revenu du mois par part"
+entite = "foyer"
+[[regles.revenu_pondere.versions]]
+debut = 2026-01-01
+formule = "(revenus_nets + rsa + prime_activite + allocations_familiales) / ((2 if couple else 1.5) + 0.5 * enfants)"
+source = "CSS, art. D. 553-1"
+lien = "https://www.aide-sociale.fr/caf-trop-percu/"
+
+[regles.retenue_indu]
+nom = "Retenue mensuelle sur un trop-perçu"
+entite = "foyer"
+[[regles.retenue_indu.versions]]
+debut = 2026-01-01
+formule = "arrondi(retenue_forfait + bareme(retenue, revenu_pondere), 0.01)"
+source = "CSS, art. D. 553-1"
+lien = "https://www.aide-sociale.fr/caf-trop-percu/"

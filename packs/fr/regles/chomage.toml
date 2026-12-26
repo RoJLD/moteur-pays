@@ -1,0 +1,339 @@
+# Unemployment benefit (ARE) in metropolitan France, for a contract that ended since 1 April 2025. Read on 26 December 2026.
+# Not covered: performers and technicians (annexes 8 and 10), overseas, waiting days, training benefit, several overlapping contracts.
+
+[donnees.salaires_reference]
+nom = "Salaires bruts de la période de référence, primes comprises"
+entite = "individu"
+
+[donnees.jours_periode]
+nom = "Jours du calendrier, du premier jour du premier contrat au dernier jour du dernier"
+entite = "individu"
+
+[donnees.jours_contrat]
+nom = "Jours du calendrier couverts par un contrat"
+entite = "individu"
+
+[donnees.heures_travaillees]
+nom = "Heures travaillées pendant la période de référence"
+entite = "individu"
+
+[donnees.naissance_aaaamm]
+nom = "Mois de naissance, écrit AAAAMM"
+entite = "individu"
+
+[donnees.fin_contrat_aaaamm]
+nom = "Mois de fin du contrat, écrit AAAAMM"
+entite = "individu"
+
+[donnees.perte_involontaire]
+nom = "Contrat perdu sans l'avoir voulu, ou rupture conventionnelle"
+entite = "individu"
+
+[donnees.rupture_conventionnelle]
+nom = "Rupture conventionnelle"
+entite = "individu"
+defaut = false
+
+[donnees.saisonnier_ou_premier]
+nom = "Travailleur saisonnier, ou premier droit au chômage"
+entite = "individu"
+defaut = false
+
+[donnees.quotite]
+nom = "Temps de travail, en part d'un temps plein"
+entite = "individu"
+defaut = 1
+
+[donnees.salaire_repris]
+nom = "Salaire brut du mois tiré d'une activité reprise"
+entite = "individu"
+defaut = 0
+
+[donnees.mois_de_versement]
+nom = "Rang du mois d'indemnisation"
+entite = "individu"
+defaut = 1
+
+[parametres.are_part_variable]
+nom = "ARE, part du salaire journalier ajoutée à la partie fixe"
+unite = "part"
+[[parametres.are_part_variable.versions]]
+debut = 2026-01-01
+valeur = 0.404
+source = "Unédic, paramètres utiles, juillet 2026"
+lien = "https://s3.eusc-de-east-1.amazonaws.eu/unedic-eks-prod-cms/2026/07/15/unedic_parametres_utiles_juillet2026-vf_uid_6a5757953d941.pdf"
+
+[parametres.are_fixe]
+nom = "ARE, partie fixe par jour"
+unite = "€"
+[[parametres.are_fixe.versions]]
+debut = 2026-01-01
+valeur = 13.18
+source = "Unédic, paramètres utiles, juillet 2026"
+lien = "https://s3.eusc-de-east-1.amazonaws.eu/unedic-eks-prod-cms/2026/07/15/unedic_parametres_utiles_juillet2026-vf_uid_6a5757953d941.pdf"
+
+[parametres.are_part_seule]
+nom = "ARE, part du salaire journalier sans partie fixe"
+unite = "part"
+[[parametres.are_part_seule.versions]]
+debut = 2026-01-01
+valeur = 0.57
+source = "Unédic, paramètres utiles, juillet 2026"
+lien = "https://s3.eusc-de-east-1.amazonaws.eu/unedic-eks-prod-cms/2026/07/15/unedic_parametres_utiles_juillet2026-vf_uid_6a5757953d941.pdf"
+
+[parametres.are_minimum]
+nom = "ARE minimale par jour"
+unite = "€"
+[[parametres.are_minimum.versions]]
+debut = 2026-01-01
+valeur = 32.13
+source = "Unédic, paramètres utiles, juillet 2026"
+lien = "https://s3.eusc-de-east-1.amazonaws.eu/unedic-eks-prod-cms/2026/07/15/unedic_parametres_utiles_juillet2026-vf_uid_6a5757953d941.pdf"
+
+[parametres.are_plafond]
+nom = "ARE maximale, en part du salaire journalier"
+unite = "part"
+[[parametres.are_plafond.versions]]
+debut = 2026-01-01
+valeur = 0.75
+source = "Unédic, paramètres utiles, juillet 2026"
+lien = "https://s3.eusc-de-east-1.amazonaws.eu/unedic-eks-prod-cms/2026/07/15/unedic_parametres_utiles_juillet2026-vf_uid_6a5757953d941.pdf"
+
+[parametres.are_degressive]
+nom = "ARE par jour en dessous de laquelle elle ne baisse pas au septième mois"
+unite = "€"
+[[parametres.are_degressive.versions]]
+debut = 2026-01-01
+valeur = 92.57
+source = "Unédic, paramètres utiles, juillet 2026"
+lien = "https://s3.eusc-de-east-1.amazonaws.eu/unedic-eks-prod-cms/2026/07/15/unedic_parametres_utiles_juillet2026-vf_uid_6a5757953d941.pdf"
+
+[parametres.are_retraite]
+nom = "Retenue pour la retraite complémentaire, en part du salaire journalier"
+unite = "part"
+[[parametres.are_retraite.versions]]
+debut = 2026-01-01
+valeur = 0.03
+source = "Unédic, paramètres utiles, juillet 2026"
+lien = "https://s3.eusc-de-east-1.amazonaws.eu/unedic-eks-prod-cms/2026/07/15/unedic_parametres_utiles_juillet2026-vf_uid_6a5757953d941.pdf"
+
+[parametres.are_csg]
+nom = "CSG et CRDS sur l'ARE, en part de l'allocation"
+unite = "part"
+[[parametres.are_csg.versions]]
+debut = 2026-01-01
+valeur = 0.067
+source = "Unédic, paramètres utiles, juillet 2026"
+lien = "https://s3.eusc-de-east-1.amazonaws.eu/unedic-eks-prod-cms/2026/07/15/unedic_parametres_utiles_juillet2026-vf_uid_6a5757953d941.pdf"
+
+[parametres.are_heures]
+nom = "Heures à avoir travaillées"
+unite = "heures"
+[[parametres.are_heures.versions]]
+debut = 2026-01-01
+valeur = 910
+source = "Unédic, paramètres utiles, juillet 2026"
+lien = "https://s3.eusc-de-east-1.amazonaws.eu/unedic-eks-prod-cms/2026/07/15/unedic_parametres_utiles_juillet2026-vf_uid_6a5757953d941.pdf"
+
+[parametres.are_heures_reduites]
+nom = "Heures à avoir travaillées, saisonnier ou premier droit"
+unite = "heures"
+[[parametres.are_heures_reduites.versions]]
+debut = 2026-01-01
+valeur = 758
+source = "Unédic, paramètres utiles, juillet 2026"
+lien = "https://s3.eusc-de-east-1.amazonaws.eu/unedic-eks-prod-cms/2026/07/15/unedic_parametres_utiles_juillet2026-vf_uid_6a5757953d941.pdf"
+
+[parametres.are_duree_min]
+nom = "Durée minimale"
+unite = "jours"
+[[parametres.are_duree_min.versions]]
+debut = 2026-01-01
+valeur = 182
+source = "Unédic, paramètres utiles, juillet 2026"
+lien = "https://s3.eusc-de-east-1.amazonaws.eu/unedic-eks-prod-cms/2026/07/15/unedic_parametres_utiles_juillet2026-vf_uid_6a5757953d941.pdf"
+
+[parametres.are_duree_54]
+nom = "Durée maximale, moins de 55 ans"
+unite = "jours"
+[[parametres.are_duree_54.versions]]
+debut = 2026-01-01
+valeur = 548
+source = "Unédic, paramètres utiles, juillet 2026"
+lien = "https://s3.eusc-de-east-1.amazonaws.eu/unedic-eks-prod-cms/2026/07/15/unedic_parametres_utiles_juillet2026-vf_uid_6a5757953d941.pdf"
+
+[parametres.are_duree_56]
+nom = "Durée maximale, 55 ou 56 ans"
+unite = "jours"
+[[parametres.are_duree_56.versions]]
+debut = 2026-01-01
+valeur = 685
+source = "Unédic, paramètres utiles, juillet 2026"
+lien = "https://s3.eusc-de-east-1.amazonaws.eu/unedic-eks-prod-cms/2026/07/15/unedic_parametres_utiles_juillet2026-vf_uid_6a5757953d941.pdf"
+
+[parametres.are_duree_57]
+nom = "Durée maximale, 57 ans ou plus"
+unite = "jours"
+[[parametres.are_duree_57.versions]]
+debut = 2026-01-01
+valeur = 822
+source = "Unédic, paramètres utiles, juillet 2026"
+lien = "https://s3.eusc-de-east-1.amazonaws.eu/unedic-eks-prod-cms/2026/07/15/unedic_parametres_utiles_juillet2026-vf_uid_6a5757953d941.pdf"
+
+[parametres.are_duree_rupture]
+nom = "Durée maximale après une rupture conventionnelle, moins de 55 ans"
+unite = "jours"
+[[parametres.are_duree_rupture.versions]]
+debut = 2026-09-01
+valeur = 457
+source = "Avenant n° 3 du 25 février 2026 au protocole du 10 novembre 2023 ; 15 mois, convertis en jours comme les autres durées"
+lien = "https://medefyvelines.com/actualites/assurance-chomage-ce-qui-change-pour-la-rupture-conventionnelle-depuis-le-1er-septembre-2026/"
+
+[parametres.are_duree_rupture_55]
+nom = "Durée maximale après une rupture conventionnelle, 55 ans ou plus"
+unite = "jours"
+[[parametres.are_duree_rupture_55.versions]]
+debut = 2026-09-01
+valeur = 624
+source = "Avenant n° 3 du 25 février 2026 au protocole du 10 novembre 2023 ; 20,5 mois, convertis en jours comme les autres durées"
+lien = "https://medefyvelines.com/actualites/assurance-chomage-ce-qui-change-pour-la-rupture-conventionnelle-depuis-le-1er-septembre-2026/"
+
+[regles.age_fin_contrat]
+nom = "Âge à la fin du contrat, au mois près"
+entite = "individu"
+[[regles.age_fin_contrat.versions]]
+debut = 2026-01-01
+formule = "tronque((fin_contrat_aaaamm - naissance_aaaamm) / 100)"
+source = "Définition"
+
+[regles.jours_retenus]
+nom = "Jours retenus, les jours sans contrat ne dépassant pas 70 % des autres"
+entite = "individu"
+[[regles.jours_retenus.versions]]
+debut = 2026-01-01
+formule = "min(jours_periode, jours_contrat * 1.7)"
+source = "Unédic, paramètres utiles, juillet 2026"
+lien = "https://s3.eusc-de-east-1.amazonaws.eu/unedic-eks-prod-cms/2026/07/15/unedic_parametres_utiles_juillet2026-vf_uid_6a5757953d941.pdf"
+
+[regles.salaire_journalier]
+nom = "Salaire journalier de référence, limité à quatre plafonds de la sécurité sociale"
+entite = "individu"
+[[regles.salaire_journalier.versions]]
+debut = 2026-01-01
+formule = "min(salaires_reference / jours_retenus, 4 * plafond * 12 / 365)"
+source = "Unédic, paramètres utiles, juillet 2026"
+lien = "https://s3.eusc-de-east-1.amazonaws.eu/unedic-eks-prod-cms/2026/07/15/unedic_parametres_utiles_juillet2026-vf_uid_6a5757953d941.pdf"
+
+[regles.are_brute]
+nom = "ARE par jour, avant retenues"
+entite = "individu"
+[[regles.are_brute.versions]]
+debut = 2026-01-01
+formule = "min(are_plafond * salaire_journalier, max(are_part_variable * salaire_journalier + are_fixe * quotite, are_part_seule * salaire_journalier, are_minimum * quotite))"
+source = "Unédic, paramètres utiles, juillet 2026"
+lien = "https://s3.eusc-de-east-1.amazonaws.eu/unedic-eks-prod-cms/2026/07/15/unedic_parametres_utiles_juillet2026-vf_uid_6a5757953d941.pdf"
+
+[regles.are_du_mois]
+nom = "ARE par jour, après la baisse du septième mois"
+entite = "individu"
+[[regles.are_du_mois.versions]]
+debut = 2026-01-01
+formule = "max(are_degressive, 0.7 * are_brute) if mois_de_versement >= 7 and age_fin_contrat < 55 and are_brute > are_degressive else are_brute"
+source = "Unédic, paramètres utiles, juillet 2026"
+lien = "https://s3.eusc-de-east-1.amazonaws.eu/unedic-eks-prod-cms/2026/07/15/unedic_parametres_utiles_juillet2026-vf_uid_6a5757953d941.pdf"
+
+[regles.smic_journalier]
+nom = "Smic d'une journée, à l'euro inférieur : la CSG n'entame pas l'ARE en dessous"
+entite = "individu"
+[[regles.smic_journalier.versions]]
+debut = 2026-01-01
+formule = "tronque(smic_horaire * 5)"
+source = "Unédic, paramètres utiles, juillet 2026"
+lien = "https://s3.eusc-de-east-1.amazonaws.eu/unedic-eks-prod-cms/2026/07/15/unedic_parametres_utiles_juillet2026-vf_uid_6a5757953d941.pdf"
+
+[regles.are_apres_retraite]
+nom = "ARE par jour après la retenue pour la retraite"
+entite = "individu"
+[[regles.are_apres_retraite.versions]]
+debut = 2026-01-01
+formule = "max(min(are_du_mois, are_minimum * quotite), are_du_mois - are_retraite * salaire_journalier)"
+source = "Unédic, paramètres utiles, juillet 2026"
+lien = "https://s3.eusc-de-east-1.amazonaws.eu/unedic-eks-prod-cms/2026/07/15/unedic_parametres_utiles_juillet2026-vf_uid_6a5757953d941.pdf"
+
+[regles.are_nette]
+nom = "ARE nette par jour, avant impôt"
+entite = "individu"
+[[regles.are_nette.versions]]
+debut = 2026-01-01
+formule = "are_apres_retraite if are_du_mois <= smic_journalier else max(min(are_apres_retraite, smic_journalier), are_apres_retraite - are_du_mois * 0.9825 * are_csg)"
+source = "Unédic, paramètres utiles, juillet 2026"
+lien = "https://s3.eusc-de-east-1.amazonaws.eu/unedic-eks-prod-cms/2026/07/15/unedic_parametres_utiles_juillet2026-vf_uid_6a5757953d941.pdf"
+
+[regles.jours_indemnises]
+nom = "Jours indemnisés dans le mois"
+entite = "individu"
+[[regles.jours_indemnises.versions]]
+debut = 2026-01-01
+formule = "max(0, min(30, arrondi((30 * are_du_mois - 0.7 * salaire_repris) / are_du_mois), tronque((salaire_journalier * 365 / 12 - salaire_repris) / are_du_mois))) if salaire_repris > 0 else 30"
+source = "Unédic, paramètres utiles, juillet 2026"
+lien = "https://s3.eusc-de-east-1.amazonaws.eu/unedic-eks-prod-cms/2026/07/15/unedic_parametres_utiles_juillet2026-vf_uid_6a5757953d941.pdf"
+
+[regles.are_mensuelle]
+nom = "ARE nette du mois"
+entite = "individu"
+[[regles.are_mensuelle.versions]]
+debut = 2026-01-01
+formule = "arrondi(jours_indemnises * are_nette, 0.01) if are_brute > 0 else 0"
+source = "Unédic, paramètres utiles, juillet 2026"
+lien = "https://s3.eusc-de-east-1.amazonaws.eu/unedic-eks-prod-cms/2026/07/15/unedic_parametres_utiles_juillet2026-vf_uid_6a5757953d941.pdf"
+
+[regles.are_duree]
+nom = "Durée d'indemnisation en jours"
+entite = "individu"
+[[regles.are_duree.versions]]
+debut = 2026-01-01
+formule = "min(max(are_duree_min, 0 - tronque(0 - jours_retenus * 0.75)), (are_duree_rupture if age_fin_contrat < 55 else are_duree_rupture_55) if rupture_conventionnelle and fin_contrat_aaaamm >= 202609 else (are_duree_54 if age_fin_contrat < 55 else (are_duree_56 if age_fin_contrat < 57 else are_duree_57)))"
+source = "Unédic, paramètres utiles, juillet 2026"
+lien = "https://s3.eusc-de-east-1.amazonaws.eu/unedic-eks-prod-cms/2026/07/15/unedic_parametres_utiles_juillet2026-vf_uid_6a5757953d941.pdf"
+
+[regles.are_affiliation]
+nom = "Avoir travaillé 910 heures, ou 758 pour un saisonnier ou un premier droit"
+entite = "individu"
+[[regles.are_affiliation.versions]]
+debut = 2026-01-01
+formule = "heures_travaillees >= (are_heures_reduites if saisonnier_ou_premier else are_heures)"
+source = "Unédic, paramètres utiles, juillet 2026"
+lien = "https://s3.eusc-de-east-1.amazonaws.eu/unedic-eks-prod-cms/2026/07/15/unedic_parametres_utiles_juillet2026-vf_uid_6a5757953d941.pdf"
+
+[regles.are_involontaire]
+nom = "Avoir perdu son emploi sans l'avoir voulu"
+entite = "individu"
+[[regles.are_involontaire.versions]]
+debut = 2026-01-01
+formule = "perte_involontaire"
+source = "Code du travail, art. L. 5422-1"
+lien = "https://www.service-public.gouv.fr/particuliers/vosdroits/F14860"
+
+[regles.are_contrat_couvert]
+nom = "Contrat fini depuis avril 2025 : avant, d'autres règles s'appliquent"
+entite = "individu"
+[[regles.are_contrat_couvert.versions]]
+debut = 2026-01-01
+formule = "fin_contrat_aaaamm >= 202504"
+source = "Convention d'assurance chômage du 15 novembre 2024"
+
+[regles.quotite_coherente]
+nom = "le temps de travail ne dépasse pas un temps plein"
+entite = "individu"
+[[regles.quotite_coherente.versions]]
+debut = 2026-01-01
+formule = "quotite <= 1"
+source = "Définition"
+
+[regles.periode_coherente]
+nom = "la période de référence couvre au moins les jours sous contrat"
+entite = "individu"
+[[regles.periode_coherente.versions]]
+debut = 2026-01-01
+formule = "jours_contrat > 0 and jours_periode >= jours_contrat"
+source = "Définition"

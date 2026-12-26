@@ -31,3 +31,5 @@ What it leaves out:
 - What a carbon tax adds to the price of everything else, and households that burn less. Farmers who work for themselves are not counted
   among jobs, so rural departments lose more than shown.
 - A department hides its own contrasts: Insee's study of 2026 finds much wider gaps between types of municipality.
+
+The simulator page shows these results with their limits beside them (`python lancer.py ecran`).

@@ -66,7 +66,9 @@ A field of type `liste` holds lines, each with its own `champs`. `format` and `a
 |---|---|
 | `regles`, `lu_le` | rule files, from the root of the repository, and the day they were last checked against the law |
 | `resultat`, `unite` | the rule that gives the amount |
-| `donnees`, `membres`, `donnees_membres` | which field gives which data, for the household and for each line of the list; a date gives an age |
+| `donnees`, `membres`, `donnees_membres` | which field gives which data, for the household and for each line of the list; a date gives an age, or `{ champ, en }` with `age_en_mois` or `aaaamm` |
+| `au` | the date field whose day decides the law and the ages, for a right that starts later than the request |
+| `rang` | the data that receives the rank of the month paid, for an amount that changes with time |
 | `conditions` | rules that must hold, or nothing is due |
 | `coherence` | rules that must hold, or the answers contradict each other and the form is refused |
 | `a_verifier` | what no rule covers, left to a person |
@@ -74,6 +76,20 @@ A field of type `liste` holds lines, each with its own `champs`. `format` and `a
 `demarches/droits/fr-conditions.toml` adds the conditions of RSA and prime d'activité that `packs/fr/regles/` leaves out: age,
 studies, residence. They were read on service-public.gouv.fr, not in the law, and no lawyer has checked them. That silence means
 refusal after two months is the general rule, not one found for these two benefits.
+
+## versements
+
+One file per benefit: how a granted request is paid. The sources and what they leave out are in each `source`.
+
+| Field | What it sets |
+|---|---|
+| `demarche`, `payeur`, `operation`, `programme` | the procedure, the institution that pays, and where it lands in the ledger and its budget |
+| `debut` | first month paid: `mois de la demande`, `mois suivant` or `date demandée` |
+| `jour`, `decalage` | day of payment, and months after the month due (1) |
+| `declaration` | months an answer holds; left out, it holds until it changes |
+| `duree` | the rule that gives the number of days paid, 30 a month |
+| `retenue` | a `droit` that gives the most to hold back each month; left out, only what is agreed |
+| `avant_retenue`, `prescription`, `suspensif` | time before the first deduction, how far back a month is corrected, whether contesting stops the deductions |
 
 ## registres
 
