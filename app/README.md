@@ -112,6 +112,18 @@ reads, where each figure cites its article. The app compares figures, not meanin
 - Everyone sees what the group owns. The box tells which checks and inventories are due.
 - Staff and goods each have a journal of their own (`journaux.py`); the chain of the group vouches for its end.
 
+## A town hall
+
+- Organisers open it under "Ce que fait le groupe", then enter the elected council. From there, rights come from the functions that
+  `regles/communes/` describes (mayor, secretary, accountant), not from the roles of the group.
+- The secretary prepares the agenda and calls the council, which tries each decision first. Once the sitting is over, one form says
+  who came and what each vote gave. Without a quorum, the items go back to the agenda.
+- What was voted becomes an act. It changes the books, the posts or the prices only once published, sent and carried out.
+- Desks: council, acts, books, goods, staff, civil registers, services (canteen, hall), letters received. Everyone reads the council,
+  the published acts, the books and the goods. The others open to whoever works there, and opening a file about a person is logged.
+- Families are billed under a code: the books never hold their name.
+- Its books and registers are apart from those of the group. Each is a chain, and the chain of the group vouches for its end.
+
 ## Registers
 
 - People, organisations, addresses and goods, as `regles/registres/` describes them, for those with the right `tenir` only. Opening a
@@ -178,6 +190,9 @@ problems only: nobody using a screen reader has tried it, and the simulator was 
 - Taxes: no tax lawyer or accountant has read these rules, and the pages say so. The app does not know who must declare what. A payment
   cannot be dated before the last thing written on the account, nothing goes in the books of the group, accounts are never erased, and
   returns to check are not drawn here.
+- **Do not run a real municipality with this**: nobody from a town hall, a prefecture or a court has read it. Civil acts are working
+  copies, and the signed register alone counts. Nothing is published or sent by the app itself.
+- The name of a councillor stays in the acts and minutes after their account is closed.
 - **Do not pay anyone with this yet**: no payroll professional has read it, nothing is declared, and rates stop at the end of 2026. When
   the file of a pay changes, organisers take the new rates themselves.
 - Closing an account leaves the register record of the same person, even when the association ties the two.

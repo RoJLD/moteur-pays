@@ -58,6 +58,7 @@ class ActionsDonnees:
             ],
             "impots": self._compte_fiscal(compte)[1].evenements,
             "contrats_de_travail": self.mon_dossier_d_agent(compte),
+            "mairie": self.ma_mairie(compte),
             "association": self.mon_adhesion(compte),
             "boite": {"lu_jusqu_a": rang, "seulement_ce_qui_me_concerne": seulement_moi},
             # Until they are counted. What was answered or voted there is kept apart, and nobody can tell it from the others.

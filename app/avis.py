@@ -129,6 +129,13 @@ class EtatAvis:
     def _dire_impot_ouvert(self, c, auteur):
         yield None, f"Le groupe collecte un impôt : {self.impots[c['code']].impot.nom}", "/impots"
 
+    def _dire_commune_convoquee(self, c, auteur):
+        quand = date.fromisoformat(c["seance"])
+        yield set(c["pour"]), f"Le conseil municipal est convoqué le {quand:%d/%m/%Y}", f"/commune/conseil/{c['code']}"
+
+    def _dire_commune_publiee(self, c, auteur):
+        yield None, f"{self.mairie.nom} a publié l'acte {c['numero']}", f"/commune/actes/{c['numero']}"
+
     def _dire_achat_ecrit(self, c, auteur):
         if c.get("signe"):
             yield None, f"Le groupe a signé l'achat {c['achat']}", f"/achats/{c['achat']}"
@@ -218,7 +225,12 @@ class ActionsAvis:
             *self._attentes_association(personne, jour),
             *(
                 Tache(*x)
-                for x in (*self.attentes_fiscales(personne), *self.attentes_personnel(personne), *self.attentes_biens(personne))
+                for x in (
+                    *self.attentes_fiscales(personne),
+                    *self.attentes_personnel(personne),
+                    *self.attentes_biens(personne),
+                    *self.attentes_commune(personne),
+                )
             ),
             *self._attentes_achats(personne, droits, jour),
         ]

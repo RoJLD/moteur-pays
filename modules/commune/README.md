@@ -1,6 +1,6 @@
 # commune
 
-A municipality from day to day: its council, its acts, its budget, its civil registers and its everyday services. No screen yet.
+A municipality from day to day: its council, its acts, its budget, its civil registers and its everyday services. The screens are in `app/`.
 
 ```
 python lancer.py commune     # an invented municipality, from March to October 2026

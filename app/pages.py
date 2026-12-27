@@ -11,6 +11,7 @@ from app.html import ANONYME, e, jour, md, nombre, nommer, paragraphes, pluriel
 from app.pages_achats import PagesAchats
 from app.pages_association import PagesAssociation
 from app.pages_boite import PagesBoite
+from app.pages_commune import PagesCommune
 from app.pages_comptes import PagesComptes
 from app.pages_demandes import PagesDemandes
 from app.pages_documents import PagesDocuments
@@ -43,6 +44,7 @@ class Pages(
     PagesAchats,
     PagesAssociation,
     PagesBoite,
+    PagesCommune,
     PagesComptes,
     PagesDemandes,
     PagesDocuments,
@@ -79,6 +81,8 @@ class Pages(
                 liens.insert(-2, ("/biens", "Biens"))
             if self.g.etat.impots:
                 liens.insert(-2, ("/impots", "Impôts"))
+            if self.g.etat.mairie:
+                liens.insert(-2, ("/commune", "Mairie"))
             if self.g.demandes_prevues():
                 liens.insert(-2, ("/demandes", "Demandes"))
             if self.g.etat.regles_registres and self.g.peut(compte, "tenir"):

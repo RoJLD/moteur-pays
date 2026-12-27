@@ -7,8 +7,21 @@ import copy
 from collections.abc import Iterator
 from contextlib import contextmanager
 
-from modules.agents.journal import Journal
+from modules.agents.journal import ORIGINE, Journal
+from modules.deliberation.textes import empreinte
 from modules.reglement import Irregularite
+
+LIVRES = {"commune.comptes", "commune.actes"}  # whole entries, that nobody may erase
+
+
+def _livre_intact(entrees: list[dict]) -> bool:
+    precedente = ORIGINE
+    for rang, e in enumerate(entrees, 1):
+        corps = {k: v for k, v in e.items() if k != "empreinte"}
+        if e["rang"] != rang or e["precedente"] != precedente or e["empreinte"] != empreinte(corps):
+            return False
+        precedente = e["empreinte"]
+    return True
 
 
 class EtatJournaux:
@@ -32,21 +45,31 @@ class ActionsJournaux:
                 vide._appliquer(e, copy.deepcopy({k: v for k, v in contenu.items() if k != "sel"}))
         return vide
 
+    def _relire_livre(self, nom: str) -> list[dict]:
+        entrees = self.m.journal(nom)[0]
+        if not _livre_intact(entrees) or (entrees[-1]["empreinte"] if entrees else None) != self.etat.tetes.get(nom):
+            raise Irregularite(f"Le livre « {nom} » a été modifié hors de l'app")
+        return entrees
+
+    def _garder_suite(self, qui: str, nom: str, ecritures: list[dict], rang: int, contenus: dict, oublies: set[int]) -> None:
+        """Keep what was written after `rang`, if anything was."""
+        if len(ecritures) > rang:
+            self.m.garder_journal(nom, ecritures[rang:], contenus, oublies)
+            self._noter(qui, "journal.ecrit", journal=nom, rang=len(ecritures), empreinte=ecritures[-1]["empreinte"])
+
     @contextmanager
     def _journal_ouvert(self, qui: str, nom: str, j: Journal) -> Iterator[Journal]:
         """Write in a journal just read, along with something else. All of it is kept, or none: `j` is not used again after."""
         rang, connus = len(j.journal), set(j.contenus)
         with self.m.ecriture():
             yield j
-            if len(j.journal) > rang:
-                self.m.garder_journal(nom, j.journal[rang:], j.contenus, connus - set(j.contenus))
-                self._noter(qui, "journal.ecrit", journal=nom, rang=len(j.journal), empreinte=j.tete)
+            self._garder_suite(qui, nom, j.journal, rang, j.contenus, connus - set(j.contenus))
 
     def controler_journaux(self) -> list[str]:
         fautes = []
         for nom, tete in self.etat.tetes.items():
             j = Journal()
             j.journal, j.contenus = self.m.journal(nom)
-            if j.verifier() or j.tete != tete:
+            if j.tete != tete or (not _livre_intact(j.journal) if nom in LIVRES else j.verifier()):
                 fautes.append(f"Le journal « {nom} » a été modifié hors de l'app")
         return fautes

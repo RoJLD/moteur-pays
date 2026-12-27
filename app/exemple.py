@@ -4,6 +4,7 @@ from datetime import date, timedelta
 
 from app.association import majorites, tarifs
 from app.demandes import Envoi
+from app.gestes_commune import PROPRE
 from app.groupe import Groupe
 from app.magasin import Magasin
 from modules.dette_publique.scenarios import RACINE
@@ -35,12 +36,80 @@ Le montant rendu est publié chaque année."""
 SALLE = "La salle commune est ouverte à tous les membres le mercredi.\n\nLa clé est gardée par le secrétariat."
 
 
+RECETTES = (("73111", 135000), ("7411", 60000), ("7067", 15000))
+DEPENSES = (("60612", 30000), ("6411", 95000), ("6413", 25000), ("645", 45000), ("633", 5000), ("65748", 10000))
+
+
+def mairie_inventee(g: Groupe, maintenant, alix: str, noa: str) -> None:
+    """A council of seven elected forty days ago. Noa becomes mayor, Sacha deputy, Lou is the accountant, Alix the secretary."""
+    m, vrai = g.m, maintenant().astimezone().date()
+
+    def au(jours: int) -> date:
+        m.maintenant = lambda: maintenant() - timedelta(days=jours)
+        return m.aujourdhui()
+
+    def agir(qui: str, ou: str, acte: str, sur: str = "", /, **v) -> None:
+        g.agir_commune(qui, ou, sur, acte, v)
+
+    def options(champ: str, code: str = "compte") -> dict[str, str]:
+        x = g.guichet(alix, "conseil")
+        budget = next(c for c in g.gestes_commune(alix, "conseil", x)["point-budget"].champs(x) if c.code == champ)
+        return {y.partition(" ")[0]: y for y in next(c for c in budget.champs if c.code == code).choix}
+
+    def tenir(jours: int, **votes) -> None:
+        seance = vrai - timedelta(days=jours)
+        agir(alix, "conseil", "convocation", seance=seance)
+        au(jours)
+        agir(alix, "conseil", "tenue", f"CM-{seance}", **{f"presence_{i}": "Présent" for i in range(1, 8)}, **votes)
+
+    g.ouvrir_commune(alix, "exemple-fr-commune", "Ville-Modèle")
+    prenoms = ("Noa", "Sacha", "Camille", "Max", "Zoé", "Andrea", "Eden")
+    elus = [{"nom": f"{p} Exemple", "naissance": date(1950 + 5 * i, 3, 1)} for i, p in enumerate(prenoms)]
+    for x in elus[:2]:
+        x["compte"] = x["nom"].partition(" ")[0]
+    agir(alix, "conseil", "installation", elus=elus, agent_secretariat="Alix", agent_comptable="Lou")
+    agir(alix, "conseil", "point-election-maire", objet="Élection du maire")
+    agir(alix, "conseil", "point-election-adjoints", objet="Élection des adjoints", nombre=1)
+    adjoints = [{"liste": "Ensemble", "adjoint_1": "Sacha Exemple", "tour_1": 6}]
+    tenir(35, vote_1=[{"elu": "Noa Exemple", "tour_1": 5}, {"elu": "Max Exemple", "tour_1": 2}], vote_2=adjoints)
+    agir(noa, "comptes", "exercice", debut=date(vrai.year, 1, 1), fin=date(vrai.year, 12, 31))
+    lignes = {
+        champ: [{"compte": options(champ)[c], "montant": n} for c, n in postes]
+        for champ, postes in (("recettes", RECETTES), ("depenses", DEPENSES))
+    }
+    agir(alix, "conseil", "point-budget", objet=f"Budget {vrai.year}", annee=vrai.year, **lignes)
+    emplois = [{"nom": "Adjoint technique", "service": "Voirie", "depuis": vrai - timedelta(days=28)}]
+    agir(alix, "conseil", "point-emplois", objet="Création d'un emploi", emplois=emplois)
+    tranches = [{"seuil": 0, "prix": 1}, {"seuil": 600, "prix": 2.5}, {"seuil": 1200, "prix": 4}]
+    depuis = vrai - timedelta(days=20)
+    agir(alix, "conseil", "point-tarifs", objet="Tarifs de la cantine", service="Cantine", depuis=depuis, tranches=tranches)
+    tenir(28, vote_3=[{"elu": "Max Exemple", "choix": "contre"}, {"elu": "Zoé Exemple", "choix": "abstention"}])
+    for numero in list(g.guichet(alix, "actes").c.actes.actes())[:2]:
+        for formalite in ("publication", "transmission"):
+            agir(alix, "actes", "formalite", numero, formalite=formalite)
+        agir(alix, "actes", "execution", numero, certain=True)
+    au(0)
+    agir(noa, "actes", "decision", pouvoir=PROPRE, objet="Travaux rue des Essais", texte="La rue est fermée aux voitures pendant deux jours.")  # fmt: skip
+    ariel = {"nom": "Exemple", "prenoms": "Ariel", "sexe": "féminin", "naissance": vrai - timedelta(days=2), "heure": "08:30"}
+    agir(alix, "etat-civil", "naissance", **ariel, lieu="Ville-Modèle", parents="Camille et Max Exemple")
+    agir(alix, "services", "famille", nom="Famille Exemple", quotient=640)
+    agir(alix, "services", "inscription", service="Cantine", famille="Famille Exemple (famille-1)", personne="Léa Exemple")
+    trou = {"correspondant": "Un voisin", "objet": "Un trou dans la rue des Essais", "service": "Voirie", "reponse": True}
+    agir(alix, "courrier", "arrivee", **trou)
+    banc = "Un banc est posé devant l'école.\n\nIl est entretenu par la commune."
+    agir(alix, "conseil", "point-deliberation", objet="Un banc devant l'école", texte=banc)
+    agir(alix, "conseil", "convocation", seance=vrai + timedelta(days=7))
+
+
 def groupe_invente() -> tuple[Groupe, dict[str, tuple[str, str]]]:
     m = Magasin(":memory:")
+    maintenant = m.maintenant
+    m.maintenant = lambda: maintenant() - timedelta(days=40)  # a council is called days before it sits
     g = Groupe(m)
     alix = m.creer_compte("Alix")
     g.fonder("Atelier citoyen", REGLES, alix)
     noa, sacha, lou = (g.accueillir(g.inviter(alix, ["membre"]), nom) for nom in ("Noa", "Sacha", "Lou"))
+    mairie_inventee(g, maintenant, alix, noa)
     reforme = (RACINE / "reformes" / "tva-contre-prime.toml").read_text(encoding="utf-8")
     tva = g.proposer(
         noa, "Rendre un demi-point de TVA aux plus modestes", TVA, "Les plus modestes y gagnent dès le premier jour.", reforme

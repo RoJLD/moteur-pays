@@ -215,7 +215,7 @@ def _a_payer(x: Bureau, mois: date) -> dict[str, str]:
     return {f"{compte_et_nom(x.p.contrats[c].personne)[1]} ({c})": c for c in x.p.a_payer(mois)}
 
 
-def _du_mois(x: Bureau, v: dict, soi: str) -> tuple[date, dict, dict]:
+def du_mois(x: Bureau, v: dict, soi: str) -> tuple[date, dict, dict]:
     mois, variables, taux = mois_a_payer(x.p), {}, {}
     contrats = _a_payer(x, mois)
     for y in v.get("variables", ()):
@@ -232,12 +232,12 @@ def _du_mois(x: Bureau, v: dict, soi: str) -> tuple[date, dict, dict]:
 
 def essayer_paie(x: Bureau, v: dict, soi: str) -> tuple[date, dict[str, dict]]:
     """The payslips of the month as they would be."""
-    mois, variables, taux = _du_mois(x, v, soi)
+    mois, variables, taux = du_mois(x, v, soi)
     return mois, {c: x.p.preparer(c, mois, variables.get(c), taux.get(c)) for c in x.p.a_payer(mois)}
 
 
 def _payer(x: Bureau, v: dict, par: str) -> str:
-    mois, variables, taux = _du_mois(x, v, par)
+    mois, variables, taux = du_mois(x, v, par)
     faits = x.p.payer(x.jour, mois, par, variables, taux)
     return f"{len(faits)} bulletins sont établis pour {nommer_mois(mois)}" if len(faits) > 1 else f"Le bulletin est établi pour {nommer_mois(mois)}"  # fmt: skip
 
