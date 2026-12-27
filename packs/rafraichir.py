@@ -43,6 +43,7 @@ TACHES = {
     "structure": ("packs.structure",),
     "menages": ("packs.menages",),
     "branches": ("packs.ocde_branches",),
+    "monde": ("packs.monde.extraire",),
     "aide_commerce": ("packs.aide_commerce.extraire",),
     "regalien": ("modules.regalien.extraire",),
     "performance": ("packs.fr.performance",),
