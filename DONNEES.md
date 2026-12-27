@@ -16,6 +16,7 @@ the code. Each `extraits/manifeste.json` gives the source, licence, address, dat
 | Eurostat, read on DBnomics, which republishes it unchanged | `packs/de/branches/extraits/symetrique.csv` | reuse with source quoted: https://ec.europa.eu/eurostat/help/copyright-notice |
 | BEA and US Treasury | `packs/us/extraits/` | public domain |
 | French ministries, public directory | `packs/fr/budget/`, `local/`, `etages/`, `communes/`, `services/`, `annuaire/` | Licence Ouverte 2.0 |
+| U.S. Census Bureau (state government finances, public-use files by item code), Bureau of Economic Analysis (GDP by state) | `packs/us/etages/` | US federal government works; the Census table asks to cite the Census Bureau as the source of the original data only |
 | Official French pages (taxes, benefits, contributions) | `packs/fr/regles/`, `regles/demarches/droits/` | rates and amounts retyped, each with its address; one comes from an unofficial site, one from a press article |
 | Prefectures, CAUE 13, service-public, tax administration (BOFiP), economy ministry | `regles/urbanisme/fr-*.toml` | thresholds, time limits and values retyped, each with its address; two values per square metre come from a press article |
 | Angers Loire Métropole (price sheet, council votes), service-public, justice.fr | `regles/services/fr-*.toml` | prices, rates and time limits retyped, each with its address |

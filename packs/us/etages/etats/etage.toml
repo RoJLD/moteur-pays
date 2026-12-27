@@ -6,6 +6,7 @@ monnaie = "$"
 au_dessus = "etat_federal"
 annee = 2023  # fiscal years that end between July 2022 and June 2023 for most states
 perimetre = "gouvernements des États, hors caisses d'assurance sociale, régies et magasins d'alcool"
+tolerance_addition = 1000.0  # the table is in thousands of dollars
 miroir_absent = "le budget fédéral du dépôt ne distingue pas ce qu'il verse aux États."
 
 # The Census Bureau's table of totals for each state, and the words it uses for the lines read here.

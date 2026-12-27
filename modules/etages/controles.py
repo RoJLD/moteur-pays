@@ -17,6 +17,9 @@ def addition(essai: Essai) -> Controle:
     ecarts = lecteur.ecarts_au_total(essai.etage.rsplit("/", 1)[-1])
     pire = max(ecarts.values(), key=abs, default=0.0)
     obtenu = f"{len(ecarts)} montants comparés, plus grand écart {pire:.2f}"
+    tolere = e.get("tolerance_addition", 1)
+    hors = sorted((k for k, v in ecarts.items() if abs(v) > tolere), key=lambda k: -abs(ecarts[k]))
+    note = f"{len(hors)} au-delà de la tolérance, les plus grands : {' ; '.join(hors[:3])}" if hors else ""
     return Controle(
         "Addition",
         [
@@ -24,7 +27,8 @@ def addition(essai: Essai) -> Controle:
                 "Membres un à un contre le total publié",
                 "aucun écart",
                 obtenu,
-                "ok" if abs(pire) <= e.get("tolerance_addition", 1) else "echec",
+                "ok" if not hors else "echec",
+                note,
             )
         ],
     )

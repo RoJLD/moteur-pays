@@ -1,0 +1,32 @@
+{
+  "comptes": {
+    "titre": "Finances des gouvernements des États, 2023, en milliers de dollars",
+    "source": "U.S. Census Bureau, Annual Survey of State Government Finances",
+    "url": "https://www2.census.gov/programs-surveys/state/tables/2023/2023%20ASFIN%20State%20Totals.xlsx",
+    "producteur": "U.S. Census Bureau",
+    "licence": "Citer le U.S. Census Bureau comme source des données d'origine seulement, comme le demande le tableau",
+    "extrait_le": "2026-12-27",
+    "observations": 204,
+    "sha256": "b6d3faa83903cd7be8d28ff34a2842fe1448b620280ba4dec7ee104786e34eac"
+  },
+  "codes": {
+    "titre": "Ce que les États reçoivent de l'État fédéral et des collectivités, par code, 2023",
+    "source": "U.S. Census Bureau, Annual Survey of State and Local Government Finances, fichiers publics",
+    "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2023/2023_Individual_Unit_Files.zip",
+    "producteur": "U.S. Census Bureau",
+    "licence": "Citer le U.S. Census Bureau comme source des données d'origine seulement, comme le demande le tableau",
+    "extrait_le": "2026-12-27",
+    "observations": 736,
+    "sha256": "e04b1dc29880c49ee1c347b94b59956d2c9316f6061c3af752550056f60ee4df"
+  },
+  "pib": {
+    "titre": "PIB par État en dollars courants, 2023, en millions de dollars",
+    "source": "Bureau of Economic Analysis, GDP by state, table SAGDP1",
+    "producteur": "BEA",
+    "licence": "Domaine public (administration fédérale américaine)",
+    "url": "https://apps.bea.gov/regional/zip/SAGDP.zip",
+    "extrait_le": "2026-12-27",
+    "observations": 60,
+    "sha256": "85f2ce72362be7171f3e29a92c22a275d583249ea38f02d55027dbed3b4f91cc"
+  }
+}

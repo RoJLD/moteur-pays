@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pytest
 
+from modules.etages.commande import afficher_essai
 from modules.etages.controles import controler
 from modules.etages.essai import DEFAUT, lancer, lire_essai, membres
 from modules.etages.etage import Membre, additionner, couper, effort, lire, marge, marge_de_hausse, perte, relever, rendre
@@ -163,3 +164,32 @@ def test_a_scenario_hands_back_only_through_a_payment_it_does_not_raise(tmp_path
         chemin.write_text(faux, encoding="utf-8")
         with pytest.raises(ValueError, match="rendu"):
             lire_essai(chemin)
+
+
+def test_fifty_states_are_read_and_welfare_is_two_thirds_of_what_the_federal_government_hands_them():
+    etats = membres("us/etages/etats")
+    tout = additionner(etats, "tout")
+    assert len(etats) == 50 and all(m.taille > 0 and m.remboursement == 0 for m in etats)
+    assert sum(tout.recus.values()) / tout.recettes == pytest.approx(0.36, abs=0.005)
+    assert tout.recus["aide_sociale"] / sum(tout.recus.values()) == pytest.approx(0.65, abs=0.005)
+
+
+def test_a_tenth_off_welfare_transfers_costs_arizona_most_and_wyoming_least():
+    avant, apres = lancer(lire_essai(DEFAUT.parent / "us-aide-sociale-moins-10.toml"))
+    pertes = {a.nom: perte(a, b) for a, b in zip(avant, apres, strict=True)}
+    assert max(pertes, key=pertes.get) == "Arizona" and min(pertes, key=pertes.get) == "Wyoming"
+    assert perte(additionner(avant, "t"), additionner(apres, "t")) == pytest.approx(0.0236, abs=0.0001)
+    assert [m.nom for m in avant if not lire(m).fonctionnement_couvert] == ["California", "New Hampshire"]
+    assert sum(not lire(m).fonctionnement_couvert for m in apres) == 5
+
+
+def test_the_states_check_says_where_two_files_of_the_same_survey_disagree():
+    par_nom = {c.nom: c for c in controler(lire_essai(DEFAUT.parent / "us-aide-sociale-moins-10.toml"))}
+    assert par_nom["Addition"].etat == "echec" and "California ; reçus, Idaho" in par_nom["Addition"].lignes[0].note
+    assert par_nom["Sans baisse"].etat == "ok" and par_nom["Miroir"].etat == "partiel"
+
+
+def test_a_level_that_repays_nothing_prints_no_column_for_principal(capsys):
+    afficher_essai(lire_essai(DEFAUT.parent / "us-aide-sociale-moins-10.toml"))
+    sortie = capsys.readouterr().out
+    assert "capital" not in sortie.split("Règle lue")[0] and "en % du PIB" in sortie and "Census Bureau" in sortie
