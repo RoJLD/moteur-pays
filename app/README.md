@@ -100,6 +100,18 @@ reads, where each figure cites its article. The app compares figures, not meanin
 - What the group did late or alone, or is about to lose, shows on its own page. Another page tells what goods that enter owe, and keeps
   nothing.
 
+## Staff and goods
+
+- Organisers choose under "Ce que fait le groupe" whether it pays staff (`regles/paie/`) and lists what it owns (`regles/patrimoine/`).
+  Only rules that go with its books are offered.
+- Hiring and leave go with the right `engager`, payslips with `payer`, sending the totals to the books with `ordonner`. Nobody changes
+  their own contract, sets their own bonus or grants their own leave.
+- A form asks what the payslip rules read, and nothing else. The payslips of a month can be read before they are established.
+- A contract is seen by whoever it is about and by those who hold these rights, whose readings are logged. The books only get totals.
+  When its term has passed, the box asks to erase it.
+- Everyone sees what the group owns. The box tells which checks and inventories are due.
+- Staff and goods each have a journal of their own (`journaux.py`); the chain of the group vouches for its end.
+
 ## Registers
 
 - People, organisations, addresses and goods, as `regles/registres/` describes them, for those with the right `tenir` only. Opening a
@@ -166,6 +178,8 @@ problems only: nobody using a screen reader has tried it, and the simulator was 
 - Taxes: no tax lawyer or accountant has read these rules, and the pages say so. The app does not know who must declare what. A payment
   cannot be dated before the last thing written on the account, nothing goes in the books of the group, accounts are never erased, and
   returns to check are not drawn here.
+- **Do not pay anyone with this yet**: no payroll professional has read it, nothing is declared, and rates stop at the end of 2026. When
+  the file of a pay changes, organisers take the new rates themselves.
 - Closing an account leaves the register record of the same person, even when the association ties the two.
 - A group cannot become an association after it is founded, and its statutes do not change: they were copied that day.
 - A group founded before requests and registers existed has neither, since its rules were copied that day.

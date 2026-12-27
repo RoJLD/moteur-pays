@@ -92,7 +92,7 @@ easy to change; no generator is built.
 | `traites/` | treaties and pledges: who is bound, since when, and to what |
 | `scenarios/` | one parameter file per trial |
 | `ecran/` | the prototype's screens |
-| `app/` | the app where a group proposes, consults, debates, votes, publishes, answers requests and keeps its documents, registers and books, buys, grants, collects taxes, or runs an association; how it protects its members is in its README |
+| `app/` | the app where a group proposes, consults, debates, votes, publishes, answers requests and keeps its documents, registers and books, buys, grants, collects taxes, pays staff, or runs an association; how it protects its members is in its README |
 
 ## What is settled
 

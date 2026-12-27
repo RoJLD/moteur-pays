@@ -70,8 +70,6 @@ class PagesDemandes:
         if organise and (possibles := g.demarches_possibles()):
             contenu = f'<label for="code">Démarche</label>{self.liste("code", possibles)}<p>'
             corps += f"<details><summary>Proposer une démarche</summary><p>Ses règles sont copiées dans le groupe. Relisez-les avant : un exemple n'engage personne tant qu'il n'est pas adapté.</p>{self.formulaire('/demarches', jeton, contenu, 'Proposer')}</details>"
-        if organise and not self.g.etat.impots:
-            corps += '<p><a href="/impots">Collecter un impôt</a></p>'
         return self.cadre("Demandes", corps, compte, message, "/demandes")
 
     @staticmethod

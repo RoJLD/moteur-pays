@@ -216,7 +216,10 @@ class ActionsAvis:
             *self._attentes_demandes(personne, droits, jour),
             *self._attentes_comptes(personne, droits, jour),
             *self._attentes_association(personne, jour),
-            *(Tache(*x) for x in self.attentes_fiscales(personne)),
+            *(
+                Tache(*x)
+                for x in (*self.attentes_fiscales(personne), *self.attentes_personnel(personne), *self.attentes_biens(personne))
+            ),
             *self._attentes_achats(personne, droits, jour),
         ]
         if "archiver" in droits:

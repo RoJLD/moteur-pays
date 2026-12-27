@@ -52,6 +52,8 @@ CREATE INDEX IF NOT EXISTS achats_par_code ON achats_etapes (achat);
 CREATE TABLE IF NOT EXISTS impots_etapes (
     rang INTEGER PRIMARY KEY, compte TEXT NOT NULL, redevable TEXT NOT NULL, contenu TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS impots_par_compte ON impots_etapes (compte);
+CREATE TABLE IF NOT EXISTS journaux (
+    nom TEXT NOT NULL, rang INTEGER NOT NULL, ecriture TEXT NOT NULL, contenu TEXT, PRIMARY KEY (nom, rang));
 CREATE TABLE IF NOT EXISTS demandes (code TEXT PRIMARY KEY, version TEXT NOT NULL, demandeur TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS etapes (
   rang INTEGER PRIMARY KEY, demande TEXT NOT NULL REFERENCES demandes ON DELETE CASCADE, contenu TEXT NOT NULL);
@@ -449,6 +451,20 @@ class Magasin:
         with self.ecriture():
             valeurs = (compte, redevable, json.dumps(contenu, ensure_ascii=False))
             self.base.execute("INSERT INTO impots_etapes (compte, redevable, contenu) VALUES (?, ?, ?)", valeurs)
+
+    def journal(self, nom: str) -> tuple[list[dict], dict[int, dict]]:
+        """The entries of a journal, and the contents that were not erased."""
+        lignes = self._lire("SELECT rang, ecriture, contenu FROM journaux WHERE nom = ? ORDER BY rang", nom)
+        contenus = {x["rang"]: json.loads(x["contenu"]) for x in lignes if x["contenu"] is not None}
+        return [json.loads(x["ecriture"]) for x in lignes], contenus
+
+    def garder_journal(self, nom: str, ecritures: list[dict], contenus: dict[int, dict], oublies: set[int]) -> None:
+        with self.ecriture():
+            for x in ecritures:
+                contenu = json.dumps(contenus[x["rang"]], ensure_ascii=False) if x["rang"] in contenus else None
+                valeurs = (nom, x["rang"], json.dumps(x, ensure_ascii=False), contenu)
+                self.base.execute("INSERT INTO journaux VALUES (?, ?, ?, ?)", valeurs)
+            self.base.executemany("UPDATE journaux SET contenu = NULL WHERE nom = ? AND rang = ?", [(nom, x) for x in oublies])
 
     def tracer(self, genre: str, compte: str | None, par: str | None = None) -> None:
         with self.ecriture():

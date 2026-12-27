@@ -123,6 +123,27 @@ def groupe_invente() -> tuple[Groupe, dict[str, tuple[str, str]]]:
         "ventes_20": 9800, "tva_payee": 620, "texte": "Les ventes du marché de fin de mois ne sont pas dans la déclaration",
         "manquement": "bonne foi", "garantie": True,
     })  # fmt: skip
+    g.ouvrir_paie(alix, "fr-association-non-cadre")
+    g.regler_paie(
+        alix,
+        {"identite": "Atelier citoyen, 3 rue des Essais, 00000 Ville-Modèle", "effectif_50": False, "taux_accidents": 0.0151},
+    )
+    # The rates are known for 2026 only: later, the month to pay is still one of that year.
+    debut = (min(jour, g.etat.paies["fr-association-non-cadre"].valable[1]).replace(day=1) - timedelta(days=1)).replace(day=1)
+    g.agir_personnel(alix, "fr-association-non-cadre", "embauche", {
+        "nom": "Exemple Lou", "compte": "Lou", "emploi": "Animation", "debut": debut, "jours": "lundi, mardi, mercredi, jeudi",
+        "salaire_base": 1560, "temps": 0.8, "complementaire_agent": 18, "complementaire_employeur": 18,
+    })  # fmt: skip
+    g.agir_personnel(alix, "", "paie", {"variables": [{"contrat": "Exemple Lou (contrat-1)", "frais": 25}]})
+    g.ouvrir_biens(alix, "fr-association")
+    for nom, categorie, valeur, annees in (
+        ("Four à pain", "Matériel d'activité", 850, 1),
+        ("Extincteur de la salle", "Extincteurs", 0, 2),
+    ):
+        depuis = jour - timedelta(days=365 * annees)
+        g.agir_biens(
+            alix, "", "entree", {"nom": nom, "categorie": categorie, "lieu": "Salle commune", "valeur": valeur, "depuis": depuis}
+        )
     tarif = next(iter(tarifs(g.atelier(alix))))
     bureau = [
         {"b_fonction": f, "nom": "Exemple", "prenom": p, "naissance": date(n, 5, 2), "a_tarif": tarif, "a_compte": p}

@@ -17,6 +17,7 @@ from app.pages_documents import PagesDocuments
 from app.pages_donnees import PagesDonnees
 from app.pages_impots import PagesImpots
 from app.pages_participation import PagesParticipation
+from app.pages_personnel import PagesPersonnel
 from app.pages_registres import PagesRegistres
 from app.pages_versements import PagesVersements
 from modules.deliberation.assemblees import rediger
@@ -38,6 +39,7 @@ AIDE_TEXTE = "Séparez les paragraphes par une ligne vide. Pour plusieurs articl
 
 class Pages(
     PagesImpots,
+    PagesPersonnel,
     PagesAchats,
     PagesAssociation,
     PagesBoite,
@@ -71,6 +73,10 @@ class Pages(
                 liens.insert(-2, ("/comptes", "Comptes"))
             if self.g.achats_prevus():
                 liens.insert(-2, ("/achats", "Achats"))
+            if self.g.etat.paies and (self.g.tient_le_personnel(compte) or self.g.mes_contrats(compte)):
+                liens.insert(-2, ("/personnel", "Personnel"))
+            if self.g.etat.regles_biens:
+                liens.insert(-2, ("/biens", "Biens"))
             if self.g.etat.impots:
                 liens.insert(-2, ("/impots", "Impôts"))
             if self.g.demandes_prevues():
@@ -663,6 +669,8 @@ class Pages(
             {k: r["nom"] for k, r in etat.droits.roles.items()},
         )
         corps = "<h1>Membres</h1>"
+        if organise:
+            corps += '<p><a href="/activites">Ce que fait le groupe</a></p>'
         if lien:
             corps += (
                 '<div class="lavis"><h2>Le lien est prêt</h2><p>Il sert une seule fois, pendant 30 jours. Il ne sera plus affiché.</p>'

@@ -26,6 +26,8 @@ class PagesDonnees:
              "Toujours : un livre de comptes ne s'efface pas", "Les montants : les membres. Le détail : les personnes qui tiennent les comptes"),
             ("Votre compte fiscal, si le groupe collecte un impôt : déclarations, rectifications, sommes demandées, paiements, réclamations", "Établir l'impôt, et permettre de le contester",
              "Toujours", "Vous, et les personnes chargées des impôts, sauf pour leur propre compte"),
+            ("Votre contrat de travail avec le groupe, si vous en avez un : salaire, situation utile à la paie, congés, absences, bulletins", "Vous employer et vous payer",
+             "Le temps prévu par les règles de la paie après la fin du contrat, puis une personne efface", "Vous, et les personnes qui recrutent, ordonnent ou paient"),
             ("Les achats du groupe : noms des entreprises, leurs offres, et qui a noté, choisi ou s'est retiré", "Acheter dans les règles, et le prouver",
              "Toujours", "L'entreprise choisie et le montant : les membres. Le reste : les personnes qui tiennent les comptes"),
             ("Votre adhésion, si le groupe est une association : fiche, cotisations, dons, fonctions, présences et votes en assemblée", "Tenir la liste des membres, et prouver les décisions",
