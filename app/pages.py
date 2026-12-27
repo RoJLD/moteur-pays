@@ -12,6 +12,7 @@ from app.pages_achats import PagesAchats
 from app.pages_assistants import PagesAssistants
 from app.pages_association import PagesAssociation
 from app.pages_boite import PagesBoite
+from app.pages_calculs import PagesCalculs
 from app.pages_commune import PagesCommune
 from app.pages_comptes import PagesComptes
 from app.pages_demandes import PagesDemandes
@@ -47,6 +48,7 @@ class Pages(
     PagesAssistants,
     PagesAssociation,
     PagesBoite,
+    PagesCalculs,
     PagesCommune,
     PagesComptes,
     PagesDemandes,
@@ -89,6 +91,7 @@ class Pages(
                 liens.insert(-2, ("/commune", "Mairie"))
             if self.g.demandes_prevues():
                 liens.insert(-2, ("/demandes", "Demandes"))
+            liens.insert(-2, ("/calculs", "Calculs"))
             if self.g.etat.regles_registres and self.g.peut(compte, "tenir"):
                 liens.insert(-2, ("/registres", "Registres"))
             if self.g.etat.ia:

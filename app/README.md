@@ -144,6 +144,15 @@ reads, where each figure cites its article. The app compares figures, not meanin
 - One piece of work at a time, in a thread of its own that never reads the group. Answers stay in memory, for whoever asked, until the
   app stops.
 
+## Calculations
+
+- For a business, a farm, a home, a school, care and the events of life: what to do and by when, what it costs, what is paid and which
+  day (`calculs.py`, over `modules/{entreprises,agriculture,energie,vie_civile,ecole,sante}`).
+- Everyone who reads the group may use them. Nothing typed there is kept, and it never goes into an address.
+- Each page names its source and what it leaves out. The rules are French, read in December 2026, and no professional has read them.
+  The points that share out school places are invented.
+- The PAC is the campaign of 2026, and school grants the year 2026-2027.
+
 ## Registers
 
 - People, organisations, addresses and goods, as `regles/registres/` describes them, for those with the right `tenir` only. Opening a
