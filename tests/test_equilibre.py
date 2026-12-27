@@ -18,7 +18,7 @@ def branche(q, champ, code):
     return getattr(q, champ)[q.economie.branches.index(code)]
 
 
-@pytest.mark.parametrize("pays", ["fr", "us"])
+@pytest.mark.parametrize("pays", ["fr", "us", "de", "it"])
 def test_without_a_shock_nothing_moves(pays):
     q = essayer(pays, CHOIX, Choc())
     assert q.essais == 1
@@ -26,7 +26,7 @@ def test_without_a_shock_nothing_moves(pays):
     assert q.recettes == 0
 
 
-@pytest.mark.parametrize("pays", ["fr", "us"])
+@pytest.mark.parametrize("pays", ["fr", "us", "de", "it"])
 def test_the_starting_year_is_the_table(pays):
     e = lire_economie(pays, CHOIX.combustion)
     t, tonnes = charger(pays, e.annee), emissions(pays, e.annee)

@@ -117,14 +117,14 @@ def test_checks_say_what_is_found_and_what_is_not():
     tous = controler()
     assert all(c.tenu for c in tous if c.nature == "source")
     calculs = [c for c in tous if c.nature == "calcul"]
-    # The README quotes 2 of 7: if revised trade figures change it, say so there.
-    assert len(calculs) == 7 and 2 <= sum(c.tenu for c in calculs) < 7
+    # The README quotes 6 of 14: if revised trade figures change it, say so there.
+    assert len(calculs) == 14 and 5 <= sum(c.tenu for c in calculs) < 14
 
 
 @pytest.mark.parametrize(
     "options",
     [[], ["jp", "annee=2015"], ["partenaire=RUS"], ["embargo=RUS+KAZ", "annee=2021"], ["droits=USA:15", "riposte=20"],
-     ["de", "embargo=RUS"], ["episodes"], ["controles"], [str(ESSAIS / "mercosur.toml")]],
+     ["de", "embargo=RUS"], ["kr", "embargo=RUS"], ["episodes"], ["controles"], [str(ESSAIS / "mercosur.toml")]],
 )  # fmt: skip
 def test_the_command_answers(options, capsys):
     assert lancer_aide_commerce(options) == 0

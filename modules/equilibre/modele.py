@@ -116,7 +116,7 @@ class Economie:
     produits: list[str]
     entreprises: list[Acheteur]
     usages: dict[str, Acheteur]
-    autres: list[float]  # sold, but found in no customer's purchases: kept as it is
+    autres: list[float]  # sold, but found in no customer's purchases, less what comes from stocks: kept as it is
     production: list[float]
     travail: list[float]
     capital: list[float]
@@ -165,7 +165,9 @@ def lire_economie(pays: str, combustion: float, annee: int | None = None) -> Eco
         fixes.append(total.get(b, 0.0) - sum(map(mul, a.total, a.carbone)))
     foyers = {"menages": total.get(MENAGES, 0.0)}
     usages = {u: lire(t.demande[u], t.demande_importee[u], t.taxes_sur_demande(u), foyers.get(u, 0.0), poids) for u in USAGES}
-    autres = [t.autres_ventes[b] for b in branches]
+    # A stock that shrinks is output sold another year: it is kept as it is too, since no buyer can hold a negative purchase.
+    destockage = {b: sum(min(0.0, t.demande[u][b]) for u in USAGES) for b in branches}
+    autres = [t.autres_ventes[b] + destockage[b] for b in branches]
     # Output is what customers buy, and capital earns the rest: the table's own rounding errors end there.
     acheteurs = [*entreprises, *usages.values()]
     production = [sum(a.total[i] * a.ici[i] for a in acheteurs) + autres[i] for i in range(len(branches))]

@@ -1,7 +1,8 @@
 """Branches of activity from the OECD's supply and use tables, for any country that publishes what is imported.
 
 `python -m packs.ocde_branches` refreshes every country, `python -m packs.ocde_branches fr` one. A country is a file,
-`packs/<code>/branches/pays.toml`; its extracts go beside it.
+`packs/<code>/branches/pays.toml`; its extracts go beside it. With `tableaux = "eurostat"` in that file, the table itself comes from
+`packs/eurostat_branches.py`; emissions and published contents still come from here.
 """
 
 import csv
@@ -12,6 +13,7 @@ from collections import defaultdict
 from functools import cache
 from pathlib import Path
 
+from packs import eurostat_branches
 from packs.commun import Dossier
 from packs.ocde import LICENCES, telecharger
 from socle.branches import BRANCHES, HORS_BRANCHE, USAGES, CompteBranche, TableauBranches
@@ -30,6 +32,7 @@ CODES = {
     "QA": ("Q86",), "QB": ("Q87_88",), "RZ": ("R",), "SZ": ("S",), "TZ": ("T",), "UZ": ("U",),
 }  # fmt: skip
 BRANCHE_DE = {c: b for b, codes in CODES.items() for c in codes}
+PRODUITS_EUROSTAT = eurostat_branches.branches_de(CODES)
 USAGE_DE = {"P3S14DC": "menages", "P3S15": "menages", "P3S13": "administrations", "P5": "investissement", "P6": "exportations"}
 
 _A, _P = "+".join(BRANCHE_DE), "+".join(f"CPA08_{c}" for c in BRANCHE_DE)
@@ -91,7 +94,10 @@ def rafraichir(code: str) -> None:
     periode = f"startPeriod={min(annees)}&endPeriod={max(annees)}&dimensionAtObservation=AllDimensions"
     commun = {"producteur": "OCDE", "licence": LICENCES["OCDE"]}
     fiches = {}
-    for nom, (titre, table, cle) in TABLES.items():
+    eurostat = p.get("tableaux") == "eurostat"
+    if eurostat:
+        fiches["symetrique"] = eurostat_branches.rafraichir(dossier, p["code_eurostat"], annees, PRODUITS_EUROSTAT)
+    for nom, (titre, table, cle) in ({} if eurostat else TABLES).items():
         url = f"{API}/OECD.SDD.NAD,DSD_NASU@{table},2.0/A.{pays}.{cle}?{periode}"
         observations = [
             (";".join(x[d].removeprefix("CPA08_") for d in DIMENSIONS), x["TIME_PERIOD"], x["OBS_VALUE"])
@@ -136,6 +142,8 @@ def charger(code: str, annee: int | None = None) -> TableauBranches:
     if annee not in p["annees"]:
         raise ValueError(f"{code}: no branch table for {annee}, only {', '.join(map(str, p['annees']))}")
     dossier = Dossier(RACINE / code / "branches")
+    if p.get("tableaux") == "eurostat":
+        return eurostat_branches.lire(dossier, annee, PRODUITS_EUROSTAT)
 
     def lire(nom: str):
         for x in dossier.lire(nom):

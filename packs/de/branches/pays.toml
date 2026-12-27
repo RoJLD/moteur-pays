@@ -1,0 +1,8 @@
+nom = "Allemagne"
+monnaie = "€"
+code = "DEU"            # the OECD's country code
+code_eurostat = "DE"
+tableaux = "eurostat"   # Destatis does not give the OECD what is imported. Here a branch is everything that makes its product
+annees = [2019, 2021, 2022]   # the last one is used unless another is asked for
+arrondi = 10.0          # M EUR
+emissions = "EMISSIONS_SEEA"  # by branch of firms, not of products: close, not identical

@@ -12,6 +12,7 @@ the code. Each `extraits/manifeste.json` gives the source, licence, address, dat
 | IMF | `packs/monde/extraits/creances.csv` and `changes.csv`: public debt securities of one country held by another's residents (CPIS), and end-of-year exchange rates (IFS), both read on DBnomics, which republishes them unchanged | reuse with attribution; commercial reuse needs the IMF's permission: https://www.imf.org/en/about/copyright-and-terms |
 | Our World in Data, after the Global Carbon Project | `packs/monde/extraits/emissions.csv`: CO2 emitted a year by each country and the world; `packs/monde/biens_communs.toml` quotes the carbon budgets left from the Global Carbon Project's page | CC BY 4.0, source and authors to credit: https://creativecommons.org/licenses/by/4.0/ |
 | Tesouro Nacional, Banco Central do Brasil | `packs/br/*.toml` | a few figures quoted, each with its address |
+| Eurostat, read on DBnomics, which republishes it unchanged | `packs/de/branches/extraits/symetrique.csv` | reuse with source quoted: https://ec.europa.eu/eurostat/help/copyright-notice |
 | BEA and US Treasury | `packs/us/extraits/` | public domain |
 | French ministries, public directory | `packs/fr/budget/`, `local/`, `communes/`, `services/`, `annuaire/` | Licence Ouverte 2.0 |
 | Official French pages (taxes, benefits, contributions) | `packs/fr/regles/`, `regles/demarches/droits/` | rates and amounts retyped, each with its address; one comes from an unofficial site, one from a press article |

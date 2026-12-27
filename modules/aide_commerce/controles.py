@@ -46,7 +46,7 @@ def publies() -> list[Controle]:
     for x in tomllib.loads(PUBLIES.read_text(encoding="utf-8")).values():
         m = lire_mesure(ESSAIS / f"{x['essai']}.toml")
         droits = {b: (0.0, float(t)) for b, t in etendre(x.get("droits_chez_eux", {})).items()}
-        m = replace(m, droits_chez_eux=m.droits_chez_eux | droits, reactions=x.get("reactions", {}))
+        m = replace(m, pays=x.get("pays", m.pays), droits_chez_eux=m.droits_chez_eux | droits, reactions=x.get("reactions", {}))
         obtenu = _pourcent(suites(m), x["mesure"], m)
         attendu = f"{x['bas']:g} à {x['haut']:g} %".replace(".", ",").replace("-", "−")
         lus.append(Controle("calcul", x["nom"], attendu, obtenu, x["bas"] <= obtenu <= x["haut"], x["source"]))
