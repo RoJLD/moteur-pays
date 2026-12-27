@@ -1,0 +1,20 @@
+{
+  "balances": {
+    "nom": "Régions",
+    "titre": "balances-comptables-des-regions-",
+    "source": "https://data.economie.gouv.fr/explore/dataset/balances-comptables-des-regions-/",
+    "licence": "Licence Ouverte 2.0",
+    "extrait_le": "2026-12-27",
+    "observations": 6691,
+    "sha256": "9ebe43a30ea9ee6ddd6db50d2e8de3b8824e9fcf0a9a85a1ddc180e1cfe3ab9b"
+  },
+  "membres": {
+    "nom": "Nom de chaque budget",
+    "titre": "balances-comptables-des-regions-",
+    "source": "https://data.economie.gouv.fr/explore/dataset/balances-comptables-des-regions-/",
+    "licence": "Licence Ouverte 2.0",
+    "extrait_le": "2026-12-27",
+    "observations": 14,
+    "sha256": "9d7f3cb71352dbecbfce5bd7b54ae06909f74d4ee2ff0f2954ab3a44fd4e5c34"
+  }
+}
