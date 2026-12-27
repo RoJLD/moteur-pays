@@ -1,0 +1,40 @@
+nom = "Ce que lisent dans les registres les personnes qui instruisent une demande"
+source = "Exemple, à adapter, pour une association qui tient elle-même ses registres et ses demandes. En France, une administration ne redemande pas ce qu'elle sait déjà et dit ce qu'elle a lu (code des relations entre le public et l'administration, articles L. 113-12 et L. 114-8). La Cnil recommande de garder un journal des accès de six mois à un an (recommandation du 14 octobre 2021). Les autres choix sont notre proposition"
+conservation = { mois = 12 }
+alerte_par_jour = 50
+
+[lectures.domicile]
+nom = "Adresse du demandeur"
+finalite = "Savoir si vous habitez la zone desservie"
+base = "Règlement du groupe, article 4 (inventé)"
+detenteur = "registres"
+demandeur = "demandes"
+registre = "personnes"
+champs = ["habite.voie", "habite.ville"]
+identite = { nom = "nom", prenom = "prenom", naissance = "naissance" }
+procedures = ["Carte de transport à tarif réduit"]
+formulaire = { voie = "habite.voie", localite = "habite.ville" }
+
+[lectures.soixante_ans]
+nom = "Soixante ans ou plus"
+finalite = "Savoir si vous avez l'âge du tarif réduit, sans montrer votre date de naissance"
+base = "Règlement du groupe, article 5 (inventé)"
+detenteur = "registres"
+demandeur = "demandes"
+registre = "personnes"
+champs = ["naissance"]
+identite = { nom = "nom", prenom = "prenom" }
+procedures = ["Carte de transport à tarif réduit"]
+reponse = "oui ou non"
+age_minimum = 60
+
+[lectures.telephone]
+nom = "Téléphone du demandeur"
+finalite = "Vous joindre au sujet de votre demande"
+base = "Règlement du groupe, article 9 (inventé)"
+detenteur = "registres"
+demandeur = "demandes"
+registre = "personnes"
+champs = ["telephone"]
+identite = { nom = "nom", prenom = "prenom", naissance = "naissance" }
+procedures = ["Carte de transport à tarif réduit"]

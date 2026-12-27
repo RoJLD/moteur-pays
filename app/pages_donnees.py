@@ -1,6 +1,6 @@
 """What the app keeps about people, said in plain words, and how accessible its pages are."""
 
-from app.html import e, jour
+from app.html import duree, e, jour
 from modules.droits.mandats import ORGANISER
 from modules.vie_privee.regles import en_mots
 
@@ -44,6 +44,8 @@ class PagesDonnees:
             ("Le fait d'avoir voté à bulletin secret ou répondu à une consultation", "Empêcher de voter deux fois", "Jusqu'au dépouillement",
              "Pendant une séance, la liste de ceux qui ont voté. Le contenu n'est relié à personne"),
             ("Les documents versés, qui peuvent parler de vous", "Garder les papiers du groupe", "Selon le genre du document", "Les membres, ou les seules personnes qui tiennent les archives"),
+            ("Si le groupe relie les demandes aux registres : qui a lu votre fiche, quoi et pourquoi, mais jamais les valeurs lues", "Vous montrer chaque lecture, et pouvoir l'examiner",
+             duree(self.g.etat.echanges.conservation) if self.g.etat.echanges else "Selon les règles choisies", "Vous, et les personnes qui tiennent les registres ou organisent"),
             ("Ce que vous demandez à une IA, et ce qu'elle répond, si le groupe en utilise une", "Vous répondre",
              "Jusqu'à l'arrêt de l'app, ou jusqu'à ce que vous l'effaciez. Rien n'en est écrit sur le disque, sauf votre IA habituelle, gardée jusqu'à votre départ", "Personne d'autre que vous. Si une IA lit une demande que vous avez faite au groupe, cela se voit dans vos accès"),
         ]  # fmt: skip

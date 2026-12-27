@@ -24,12 +24,14 @@ from app.courrier import ActionsCourrier
 from app.demandes import ActionsDemandes, EtatDemandes
 from app.documents import ActionsDocuments, EtatDocuments
 from app.donnees import ActionsDonnees
+from app.echanges import ActionsEchanges, EtatEchanges
 from app.impots import ActionsImpots, EtatImpots
 from app.journaux import ActionsJournaux, EtatJournaux
 from app.magasin import Magasin
 from app.participation import ActionsParticipation, EtatParticipation
 from app.personnel import ActionsPersonnel, EtatPersonnel
 from app.registres import ActionsRegistres, EtatRegistres
+from app.sante import ActionsSante
 from app.statuts import annexes, lire_copie
 from app.subventions import ActionsSubventions
 from app.versements import ActionsVersements
@@ -193,6 +195,7 @@ class Etat(
     EtatPersonnel,
     EtatRegistres,
     EtatDocuments,
+    EtatEchanges,
     EtatParticipation,
 ):
     """Everything the events say, up to the last one read."""
@@ -429,6 +432,7 @@ class Groupe(
     ActionsCourrier,
     ActionsDemandes,
     ActionsRegistres,
+    ActionsSante,
     ActionsBiens,
     ActionsCommune,
     ActionsImpots,
@@ -438,6 +442,7 @@ class Groupe(
     ActionsVersements,
     ActionsDocuments,
     ActionsDonnees,
+    ActionsEchanges,
     ActionsParticipation,
 ):
     """The actions open to people. Each one is tried on the state before it is written."""
@@ -488,6 +493,7 @@ class Groupe(
             *self.controler_impots(),
             *self.controler_journaux(),
             *self.controler_demandes(),
+            *self.controler_echanges(),
         ]
 
     def _exiger(self, personne: str, droit: str) -> None:

@@ -144,6 +144,31 @@ reads, where each figure cites its article. The app compares figures, not meanin
 - One piece of work at a time, in a thread of its own that never reads the group. Answers stay in memory, for whoever asked, until the
   app stops.
 
+## Calculations
+
+- For a business, a farm, a home, a school, care and the events of life: what to do and by when, what it costs, what is paid and which
+  day (`calculs.py`, over `modules/{entreprises,agriculture,energie,vie_civile,ecole,sante}`).
+- Everyone who reads the group may use them. Nothing typed there is kept, and it never goes into an address.
+- Each page names its source and what it leaves out. The rules are French, read in December 2026, and no professional has read them.
+  The points that share out school places are invented.
+- The PAC is the campaign of 2026, and school grants the year 2026-2027.
+
+## Requests that read the registers
+
+- An organiser ties the two under "Ce que fait le groupe". Whoever examines a request can then read what the rule lists for it, without
+  the right to keep the registers: an address, or a yes or no that hides the date of birth.
+- Two logs, one on each side, hold who read what and why, never the values. The person sees each line, can report it, and someone else
+  than the reader answers. A refused attempt is logged too. The lines go after twelve months.
+- An account tied to a member's record can have a form filled in from it. A name that someone typed is never enough.
+- The rules given are examples: the regulations they name are invented.
+
+## Health record
+
+- Only in the trial, with invented people: no group can turn it on, because this app is not a certified host for health data. Records
+  stay in memory (`sante.py`).
+- The patient lets professionals read, hides documents, blocks people, and sees each reading. An urgent one is always looked into.
+- Which profession reads which document is invented, and each page says so.
+
 ## Registers
 
 - People, organisations, addresses and goods, as `regles/registres/` describes them, for those with the right `tenir` only. Opening a

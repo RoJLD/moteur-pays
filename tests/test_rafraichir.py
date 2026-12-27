@@ -126,3 +126,18 @@ def test_the_pause_between_two_downloads_from_the_oecd(monkeypatch):
     ocde._attendre_ocde()
     assert attentes[0] == 0
     assert 60 < attentes[1] <= 61
+
+
+def test_every_command_that_freezes_data_is_refreshed():
+    """A new source that nobody adds to `TACHES` would age without a word."""
+    a_part = {
+        "packs.rafraichir",
+        "packs.calibrage",
+        "modules.traites.extraire",  # outside packs/, which is all a refresh watches
+    }
+    racine = rafraichir.RACINE
+    fichiers = [*(racine / "packs").rglob("*.py"), *(racine / "modules").rglob("extraire.py")]
+    commandes = {
+        ".".join(p.relative_to(racine).with_suffix("").parts) for p in fichiers if "__main__" in p.read_text(encoding="utf-8")
+    }
+    assert commandes - a_part == {tache[0] for tache in rafraichir.TACHES.values()}

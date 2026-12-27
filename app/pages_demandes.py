@@ -70,6 +70,8 @@ class PagesDemandes:
         if organise and (possibles := g.demarches_possibles()):
             contenu = f'<label for="code">Démarche</label>{self.liste("code", possibles)}<p>'
             corps += f"<details><summary>Proposer une démarche</summary><p>Ses règles sont copiées dans le groupe. Relisez-les avant : un exemple n'engage personne tant qu'il n'est pas adapté.</p>{self.formulaire('/demarches', jeton, contenu, 'Proposer')}</details>"
+        if g.etat.echanges:
+            corps += '<p><a href="/echanges">Ce qui est lu dans les registres pour répondre, et sur vous</a></p>'
         return self.cadre("Demandes", corps, compte, message, "/demandes")
 
     @staticmethod
@@ -96,6 +98,13 @@ class PagesDemandes:
             corps += f'<div class="lavis" role="status" id="resultat"><h2>Ce que donnent vos réponses</h2>{self._examen(examen)}<p>Rien n\'a été envoyé ni gardé. Une personne décide, et peut décider autrement.</p></div>'
         if d.champs and self.g.etat.ia and self.g.etat.ia.local:
             corps += f'<p><a href="/assistant/demarches/{e(code)}">Raconter ma situation, pour qu\'une IA de cet ordinateur propose des réponses</a></p>'
+        if self.g.remplissage(compte, code):
+            corps += self.formulaire(
+                f"/demarches/{code}/remplir",
+                jeton,
+                "<p>Le groupe connaît déjà une partie des réponses.</p>",
+                "Remplir avec ma fiche",
+            )
         contenu = champs_html(d.champs, saisie, lignes)
         if d.droit:
             contenu += '<p><button name="simuler" value="oui">Voir ce que j\'aurais, sans rien envoyer</button></p>'
@@ -156,6 +165,7 @@ class PagesDemandes:
         if sienne and etat.statut == REFUSE and d.issue(aujourdhui) == REFUSE:
             corps += self._recours(d, jeton, base, aujourdhui)
         if not sienne:
+            corps += self.lectures_demande(code, d, jeton)
             corps += self._instruction(d, jeton, base, aujourdhui, manquent if en_cours else None)
         corps += "<h2>Réponses</h2>" + valeurs_html(d.demarche.champs, d.evenements[0]["reponses"])
         if fichiers := self.g.m.pieces_de(code):
