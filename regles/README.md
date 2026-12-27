@@ -256,6 +256,19 @@ one for each kind of decision: `ordinaire`, `election`, and others such as `stat
 | `tarifs.<code>` | `montant`, `age_min`, `age_max`, `organisation`, `libre` (the member may give more) |
 | `fonctions.<code>` | `minimum` and `nombre` of holders, `gestes` they may do |
 
+## cooperatives
+
+Statutes. Every field that `associations` shares works the same: `registres`, `comptabilite`, `assemblee`, `votes`, `mandat`, `cumul`,
+`assemblee_annuelle`, `declaration_dirigeants`, `fiches`, `vote`, `fonctions`.
+
+| Field | What it sets |
+|---|---|
+| `comptes` | accounts for `capital`, `banque`, `ventes`, the reserves `legale` and `statutaire`, `dus` (owed to members) and `deficit` |
+| `parts` | `valeur` of a share, `minimum` to hold for a person and `minimum_organisation`, `plancher`: least share of the highest capital |
+| `partage` | `reserve`: least share of a surplus kept until reserves reach the capital; `interet_max`, yearly; `pertes_sur_reserves` |
+| `clients.part_max` | most of the sales that may go to people who are not members |
+| `revision` | time between two cooperative reviews |
+
 ## communes
 
 One kind of municipality, tied by name to the files above: `assemblee`, `votes` (`ordinaire`, `election`), `actes`, `comptabilite`,

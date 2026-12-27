@@ -1,0 +1,8 @@
+nom = "Assemblée générale d'une coopérative"
+source = "Exemple, à remplacer par vos statuts. Le quorum et les délais dépendent aussi de la forme choisie : SA, SAS ou SARL"
+convocation = { jours = 15 }
+quorum = "1/4"
+quorum_strict = false
+quorum_representes = true
+seconde_convocation = 15
+pouvoirs = 2

@@ -282,7 +282,11 @@ Each trade reuses the forms, registers, rules, payments and claims above, and en
 `comptabilite/` keeps the budget and the books of a small institution, from the vote to the closing, and turns them into flows of
 the shared ledger: see its README.
 
-`association/` ties registers, books and meetings together for an association: see its README.
+`institution/` ties registers, books and meetings together for any institution with members: journal, offices, general meetings, accounts
+to approve. Its README compares the three institutions built so far, and says what a factory of institutions would need.
+
+`association/` adds fees, gifts and receipts: see its README. `cooperative/` adds shares, sales and the sharing out of a surplus: see its
+README.
 
 `agents/` holds the staff of an association or a municipality, their pay, what the body owns, and its letters: see its README.
 
