@@ -10,7 +10,7 @@ python lancer.py association     # an invented association, over a year
 | File | What it does |
 |---|---|
 | `statuts.py` | reads the statutes, a file of `regles/associations/` |
-| `association.py` | members, fees, gifts, general meetings, offices, and `a_faire`: what waits, and by when |
+| `association.py` | fees, gifts and receipts; members, meetings, offices and `a_faire` (what waits, and by when) come from `institution/` |
 | `exemple.py` | the invented year |
 
 ## What it takes care of

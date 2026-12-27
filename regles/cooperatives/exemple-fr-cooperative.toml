@@ -1,0 +1,37 @@
+nom = "Statuts d'une épicerie coopérative"
+source = "Exemple, à remplacer par vos statuts. Loi 47-1775 du 10 septembre 1947, articles 3, 12 à 16, 18 et 25-1, lus dans une version du 21 novembre 2016, Légifrance refusant la lecture automatique ; article 14 complété par une fiche de Banque Populaire de juin 2026. Aucun juriste ne l'a relu"
+registres = "fr-association"  # the same people, organisations and addresses: nothing there is only for associations
+comptabilite = "fr-cooperative"
+assemblee = "exemple-cooperative"
+votes = { ordinaire = "exemple-majorite-simple", statuts = "exemple-majorite-des-deux-tiers", election = "exemple-election-bureau" }
+comptes = { capital = "1013", banque = "512", ventes = "707", legale = "1061", statutaire = "1063", dus = "457", deficit = "119" }
+
+mandat = { mois = 36 }
+cumul = false
+assemblee_annuelle = { mois = 6 }  # after the end of the accounts
+revision = { mois = 60 }  # article 25-1. Due only above sizes set by decree, not read here: remove it below them
+
+[parts]
+valeur = 20
+minimum = 1  # to be a member
+minimum_organisation = 5
+plancher = "1/4"  # article 13: capital never falls below this share of the highest it reached
+
+[partage]
+reserve = "3/20"  # article 16: until the reserves reach the capital
+# Article 14: at most the average yield of private bonds over the three years before the meeting, plus two points.
+# That figure is not read here: this ceiling is the example's own, to check each year.
+interet_max = "3/100"
+pertes_sur_reserves = true  # article 18: whoever leaves bears losses only once the reserves have absorbed theirs
+
+[clients]
+part_max = "1/5"  # article 3: sales to people who are not members, as a share of the total
+
+[vote]
+anciennete = { mois = 3 }
+age_min = 18
+
+[fonctions]
+presidence = { nom = "Présidence", minimum = 1, gestes = ["convoquer", "inscrire", "declarer", "budgeter", "engager", "ordonner", "ecrire", "cloturer"] }
+gestion = { nom = "Gestion de la boutique", minimum = 1, gestes = ["inscrire", "vendre", "encaisser", "budgeter", "engager", "ordonner", "payer", "ecrire", "cloturer"] }
+secretariat = { nom = "Secrétariat", nombre = 2, gestes = ["convoquer", "inscrire", "declarer"] }

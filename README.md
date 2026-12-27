@@ -61,6 +61,7 @@ python lancer.py aide_commerce                    # development aid; embargoes, 
 python lancer.py faillites                        # which shock makes firms fail, and how far it travels (France)
 python lancer.py comptes                          # the budget and the books of a small institution: two invented examples
 python lancer.py association                      # an invented association over a year: members, fees, general meeting, accounts
+python lancer.py cooperative                      # an invented cooperative shop over a year: shares, sales, surplus shared out by purchases
 python lancer.py agents                           # payslips, leave, goods and letters of two invented employers (France, 2026)
 python lancer.py commune                          # an invented municipality: council, budget, civil registers, canteen (France, 2026)
 python lancer.py fiscalite                        # declare, pay, correct and contest a tax; bring goods in (France)

@@ -1,0 +1,105 @@
+nom = "Comptes d'une petite coopérative"
+source = "France, plan comptable général, liste des comptes 2025 : https://www.anc.gouv.fr/files/anc/files/1_Normes_fran%C3%A7aises/Plans%20comptables/Plan-de-comptes-PCG-2025.pdf"
+# An extract of the chart, wording shortened. Nothing here imposes a budget: it is the members' own forecast. VAT is left out.
+flux = "modules/comptabilite/flux/fr-cooperative.toml"
+tresorerie = ["51", "53"]
+resultat = { excedent = "120", deficit = "129" }
+delai_paiement = { jours = 30 }  # the usual time without an agreement between the parties
+
+[natures]
+1 = "passif"
+2 = "actif"
+3 = "actif"
+4 = "tiers"
+5 = "actif"
+6 = "charge"
+7 = "produit"
+
+[comptes]
+1013 = "Capital souscrit, appelé, versé"
+1061 = "Réserve légale"
+1063 = "Réserves statutaires"
+110 = "Report à nouveau, solde créditeur"
+119 = "Report à nouveau, solde débiteur"
+120 = "Bénéfice de l'exercice"
+129 = "Perte de l'exercice"
+13 = "Subventions d'investissement"
+15 = "Provisions"
+16 = "Emprunts"
+20 = "Immobilisations incorporelles"
+21 = "Immobilisations corporelles"
+27 = "Autres immobilisations financières"
+28 = "Amortissements"
+3 = "Stocks"
+401 = "Fournisseurs"
+404 = "Fournisseurs d'immobilisations"
+41 = "Clients"
+421 = "Personnel, rémunérations dues"
+43 = "Sécurité sociale et autres organismes sociaux"
+44 = "État et autres collectivités"
+447 = "Impôts et taxes à payer"
+456 = "Associés, opérations sur le capital"
+457 = "Associés, intérêts et ristournes à payer"
+467 = "Autres débiteurs ou créditeurs"
+486 = "Charges constatées d'avance"
+487 = "Produits constatés d'avance"
+512 = "Banque"
+53 = "Caisse"
+60 = "Achats"
+603 = "Variation des stocks"
+607 = "Achats de marchandises"
+61 = "Services extérieurs"
+62 = "Autres services extérieurs"
+63 = "Impôts et taxes"
+64 = "Charges de personnel"
+65 = "Autres charges de gestion courante"
+66 = "Charges financières"
+67 = "Charges exceptionnelles"
+68 = "Amortissements et provisions"
+69 = "Impôts sur les bénéfices"
+70 = "Ventes et prestations"
+707 = "Ventes de marchandises"
+74 = "Subventions"
+75 = "Autres produits de gestion courante"
+76 = "Produits financiers"
+77 = "Produits exceptionnels"
+78 = "Reprises"
+
+[sections]
+fonctionnement = { nom = "Fonctionnement", deficit = true, excedent = "libre" }
+investissement = { nom = "Investissement", deficit = true, excedent = "libre" }
+
+[chapitres]
+60 = { nom = "Achats", section = "fonctionnement", sens = "depense", comptes = ["60"] }
+61 = { nom = "Services extérieurs", section = "fonctionnement", sens = "depense", comptes = ["61"] }
+62 = { nom = "Autres services extérieurs", section = "fonctionnement", sens = "depense", comptes = ["62"] }
+63 = { nom = "Impôts et taxes", section = "fonctionnement", sens = "depense", comptes = ["63"] }
+64 = { nom = "Charges de personnel", section = "fonctionnement", sens = "depense", comptes = ["64"] }
+65 = { nom = "Autres charges de gestion", section = "fonctionnement", sens = "depense", comptes = ["65"] }
+66 = { nom = "Charges financières", section = "fonctionnement", sens = "depense", comptes = ["66"] }
+67 = { nom = "Charges exceptionnelles", section = "fonctionnement", sens = "depense", comptes = ["67"] }
+68 = { nom = "Amortissements et provisions", section = "fonctionnement", sens = "depense", comptes = ["68"] }
+69 = { nom = "Impôts sur les bénéfices", section = "fonctionnement", sens = "depense", comptes = ["69"] }
+70 = { nom = "Ventes", section = "fonctionnement", sens = "recette", comptes = ["70"] }
+74 = { nom = "Subventions", section = "fonctionnement", sens = "recette", comptes = ["74"] }
+75 = { nom = "Autres produits", section = "fonctionnement", sens = "recette", comptes = ["75"] }
+76 = { nom = "Produits financiers", section = "fonctionnement", sens = "recette", comptes = ["76"] }
+77 = { nom = "Produits exceptionnels", section = "fonctionnement", sens = "recette", comptes = ["77"] }
+78 = { nom = "Reprises", section = "fonctionnement", sens = "recette", comptes = ["78"] }
+2 = { nom = "Équipement", section = "investissement", comptes = ["20", "21", "27"] }
+1 = { nom = "Emprunts et subventions d'équipement", section = "investissement", comptes = ["13", "16"] }
+
+[contreparties.depense]
+6 = "401"
+63 = "447"
+64 = "421"
+645 = "43"
+2 = "404"
+16 = "467"
+
+[contreparties.recette]
+7 = "41"
+74 = "44"
+13 = "44"
+16 = "467"
+2 = "467"
