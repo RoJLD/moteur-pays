@@ -1,0 +1,44 @@
+nom = "Indemnités journalières de maladie, salarié"
+source = "France, service-public.gouv.fr, fiche F3053 ; code de la sécurité sociale, articles R. 142-1 et R. 142-6 (recours amiable). Aucun délai de réponse propre à cette prestation n'a été trouvé : deux mois et silence valant rejet, règle générale"
+delai = { mois = 2 }
+silence = "rejet"
+incomplet = "suspend"
+pieces = [
+    { code = "avis", nom = "Avis d'arrêt de travail, à envoyer dans les 48 heures" },
+    { code = "salaires", nom = "Attestation de salaire de l'employeur" },
+]
+champs = [
+    { code = "debut", nom = "Premier jour d'arrêt", type = "date", raison = "Les droits se comptent à ce jour" },
+    { code = "fin", nom = "Dernier jour d'arrêt", type = "date", raison = "Savoir combien de jours payer" },
+    { code = "salaire_1", nom = "Salaire brut du dernier mois avant l'arrêt", type = "nombre", minimum = 0, raison = "Le montant en dépend" },
+    { code = "salaire_2", nom = "Salaire brut du mois précédent", type = "nombre", minimum = 0, raison = "Le montant en dépend" },
+    { code = "salaire_3", nom = "Salaire brut du mois encore avant", type = "nombre", minimum = 0, raison = "Le montant en dépend" },
+    { code = "heures", nom = "Heures travaillées sur ces trois mois", type = "nombre", minimum = 0, raison = "Condition pour être payé" },
+    { code = "six_mois", nom = "Salaires bruts des six derniers mois", type = "nombre", minimum = 0, obligatoire = false, raison = "L'autre façon de remplir la condition" },
+]
+
+[[recours]]
+code = "amiable"
+nom = "Recours devant la commission de recours amiable"
+delai = { mois = 2 }
+reponse = { mois = 2 }
+
+[[recours]]
+code = "contentieux"
+nom = "Recours devant le tribunal judiciaire"
+delai = { mois = 2 }
+apres = "amiable"
+
+[droit]
+regles = ["packs/fr/metiers/indemnites_journalieres.toml"]
+lu_le = 2026-12-26
+resultat = "indemnite_journaliere"
+unite = "€ par jour, avant prélèvements"
+donnees = { arret_mois = { champ = "debut", en = "aaaamm" }, salaire_1 = "salaire_1", salaire_2 = "salaire_2", salaire_3 = "salaire_3", heures = "heures", salaires_six_mois = "six_mois" }
+coherence = ["arret_couvert"]
+conditions = ["assez_travaille"]
+a_verifier = [
+    "Arrêt de plus de six mois : douze mois d'affiliation et 600 heures en un an",
+    "Accident du travail, maladie professionnelle, maternité : d'autres règles",
+    "Envoi après 48 heures : l'indemnité peut être réduite, non compté ici",
+]

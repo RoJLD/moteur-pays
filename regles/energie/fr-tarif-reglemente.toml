@@ -1,0 +1,9 @@
+nom = "Tarif réglementé de l'électricité, option base, particuliers"
+source = "Grille au 1er août 2026 lue sur fournisseurs-electricite.com ; accise : edf.fr ; TVA à 20 % sur toute la facture depuis le 1er août 2025. À vérifier dans la grille officielle"
+
+[[grilles]]
+depuis = 2026-08-01
+accise = 0.03062
+tva = "20/100"
+abonnement = { 3 = 145.56, 6 = 190.32, 9 = 238.56, 12 = 285.12, 15 = 328.80, 18 = 373.68, 24 = 469.68, 30 = 557.64, 36 = 646.56 }
+kwh = { 3 = 0.2001, 6 = 0.2001, 9 = 0.1985, 12 = 0.1985, 15 = 0.1985, 18 = 0.1985, 24 = 0.1985, 30 = 0.1985, 36 = 0.1985 }

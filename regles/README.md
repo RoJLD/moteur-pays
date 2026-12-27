@@ -132,6 +132,41 @@ the 24th of the first month after the period.
 | `formulaire` | field of the form to field read, to fill the form in for the person |
 | `urgence`, `differe` | may be read without a request in an emergency; how long before the person sees it, for an inspection |
 
+## entreprises
+
+| File | What it sets |
+|---|---|
+| `fr-ouvrir` | `questions`, then `formalites`: `quand` (answers that call for it), `avant` (days before opening) or `apres`, `duree`, `demande` (what comes first), `valide`, `cout`; `refus` (what is forbidden); `non_couvert` |
+| `fr-inspection-du-travail` | `manquements`, `plafond` for each worker, `observations`, `prescription`, what raises the ceiling, `creance` |
+| `fr-concentrations` | `seuils` with their dates, `phases` in working days |
+| `fr-propriete-industrielle` | `types.<code>`: `duree`, `depot`, `unite_en_plus`, `examen`, `annuites`, `opposition`, `renouvellement`, each price `normal` and `reduit` |
+
+`creance` says who is owed (`crediteur`), by whom (`debiteur`), the `operation`, the time to pay and to contest, and whether
+contesting stops the time to pay.
+
+## agriculture and energie
+
+| File | What it sets |
+|---|---|
+| `agriculture/fr-pac-2026` | a campaign: `ouverture`, `limite`, `cloture`, `retard_par_jour`, `feries`, `versements` (each with its `part` of what is due, earlier ones included), who pays whom |
+| `energie/fr-cheque` | `bascule` and `fin`: when a voucher runs out |
+| `energie/fr-tarif-reglemente` | `grilles` with their day: yearly and kWh price by power, `accise`, `tva` |
+| `energie/fr-impaye` | `attente`, `premier`, `second` (time left by each letter), winter truce, what is allowed during it |
+
+## vie_civile, ecole and sante
+
+| File | What it sets |
+|---|---|
+| `vie_civile/fr-naissance`, `fr-demenagement`, `fr-deces` | `questions` and `formalites`, as for `entreprises/fr-ouvrir`; a formality without `avant` or `apres` has no deadline known |
+| `vie_civile/fr-titres` | `types.<code>.tranches`: from which `age`, `prix`, `perte` (price once lost), `validite` |
+| `vie_civile/fr-elections-municipales` | `inscription` (the nth such weekday before the vote), `derogation`, `procurations`, `reponse_radiation`, `prime`, the two thresholds |
+| `ecole/fr-bourse` | `versements` (month, day), `absences` and `retenue_par_jour`, `programmes` by kind of school |
+| `ecole/fr-brevet` | `controle` (weight of the year), `epreuves` and their weights, `admis`, `mentions` |
+| `ecole/exemple-affectation` | `criteres` and their points |
+| `sante/fr-remboursement` | `actes`: `taux`, `hors_parcours`, `retenue`; `retenues`: `montant`, `par_jour`, `par_an` with its days, `groupe` |
+| `sante/fr-arret` | `carence`, `versement`, longest prescriptions, longest stop |
+| `sante/exemple-dossier-de-sante` | `types` of documents, `professions` and the types each may read, `conservation` of the access log |
+
 ## evaluation
 
 | Field | What it sets |

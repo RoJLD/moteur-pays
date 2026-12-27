@@ -1,0 +1,11 @@
+nom = "Diplôme national du brevet, série générale"
+source = "France, règles de la session 2026 lues sur cned.fr : 40 % pour la moyenne de l'année, où toutes les matières comptent autant, 60 % pour les épreuves. Un candidat individuel n'a que les épreuves"
+controle = "2/5"
+admis = 10
+epreuves = { francais = 2, mathematiques = 2, histoire_geographie = "3/2", enseignement_moral = "1/2", sciences = 2, oral = 2 }
+mentions = [
+    { note = 18, nom = "très bien, avec les félicitations du jury" },
+    { note = 16, nom = "très bien" },
+    { note = 14, nom = "bien" },
+    { note = 12, nom = "assez bien" },
+]

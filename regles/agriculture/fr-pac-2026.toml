@@ -1,0 +1,15 @@
+nom = "Aides de la PAC à la surface"
+source = "France, campagne 2026 : décret n° 2026-322 du 28 avril 2026 (dépôt et retard), avance à partir du 16 octobre jusqu'à 70 %, lus sur reussir.fr. Jour du solde : notre hypothèse. Aucun juriste ne l'a relu"
+ouverture = 2026-04-01
+limite = 2026-05-18
+cloture = 2026-06-09
+retard_par_jour = "1/100"
+feries = [2026-05-25]
+payeur = "asp"  # the European Union gives the money back to the State
+beneficiaire = "S11"
+operation = "D39"
+restitution = { mois = 2 }
+versements = [
+    { nom = "Avance", jour = 2026-10-16, part = "70/100" },
+    { nom = "Solde", jour = 2026-12-15, part = 1 },
+]

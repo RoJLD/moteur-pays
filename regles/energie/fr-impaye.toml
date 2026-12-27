@@ -1,0 +1,9 @@
+nom = "Facture d'électricité impayée"
+source = "France, décret n° 2008-780 du 13 août 2008, lu sur energie-info.fr et selectra.info en décembre 2026 ; une réforme est en projet. Non couverts : les 60 jours de puissance réduite dus à certains foyers avant toute coupure, et l'avis aux services sociaux"
+attente = { jours = 14 }
+premier = { jours = 15 }
+second = { jours = 20 }
+treve_debut = [11, 1]
+treve_fin = [3, 31]
+reduction_pendant_treve = true
+reduction_si_cheque = false

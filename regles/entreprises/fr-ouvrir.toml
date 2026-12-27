@@ -1,0 +1,107 @@
+nom = "Ouvrir une entreprise en France"
+source = "entreprendre.service-public.gouv.fr, fiches F35934 (immatriculation, vérifiée le 12 juin 2026), F22379 (débits de boissons) et actualité A18795 (Acre). Durées : ordre de grandeur, notre estimation, sauf la formation. Aucun juriste ne l'a relu"
+non_couvert = [
+    "Diplôme ou assurance qu'exigent certains métiers",
+    "Hygiène et déclaration sanitaire des restaurants, accès des personnes handicapées, sécurité incendie, terrasse, musique",
+    "Nombre de licences permis dans la commune et zones protégées autour des écoles ou des hôpitaux : à demander à la mairie",
+    "En Alsace et en Moselle, nationalité et autorisation propres",
+]
+questions = [
+    { code = "forme", nom = "Forme de l'entreprise", type = "choix", choix = ["micro-entreprise", "entreprise individuelle", "société commerciale", "société civile"] },
+    { code = "sur_place", nom = "Boissons servies sur place", type = "oui_non" },
+    { code = "alcool", nom = "Alcool vendu", type = "choix", choix = ["aucun", "jusqu'à 18 degrés", "plus de 18 degrés"] },
+    { code = "repas", nom = "Alcool servi seulement avec les repas", type = "oui_non" },
+    { code = "nouvelle_licence", nom = "Création d'une licence, sans la racheter", type = "oui_non" },
+    { code = "majeur", nom = "Exploitant majeur ou émancipé, sans tutelle", type = "oui_non" },
+    { code = "aide_creation", nom = "Demande de l'Acre, l'aide à la création", type = "oui_non" },
+]
+
+[[refus]]
+motif = "Une licence IV ne se crée plus : il faut en racheter une"
+source = "Fiche F22379"
+quand = { alcool = "plus de 18 degrés", sur_place = true, repas = false, nouvelle_licence = true }
+
+[[refus]]
+motif = "Il faut être majeur ou émancipé, et sans tutelle, pour vendre de l'alcool"
+source = "Fiche F22379"
+quand = { alcool = ["jusqu'à 18 degrés", "plus de 18 degrés"], majeur = false }
+
+[[formalites]]
+code = "annonce"
+nom = "Publier une annonce légale"
+aupres = "Un journal habilité"
+source = "Fiche F35934"
+quand = { forme = ["société commerciale", "société civile"] }
+duree = 2
+
+[[formalites]]
+code = "capital"
+nom = "Déposer le capital sur un compte bloqué"
+aupres = "Une banque ou un notaire"
+source = "Fiche F35934"
+quand = { forme = "société commerciale" }
+duree = 5
+
+[[formalites]]
+code = "immatriculation"
+nom = "Déclarer la création au guichet unique"
+aupres = "Le guichet unique tenu par l'INPI"
+source = "Fiche F35934 : 33,83 € au registre du commerce, plus 19,33 € pour les bénéficiaires effectifs"
+quand = { forme = "société commerciale" }
+duree = 15
+demande = ["annonce", "capital"]
+cout = 53.16
+
+[[formalites]]
+code = "immatriculation_civile"
+nom = "Déclarer la création au guichet unique"
+aupres = "Le guichet unique tenu par l'INPI"
+source = "Fiche F35934 : 60,38 €, plus 19,33 € pour les bénéficiaires effectifs"
+quand = { forme = "société civile" }
+duree = 15
+demande = ["annonce"]
+cout = 79.71
+
+[[formalites]]
+code = "declaration"
+nom = "Déclarer la création au guichet unique"
+aupres = "Le guichet unique tenu par l'INPI"
+source = "Fiche F35934"
+quand = { forme = ["micro-entreprise", "entreprise individuelle"] }
+duree = 15
+
+[[formalites]]
+code = "permis"
+nom = "Suivre la formation du permis d'exploitation"
+aupres = "Un organisme agréé"
+source = "Fiche F22379 : 20 heures sur 3 jours au moins, valable 10 ans"
+quand = { alcool = ["jusqu'à 18 degrés", "plus de 18 degrés"], sur_place = true }
+duree = 3
+valide = { mois = 120 }
+
+[[formalites]]
+code = "licence"
+nom = "Déclarer la licence de débit de boissons"
+aupres = "La mairie"
+source = "Fiche F22379 : au moins 15 jours avant l'ouverture, formulaire 11542"
+quand = { alcool = ["jusqu'à 18 degrés", "plus de 18 degrés"], sur_place = true }
+avant = 15
+demande = ["permis"]
+cout = 0
+
+[[formalites]]
+code = "licence_a_emporter"
+nom = "Déclarer la licence de vente à emporter"
+aupres = "La mairie"
+source = "Fiche F22379 : au moins 15 jours avant l'ouverture, formulaire 11542"
+quand = { alcool = ["jusqu'à 18 degrés", "plus de 18 degrés"], sur_place = false }
+avant = 15
+cout = 0
+
+[[formalites]]
+code = "acre"
+nom = "Demander l'Acre"
+aupres = "L'Urssaf"
+source = "Actualité A18795 et décret n° 2026-69 du 6 février 2026 : 60 jours après l'ouverture"
+quand = { aide_creation = true, forme = ["micro-entreprise", "entreprise individuelle"] }
+apres = { jours = 60 }

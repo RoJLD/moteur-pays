@@ -1,0 +1,147 @@
+# National grant for pupils of a lycée, school year 2026-2027. The income is the reference one of 2025, on the tax notice of 2026.
+# The table of ceilings goes from 1 to 8 children. It is written as what each child adds, so `bareme` gives back the exact table.
+
+[entites.foyer]
+nom = "Foyer qui a la charge de l'élève"
+
+[donnees.revenu_reference]
+nom = "Revenu fiscal de référence du foyer"
+entite = "foyer"
+
+[donnees.enfants]
+nom = "Enfants à charge, élève compris"
+entite = "foyer"
+
+[baremes.plafond_1]
+nom = "Plafond de revenu, échelon 1"
+[[baremes.plafond_1.versions]]
+debut = 2026-09-01
+fin = 2027-09-01
+tranches = [[0, 22037], [1, 1694], [2, 3390], [3, 4239], [4, 4237], [5, 5087], [6, 5085], [7, 5086], [8, 0]]
+source = "code de l'éducation, art. R. 531-13 et suivants ; barème du ministère, annexe 7"
+lien = "https://www.education.gouv.fr/sites/default/files/document/annexe-7-bareme-des-bourses-nationales-d-etudes-du-second-degre-de-lycee-annee-scolaire-2026-2027.pdf"
+
+[baremes.plafond_2]
+nom = "Plafond de revenu, échelon 2"
+[[baremes.plafond_2.versions]]
+debut = 2026-09-01
+fin = 2027-09-01
+tranches = [[0, 17445], [1, 1588], [2, 3171], [3, 3174], [4, 4758], [5, 4757], [6, 4759], [7, 4760], [8, 0]]
+source = "code de l'éducation, art. R. 531-13 et suivants ; barème du ministère, annexe 7"
+lien = "https://www.education.gouv.fr/sites/default/files/document/annexe-7-bareme-des-bourses-nationales-d-etudes-du-second-degre-de-lycee-annee-scolaire-2026-2027.pdf"
+
+[baremes.plafond_3]
+nom = "Plafond de revenu, échelon 3"
+[[baremes.plafond_3.versions]]
+debut = 2026-09-01
+fin = 2027-09-01
+tranches = [[0, 14816], [1, 1346], [2, 2694], [3, 2694], [4, 4041], [5, 4041], [6, 4042], [7, 4041], [8, 0]]
+source = "code de l'éducation, art. R. 531-13 et suivants ; barème du ministère, annexe 7"
+lien = "https://www.education.gouv.fr/sites/default/files/document/annexe-7-bareme-des-bourses-nationales-d-etudes-du-second-degre-de-lycee-annee-scolaire-2026-2027.pdf"
+
+[baremes.plafond_4]
+nom = "Plafond de revenu, échelon 4"
+[[baremes.plafond_4.versions]]
+debut = 2026-09-01
+fin = 2027-09-01
+tranches = [[0, 11949], [1, 1085], [2, 2174], [3, 2172], [4, 3259], [5, 3261], [6, 3256], [7, 3259], [8, 0]]
+source = "code de l'éducation, art. R. 531-13 et suivants ; barème du ministère, annexe 7"
+lien = "https://www.education.gouv.fr/sites/default/files/document/annexe-7-bareme-des-bourses-nationales-d-etudes-du-second-degre-de-lycee-annee-scolaire-2026-2027.pdf"
+
+[baremes.plafond_5]
+nom = "Plafond de revenu, échelon 5"
+[[baremes.plafond_5.versions]]
+debut = 2026-09-01
+fin = 2027-09-01
+tranches = [[0, 7426], [1, 826], [2, 1650], [3, 1649], [4, 2476], [5, 2477], [6, 2474], [7, 2476], [8, 0]]
+source = "code de l'éducation, art. R. 531-13 et suivants ; barème du ministère, annexe 7"
+lien = "https://www.education.gouv.fr/sites/default/files/document/annexe-7-bareme-des-bourses-nationales-d-etudes-du-second-degre-de-lycee-annee-scolaire-2026-2027.pdf"
+
+[baremes.plafond_6]
+nom = "Plafond de revenu, échelon 6"
+[[baremes.plafond_6.versions]]
+debut = 2026-09-01
+fin = 2027-09-01
+tranches = [[0, 2902], [1, 566], [2, 1128], [3, 1127], [4, 1691], [5, 1691], [6, 1694], [7, 1690], [8, 0]]
+source = "code de l'éducation, art. R. 531-13 et suivants ; barème du ministère, annexe 7"
+lien = "https://www.education.gouv.fr/sites/default/files/document/annexe-7-bareme-des-bourses-nationales-d-etudes-du-second-degre-de-lycee-annee-scolaire-2026-2027.pdf"
+
+[parametres.bourse_1]
+nom = "Bourse de l'année, échelon 1"
+unite = "€"
+[[parametres.bourse_1.versions]]
+debut = 2026-09-01
+fin = 2027-09-01
+valeur = 504
+source = "code de l'éducation, art. R. 531-13 et suivants ; barème du ministère, annexe 7"
+lien = "https://www.education.gouv.fr/sites/default/files/document/annexe-7-bareme-des-bourses-nationales-d-etudes-du-second-degre-de-lycee-annee-scolaire-2026-2027.pdf"
+
+[parametres.bourse_2]
+nom = "Bourse de l'année, échelon 2"
+unite = "€"
+[[parametres.bourse_2.versions]]
+debut = 2026-09-01
+fin = 2027-09-01
+valeur = 621
+source = "code de l'éducation, art. R. 531-13 et suivants ; barème du ministère, annexe 7"
+lien = "https://www.education.gouv.fr/sites/default/files/document/annexe-7-bareme-des-bourses-nationales-d-etudes-du-second-degre-de-lycee-annee-scolaire-2026-2027.pdf"
+
+[parametres.bourse_3]
+nom = "Bourse de l'année, échelon 3"
+unite = "€"
+[[parametres.bourse_3.versions]]
+debut = 2026-09-01
+fin = 2027-09-01
+valeur = 732
+source = "code de l'éducation, art. R. 531-13 et suivants ; barème du ministère, annexe 7"
+lien = "https://www.education.gouv.fr/sites/default/files/document/annexe-7-bareme-des-bourses-nationales-d-etudes-du-second-degre-de-lycee-annee-scolaire-2026-2027.pdf"
+
+[parametres.bourse_4]
+nom = "Bourse de l'année, échelon 4"
+unite = "€"
+[[parametres.bourse_4.versions]]
+debut = 2026-09-01
+fin = 2027-09-01
+valeur = 843
+source = "code de l'éducation, art. R. 531-13 et suivants ; barème du ministère, annexe 7"
+lien = "https://www.education.gouv.fr/sites/default/files/document/annexe-7-bareme-des-bourses-nationales-d-etudes-du-second-degre-de-lycee-annee-scolaire-2026-2027.pdf"
+
+[parametres.bourse_5]
+nom = "Bourse de l'année, échelon 5"
+unite = "€"
+[[parametres.bourse_5.versions]]
+debut = 2026-09-01
+fin = 2027-09-01
+valeur = 957
+source = "code de l'éducation, art. R. 531-13 et suivants ; barème du ministère, annexe 7"
+lien = "https://www.education.gouv.fr/sites/default/files/document/annexe-7-bareme-des-bourses-nationales-d-etudes-du-second-degre-de-lycee-annee-scolaire-2026-2027.pdf"
+
+[parametres.bourse_6]
+nom = "Bourse de l'année, échelon 6"
+unite = "€"
+[[parametres.bourse_6.versions]]
+debut = 2026-09-01
+fin = 2027-09-01
+valeur = 1071
+source = "code de l'éducation, art. R. 531-13 et suivants ; barème du ministère, annexe 7"
+lien = "https://www.education.gouv.fr/sites/default/files/document/annexe-7-bareme-des-bourses-nationales-d-etudes-du-second-degre-de-lycee-annee-scolaire-2026-2027.pdf"
+
+[regles.echelon]
+nom = "Échelon de bourse"
+entite = "foyer"
+[[regles.echelon.versions]]
+debut = 2026-09-01
+fin = 2027-09-01
+formule = "6 if revenu_reference <= bareme(plafond_6, enfants) else 5 if revenu_reference <= bareme(plafond_5, enfants) else 4 if revenu_reference <= bareme(plafond_4, enfants) else 3 if revenu_reference <= bareme(plafond_3, enfants) else 2 if revenu_reference <= bareme(plafond_2, enfants) else 1 if revenu_reference <= bareme(plafond_1, enfants) else 0"
+source = "code de l'éducation, art. R. 531-13 et suivants ; barème du ministère, annexe 7"
+lien = "https://www.education.gouv.fr/sites/default/files/document/annexe-7-bareme-des-bourses-nationales-d-etudes-du-second-degre-de-lycee-annee-scolaire-2026-2027.pdf"
+
+[regles.bourse_lycee]
+nom = "Bourse de lycée"
+entite = "foyer"
+[[regles.bourse_lycee.versions]]
+debut = 2026-09-01
+fin = 2027-09-01
+formule = "bourse_1 if echelon == 1 else bourse_2 if echelon == 2 else bourse_3 if echelon == 3 else bourse_4 if echelon == 4 else bourse_5 if echelon == 5 else bourse_6 if echelon == 6 else 0"
+source = "code de l'éducation, art. R. 531-13 et suivants ; barème du ministère, annexe 7"
+lien = "https://www.education.gouv.fr/sites/default/files/document/annexe-7-bareme-des-bourses-nationales-d-etudes-du-second-degre-de-lycee-annee-scolaire-2026-2027.pdf"

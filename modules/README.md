@@ -192,9 +192,30 @@ They take one month's income as unchanged, so the amount is an order of magnitud
 - News learned late corrects the months already paid. The difference is paid on top, or becomes an overpayment.
 - An overpayment can be contested, waived, given back, or held back month by month. The answer and the waiver carry a name and a
   reason. When the law gives no scale that the form can feed, nothing is held back until an amount is agreed.
-- `flux` adds up what really moved as ledger entries, by year, payer and budget programme.
+- `creance.py` is the other way round: a fee or a fine owed to an institution, paid, contested or waived.
+- `flux.py` adds up what really moved as ledger entries, by year, payer and budget programme.
 - Not here: the bank transfer, fraud and its penalties, half months, yearly increases of a pension, and the comparison with the
   budget voted, which needs every beneficiary. A correction owed is paid even when an older overpayment remains.
+
+## Trades
+
+Each trade reuses the forms, registers, rules, payments and claims above, and ends in the ledger. The figures are in
+`packs/fr/metiers/` and `regles/`; no lawyer has read them.
+
+- `entreprises/`: opening a business, inspections, mergers, trademarks, statistics. See its README.
+- `agriculture/`: area payments of the common agricultural policy, from the request to the balance, with late requests and checks.
+  `python -m modules.agriculture.exemple`. Not here: aid by head of cattle, mountain areas, penalties for a false statement.
+- `energie/`: the energy voucher, a regulated bill and its taxes, what a supplier may do when it is not paid.
+  `python -m modules.energie.exemple`. Not here: gas, off-peak prices, how the regulator sets the grid charge.
+- `vie_civile/`: what to do and by when for a birth, a move or a death (with `demarches/guichet.py`), the price and life of
+  identity papers, an election by lists: roll, proxies, secret ballot, seats. `python -m modules.vie_civile.exemple`. Not here:
+  marriage, nationality, voting online, elections other than municipal ones.
+- `ecole/`: school grants from the request to the last instalment, the result of an exam, places given out from ordered wishes
+  and published points. `python -m modules.ecole.exemple`. Not here: boarding and merit bonuses, meals taken off the grant,
+  university.
+- `sante/`: what public insurance gives back, sick pay from the request to each payment, a health record whose readings the
+  patient decides and sees. `python -m modules.sante.exemple`. Not here: private insurance, hospital daily fee, work accidents,
+  the official list of who may read which document. No real health data belongs in this repository.
 
 ## Land and building
 

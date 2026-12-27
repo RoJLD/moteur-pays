@@ -1,0 +1,10 @@
+nom = "Indemnités journalières"
+source = "France, service-public.gouv.fr, fiche F3053 (carence, versement tous les 14 jours) ; durées depuis le 1er septembre 2026 : décret n° 2026-498, et depuis le 15 octobre 2026 : décrets n° 2026-866 et 2026-867, lus sur planetegrandesecoles.com"
+carence = 3
+versement = 14  # days between two payments
+premiere = 31  # longest first prescription, in days
+prolongation = 62
+maximum = { mois = 12 }  # from the first day of the stop, over three years
+maximum_longue = { mois = 36 }  # long illness
+payeur = "branche_maladie"
+operation = "D62"

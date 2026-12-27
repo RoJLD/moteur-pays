@@ -1,0 +1,257 @@
+# The energy voucher (chèque énergie). The full scale was read for 2024; the lowest and highest amounts for each size of household
+# are the same in 2026, so it is taken as unchanged.
+
+[entites.foyer_fiscal]
+nom = "Foyer fiscal"
+
+[donnees.revenu_reference]
+nom = "Revenu fiscal de référence du foyer"
+entite = "foyer_fiscal"
+
+[donnees.personnes]
+nom = "Personnes du foyer fiscal"
+entite = "foyer_fiscal"
+
+[donnees.contrat]
+nom = "Contrat d'électricité au nom d'une personne du foyer"
+entite = "foyer_fiscal"
+
+[parametres.seuil_1]
+nom = "Revenu par unité, tranche 1, plafond"
+unite = "€"
+[[parametres.seuil_1.versions]]
+debut = 2024-01-01
+fin = 2027-01-01
+valeur = 5700
+source = "arrêté annuel, barème lu pour 2024, bornes vérifiées pour 2026"
+lien = "https://www.economie.gouv.fr/particuliers/tout-savoir-cheque-energie"
+
+[parametres.cheque_1_1]
+nom = "Chèque, tranche 1, une unité"
+unite = "€"
+[[parametres.cheque_1_1.versions]]
+debut = 2024-01-01
+fin = 2027-01-01
+valeur = 194
+source = "arrêté annuel, barème lu pour 2024, bornes vérifiées pour 2026"
+lien = "https://www.economie.gouv.fr/particuliers/tout-savoir-cheque-energie"
+
+[parametres.cheque_1_2]
+nom = "Chèque, tranche 1, entre une et deux unités"
+unite = "€"
+[[parametres.cheque_1_2.versions]]
+debut = 2024-01-01
+fin = 2027-01-01
+valeur = 240
+source = "arrêté annuel, barème lu pour 2024, bornes vérifiées pour 2026"
+lien = "https://www.economie.gouv.fr/particuliers/tout-savoir-cheque-energie"
+
+[parametres.cheque_1_3]
+nom = "Chèque, tranche 1, deux unités ou plus"
+unite = "€"
+[[parametres.cheque_1_3.versions]]
+debut = 2024-01-01
+fin = 2027-01-01
+valeur = 277
+source = "arrêté annuel, barème lu pour 2024, bornes vérifiées pour 2026"
+lien = "https://www.economie.gouv.fr/particuliers/tout-savoir-cheque-energie"
+
+[parametres.seuil_2]
+nom = "Revenu par unité, tranche 2, plafond"
+unite = "€"
+[[parametres.seuil_2.versions]]
+debut = 2024-01-01
+fin = 2027-01-01
+valeur = 6800
+source = "arrêté annuel, barème lu pour 2024, bornes vérifiées pour 2026"
+lien = "https://www.economie.gouv.fr/particuliers/tout-savoir-cheque-energie"
+
+[parametres.cheque_2_1]
+nom = "Chèque, tranche 2, une unité"
+unite = "€"
+[[parametres.cheque_2_1.versions]]
+debut = 2024-01-01
+fin = 2027-01-01
+valeur = 146
+source = "arrêté annuel, barème lu pour 2024, bornes vérifiées pour 2026"
+lien = "https://www.economie.gouv.fr/particuliers/tout-savoir-cheque-energie"
+
+[parametres.cheque_2_2]
+nom = "Chèque, tranche 2, entre une et deux unités"
+unite = "€"
+[[parametres.cheque_2_2.versions]]
+debut = 2024-01-01
+fin = 2027-01-01
+valeur = 176
+source = "arrêté annuel, barème lu pour 2024, bornes vérifiées pour 2026"
+lien = "https://www.economie.gouv.fr/particuliers/tout-savoir-cheque-energie"
+
+[parametres.cheque_2_3]
+nom = "Chèque, tranche 2, deux unités ou plus"
+unite = "€"
+[[parametres.cheque_2_3.versions]]
+debut = 2024-01-01
+fin = 2027-01-01
+valeur = 202
+source = "arrêté annuel, barème lu pour 2024, bornes vérifiées pour 2026"
+lien = "https://www.economie.gouv.fr/particuliers/tout-savoir-cheque-energie"
+
+[parametres.seuil_3]
+nom = "Revenu par unité, tranche 3, plafond"
+unite = "€"
+[[parametres.seuil_3.versions]]
+debut = 2024-01-01
+fin = 2027-01-01
+valeur = 7850
+source = "arrêté annuel, barème lu pour 2024, bornes vérifiées pour 2026"
+lien = "https://www.economie.gouv.fr/particuliers/tout-savoir-cheque-energie"
+
+[parametres.cheque_3_1]
+nom = "Chèque, tranche 3, une unité"
+unite = "€"
+[[parametres.cheque_3_1.versions]]
+debut = 2024-01-01
+fin = 2027-01-01
+valeur = 98
+source = "arrêté annuel, barème lu pour 2024, bornes vérifiées pour 2026"
+lien = "https://www.economie.gouv.fr/particuliers/tout-savoir-cheque-energie"
+
+[parametres.cheque_3_2]
+nom = "Chèque, tranche 3, entre une et deux unités"
+unite = "€"
+[[parametres.cheque_3_2.versions]]
+debut = 2024-01-01
+fin = 2027-01-01
+valeur = 113
+source = "arrêté annuel, barème lu pour 2024, bornes vérifiées pour 2026"
+lien = "https://www.economie.gouv.fr/particuliers/tout-savoir-cheque-energie"
+
+[parametres.cheque_3_3]
+nom = "Chèque, tranche 3, deux unités ou plus"
+unite = "€"
+[[parametres.cheque_3_3.versions]]
+debut = 2024-01-01
+fin = 2027-01-01
+valeur = 126
+source = "arrêté annuel, barème lu pour 2024, bornes vérifiées pour 2026"
+lien = "https://www.economie.gouv.fr/particuliers/tout-savoir-cheque-energie"
+
+[parametres.seuil_4]
+nom = "Revenu par unité, tranche 4, plafond"
+unite = "€"
+[[parametres.seuil_4.versions]]
+debut = 2024-01-01
+fin = 2027-01-01
+valeur = 11000
+source = "arrêté annuel, barème lu pour 2024, bornes vérifiées pour 2026"
+lien = "https://www.economie.gouv.fr/particuliers/tout-savoir-cheque-energie"
+
+[parametres.cheque_4_1]
+nom = "Chèque, tranche 4, une unité"
+unite = "€"
+[[parametres.cheque_4_1.versions]]
+debut = 2024-01-01
+fin = 2027-01-01
+valeur = 48
+source = "arrêté annuel, barème lu pour 2024, bornes vérifiées pour 2026"
+lien = "https://www.economie.gouv.fr/particuliers/tout-savoir-cheque-energie"
+
+[parametres.cheque_4_2]
+nom = "Chèque, tranche 4, entre une et deux unités"
+unite = "€"
+[[parametres.cheque_4_2.versions]]
+debut = 2024-01-01
+fin = 2027-01-01
+valeur = 63
+source = "arrêté annuel, barème lu pour 2024, bornes vérifiées pour 2026"
+lien = "https://www.economie.gouv.fr/particuliers/tout-savoir-cheque-energie"
+
+[parametres.cheque_4_3]
+nom = "Chèque, tranche 4, deux unités ou plus"
+unite = "€"
+[[parametres.cheque_4_3.versions]]
+debut = 2024-01-01
+fin = 2027-01-01
+valeur = 76
+source = "arrêté annuel, barème lu pour 2024, bornes vérifiées pour 2026"
+lien = "https://www.economie.gouv.fr/particuliers/tout-savoir-cheque-energie"
+
+[regles.unites]
+nom = "Unités de consommation : 1, puis 0,5, puis 0,3 par personne"
+entite = "foyer_fiscal"
+[[regles.unites.versions]]
+debut = 2024-01-01
+fin = 2027-01-01
+formule = "1 + (0.5 if personnes >= 2 else 0) + 0.3 * max(0, personnes - 2)"
+source = "code de l'énergie, art. L. 124-1 et R. 124-1 et suivants"
+lien = "https://www.economie.gouv.fr/particuliers/tout-savoir-cheque-energie"
+
+[regles.revenu_par_unite]
+nom = "Revenu de référence par unité"
+entite = "foyer_fiscal"
+[[regles.revenu_par_unite.versions]]
+debut = 2024-01-01
+fin = 2027-01-01
+formule = "revenu_reference / unites"
+source = "code de l'énergie, art. L. 124-1 et R. 124-1 et suivants"
+lien = "https://www.economie.gouv.fr/particuliers/tout-savoir-cheque-energie"
+
+[regles.montant_1]
+nom = "Montant de la tranche 1"
+entite = "foyer_fiscal"
+[[regles.montant_1.versions]]
+debut = 2024-01-01
+fin = 2027-01-01
+formule = "cheque_1_1 if unites == 1 else cheque_1_2 if unites < 2 else cheque_1_3"
+source = "code de l'énergie, art. L. 124-1 et R. 124-1 et suivants"
+lien = "https://www.economie.gouv.fr/particuliers/tout-savoir-cheque-energie"
+
+[regles.montant_2]
+nom = "Montant de la tranche 2"
+entite = "foyer_fiscal"
+[[regles.montant_2.versions]]
+debut = 2024-01-01
+fin = 2027-01-01
+formule = "cheque_2_1 if unites == 1 else cheque_2_2 if unites < 2 else cheque_2_3"
+source = "code de l'énergie, art. L. 124-1 et R. 124-1 et suivants"
+lien = "https://www.economie.gouv.fr/particuliers/tout-savoir-cheque-energie"
+
+[regles.montant_3]
+nom = "Montant de la tranche 3"
+entite = "foyer_fiscal"
+[[regles.montant_3.versions]]
+debut = 2024-01-01
+fin = 2027-01-01
+formule = "cheque_3_1 if unites == 1 else cheque_3_2 if unites < 2 else cheque_3_3"
+source = "code de l'énergie, art. L. 124-1 et R. 124-1 et suivants"
+lien = "https://www.economie.gouv.fr/particuliers/tout-savoir-cheque-energie"
+
+[regles.montant_4]
+nom = "Montant de la tranche 4"
+entite = "foyer_fiscal"
+[[regles.montant_4.versions]]
+debut = 2024-01-01
+fin = 2027-01-01
+formule = "cheque_4_1 if unites == 1 else cheque_4_2 if unites < 2 else cheque_4_3"
+source = "code de l'énergie, art. L. 124-1 et R. 124-1 et suivants"
+lien = "https://www.economie.gouv.fr/particuliers/tout-savoir-cheque-energie"
+
+[regles.cheque_energie]
+nom = "Chèque énergie"
+entite = "foyer_fiscal"
+[[regles.cheque_energie.versions]]
+debut = 2024-01-01
+fin = 2027-01-01
+formule = "montant_1 if revenu_par_unite < seuil_1 else montant_2 if revenu_par_unite < seuil_2 else montant_3 if revenu_par_unite < seuil_3 else montant_4 if revenu_par_unite < seuil_4 else 0"
+source = "code de l'énergie, art. L. 124-1 et R. 124-1 et suivants"
+lien = "https://www.economie.gouv.fr/particuliers/tout-savoir-cheque-energie"
+
+[regles.contrat_au_nom]
+nom = "Avoir le contrat d'électricité à son nom"
+entite = "foyer_fiscal"
+[[regles.contrat_au_nom.versions]]
+debut = 2024-01-01
+fin = 2027-01-01
+formule = "contrat"
+source = "code de l'énergie, art. L. 124-1 et R. 124-1 et suivants"
+lien = "https://selectra.info/energie/actualites/marche/cheque-energie-2026-guichet-encore-ouvert"

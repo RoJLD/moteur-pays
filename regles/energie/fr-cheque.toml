@@ -1,0 +1,7 @@
+nom = "Chèque énergie"
+source = "energie-info.fr et selectra.info : un chèque émis avant le 1er septembre vaut jusqu'au 31 mars suivant, un an de plus ensuite. Budget de l'État, programme 174"
+bascule = [9, 1]
+fin = [3, 31]
+payeur = "etat"
+programme = "174"
+operation = "D62"

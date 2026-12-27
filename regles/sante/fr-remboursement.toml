@@ -1,0 +1,50 @@
+nom = "Remboursement des soins"
+source = "France, ameli.fr et service-public.gouv.fr (fiche F1069, actualité A17166), décembre 2026. Plafonds annuels portés de 50 à 70 € le 1er octobre 2026 par le décret n° 2026-858"
+non_couvert = [
+    "Dépassements d'honoraires, complémentaire, complémentaire santé solidaire",
+    "Forfait journalier de l'hôpital : 23 € par jour, 17 € en psychiatrie",
+    "Médicaments à 15 % : non pris à 100 % pour une longue maladie, depuis 2026",
+    "Participation non prélevée lors du tiers payant, reprise sur un remboursement suivant",
+    "Régime d'Alsace-Moselle",
+]
+majorite = 18  # nothing is kept back below that age
+payeur = "branche_maladie"
+operation = "D632"
+
+[retenues.participation]
+nom = "Participation forfaitaire"
+montant = 2
+par_jour = 8  # with the same professional
+par_an = [{ debut = 2025-01-01, montant = 50 }, { debut = 2026-10-01, montant = 70 }]
+
+[retenues.franchise_soins]
+nom = "Franchise sur les actes paramédicaux"
+groupe = "franchise"
+montant = 1
+par_jour = 4
+par_an = [{ debut = 2025-01-01, montant = 50 }, { debut = 2026-10-01, montant = 70 }]
+
+[retenues.franchise_boites]
+nom = "Franchise sur les médicaments"
+groupe = "franchise"
+montant = 1
+par_an = [{ debut = 2025-01-01, montant = 50 }, { debut = 2026-10-01, montant = 70 }]
+
+[retenues.franchise_transport]
+nom = "Franchise sur les transports"
+groupe = "franchise"
+montant = 4
+par_jour = 8
+par_an = [{ debut = 2025-01-01, montant = 50 }, { debut = 2026-10-01, montant = 70 }]
+
+[actes]
+medecin = { nom = "Consultation d'un médecin", taux = "70/100", hors_parcours = "30/100", retenue = "participation" }
+sage_femme = { nom = "Sage-femme", taux = "70/100" }
+dentiste = { nom = "Dentiste", taux = "60/100" }
+paramedical = { nom = "Infirmier, kinésithérapeute, orthophoniste", taux = "60/100", retenue = "franchise_soins" }
+biologie = { nom = "Analyses", taux = "60/100", retenue = "participation" }
+medicament_100 = { nom = "Médicament irremplaçable et coûteux", taux = 1, retenue = "franchise_boites" }
+medicament_65 = { nom = "Médicament remboursé à 65 %", taux = "65/100", retenue = "franchise_boites" }
+medicament_30 = { nom = "Médicament remboursé à 30 %", taux = "30/100", retenue = "franchise_boites" }
+medicament_15 = { nom = "Médicament remboursé à 15 %", taux = "15/100", retenue = "franchise_boites", toujours = true }
+hopital = { nom = "Hospitalisation", taux = "80/100" }
