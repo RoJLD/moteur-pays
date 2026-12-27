@@ -60,11 +60,14 @@ class Subvention:
     def _dit(self, montant: Decimal) -> str:
         return ecrire(montant, self.regles.monnaie)
 
-    def _noter(self, jour: date, genre: str, **contenu) -> None:
-        self.evenements.append({"jour": jour, "genre": genre} | contenu)
+    def _noter(self, jour: date, genre: str, inscrit_le: date | None = None, **contenu) -> None:
+        tard = {"inscrit_le": inscrit_le} if inscrit_le else {}
+        self.evenements.append({"jour": jour, "genre": genre} | tard | contenu)
 
-    def _apres(self, jour: date) -> None:
-        if jour < (self.evenements[-1]["jour"] if self.evenements else self.notifie_le):
+    def _apres(self, jour: date, inscrit_le: date | None = None) -> None:
+        """Called before anything changes, so that a refused step leaves no trace. What counts is the day it is written down."""
+        dernier = self.evenements[-1] if self.evenements else {"jour": self.notifie_le}
+        if (inscrit_le or jour) < (dernier.get("inscrit_le") or dernier["jour"]):
             raise Irregularite("Un événement ne peut pas être daté avant le précédent")
 
     def _dernier(self, genre: str) -> dict | None:
@@ -109,9 +112,9 @@ class Subvention:
         self.depense = depense
         self._noter(jour, "engagement")
 
-    def ordonner(self, jour: date, montant, auteur: str) -> str:
+    def ordonner(self, jour: date, montant, auteur: str, inscrit_le: date | None = None) -> str:
         """Order a payment. No more than what is due by then. Returns the number to pay."""
-        self._apres(jour)
+        self._apres(jour, inscrit_le)
         if self.depense is None:
             raise Irregularite("Engager d'abord la subvention")
         m, prevus = exact(montant), self.echeancier()
@@ -123,16 +126,16 @@ class Subvention:
         if self.convention and ordonne + m > (permis := sum((x for j, x in prevus.items() if j <= jour), Decimal(0))):
             raise Irregularite(f"La convention prévoit {self._dit(permis)} à cette date, dont {self._dit(ordonne)} déjà ordonnés")
         limite = next((j for j, _ in sorted(prevus.items()) if j >= jour), None)
-        numero = self.depense.ordonner(jour, m, self.objet, f"Décision du {self.notifie_le:%d/%m/%Y}", auteur, limite)
-        self._noter(jour, "ordre", numero=numero, montant=m)
+        numero = self.depense.ordonner(jour, m, self.objet, f"Décision du {self.notifie_le:%d/%m/%Y}", auteur, limite, inscrit_le)
+        self._noter(jour, "ordre", inscrit_le, numero=numero, montant=m)
         return numero
 
-    def payer(self, jour: date, numero: str, tresorerie: str, auteur: str) -> None:
-        self._apres(jour)
+    def payer(self, jour: date, numero: str, tresorerie: str, auteur: str, inscrit_le: date | None = None) -> None:
+        self._apres(jour, inscrit_le)
         if self.depense is None:
             raise Irregularite("Engager d'abord la subvention")
-        self.depense.payer(jour, numero, tresorerie, auteur)
-        self._noter(jour, "versement", numero=numero)
+        self.depense.payer(jour, numero, tresorerie, auteur, inscrit_le=inscrit_le)
+        self._noter(jour, "versement", inscrit_le, numero=numero)
 
     @property
     def verse(self) -> Decimal:

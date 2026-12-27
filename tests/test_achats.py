@@ -336,3 +336,37 @@ def test_only_contracts_above_the_amount_are_published():
 )
 def test_the_command_answers(options, code, capsys):
     assert lancer_achats(options) == code and capsys.readouterr().out
+
+
+def test_a_bill_entered_late_is_still_due_from_the_day_it_came():
+    comptes, m = ouvrir_comptes(), direct()
+    m.signer(j(6, 1), MAIRIE, comptes, "60632")
+    m.constater(j(6, 4), 10000, "livraison", "service")
+    comptes.engager(j(6, 10), "depense", "60632", 5, "autre", "Une écriture passée entre-temps", MAIRIE)
+    with pytest.raises(Irregularite, match="jour de l'inscription"):
+        m.facturer(j(6, 8), 10000, "F1", MAIRIE)
+    with pytest.raises(Irregularite, match="avant d'avoir eu lieu"):
+        m.facturer(j(6, 8), 10000, "F1", MAIRIE, inscrit_le=j(6, 7))
+    facture = m.facturer(j(6, 8), 10000, "F1", MAIRIE, inscrit_le=j(6, 11))
+    assert comptes.factures[facture].echeance == j(7, 8) and m._dernier("facture")["inscrit_le"] == j(6, 11)
+    with pytest.raises(Irregularite, match="avant le précédent"):
+        m.payer(j(6, 9), facture, "515", "comptable", inscrit_le=j(6, 10))
+    m.payer(j(6, 12), facture, "515", "comptable", inscrit_le=j(6, 15))
+    assert comptes.verifier() == [] and m.depense.verse == 1000000
+
+
+def test_nothing_is_billed_as_if_it_came_before_the_contract():
+    m = direct()
+    m.signer(j(6, 1), MAIRIE, ouvrir_comptes(), "60632")
+    m.constater(j(6, 4), 10000, "livraison", "service")
+    with pytest.raises(Irregularite, match="pas encore signé"):
+        m.facturer(j(5, 30), 10000, "F1", MAIRIE, inscrit_le=j(6, 5))
+
+
+def test_a_grant_can_be_entered_late_too():
+    comptes, s = ouvrir_comptes(), subvention(20000)
+    s.engager(j(4, 8), MAIRIE, comptes, "65748")
+    comptes.engager(j(4, 22), "depense", "60632", 5, "autre", "Entre-temps", MAIRIE)
+    ordre = s.ordonner(j(4, 20), 20000, MAIRIE, inscrit_le=j(4, 23))
+    s.payer(j(4, 21), ordre, "515", "comptable", inscrit_le=j(4, 24))
+    assert s.verse == 20000 and [e["jour"] for e in s.evenements[1:]] == [j(4, 20), j(4, 21)]
