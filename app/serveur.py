@@ -713,6 +713,7 @@ import app.routes_achats
 import app.routes_assistants
 import app.routes_association
 import app.routes_boite
+import app.routes_calculs
 import app.routes_commune
 import app.routes_comptes
 import app.routes_demandes
