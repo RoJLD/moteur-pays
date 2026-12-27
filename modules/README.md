@@ -391,3 +391,13 @@ everyone keeps it until 2100. See `biens_communs/README.md`.
 ```
 python lancer.py biens_communs
 ```
+
+## Between two levels
+
+`etages/` holds what sits between members and what is above them: the addition of their accounts, the money handed down
+and the rule that binds them. First run: the fourteen regions under the State. A cut of 10 % of the State's grants costs a
+mainland region under 1 % of its current receipts; the share of VAT is the lever that counts. See `etages/README.md`.
+
+```
+python lancer.py etages
+```

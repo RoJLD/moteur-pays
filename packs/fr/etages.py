@@ -14,6 +14,7 @@ from modules.etages.etage import Membre
 from packs.commun import Dossier
 from packs.format import Livre
 from packs.fr.donnees_publiques import exporter, fiche
+from packs.fr.local import DOSSIER as DOSSIER_LOCAL
 from packs.fr.local import _flux, _table
 
 RACINE = Path(__file__).parent / "etages"
@@ -45,7 +46,8 @@ def extraire(code: str) -> None:
         cumul = sommes.setdefault((x["ident"], x["compte"][:long]), [0.0] * 4)
         for i, c in enumerate(CHAMPS[2:]):
             cumul[i] += float(x[c] or 0)
-    table = [(ident, compte, *(repr(round(v, 2)) for v in s)) for (ident, compte), s in sorted(sommes.items())]
+    # A line with nothing on it says nothing: left out.
+    table = [(ident, compte, *(repr(round(v, 2)) for v in s)) for (ident, compte), s in sorted(sommes.items()) if any(s)]
     noms = sorted({(x["ident"], x["lbudg"].title()) for x in lignes})
     d = dossier(code)
     d.ecrire_manifeste(
@@ -68,11 +70,16 @@ def membres(code: str) -> list[Membre]:
     for ident, lignes in par_membre.items():
         livre = Livre()
         _flux(livre, ident, lignes)
-        recettes = depenses = remboursement = 0.0
+        # Principal repaid: what is paid back on the debt accounts, order entries taken off, the accounts left out aside.
+        remboursement = sum(
+            float(x["d"] or 0) - float(x["od"] or 0)
+            for x in lignes
+            if x["compte"].startswith(e["dette"]["comptes"])
+            and not x["compte"].startswith(tuple(e["dette"]["hors_remboursement"]))
+        )
+        recettes = depenses = 0.0
         recus = dict.fromkeys(e["transferts"], 0.0)
         for (_, de, vers, operation, _, detail, _), montant in livre.montants.items():
-            if operation == "F4" and de == ident and detail == e["emprunts"]:
-                remboursement += montant
             if operation in CAPITAL:
                 continue
             if vers == ident:
@@ -83,6 +90,18 @@ def membres(code: str) -> list[Membre]:
                 depenses += montant
         sortie.append(Membre(noms[ident].removeprefix(e.get("prefixe", "")), recettes, depenses, remboursement, recus))
     return sorted(sortie, key=lambda m: m.nom)
+
+
+def ecarts_au_total(code: str) -> dict[str, float]:
+    """Account by account, the members added up less the total `packs/fr/local` froze for their kind, in euros."""
+    e, long = fiche_etage(code), max(len(x["compte"]) for x in dossier(code).lire_table("balances"))
+    sommes: dict[str, float] = {}
+    for signe, lignes in ((1, dossier(code).lire_table("balances")), (-1, DOSSIER_LOCAL.lire_table("balances"))):
+        for x in lignes:
+            if signe == 1 or x["categ"] in e["categories"]:
+                cle = x["compte"][:long]
+                sommes[cle] = sommes.get(cle, 0.0) + signe * (float(x["d"] or 0) - float(x["c"] or 0))
+    return sommes
 
 
 if __name__ == "__main__":

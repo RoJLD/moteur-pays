@@ -1,0 +1,20 @@
+{
+  "balances": {
+    "nom": "Départements",
+    "titre": "balances-comptables-des-departements",
+    "source": "https://data.economie.gouv.fr/explore/dataset/balances-comptables-des-departements/",
+    "licence": "Licence Ouverte 2.0",
+    "extrait_le": "2026-12-27",
+    "observations": 33431,
+    "sha256": "9a34b1c0def954e0fb00dd5d04bb2779d5b2bdb00e582ae9e87b2e788293b832"
+  },
+  "membres": {
+    "nom": "Nom de chaque budget",
+    "titre": "balances-comptables-des-departements",
+    "source": "https://data.economie.gouv.fr/explore/dataset/balances-comptables-des-departements/",
+    "licence": "Licence Ouverte 2.0",
+    "extrait_le": "2026-12-27",
+    "observations": 95,
+    "sha256": "5e3154dfbcd8e9b4653f6b23476fa7bded0ff0566fd9b5dd740e1c3961eff53d"
+  }
+}

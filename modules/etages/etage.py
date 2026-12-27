@@ -32,7 +32,7 @@ class Lecture:
     """A member against the rule that loans pay for investment only."""
 
     fonctionnement_couvert: bool  # current receipts pay for current spending
-    capital_couvert: bool  # and for the principal repaid. Stricter than most laws, which also count own capital receipts.
+    capital_couvert: bool  # and for the principal repaid, with nothing else counted as an own resource
 
 
 def couper(membre: Membre, baisses: dict[str, float]) -> Membre:
@@ -55,6 +55,12 @@ def lire(membre: Membre) -> Lecture:
 def effort(membre: Membre) -> float:
     """The cut in current spending that brings net savings back to zero; 0 when they are not negative."""
     return max(0.0, -membre.epargne_nette)
+
+
+def marge(membre: Membre, sortes: tuple[str, ...]) -> float | None:
+    """The cut of these kinds of transfer, as a share, that brings net savings to zero. None when they hand over nothing."""
+    recu = sum(membre.recus[k] for k in sortes)
+    return membre.epargne_nette / recu if recu else None
 
 
 def additionner(membres: list[Membre], nom: str) -> Membre:

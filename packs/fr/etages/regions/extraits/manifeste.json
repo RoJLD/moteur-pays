@@ -5,8 +5,8 @@
     "source": "https://data.economie.gouv.fr/explore/dataset/balances-comptables-des-regions-/",
     "licence": "Licence Ouverte 2.0",
     "extrait_le": "2026-12-27",
-    "observations": 6691,
-    "sha256": "9ebe43a30ea9ee6ddd6db50d2e8de3b8824e9fcf0a9a85a1ddc180e1cfe3ab9b"
+    "observations": 4516,
+    "sha256": "771950f683b33e2fbfcc8eb309af8a04f6f46d645a5f56057967297f1c737202"
   },
   "membres": {
     "nom": "Nom de chaque budget",

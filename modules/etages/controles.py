@@ -1,0 +1,68 @@
+"""The four checks of a level, written before its first run."""
+
+from dataclasses import replace
+from importlib import import_module
+
+from modules.dette_publique.controles import Controle, Ligne
+from modules.etages.essai import Essai, fiche, lancer, membres
+from modules.etages.etage import additionner, couper
+
+
+def addition(essai: Essai) -> Controle:
+    """The members one by one against the total published for all of them, when the level's reader can give one."""
+    lecteur = import_module(fiche(essai.etage)["lecteur"])
+    if not hasattr(lecteur, "ecarts_au_total"):
+        return Controle("Addition", [Ligne("Total publié des membres", "le même", "non publié", "absent")])
+    ecarts = lecteur.ecarts_au_total(essai.etage.rsplit("/", 1)[-1])
+    pire = max(ecarts.values(), key=abs, default=0.0)
+    obtenu = f"{len(ecarts)} comptes comparés, plus grand écart {pire:.2f}"
+    return Controle(
+        "Addition",
+        [Ligne("Membres un à un contre le total déjà figé", "aucun écart", obtenu, "ok" if abs(pire) < 1 else "echec")],
+    )
+
+
+def miroir(essai: Essai) -> Controle:
+    """What the upper level says it pays against what members say they receive."""
+    e = fiche(essai.etage)
+    recu = sum(sum(m.recus.values()) for m in membres(essai.etage)) / 1e6
+    publie = e.get("miroir")
+    if not publie:
+        note = f"Les membres disent recevoir {recu:,.0f} millions ; le budget du niveau au-dessus ne les distingue pas.".replace(
+            ",", " "
+        )
+        return Controle("Miroir", [Ligne("Ce que le niveau au-dessus dit verser", "le même", "non publié", "absent", note)])
+    ecart = recu - publie["montant"]
+    etat = "ok" if abs(ecart) <= publie["tolerance"] else "echec"
+    return Controle("Miroir", [Ligne(publie["source"], f"{publie['montant']:.0f}", f"{recu:.0f}", etat)])
+
+
+def arret(essai: Essai) -> Controle:
+    avant, apres = lancer(replace(essai, baisses={}))
+    etat = "ok" if avant == apres else "echec"
+    return Controle(
+        "Sans baisse",
+        [Ligne("Chaque membre", "ses propres comptes", "identique" if etat == "ok" else "différent", etat)],
+        "calcul",
+    )
+
+
+def autre_membre(essai: Essai) -> Controle:
+    """Another kind of member under the same roof runs with the same code: the level's file names it."""
+    autre = fiche(essai.etage).get("autre_essai")
+    if not autre:
+        return Controle("Autre membre", [Ligne("Autre sorte de membre", "tourne", "aucune nommée", "absent")], "calcul")
+    avant = membres(autre)
+    apres = [couper(m, essai.baisses) for m in avant]
+    total, coupe = additionner(avant, ""), additionner(apres, "")
+    attendu = total.recettes - sum(total.recus[k] * part for k, part in essai.baisses.items())
+    etat = "ok" if avant and abs(coupe.recettes - attendu) < 1 else "echec"
+    return Controle(
+        "Autre membre",
+        [Ligne(f"{len(avant)} membres de {autre}", "même code, total cohérent", "tourne" if etat == "ok" else "écart", etat)],
+        "calcul",
+    )
+
+
+def controler(essai: Essai) -> list[Controle]:
+    return [f(essai) for f in (addition, miroir, arret, autre_membre)]

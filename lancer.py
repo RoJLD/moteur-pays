@@ -18,6 +18,7 @@ python lancer.py pauvrete        # who is poor, and what new rules do to poverty
 python lancer.py prospective     # France in 2070 under several climates, populations and productivities (see modules/prospective)
 python lancer.py faillites       # which shock makes firms fail, and how far it travels (see modules/faillites/commande.py)
 python lancer.py monde           # several countries linked by trade (see modules/monde/commande.py)
+python lancer.py etages          # regions under the State: what a cut of grants does to each (see modules/etages)
 python lancer.py biens_communs   # what no country owns: the carbon budget and who uses it (see modules/biens_communs)
 python lancer.py equilibre       # which branches grow or shrink once prices have moved (see modules/equilibre/commande.py)
 python lancer.py territoires     # which departments win or lose (see modules/territoires/commande.py)
@@ -165,6 +166,10 @@ def main() -> int:
         from modules.monde.commande import lancer_monde
 
         return lancer_monde(options)
+    if demande == "etages":
+        from modules.etages.commande import lancer_etages
+
+        return lancer_etages(options)
     if demande == "biens_communs":
         from modules.biens_communs.commande import lancer_biens_communs
 

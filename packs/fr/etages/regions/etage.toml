@@ -4,11 +4,11 @@ lecteur = "packs.fr.etages"
 monnaie = "€"
 prefixe = "Reg "  # what the dataset writes before each name
 au_dessus = "etat"
+autre_essai = "fr/etages/departements"  # the members one check puts in the regions' place
 jeu = "balances-comptables-des-regions-"
 annee = 2025
 annee_ou = "exer=date'2025'"
 categories = ["REG"]  # Corsica, Martinique and Guyana are single authorities with a department's tasks too: left out
-emprunts = "Emprunts"  # the name `packs/fr/local/comptes.toml` gives to account 16
 
 # The State's current transfers, by kind; each name is one of `packs/fr/local/comptes.toml`.
 # The share of VAT is a tax the State hands over, not a grant it sets each year: it is a kind of its own.
@@ -22,6 +22,15 @@ dotations = [
 ]
 tva = ["Part de TVA reversée par l'État"]
 participations = ["Participations de l'État", "Remboursement de TVA"]
+
+# What counts as principal repaid. Our reading of the M57 chart, settled after the first run showed one region repaying
+# 169 million on account 16449 and borrowing the same 169 million on it: a cash line drawn and paid back within the year.
+[dette]
+comptes = "16"
+hors_remboursement = [
+    "16449",  # drawing option on a cash line
+    "1688",  # interest accrued, not principal
+]
 
 # Loans pay for investment only: they may cover neither a deficit of the operating section nor the principal of the debt.
 [regle]
