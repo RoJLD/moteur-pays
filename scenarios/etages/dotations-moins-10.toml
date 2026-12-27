@@ -1,0 +1,9 @@
+nom = "L'État baisse de 10 % ses dotations aux régions"
+# Écrite le 27 décembre 2026 avant le premier essai, sans avoir lu les comptes d'aucune région prise seule.
+hypothese = "Si l'État baisse de 10 % ses dotations de fonctionnement aux régions, aucune région ne passe sous l'équilibre de sa section de fonctionnement, et aucune ne perd la capacité de rembourser le capital de sa dette avec son épargne. La perte reste sous 1 % des recettes de fonctionnement pour chaque région de métropole, parce que la part de TVA a remplacé l'essentiel des dotations ; elle est plus forte en Guadeloupe et à La Réunion."
+ecrite_le = 2026-12-27
+etage = "fr/etages/regions"
+
+# Each transfer cut, in % of what the upper level pays today. The share of VAT is a tax handed over, not a grant: it stays.
+[baisse]
+dotations = 10.0

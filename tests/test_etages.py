@@ -1,0 +1,86 @@
+from dataclasses import replace
+from pathlib import Path
+
+import pytest
+
+from modules.etages.controles import controler
+from modules.etages.essai import DEFAUT, lancer, lire_essai, membres
+from modules.etages.etage import Membre, additionner, couper, effort, lire, marge, perte
+
+A = Membre("a", 100.0, 80.0, 15.0, {"dotations": 20.0, "impot": 40.0})
+B = Membre("b", 50.0, 49.0, 5.0, {"dotations": 30.0, "impot": 0.0})
+ESSAI = lire_essai(DEFAUT)
+
+
+def test_a_cut_takes_its_share_of_one_kind_of_transfer_and_nothing_else():
+    apres = couper(A, {"dotations": 0.5})
+    assert apres.recettes == 90.0 and apres.recus == {"dotations": 10.0, "impot": 40.0} and apres.depenses == A.depenses
+    assert perte(A, apres) == pytest.approx(0.1) and couper(A, {}) == A
+    with pytest.raises(ValueError, match="no transfer called lune"):
+        couper(A, {"lune": 0.1})
+
+
+def test_the_rule_reads_operating_balance_then_the_principal():
+    assert lire(A) == lire(couper(A, {"dotations": 0.25})) and lire(A).capital_couvert
+    serre = lire(couper(A, {"dotations": 0.5}))
+    assert serre.fonctionnement_couvert and not serre.capital_couvert
+    assert not lire(couper(B, {"dotations": 0.1})).fonctionnement_couvert
+    assert effort(A) == 0 and effort(couper(A, {"dotations": 0.5})) == 5.0
+
+
+def test_the_margin_is_the_cut_that_brings_net_savings_to_zero():
+    assert marge(A, ("dotations",)) == pytest.approx(0.25) and marge(A, ("dotations", "impot")) == pytest.approx(5 / 60)
+    assert marge(replace(A, recus={"dotations": 0.0}), ("dotations",)) is None
+    assert lire(couper(A, {"dotations": 0.25})).capital_couvert and couper(A, {"dotations": 0.25}).epargne_nette == 0
+
+
+def test_members_add_up_kind_by_kind():
+    tout = additionner([A, B], "tout")
+    assert (tout.recettes, tout.depenses, tout.remboursement) == (150.0, 129.0, 20.0) and tout.recus["dotations"] == 50.0
+
+
+def test_the_layer_names_no_country_and_no_grant():
+    texte = (Path(__file__).parent.parent / "modules" / "etages" / "etage.py").read_text(encoding="utf-8").lower()
+    assert not any(mot in texte for mot in ("france", "région", "region", "tva", "dotation", "etat", "état"))
+
+
+def test_fourteen_regions_are_read_and_their_share_of_vat_dwarfs_their_grants():
+    regions = membres(ESSAI.etage)
+    tout = additionner(regions, "")
+    assert len(regions) == 14 and {"Bretagne", "Guadeloupe"} <= {m.nom for m in regions}
+    assert tout.recettes == pytest.approx(31.4e9, rel=0.01) and tout.recus["tva"] > 10 * tout.recus["dotations"]
+    assert all(m.epargne > 0 and m.remboursement > 0 for m in regions)
+
+
+def test_three_checks_pass_and_the_mirror_names_what_is_not_published():
+    etats = {c.nom: c.etat for c in controler(ESSAI)}
+    assert etats == {"Addition": "ok", "Miroir": "partiel", "Sans baisse": "ok", "Autre membre": "ok"}
+
+
+def test_a_tenth_off_grants_breaks_no_region_and_costs_overseas_ones_most():
+    avant, apres = lancer(ESSAI)
+    pertes = {a.nom: perte(a, b) for a, b in zip(avant, apres, strict=True)}
+    # Written before the run: nobody under the rule, under 1 % in mainland France, more overseas.
+    assert all(lire(m).fonctionnement_couvert and lire(m).capital_couvert for m in apres)
+    outre_mer = {"Guadeloupe", "Reunion"}
+    assert all((x > 0.01) == (nom in outre_mer) for nom, x in pertes.items())
+
+
+def test_the_share_of_vat_is_the_lever_that_would_break_the_rule():
+    marges = {m.nom: marge(m, ("tva",)) for m in membres(ESSAI.etage)}
+    assert min(marges, key=marges.get) == "Hauts De France" and marges["Hauts De France"] < 0.1
+    assert all(marge(m, ("dotations",)) > 0.5 for m in membres(ESSAI.etage))
+
+
+def test_a_scenario_needs_its_hypothesis_a_known_level_and_transfers_of_its_own(tmp_path):
+    texte = DEFAUT.read_text(encoding="utf-8")
+    for avant, apres, message in (
+        ('etage = "fr/etages/regions"', 'etage = "fr/etages/lune"', "no level described"),
+        ("dotations = 10.0", "lune = 10.0", "no transfer called lune"),
+        ("dotations = 10.0", "dotations = 110.0", "between 0 and 100"),
+        ('hypothese = "Si', 'hypothese = ""  # "Si', "write the hypothesis"),
+    ):
+        faux = tmp_path / "faux.toml"
+        faux.write_text(texte.replace(avant, apres, 1), encoding="utf-8")
+        with pytest.raises(ValueError, match=message):
+            lire_essai(faux)
