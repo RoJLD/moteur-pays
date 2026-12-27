@@ -51,6 +51,13 @@ def afficher_versements(essai: Essai) -> None:
     print("les versements ceux du budget de l'année suivante. Personne ne réagit. Maquette, pas un chiffrage.")
 
 
+# What is said of the rule when a level's file does not say it itself: the reading of France's local authorities.
+REGLE = "Règle lue : l'emprunt ne finance que l'investissement."
+RESERVE = (
+    "La source demande des « ressources propres » pour rembourser le capital, sans les lister : ici, seule l'épargne compte."
+)
+
+
 def afficher_essai(essai: Essai) -> None:
     e = fiche(essai.etage)
     if e.get("versements"):
@@ -58,23 +65,33 @@ def afficher_essai(essai: Essai) -> None:
     avant, apres = lancer(essai)
     sortes = tuple(e["transferts"])
     print(f"{essai.nom}\nHypothèse écrite avant l'essai : {essai.hypothese}\n")
-    print(f"{e['nom']}, comptes de {e['annee']}, budgets principaux, en millions de {e['monnaie']}")
-    print(f"{'':28}{'recettes':>10}{'dépenses':>10}{'épargne':>9}{'capital':>9}" + "".join(f"{k:>16}" for k in sortes))
+    # A level whose members repay no principal in what is read has no column for it; one that gives their size shows it.
+    capital, taille = any(m.remboursement for m in avant), all(m.taille for m in avant)
+    print(f"{e['nom']}, comptes de {e['annee']}, {e.get('perimetre', 'budgets principaux')}, en millions de {e['monnaie']}")
+    print(f"{'':28}{'recettes':>10}{'dépenses':>10}{'épargne':>9}" + (f"{'capital':>9}" if capital else "")
+          + "".join(f"{k:>16}" for k in sortes))  # fmt: skip
     for m in (*avant, additionner(avant, "Ensemble")):
-        chiffres = (m.recettes, m.depenses, m.epargne, m.remboursement)
-        print(f"{m.nom:28}" + "".join(f"{x / 1e6:{n}.0f}" for x, n in zip(chiffres, (10, 10, 9, 9), strict=True))
+        chiffres = (m.recettes, m.depenses, m.epargne, *((m.remboursement,) if capital else ()))
+        print(f"{m.nom:28}" + "".join(f"{x / 1e6:{n}.0f}" for x, n in zip(chiffres, (10, 10, 9, 9), strict=False))
               + "".join(f"{m.recus[k] / 1e6:16.0f}" for k in sortes))  # fmt: skip
-    print("Recettes et dépenses de fonctionnement ; capital : ce qui est remboursé de la dette dans l'année.")
+    print(
+        "Recettes et dépenses de fonctionnement"
+        + (" ; capital : ce qui est remboursé de la dette dans l'année." if capital else ".")
+    )
     baisses = ", ".join(f"{k} −{100 * v:.0f} %" for k, v in essai.baisses.items())
-    print(f"\nAprès la baisse ({baisses}). Épargne nette : ce qui reste une fois le capital remboursé.")
-    print(f"{'':28}{'perte':>9}{'épargne nette':>15}{'après':>9}{'à couper':>10}{'fonctionnement':>16}{'capital':>13}")
+    print(f"\nAprès la baisse ({baisses})." + (" Épargne nette : ce qui reste une fois le capital remboursé." if capital else ""))
+    print(f"{'':28}{'perte':>9}" + (f"{'en % du PIB':>13}" if taille else "")
+          + f"{'épargne nette' if capital else 'épargne':>15}{'après':>9}{'à couper':>10}{'fonctionnement':>16}"
+          + (f"{'capital':>13}" if capital else ""))  # fmt: skip
     for a, b in zip(avant, apres, strict=True):
         x = lire(b)
         tenu = ("couvert" if x.fonctionnement_couvert else "DÉFICIT", "couvert" if x.capital_couvert else "NON COUVERT")
-        print(f"{a.nom:28}{100 * perte(a, b):8.2f} %{a.epargne_nette / 1e6:15.0f}{b.epargne_nette / 1e6:9.0f}"
-              f"{effort(b) / 1e6:10.0f}{tenu[0]:>16}{tenu[1]:>13}")  # fmt: skip
+        print(f"{a.nom:28}{100 * perte(a, b):8.2f} %"
+              + (f"{100 * (a.epargne - b.epargne) / a.taille:13.2f}" if taille else "")
+              + f"{a.epargne_nette / 1e6:15.0f}{b.epargne_nette / 1e6:9.0f}{effort(b) / 1e6:10.0f}{tenu[0]:>16}"
+              + (f"{tenu[1]:>13}" if capital else ""))  # fmt: skip
     print("Perte en % des recettes de fonctionnement. Les dépenses ne bougent pas : personne ne réagit.")
-    print("\nBaisse qui amènerait l'épargne nette à zéro, en % de ce que le niveau au-dessus verse")
+    print(f"\nBaisse qui amènerait l'épargne{' nette' if capital else ''} à zéro, en % de ce que le niveau au-dessus verse")
     print(f"{'':28}" + "".join(f"{k:>16}" for k in (*sortes, "tout")))
     for m in avant:
         marges = [marge(m, (k,)) for k in sortes] + [marge(m, sortes)]
@@ -85,10 +102,9 @@ def afficher_essai(essai: Essai) -> None:
                 for x in marges
             )
         )
-    print(f"\nRègle lue : l'emprunt ne finance que l'investissement. {e['regle']['source']}.")
-    print(
-        "La source demande des « ressources propres » pour rembourser le capital, sans les lister : ici, seule l'épargne compte."
-    )
+    regle = e["regle"]
+    print(f"\n{regle.get('texte', REGLE)} {regle['source']}.")
+    print(regle.get("reserve", RESERVE))
     print("Ni effet sur l'activité, ni réaction des membres, ni budgets annexes. Maquette, pas un chiffrage.")
 
 

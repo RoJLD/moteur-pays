@@ -96,6 +96,44 @@ customs duties included: it is not the Commission's own "operating balance". The
 the Union's borrowing, is a kind of its own and is left untouched here. Nothing says what the Union does with the money
 beyond the State it lands in.
 
+## The states of the United States under the federal government
+
+`packs/us/etages/etats` describes the fifty state governments: their general revenue and their general spending less
+capital outlay in fiscal year 2023, from the Census Bureau's survey of state government finances, what the federal
+government hands each by purpose, from the item codes of the same survey, and each state's GDP from the Bureau of
+Economic Analysis. The level's code did not change: only what is printed now follows each level's own description.
+
+```
+python lancer.py etages scenarios/etages/us-aide-sociale-moins-10.toml
+```
+
+The federal government hands the states 1 100 billion dollars, 36 % of their general revenue, and two thirds of it is
+public welfare, Medicaid first. The scenario takes 10 % off that part. Written before the run, when the totals of the
+fifty states together and the accounts of Alabama, Alaska and Arizona had been read; the first two figures below follow
+from those totals by plain arithmetic and are no forecast. **Every part held.**
+
+- The states lose 72 billion together, 2.4 % of general revenue: 71.7 billion, 2.36 %.
+- From under 1.5 % to over 3.5 % by state: 0.74 % in Wyoming to 3.93 % in Arizona.
+- At least three of the five hardest hit among New Mexico, Kentucky, West Virginia, Louisiana, Mississippi, Arizona and
+  New York: Arizona, Louisiana and Kentucky are, with Nebraska and Oklahoma, which were not on the list.
+- At least three of the five least hit among Wyoming, North Dakota, Alaska, Hawaii and Utah: Wyoming, North Dakota and
+  Hawaii are, with Kansas and South Dakota.
+- Fewer than ten states spend more than their general revenue before the cut, and it adds fewer than five: two before,
+  California and New Hampshire, and three more after, Arizona, Colorado and Illinois.
+
+Against the size of its economy New Mexico loses most, 0.71 % of GDP, then West Virginia and Kentucky.
+
+What limits the reading: almost every state must balance its operating budget, but on its own budget and by its own
+measure, which no common source gives. The balance read here is the Census Bureau's, the same for all, and is no
+state's legal one. Capital outlay taken off spending holds the little that state utilities invest. GDP is of the
+calendar year, accounts of fiscal years that mostly end in June. Counties, cities and school districts are another
+level, not read. Social insurance funds, utilities and liquor stores are left out.
+
+One check fails and is left failing: for California and Idaho the item codes give 4.5 and 0.8 billion dollars more
+received from other governments than the table of totals does. The two files were not revised on the same date. Nine
+other states differ too, by 16 million at most, and the fifty add up to the line published for all of them. The
+scenario reads the item codes.
+
 ## Checks, written before the first run
 
 1. **Addition.** The regions read one by one give back, account by account, the total of the regions already frozen in

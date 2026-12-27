@@ -1,0 +1,10 @@
+nom = "L'État fédéral verse 10 % de moins aux États pour l'aide sociale"
+# Écrite le 27 décembre 2026 avant le premier essai. Étaient lus : les totaux des 50 États ensemble, d'où viennent par
+# simple calcul les deux premiers chiffres (ce n'est pas une prévision), et les comptes de l'Alabama, de l'Alaska et de
+# l'Arizona. Aucun autre État n'avait été regardé, et le reste est écrit à l'aveugle.
+hypothese = "Si l'État fédéral verse 10 % de moins au titre de l'aide sociale, les 50 États perdent ensemble environ 72 milliards de dollars, 2,4 % de leurs recettes générales. La perte va de moins de 1,5 % à plus de 3,5 % des recettes selon l'État. Parmi les cinq plus touchés, au moins trois sont dans cette liste : Nouveau-Mexique, Kentucky, Virginie-Occidentale, Louisiane, Mississippi, Arizona, New York. Parmi les cinq moins touchés, au moins trois sont dans celle-ci : Wyoming, Dakota du Nord, Alaska, Hawaï, Utah. Avant la baisse, moins de dix États dépensent en fonctionnement plus que leurs recettes générales, et la baisse en ajoute moins de cinq."
+ecrite_le = 2026-12-27
+etage = "us/etages/etats"
+
+[baisse]
+aide_sociale = 10.0
