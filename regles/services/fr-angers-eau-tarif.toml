@@ -1,0 +1,125 @@
+# Water and sewerage in the area of Angers Loire Métropole, as voted. Prices before VAT, for a 15 or 20 mm connection.
+# Checked against the bill the council publishes for 120 m³: 498.62 EUR from January 2026, 515.08 EUR from April 2026.
+
+[entites.abonne]
+nom = "Abonné"
+
+[donnees.volume]
+nom = "Eau consommée, en m³"
+entite = "abonne"
+[donnees.annee]
+nom = "Part d'année facturée"
+entite = "abonne"
+[donnees.raccorde]
+nom = "Logement raccordé aux égouts"
+entite = "abonne"
+defaut = true
+
+[parametres.abonnement]
+nom = "Abonnement annuel"
+unite = "€"
+[[parametres.abonnement.versions]]
+debut = 2026-01-01
+valeur = 40
+source = "Angers Loire Métropole, fiche tarifaire de l'eau 2026, puis délibération DEL-2026-26"
+lien = "https://www.angersloiremetropole.fr/fileadmin/user_upload/fiche_tarif_eau_2026.pdf"
+
+[parametres.prix_eau]
+nom = "Prix d'un m³ d'eau"
+unite = "€"
+[[parametres.prix_eau.versions]]
+debut = 2026-01-01
+valeur = 1.45
+source = "Angers Loire Métropole, fiche tarifaire de l'eau 2026"
+lien = "https://www.angersloiremetropole.fr/fileadmin/user_upload/fiche_tarif_eau_2026.pdf"
+[[parametres.prix_eau.versions]]
+debut = 2026-04-01
+valeur = 1.58
+source = "Angers Loire Métropole, délibération DEL-2026-26 du 16 février 2026"
+lien = "https://presse.angers.fr/private/uploads/piecesjointes/cahier-deliberation-cc-1602.pdf"
+
+[parametres.prix_assainissement]
+nom = "Prix d'un m³ assaini"
+unite = "€"
+[[parametres.prix_assainissement.versions]]
+debut = 2026-01-01
+valeur = 1.61
+source = "Angers Loire Métropole, fiche tarifaire de l'eau 2026, puis délibération DEL-2026-26"
+lien = "https://www.angersloiremetropole.fr/fileadmin/user_upload/fiche_tarif_eau_2026.pdf"
+
+[parametres.agence_eau]
+nom = "Redevances de l'agence de l'eau sur l'eau potable, par m³"
+unite = "€"
+[[parametres.agence_eau.versions]]
+debut = 2026-01-01
+fin = 2027-01-01
+valeur = 0.341
+source = "Agence de l'eau Loire-Bretagne : 0,32 de consommation et 0,021 de performance du réseau ; même fiche"
+lien = "https://www.angersloiremetropole.fr/fileadmin/user_upload/fiche_tarif_eau_2026.pdf"
+
+[parametres.agence_assainissement]
+nom = "Redevance de l'agence de l'eau sur l'assainissement, par m³"
+unite = "€"
+[[parametres.agence_assainissement.versions]]
+debut = 2026-01-01
+fin = 2027-01-01
+valeur = 0.13
+source = "Agence de l'eau Loire-Bretagne, performance de l'assainissement ; même fiche"
+lien = "https://www.angersloiremetropole.fr/fileadmin/user_upload/fiche_tarif_eau_2026.pdf"
+
+[parametres.tva_eau]
+nom = "TVA sur l'eau, en %"
+[[parametres.tva_eau.versions]]
+debut = 2026-01-01
+valeur = 5.5
+source = "Taux de la fiche tarifaire de l'eau 2026"
+lien = "https://www.angersloiremetropole.fr/fileadmin/user_upload/fiche_tarif_eau_2026.pdf"
+
+[parametres.tva_assainissement]
+nom = "TVA sur l'assainissement, en %"
+[[parametres.tva_assainissement.versions]]
+debut = 2026-01-01
+valeur = 10
+source = "Taux de la fiche tarifaire de l'eau 2026"
+lien = "https://www.angersloiremetropole.fr/fileadmin/user_upload/fiche_tarif_eau_2026.pdf"
+
+[regles.part_eau]
+nom = "Eau potable"
+entite = "abonne"
+[[regles.part_eau.versions]]
+debut = 2026-01-01
+formule = "abonnement * annee + prix_eau * volume"
+source = "Délibérations tarifaires d'Angers Loire Métropole"
+
+[regles.part_assainissement]
+nom = "Assainissement"
+entite = "abonne"
+[[regles.part_assainissement.versions]]
+debut = 2026-01-01
+formule = "prix_assainissement * volume if raccorde else 0"
+source = "Délibérations tarifaires d'Angers Loire Métropole"
+
+[regles.part_agence]
+nom = "Redevances de l'agence de l'eau"
+entite = "abonne"
+[[regles.part_agence.versions]]
+debut = 2026-01-01
+formule = "(agence_eau + (agence_assainissement if raccorde else 0)) * volume"
+source = "Agence de l'eau Loire-Bretagne"
+
+[regles.part_tva]
+nom = "TVA"
+entite = "abonne"
+[[regles.part_tva.versions]]
+debut = 2026-01-01
+formule = "tva_eau / 100 * (part_eau + agence_eau * volume) + (tva_assainissement / 100 * (part_assainissement + agence_assainissement * volume) if raccorde else 0)"
+source = "Taux de la fiche tarifaire de l'eau 2026"
+
+[regles.part_fixe]
+nom = "Poids de l'abonnement dans l'eau facturée pour 120 m³ (30 % au plus en général, 40 % dans les communes rurales)"
+entite = "abonne"
+[[regles.part_fixe.versions]]
+debut = 2026-01-01
+formule = "abonnement / (abonnement + 120 * prix_eau)"
+source = "Arrêté du 6 août 2007, art. 2 à 5"
+lien = "https://faolex.fao.org/docs/pdf/fra75233.pdf"

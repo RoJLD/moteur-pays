@@ -12,9 +12,10 @@ the code. Each `extraits/manifeste.json` gives the source, licence, address, dat
 | IMF | `packs/monde/extraits/creances.csv` and `changes.csv`: public debt securities of one country held by another's residents (CPIS), and end-of-year exchange rates (IFS), both read on DBnomics, which republishes them unchanged | reuse with attribution; commercial reuse needs the IMF's permission: https://www.imf.org/en/about/copyright-and-terms |
 | Tesouro Nacional, Banco Central do Brasil | `packs/br/*.toml` | a few figures quoted, each with its address |
 | BEA and US Treasury | `packs/us/extraits/` | public domain |
-| French ministries, public directory | `packs/fr/budget/`, `local/`, `communes/`, `annuaire/` | Licence Ouverte 2.0 |
+| French ministries, public directory | `packs/fr/budget/`, `local/`, `communes/`, `services/`, `annuaire/` | Licence Ouverte 2.0 |
 | Official French pages (taxes, benefits, contributions) | `packs/fr/regles/`, `regles/demarches/droits/` | rates and amounts retyped, each with its address; one comes from an unofficial site, one from a press article |
 | Prefectures, CAUE 13, service-public, tax administration (BOFiP), economy ministry | `regles/urbanisme/fr-*.toml` | thresholds, time limits and values retyped, each with its address; two values per square metre come from a press article |
+| Angers Loire Métropole (price sheet, council votes), service-public, justice.fr | `regles/services/fr-*.toml` | prices, rates and time limits retyped, each with its address |
 | Unédic, housing ministry's brochure, unofficial sites | `packs/fr/regles/`, `regles/versements/` | rates, amounts and time limits retyped, each with its address or its article |
 | BOFiP, tax forms, French customs | `packs/fr/regles/`, `regles/impots/`, `regles/douane/`, `modules/fiscalite/epreuves.py` | rates, time limits and worked examples retyped, each with its reference. BOFiP is under Licence Ouverte 2.0 |
 | DGFiP (Ircom, 2042 returns), Insee, Cnaf, Drees | `packs/fr/foyers/` | Licence Ouverte 2.0 for DGFiP; totals retyped from the others, each with its address. `echantillon.csv` is computed here: no real household |

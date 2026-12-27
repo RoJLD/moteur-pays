@@ -1,0 +1,53 @@
+# How the accounts of a service's own budget become the posts of `modules/services_publics/comptes.py`.
+# The longest matching prefix applies. The reading of each account is ours, from the wording of the charts of accounts.
+# M4 is the chart of industrial and commercial services (M43 for transport, M49 for water); M57 the general one.
+# The same account may mean two things: 734 is the transport levy in M4, a tax of Corsica in M57.
+
+[plans]
+M4 = "M4"
+M43 = "M4"
+M49 = "M4"
+M57 = "M57"
+
+[commun]
+10222 = "aides_investissement"
+102 = "aides_investissement"
+13 = "aides_investissement"
+20 = "investissement"
+21 = "investissement"
+23 = "investissement"
+26 = "investissement"
+27 = "investissement"
+60 = "exploitation"
+61 = "exploitation"
+62 = "exploitation"
+63 = "exploitation"
+64 = "personnel"
+65 = "exploitation"
+66 = "interets"
+67 = "exploitation"
+70 = "usagers"
+73 = "taxe"
+74 = "subventions"
+75 = "autres"
+76 = "autres"
+77 = "autres"
+757 = "usagers"  # what an operator hands over out of what users paid it
+
+[M4]
+
+[M57]
+739 = "taxe"  # taken off what the tax brings
+
+# Money borrowed is on the credit side, money paid back on the debit side.
+[emprunts]
+16 = true
+
+# Left out: they move no money, or repeat money already counted.
+[hors_flux]
+68 = "Amortissements et provisions"
+78 = "Reprises sur provisions"
+106 = "Affectation du résultat des années passées"
+166 = "Refinancement de dette"
+16449 = "Tirages sur ligne de trésorerie, remboursés dans l'année"
+139 = "Subventions d'investissement reprises au résultat"
