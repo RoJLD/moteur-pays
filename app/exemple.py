@@ -8,6 +8,7 @@ from app.demandes import Envoi
 from app.gestes_commune import PROPRE
 from app.groupe import Groupe
 from app.magasin import Magasin
+from app.sante import CONSULTER, DEPOSER, PATIENT
 from app.urbanisme import LIEUX
 from modules.dette_publique.scenarios import RACINE
 from modules.participation.consultations import AVIS, UN, Question
@@ -272,5 +273,16 @@ def groupe_invente() -> tuple[Groupe, dict[str, tuple[str, str]]]:
         "resolutions": [{"objet": "Four partagé", "texte": "Le four sert aussi aux voisins, le dimanche.", "vote": majorite}],
         "elections": [{"fonction": "Secrétariat", "candidat": f"Exemple {p}"} for p in ("Lou", "Sacha")],
     })  # fmt: skip
+    adresse_lou = g.ecrire_registre(alix, lambda r, jour, par: r.inscrire(jour, "adresses", {"voie": "8 quai des Essais", "code_postal": "00000", "ville": "Ville-Modèle"}, par))  # fmt: skip
+    g.ecrire_registre(alix, lambda r, jour, par: r.lier(jour, "habite", g.etat.relies[lou], adresse_lou, par))
+    g.ouvrir_demarche(alix, "exemple-carte-de-transport")
+    g.ouvrir_echanges(alix, "exemple-demandes-association")
+    carte = g.deposer_demande(lou, "exemple-carte-de-transport", g.remplir_demande(lou, "exemple-carte-de-transport"), [])
+    g.lire_registres(alix, carte, "soixante_ans")
+    g.essayer_sante({sacha: "medecin", noa: "pharmacien"})
+    for genre, texte in (("Ordonnance", "Sirop inventé, trois fois par jour."), ("Résultat d'analyse", "Tout va bien.")):
+        g.agir_sante(sacha, DEPOSER, lou, {"type": genre, "texte": texte})
+    g.agir_sante(lou, PATIENT["entourer"], None, {"pro": "Sacha", "jusqu": m.aujourdhui() + timedelta(days=365)})
+    g.agir_sante(noa, CONSULTER, lou, {"urgence": "Personne inconsciente"})
     roles = {alix: "qui organise, préside et publie", noa: "membre", sacha: "membre", lou: "membre"}
     return g, {c: (m.noms()[c], r) for c, r in roles.items()}

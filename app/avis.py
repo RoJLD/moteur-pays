@@ -233,6 +233,8 @@ class ActionsAvis:
                     *self.attentes_personnel(personne),
                     *self.attentes_biens(personne),
                     *self.attentes_commune(personne),
+                    *self.attentes_echanges(personne),
+                    *self.attentes_sante(personne),
                 )
             ),
             *self._attentes_achats(personne, droits, jour),
