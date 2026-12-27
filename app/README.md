@@ -122,6 +122,12 @@ reads, where each figure cites its article. The app compares figures, not meanin
 - Desks: council, acts, books, goods, staff, civil registers, services (canteen, hall), letters received. Everyone reads the council,
   the published acts, the books and the goods. The others open to whoever works there, and opening a file about a person is logged.
 - Families are billed under a code: the books never hold their name.
+- The mayor or the secretary may open two more desks. Their rules are copied that day, like the others.
+  - **Land and building**: a map drawn from the plots and the plan. Anyone can try a project as often as they like, see which rules it
+    breaks and what to ask for, then hand it in. The secretary asks for missing documents, the mayor answers, and silence counts as
+    `modules/urbanisme` says. The tax follows a permit. Nobody answers their own request.
+  - **Water and waste**: subscriptions, readings, bills, leaks, payments, each seen by the subscriber and those who work there. Anyone
+    can estimate a bill, and read who really pays for the services of one area, from its published accounts.
 - Its books and registers are apart from those of the group. Each is a chain, and the chain of the group vouches for its end.
 
 ## Registers
@@ -192,6 +198,10 @@ problems only: nobody using a screen reader has tried it, and the simulator was 
   returns to check are not drawn here.
 - **Do not run a real municipality with this**: nobody from a town hall, a prefecture or a court has read it. Civil acts are working
   copies, and the signed register alone counts. Nothing is published or sent by the app itself.
+- The plan and the plots are invented, and no architect or surveyor has read the rules. A building is a rectangle along the axes of the
+  map. The app keeps the list of documents handed in, not the drawings. A neighbour cannot contest a permit here.
+- Bills for water and waste are not sent, nor written in the books of the town: such a service has books of its own. Reminders are
+  shown, not sent. How long to keep permits and closed subscriptions is for the town to set: nothing asks to erase them.
 - The name of a councillor stays in the acts and minutes after their account is closed.
 - **Do not pay anyone with this yet**: no payroll professional has read it, nothing is declared, and rates stop at the end of 2026. When
   the file of a pay changes, organisers take the new rates themselves.

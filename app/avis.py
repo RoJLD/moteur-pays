@@ -136,6 +136,9 @@ class EtatAvis:
     def _dire_commune_publiee(self, c, auteur):
         yield None, f"{self.mairie.nom} a publié l'acte {c['numero']}", f"/commune/actes/{c['numero']}"
 
+    def _dire_commune_signalee(self, c, auteur):
+        yield set(c["pour"]), f"{self.mairie.nom} a du nouveau sur votre dossier", c["lien"]
+
     def _dire_achat_ecrit(self, c, auteur):
         if c.get("signe"):
             yield None, f"Le groupe a signé l'achat {c['achat']}", f"/achats/{c['achat']}"

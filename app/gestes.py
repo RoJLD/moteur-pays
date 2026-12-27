@@ -55,14 +55,14 @@ def liens_gestes(base: str, gestes: dict[str, Geste], autres: str = "Autres gest
 
 
 class PagesGestes:
-    def page_geste(self, compte, jeton, geste: Geste, x, action: str, retour: tuple[str, str], ici: str, saisie=None, lignes=None, sur="", message=None, avant="", dans="") -> str:  # fmt: skip
+    def page_geste(self, compte, jeton, geste: Geste, x, action: str, retour: tuple[str, str], ici: str, saisie=None, lignes=None, sur="", message=None, avant="", dans="", bouton="Enregistrer") -> str:  # fmt: skip
         """`sur` is what it is about, when one comes from a link beside it. `avant` goes before the form, and `dans` before its button."""
         champs = geste.champs(x)
         saisie = saisie if saisie is not None else geste.depart(x)
         if sur:
             saisie |= {c.code: y for c in champs for y in c.choix if y.partition(" ")[0] == sur}
         corps = f"<h1>{e(geste.titre)}</h1>" + (f"<p>{e(geste.aide)}</p>" if geste.aide else "") + avant
-        corps += self.formulaire(action, jeton, champs_html(champs, saisie, lignes) + dans + "<p>", "Enregistrer", True)
+        corps += self.formulaire(action, jeton, champs_html(champs, saisie, lignes) + dans + "<p>", bouton, True)
         return self.cadre(geste.titre, corps + f'<p><a href="{retour[0]}">{e(retour[1])}</a></p>', compte, message, ici)
 
 

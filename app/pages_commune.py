@@ -4,8 +4,9 @@ import re
 from datetime import date
 from functools import partial
 
+from app.commune import PLUS
 from app.gestes import liens_gestes
-from app.gestes_commune import Guichet
+from app.gestes_commune import GESTES_OUVERTURE, Guichet
 from app.html import e, jour, md, paragraphes, pluriel
 from app.pages_personnel import AVERTIR_PAIE
 from app.personnel import compte_et_nom
@@ -24,6 +25,8 @@ GUICHETS_NOMMES = {
     "etat-civil": ("État civil", "Naissances, mariages et décès"),
     "services": ("Services", "Cantine, accueil du soir, salle des fêtes"),
     "courrier": ("Courrier reçu", "Qui doit répondre, et avant quand"),
+    "urbanisme": ("Urbanisme", "La carte, le plan, les demandes de permis et la taxe"),
+    "abonnements": ("Eau, déchets", "Abonnements, relevés, factures et vraies dépenses d'une ville"),
 }
 
 
@@ -64,10 +67,12 @@ class PagesCommune:
             )
         lignes = ""
         for ou, (nom, quoi) in GUICHETS_NOMMES.items():
-            ouvert = ou in ("conseil", "actes", "comptes", "biens") or g.sert(compte, ou)
+            ouvert = ou in x.carnet.plus if ou in PLUS else ou in ("conseil", "actes", "comptes", "biens") or g.sert(compte, ou)
             if ouvert or (ou == "personnel" and g.mes_contrats_communaux(compte)):
                 lignes += f'<li><a href="/commune/{ou}">{nom}</a><br><small>{quoi}</small></li>'
         corps += f"<h2>Les services de la mairie</h2>{_liste(lignes)}"
+        ouvrir = {k: f for k, f in g.gestes_commune(compte, "conseil", x).items() if k in GESTES_OUVERTURE}
+        corps += liens_gestes("/commune/conseil", ouvrir, "Ouvrir un service de plus")
         r = mairie.regles
         return self._page_commune(compte, mairie.nom, corps + f"<p><small>{e(r.nom)}. {e(r.source)}.</small></p>")
 
@@ -78,7 +83,7 @@ class PagesCommune:
         c, gestes = x.c, self.g.gestes_commune(compte, "conseil", x)
         points = {k: f for k, f in gestes.items() if k.startswith("point-")}
         corps = "<h1>Conseil municipal</h1>"
-        corps += liens_gestes("/commune/conseil", {k: f for k, f in gestes.items() if k not in points})
+        corps += liens_gestes("/commune/conseil", {k: f for k, f in gestes.items() if k not in {*points, *GESTES_OUVERTURE}})
         if points:
             corps += f"<h2>Ajouter un point à l'ordre du jour</h2>{liens_gestes('/commune/conseil', points, 'Choisir quoi')}"
         if x.carnet.points and self.g.sert(compte, "conseil"):

@@ -38,6 +38,9 @@ class Droit:
     def loi(self) -> Legislation:
         return _loi(self.regles)
 
+    def demarche(self, niveau: int) -> Demarche:
+        return lire_demarche(RACINE / "regles" / "demarches" / f"{self.demarches[niveau - 1]}.toml")
+
 
 @cache
 def _loi(regles: tuple[str, ...]) -> Legislation:
@@ -83,7 +86,7 @@ def formalite(droit: Droit, projet: Projet, avis: Avis) -> Formalite:
     pourquoi = tuple(expliquer(calcul, "formalite", QUI))
     if not niveau:
         return Formalite(0, None, False, pourquoi)
-    demarche = lire_demarche(RACINE / "regles" / "demarches" / f"{droit.demarches[niveau - 1]}.toml")
+    demarche = droit.demarche(niveau)
     demarche = replace(demarche, delai=replace(demarche.delai, mois=int(calcul.valeur("delai_instruction", QUI)), jours=0))
     if avis.silence_refus:
         demarche = replace(demarche, silence=REJET)

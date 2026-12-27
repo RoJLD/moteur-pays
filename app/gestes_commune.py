@@ -6,10 +6,12 @@ from dataclasses import dataclass, field, replace
 from datetime import date
 from fractions import Fraction
 
+from app.abonnements import GESTES_ABONNE, Abonnes, copier_service, gestes_abonnements, services_proposes
 from app.biens import GESTES_BIEN, GESTES_BIENS, INVENTORIER, Reserve
 from app.comptes import FORMES, MOTIF, lignes_budget, montant_exact, postes_budget, un_choix
 from app.gestes import Geste
 from app.personnel import DE_L_EMPLOYEUR, GESTES_REGLES, RECRUTER, Bureau, donnees_de, du_mois, essayer_paie, gestes_de
+from app.urbanisme import LIEUX, Terrains, copier_lieu, gestes_urbanisme
 from modules.agents.journal import Journal
 from modules.commune.commune import (
     BUDGET,
@@ -48,6 +50,7 @@ class Carnet(Journal):
         super().__init__()
         self.points: dict[str, dict] = {}
         self.familles: dict[str, dict] = {}
+        self.plus: dict[str, Journal] = {}  # the desks opened later, each a journal of its own
 
     def _nouveau(self, prefixe: str) -> str:
         return f"{prefixe}-{1 + len({e['code'] for e in self.journal if e['code'].startswith(prefixe + '-')})}"
@@ -87,10 +90,23 @@ class Guichet:
     objet: str = ""
     noms: dict[str, str] = field(default_factory=dict)  # accounts of the group
     identite: str = ""
+    pour: str = ""  # the account in whose name this is asked, when it is not `qui`
     noter: list[tuple[str, dict]] = field(default_factory=list)  # events for the chain of the group
 
     def compte(self, nom: str | None) -> str:
         return next((k for k, x in self.noms.items() if x == nom), "")
+
+    @property
+    def terrains(self) -> Terrains:
+        return self.carnet.plus["urbanisme"]
+
+    @property
+    def abonnes(self) -> Abonnes:
+        return self.carnet.plus["abonnements"]
+
+    @property
+    def qui_agit(self) -> str:
+        return self.pour or self.qui
 
     @property
     def elus(self) -> dict[str, str]:
@@ -738,11 +754,36 @@ GESTES_LETTRE = {
     "effacement": Geste("Effacer ce courrier", "courrier", lambda x: _certain("Effacer ce courrier pour toujours") if x.objet in x.c.courrier.a_effacer(x.jour) else (), _efface_lettre),
 }  # fmt: skip
 
+
+# --- Desks that a town hall opens when it needs them
+
+
+def _lieux(x: Guichet) -> tuple[str, ...]:
+    return () if "urbanisme" in x.carnet.plus or not x.c.etat.installe_le else tuple(LIEUX)
+
+
+def _a_proposer(x: Guichet) -> dict[str, str]:
+    if not x.c.etat.installe_le:
+        return {}
+    tenus = x.abonnes.services if "abonnements" in x.carnet.plus else {}
+    return {nom: k for k, nom in services_proposes().items() if k not in tenus}
+
+
+def _etendre(x: Guichet, ou: str, code: str, textes: dict[str, str]) -> str:
+    x.noter.append(("commune.etendue", {"ou": ou, "code": code, "textes": textes}))
+    return "C'est ouvert"
+
+
+GESTES_OUVERTURE = {
+    "ouvrir-urbanisme": Geste("Ouvrir l'urbanisme", "conseil", lambda x: un_choix("lieu", "Plan, cadastre et règles", _lieux(x)), lambda x, v, par: _etendre(x, "urbanisme", "", copier_lieu(v["lieu"])), "Une carte des parcelles, le plan, les demandes de permis et la taxe."),
+    "ouvrir-abonnement": Geste("Ouvrir un service à abonnés", "conseil", lambda x: un_choix("service", "Service", tuple(_a_proposer(x))), lambda x, v, par: _etendre(x, "abonnements", _a_proposer(x)[v["service"]], copier_service(_a_proposer(x)[v["service"]])), "L'eau ou les déchets : abonnements, relevés, factures et paiements."),
+}  # fmt: skip
 GESTES_CONSEIL = {
     "convocation": Geste("Convoquer le conseil", "conseil", _convocation, _convoquer, "L'ordre du jour préparé part avec la convocation. Chaque décision est d'abord essayée, pour ne rien voter en vain.", True),
     **_gestes_points(),
     "installation": Geste("Installer un conseil", "conseil", _installation, _installer, "Le conseil élu, dans l'ordre du tableau. Un nouveau conseil remplace le précédent."),
     "cessation": Geste("Noter un départ du conseil", "conseil", _cessation, _cesser),
+    **GESTES_OUVERTURE,
     "fonction": Geste("Confier ou retirer une fonction", "habiliter", _habilitation, _habiliter, "Aux agents de la mairie. Les élus tiennent la leur du conseil."),
 }  # fmt: skip
 GESTES_POINT = {"retrait": Geste("Retirer ce point", "conseil", lambda x: _certain("Le retirer de l'ordre du jour en préparation") if x.objet in x.carnet.points else (), lambda x, v, par: _exiger_oui(v) or x.carnet.oublier(x.jour, x.objet, par))}  # fmt: skip
@@ -768,5 +809,9 @@ def gestes_du_guichet(ou: str, x: Guichet) -> dict[str, Geste]:
         return gestes_personnel(o)
     if ou == "etat-civil":
         return gestes_etat_civil(x)
+    if ou == "urbanisme":
+        return gestes_urbanisme(o)
+    if ou == "abonnements":
+        return GESTES_ABONNE if o else gestes_abonnements(x.abonnes.services)
     simples = {"actes": (GESTES_ACTES, GESTES_ACTE), "comptes": (COMPTES_DE_LA_COMMUNE, {}), "biens": (BIENS, BIEN), "courrier": (GESTES_COURRIER, GESTES_LETTRE)}  # fmt: skip
     return simples[ou][bool(o)]

@@ -20,6 +20,7 @@ from app.pages_impots import PagesImpots
 from app.pages_participation import PagesParticipation
 from app.pages_personnel import PagesPersonnel
 from app.pages_registres import PagesRegistres
+from app.pages_urbanisme import PagesUrbanisme
 from app.pages_versements import PagesVersements
 from modules.deliberation.assemblees import rediger
 from modules.deliberation.fabrique import PARAMETRES, Changement, ecrire
@@ -52,6 +53,7 @@ class Pages(
     PagesGestes,
     PagesParticipation,
     PagesRegistres,
+    PagesUrbanisme,
     PagesVersements,
 ):
     def __init__(self, groupe: Groupe, essai: dict[str, str] | None = None):

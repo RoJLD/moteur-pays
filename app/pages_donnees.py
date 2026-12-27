@@ -28,6 +28,8 @@ class PagesDonnees:
              "Toujours", "Vous, et les personnes chargées des impôts, sauf pour leur propre compte"),
             ("Si le groupe tient une mairie : actes d'état civil, inscriptions et présences de votre famille, courriers, contrats, naissance des élus", "Faire marcher la mairie",
              "Les familles, courriers et contrats, jusqu'à la fin de leur délai, puis une personne efface. Les actes d'état civil et les décisions restent", "Les personnes à qui la mairie a confié ce service. Les actes publiés, tout le groupe"),
+            ("Si la mairie tient l'urbanisme ou des services à abonnés : vos demandes de permis, vos relevés, factures et paiements", "Répondre à vos demandes, et facturer ce que vous consommez",
+             "Le temps que la mairie fixe avec les archives, puis une personne efface. Une facture se garde tant qu'elle n'est pas soldée", "Vous, et les personnes à qui la mairie a confié ce service. Une autorisation accordée se voit sans votre nom"),
             ("Votre contrat de travail avec le groupe, si vous en avez un : salaire, situation utile à la paie, congés, absences, bulletins", "Vous employer et vous payer",
              "Le temps prévu par les règles de la paie après la fin du contrat, puis une personne efface", "Vous, et les personnes qui recrutent, ordonnent ou paient"),
             ("Les achats du groupe : noms des entreprises, leurs offres, et qui a noté, choisi ou s'est retiré", "Acheter dans les règles, et le prouver",
