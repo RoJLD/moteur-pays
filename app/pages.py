@@ -20,6 +20,7 @@ from app.pages_documents import PagesDocuments
 from app.pages_donnees import PagesDonnees
 from app.pages_echanges import PagesEchanges
 from app.pages_impots import PagesImpots
+from app.pages_institution import PagesInstitution
 from app.pages_participation import PagesParticipation
 from app.pages_personnel import PagesPersonnel
 from app.pages_registres import PagesRegistres
@@ -39,6 +40,7 @@ from modules.deliberation.textes import (
 )
 from modules.droits.mandats import DROITS, ORGANISER, PERSONNELS
 
+SAUTS = {1: "Demain", 16: "Dans seize jours", 366: "Dans un an"}  # in the trial only
 AIDE_TEXTE = "Séparez les paragraphes par une ligne vide. Pour plusieurs articles, écrivez « ## Article 1 » seul sur sa ligne."
 
 
@@ -57,6 +59,7 @@ class Pages(
     PagesDonnees,
     PagesEchanges,
     PagesGestes,
+    PagesInstitution,
     PagesParticipation,
     PagesRegistres,
     PagesUrbanisme,
@@ -78,7 +81,9 @@ class Pages(
             if self.g.etat.conservation:
                 liens.insert(-2, ("/documents", "Documents"))
             if self.g.etat.statuts:
-                liens.insert(-2, ("/association", "Association"))
+                liens.insert(-2, ("/association", self.g.sorte().capitalize()))
+            elif self.g.peut_composer(compte):
+                liens.insert(-2, ("/institution", "Institution"))
             if self.g.etat.regles_comptables:
                 liens.insert(-2, ("/comptes", "Comptes"))
             if self.g.achats_prevus():
@@ -108,7 +113,11 @@ class Pages(
             liens.append(("/moi", compte) if compte else ("/entree", "Entrer"))
         menu = "".join(f'<a href="{u}"{" aria-current=page" if u == ici else ""}>{e(t)}</a>' for u, t in liens)
         avis = f'<p class="message {message[0]}" role="status">{e(message[1])}</p>' if message else ""
-        essai = "<p class=\"message\">Essai : ce groupe est inventé, et tout s'efface à l'arrêt.</p>" if self.essai else ""
+        essai = (
+            "<p class=\"message\">Essai : ce groupe est inventé, et tout s'efface à l'arrêt. <a href='/entree'>Changer de personne ou de jour</a></p>"
+            if self.essai
+            else ""
+        )
         if (compte or "").startswith("o_"):
             essai += f'<p class="message bon">Vous agissez au nom de {compte}. <a href="/moi">Changer</a></p>'
         pied = '<a href="/vie-privee">Vie privée</a> <a href="/accessibilite">Accessibilité</a>' if self.g.etat.nom else ""
@@ -231,6 +240,8 @@ class Pages(
                 self.formulaire("/essai", "", self.cache(compte=c), f"{n}, {r}") for c, (n, r) in self.essai.items()
             )
             corps = f'<h1>Entrer</h1><p>Choisissez qui vous êtes. Ouvrez une fenêtre privée pour être deux personnes à la fois.</p><div class="rangee">{boutons}</div>'
+            sauts = "".join(self.formulaire("/essai/avancer", "", self.cache(jours=str(n)), t) for n, t in SAUTS.items())
+            corps += f'<h2>Avancer dans le temps</h2><p>Dans cet essai, nous sommes le {jour(self.g.m.aujourdhui())}. Avancer permet de tenir une assemblée ou de finir une année. On ne revient pas en arrière.</p><div class="rangee">{sauts}</div>'
         return self.cadre("Entrer", corps)
 
     # --- Proposals

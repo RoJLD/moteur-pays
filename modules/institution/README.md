@@ -63,7 +63,7 @@ A piece that is missing is a file in `pieces/`, with two classes: the fields it 
 - `partage` shares by purchases, which fits a cooperative of consumers, not one of workers.
 - Before money comes in for a new year, open that year in the books: it opens by itself only when the last one is approved or its
   own budget is voted.
-- `app/` has no screen for an institution made this way.
+- `app/` composes an institution on forms, with fewer settings than a file has (`python -m app essai institution`).
 
 ## What does not fit yet: a municipality
 

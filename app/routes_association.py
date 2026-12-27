@@ -2,7 +2,7 @@
 
 from http import HTTPStatus
 
-from app.association import ACTES
+from app.association import ACTES, a_piece
 from app.gestes import lire_geste
 from app.serveur import Formulaire, Refus, Requete, routes
 from modules.deliberation.assemblees import rediger
@@ -15,7 +15,7 @@ ETAPES = ("presences", "votes", "relire")
 def _prevue(r: Requete) -> str:
     compte = r.lecteur()
     if r.app.g.etat.statuts is None:
-        raise Refus(HTTPStatus.NOT_FOUND, "Page introuvable", "Ce groupe n'a pas été créé comme une association")
+        raise Refus(HTTPStatus.NOT_FOUND, "Page introuvable", "Ce groupe n'a ni association ni institution")
     return compte
 
 
@@ -27,7 +27,7 @@ def _association(r: Requete) -> None:
 def _bureau(r: Requete) -> str:
     compte = _prevue(r)
     if not r.app.g.tient_l_association(compte):
-        raise Refus(HTTPStatus.FORBIDDEN, "Accès réservé", "La liste des membres est lue par le bureau de l'association")
+        raise Refus(HTTPStatus.FORBIDDEN, "Accès réservé", f"La liste des membres est lue par le bureau de l'{r.app.g.sorte()}")
     return compte
 
 
@@ -41,6 +41,31 @@ def _membre(r: Requete, membre: str) -> None:
     r.html(r.app.pages.membre_association(_bureau(r), membre))
 
 
+# --- Decisions, when they wait to be published
+
+
+def _decisions(r: Requete) -> str:
+    compte, g = _prevue(r), r.app.g
+    if not g.fondee() or not a_piece(a := g.association(compte), "formalites") or not a.actes.entrees:
+        raise Refus(HTTPStatus.NOT_FOUND, "Page introuvable", "Aucune décision n'est enregistrée ici")
+    if not g.membre_de(compte):
+        raise Refus(HTTPStatus.FORBIDDEN, "Accès réservé", f"Les décisions sont lues par les membres de l'{g.sorte()}")
+    return compte
+
+
+@routes("GET", r"/association/decisions")
+def _liste_decisions(r: Requete) -> None:
+    r.html(r.app.pages.decisions_association(_decisions(r)))
+
+
+@routes("GET", r"/association/decisions/([A-Z]+-\d{4}-\d{3})\.md")
+def _texte_decision(r: Requete, numero: str) -> None:
+    a = r.app.g.association(_decisions(r))
+    if numero not in a.actes.actes():
+        raise Refus(HTTPStatus.NOT_FOUND, "Décision introuvable", "Aucune décision ne porte ce numéro")
+    r.fichier(r.app.pages.texte_decision(a, numero), "text/markdown", f"{numero}.md")
+
+
 # --- Acts
 
 
@@ -52,8 +77,11 @@ def _acte(r: Requete, compte: str, code: str) -> None:
 
 
 def _page(r: Requete, compte: str, code: str, **plus) -> str:
-    retour, x = ("/association", "Retour à l'association"), r.app.g.atelier(compte)
-    return r.app.pages.page_geste(compte, r.jeton, ACTES[code], x, f"/association/{code}", retour, "/association", **plus)
+    g = r.app.g
+    retour, x = ("/association", f"Retour à l'{g.sorte()}"), g.atelier(compte)
+    return r.app.pages.page_geste(
+        compte, r.jeton, g.gestes_association()[code], x, f"/association/{code}", retour, "/association", **plus
+    )
 
 
 @routes("GET", r"/association/([a-z-]+)")
@@ -87,7 +115,7 @@ def _agir(r: Requete, code: str) -> None:
 def _reunion(r: Requete, code: str) -> str:
     compte, g = _prevue(r), r.app.g
     if not g.membre_de(compte):  # an officer is a member too
-        raise Refus(HTTPStatus.FORBIDDEN, "Accès réservé", "Les assemblées sont lues par les membres de l'association")
+        raise Refus(HTTPStatus.FORBIDDEN, "Accès réservé", f"Les assemblées sont lues par les membres de l'{g.sorte()}")
     if code not in g.association(compte).reunions:
         raise Refus(HTTPStatus.NOT_FOUND, "Assemblée introuvable", "Aucune assemblée n'est convoquée ce jour-là")
     return compte

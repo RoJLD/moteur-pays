@@ -37,6 +37,7 @@ python -m packs.fr.local commune <SIRET> <code>   # describe one city as a pack 
 python -m packs.fr.annuaire                       # directorates and independent authorities, from the public directory
 python -m modules.deliberation.exemple            # an invented reform, amended, voted and published
 python -m app essai                               # the debate and voting app, with an invented group
+python -m app essai institution                   # compose an institution on forms, then try it
 python -m app                                     # the same app for your own group, kept in donnees/groupe.db
 python lancer.py cas-types                        # French taxes and benefits applied to typical households, before and after a reform
 python lancer.py droit                            # what a request for a benefit entitles to, and why (France)

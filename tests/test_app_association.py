@@ -6,7 +6,7 @@ import pytest
 from app.association import ACTES, tarifs
 from app.groupe import Groupe
 from app.magasin import Magasin
-from modules.association.statuts import GESTES
+from modules.institution.fabrique import PIECES
 from modules.reglement import Irregularite
 from tests.test_app_groupe import REGLES, Horloge, relire
 from tests.test_app_serveur import essai  # noqa: F401
@@ -52,8 +52,8 @@ def test_statutes_go_with_their_registers_and_most_groups_have_none(tmp_path):
     assert g.controler() == []
 
 
-def test_every_act_is_one_of_the_statutes():
-    assert {f.droit for f in ACTES.values()} - {None} <= set(GESTES)
+def test_every_act_is_one_that_some_statutes_give():
+    assert {f.droit for f in ACTES.values()} - {None} <= {x for statuts, _ in PIECES.values() for x in statuts.GESTES}
 
 
 def test_an_office_gives_the_right_and_a_role_in_the_group_does_not(asso):

@@ -4,6 +4,7 @@ A group proposes a text, sees what it costs, amends it, debates it, meets, votes
 
 ```
 python -m app essai            # an invented group, gone when the app stops
+python -m app essai institution  # an empty one, to compose an institution and try it
 python -m app                  # your group, kept in donnees/groupe.db
 python -m app ailleurs.db --port 8001
 python -m app --copie /media/usb          # also copy the group each day to another disk
@@ -188,6 +189,22 @@ reads, where each figure cites its article. The app compares figures, not meanin
   was adopted applies: accounts, budget, fees, officers. People do not vote on their own screen there, unlike in the group's sittings.
 - A current member's record cannot be closed from the registers: the departure is noted in the association, which ends their offices.
 
+- When the last year of accounts is about to end, whoever keeps the books opens the next one there.
+
+## An institution composed in the app
+
+- In a group that is not an association, whoever organises it picks what an institution does (fees, gifts, shares, sales, a surplus kept or
+  shared, votes that count at once or once published), then its settings, on forms filled in beforehand. Nobody touches the code.
+- That writes the same rule files as `regles/institutions/`, which can be downloaded: `modules/institution/` runs them. They can change
+  until the institution is founded, not after.
+- **The app checks that the settings go together, not that the law allows them.** Each page of it says so.
+- The pages of the association then serve, with only the forms that its pieces need: shares bought and given back, sales, dividends paid.
+- When votes wait, each one is a numbered decision. Someone notes that it was published, or sent, then has it carried out. The app
+  gives the text to post, and posts nothing itself.
+- Shares need the accounts of a cooperative, and members a register that says who belongs. The app puts them in place while the books
+  and registers of the group are empty, and refuses after.
+- In a trial, `/entree` moves the clock forward: a day, sixteen days, a year. A real group has no such button.
+
 ## The box
 
 Each person has one: what waits for them, what happened since they last looked, and their letters with the group. What waits goes away
@@ -248,7 +265,10 @@ problems only: nobody using a screen reader has tried it, and the simulator was 
 - **Do not pay anyone with this yet**: no payroll professional has read it, nothing is declared, and rates stop at the end of 2026. When
   the file of a pay changes, organisers take the new rates themselves.
 - Closing an account leaves the register record of the same person, even when the association ties the two.
-- A group cannot become an association after it is founded, and its statutes do not change: they were copied that day.
+- A group cannot take the statutes of `regles/associations/` after it is founded, and an institution cannot change its rules once created.
+- One institution to a group. Few settings are asked: no fees starting on a fixed day, no floor for the
+  capital, no tax receipts. The files of `regles/institutions/` can say all of that, and the app does not take them in.
+- A sale is dated the day it is written down. What each member bought stays in the journal of the institution.
 - A group founded before requests and registers existed has neither, since its rules were copied that day.
 - Costing covers France, for amounts and for figures of tax and benefit law, not for new formulas. It gives orders of magnitude,
   not an official figure. A change of law takes about five seconds to cost, and everyone waits meanwhile.

@@ -9,9 +9,9 @@ from collections import Counter
 from functools import cached_property
 
 from app.saisie import lire_saisie
-from modules.association.association import DISCUSSION, ELECTION, Association, Reunion
 from modules.deliberation.assemblees import Seance
 from modules.deliberation.votes import ABSTENTION, CONTRE, POUR, SANS_APPORT, Departage
+from modules.institution.institution import DISCUSSION, ELECTION, Institution, Reunion
 from modules.registres.champs import CHOIX, LISTE, Champ
 from modules.reglement import Irregularite
 
@@ -19,7 +19,7 @@ SANS_PART = "n'a pas voté"
 
 
 class Tenue:
-    def __init__(self, a: Association, r: Reunion, formulaire, electeurs: dict[str, str]):
+    def __init__(self, a: Institution, r: Reunion, formulaire, electeurs: dict[str, str]):
         self.a, self.r, self.f, self.electeurs = a, r, formulaire, electeurs
         self.tours: dict[str, int] = {}  # rounds to ask for, once the first one is known to settle nothing
         self.egalites: dict[str, tuple[str, ...]] = {}  # item to the candidates that the votes leave level

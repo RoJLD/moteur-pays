@@ -9,7 +9,7 @@ import io
 import json
 import re
 import threading
-from datetime import date
+from datetime import date, timedelta
 from http import HTTPStatus
 from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -19,7 +19,7 @@ from urllib.parse import parse_qs, urlsplit
 from app.cles import CleRefusee, b64, de_b64, verifier_connexion, verifier_creation
 from app.documents import FICHIER_MAX
 from app.groupe import DOSSIERS, Groupe
-from app.pages import Pages
+from app.pages import SAUTS, Pages
 from modules.reglement import Irregularite
 
 ICI = Path(__file__).parent
@@ -384,6 +384,17 @@ def _essai(r: Requete) -> None:
     r.vers("/", Set_Cookie=r.entrer(r.formulaire["compte"], "entrée"))
 
 
+@routes("POST", r"/essai/avancer")
+def _avancer(r: Requete) -> None:
+    """In the trial only: a notice of two weeks or a year of accounts is not waited for."""
+    m = r.app.m
+    if not r.app.essai or r.formulaire["jours"] not in {str(n) for n in SAUTS}:
+        raise Refus(HTTPStatus.NOT_FOUND, "Page introuvable", "Cette adresse ne mène à rien")
+    avant, saut = m.maintenant, timedelta(days=int(r.formulaire["jours"]))
+    m.maintenant = lambda: avant() + saut
+    r.vers("/entree")  # sessions are over: everyone comes in again
+
+
 # --- Proposals
 
 
@@ -721,6 +732,7 @@ import app.routes_documents
 import app.routes_donnees
 import app.routes_echanges
 import app.routes_impots
+import app.routes_institution
 import app.routes_participation
 import app.routes_personnel
 import app.routes_registres
