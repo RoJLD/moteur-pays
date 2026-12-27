@@ -36,9 +36,8 @@ def miroir(essai: Essai) -> Controle:
     recu = sum(sum(m.recus.values()) for m in membres(essai.etage)) / 1e6
     publie = e.get("miroir")
     if not publie:
-        note = f"Les membres disent recevoir {recu:,.0f} millions ; le budget du niveau au-dessus ne les distingue pas.".replace(
-            ",", " "
-        )
+        manque = e.get("miroir_absent", "le budget du niveau au-dessus ne les distingue pas.")
+        note = f"Les membres disent recevoir {recu:,.0f} millions ; ".replace(",", " ") + manque
         return Controle("Miroir", [Ligne("Ce que le niveau au-dessus dit verser", "le même", "non publié", "absent", note)])
     ecart = recu - publie["montant"]
     etat = "ok" if abs(ecart) <= publie["tolerance"] else "echec"

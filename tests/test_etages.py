@@ -5,7 +5,7 @@ import pytest
 
 from modules.etages.controles import controler
 from modules.etages.essai import DEFAUT, lancer, lire_essai, membres
-from modules.etages.etage import Membre, additionner, couper, effort, lire, marge, marge_de_hausse, perte, relever
+from modules.etages.etage import Membre, additionner, couper, effort, lire, marge, marge_de_hausse, perte, relever, rendre
 
 A = Membre("a", 100.0, 80.0, 15.0, {"dotations": 20.0, "impot": 40.0})
 B = Membre("b", 50.0, 49.0, 5.0, {"dotations": 30.0, "impot": 0.0})
@@ -128,3 +128,38 @@ def test_the_union_s_members_pay_what_its_budget_publishes_and_three_have_an_eng
     italie = next(m for m in avant if m.nom == "Italie")
     assert lire(next(m for m in apres if m.nom == "Italie"), 0.03).fonctionnement_couvert  # written before: it stays under 3 %
     assert 0.1 < marge_de_hausse(italie, ("rnb",), 0.03) < 0.2  # written before: more than 50 %. It did not hold.
+
+
+def test_what_a_cut_saves_goes_back_through_one_payment_and_nobody_else_s_money_moves():
+    a = Membre("a", 100.0, 100.0, 0.0, {"aide": 30.0}, {"part": 10.0})
+    b = Membre("b", 100.0, 100.0, 0.0, {"aide": 10.0}, {"part": 30.0})
+    rendu = rendre([a, b], {"aide": 0.1}, "part")
+    assert rendu == {"part": pytest.approx(-0.1)}
+    apres = [relever(couper(m, {"aide": 0.1}), rendu) for m in (a, b)]
+    assert [m.net - n.net for m, n in zip(apres, (a, b), strict=True)] == pytest.approx([-2.0, 2.0])
+    with pytest.raises(ValueError, match="nobody pays autre"):
+        rendre([replace(a, verses={"autre": 0.0})], {"aide": 0.1}, "autre")
+
+
+def test_the_union_spending_less_and_handing_it_back_moves_money_between_members_only():
+    essai = lire_essai(DEFAUT.parent / "ue-depenses-moins-10.toml")
+    avant, apres = lancer(essai)
+    ecarts = {a.nom: (b.net - a.net) / 1e6 for a, b in zip(avant, apres, strict=True)}
+    assert len(avant) == 27 and all(m.recus["depenses"] > 0 and m.reperes["gni"] > 0 for m in avant)
+    assert sum(ecarts.values()) == pytest.approx(0.0, abs=1e-3)
+    assert sum(x > 0 for x in ecarts.values()) == 10
+    assert max(ecarts, key=ecarts.get) == "Allemagne" and min(ecarts, key=ecarts.get) == "Belgique"
+    parts = {a.nom: ecarts[a.nom] * 1e6 / a.reperes["gni"] for a in avant}
+    assert sorted(parts, key=parts.get)[:3] == ["Luxembourg", "Lettonie", "Lituanie"]
+    assert all(b.recus["relance"] == a.recus["relance"] for a, b in zip(avant, apres, strict=True))
+
+
+def test_a_scenario_hands_back_only_through_a_payment_it_does_not_raise(tmp_path):
+    texte = (DEFAUT.parent / "ue-depenses-moins-10.toml").read_text(encoding="utf-8")
+    inconnu = texte.replace('rendu = "rnb"', 'rendu = "impot"')
+    releve = texte.replace("[baisse]", "[hausse]\nrnb = 1.0\n\n[baisse]")
+    for faux in (inconnu, releve):
+        chemin = tmp_path / "s.toml"
+        chemin.write_text(faux, encoding="utf-8")
+        with pytest.raises(ValueError, match="rendu"):
+            lire_essai(chemin)

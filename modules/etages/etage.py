@@ -17,6 +17,12 @@ class Membre:
     recus: dict[str, float]  # current receipts from the upper level, by kind
     verses: dict[str, float] = field(default_factory=dict)  # spending paid to the upper level, by kind
     taille: float = 0.0  # what a rule measures the member against, when it has one: its whole economy
+    reperes: dict[str, float] = field(default_factory=dict)  # other yardsticks a level publishes for every member, by name
+
+    @property
+    def net(self) -> float:
+        """What the upper level hands the member less what the member pays it."""
+        return sum(self.recus.values()) - sum(self.verses.values())
 
     @property
     def epargne(self) -> float:
@@ -51,6 +57,15 @@ def relever(membre: Membre, hausses: dict[str, float]) -> Membre:
         raise ValueError(f"{membre.nom}: no payment called {', '.join(sorted(inconnus))}")
     verses = {k: x * (1 + hausses.get(k, 0.0)) for k, x in membre.verses.items()}
     return replace(membre, depenses=membre.depenses - sum(membre.verses.values()) + sum(verses.values()), verses=verses)
+
+
+def rendre(membres: list[Membre], baisses: dict[str, float], par: str) -> dict[str, float]:
+    """The change of one kind of payment that hands back to the members, together, what the cuts take from them."""
+    repris = sum(m.recus[k] * part for m in membres for k, part in baisses.items())
+    paye = sum(m.verses[par] for m in membres)
+    if not paye:
+        raise ValueError(f"nobody pays {par}: nothing can be handed back through it")
+    return {par: -repris / paye}
 
 
 def perte(avant: Membre, apres: Membre) -> float:
@@ -92,4 +107,5 @@ def additionner(membres: list[Membre], nom: str) -> Membre:
         {k: sum(m.recus.get(k, 0.0) for m in membres) for k in sortes},
         {k: sum(m.verses.get(k, 0.0) for m in membres) for k in sorted({k for m in membres for k in m.verses})},
         sum(m.taille for m in membres),
+        {k: sum(m.reperes.get(k, 0.0) for m in membres) for k in sorted({k for m in membres for k in m.reperes})},
     )

@@ -202,4 +202,6 @@ A union's budget rules sit there too, as data: the ceiling on the deficit and th
 level, and each member's accounts of 2025 frozen by `python -m packs.fr.etages regions departements`. Accounts are cut to
 the six digits the reading needs, and lines with nothing on them are left out.
 `monde/etages/ue/` describes the member States under the European Union the same way; `packs/monde/etage_union.py` reads
-what each pays from `organisations/ue` and its accounts from its own engine.
+what each pays from `organisations/ue`, what the Union spends in it from the frozen table `budget_union`
+(`python -m packs.monde.extraire budget_union`, the Commission's workbook read in a public copy), and its accounts from
+its own engine.

@@ -66,8 +66,35 @@ point of GDP of deficit, within 0.01 point of each other, and Italy stays under 
 Italy goes from 2.90 to 2.97 %. Written too: it would take a rise of more than 50 % to take Italy past 3 %. **It did not
 hold**: 15 % is enough.
 
-What is missing is named: what each State gets back from the Union is not in the repository, so nothing comes down in
-this level, and nothing says what the Union does with the money.
+Money comes down too: what the Union spent in each State in 2025, its recovery plan apart, from the Commission's
+"EU spending and revenue" workbook, read in a public copy because the Commission's site cannot be reached from here.
+
+```
+python lancer.py etages scenarios/etages/ue-depenses-moins-10.toml
+```
+
+The Union spends 10 % less in every State and hands the 13.4 billion euros back by lowering the resource based on
+national income, by 10.2 %. A scenario names the payment the saving goes back through with `rendu`; the level works out
+the fall that gives back exactly what the cuts take. Written before the run, when the spending in Germany, France, Italy
+and Poland had been read and nothing computed. **Three of its four parts did not hold.**
+
+- Fewer than ten States gain: ten do, so no. Germany +2.05 billion, the Netherlands +0.55, France +0.53, Italy +0.28,
+  then Sweden, Austria, Denmark, Ireland, Spain and Finland.
+- Germany gains most, under 2 billion: it gains most, but 2.05 billion.
+- Poland loses most in euros: no, Belgium does (0.74 billion), then Poland (0.66), Romania (0.59) and Greece (0.39).
+- Against national income, the three biggest losers are among Bulgaria, Latvia, Lithuania, Hungary, Greece and Croatia,
+  each losing over 0.15 %: Latvia (0.28 %) and Lithuania (0.18 %) are, but the first is Luxembourg (0.41 %), which was
+  not on the list.
+
+Belgium and Luxembourg were not looked at before writing. The table has one figure of spending a State and does not
+split it; that the Union's own institutions sit in both is a likely reason, not one read in the data.
+
+What the Union spends in a State mostly goes to farms, regions and firms, not through the State's accounts: a cut is
+read on what each member gets and pays, never on its deficit. Only the fall of the payment reaches the deficit, 0.07
+point of GDP for each of the three that have an engine. The balance shown is spending of 2025 less payments of 2026,
+customs duties included: it is not the Commission's own "operating balance". The recovery plan, 40 billion paid for by
+the Union's borrowing, is a kind of its own and is left untouched here. Nothing says what the Union does with the money
+beyond the State it lands in.
 
 ## Checks, written before the first run
 
@@ -90,4 +117,5 @@ current transfers from the State.
 - Money that members pay each other is counted on both sides when they are added up.
 
 For the Union, two pass: the 27 members add up to the published total of 184.5 billion euros, and with no change each
-keeps its accounts. The mirror has one source only, and no other kind of member is named.
+keeps its accounts. The mirror has one source only: the copy of the Commission's table has no line of total to set the
+27 against. No other kind of member is named.

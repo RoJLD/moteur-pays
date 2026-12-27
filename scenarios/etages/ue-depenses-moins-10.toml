@@ -1,0 +1,10 @@
+nom = "L'Union dépense 10 % de moins dans les États et leur rend la somme"
+# Écrite le 27 décembre 2026 avant le premier essai. Étaient lues : les dépenses 2025 de l'Union en Allemagne, en France,
+# en Italie et en Pologne, et les contributions 2026. Aucun autre pays n'avait été regardé, rien n'avait été calculé.
+hypothese = "Si l'Union dépense 10 % de moins dans chaque État et baisse d'autant la ressource assise sur le revenu national, moins de dix États sur 27 y gagnent. L'Allemagne gagne le plus en euros, moins de 2 milliards, et la Pologne perd le plus en euros. Rapporté au revenu national, les trois plus gros perdants sont parmi la Bulgarie, la Lettonie, la Lituanie, la Hongrie, la Grèce et la Croatie, et chacun perd plus de 0,15 % de son revenu national."
+ecrite_le = 2026-12-27
+etage = "monde/etages/ue"
+rendu = "rnb"  # what the cut saves goes back to the members through this payment, each by its share of it
+
+[baisse]
+depenses = 10.0

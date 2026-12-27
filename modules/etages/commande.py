@@ -3,39 +3,52 @@
 from pathlib import Path
 
 from modules.etages.controles import controler
-from modules.etages.essai import DEFAUT, Essai, fiche, lancer, lire_essai
-from modules.etages.etage import additionner, effort, lire, marge, marge_de_hausse, perte
+from modules.etages.essai import DEFAUT, Essai, fiche, hausses, lancer, lire_essai
+from modules.etages.etage import additionner, effort, lire, marge, marge_de_hausse, perte, relever
 
 SIGNES = {"ok": "passe", "echec": "ÉCHOUE", "absent": "à venir", "partiel": "incomplet"}
 
 
 def afficher_versements(essai: Essai) -> None:
-    """A level whose members pay the upper one: what a rise costs each, and where it leaves them against the rule."""
+    """A level whose members pay the upper one: what each gets and pays, and where a change leaves it against the rule."""
     e = fiche(essai.etage)
     avant, apres = lancer(essai)
-    sortes, permis = tuple(e["versements"]), e["regle"]["deficit_permis"] / 100
+    plus = hausses(essai, avant)
+    payes, recus, permis = tuple(e["versements"]), tuple(e["transferts"]), e["regle"]["deficit_permis"] / 100
+    repere = e.get("recus", {}).get("revenu")
     print(f"{essai.nom}\nHypothèse écrite avant l'essai : {essai.hypothese}\n")
-    print(f"{e['nom']}, {e['annee']}, ce que chacun verse au niveau au-dessus, en millions de {e['monnaie']}")
-    print(f"{'':16}" + "".join(f"{k:>12}" for k in (*sortes, "ensemble")))
-    for m in (*avant, additionner(avant, "Ensemble")):
-        print(f"{m.nom:16}" + "".join(f"{x / 1e6:12.0f}" for x in (*(m.verses[k] for k in sortes), sum(m.verses.values()))))
-    hausses = ", ".join(f"{k} +{100 * v:.0f} %" for k, v in essai.hausses.items())
-    print(f"\nAprès la hausse ({hausses}), pour les membres qui ont un moteur dans cette monnaie. Déficit en % du PIB.")
     print(
-        f"{'':16}{'en plus':>10}{'en pt de PIB':>14}{'déficit':>9}{'après':>8}{f'sous {100 * permis:.0f} %':>11}{'hausse qui y mène':>20}"
+        f"{e['nom']}, en millions de {e['monnaie']} : ce que chacun reçoit du niveau au-dessus, ce qu'il lui verse ({e['annee']}), et le solde"
     )
-    for a, b in zip(avant, apres, strict=True):
-        if not a.taille:
-            continue
-        plus, x = b.depenses - a.depenses, marge_de_hausse(a, tuple(essai.hausses), permis)
-        bord = "déjà au-delà" if x < 0 else f"{100 * x:.0f} %"
-        print(f"{a.nom:16}{plus / 1e6:10.0f}{100 * plus / a.taille:14.3f}{-100 * a.epargne / a.taille:9.2f}"
-              f"{-100 * b.epargne / b.taille:8.2f}{'oui' if lire(b, permis).fonctionnement_couvert else 'non':>11}{bord:>20}")  # fmt: skip
-    sans = [m.nom for m in avant if not m.taille]
-    print(f"Sans moteur ici, donc sans lecture de la règle : {len(sans)} membres sur {len(avant)}.")
-    print(f"\nRègle lue : {e['regle']['source']}.")
-    print("Les comptes de chaque État sont ceux que son moteur projette, sans rien y changer. Ce que l'Union fait de l'argent")
-    print("et ce que chaque État en reçoit ne sont pas dans le dépôt. Personne ne réagit. Maquette, pas un chiffrage.")
+    print(f"{'':14}" + "".join(f"{k:>11}" for k in (*recus, *payes, "solde")))
+    for m in (*avant, additionner(avant, "Ensemble")):
+        chiffres = (*(m.recus[k] for k in recus), *(m.verses[k] for k in payes), m.net)
+        print(f"{m.nom:14}" + "".join(f"{x / 1e6:11.0f}" for x in chiffres))
+    changements = [f"{k} −{100 * v:.0f} %" for k, v in essai.baisses.items()] + [f"{k} {100 * v:+.1f} %" for k, v in plus.items()]
+    print(f"\nAprès le changement ({', '.join(changements)}) : ce que chacun gagne ou perd, du plus perdant au plus gagnant")
+    print(f"{'':14}{'solde avant':>13}{'après':>10}{'écart':>9}" + (f"{'en % du revenu national':>26}" if repere else ""))
+    for a, b in sorted(zip(avant, apres, strict=True), key=lambda ab: ab[1].net - ab[0].net):
+        part = f"{100 * (b.net - a.net) / a.reperes[repere]:26.3f}" if repere else ""
+        print(f"{a.nom:14}{a.net / 1e6:13.0f}{b.net / 1e6:10.0f}{(b.net - a.net) / 1e6:+9.0f}{part}")
+    if plus:
+        print(
+            "\nCe que le changement des versements fait au déficit des membres qui ont un moteur dans cette monnaie, en % du PIB"
+        )
+        print(
+            f"{'':14}{'versé en plus':>15}{'en pt de PIB':>14}{'déficit':>9}{'après':>8}{f'sous {100 * permis:.0f} %':>11}{'hausse qui y mène':>20}"
+        )
+        for a in (m for m in avant if m.taille):
+            b = relever(a, plus)
+            x = marge_de_hausse(a, tuple(plus), permis)
+            bord = "déjà au-delà" if x < 0 else f"{100 * x:.0f} %"
+            print(f"{a.nom:14}{(b.depenses - a.depenses) / 1e6:15.0f}{100 * (b.depenses - a.depenses) / a.taille:14.3f}"
+                  f"{-100 * a.epargne / a.taille:9.2f}{-100 * b.epargne / b.taille:8.2f}"
+                  f"{'oui' if lire(b, permis).fonctionnement_couvert else 'non':>11}{bord:>20}")  # fmt: skip
+        sans = sum(not m.taille for m in avant)
+        print(f"Sans moteur ici, donc sans lecture de la règle : {sans} membres sur {len(avant)}. {e['regle']['source']}.")
+    print("\nCe que le niveau au-dessus dépense chez un membre va surtout à des fermes, des régions et des entreprises :")
+    print("une baisse n'est pas lue sur le déficit de l'État. Les dépenses sont celles de la dernière année publiée,")
+    print("les versements ceux du budget de l'année suivante. Personne ne réagit. Maquette, pas un chiffrage.")
 
 
 def afficher_essai(essai: Essai) -> None:
