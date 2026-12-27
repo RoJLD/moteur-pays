@@ -71,7 +71,16 @@ class Depense:
             )
         self.promis = total
 
-    def ordonner(self, jour: date, montant: Decimal, libelle: str, piece: str, auteur: str, echeance: date | None) -> str:
+    def ordonner(
+        self,
+        jour: date,
+        montant: Decimal,
+        libelle: str,
+        piece: str,
+        auteur: str,
+        echeance: date | None,
+        inscrit_le: date | None = None,
+    ) -> str:
         m = self._lire(montant)
         if self.soldee or m > self.promis - self.du:
             raise Irregularite(
@@ -88,14 +97,23 @@ class Depense:
             auteur,
             engagement=self.engagement,
             echeance=echeance,
+            inscrit_le=inscrit_le,
         )
         self.factures.append(numero)
         return numero
 
-    def payer(self, jour: date, numero: str, tresorerie: str, auteur: str, montant: Decimal | None = None) -> None:
+    def payer(
+        self,
+        jour: date,
+        numero: str,
+        tresorerie: str,
+        auteur: str,
+        montant: Decimal | None = None,
+        inscrit_le: date | None = None,
+    ) -> None:
         if numero not in self.factures:
             raise Irregularite(f"{numero} ne concerne pas ce dossier")
-        self.comptes.regler(jour, numero, tresorerie, auteur, montant)
+        self.comptes.regler(jour, numero, tresorerie, auteur, montant, inscrit_le=inscrit_le)
 
     def terminer(self, jour: date, motif: str, auteur: str) -> None:
         """Give back the credits that will not be used."""
