@@ -283,7 +283,8 @@ Each trade reuses the forms, registers, rules, payments and claims above, and en
 the shared ledger: see its README.
 
 `institution/` ties registers, books and meetings together for any institution with members: journal, offices, general meetings, accounts
-to approve. Its `pieces/` add how money comes in and where a surplus goes, and `fabrique.py` makes an institution from a file that names
+to approve. Its `pieces/` add how money comes in, where a surplus goes and when a vote takes effect, and `fabrique.py` makes an
+institution from a file that names
 the pieces it wants: see its README.
 
 `association/` is made of fees, gifts and a result carried over, `cooperative/` of shares, sales and a surplus shared out, plus its review.

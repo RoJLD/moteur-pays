@@ -128,16 +128,52 @@ class Institution:
         """Carry out an item that only one piece knows."""
         return None
 
+    def _dire(self, point: dict) -> list[str]:
+        """What an item decides, in words anyone can read, with no name in it."""
+        r, genre = self.comptes.regles, point["genre"]
+        if genre == RESOLUTION:
+            return [str(point["texte"])]
+        if genre == BUDGET:
+            lignes = [f"{sens} {poste} : {r.ecrire_montant(r.lire_montant(m))}" for sens, poste, m, *_ in point["lignes"]]
+            return [f"Le budget {point['annee']} est voté.", *lignes]
+        if genre == COMPTES:
+            resultat = self.comptes.resultat(point["annee"])
+            return [f"Les comptes {point['annee']} sont approuvés. Résultat : {r.ecrire_montant(resultat)}"]
+        return []
+
+    def _donner_effet(self, decisions: list[tuple[dict, str]], seance: date, jour: date, auteur: str, code: str) -> list[str]:
+        """What follows the vote: decisions are carried out at once, unless a piece makes them wait."""
+        return self._executer(decisions, seance, jour, auteur, code)
+
+    def _rattraper(self, jour: date, auteur: str) -> None:
+        """In a trial: carry out what is voted and still waits."""
+
+    def _en_attente(self) -> set[int]:
+        """The years whose accounts are approved, and wait to be closed."""
+        return set()
+
+    def _partages(self) -> list:
+        """What a copy may share: rules never change, nor do entries once written."""
+        r = [self.statuts, self.registres.regles, self.comptes.regles]
+        return [*r, *self.vie, *self.comptes.entrees, *self.registres.journal, *self.registres.contenus.values()]
+
+    def _tetes(self) -> dict[str, str]:
+        """The last fingerprint of each other journal, kept in this one."""
+        return {"registres": self.registres.tete, "comptes": self.comptes.tete}
+
+    def _fichiers(self) -> list[tuple[str, list[dict]]]:
+        return [("comptes.jsonl", self.comptes.entrees)]
+
+    def _relire(self, dossier: Path) -> None:
+        """Read back what a piece keeps in a file of its own."""
+
     def _taches(self, jour: date) -> list[tuple[date | None, str]]:
         """What waits, for each piece."""
         return []
 
     def __deepcopy__(self, memo):
-        # The rules never change, nor do entries once written: sharing them keeps a copy cheap.
-        for r in (self.statuts, self.registres.regles, self.comptes.regles):
-            memo[id(r)] = r
-        for e in (*self.vie, *self.comptes.entrees, *self.registres.journal, *self.registres.contenus.values()):
-            memo[id(e)] = e
+        for x in self._partages():
+            memo[id(x)] = x
         copie = object.__new__(type(self))
         memo[id(self)] = copie
         for k, v in self.__dict__.items():
@@ -155,8 +191,7 @@ class Institution:
             raise Irregularite("Une écriture ne peut pas être datée avant la précédente")
         corps = {
             "rang": len(self.vie) + 1, "jour": jour.isoformat(), "genre": genre, "auteur": auteur, "contenu": contenu,
-            "registres": self.registres.tete, "comptes": self.comptes.tete, "precedente": self.tete,
-        }  # fmt: skip
+        } | self._tetes() | {"precedente": self.tete}  # fmt: skip
         corps = json.loads(json.dumps(corps, ensure_ascii=False, default=str))
         self._appliquer(corps)
         self.vie.append(corps | {"empreinte": empreinte(corps)})
@@ -178,10 +213,10 @@ class Institution:
         return fautes + self.registres.verifier(dernier["registres"]) + self.comptes.verifier(dernier["comptes"])
 
     def ecrire(self, dossier: Path) -> None:
-        """Three files. The journal comes last, so that after a power cut it never knows more than the others."""
+        """One file for each journal. This one comes last, so that after a power cut it never knows more than the others."""
         dossier.mkdir(parents=True, exist_ok=True)
         self.registres.ecrire(dossier / "registres.json")
-        for nom, entrees in (("comptes.jsonl", self.comptes.entrees), ("vie.jsonl", self.vie)):
+        for nom, entrees in [*self._fichiers(), ("vie.jsonl", self.vie)]:
             provisoire = dossier / f"{nom}.nouveau"
             lignes = "".join(json.dumps(e, ensure_ascii=False, sort_keys=True) + "\n" for e in entrees)
             provisoire.write_text(lignes, encoding="utf-8", newline="\n")
@@ -466,6 +501,7 @@ class Institution:
                 if motif := self._ineligible(candidat, seance):
                     raise Irregularite(f"Candidature impossible, {candidat} : {motif}")
         essai = copy.deepcopy(self)
+        essai._rattraper(seance, auteur)
         essai._executer(
             [(p, ADOPTE) for p in points if p["genre"] not in (DISCUSSION, ELECTION)], seance, seance, auteur, "essai"
         )
@@ -535,7 +571,7 @@ class Institution:
                 raise Irregularite(f"« {p['objet']} » a changé depuis le vote")
         self._noter(jour, "seance", auteur, code=code, pv=pv)
         decisions = [(p, votes[p["code"]]["issue"]) for p in r.points if votes[p["code"]]["issue"] is not None]
-        return self._executer(decisions, r.seance, jour, auteur, code)
+        return self._donner_effet(decisions, r.seance, jour, auteur, code)
 
     def _a_seance(self, c: dict, jour: date) -> None:
         self.reunions[c["code"]].pv = c["pv"]
@@ -596,8 +632,8 @@ class Institution:
     def a_faire(self, jour: date) -> list[tuple[date | None, str]]:
         """What the officers have to do, with its last day when there is one, the most urgent first. Nothing is sent."""
         s, taches = self.statuts, self._taches(jour)
-        for x in self.comptes.exercices.values():
-            if not x.clos and x.fin < jour:
+        for annee, x in self.comptes.exercices.items():
+            if not x.clos and x.fin < jour and annee not in self._en_attente():
                 limite = s.assemblee_annuelle and s.assemblee_annuelle.fin(x.fin)
                 taches.append((limite, f"Faire approuver les comptes {x.nom} par l'assemblée générale"))
         for r in self.reunions.values():
@@ -622,6 +658,7 @@ def lire_institution(classe: type[Institution], dossier: Path, statuts: StatutsI
     a = classe(statuts, institution)
     a.registres = lire_registres(dossier / "registres.json", statuts.regles_registres)
     a.comptes = lire_comptes(dossier / "comptes.jsonl", statuts.regles_comptables, institution, a.peut)
+    a._relire(dossier)
     a.vie = [json.loads(ligne) for ligne in (dossier / "vie.jsonl").read_text(encoding="utf-8").splitlines()]
     if fautes := a.verifier():
         raise Irregularite(f"Fichiers altérés. {fautes[0]}")

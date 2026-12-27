@@ -283,8 +283,9 @@ own fields, described above. A field without its piece is refused.
 | `ventes` | `ventes` | `clients` |
 | `report` | `excedent` | |
 | `partage`, with `parts` and `ventes` | `legale`, `statutaire`, `dus` | `partage` |
+| `formalites` | | `formalites`: `actes` (a file of `actes/`), `type` of act taken by the meeting, `signataire` (the office that signs) |
 
-Give either `report` or `partage`.
+Give either `report` or `partage`. Without `formalites`, a vote takes effect at once.
 
 ## communes
 

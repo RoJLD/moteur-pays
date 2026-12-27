@@ -10,6 +10,7 @@ from pathlib import Path
 from modules.institution.institution import Institution, lire_institution
 from modules.institution.pieces.cotisations import Cotisations, StatutsCotisations
 from modules.institution.pieces.dons import Dons, StatutsDons
+from modules.institution.pieces.formalites import Formalites, StatutsFormalites
 from modules.institution.pieces.partage import Partage, StatutsPartage
 from modules.institution.pieces.parts import Parts, StatutsParts
 from modules.institution.pieces.report import Report, StatutsReport
@@ -24,6 +25,7 @@ PIECES: dict[str, tuple[type[StatutsInstitution], type[Institution]]] = {
     "ventes": (StatutsVentes, Ventes),
     "report": (StatutsReport, Report),
     "partage": (StatutsPartage, Partage),
+    "formalites": (StatutsFormalites, Formalites),  # without it, a vote takes effect at once
 }
 RESULTAT = ("report", "partage")  # where the result of the year goes: exactly one
 
