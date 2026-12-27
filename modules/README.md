@@ -91,6 +91,35 @@ Against Insee's survey, shares of income and of direct taxes come within 2 point
 circuit gives every household the same reaction, so taxing the rich slows spending too much, and helping the poor lifts it too
 little.
 
+## Assistants
+
+`assistants/` lets an AI answer from the public data and the engine, draft a text, propose the answers to a form, or prepare the
+examination of a request. It never decides: each function gives back something for a person to read, and nothing is filed or sent.
+
+Who runs the model settles what it may read, in `regles/assistants/`. Claude, a service outside, reads public data only, and the code
+refuses a rule file that says otherwise. Private data of the State, the group's debates and personal data are for a model that Ollama
+runs on a machine named in the rules. The cloud models that Ollama also offers are refused, and so are proxies and redirections. Set
+`OLLAMA_NO_CLOUD=1` on that machine all the same. If a listed address leads elsewhere, through a tunnel for instance, the code cannot tell.
+
+```
+python lancer.py assistant chercher pension de réversion       # search, without any AI
+python lancer.py assistant local=qwen3:8b "Combien coûte ...?"  # a model of this machine
+python lancer.py assistant "Combien coûte ...?"                 # Claude: `pip install anthropic`, an account, and each question is billed
+```
+
+```python
+assistant = Assistant(lire_regles_assistants(chemin), Local("qwen3:8b"))
+assistant.repondre(question, sources)  # sources: Source(code, nature, contenu), only what the person who asks may already see
+assistant.rediger(demande)  # a draft that `lire_texte` accepts, and its reasons
+assistant.remplir(demarche, recit)  # values, each with the words of the person it comes from
+assistant.preparer(regle, dossier)  # points to check and questions to ask, without a decision
+```
+
+A refusal is an `Irregularite`. What a machine can check is checked: a quote must be, word for word, in what the model read; a figure
+found in nothing it read is listed; a form field must accept its value. A real quote can still be misread. Small models often misquote:
+their values are then left out. A question typed by hand may name someone: only e-mail addresses, phone, social security and account
+numbers stop it on its way outside. An answer takes from seconds to minutes, so an app must not hold a lock meanwhile.
+
 ## Dated rules
 
 `regles/` applies taxes and benefits written as TOML, each version dated and tied to its article. France's
