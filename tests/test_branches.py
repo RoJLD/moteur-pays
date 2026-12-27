@@ -172,3 +172,25 @@ def test_every_command_runs(capsys):
 def test_numbers_are_written_in_french():
     assert nombre(-1234.5, 1) == "−1 234,5"
     assert nombre(-0.01, 1) == "0,0"
+
+
+def test_eurostat_products_each_have_one_branch():
+    """Germany's table names 65 products; every branch gets its own, and none is lost."""
+    produits = ocde_branches.PRODUITS_EUROSTAT
+    assert len(produits) == 65 and set(produits.values()) == set(BRANCHES)
+    assert (produits["C29"], produits["C10T12"], produits["A02"], produits["L68A"]) == ("CL", "CA", "AZ", "LZ")
+    lus = {
+        c
+        for x in ocde_branches.Dossier(ocde_branches.RACINE / "de" / "branches").lire("symetrique")
+        for c in x["cle"].split(";")[1:]
+    }
+    assert set(produits) - lus == {"U"}  # nobody makes nor buys it
+
+
+def test_germany_keeps_what_eurostat_publishes():
+    """2021: value added of 3 288 billion, of which 94 made by cars alone, whose branch also has trains and aircraft."""
+    t = charger("de", 2021)
+    assert t.valeur_ajoutee == pytest.approx(3288243, rel=0.01)
+    assert t.comptes["CL"].valeur_ajoutee > 93795 * 0.95
+    with pytest.raises(ValueError, match="no branch table for 2020"):
+        charger("de", 2020)

@@ -1,0 +1,32 @@
+{
+  "symetrique": {
+    "titre": "Tableau entrées-sorties symétrique aux prix de base, produit par produit, millions d'euros",
+    "source": "Eurostat, jeu naio_10_cp1700, repris par DBnomics le 2026-01-22",
+    "producteur": "Eurostat",
+    "licence": "Réutilisation avec mention de la source : https://ec.europa.eu/eurostat/help/copyright-notice",
+    "url": "https://api.db.nomics.world/v22/series/Eurostat/naio_10_cp1700?dimensions=%7B%22geo%22%3A%20%5B%22DE%22%5D%2C%20%22unit%22%3A%20%5B%22MIO_EUR%22%5D%7D",
+    "extrait_le": "2026-12-27",
+    "observations": 17950,
+    "sha256": "0bdfb92937916e7f0cade94b20246f38b9b205fe2951328d69d8e8c300720686"
+  },
+  "contenu_publie": {
+    "titre": "Part du pays dans la valeur ajoutée de sa consommation ; Part du pays dans la valeur ajoutée de son investissement ; Part du pays dans la valeur ajoutée de sa demande finale intérieure ; Part étrangère dans la valeur ajoutée des exportations, en %",
+    "source": "OCDE, TiVA édition 2026",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINSH@DF_MAINSH,1.2/CONS_VA_SH+GFCF_VA_SH+FD_VA_SH+EXGR_FVA.DEU._T.D+W..A?startPeriod=2019&endPeriod=2022&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-27",
+    "observations": 12,
+    "sha256": "49900bef005a7dda811a18edb686205db79f659b755e976bf95c7eec2d62b2c0"
+  },
+  "emissions": {
+    "source": "OCDE, jeu DF_AEA",
+    "titre": "Émissions des résidents par branche et des ménages, en tonnes d'équivalent CO2",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD.SEEA,DSD_AEA@DF_AEA,1.2/DEU.A.EMISSIONS.T_CO2E.N.A+B+C10T12+C13T15+C16+C17+C18+C19+C20+C21+C22+C23+C24+C25+C26+C27+C28+C29+C30+C31_32+C33+D+E+F+G+H+I+J58+J59_60+J61+J62_63+K+L+M69_70+M71+M72+M73+M74_75+N+O+P+Q86+Q87_88+R+S+T+U+HH.GHG+CO2.RES.EMISSIONS_SEEA.?startPeriod=2019&endPeriod=2022&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-27",
+    "observations": 288,
+    "sha256": "8ecd210785865234f4dacec3e1a6fbdc6966f48ebc4ee68e553d93088b035776"
+  }
+}

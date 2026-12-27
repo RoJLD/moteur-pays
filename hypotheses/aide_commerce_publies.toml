@@ -72,3 +72,88 @@ haut = 0.075
 reactions = { ventes = 5.6, fournisseurs = 5.6 }
 source = "Commission européenne, 2025 : +0,05 % pour l'Union en 2040"
 url = "https://www.attac.at/fileadmin/user_upload/dateien/presse/downloads/economic_analysis_of_the_negotiated_outcome_of_the-NG0125012ENN.pdf"
+
+# The same studies for Germany, whose sales of the transport branch are mostly cars, and for Italy.
+
+[oenb_liberation_de]
+nom = "Droits américains d'avril 2025, revenus de toute l'Allemagne"
+essai = "droits-americains"
+pays = "de"
+mesure = "activite"
+bas = -0.45
+haut = -0.35
+reactions = { ventes = 1.24 }
+droits_chez_eux = { CL = 0.25 }
+source = "Banque nationale d'Autriche, bulletin T3/25, scénario 2 : −0,4 %"
+url = "https://www.oenb.at/en/Publications/Economics/bulletin/2025/q3-25/q3-25-2/html-version.html"
+
+[oenb_pharma_de]
+nom = "Les mêmes, médicaments compris, Allemagne"
+essai = "droits-americains"
+pays = "de"
+mesure = "activite"
+bas = -0.55
+haut = -0.45
+reactions = { ventes = 1.24 }
+droits_chez_eux = { CL = 0.25, CF = 0.20 }
+source = "Banque nationale d'Autriche, bulletin T3/25, scénario 3 : −0,5 %"
+url = "https://www.oenb.at/en/Publications/Economics/bulletin/2025/q3-25/q3-25-2/html-version.html"
+
+[oenb_pharma_branche_de]
+nom = "Les mêmes, revenus de la pharmacie, Allemagne"
+essai = "droits-americains"
+pays = "de"
+mesure = "CF"
+bas = -8.9
+haut = -5.3
+reactions = { ventes = 1.24 }
+droits_chez_eux = { CL = 0.25, CF = 0.20 }
+source = "Banque nationale d'Autriche, bulletin T3/25, scénario 3 : −7,1 %, à un quart près"
+url = "https://www.oenb.at/en/Publications/Economics/bulletin/2025/q3-25/q3-25-2/html-version.html"
+
+[oenb_liberation_it]
+nom = "Droits américains d'avril 2025, revenus de toute l'Italie"
+essai = "droits-americains"
+pays = "it"
+mesure = "activite"
+bas = -0.35
+haut = -0.25
+reactions = { ventes = 1.24 }
+source = "Banque nationale d'Autriche, bulletin T3/25, scénario 2 : −0,3 %"
+url = "https://www.oenb.at/en/Publications/Economics/bulletin/2025/q3-25/q3-25-2/html-version.html"
+
+[oenb_pharma_it]
+nom = "Les mêmes, médicaments compris, Italie"
+essai = "droits-americains"
+pays = "it"
+mesure = "activite"
+bas = -0.45
+haut = -0.35
+reactions = { ventes = 1.24 }
+droits_chez_eux = { CF = 0.20 }
+source = "Banque nationale d'Autriche, bulletin T3/25, scénario 3 : −0,4 %"
+url = "https://www.oenb.at/en/Publications/Economics/bulletin/2025/q3-25/q3-25-2/html-version.html"
+
+[oenb_pharma_branche_it]
+nom = "Les mêmes, revenus de la pharmacie, Italie"
+essai = "droits-americains"
+pays = "it"
+mesure = "CF"
+bas = -7.5
+haut = -4.5
+reactions = { ventes = 1.24 }
+droits_chez_eux = { CF = 0.20 }
+source = "Banque nationale d'Autriche, bulletin T3/25, scénario 3 : −6,0 %, à un quart près"
+url = "https://www.oenb.at/en/Publications/Economics/bulletin/2025/q3-25/q3-25-2/html-version.html"
+
+[insee_de]
+nom = "Droits américains de mai 2025, PIB par le commerce seul, Allemagne"
+essai = "droits-americains"
+pays = "de"
+mesure = "activite"
+bas = -0.25
+haut = -0.15
+reactions = { ventes = 1.0 }
+droits_chez_eux = { tous = 0.10, BZ = 0.0, CD = 0.0, CF = 0.0, CC = 0.0, CH = 0.50, CL = 0.23 }
+source = "Insee, Note de conjoncture de juin 2025 : −0,2 point"
+url = "https://www.insee.fr/en/statistiques/fichier/8595748/ndc-juin-2025-ecl6-Choc_US-eng.pdf"

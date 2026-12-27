@@ -1,0 +1,6 @@
+nom = "Italie"
+monnaie = "€"
+code = "ITA"            # the OECD's country code
+annees = [2019, 2021, 2022]   # the last one is used unless another is asked for
+arrondi = 10.0          # M EUR
+emissions = "EMISSIONS_SEEA"  # the OECD's method; reported by Istat

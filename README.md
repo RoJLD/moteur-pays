@@ -25,7 +25,7 @@ python lancer.py modeles                          # the same shocks as Mésange 
 python lancer.py controles us                     # add a country code to any of the above (fr, de, it, us, jp, kr, br)
 python lancer.py pays parametres/base-commune.toml  # same, with a settings file: one definition of debt for all
 python lancer.py pays parametres/base-maastricht.toml  # the same, in the Maastricht definition
-python lancer.py branches                         # who depends on whom, in 38 branches (France and United States)
+python lancer.py branches                         # who depends on whom, in 38 branches (France, Germany, Italy, United States)
 python lancer.py circuit                          # what a measure does once households and firms react (France)
 python lancer.py menages tva=-0.5 prestations:modestes=0.5  # who gains, who loses, among 40 kinds of households (France)
 python lancer.py reforme                          # one file per reform: cost, winners and losers, activity, debt (France)

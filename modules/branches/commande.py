@@ -1,7 +1,7 @@
 """`python lancer.py branches`: the 38 branches of a country, one of them, a scenario, or the checks.
 
 python lancer.py branches                                         # the 38 branches, France
-python lancer.py branches us                                      # another country (fr, us)
+python lancer.py branches us                                      # another country (fr, de, it, us)
 python lancer.py branches CL                                      # one branch: its suppliers, its customers
 python lancer.py branches scenarios/branches/plan-construction.toml
 python lancer.py branches importations                            # what each use contains, home and foreign

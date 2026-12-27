@@ -24,7 +24,7 @@ kind to tax rises.
 Leontief's model: fixed recipes, no shortage, income not spent again.
 
 ```
-python lancer.py branches [fr|us]          # every branch: weight, pull on the others, imports, exports
+python lancer.py branches [fr|de|it|us]          # every branch: weight, pull on the others, imports, exports
 python lancer.py branches CL               # one branch
 python lancer.py branches scenarios/branches/plan-construction.toml
 python lancer.py branches importations     # what households, government, investment and exports contain
@@ -42,6 +42,8 @@ Its checks do not all pass. Foreign content matches Insee and the OECD within 2 
 and Insee for French exports. It is 3 points above the OECD for French investment, and 4 to 6 points above it for exports. Why
 is not established; the OECD works from its own world table. A barrel 10 EUR dearer gives 0.29 point of household spending,
 against 0.31 to 0.36 at Banque de France. Emissions for domestic demand are 6 to 8 % above Insee's.
+For Italy, foreign content is found for domestic demand, and is 4 points above the OECD for investment and 7 for exports. For Germany
+nothing is within 2 points: 3 below for domestic demand, 5 above for exports.
 
 ## The circuit
 

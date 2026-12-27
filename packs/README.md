@@ -162,7 +162,9 @@ Not every series is up to date: emissions stop in 2022 for the United States, po
 ## Branches of activity
 
 `<code>/branches/pays.toml` is all a country needs: its OECD code and the years. `python -m packs.ocde_branches <code>` then
-freezes the tables beside it. France (2019, 2021, 2022) and the United States (2021, 2024) are in. South Korea publishes no
+freezes the tables beside it. France, Germany and Italy (2019, 2021, 2022) and the United States (2021, 2024) are in. Germany does not
+tell the OECD what is imported: its table is Eurostat's, read on DBnomics (`eurostat_branches.py`), where a branch is everything that
+makes its product. Its emissions follow branches of firms, so the two are close, not identical. South Korea publishes no
 such table at the OECD; Japan's does not tell imports from home products, so neither is in.
 
 ## Households

@@ -10,6 +10,7 @@ the code. Each `extraits/manifeste.json` gives the source, licence, address, dat
 | ECB, with Insee, Banque de France, Destatis, Bundesbank, Istat, Banca d'Italia | `extraits/` of `fr`, `de`, `it` | free reuse, source quoted, statistics not modified: https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html |
 | IMF | `fmi.csv`, all of `packs/br/`; the Government Finance Statistics are read on DBnomics, which republishes them unchanged | reuse with attribution; commercial reuse needs the IMF's permission: https://www.imf.org/en/about/copyright-and-terms |
 | Tesouro Nacional, Banco Central do Brasil | `packs/br/*.toml` | a few figures quoted, each with its address |
+| Eurostat, read on DBnomics, which republishes it unchanged | `packs/de/branches/extraits/symetrique.csv` | reuse with source quoted: https://ec.europa.eu/eurostat/help/copyright-notice |
 | BEA and US Treasury | `packs/us/extraits/` | public domain |
 | French ministries, public directory | `packs/fr/budget/`, `local/`, `communes/`, `annuaire/` | Licence Ouverte 2.0 |
 | Official French pages (taxes, benefits, contributions) | `packs/fr/regles/`, `regles/demarches/droits/` | rates and amounts retyped, each with its address; one comes from an unofficial site, one from a press article |

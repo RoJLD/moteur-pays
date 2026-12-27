@@ -23,10 +23,13 @@ Data are in `packs/aide_commerce/`, reactions in `hypotheses/aide_commerce.toml`
 
 ## How far to trust it
 
-2 published results of 7 are found with each study's own reactions, and all have the right sign.
+6 published results of 14 are found with each study's own reactions, and all have the right sign. Seven of them repeat for Germany and
+Italy what two of the studies say of France, so they are not independent.
 
-- The effect of American tariffs on French income is found, for the Austrian central bank and for Insee.
-- A tariff on medicines costs pharmacy less here, 1.8 % of its income against 4.5 %: only sales made from France count, not those that go
+- The effect of American tariffs on income is found for France, Germany and Italy, for the Austrian central bank. Insee's is found for
+  France, and just missed for Germany, −0.26 % against −0.2 %.
+- A tariff on medicines costs German pharmacy what the study says. It costs less here in France, 1.8 % of its income against 4.5 %, and
+  in Italy: only sales made from France count, not those that go
   through a European neighbour.
 - The end of Russian energy costs households a little more than the French council's highest figure, 0.32 % of GDP against 0.30 %.
 - For the Mercosur agreement, neither sales nor GDP match the Commission's. Its model covers the whole Union until 2040, and the
@@ -37,6 +40,6 @@ Limits:
 - Goods only. Services, investment and frozen assets are absent.
 - Total jobs are given, so a lost job is always found again elsewhere: the cost shown may be too low.
 - No shortage, no rise in world prices, and third countries do not react.
-- Only France and the United States have their branches described. For the others, the effect stops at trade.
+- France, Germany, Italy and the United States have their branches described. For the others, the effect stops at trade.
 - `episodes` shows what happened, not what the text caused. French sales to the United States rose in 2025, medicines first.
 - Aid by kind of spending for all years, by recipient since 2019. Tied aid stops in 2022.
