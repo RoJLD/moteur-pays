@@ -1,0 +1,123 @@
+# Corporate tax. No past losses, tax credits, groups, or exceptional contribution of very large companies.
+[entites.entreprise]
+nom = "Entreprise"
+
+[donnees.benefice]
+nom = "Bénéfice de l'exercice"
+entite = "entreprise"
+
+[donnees.chiffre_affaires]
+nom = "Chiffre d'affaires hors taxe"
+entite = "entreprise"
+
+[donnees.capital_personnes]
+nom = "Capital versé, détenu à 75 % au moins par des personnes"
+entite = "entreprise"
+
+[donnees.mois_exercice]
+nom = "Durée de l'exercice en mois"
+entite = "entreprise"
+defaut = 12
+
+[parametres.is_normal]
+nom = "Impôt sur les sociétés, taux normal"
+unite = "part"
+[[parametres.is_normal.versions]]
+debut = 2022-12-31
+valeur = 0.25
+source = "CGI, art. 219, I"
+lien = "https://www.impots.gouv.fr/sites/default/files/formulaires/2572-sd/2026/2572-sd_5286.pdf"
+
+[parametres.is_reduit]
+nom = "Impôt sur les sociétés, taux réduit"
+unite = "part"
+[[parametres.is_reduit.versions]]
+debut = 2022-12-31
+valeur = 0.15
+source = "CGI, art. 219, I, b"
+lien = "https://www.impots.gouv.fr/sites/default/files/formulaires/2572-sd/2026/2572-sd_5286.pdf"
+
+[parametres.is_plafond_reduit]
+nom = "Bénéfice au taux réduit, pour douze mois"
+unite = "€"
+[[parametres.is_plafond_reduit.versions]]
+debut = 2022-12-31
+valeur = 42500
+source = "CGI, art. 219, I, b"
+lien = "https://www.impots.gouv.fr/sites/default/files/formulaires/2572-sd/2026/2572-sd_5286.pdf"
+
+[parametres.is_ca_reduit]
+nom = "Chiffre d'affaires au-delà duquel le taux réduit ne s'applique plus"
+unite = "€"
+[[parametres.is_ca_reduit.versions]]
+debut = 2022-12-31
+valeur = 10000000
+source = "CGI, art. 219, I, b"
+lien = "https://www.impots.gouv.fr/sites/default/files/formulaires/2572-sd/2026/2572-sd_5286.pdf"
+
+[parametres.csb_taux]
+nom = "Contribution sociale, part de l'impôt"
+unite = "part"
+[[parametres.csb_taux.versions]]
+debut = 2022-12-31
+valeur = 0.033
+source = "CGI, art. 235 ter ZC"
+lien = "https://www.impots.gouv.fr/sites/default/files/formulaires/2572-sd/2026/2572-sd_5286.pdf"
+
+[parametres.csb_abattement]
+nom = "Contribution sociale, abattement pour douze mois"
+unite = "€"
+[[parametres.csb_abattement.versions]]
+debut = 2022-12-31
+valeur = 763000
+source = "CGI, art. 235 ter ZC"
+lien = "https://www.impots.gouv.fr/sites/default/files/formulaires/2572-sd/2026/2572-sd_5286.pdf"
+
+[parametres.csb_ca]
+nom = "Contribution sociale, chiffre d'affaires exonéré"
+unite = "€"
+[[parametres.csb_ca.versions]]
+debut = 2022-12-31
+valeur = 7630000
+source = "CGI, art. 235 ter ZC"
+lien = "https://www.impots.gouv.fr/sites/default/files/formulaires/2572-sd/2026/2572-sd_5286.pdf"
+
+[regles.benefice_imposable]
+nom = "Bénéfice imposable"
+entite = "entreprise"
+[[regles.benefice_imposable.versions]]
+debut = 2022-12-31
+formule = "max(0, arrondi(benefice))"
+source = "CGI, art. 209"
+
+[regles.benefice_reduit]
+nom = "Part au taux réduit"
+entite = "entreprise"
+[[regles.benefice_reduit.versions]]
+debut = 2022-12-31
+formule = "min(benefice_imposable, is_plafond_reduit * mois_exercice / 12) if capital_personnes and chiffre_affaires <= is_ca_reduit * mois_exercice / 12 else 0"
+source = "CGI, art. 219, I, b"
+
+[regles.impot_societes]
+nom = "Impôt sur les sociétés"
+entite = "entreprise"
+[[regles.impot_societes.versions]]
+debut = 2022-12-31
+formule = "arrondi(benefice_reduit * is_reduit + (benefice_imposable - benefice_reduit) * is_normal)"
+source = "CGI, art. 219, I"
+
+[regles.contribution_sociale]
+nom = "Contribution sociale sur l'impôt"
+entite = "entreprise"
+[[regles.contribution_sociale.versions]]
+debut = 2022-12-31
+formule = "0 if capital_personnes and chiffre_affaires < csb_ca * mois_exercice / 12 else arrondi(csb_taux * max(0, impot_societes - csb_abattement * mois_exercice / 12))"
+source = "CGI, art. 235 ter ZC"
+
+[regles.impot_societes_total]
+nom = "Impôt sur les sociétés et contribution sociale"
+entite = "entreprise"
+[[regles.impot_societes_total.versions]]
+debut = 2022-12-31
+formule = "impot_societes + contribution_sociale"
+source = "CGI, art. 219 et 235 ter ZC"

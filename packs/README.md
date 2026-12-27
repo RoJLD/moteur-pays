@@ -25,6 +25,7 @@ accounts, with the reasons for the gap; `rapprochement.py` computes the gap.
 |---|---|---|
 | `fr/budget/` | the State by programme: spent 2024, voted 2025, proposed 2026; by ministry and revenue, proposed 2025; what each operator receives, 2026 and 2027; grants to associations, 2020 | data.economie.gouv.fr |
 | `fr/local/` | municipalities, departments, regions and groupings, spent 2025 | data.economie.gouv.fr |
+| `fr/services/` | services run in books of their own (water, waste, transport), spent 2025 | data.economie.gouv.fr |
 | `fr/social/` | social security by branch, spent 2025 and proposed 2026 | the two social security bills |
 | `fr/communes/angers/` | one city, spent 2025 | data.economie.gouv.fr |
 | `fr/annuaire/` | directorates and independent authorities | api-lannuaire.service-public.fr |
@@ -177,6 +178,15 @@ By kind of household the published amounts per consumption unit are divided by t
 currency. `python -m packs.monde.extraire` freezes, for all of them at once, the OECD's table of who sells how much to whom
 (goods and services, millions of US dollars, 2015 to 2024) and each country's exports, imports and GDP. The table is
 balanced by the OECD: what one country reports as sold is what the other reports as bought.
+
+The same command freezes who holds whose public debt (the IMF's survey of portfolio investment, read through DBnomics:
+government debt securities of one country held by another's residents, in US dollars) and end-of-year exchange rates
+(the IMF's International Financial Statistics; `monnaies.toml` says under which area each currency is read).
+`python -m packs.monde.extraire creances changes` freezes the tables named and leaves the others as they are.
+
+`biens_communs.toml` describes what every country draws on: for the carbon budget, what is left before each temperature
+and the table of yearly emissions (`python -m packs.monde.extraire emissions`, Our World in Data after the Global Carbon
+Budget).
 
 To link one more country: a line in `pays.toml`, the extraction again, and its name in a scenario of `scenarios/monde/`.
 Countries are linked over the years they share.

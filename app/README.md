@@ -83,6 +83,18 @@ reads, where each figure cites its article. The app compares figures, not meanin
 - A change says from which day it is true. The page can be read as it was on a day, and as it was known on another.
 - Erasing removes what a record said, from the history too, and again if an older copy is restored.
 
+## An association
+
+- Whoever creates the group may say it is an association and pick its statutes, from `regles/associations/`. They are copied, with the
+  rules they name. The group's registers and books then serve the association too, so nothing is written twice.
+- Someone ties the account of a member to their record, never their own. The member then sees their fee and their meetings. **An office
+  gives rights in the association, a role gives rights in the group**: neither gives the other.
+- The officers enrol members, call and cash fees, note gifts, and call general meetings. What is on the agenda is tried first, so
+  that nothing impossible is voted.
+- A meeting is written down afterwards: who came, proxies, votes, second round. The minutes are read once before they are kept, then what
+  was adopted applies: accounts, budget, fees, officers. People do not vote on their own screen there, unlike in the group's sittings.
+- A current member's record cannot be closed from the registers: the departure is noted in the association, which ends their offices.
+
 ## The box
 
 Each person has one: what waits for them, what happened since they last looked, and their letters with the group. What waits goes away
@@ -124,7 +136,8 @@ problems only: nobody using a screen reader has tried it, and the simulator was 
 - Votes on a text are for, against or abstain.
 - Only a member can make a request: nobody can file one for a person who has no account. The day of the decision counts as the day the
   person learned it. Days off are weekends only, without public holidays.
-- An account and a register record about the same person are not linked: closing one leaves the other.
+- Closing an account leaves the register record of the same person, even when the association ties the two.
+- A group cannot become an association after it is founded, and its statutes do not change: they were copied that day.
 - A group founded before requests and registers existed has neither, since its rules were copied that day.
 - Costing covers France, for amounts and for figures of tax and benefit law, not for new formulas. It gives orders of magnitude,
   not an official figure. A change of law takes about five seconds to cost, and everyone waits meanwhile.

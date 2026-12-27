@@ -91,6 +91,27 @@ One file per benefit: how a granted request is paid. The sources and what they l
 | `retenue` | a `droit` that gives the most to hold back each month; left out, only what is agreed |
 | `avant_retenue`, `prescription`, `suspensif` | time before the first deduction, how far back a month is corrected, whether contesting stops the deductions |
 
+## impots
+
+One file per tax. `procedures/` holds what the taxes of a country share: interest by the month, surcharges, time to answer, to claim
+and to recover. `controles/` holds criteria to choose returns to check; the only one is invented. A due day is `{ mois = 1, jour = 24 }`:
+the 24th of the first month after the period.
+
+| Field | What it sets |
+|---|---|
+| `periode`, `declaration`, `paiement` | `annee`, `mois` or `trimestre`, and the last days to declare and to pay |
+| `etabli` | `spontane`: paid with the return. `avis`: paid `delai_avis` after a notice, never late before `pas_avant` |
+| `calcul`, `loi` | a `droit` (see demarches) that gives the tax, under the law of the end of the period (`fin`) or of the last day to declare (`declaration`) |
+| `credit`, `credit_min` | the rule that gives what is owed back, and the smallest refund |
+| `interets`, `par_exercice` | from when a correction bears interest |
+| `assiette`, `tolerance` | a good-faith mistake up to that share of the base bears none |
+| `majoration_paiement`, `mise_en_demeure`, `remise` | surcharge for late payment; whether a formal notice comes before the tax is set without a return; whether the tax itself can be waived |
+
+## douane
+
+`forfaits` are amounts per category of goods, each with its dates and its ceiling; `droit = true` when it replaces the tariff.
+`positions` is an extract of the tariff. `part_union` is the share of duties that a customs union receives.
+
 ## registres
 
 | Field | What it sets |
@@ -237,3 +258,13 @@ one for each kind of decision: `ordinaire`, `election`, and others such as `stat
   `mesure`, `max` or `min`, `par` (for each home, say), `usages` it is limited to, and `debut` and `fin`. An area may be
   `urbaine`, `protege`, need an `accord`, or have `silence_refus`.
 - A cadastre: `parcelles`, each with its `contour` in metres, and its `detenteurs` as codes with shares.
+
+## services
+
+| Field | What it sets |
+|---|---|
+| `regles`, `parts` | dated rules that price the service; each part names its rule, who receives it (`vers`) and its `operation` |
+| `quantite`, `duree`, `unite` | the data that hold what was used and the share of a year billed |
+| `paiement`, `relances` | time to pay, then each reminder with its own time; `apres_aide` waits for the answer to a request for help |
+| `fuite` | beyond `facteur` times the usual use of the last `annees`, the excess is given back if a repair is proved within `attestation` |
+| `aide`, `coupure_interdite` | how long a request for help holds reminders back; whether a main home can be cut off |

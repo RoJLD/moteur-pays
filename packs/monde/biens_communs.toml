@@ -1,0 +1,24 @@
+# What no country owns and every country draws on. Each has a frozen table of who uses how much a year, and thresholds:
+# what is left before each is crossed, counted from the start of `depuis`.
+
+[climat]
+nom = "Budget carbone"
+usage = "Émissions de CO2, combustibles fossiles et usage des terres"
+unite = "Mt CO2"
+table = "emissions"
+depuis = 2026
+source = "Global Carbon Project, Global Carbon Budget 2025, « Key Targets 2025 »"
+url = "https://globalcarbonbudget.org/key-targets-2025"
+# The page gives no probability of staying under each temperature for these amounts.
+
+[climat.seuils."1,5 °C"]
+reste = 170_000  # Mt CO2 from January 2026
+annees_publiees = 4  # "roughly", at the current level of emissions
+
+[climat.seuils."1,7 °C"]
+reste = 525_000
+annees_publiees = 12
+
+[climat.seuils."2 °C"]
+reste = 1_055_000
+annees_publiees = 25

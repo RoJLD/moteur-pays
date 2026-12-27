@@ -1,0 +1,50 @@
+nom = "Douane française, importations de pays hors de l'Union européenne"
+source = "Code des douanes de l'Union, art. 70 à 72, 103, 108 et 121 ; code général des impôts, art. 292 ; fiches de douane.gouv.fr lues le 27 décembre 2026 : valeur en douane, calcul des droits et taxes, droit forfaitaire de 3 €, petits colis, TVA à l'importation. Part gardée par la France : Parlement européen, fiche 1.4.1"
+tva = 0.20  # the rate of most goods; a position can have its own
+part_union = "3/4"
+cadeau = 45  # between private persons, up to that value: nothing is due
+franchise = 150  # up to that value, no duty by the tariff
+paiement = { jours = 10 }
+notification = { mois = 36 }
+remboursement = { mois = 36 }
+
+# Charges by category of goods. A category is a six-digit position of the tariff.
+[[forfaits]]
+nom = "Taxe française sur les petits colis"
+montant = 2
+debut = 2026-03-01
+fin = 2026-07-01
+seuil = 150
+[[forfaits]]
+nom = "Droit de douane forfaitaire"
+montant = 3
+debut = 2026-07-01
+fin = 2028-07-01
+seuil = 150
+droit = true
+[[forfaits]]
+nom = "Frais de traitement"
+montant = 2
+debut = 2026-11-01
+
+# A few positions, to show the calculation. The whole tariff is in TARIC, by ten-digit code and by origin.
+[positions.610910]
+nom = "T-shirts en coton"
+taux = 0.12
+[positions.851713]
+nom = "Smartphones"
+taux = 0
+[positions.711311]
+nom = "Bijoux en argent"
+taux = 0.025
+[positions.711790]
+nom = "Bijoux fantaisie"
+taux = 0.04
+[positions.910211]
+nom = "Montres"
+taux = 0.045
+minimum = 0.3
+maximum = 0.8
+[positions.570210]
+nom = "Tapis kilim tissés à la main"
+taux = 0.03

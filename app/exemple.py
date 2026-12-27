@@ -2,6 +2,7 @@
 
 from datetime import date, timedelta
 
+from app.association import majorites, tarifs
 from app.demandes import Envoi
 from app.groupe import Groupe
 from app.magasin import Magasin
@@ -16,8 +17,9 @@ REGLES = {
     "participation": "exemple-groupe",
     "conservation": "exemple-groupe",
     "vie_privee": "exemple-groupe",
-    "registres": "exemple-petite-institution",
+    "registres": "fr-association",
     "comptabilite": "fr-association",
+    "association": "exemple-fr-statuts",
 }
 TVA = """## Article 1
 
@@ -73,7 +75,7 @@ def groupe_invente() -> tuple[Groupe, dict[str, tuple[str, str]]]:
     g.decider_demande(alix, prime, "accord", "")
     fiches = [
         ("personnes", {"nom": "Exemple", "prenom": "Camille"}),
-        ("adresses", {"voie": "3 rue des Essais", "code_postal": "00000", "localite": "Ville-Modèle", "pays": "FR"}),
+        ("adresses", {"voie": "3 rue des Essais", "code_postal": "00000", "ville": "Ville-Modèle"}),
         ("biens", {"nature": "matériel", "designation": "Four à pain", "reference": "M-1", "valeur": 850}),
     ]
     camille, adresse, four = (g.ecrire_registre(alix, lambda r, jour, par, x=x: r.inscrire(jour, *x, par)) for x in fiches)
@@ -95,5 +97,35 @@ def groupe_invente() -> tuple[Groupe, dict[str, tuple[str, str]]]:
                      "libelle": "Assurance de l'année", "piece": "Facture A-88"}),
     ):  # fmt: skip
         g.ecrire_comptes(alix, forme, valeurs)
+    tarif = next(iter(tarifs(g.atelier(alix))))
+    bureau = [
+        {"b_fonction": f, "nom": "Exemple", "prenom": p, "naissance": date(n, 5, 2), "a_tarif": tarif, "a_compte": p}
+        for f, p, n in (("Présidence", "Alix", 1980), ("Trésorerie", "Noa", 1991), ("Secrétariat", "Sacha", 1975))
+    ]
+    g.agir(alix, "fondation", {"nom": "Atelier citoyen", "bureau": bureau})
+    membre = {
+        "nom": "Exemple",
+        "prenom": "Lou",
+        "naissance": date(1988, 3, 9),
+        "courriel": "lou@exemple.fr",
+        "a_tarif": tarif,
+        "a_compte": "Lou",
+    }
+    g.agir(sacha, "adhesion", membre)
+    x = g.atelier(noa)
+    majorite = next(iter(majorites(x)))
+    for rang, due in enumerate(x.dues()[:2], 2):
+        g.agir(noa, "encaissement", {"appel": due, "jour": jour, "par": "512 Banque", "piece": f"Remise {rang}"})
+    g.agir(
+        noa,
+        "don",
+        {"jour": jour, "montant": 150, "donateur": "Exemple Lou", "par": "512 Banque", "piece": "Virement 8", "projet": "four"},
+    )
+    g.agir(alix, "assemblee", {
+        "seance": jour + timedelta(days=21), "discussions": [{"objet": "Rapport moral"}], "depuis": date(annee + 1, 9, 1),
+        "tarifs": [{"a_tarif": tarif, "montant": 45}],
+        "resolutions": [{"objet": "Four partagé", "texte": "Le four sert aussi aux voisins, le dimanche.", "vote": majorite}],
+        "elections": [{"fonction": "Secrétariat", "candidat": f"Exemple {p}"} for p in ("Lou", "Sacha")],
+    })  # fmt: skip
     roles = {alix: "qui organise, préside et publie", noa: "membre", sacha: "membre", lou: "membre"}
     return g, {c: (m.noms()[c], r) for c, r in roles.items()}
