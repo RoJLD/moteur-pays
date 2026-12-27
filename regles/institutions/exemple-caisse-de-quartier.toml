@@ -1,0 +1,24 @@
+nom = "Statuts d'une caisse de quartier"
+source = "Exemple inventé, sans loi derrière lui : une décision n'y compte qu'une fois affichée. À remplacer par vos statuts"
+# Runs with `python lancer.py institution caisse`.
+pieces = ["cotisations", "report", "formalites"]
+
+registres = "fr-association"
+comptabilite = "fr-association"
+assemblee = "exemple-association"
+votes = { ordinaire = "exemple-majorite-simple", election = "exemple-election-bureau" }
+comptes = { cotisations = "756", excedent = "110", deficit = "119" }
+mandat = { mois = 24 }
+assemblee_annuelle = { mois = 6 }
+
+[formalites]
+actes = "exemple-association"  # `regles/actes/`: publication only. "fr-commune" also asks to send each act
+type = "resolution"
+signataire = "presidence"
+
+[tarifs]
+foyer = { nom = "Un foyer", montant = 20 }
+
+[fonctions]
+presidence = { nom = "Présidence", minimum = 1, gestes = ["convoquer", "inscrire", "publier", "declarer", "budgeter", "cloturer"] }
+tresorerie = { nom = "Trésorerie", minimum = 1, gestes = ["inscrire", "encaisser", "budgeter", "engager", "ordonner", "payer", "ecrire", "cloturer"] }

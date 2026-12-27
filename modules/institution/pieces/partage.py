@@ -91,7 +91,9 @@ class Partage(Ventes, Parts):
             return Repartition(0, 0, {}, {}, 0)
         pertes = min(resultat, max(0, self.comptes.solde(self.statuts.comptes["deficit"])))
         net = resultat - pertes
-        manque = max(0, self.montant_capital() - self.reserves())
+        # The capital at the end of that year: shares taken since then change nothing to what is put to the vote.
+        capital = sum(m.parts for m in self.capital if m.jour <= self.comptes.exercice(annee).fin) * self.statuts.valeur
+        manque = max(0, capital - self.reserves())
         legale = min(manque, -(-net * p.reserve.numerator // p.reserve.denominator))
         interets = self._interets(annee, taux)
         reste = net - legale - sum(interets.values())
@@ -151,6 +153,14 @@ class Partage(Ventes, Parts):
 
     def _a_reversement(self, c: dict, jour: date) -> None:
         del self.a_verser[c["membre"]]
+
+    def _dire(self, point: dict) -> list[str]:
+        dits = super()._dire(point)
+        if point["genre"] == COMPTES and (x := self._repartition(point)).legale + x.dus + x.statutaire:
+            m = self.comptes.regles.ecrire_montant
+            dits += [f"Mis en réserve : {m(x.legale + x.statutaire)}", f"Intérêts des parts : {m(sum(x.interets.values()))}"]
+            dits += [f"Ristournes, selon les achats : {m(sum(x.ristournes.values()))}"]
+        return dits
 
     def _avant_oubli(self, membre: str) -> None:
         super()._avant_oubli(membre)

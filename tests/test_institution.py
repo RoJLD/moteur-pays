@@ -18,6 +18,7 @@ TABLES = {
     "cotisations": '[tarifs]\nplein = { nom = "Plein", montant = 10 }',
     "parts": "[parts]\nvaleur = 20",
     "partage": '[partage]\nreserve = "3/20"\ninteret_max = "3/100"',
+    "formalites": '[formalites]\nactes = "fr-commune"\ntype = "deliberation"\nsignataire = "gestion"',
 }
 COMPTES = {
     "cotisations": 'cotisations = "75"', "dons": 'dons = "75"', "ventes": 'ventes = "707"', "report": 'excedent = "110"',
@@ -30,6 +31,7 @@ VALIDES = [
     for resultat in ("report", "partage")
     if resultat == "report" or {"parts", "ventes"} <= set(libres)
 ]
+VALIDES += [[*pieces, "formalites"] for pieces in VALIDES]
 
 
 def d(mois, jour=1, annee=2027):
@@ -51,10 +53,10 @@ registres = "fr-association"
 comptabilite = "fr-cooperative"
 assemblee = "exemple-cooperative"
 votes = {{ ordinaire = "exemple-majorite-simple", election = "exemple-election-bureau" }}
-comptes = {{ {", ".join([COMPTES[p] for p in pieces] + ['deficit = "119"'])} }}
+comptes = {{ {", ".join([COMPTES[p] for p in pieces if p in COMPTES] + ['deficit = "119"'])} }}
 vote = {{ a_jour = true }}
 [fonctions]
-gestion = {{ nom = "Gestion", nombre = 2, minimum = 1, gestes = {gestes + ["vendre"] * ("ventes" in pieces)} }}
+gestion = {{ nom = "Gestion", nombre = 2, minimum = 1, gestes = {gestes + ["vendre"] * ("ventes" in pieces) + ["publier"] * ("formalites" in pieces)} }}
 """
     chemin = tmp_path / "statuts.toml"
     chemin.write_text("\n".join([texte, *(TABLES[p] for p in pieces if p in TABLES)]), encoding="utf-8")
@@ -101,6 +103,12 @@ def test_every_set_of_pieces_lives_a_year(tmp_path, pieces):
     s.arriver(lou, noa, alix)
     s.voter("c", dict.fromkeys([lou, noa, alix], "pour"))
     x.conclure(d(1, 26, 2028), code, s.lever(), lou)
+    if "formalites" in pieces:
+        assert x.comptes.exercices[2027].clos is None
+        for formalite in ("publication", "transmission"):
+            x.accomplir(d(1, 27, 2028), "DEL-2028-001", formalite, lou)
+        x.executer(d(1, 28, 2028), "DEL-2028-001", lou)
+    assert x.comptes.exercices[2027].clos
     if "report" in pieces:
         assert -x.comptes.solde("110") == attendu
     else:
@@ -224,3 +232,146 @@ def test_the_example_can_be_read(capsys):
     sortie = capsys.readouterr().out
     assert "475,00 €" in sortie and "Noa : 225,00 €" in sortie
     assert lancer_institution(["x"]) == 2
+
+
+# --- Votes that wait for their formalities
+
+
+def voter(x, qui, jour, *points):
+    """A meeting where all vote for, and its minutes recorded the day after."""
+    code = x.convoquer(date.fromordinal(jour.toordinal() - 20), jour, points, qui[0])
+    s = x.ouvrir_seance(code, qui[0])
+    s.arriver(*qui)
+    for p in points:
+        s.voter(p["code"], dict.fromkeys(qui, p["candidats"][0] if p["genre"] == "election" else "pour"))
+    return x.conclure(date.fromordinal(jour.toordinal() + 1), code, s.lever(), qui[0])
+
+
+def caisse(tmp_path, *changements):
+    texte = (REGLES / "institutions" / "exemple-caisse-de-quartier.toml").read_text(encoding="utf-8")
+    for avant, apres in changements:
+        assert avant in texte
+        texte = texte.replace(avant, apres, 1)
+    (tmp_path / "caisse.toml").write_text(texte, encoding="utf-8")
+    x = creer(tmp_path / "caisse.toml", "essai")
+    bureau = {"presidence": [(fiche("Lou"), "foyer")], "tresorerie": [(fiche("Noa"), "foyer")]}
+    codes = x.fonder(d(1), {"nom": "Essai"}, bureau, d(1), d(12, 31))
+    return x, (codes["presidence"][0], codes["tresorerie"][0])
+
+
+def tarif(montant, depuis, code="t"):
+    return {"code": code, "genre": "tarifs", "objet": "Cotisation", "montants": {"foyer": montant}, "depuis": depuis}
+
+
+def test_a_vote_changes_nothing_until_it_is_published_and_sent(tmp_path):
+    x, qui = caisse(tmp_path, ('"exemple-association"  #', '"fr-commune"  #'), ('type = "resolution"', 'type = "deliberation"'))
+    faits = voter(x, qui, d(2, 10), tarif(25, d(3)))
+    assert faits == ["DEL-2027-001, Cotisation : publication, transmission à faire"] and x.tarif("foyer", d(4)) == 2_000
+    assert x.accomplir(d(2, 12), "DEL-2027-001", "publication", qui[0]) is None
+    with pytest.raises(Irregularite, match="transmission à faire"):
+        x.executer(d(2, 13), "DEL-2027-001", qui[0])
+    assert (None, "DEL-2027-001, Cotisation : transmission à faire") in x.a_faire(d(2, 13))
+    with pytest.raises(Irregularite, match="ne permet pas de publier"):
+        x.accomplir(d(2, 14), "DEL-2027-001", "transmission", qui[1])
+    assert x.accomplir(d(2, 14), "DEL-2027-001", "transmission", qui[0]) == d(2, 14)
+    assert (None, "Exécuter DEL-2027-001, Cotisation") in x.a_faire(d(2, 14))
+    assert x.executer(d(2, 15), "DEL-2027-001", qui[0]) == "Cotisations fixées"
+    assert (x.tarif("foyer", d(2, 28)), x.tarif("foyer", d(3))) == (2_000, 2_500)
+    with pytest.raises(Irregularite, match="déjà fait"):
+        x.executer(d(2, 16), "DEL-2027-001", qui[0])
+    assert not any("DEL-" in t for _, t in x.a_faire(d(2, 16)))
+
+
+def test_a_decision_does_not_reach_back_before_it_was_published(tmp_path):
+    x, qui = caisse(tmp_path)
+    voter(x, qui, d(2, 10), tarif(25, d(3)))
+    x.accomplir(d(3, 15), "RES-2027-001", "publication", qui[0])
+    x.executer(d(4, 2), "RES-2027-001", qui[0])
+    assert (x.tarif("foyer", d(3, 14)), x.tarif("foyer", d(3, 15))) == (2_000, 2_500)
+
+
+def test_a_cancelled_act_never_takes_effect(tmp_path):
+    x, qui = caisse(tmp_path)
+    voter(x, qui, d(2, 10), tarif(25, d(3)))
+    with pytest.raises(Irregularite, match="dit pourquoi"):
+        x.annuler_acte(d(2, 12), "RES-2027-001", " ", qui[0])
+    x.annuler_acte(d(2, 12), "RES-2027-001", "Erreur de montant", qui[0])
+    with pytest.raises(Irregularite, match="rien à exécuter"):
+        x.executer(d(3), "RES-2027-001", qui[0])
+    assert not any("RES-" in t for _, t in x.a_faire(d(3))) and x.tarif("foyer", d(4)) == 2_000
+
+
+def test_elections_count_at_once_and_words_have_nothing_to_carry_out(tmp_path):
+    x, qui = caisse(tmp_path)
+    election = {"code": "p", "genre": "election", "objet": "Présidence", "fonction": "presidence", "candidats": [qui[1]]}
+    voeu = {"code": "v", "genre": "resolution", "objet": "Un vœu", "texte": "Planter un arbre."}
+    faits = voter(x, qui, d(2, 10), election, voeu)
+    assert faits == ["RES-2027-001, Un vœu : publication à faire", "Présidence : nouveau mandat"]
+    # The act is signed by whoever presided over the institution that day, by a code: the name can still be erased.
+    assert x.actes.actes()["RES-2027-001"]["signataire"] == qui[0] and x.effets == {}
+    x.accomplir(d(2, 12), "RES-2027-001", "publication", qui[1])
+    assert "Planter un arbre." in x.actes.journal(d(2), d(2, 28)) and not any("RES" in t for _, t in x.a_faire(d(2, 12)))
+    with pytest.raises(Irregularite, match="écrire ce qui est décidé"):
+        x.convoquer(d(3), d(3, 25), [voeu | {"texte": " "}], qui[1])
+
+
+def test_the_next_meeting_may_build_on_what_still_waits(tmp_path):
+    x, qui = caisse(tmp_path)
+    voter(x, qui, d(1, 25, 2028), {"code": "c", "genre": "comptes", "objet": "Comptes", "annee": 2027})
+    assert not any("Faire approuver les comptes" in t for _, t in x.a_faire(d(1, 27, 2028)))
+    # The year 2028 opens with the accounts, and those wait: the budget is still accepted on the agenda.
+    lignes = [["recette", "756", 40], ["depense", "61", 40]]
+    code = x.convoquer(d(1, 27, 2028), d(2, 20, 2028), [{"code": "b", "genre": "budget", "objet": "Budget", "annee": 2028, "lignes": lignes}], qui[0])  # fmt: skip
+    assert x.reunions[code].textes["b"] and 2028 not in x.comptes.exercices
+
+
+def test_accounts_changed_after_the_vote_go_back_to_the_meeting(tmp_path):
+    x, qui = caisse(tmp_path)
+    voter(x, qui, d(1, 25, 2028), {"code": "c", "genre": "comptes", "objet": "Comptes", "annee": 2027})
+    x.accomplir(d(1, 27, 2028), "RES-2028-001", "publication", qui[0])
+    x.encaisser(d(12, 30), next(iter(x.appels)), "512", "Reçu oublié", qui[1], inscrit_le=d(1, 28, 2028))
+    with pytest.raises(Irregularite, match="voter de nouveau"):
+        x.executer(d(1, 29, 2028), "RES-2028-001", qui[0])
+
+
+def test_shares_taken_after_the_year_do_not_change_what_was_voted(tmp_path):
+    x = creer(ecrire(tmp_path, ["parts", "ventes", "partage", "formalites"]), "essai")
+    lou = x.fonder(d(1), {"nom": "Essai"}, {"gestion": [(fiche("Lou"), 1)]}, d(1), d(12, 31))["gestion"][0]
+    x.vendre(d(2), 1_000, "512", "Caisse", lou, lou)
+    voter(x, [lou], d(1, 25, 2028), {"code": "c", "genre": "comptes", "objet": "Comptes", "annee": 2027, "ristournes": 100})
+    x.comptes.ouvrir(d(1, 1, 2028), d(12, 31, 2028), lou, inscrit_le=d(1, 27, 2028))
+    x.souscrire(d(1, 27, 2028), lou, 50, lou)
+    for formalite in ("publication", "transmission"):
+        x.accomplir(d(1, 28, 2028), "DEL-2028-001", formalite, lou)
+    x.executer(d(1, 29, 2028), "DEL-2028-001", lou)
+    assert x.a_verser == {lou: 10_000} and x.comptes.solde("1061") == -2_000
+
+
+@pytest.mark.parametrize(
+    "avant, apres, attendu",
+    [
+        ('type = "resolution"', 'type = "loi"', "`type` is one of"),
+        ('signataire = "presidence"', 'signataire = "maire"', "`signataire` is one of"),
+        ('"publier", ', "", "no office may"),
+    ],
+)
+def test_formalities_that_could_never_be_done_are_refused(tmp_path, avant, apres, attendu):
+    with pytest.raises(ValueError, match=attendu):
+        caisse(tmp_path, (avant, apres))
+
+
+def test_an_altered_register_of_acts_is_refused(tmp_path):
+    x, qui = caisse(tmp_path)
+    voter(x, qui, d(2, 10), tarif(25, d(3)))
+    x.ecrire(tmp_path / "dossier")
+    y = relire(tmp_path / "dossier", tmp_path / "caisse.toml", "essai")
+    assert list(y.effets) == ["RES-2027-001"] and y.a_faire(d(2, 12)) == x.a_faire(d(2, 12))
+    (tmp_path / "dossier" / "actes.jsonl").write_text("", encoding="utf-8")
+    with pytest.raises(Irregularite, match="altérés"):
+        relire(tmp_path / "dossier", tmp_path / "caisse.toml", "essai")
+
+
+def test_the_fund_can_be_read(capsys):
+    assert lancer_institution(["caisse"]) == 0
+    sortie = capsys.readouterr().out
+    assert "Le 14/03/2027 : 20,00 €" in sortie and "Le 15/03/2027 : 25,00 €" in sortie

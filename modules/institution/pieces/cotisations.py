@@ -287,6 +287,16 @@ class Cotisations(Encaissements):
 
     # --- What the general meeting decides, and what waits
 
+    def _dire(self, point: dict) -> list[str]:
+        if point["genre"] != TARIFS:
+            return super()._dire(point)
+        r, depuis = self.comptes.regles, date.fromisoformat(str(point["depuis"]))
+        montants = [
+            f"{self.statuts.tarifs[k].nom if k in self.statuts.tarifs else k} : {r.ecrire_montant(r.lire_montant(m))}"
+            for k, m in point["montants"].items()
+        ]
+        return [f"Cotisations à partir du {depuis:%d/%m/%Y} :", *montants]
+
     def _decider_autre(self, point: dict, jour: date, auteur: str, acte: str) -> str | None:
         if point["genre"] != TARIFS:
             return super()._decider_autre(point, jour, auteur, acte)
