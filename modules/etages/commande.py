@@ -4,13 +4,44 @@ from pathlib import Path
 
 from modules.etages.controles import controler
 from modules.etages.essai import DEFAUT, Essai, fiche, lancer, lire_essai
-from modules.etages.etage import additionner, effort, lire, marge, perte
+from modules.etages.etage import additionner, effort, lire, marge, marge_de_hausse, perte
 
 SIGNES = {"ok": "passe", "echec": "ÉCHOUE", "absent": "à venir", "partiel": "incomplet"}
 
 
+def afficher_versements(essai: Essai) -> None:
+    """A level whose members pay the upper one: what a rise costs each, and where it leaves them against the rule."""
+    e = fiche(essai.etage)
+    avant, apres = lancer(essai)
+    sortes, permis = tuple(e["versements"]), e["regle"]["deficit_permis"] / 100
+    print(f"{essai.nom}\nHypothèse écrite avant l'essai : {essai.hypothese}\n")
+    print(f"{e['nom']}, {e['annee']}, ce que chacun verse au niveau au-dessus, en millions de {e['monnaie']}")
+    print(f"{'':16}" + "".join(f"{k:>12}" for k in (*sortes, "ensemble")))
+    for m in (*avant, additionner(avant, "Ensemble")):
+        print(f"{m.nom:16}" + "".join(f"{x / 1e6:12.0f}" for x in (*(m.verses[k] for k in sortes), sum(m.verses.values()))))
+    hausses = ", ".join(f"{k} +{100 * v:.0f} %" for k, v in essai.hausses.items())
+    print(f"\nAprès la hausse ({hausses}), pour les membres qui ont un moteur dans cette monnaie. Déficit en % du PIB.")
+    print(
+        f"{'':16}{'en plus':>10}{'en pt de PIB':>14}{'déficit':>9}{'après':>8}{f'sous {100 * permis:.0f} %':>11}{'hausse qui y mène':>20}"
+    )
+    for a, b in zip(avant, apres, strict=True):
+        if not a.taille:
+            continue
+        plus, x = b.depenses - a.depenses, marge_de_hausse(a, tuple(essai.hausses), permis)
+        bord = "déjà au-delà" if x < 0 else f"{100 * x:.0f} %"
+        print(f"{a.nom:16}{plus / 1e6:10.0f}{100 * plus / a.taille:14.3f}{-100 * a.epargne / a.taille:9.2f}"
+              f"{-100 * b.epargne / b.taille:8.2f}{'oui' if lire(b, permis).fonctionnement_couvert else 'non':>11}{bord:>20}")  # fmt: skip
+    sans = [m.nom for m in avant if not m.taille]
+    print(f"Sans moteur ici, donc sans lecture de la règle : {len(sans)} membres sur {len(avant)}.")
+    print(f"\nRègle lue : {e['regle']['source']}.")
+    print("Les comptes de chaque État sont ceux que son moteur projette, sans rien y changer. Ce que l'Union fait de l'argent")
+    print("et ce que chaque État en reçoit ne sont pas dans le dépôt. Personne ne réagit. Maquette, pas un chiffrage.")
+
+
 def afficher_essai(essai: Essai) -> None:
     e = fiche(essai.etage)
+    if e.get("versements"):
+        return afficher_versements(essai)
     avant, apres = lancer(essai)
     sortes = tuple(e["transferts"])
     print(f"{essai.nom}\nHypothèse écrite avant l'essai : {essai.hypothese}\n")

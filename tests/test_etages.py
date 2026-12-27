@@ -5,7 +5,7 @@ import pytest
 
 from modules.etages.controles import controler
 from modules.etages.essai import DEFAUT, lancer, lire_essai, membres
-from modules.etages.etage import Membre, additionner, couper, effort, lire, marge, perte
+from modules.etages.etage import Membre, additionner, couper, effort, lire, marge, marge_de_hausse, perte, relever
 
 A = Membre("a", 100.0, 80.0, 15.0, {"dotations": 20.0, "impot": 40.0})
 B = Membre("b", 50.0, 49.0, 5.0, {"dotations": 30.0, "impot": 0.0})
@@ -41,7 +41,7 @@ def test_members_add_up_kind_by_kind():
 
 def test_the_layer_names_no_country_and_no_grant():
     texte = (Path(__file__).parent.parent / "modules" / "etages" / "etage.py").read_text(encoding="utf-8").lower()
-    assert not any(mot in texte for mot in ("france", "région", "region", "tva", "dotation", "etat", "état"))
+    assert not any(mot in texte for mot in ("france", "région", "region", "tva", "dotation", "etat", "état", "union", "europ"))
 
 
 def test_fourteen_regions_are_read_and_their_share_of_vat_dwarfs_their_grants():
@@ -84,3 +84,47 @@ def test_a_scenario_needs_its_hypothesis_a_known_level_and_transfers_of_its_own(
         faux.write_text(texte.replace(avant, apres, 1), encoding="utf-8")
         with pytest.raises(ValueError, match=message):
             lire_essai(faux)
+
+
+PAYS = Membre("p", 480.0, 500.0, 0.0, {}, {"quote": 10.0, "droits": 2.0}, 1000.0)
+
+
+def test_a_rise_adds_its_share_of_one_kind_of_payment_to_spending():
+    apres = relever(PAYS, {"quote": 0.5})
+    assert apres.depenses == 505.0 and apres.verses == {"quote": 15.0, "droits": 2.0} and apres.recettes == PAYS.recettes
+    assert relever(PAYS, {}) == PAYS
+    with pytest.raises(ValueError, match="no payment called lune"):
+        relever(PAYS, {"lune": 0.1})
+
+
+def test_a_rule_that_allows_a_deficit_is_read_against_the_member_s_size():
+    # A deficit of 2 % of its size, 3 % allowed: 10 more of spending is the edge, which is the whole of the quota again.
+    assert lire(PAYS, 0.03).fonctionnement_couvert and not lire(PAYS).fonctionnement_couvert
+    assert marge_de_hausse(PAYS, ("quote",), 0.03) == pytest.approx(1.0)
+    assert lire(relever(PAYS, {"quote": 1.0}), 0.03).fonctionnement_couvert
+    assert not lire(relever(PAYS, {"quote": 1.01}), 0.03).fonctionnement_couvert
+    assert effort(relever(PAYS, {"quote": 2.0}), 0.03) == pytest.approx(10.0)
+
+
+def test_a_tenth_off_the_share_of_vat_breaks_one_region_and_more_than_a_quarter_of_departments():
+    for nom, non_couverts, deficits in (("tva-moins-10", 1, 0), ("departements-tva-moins-10", 28, 1)):
+        _, apres = lancer(lire_essai(DEFAUT.parent / f"{nom}.toml"))
+        lectures = [lire(m) for m in apres]
+        assert sum(not x.capital_couvert for x in lectures) == non_couverts
+        assert sum(not x.fonctionnement_couvert for x in lectures) == deficits
+    assert len(apres) == 95 and 28 / 95 > 0.25  # written before the run: more than a quarter, fewer than five in deficit
+
+
+def test_the_union_s_members_pay_what_its_budget_publishes_and_three_have_an_engine():
+    essai = lire_essai(DEFAUT.parent / "ue-ressource-rnb-plus-10.toml")
+    avant, apres = lancer(essai)
+    assert len(avant) == 27 and [m.nom for m in avant if m.taille] == ["Allemagne", "France", "Italie"]
+    assert {c.nom: c.etat for c in controler(essai)} == {
+        "Addition": "ok", "Miroir": "partiel", "Sans baisse": "ok", "Autre membre": "partiel",
+    }  # fmt: skip
+    cout = {a.nom: (b.depenses - a.depenses) / a.taille for a, b in zip(avant, apres, strict=True) if a.taille}
+    # Written before the run: 0.06 to 0.08 point of GDP each, within 0.01 of each other.
+    assert all(0.0006 < x < 0.0008 for x in cout.values()) and max(cout.values()) - min(cout.values()) < 0.0001
+    italie = next(m for m in avant if m.nom == "Italie")
+    assert lire(next(m for m in apres if m.nom == "Italie"), 0.03).fonctionnement_couvert  # written before: it stays under 3 %
+    assert 0.1 < marge_de_hausse(italie, ("rnb",), 0.03) < 0.2  # written before: more than 50 %. It did not hold.

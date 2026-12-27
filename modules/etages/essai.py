@@ -1,16 +1,16 @@
 """Read a scenario on a level and run it: what the upper level cuts, and how each member stands after."""
 
 import tomllib
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from importlib import import_module
 from pathlib import Path
 
 from modules.dette_publique.scenarios import RACINE
-from modules.etages.etage import Membre, couper
+from modules.etages.etage import Membre, couper, relever
 
 DOSSIER = RACINE / "scenarios" / "etages"
 DEFAUT = DOSSIER / "dotations-moins-10.toml"
-CHAMPS = {"nom", "hypothese", "ecrite_le", "etage", "baisse"}
+CHAMPS = {"nom", "hypothese", "ecrite_le", "etage", "baisse", "hausse"}
 
 
 @dataclass(frozen=True)
@@ -18,7 +18,8 @@ class Essai:
     nom: str
     hypothese: str
     etage: str  # a folder of `packs/`, with its `etage.toml`
-    baisses: dict[str, float]  # share cut of each kind of transfer
+    baisses: dict[str, float]  # share cut of each kind of transfer handed down
+    hausses: dict[str, float] = field(default_factory=dict)  # share added to each kind of payment sent up
 
 
 def fiche(etage: str) -> dict:
@@ -43,10 +44,13 @@ def lire_essai(chemin: Path) -> Essai:
         raise ValueError(f"{chemin.name}: the level has no transfer called {', '.join(sorted(inconnus))}")
     if hors := [k for k, v in x.get("baisse", {}).items() if not 0 <= v <= 100]:
         raise ValueError(f"{chemin.name}: a cut is between 0 and 100 %: {', '.join(hors)}")
-    return Essai(x["nom"], x["hypothese"], x["etage"], {k: v / 100 for k, v in x.get("baisse", {}).items()})
+    if inconnus := set(x.get("hausse", {})) - set(fiche(x["etage"]).get("versements", {})):
+        raise ValueError(f"{chemin.name}: the level has no payment called {', '.join(sorted(inconnus))}")
+    baisses, hausses = ({k: v / 100 for k, v in x.get(nom, {}).items()} for nom in ("baisse", "hausse"))
+    return Essai(x["nom"], x["hypothese"], x["etage"], baisses, hausses)
 
 
 def lancer(essai: Essai) -> tuple[list[Membre], list[Membre]]:
-    """Each member before and after the cuts."""
+    """Each member before and after what the upper level changes."""
     avant = membres(essai.etage)
-    return avant, [couper(m, essai.baisses) for m in avant]
+    return avant, [relever(couper(m, essai.baisses), essai.hausses) for m in avant]
