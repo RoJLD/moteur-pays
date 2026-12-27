@@ -24,6 +24,8 @@ class PagesDonnees:
              "Selon le registre. La personne peut en demander l'effacement avant", "Les personnes qui tiennent les registres"),
             ("Les comptes du groupe, où une facture peut citer un nom ou un code", "Suivre l'argent, et en rendre compte",
              "Toujours : un livre de comptes ne s'efface pas", "Les montants : les membres. Le détail : les personnes qui tiennent les comptes"),
+            ("Votre compte fiscal, si le groupe collecte un impôt : déclarations, rectifications, sommes demandées, paiements, réclamations", "Établir l'impôt, et permettre de le contester",
+             "Toujours", "Vous, et les personnes chargées des impôts, sauf pour leur propre compte"),
             ("Les achats du groupe : noms des entreprises, leurs offres, et qui a noté, choisi ou s'est retiré", "Acheter dans les règles, et le prouver",
              "Toujours", "L'entreprise choisie et le montant : les membres. Le reste : les personnes qui tiennent les comptes"),
             ("Votre adhésion, si le groupe est une association : fiche, cotisations, dons, fonctions, présences et votes en assemblée", "Tenir la liste des membres, et prouver les décisions",

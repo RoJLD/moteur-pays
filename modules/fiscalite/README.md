@@ -1,6 +1,6 @@
 # fiscalite
 
-Declaring, paying, correcting and contesting a tax; bringing goods in; choosing what to check; checking the administration. No screen yet.
+Declaring, paying, correcting and contesting a tax; bringing goods in; choosing what to check; checking the administration. The screens are in `app/`.
 
 ```
 python lancer.py fiscalite                      # the taxes it knows, and the examples, all invented

@@ -114,6 +114,15 @@ def groupe_invente() -> tuple[Groupe, dict[str, tuple[str, str]]]:
     for etape in ("recevabilité", "avis de la commission"):
         g.franchir_etape(alix, aide, etape, "")
     g.decider_demande(alix, aide, "accord", "", 300)
+    for impot in ("fr-tva", "fr-impot-societes", "fr-impot-revenu"):
+        g.ouvrir_impot(alix, impot)
+    mois = f"fr-tva.{jour - timedelta(days=jour.day):%Y-%m}"
+    g.agir_impot(sacha, "moi", mois, "declaration", {"ventes_20": 9000, "tva_payee": 620})
+    g.agir_impot(alix, "I1", mois, "paiement", {"jour": jour, "montant": 700, "principal": True})
+    g.agir_impot(alix, "I1", mois, "rectification", {
+        "ventes_20": 9800, "tva_payee": 620, "texte": "Les ventes du marché de fin de mois ne sont pas dans la déclaration",
+        "manquement": "bonne foi", "garantie": True,
+    })  # fmt: skip
     tarif = next(iter(tarifs(g.atelier(alix))))
     bureau = [
         {"b_fonction": f, "nom": "Exemple", "prenom": p, "naissance": date(n, 5, 2), "a_tarif": tarif, "a_compte": p}

@@ -21,6 +21,7 @@ from app.courrier import ActionsCourrier
 from app.demandes import ActionsDemandes, EtatDemandes
 from app.documents import ActionsDocuments, EtatDocuments
 from app.donnees import ActionsDonnees
+from app.impots import ActionsImpots, EtatImpots
 from app.magasin import Magasin
 from app.participation import ActionsParticipation, EtatParticipation
 from app.registres import ActionsRegistres, EtatRegistres
@@ -173,7 +174,9 @@ class Vive:
         return next((c for c in self.points if c not in self.resultats and c not in self.tombes), None)
 
 
-class Etat(EtatAchats, EtatAssociation, EtatAvis, EtatComptes, EtatDemandes, EtatRegistres, EtatDocuments, EtatParticipation):
+class Etat(
+    EtatAchats, EtatAssociation, EtatAvis, EtatComptes, EtatDemandes, EtatImpots, EtatRegistres, EtatDocuments, EtatParticipation
+):
     """Everything the events say, up to the last one read."""
 
     def __init__(self):
@@ -407,6 +410,7 @@ class Groupe(
     ActionsCourrier,
     ActionsDemandes,
     ActionsRegistres,
+    ActionsImpots,
     ActionsSubventions,
     ActionsVersements,
     ActionsDocuments,
@@ -457,6 +461,7 @@ class Groupe(
             *self.controler_comptes(),
             *self.controler_association(),
             *self.controler_achats(),
+            *self.controler_impots(),
             *self.controler_demandes(),
         ]
 

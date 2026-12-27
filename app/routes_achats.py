@@ -3,7 +3,7 @@
 from http import HTTPStatus
 
 from app.achats import GESTES_ACHATS, NOUVEAU, OUVRIR
-from app.gestes import Geste, lire_geste
+from app.gestes import Geste, traiter
 from app.serveur import Refus, Requete, routes
 from app.subventions import GESTES_SUBVENTIONS
 from modules.reglement import Irregularite
@@ -48,19 +48,7 @@ def _montrer(r: Requete, compte: str, geste: Geste, x, base: str, code: str, **p
 
 
 def _traiter(r: Requete, compte: str, geste: Geste, x, base: str, code: str, faire) -> None:
-    """`faire` takes the answers, and returns where to go and what to say there."""
-    s, lignes, ajoute = lire_geste(geste.champs(x), r.formulaire)
-    if ajoute:
-        r.html(_montrer(r, compte, geste, x, base, code, saisie=s, lignes=lignes, message=("bon", "Une ligne est ajoutée.")))
-        return
-    try:
-        ou, mot = faire(s)
-    except Irregularite as e:
-        page = _montrer(r, compte, geste, x, base, code, saisie=s, lignes=lignes, message=("", f"{e}."))
-        r.html(page, HTTPStatus.CONFLICT)
-    else:
-        r.app.pages.mots[compte] = mot or "C'est enregistré"
-        r.vers(ou)
+    traiter(r, compte, geste.champs(x), lambda **plus: _montrer(r, compte, geste, x, base, code, **plus), faire)
 
 
 @routes("GET", rf"/achats/{NOUVEAU}")

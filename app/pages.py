@@ -15,6 +15,7 @@ from app.pages_comptes import PagesComptes
 from app.pages_demandes import PagesDemandes
 from app.pages_documents import PagesDocuments
 from app.pages_donnees import PagesDonnees
+from app.pages_impots import PagesImpots
 from app.pages_participation import PagesParticipation
 from app.pages_registres import PagesRegistres
 from app.pages_versements import PagesVersements
@@ -36,6 +37,7 @@ AIDE_TEXTE = "Séparez les paragraphes par une ligne vide. Pour plusieurs articl
 
 
 class Pages(
+    PagesImpots,
     PagesAchats,
     PagesAssociation,
     PagesBoite,
@@ -69,6 +71,8 @@ class Pages(
                 liens.insert(-2, ("/comptes", "Comptes"))
             if self.g.achats_prevus():
                 liens.insert(-2, ("/achats", "Achats"))
+            if self.g.etat.impots:
+                liens.insert(-2, ("/impots", "Impôts"))
             if self.g.demandes_prevues():
                 liens.insert(-2, ("/demandes", "Demandes"))
             if self.g.etat.regles_registres and self.g.peut(compte, "tenir"):
