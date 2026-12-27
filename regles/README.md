@@ -91,6 +91,27 @@ One file per benefit: how a granted request is paid. The sources and what they l
 | `retenue` | a `droit` that gives the most to hold back each month; left out, only what is agreed |
 | `avant_retenue`, `prescription`, `suspensif` | time before the first deduction, how far back a month is corrected, whether contesting stops the deductions |
 
+## impots
+
+One file per tax. `procedures/` holds what the taxes of a country share: interest by the month, surcharges, time to answer, to claim
+and to recover. `controles/` holds criteria to choose returns to check; the only one is invented. A due day is `{ mois = 1, jour = 24 }`:
+the 24th of the first month after the period.
+
+| Field | What it sets |
+|---|---|
+| `periode`, `declaration`, `paiement` | `annee`, `mois` or `trimestre`, and the last days to declare and to pay |
+| `etabli` | `spontane`: paid with the return. `avis`: paid `delai_avis` after a notice, never late before `pas_avant` |
+| `calcul`, `loi` | a `droit` (see demarches) that gives the tax, under the law of the end of the period (`fin`) or of the last day to declare (`declaration`) |
+| `credit`, `credit_min` | the rule that gives what is owed back, and the smallest refund |
+| `interets`, `par_exercice` | from when a correction bears interest |
+| `assiette`, `tolerance` | a good-faith mistake up to that share of the base bears none |
+| `majoration_paiement`, `mise_en_demeure`, `remise` | surcharge for late payment; whether a formal notice comes before the tax is set without a return; whether the tax itself can be waived |
+
+## douane
+
+`forfaits` are amounts per category of goods, each with its dates and its ceiling; `droit = true` when it replaces the tariff.
+`positions` is an extract of the tariff. `part_union` is the share of duties that a customs union receives.
+
 ## registres
 
 | Field | What it sets |
@@ -110,6 +131,41 @@ One file per benefit: how a granted request is paid. The sources and what they l
 | `reponse`, `age_minimum` | `oui ou non` instead of the values, about an age or about values given to be checked |
 | `formulaire` | field of the form to field read, to fill the form in for the person |
 | `urgence`, `differe` | may be read without a request in an emergency; how long before the person sees it, for an inspection |
+
+## entreprises
+
+| File | What it sets |
+|---|---|
+| `fr-ouvrir` | `questions`, then `formalites`: `quand` (answers that call for it), `avant` (days before opening) or `apres`, `duree`, `demande` (what comes first), `valide`, `cout`; `refus` (what is forbidden); `non_couvert` |
+| `fr-inspection-du-travail` | `manquements`, `plafond` for each worker, `observations`, `prescription`, what raises the ceiling, `creance` |
+| `fr-concentrations` | `seuils` with their dates, `phases` in working days |
+| `fr-propriete-industrielle` | `types.<code>`: `duree`, `depot`, `unite_en_plus`, `examen`, `annuites`, `opposition`, `renouvellement`, each price `normal` and `reduit` |
+
+`creance` says who is owed (`crediteur`), by whom (`debiteur`), the `operation`, the time to pay and to contest, and whether
+contesting stops the time to pay.
+
+## agriculture and energie
+
+| File | What it sets |
+|---|---|
+| `agriculture/fr-pac-2026` | a campaign: `ouverture`, `limite`, `cloture`, `retard_par_jour`, `feries`, `versements` (each with its `part` of what is due, earlier ones included), who pays whom |
+| `energie/fr-cheque` | `bascule` and `fin`: when a voucher runs out |
+| `energie/fr-tarif-reglemente` | `grilles` with their day: yearly and kWh price by power, `accise`, `tva` |
+| `energie/fr-impaye` | `attente`, `premier`, `second` (time left by each letter), winter truce, what is allowed during it |
+
+## vie_civile, ecole and sante
+
+| File | What it sets |
+|---|---|
+| `vie_civile/fr-naissance`, `fr-demenagement`, `fr-deces` | `questions` and `formalites`, as for `entreprises/fr-ouvrir`; a formality without `avant` or `apres` has no deadline known |
+| `vie_civile/fr-titres` | `types.<code>.tranches`: from which `age`, `prix`, `perte` (price once lost), `validite` |
+| `vie_civile/fr-elections-municipales` | `inscription` (the nth such weekday before the vote), `derogation`, `procurations`, `reponse_radiation`, `prime`, the two thresholds |
+| `ecole/fr-bourse` | `versements` (month, day), `absences` and `retenue_par_jour`, `programmes` by kind of school |
+| `ecole/fr-brevet` | `controle` (weight of the year), `epreuves` and their weights, `admis`, `mentions` |
+| `ecole/exemple-affectation` | `criteres` and their points |
+| `sante/fr-remboursement` | `actes`: `taux`, `hors_parcours`, `retenue`; `retenues`: `montant`, `par_jour`, `par_an` with its days, `groupe` |
+| `sante/fr-arret` | `carence`, `versement`, longest prescriptions, longest stop |
+| `sante/exemple-dossier-de-sante` | `types` of documents, `professions` and the types each may read, `conservation` of the access log |
 
 ## evaluation
 
@@ -193,3 +249,76 @@ one for each kind of decision: `ordinaire`, `election`, and others such as `stat
 | `vote` | `a_jour`, `anciennete`, `age_min` |
 | `tarifs.<code>` | `montant`, `age_min`, `age_max`, `organisation`, `libre` (the member may give more) |
 | `fonctions.<code>` | `minimum` and `nombre` of holders, `gestes` they may do |
+
+## communes
+
+One kind of municipality, tied by name to the files above: `assemblee`, `votes` (`ordinaire`, `election`), `actes`, `comptabilite`,
+`etat_civil`, `services`, `paie`, `patrimoine`.
+
+| Field | What it sets |
+|---|---|
+| `sieges`, `adjoints` | seats of the council, and the largest share of them that may be deputies |
+| `reunion` | the longest time between two sittings |
+| `retrait_comptes` | whether the mayor stays out of the vote on the accounts |
+| `affectation`, `subventions` | accounts that receive the result (`reserve`, `excedent`, `deficit`), and the one grants are paid from |
+| `types` | which type of act is a `deliberation`, an `arrete`, a `decision` |
+| `fonctions.<code>` | `gestes` it may do; `elue = true` when it comes from an election. `maire` and `adjoint` name two of them |
+| `delegations.<code>` | what the council may let the mayor decide; `plafonne = true` when it must set an amount |
+| `reponse`, `conservation_courrier` | time to answer a letter, and to keep it |
+
+## etat_civil
+
+`registres.<code>`: `lettre` (starts the numbers), `champs`, `evenement` (the field that holds the day), `delai` to declare it (after,
+a judgment is needed), `extrait` (fields anyone may be told), `ouvert = true` when anyone may have a full copy, `communicable` (years
+after which anyone may). `proches` lists who may have a full copy at any time.
+
+## quotidien
+
+Everyday services of a municipality.
+
+`services.<code>`: `unite`, `compte`, `tarif` as `[income index from which it applies, price]`, `places`, `jours` open (Monday is 0),
+`reservable = true` for a place one books. `facture_minimum`: less waits for the next bill. `revision`: when incomes are asked again.
+`conservation`: how long a family's file is kept once it uses nothing.
+
+## paie
+
+What makes a payslip. The figures themselves are dated rules (`legislation`), shared with the rest of the engine: a rate is written once.
+
+| Field | What it sets |
+|---|---|
+| `valable` | first and last day the rates were read for: outside, no payslip |
+| `gains.<code>` | what is paid: `montant` (a rule or a piece of data), `compte`; `soumis = false` for a refund of costs |
+| `lignes` | each contribution: `base` with the rates `agent` and `employeur`, or `montant_agent` and `montant_employeur`; `si`, `deductible`, `employeur_imposable` |
+| `organismes.<code>` | who receives them: `compte`, and `jour` of the next month |
+| `impot` | the default scale, used when no personal rate is given |
+| `annuelles` | taxes on the payroll of the year |
+| `prorata` | an incomplete month: `trentieme` or `ouvres` (days worked) |
+| `minimum`, `conditions` | the least wage, and the cases this file does not cover, which are refused |
+| `postes` | whether the assembly must create a post before anyone is hired |
+| `conges` | `par_mois` or `semaines`, the start of the year of leave, `jours` (`ouvres`, `ouvrables`), `arrondi`, `report` |
+| `conservation` | how long a file is kept after the contract ends |
+
+## patrimoine
+
+`categories.<code>` gives the account of a kind of good, the account and the years over which it loses value, and its `controles`, each
+with `tous`. `dotation` and `sortie` are expense accounts; without `sortie`, a sale is refused. `chapitres` is for budgets that vote these
+entries.
+
+## urbanisme
+
+- A country's file (`fr.toml`): `regles`, dated rules that must define `formalite`, `delai_instruction`, `architecte` and
+  `versements_taxe`; `demarches`, the request for each level of `formalite`; `beneficiaires`, who receives each share of the tax.
+- A plan: `usages`, `zones`, and `servitudes` laid over them. Each area has `contours`, `interdits` (uses) and `regles`; a rule has
+  `mesure`, `max` or `min`, `par` (for each home, say), `usages` it is limited to, and `debut` and `fin`. An area may be
+  `urbaine`, `protege`, need an `accord`, or have `silence_refus`.
+- A cadastre: `parcelles`, each with its `contour` in metres, and its `detenteurs` as codes with shares.
+
+## services
+
+| Field | What it sets |
+|---|---|
+| `regles`, `parts` | dated rules that price the service; each part names its rule, who receives it (`vers`) and its `operation` |
+| `quantite`, `duree`, `unite` | the data that hold what was used and the share of a year billed |
+| `paiement`, `relances` | time to pay, then each reminder with its own time; `apres_aide` waits for the answer to a request for help |
+| `fuite` | beyond `facteur` times the usual use of the last `annees`, the excess is given back if a repair is proved within `attestation` |
+| `aide`, `coupure_interdite` | how long a request for help holds reminders back; whether a main home can be cut off |

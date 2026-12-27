@@ -1,0 +1,41 @@
+nom = "Marques et brevets"
+source = "France, redevances de l'INPI 2026, arrêté du 9 avril 2026, lues sur weblex.fr ; durée et opposition des marques : inpi.fr. Durée d'un brevet : code de la propriété intellectuelle, article L. 611-2. Délai de paiement : au dépôt"
+reduction = "Personnes, organismes sans but lucratif d'enseignement ou de recherche, entreprises de moins de 1 000 salariés peu détenues par de plus grandes"
+creance = { crediteur = "inpi", debiteur = "S11", operation = "P131", paiement = { jours = 0 } }
+
+[types.marque]
+nom = "Marque"
+duree = { mois = 120 }
+depot = { normal = 190 }
+unite = "classe de produits ou de services"
+unite_en_plus = { normal = 40 }
+opposition = { mois = 2 }
+renouvellement = { normal = 290 }
+renouvellement_en_plus = { normal = 40 }
+
+[types.brevet]
+nom = "Brevet"
+duree = { mois = 240 }
+depot = { normal = 26, reduit = 13 }  # the first year is included
+examen = { normal = 610, reduit = 305 }  # search report 520, grant 90
+annuites = [
+    { normal = 38, reduit = 19 },
+    { normal = 38, reduit = 19 },
+    { normal = 38, reduit = 19 },
+    { normal = 38, reduit = 19 },
+    { normal = 76, reduit = 57 },
+    { normal = 96, reduit = 72 },
+    { normal = 136 },
+    { normal = 180 },
+    { normal = 220 },
+    { normal = 260 },
+    { normal = 300 },
+    { normal = 350 },
+    { normal = 400 },
+    { normal = 460 },
+    { normal = 520 },
+    { normal = 580 },
+    { normal = 650 },
+    { normal = 730 },
+    { normal = 800 },
+]

@@ -1,0 +1,23 @@
+# The time to answer is one month here; `modules/urbanisme` lengthens it in protected areas.
+nom = "Déclaration préalable de travaux"
+source = "France, code de l'urbanisme, articles R. 421-9 à R. 421-12 et R. 421-17 (champ), R. 423-23 (un mois), L. 600-12-2 (recours) ; lu sur service-public.gouv.fr, fiche F17578, et sur la fiche 4 du ministère chargé du logement pour les recours"
+delai = { mois = 1 }
+silence = "acceptation"
+incomplet = "repart"  # the time starts once the file is complete
+pieces = [
+    { code = "situation", nom = "Plan de situation du terrain" },
+    { code = "masse", nom = "Plan de masse", obligatoire = false },
+    { code = "facades", nom = "Plans des façades et toitures", obligatoire = false },
+]
+
+# Since the law of 26 November 2025, asking the mayor again no longer extends the time to go to court: no `proroge` here.
+[[recours]]
+code = "gracieux"
+nom = "Recours gracieux, devant le maire"
+delai = { mois = 1, franc = true, report = true }
+reponse = { mois = 2 }
+
+[[recours]]
+code = "contentieux"
+nom = "Recours devant le tribunal administratif"
+delai = { mois = 2, franc = true, report = true }

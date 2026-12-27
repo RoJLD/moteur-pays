@@ -1,0 +1,49 @@
+# An invented firm: it imports, declares late, is corrected, answers, contests, and gets part of it back.
+nom = "Une boutique inventée"
+jour = 2027-12-31
+impots = { tva = "regles/impots/fr-tva.toml", is = "regles/impots/fr-impot-societes.toml" }
+
+[[gestes]]
+jour = 2026-02-20
+geste = "declarer"
+avec = { code = "tva", periode = "2026-01", reponses = { ventes_20 = 40000, importations = 11720, tva_payee = 5344 } }
+[[gestes]]
+jour = 2026-02-20
+geste = "payer"
+avec = { code = "tva", periode = "2026-01", montant = 5000 }
+[[gestes]]
+jour = 2026-05-18
+geste = "declarer"
+avec = { code = "is", periode = "2025", reponses = { benefice = 60000, chiffre_affaires = 480000, capital_personnes = true } }
+[[gestes]]
+jour = 2026-07-06
+geste = "payer"
+avec = { code = "is", periode = "2025", montant = 10750 }
+[[gestes]]
+jour = 2027-04-15
+geste = "proposer"
+avec = { code = "tva", periode = "2026-01", reponses = { ventes_20 = 52000, importations = 11720, tva_payee = 5344 }, motif = "Ventes en ligne absentes de la déclaration", auteur = "Vérificatrice A" }
+[[gestes]]
+jour = 2027-05-03
+geste = "observer"
+avec = { code = "R-1", texte = "5 000 € de ces ventes ont été remboursés aux clients" }
+[[gestes]]
+jour = 2027-05-28
+geste = "repondre_observations"
+avec = { code = "R-1", reponses = { ventes_20 = 47000, importations = 11720, tva_payee = 5344 }, motif = "Remboursements prouvés", auteur = "Vérificateur B" }
+[[gestes]]
+jour = 2027-06-15
+geste = "recouvrer"
+avec = { code = "R-1", auteur = "Comptable C" }
+[[gestes]]
+jour = 2027-06-30
+geste = "payer"
+avec = { code = "tva", periode = "2026-01", montant = 1411.20 }
+[[gestes]]
+jour = 2027-07-08
+geste = "reclamer"
+avec = { creance = "C-3", montant = 400, motif = "2 000 € de ventes déjà déclarées en février" }
+[[gestes]]
+jour = 2027-11-02
+geste = "decider"
+avec = { code = "L-1", annule = 400, motif = "Vérifié dans la déclaration de février", auteur = "Conciliatrice D" }

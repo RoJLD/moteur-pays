@@ -1,0 +1,192 @@
+# Area payments of the common agricultural policy, 2026 campaign, metropolitan France without Corsica.
+# Not covered: aid by head of cattle, sheep or goat, protein crops, mountain areas (ICHN), organic conversion, overseas.
+# The amounts are those of 1 October 2026, which the ministry revises in December.
+
+[entites.exploitation]
+nom = "Exploitation agricole"
+
+[donnees.hectares]
+nom = "Hectares admissibles déclarés"
+entite = "exploitation"
+
+[donnees.droits]
+nom = "Droits à paiement détenus, un par hectare"
+entite = "exploitation"
+
+[donnees.valeur_droit]
+nom = "Valeur moyenne d'un droit, avant réduction"
+entite = "exploitation"
+
+[donnees.associes]
+nom = "Associés d'un Gaec, 1 sinon"
+entite = "exploitation"
+defaut = 1
+
+[donnees.niveau_ecoregime]
+nom = "Écorégime : 0 aucun, 1 base, 2 supérieur, 3 agriculture biologique"
+entite = "exploitation"
+defaut = 0
+
+[donnees.haies]
+nom = "Bonus haies demandé"
+entite = "exploitation"
+defaut = false
+
+[donnees.jeune]
+nom = "Jeune agriculteur, dans ses cinq premières années"
+entite = "exploitation"
+defaut = false
+
+[donnees.actif]
+nom = "Agriculteur actif"
+entite = "exploitation"
+
+[parametres.reduction_droits]
+nom = "Réduction appliquée à la valeur des droits"
+unite = "part"
+[[parametres.reduction_droits.versions]]
+debut = 2026-01-01
+fin = 2027-01-01
+valeur = 0.026182
+source = "arrêtés du 1er octobre 2026, montants provisoires"
+lien = "https://www.reussir.fr/articles/avance-sur-les-aides-pac-2026-quels-sont-les-montants-pour-les-aides-decouplees-et-les"
+
+[parametres.redistributif]
+nom = "Paiement redistributif"
+unite = "€ par hectare"
+[[parametres.redistributif.versions]]
+debut = 2026-01-01
+fin = 2027-01-01
+valeur = 48.5
+source = "arrêtés du 1er octobre 2026, montants provisoires"
+lien = "https://www.terre-net.fr/aides-pac/article/904231/ecoregime-paiement-redistributif-des-montants-d-aides-de-la-pac-2026-precises"
+
+[parametres.redistributif_hectares]
+nom = "Hectares payés au titre du redistributif, par associé"
+unite = "ha"
+[[parametres.redistributif_hectares.versions]]
+debut = 2026-01-01
+fin = 2027-01-01
+valeur = 52
+source = "plan stratégique national 2023-2027"
+lien = "https://www.indre-et-loire.gouv.fr/index.php/contenu/telechargement/38284/272988/file/Aide%20redistributive%20compl%C3%A9mentaire.pdf"
+
+[parametres.eco_base]
+nom = "Écorégime, niveau de base"
+unite = "€ par hectare"
+[[parametres.eco_base.versions]]
+debut = 2026-01-01
+fin = 2027-01-01
+valeur = 45.46
+source = "arrêtés du 1er octobre 2026, montants provisoires"
+lien = "https://www.terre-net.fr/aides-pac/article/904231/ecoregime-paiement-redistributif-des-montants-d-aides-de-la-pac-2026-precises"
+
+[parametres.eco_superieur]
+nom = "Écorégime, niveau supérieur"
+unite = "€ par hectare"
+[[parametres.eco_superieur.versions]]
+debut = 2026-01-01
+fin = 2027-01-01
+valeur = 62.05
+source = "arrêtés du 1er octobre 2026, montants provisoires"
+lien = "https://www.terre-net.fr/aides-pac/article/904231/ecoregime-paiement-redistributif-des-montants-d-aides-de-la-pac-2026-precises"
+
+[parametres.eco_bio]
+nom = "Écorégime, agriculture biologique"
+unite = "€ par hectare"
+[[parametres.eco_bio.versions]]
+debut = 2026-01-01
+fin = 2027-01-01
+valeur = 110
+source = "arrêtés du 1er octobre 2026, montants provisoires"
+lien = "https://www.terre-net.fr/aides-pac/article/904231/ecoregime-paiement-redistributif-des-montants-d-aides-de-la-pac-2026-precises"
+
+[parametres.bonus_haies]
+nom = "Bonus haies"
+unite = "€ par hectare"
+[[parametres.bonus_haies.versions]]
+debut = 2026-01-01
+fin = 2027-01-01
+valeur = 20
+source = "arrêtés du 1er octobre 2026, montants provisoires"
+lien = "https://www.terre-net.fr/aides-pac/article/904231/ecoregime-paiement-redistributif-des-montants-d-aides-de-la-pac-2026-precises"
+
+[parametres.forfait_jeune]
+nom = "Aide complémentaire aux jeunes agriculteurs"
+unite = "€ par an"
+[[parametres.forfait_jeune.versions]]
+debut = 2026-01-01
+fin = 2027-01-01
+valeur = 3700
+source = "arrêtés du 1er octobre 2026, montants provisoires"
+lien = "https://www.terre-net.fr/aides-pac/article/904231/ecoregime-paiement-redistributif-des-montants-d-aides-de-la-pac-2026-precises"
+
+[regles.aide_de_base]
+nom = "Aide de base au revenu"
+entite = "exploitation"
+[[regles.aide_de_base.versions]]
+debut = 2026-01-01
+fin = 2027-01-01
+formule = "min(hectares, droits) * valeur_droit * (1 - reduction_droits)"
+source = "règlement (UE) 2021/2115 et code rural"
+lien = "https://www.reussir.fr/articles/avance-sur-les-aides-pac-2026-quels-sont-les-montants-pour-les-aides-decouplees-et-les"
+
+[regles.aide_redistributive]
+nom = "Paiement redistributif"
+entite = "exploitation"
+[[regles.aide_redistributive.versions]]
+debut = 2026-01-01
+fin = 2027-01-01
+formule = "min(hectares, redistributif_hectares * associes) * redistributif if aide_de_base > 0 else 0"
+source = "règlement (UE) 2021/2115 et code rural"
+lien = "https://www.terre-net.fr/aides-pac/article/904231/ecoregime-paiement-redistributif-des-montants-d-aides-de-la-pac-2026-precises"
+
+[regles.ecoregime]
+nom = "Écorégime"
+entite = "exploitation"
+[[regles.ecoregime.versions]]
+debut = 2026-01-01
+fin = 2027-01-01
+formule = "hectares * ((eco_base if niveau_ecoregime == 1 else eco_superieur if niveau_ecoregime == 2 else eco_bio) + (bonus_haies if haies else 0)) if niveau_ecoregime > 0 else 0"
+source = "règlement (UE) 2021/2115 et code rural"
+lien = "https://www.terre-net.fr/aides-pac/article/904231/ecoregime-paiement-redistributif-des-montants-d-aides-de-la-pac-2026-precises"
+
+[regles.aide_jeune]
+nom = "Aide complémentaire aux jeunes agriculteurs"
+entite = "exploitation"
+[[regles.aide_jeune.versions]]
+debut = 2026-01-01
+fin = 2027-01-01
+formule = "forfait_jeune if jeune and aide_de_base > 0 else 0"
+source = "règlement (UE) 2021/2115 et code rural"
+lien = "https://www.terre-net.fr/aides-pac/article/904231/ecoregime-paiement-redistributif-des-montants-d-aides-de-la-pac-2026-precises"
+
+[regles.aides_surface]
+nom = "Aides à la surface"
+entite = "exploitation"
+[[regles.aides_surface.versions]]
+debut = 2026-01-01
+fin = 2027-01-01
+formule = "arrondi(aide_de_base + aide_redistributive + ecoregime + aide_jeune, 0.01)"
+source = "règlement (UE) 2021/2115 et code rural"
+lien = "https://www.terre-net.fr/aides-pac/article/904231/ecoregime-paiement-redistributif-des-montants-d-aides-de-la-pac-2026-precises"
+
+[regles.agriculteur_actif]
+nom = "Être agriculteur actif"
+entite = "exploitation"
+[[regles.agriculteur_actif.versions]]
+debut = 2026-01-01
+fin = 2027-01-01
+formule = "actif"
+source = "règlement (UE) 2021/2115 et code rural"
+lien = "https://www.lafranceagricole.fr/aides-pac/article/870159/agriculteur-actif-les-criteres-pour-etre-eligible-aux-aides-pac"
+
+[regles.ecoregime_connu]
+nom = "Niveau d'écorégime de 0 à 3"
+entite = "exploitation"
+[[regles.ecoregime_connu.versions]]
+debut = 2026-01-01
+fin = 2027-01-01
+formule = "niveau_ecoregime == 0 or niveau_ecoregime == 1 or niveau_ecoregime == 2 or niveau_ecoregime == 3"
+source = "notre contrôle"
+lien = "https://www.terre-net.fr/aides-pac/article/904231/ecoregime-paiement-redistributif-des-montants-d-aides-de-la-pac-2026-precises"

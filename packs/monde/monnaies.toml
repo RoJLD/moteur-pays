@@ -1,0 +1,8 @@
+# Each currency's exchange rate against the US dollar is read in the IMF's International Financial Statistics, under the
+# area that issues it. The dollar needs none.
+reference = "USD"
+
+[zone_fmi]
+EUR = "U2"
+JPY = "JP"
+KRW = "KR"

@@ -1,0 +1,40 @@
+nom = "Une commune de 100 à 499 habitants"
+source = "Exemple. Code général des collectivités territoriales : L. 2121-2 (sièges), L. 2121-7 (réunions), L. 2121-14 (retrait du maire), L. 2122-2 et L. 2122-7-2 (adjoints), L. 2122-22 et L. 2122-23 (délégations), L. 2131-1 (actes) ; collectivites-locales.gouv.fr, pages sur le conseil municipal et les adjoints, lues le 26/12/2026. Les autres articles sont cités sans avoir été relus"
+organe = "Conseil municipal"
+sieges = 11
+adjoints = "30/100"
+assemblee = "fr-conseil-municipal-moins-de-3500"
+votes = { ordinaire = "fr-deliberation-communale", election = "fr-nomination-communale" }
+actes = "fr-commune"
+comptabilite = "fr-commune-m57"
+etat_civil = "fr-commune"
+services = "exemple-commune"
+paie = { titulaire = "fr-commune-titulaire", contractuel = "fr-commune-contractuel" }
+patrimoine = "fr-commune-m57"
+affectation = { reserve = "1068", excedent = "110", deficit = "119" }
+subventions = "65748"
+types = { deliberation = "deliberation", arrete = "arrete", decision = "decision" }
+maire = "maire"
+adjoint = "adjoint"
+reunion = { mois = 3 }
+retrait_comptes = true
+reponse = { mois = 2 }  # silence is then an answer: relations entre le public et l'administration, article L. 231-1 and those after it
+conservation_courrier = { mois = 24 }  # to set with the archives
+
+# Who does what is for the town hall to arrange. The accountant pays, and is not under the mayor.
+[fonctions]
+maire = { nom = "Maire", elue = true, gestes = ["conseil", "publier", "habiliter", "decider", "budgeter", "engager", "ordonner", "cloturer", "effectifs", "conges", "etablir_paie", "etat_civil", "delivrer", "facturer", "courrier", "inventorier"] }
+adjoint = { nom = "Adjoint au maire", elue = true, gestes = ["etat_civil", "delivrer"] }
+secretariat = { nom = "Secrétariat de mairie", gestes = ["conseil", "publier", "engager", "ordonner", "conges", "etablir_paie", "etat_civil", "delivrer", "services", "facturer", "courrier", "inventorier"] }
+animation = { nom = "Accueil des enfants", gestes = ["services"] }
+comptable = { nom = "Comptable public", gestes = ["payer", "ecrire"] }
+
+# Part of the list of article L. 2122-22, in short words. The council picks, and sets the limits.
+[delegations]
+marches = { nom = "Passer et signer les marchés, quand les crédits sont prévus", plafonne = true }
+emprunts = { nom = "Réaliser les emprunts prévus au budget", plafonne = true }
+louage = { nom = "Louer des biens, pour douze ans au plus" }
+assurances = { nom = "Passer les contrats d'assurance" }
+concessions = { nom = "Délivrer et reprendre les concessions du cimetière" }
+dons = { nom = "Accepter les dons et legs sans condition ni charge" }
+justice = { nom = "Agir en justice pour la commune, dans les cas fixés par le conseil" }

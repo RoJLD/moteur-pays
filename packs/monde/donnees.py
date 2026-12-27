@@ -18,6 +18,11 @@ def registre() -> dict[str, dict[str, str]]:
 
 
 @cache
+def monnaies() -> dict:
+    return DOSSIER.toml("monnaies.toml")
+
+
+@cache
 def unions() -> dict[str, dict]:
     return DOSSIER.toml("unions.toml")
 
@@ -67,3 +72,45 @@ def ouverture(code: str, annee: int) -> float:
     v = {x["TRANSACTION"]: float(x["OBS_VALUE"]) for x in DOSSIER.lire_table("echanges")
          if x["REF_AREA"] == iso and int(x["TIME_PERIOD"]) == annee}  # fmt: skip
     return v["P6"] / v["B1GQ"]
+
+
+def annees_des_creances() -> list[int]:
+    return sorted({int(x["TIME_PERIOD"]) for x in DOSSIER.lire_table("creances")})
+
+
+def creances(codes: list[str], annee: int) -> dict[str, dict[str, float]]:
+    """creances[holder][issuer], in US dollars: the issuer's government debt securities the holder's residents have.
+
+    A country that does not tell the IMF who issued what its residents hold has no entry.
+    """
+    iso = {registre()[c]["iso2"]: c for c in codes}
+    sortie: dict[str, dict[str, float]] = {}
+    for x in DOSSIER.lire_table("creances"):
+        if int(x["TIME_PERIOD"]) == annee and x["HOLDER"] in iso and x["ISSUER"] in iso:
+            sortie.setdefault(iso[x["HOLDER"]], {})[iso[x["ISSUER"]]] = float(x["OBS_VALUE"])
+    return sortie
+
+
+def change(code: str, annee: int) -> float:
+    """Units of the country's currency for one US dollar at the end of the year."""
+    monnaie = registre()[code]["monnaie"]
+    if monnaie == monnaies()["reference"]:
+        return 1.0
+    (taux,) = (float(x["OBS_VALUE"]) for x in DOSSIER.lire_table("changes")
+               if x["CURRENCY"] == monnaie and int(x["TIME_PERIOD"]) == annee)  # fmt: skip
+    return taux
+
+
+@cache
+def biens_communs() -> dict[str, dict]:
+    return DOSSIER.toml("biens_communs.toml")
+
+
+def usages(bien: str, codes: list[str]) -> dict[int, dict[str, float]]:
+    """usages[year][user]: what each of `codes` draws on the common good, and the world's total under `MONDE`."""
+    iso = {registre()[c]["iso"]: c for c in codes} | {MONDE: MONDE}
+    sortie: dict[int, dict[str, float]] = {}
+    for x in DOSSIER.lire_table(biens_communs()[bien]["table"]):
+        if x["REF_AREA"] in iso:
+            sortie.setdefault(int(x["TIME_PERIOD"]), {})[iso[x["REF_AREA"]]] = float(x["OBS_VALUE"])
+    return sortie

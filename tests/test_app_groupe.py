@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from app.chiffrage import chiffrer
-from app.groupe import ADOPTEE, DEBAT, INSCRITE, PUBLIEE, REJETEE, Etat, Groupe, choix_de_regles
+from app.groupe import ADOPTEE, DEBAT, FACULTATIFS, INSCRITE, PUBLIEE, REJETEE, Etat, Groupe, choix_de_regles
 from app.magasin import Magasin
 from app.pages import Pages
 from modules.dette_publique.scenarios import RACINE
@@ -263,7 +263,7 @@ def test_a_challenge_serves_once_and_a_session_ends(monde):
 def test_the_rules_on_offer():
     choix = choix_de_regles()
     assert "ue-majorite-qualifiee" not in choix["vote"]  # needs a weight that members do not have
-    assert all(REGLES[g] in choix[g] for g in choix)
+    assert all(REGLES[g] in choix[g] for g in REGLES) and set(choix) - set(REGLES) == FACULTATIFS
 
 
 @pytest.mark.parametrize(

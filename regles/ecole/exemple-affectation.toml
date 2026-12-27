@@ -1,0 +1,7 @@
+nom = "Affectation en seconde"
+source = "Exemple inventé, à adapter. En France, chaque académie publie ses critères, qui changent d'une année à l'autre"
+criteres = [
+    { code = "secteur", nom = "Habite le secteur du lycée", points = 100 },
+    { code = "fratrie", nom = "A un frère ou une sœur dans ce lycée", points = 30 },
+    { code = "boursier", nom = "Est boursier", points = 40 },
+]

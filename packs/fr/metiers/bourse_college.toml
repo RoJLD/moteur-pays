@@ -1,0 +1,90 @@
+# National grant for pupils of a collège, school year 2026-2027. The income is the reference one of 2025, on the tax notice of 2026.
+# The table of ceilings goes from 1 to 8 children. It is written as what each child adds, so `bareme` gives back the exact table.
+
+[entites.foyer]
+nom = "Foyer qui a la charge de l'élève"
+
+[donnees.revenu_reference]
+nom = "Revenu fiscal de référence du foyer"
+entite = "foyer"
+
+[donnees.enfants]
+nom = "Enfants à charge, élève compris"
+entite = "foyer"
+
+[baremes.plafond_1]
+nom = "Plafond de revenu, échelon 1"
+[[baremes.plafond_1.versions]]
+debut = 2026-09-01
+fin = 2027-09-01
+tranches = [[0, 18488], [1, 4266], [2, 4266], [3, 4266], [4, 4267], [5, 4266], [6, 4266], [7, 4267], [8, 0]]
+source = "code de l'éducation, art. R. 531-1 et suivants ; circulaire MENE2612428C"
+lien = "https://www.education.gouv.fr/sites/default/files/document/annexe-6-bareme-des-bourses-nationales-de-college-annee-scolaire-2026-2027-516941.pdf"
+
+[baremes.plafond_2]
+nom = "Plafond de revenu, échelon 2"
+[[baremes.plafond_2.versions]]
+debut = 2026-09-01
+fin = 2027-09-01
+tranches = [[0, 9993], [1, 2307], [2, 2306], [3, 2308], [4, 2305], [5, 2306], [6, 2307], [7, 2306], [8, 0]]
+source = "code de l'éducation, art. R. 531-1 et suivants ; circulaire MENE2612428C"
+lien = "https://www.education.gouv.fr/sites/default/files/document/annexe-6-bareme-des-bourses-nationales-de-college-annee-scolaire-2026-2027-516941.pdf"
+
+[baremes.plafond_3]
+nom = "Plafond de revenu, échelon 3"
+[[baremes.plafond_3.versions]]
+debut = 2026-09-01
+fin = 2027-09-01
+tranches = [[0, 3526], [1, 814], [2, 814], [3, 813], [4, 814], [5, 814], [6, 814], [7, 813], [8, 0]]
+source = "code de l'éducation, art. R. 531-1 et suivants ; circulaire MENE2612428C"
+lien = "https://www.education.gouv.fr/sites/default/files/document/annexe-6-bareme-des-bourses-nationales-de-college-annee-scolaire-2026-2027-516941.pdf"
+
+[parametres.bourse_1]
+nom = "Bourse de l'année, échelon 1"
+unite = "€"
+[[parametres.bourse_1.versions]]
+debut = 2026-09-01
+fin = 2027-09-01
+valeur = 120
+source = "code de l'éducation, art. R. 531-1 et suivants ; circulaire MENE2612428C"
+lien = "https://www.education.gouv.fr/sites/default/files/document/annexe-6-bareme-des-bourses-nationales-de-college-annee-scolaire-2026-2027-516941.pdf"
+
+[parametres.bourse_2]
+nom = "Bourse de l'année, échelon 2"
+unite = "€"
+[[parametres.bourse_2.versions]]
+debut = 2026-09-01
+fin = 2027-09-01
+valeur = 336
+source = "code de l'éducation, art. R. 531-1 et suivants ; circulaire MENE2612428C"
+lien = "https://www.education.gouv.fr/sites/default/files/document/annexe-6-bareme-des-bourses-nationales-de-college-annee-scolaire-2026-2027-516941.pdf"
+
+[parametres.bourse_3]
+nom = "Bourse de l'année, échelon 3"
+unite = "€"
+[[parametres.bourse_3.versions]]
+debut = 2026-09-01
+fin = 2027-09-01
+valeur = 525
+source = "code de l'éducation, art. R. 531-1 et suivants ; circulaire MENE2612428C"
+lien = "https://www.education.gouv.fr/sites/default/files/document/annexe-6-bareme-des-bourses-nationales-de-college-annee-scolaire-2026-2027-516941.pdf"
+
+[regles.echelon]
+nom = "Échelon de bourse"
+entite = "foyer"
+[[regles.echelon.versions]]
+debut = 2026-09-01
+fin = 2027-09-01
+formule = "3 if revenu_reference <= bareme(plafond_3, enfants) else 2 if revenu_reference <= bareme(plafond_2, enfants) else 1 if revenu_reference <= bareme(plafond_1, enfants) else 0"
+source = "code de l'éducation, art. R. 531-1 et suivants ; circulaire MENE2612428C"
+lien = "https://www.education.gouv.fr/sites/default/files/document/annexe-6-bareme-des-bourses-nationales-de-college-annee-scolaire-2026-2027-516941.pdf"
+
+[regles.bourse_college]
+nom = "Bourse de collège"
+entite = "foyer"
+[[regles.bourse_college.versions]]
+debut = 2026-09-01
+fin = 2027-09-01
+formule = "bourse_1 if echelon == 1 else bourse_2 if echelon == 2 else bourse_3 if echelon == 3 else 0"
+source = "code de l'éducation, art. R. 531-1 et suivants ; circulaire MENE2612428C"
+lien = "https://www.education.gouv.fr/sites/default/files/document/annexe-6-bareme-des-bourses-nationales-de-college-annee-scolaire-2026-2027-516941.pdf"

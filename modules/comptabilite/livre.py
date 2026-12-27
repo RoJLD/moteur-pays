@@ -17,7 +17,7 @@ from fractions import Fraction
 from pathlib import Path
 
 from modules.comptabilite.budget import Poste, ajouter, chapitres_de, desequilibres, reels, situer, total
-from modules.comptabilite.regles import CHARGE, DEPENSE, PIED, PRODUIT, RECETTE, ReglesComptables
+from modules.comptabilite.regles import CHARGE, DEPENSE, PIED, PRODUIT, RECETTE, TIERS, ReglesComptables
 from modules.deliberation.textes import empreinte
 from modules.reglement import CALENDRIER_ORDINAIRE, Calendrier, Irregularite, lire_part
 
@@ -595,6 +595,26 @@ class Comptes:
         return self._passer(
             "ordonner", jour, lignes, libelle, piece, auteur, inscrit_le, {poste: m}, g, facture=facture, **suivi
         )  # fmt: skip
+
+    def ordonner_detail(
+        self, jour: date, detail: Iterable[tuple[str, object]], compte: str, tiers: str, libelle: str, piece: str, auteur: str,
+        echeance: date | None = None, inscrit_le: date | None = None,
+    ) -> str:  # fmt: skip
+        """One bill that several expense accounts share, owed on the account `compte`: what a payroll owes to each body."""
+        if not tiers.strip():
+            raise Irregularite("Une facture dit à qui elle est due")
+        lues = [(c, self.regles.lire_montant(m)) for c, m in detail]
+        if (total_du := sum(m for _, m in lues)) <= 0:
+            raise Irregularite("Une facture porte un montant positif")
+        if self.regles.nature(compte) != TIERS or any(self.regles.nature(c) != CHARGE for c, _ in lues):
+            raise Irregularite("Une facture répartie va de comptes de charges à un compte de tiers")
+        for c in (compte, *(c for c, _ in lues)):
+            if not self.regles.connait(c):
+                raise Irregularite(f"Compte {c} : il n'est pas au plan de comptes")
+        lignes = [self._ligne(c, m) for c, m in lues if m] + [self._ligne(compte, -total_du)]
+        facture = {"sens": DEPENSE, "compte": compte, "tiers": tiers, "montant": total_du, "projet": None}
+        facture["echeance"] = echeance and echeance.isoformat()
+        return self._passer("ordonner", jour, lignes, libelle, piece, auteur, inscrit_le, facture=facture)
 
     def regler(
         self, jour: date, numero: str, compte: str, auteur: str, montant=None, piece: str = "relevé bancaire",

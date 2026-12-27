@@ -1,0 +1,11 @@
+nom = "Patrimoine d'une association"
+source = "Exemple. Amortissement en parts égales : plan comptable général, art. 214-13. Durées et contrôles usuels, à vérifier pour vos biens et vos locaux"
+dotation = "6811"
+sortie = "675"
+inventaire = { mois = 12 }
+
+[categories]
+informatique = { nom = "Matériel informatique", compte = "2183", amortissement = "28183", duree = 3 }
+mobilier = { nom = "Mobilier", compte = "2184", amortissement = "28184", duree = 10 }
+materiel = { nom = "Matériel d'activité", compte = "2188", amortissement = "28188", duree = 5 }
+extincteur = { nom = "Extincteurs", compte = "2188", amortissement = "28188", duree = 10, controles = [{ nom = "Vérification annuelle", tous = { mois = 12 } }] }

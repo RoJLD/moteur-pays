@@ -43,6 +43,7 @@ delai_paiement = { jours = 30 }  # the usual time without an agreement between t
 421 = "Personnel, rémunérations dues"
 43 = "Sécurité sociale et autres organismes sociaux"
 441 = "Subventions à recevoir"
+442 = "Impôt sur le revenu retenu sur les salaires"
 447 = "Impôts et taxes à payer"
 467 = "Autres débiteurs ou créditeurs"
 486 = "Charges constatées d'avance"

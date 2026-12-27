@@ -1,0 +1,10 @@
+nom = "Élections municipales, scrutin de liste"
+source = "France, code électoral, articles L. 17 et L. 30 (inscription), L. 262 à L. 264 (sièges et second tour) ; service-public.gouv.fr, fiche F34240, et info.gouv.fr. Paris, Lyon et Marseille ont d'autres règles. Aucun juriste ne l'a relu"
+age = 18
+inscription = { semaine = 6, jour = 4 }  # the sixth Friday before the first round
+derogation = 10  # days before, for whoever moved, came of age or became a citizen since
+procurations = 1  # by proxy, given in the country
+reponse_radiation = 7  # our own choice: the law was not checked on this point
+prime = "1/2"
+seuil_sieges = "5/100"
+seuil_second_tour = "10/100"

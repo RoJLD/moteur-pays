@@ -55,6 +55,7 @@ class ActionsDonnees:
                 }
                 for code, d in self.mes_demandes(compte).items()
             ],
+            "association": self.mon_adhesion(compte),
             "boite": {"lu_jusqu_a": rang, "seulement_ce_qui_me_concerne": seulement_moi},
             # Until they are counted. What was answered or voted there is kept apart, and nobody can tell it from the others.
             "scrutins_secrets_en_cours_ou_vous_avez_vote": m.emargements_de(compte),

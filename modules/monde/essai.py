@@ -5,8 +5,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from modules.dette_publique.dynamique import Reglages
-from modules.dette_publique.scenarios import RACINE, base, multiplicateurs
+from modules.dette_publique.parametres import ORIGINE
+from modules.dette_publique.scenarios import RACINE, base, charger_pack, multiplicateurs
 from modules.monde.boucle import Emprunt, Monde, Union, relier
+from modules.monde.capitaux import Creances
 from modules.monde.commerce import Matrice
 from modules.monde.pays import PaysReduit
 from packs.monde import donnees
@@ -149,6 +151,22 @@ def emprunts(essai: Essai, pays: dict[str, PaysReduit], annees: tuple[int, ...])
         pib = {m: tuple(chemins[m][a].pib for a in annees) for m in connus}
         sortie.append(Emprunt(tuple(montants.get(a, 0.0) / 100 for a in annees), taux, poids, poids, poids, pib))
     return tuple(sortie)
+
+
+def creances(essai: Essai) -> Creances:
+    """Who holds whose public debt among the scenario's countries, the last year the survey and the packs both give."""
+    annee, comptes = max(donnees.annees_des_creances()), {}
+    for code in essai.pays:
+        pack = charger_pack(code)
+        comptes[code] = pack.charger(ORIGINE.perimetre_de(pack)).apu[annee]
+    # Accounts are in millions of the country's currency, holdings in US dollars.
+    dollars = {c: 1e6 / donnees.change(c, annee) for c in essai.pays}
+    parts = {
+        d: {e: x / (comptes[e].dette * dollars[e]) for e, x in detenu.items()}
+        for d, detenu in donnees.creances(list(essai.pays), annee).items()
+    }
+    tailles = {c: comptes[c].pib * dollars[c] for c in essai.pays}
+    return Creances(annee, parts, tailles, {c: comptes[c].dette / comptes[c].pib for c in essai.pays})
 
 
 def lancer(essai: Essai, liens: bool = True, multiplicateur: float | None = None) -> tuple[Monde, tuple[int, ...], Matrice]:

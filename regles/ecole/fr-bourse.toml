@@ -1,0 +1,8 @@
+nom = "Bourse nationale"
+source = "France, Bulletin officiel de l'éducation nationale n° 23 du 5 juin 2025, circulaire MENE2512713C : trois parts égales, retenue d'un deux cent soixante-dixième par jour d'absence injustifiée au-delà de quinze jours au collège, programmes 230 et 139 du budget. Versements fin décembre, fin mars et fin juin, fiche de justice.fr"
+versements = [[12, 31], [3, 31], [6, 30]]  # month, day
+absences = 15  # days without a good reason above which something may be held back
+retenue_par_jour = "1/270"  # of the year's grant
+payeur = "etat"
+operation = "D62"
+programmes = { public = "230", prive = "139" }

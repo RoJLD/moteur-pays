@@ -1,0 +1,19 @@
+nom = "Patrimoine d'une petite commune"
+source = "Exemple. Amortissement : CGCT, art. L. 2321-2 et R. 2321-1 ; l'assemblée fixe les durées. Une commune de moins de 3 500 habitants n'y est pas tenue pour tout. Contrôles usuels, à vérifier pour chaque bâtiment"
+dotation = "6811"
+chapitres = { depense = "042", recette = "040" }
+# No `sortie`: a sale or a loss follows entries between the mayor and the public accountant that are not covered here.
+inventaire = { mois = 12 }
+
+[categories]
+terrain = { nom = "Terrains", compte = "2111" }
+batiment = { nom = "Bâtiments", compte = "2131", controles = [
+    { nom = "Installations électriques", tous = { mois = 12 } },
+    { nom = "Extincteurs", tous = { mois = 12 } },
+    { nom = "Chaudière", tous = { mois = 12 } },
+] }
+voirie = { nom = "Voirie", compte = "2151" }
+aire_de_jeux = { nom = "Aires de jeux", compte = "2188", amortissement = "28188", duree = 10, controles = [{ nom = "Contrôle de sécurité", tous = { mois = 12 } }] }
+vehicule = { nom = "Véhicules", compte = "2182", amortissement = "28182", duree = 7, controles = [{ nom = "Contrôle technique", tous = { mois = 24 } }] }
+informatique = { nom = "Matériel informatique", compte = "2183", amortissement = "28183", duree = 3 }
+mobilier = { nom = "Mobilier", compte = "2184", amortissement = "28184", duree = 10 }

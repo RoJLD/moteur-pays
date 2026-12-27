@@ -1,0 +1,106 @@
+# VAT of a month, mainland rates. Each amount is without tax. Which rate a product bears is left to whoever declares.
+[entites.entreprise]
+nom = "Entreprise"
+
+[donnees.ventes_20]
+nom = "Ventes à 20 %"
+entite = "entreprise"
+defaut = 0
+
+[donnees.ventes_10]
+nom = "Ventes à 10 %"
+entite = "entreprise"
+defaut = 0
+
+[donnees.ventes_5]
+nom = "Ventes à 5,5 %"
+entite = "entreprise"
+defaut = 0
+
+[donnees.ventes_2]
+nom = "Ventes à 2,1 %"
+entite = "entreprise"
+defaut = 0
+
+[donnees.importations]
+nom = "Importations à 20 %, droits compris"
+entite = "entreprise"
+defaut = 0
+
+[donnees.tva_payee]
+nom = "TVA déductible"
+entite = "entreprise"
+defaut = 0
+
+[donnees.credit_reporte]
+nom = "Crédit reporté"
+entite = "entreprise"
+defaut = 0
+
+[parametres.taux_normal]
+nom = "TVA, taux normal"
+unite = "part"
+[[parametres.taux_normal.versions]]
+debut = 2014-01-01
+valeur = 0.2
+source = "CGI, art. 278"
+lien = "https://www.impots.gouv.fr/sites/default/files/formulaires/3310-ca3-sd/2026/3310-ca3-sd_5426.pdf"
+
+[parametres.taux_intermediaire]
+nom = "TVA, taux intermédiaire"
+unite = "part"
+[[parametres.taux_intermediaire.versions]]
+debut = 2014-01-01
+valeur = 0.1
+source = "CGI, art. 278 bis et 279"
+lien = "https://www.impots.gouv.fr/sites/default/files/formulaires/3310-ca3-sd/2026/3310-ca3-sd_5426.pdf"
+
+[parametres.taux_reduit]
+nom = "TVA, taux réduit"
+unite = "part"
+[[parametres.taux_reduit.versions]]
+debut = 2014-01-01
+valeur = 0.055
+source = "CGI, art. 278-0 bis"
+lien = "https://www.impots.gouv.fr/sites/default/files/formulaires/3310-ca3-sd/2026/3310-ca3-sd_5426.pdf"
+
+[parametres.taux_particulier]
+nom = "TVA, taux particulier"
+unite = "part"
+[[parametres.taux_particulier.versions]]
+debut = 2014-01-01
+valeur = 0.021
+source = "CGI, art. 281 quater à 281 octies"
+lien = "https://www.impots.gouv.fr/sites/default/files/formulaires/3310-ca3-sd/2026/3310-ca3-sd_5426.pdf"
+
+[regles.tva_collectee]
+nom = "TVA sur les ventes et les importations"
+entite = "entreprise"
+[[regles.tva_collectee.versions]]
+debut = 2014-01-01
+formule = "arrondi((ventes_20 + importations) * taux_normal) + arrondi(ventes_10 * taux_intermediaire) + arrondi(ventes_5 * taux_reduit) + arrondi(ventes_2 * taux_particulier)"
+source = "CGI, art. 278 à 281 ; arrondi à l’euro : notice 3310-NOT-CA3"
+
+[regles.tva_nette]
+nom = "TVA collectée moins TVA déductible"
+entite = "entreprise"
+[[regles.tva_nette.versions]]
+debut = 2014-01-01
+formule = "tva_collectee - arrondi(tva_payee) - arrondi(credit_reporte)"
+source = "CGI, art. 271"
+
+[regles.tva_due]
+nom = "TVA à payer"
+entite = "entreprise"
+[[regles.tva_due.versions]]
+debut = 2014-01-01
+formule = "max(0, tva_nette)"
+source = "CGI, art. 271 et 287"
+
+[regles.credit_tva]
+nom = "Crédit de TVA"
+entite = "entreprise"
+[[regles.credit_tva.versions]]
+debut = 2014-01-01
+formule = "max(0, 0 - tva_nette)"
+source = "CGI, art. 271, IV"

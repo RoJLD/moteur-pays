@@ -1,0 +1,36 @@
+nom = "Un proche est mort"
+source = "service-public.gouv.fr, fiche F909, et alptis.org pour la succession, décembre 2026. Aucun juriste ne l'a relu"
+non_couvert = [
+    "Obsèques : aucun délai vérifié ici, l'entreprise de pompes funèbres le connaît",
+    "Employeur, banques, caisses, bailleur, abonnements : à prévenir dès que possible",
+    "Succession d'une personne morte à l'étranger : le délai est plus long",
+]
+questions = [
+    { code = "etablissement", nom = "Mort dans un hôpital ou une maison de retraite", type = "oui_non" },
+    { code = "succession", nom = "Vous êtes héritier", type = "oui_non" },
+]
+
+[[formalites]]
+code = "declaration_etablissement"
+nom = "Déclarer le décès : l'établissement s'en charge"
+aupres = "La mairie du lieu du décès"
+source = "Fiche F909 : vingt-quatre heures"
+quand = { etablissement = true }
+apres = { jours = 1 }
+cout = 0
+
+[[formalites]]
+code = "declaration"
+nom = "Déclarer le décès, dès que possible : aucun délai légal"
+aupres = "La mairie du lieu du décès"
+source = "Fiche F909"
+quand = { etablissement = false }
+cout = 0
+
+[[formalites]]
+code = "succession"
+nom = "Déposer la déclaration de succession"
+aupres = "Le service des impôts, souvent par un notaire"
+source = "alptis.org : six mois"
+quand = { succession = true }
+apres = { mois = 6 }

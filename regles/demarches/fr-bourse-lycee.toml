@@ -1,0 +1,38 @@
+nom = "Demande de bourse de lycée"
+source = "France, code de l'éducation, articles R. 531-1 et suivants ; Bulletin officiel de l'éducation nationale n° 23 du 5 juin 2025, circulaire MENE2512713C, pour les recours. Demandes du 1er septembre au 15 octobre 2026. Délai et silence : règle générale, code des relations entre le public et l'administration, article L. 231-4"
+delai = { mois = 2 }
+silence = "rejet"
+incomplet = "suspend"
+pieces = [
+    { code = "impot", nom = "Avis d'impôt 2026, sur les revenus de 2025" },
+    { code = "garde", nom = "Décision sur la résidence de l'enfant, si les parents sont séparés", obligatoire = false },
+]
+champs = [
+    { code = "revenu", nom = "Revenu fiscal de référence", type = "nombre", minimum = 0, raison = "Le montant en dépend" },
+    { code = "enfants", nom = "Enfants à charge, élève compris", type = "nombre", minimum = 1, raison = "Le plafond en dépend" },
+]
+
+[[recours]]
+code = "prealable"
+nom = "Recours préalable obligatoire, devant le recteur"
+delai = { jours = 15, franc = true, report = true }
+reponse = { mois = 2 }
+
+[[recours]]
+code = "contentieux"
+nom = "Recours devant le tribunal administratif"
+delai = { mois = 2, franc = true, report = true }
+apres = "prealable"
+
+[droit]
+regles = ["packs/fr/metiers/bourse_lycee.toml"]
+lu_le = 2026-12-26
+resultat = "bourse_lycee"
+unite = "€ pour l'année"
+donnees = { revenu_reference = "revenu", enfants = "enfants" }
+a_verifier = [
+    "Demande reçue dans les dates de la campagne",
+    "Parents en concubinage : les deux revenus comptent",
+    "Baisse de revenu depuis 2025, qui peut faire retenir une autre année",
+    "Primes d'internat, d'équipement ou au mérite, qui s'ajoutent",
+]

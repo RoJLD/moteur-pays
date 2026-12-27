@@ -58,22 +58,22 @@ def _postes(c: Comptes, sens: str, facture: bool = False) -> tuple[str, ...]:
     return _comptes(c, convient)
 
 
-def _exercices(c: Comptes, garder: Callable) -> tuple[str, ...]:
+def exercices(c: Comptes, garder: Callable) -> tuple[str, ...]:
     return tuple(x.nom for a, x in c.exercices.items() if garder(a, x))
 
 
-def _annee(c: Comptes, nom: str) -> int:
+def annee_de(c: Comptes, nom: str) -> int:
     return next(a for a, x in c.exercices.items() if x.nom == nom)
 
 
-def _montant(c: Comptes, valeur: float) -> Decimal:
+def montant_exact(c: Comptes, valeur: float) -> Decimal:
     exact = Decimal(str(valeur))
     if exact != round(exact, c.regles.decimales):
         raise Irregularite(f"{valeur} : ce montant a trop de décimales")
     return exact
 
 
-def _choix(nom: str, titre: str, choix: tuple[str, ...], **plus) -> tuple[Champ, ...]:
+def un_choix(nom: str, titre: str, choix: tuple[str, ...], **plus) -> tuple[Champ, ...]:
     return (Champ(nom, titre, CHOIX, choix=choix, **plus),) if choix else ()
 
 
@@ -86,15 +86,15 @@ MOTIF = Champ("motif", "Pourquoi")
 DECISION = Champ("acte", "Décision", raison=ACTE)
 
 
-def _tresorerie(c: Comptes) -> tuple[Champ, ...]:
-    return _choix("par", "Par", _comptes(c, c.regles.de_tresorerie))
+def tresorerie(c: Comptes) -> tuple[Champ, ...]:
+    return un_choix("par", "Par", _comptes(c, c.regles.de_tresorerie))
 
 
 def _comptant(sens: str) -> Callable:
     def champs(c: Comptes) -> tuple[Champ, ...]:
         if c.regles.separation or not c.exercices:
             return ()
-        return (JOUR, *_choix("compte", "Compte", _postes(c, sens)), MONTANT, LIBELLE, JUSTIFICATIF, *_tresorerie(c), PROJET)
+        return (JOUR, *un_choix("compte", "Compte", _postes(c, sens)), MONTANT, LIBELLE, JUSTIFICATIF, *tresorerie(c), PROJET)
 
     return champs
 
@@ -109,10 +109,10 @@ def _facture(sens: str) -> Callable:
         if not c.exercices:
             return ()
         return (
-            JOUR, *_choix("compte", "Compte", _postes(c, sens, True)), MONTANT,
+            JOUR, *un_choix("compte", "Compte", _postes(c, sens, True)), MONTANT,
             Champ("tiers", "À qui" if sens == DEPENSE else "De qui", raison=PERSONNE), LIBELLE, JUSTIFICATIF,
             Champ("echeance", "À payer avant le" if sens == DEPENSE else "Attendu avant le", DATE, obligatoire=False), PROJET,
-            *_choix("engagement", "Engagement déjà pris", ouverts, obligatoire=False),
+            *un_choix("engagement", "Engagement déjà pris", ouverts, obligatoire=False),
         )  # fmt: skip
 
     return champs
@@ -123,7 +123,7 @@ def _engagement(sens: str) -> Callable:
         if not c.exercices:
             return ()
         tiers = Champ("tiers", "Envers qui" if sens == DEPENSE else "De qui", raison=PERSONNE)
-        return (JOUR, *_choix("compte", "Compte", _postes(c, sens)), MONTANT, tiers, Champ("objet", "Objet"), PROJET)
+        return (JOUR, *un_choix("compte", "Compte", _postes(c, sens)), MONTANT, tiers, Champ("objet", "Objet"), PROJET)
 
     return champs
 
@@ -133,12 +133,12 @@ def _reglement(c: Comptes) -> tuple[Champ, ...]:
     if not dues:
         return ()
     reste = Champ("montant", "Montant", NOMBRE, minimum=0, obligatoire=False, raison="Laissez vide pour tout régler")
-    return (*_choix("numero", "Facture ou somme attendue", dues), JOUR, reste, *_tresorerie(c), JUSTIFICATIF)
+    return (*un_choix("numero", "Facture ou somme attendue", dues), JOUR, reste, *tresorerie(c), JUSTIFICATIF)
 
 
 def _degagement(c: Comptes) -> tuple[Champ, ...]:
     ouverts = tuple(f"{g.numero} {g.objet}, {c.regles.ecrire_montant(g.reste)}" for g in c.engagements.values() if g.reste)
-    return (*_choix("numero", "Engagement", ouverts), JOUR, MOTIF) if ouverts else ()
+    return (*un_choix("numero", "Engagement", ouverts), JOUR, MOTIF) if ouverts else ()
 
 
 def _annulation(c: Comptes) -> tuple[Champ, ...]:
@@ -147,14 +147,14 @@ def _annulation(c: Comptes) -> tuple[Champ, ...]:
         for n, e in reversed(c.pieces.items())
         if n not in c.annulees and not c.exercices[e["contenu"]["annee"]].clos
     )
-    return (*_choix("numero", "Écriture à annuler", pieces), JOUR, MOTIF) if pieces else ()
+    return (*un_choix("numero", "Écriture à annuler", pieces), JOUR, MOTIF) if pieces else ()
 
 
 def _ecriture(c: Comptes) -> tuple[Champ, ...]:
     if not c.exercices:
         return ()
     ligne = (
-        *_choix("compte", "Compte", _comptes(c, c.regles.connait)),
+        *un_choix("compte", "Compte", _comptes(c, c.regles.connait)),
         Champ("debit", "Débit", NOMBRE, minimum=0, obligatoire=False),
         Champ("credit", "Crédit", NOMBRE, minimum=0, obligatoire=False),
         PROJET,
@@ -163,7 +163,7 @@ def _ecriture(c: Comptes) -> tuple[Champ, ...]:
 
 
 def _ligne_montant(comptes: tuple[str, ...], signe: bool = False) -> tuple[Champ, ...]:
-    return (*_choix("compte", "Compte", comptes), Champ("montant", "Montant", NOMBRE, minimum=None if signe else 0))
+    return (*un_choix("compte", "Compte", comptes), Champ("montant", "Montant", NOMBRE, minimum=None if signe else 0))
 
 
 def _exercice(c: Comptes) -> tuple[Champ, ...]:
@@ -186,15 +186,15 @@ def _soldes(c: Comptes) -> tuple[Champ, ...]:
 
 
 def _budget(c: Comptes) -> tuple[Champ, ...]:
-    a_voter = _exercices(c, lambda a, x: not x.vote and not x.clos)
+    a_voter = exercices(c, lambda a, x: not x.vote and not x.clos)
     if not a_voter:
         return ()
     delegation = Champ("delegation", "Part que l'exécutif peut déplacer seul, en %", NOMBRE, minimum=0, obligatoire=False)
-    return (*_choix("exercice", "Exercice", a_voter), Champ("jour", "Jour du vote", DATE), DECISION, *_postes_budget(c),
+    return (*un_choix("exercice", "Exercice", a_voter), Champ("jour", "Jour du vote", DATE), DECISION, *postes_budget(c),
             *((delegation,) if c.regles.virements else ()))  # fmt: skip
 
 
-def _postes_budget(c: Comptes, signe: bool = False) -> tuple[Champ, ...]:
+def postes_budget(c: Comptes, signe: bool = False) -> tuple[Champ, ...]:
     # A line of its own, such as the result carried over, has no account in the chart.
     seuls = {k: x for k, x in c.regles.chapitres.items() if not x.execute}
 
@@ -208,62 +208,62 @@ def _postes_budget(c: Comptes, signe: bool = False) -> tuple[Champ, ...]:
 
 
 def _modification(c: Comptes) -> tuple[Champ, ...]:
-    votes = _exercices(c, lambda a, x: x.vote and not x.clos)
+    votes = exercices(c, lambda a, x: x.vote and not x.clos)
     return (
-        (*_choix("exercice", "Exercice", votes), Champ("jour", "Jour du vote", DATE), DECISION, *_postes_budget(c, True))
+        (*un_choix("exercice", "Exercice", votes), Champ("jour", "Jour du vote", DATE), DECISION, *postes_budget(c, True))
         if votes
         else ()
     )
 
 
 def _virement(c: Comptes) -> tuple[Champ, ...]:
-    votes, comptes = _exercices(c, lambda a, x: x.vote and not x.clos), _postes(c, DEPENSE)
+    votes, comptes = exercices(c, lambda a, x: x.vote and not x.clos), _postes(c, DEPENSE)
     if not votes:
         return ()
     return (
-        *_choix("exercice", "Exercice", votes),
+        *un_choix("exercice", "Exercice", votes),
         JOUR,
-        *_choix("de", "Prendre sur", comptes),
-        *_choix("vers", "Ajouter à", comptes),
+        *un_choix("de", "Prendre sur", comptes),
+        *un_choix("vers", "Ajouter à", comptes),
         MONTANT,
     )
 
 
 def _autorisation(c: Comptes) -> tuple[Champ, ...]:
     sections = tuple(f"{k} {c.regles.sections[k].nom}" for k, x in c.regles.avant_vote.items() if x.autorisation)
-    a_voter = _exercices(c, lambda a, x: not x.vote and not x.clos)
+    a_voter = exercices(c, lambda a, x: not x.vote and not x.clos)
     if not sections or not a_voter:
         return ()
     part = Champ("part", "Part des crédits de l'année précédente, en %", NOMBRE, minimum=0)
-    return *_choix("exercice", "Exercice", a_voter), JOUR, *_choix("section", "Section", sections), part, DECISION
+    return *un_choix("exercice", "Exercice", a_voter), JOUR, *un_choix("section", "Section", sections), part, DECISION
 
 
 def _fonds(c: Comptes) -> tuple[Champ, ...]:
-    ouverts = _exercices(c, lambda a, x: not x.clos)
-    return _choix("exercice", "Exercice", ouverts) if c.regles.dedies else ()
+    ouverts = exercices(c, lambda a, x: not x.clos)
+    return un_choix("exercice", "Exercice", ouverts) if c.regles.dedies else ()
 
 
 def _cloture(c: Comptes) -> tuple[Champ, ...]:
-    ouverts = _exercices(c, lambda a, x: not x.clos and c.suivant(a) is not None)
-    return (*_choix("exercice", "Exercice", ouverts), DECISION) if ouverts else ()
+    ouverts = exercices(c, lambda a, x: not x.clos and c.suivant(a) is not None)
+    return (*un_choix("exercice", "Exercice", ouverts), DECISION) if ouverts else ()
 
 
 def _affectation(c: Comptes) -> tuple[Champ, ...]:
     faites = {e["contenu"].get("affectation") for n, e in c.pieces.items() if n not in c.annulees}
-    clos = _exercices(c, lambda a, x: x.clos and a not in faites and c.resultat(a))
+    clos = exercices(c, lambda a, x: x.clos and a not in faites and c.resultat(a))
     if not clos:
         return ()
     comptes = _comptes(c, lambda x: c.regles.connait(x) and c.regles.nature(x) == PASSIF and x not in c.regles.resultat.values())
     parts = Champ("parts", "Répartition", LISTE, champs=_ligne_montant(comptes), raison="En tout, le montant du résultat")
-    return *_choix("exercice", "Exercice", clos), JOUR, DECISION, parts
+    return *un_choix("exercice", "Exercice", clos), JOUR, DECISION, parts
 
 
 # --- What each form does. `v` holds valid answers, `j` the day it is written, `par` who writes it.
 
 
-def _lignes(c: Comptes, v: dict) -> list[tuple]:
+def lignes_budget(c: Comptes, v: dict) -> list[tuple]:
     return [
-        (sens, code(x["compte"]), _montant(c, x["montant"]))
+        (sens, code(x["compte"]), montant_exact(c, x["montant"]))
         for sens, champ in ((RECETTE, "recettes"), (DEPENSE, "depenses"))
         for x in v.get(champ, ())
     ]
@@ -275,7 +275,7 @@ def _part(v: float) -> str:
 
 def _payer_comptant(sens: str) -> Callable:
     return lambda c, v, j, par: c.comptant(
-        v["jour"], sens, code(v["compte"]), _montant(c, v["montant"]), v["libelle"], v["piece"], code(v["par"]), par, v.get("projet"), j
+        v["jour"], sens, code(v["compte"]), montant_exact(c, v["montant"]), v["libelle"], v["piece"], code(v["par"]), par, v.get("projet"), j
     )  # fmt: skip
 
 
@@ -283,7 +283,7 @@ def _ordonner(sens: str) -> Callable:
     def faire(c, v, j, par):
         engagement = code(v["engagement"]) if v.get("engagement") else None
         return c.ordonner(
-            v["jour"], sens, code(v["compte"]), _montant(c, v["montant"]), v["tiers"], v["libelle"], v["piece"], par,
+            v["jour"], sens, code(v["compte"]), montant_exact(c, v["montant"]), v["tiers"], v["libelle"], v["piece"], par,
             engagement, echeance=v.get("echeance"), projet=v.get("projet"), inscrit_le=j,
         )  # fmt: skip
 
@@ -292,18 +292,18 @@ def _ordonner(sens: str) -> Callable:
 
 def _engager(sens: str) -> Callable:
     return lambda c, v, j, par: c.engager(
-        v["jour"], sens, code(v["compte"]), _montant(c, v["montant"]), v["tiers"], v["objet"], par, v.get("projet"), j
+        v["jour"], sens, code(v["compte"]), montant_exact(c, v["montant"]), v["tiers"], v["objet"], par, v.get("projet"), j
     )
 
 
 def _regler(c, v, j, par):
-    montant = _montant(c, v["montant"]) if "montant" in v else None
+    montant = montant_exact(c, v["montant"]) if "montant" in v else None
     return c.regler(v["jour"], code(v["numero"]), code(v["par"]), par, montant, v["piece"], j)
 
 
 def _ecrire(c, v, j, par):
     lignes = [
-        Ligne(code(x["compte"]), _montant(c, x.get("debit", 0)), _montant(c, x.get("credit", 0)), x.get("projet"))
+        Ligne(code(x["compte"]), montant_exact(c, x.get("debit", 0)), montant_exact(c, x.get("credit", 0)), x.get("projet"))
         for x in v["lignes"]
     ]
     return c.ecrire(v["jour"], v["libelle"], lignes, v["piece"], par, j)
@@ -313,25 +313,25 @@ def _reprendre(c, v, j, par):
     soldes = defaultdict(Decimal)
     for champ, signe in (("avoirs", 1), ("dettes", -1)):
         for x in v[champ]:
-            soldes[code(x["compte"])] += signe * _montant(c, x["montant"])
+            soldes[code(x["compte"])] += signe * montant_exact(c, x["montant"])
     return c.reprendre(v["jour"], soldes, v["piece"], par, j)
 
 
 def _voter(c, v, j, par):
     delegation = _part(v["delegation"]) if v.get("delegation") else None
-    c.voter(_annee(c, v["exercice"]), v["jour"], _lignes(c, v), v["acte"], par, delegation, j)
+    c.voter(annee_de(c, v["exercice"]), v["jour"], lignes_budget(c, v), v["acte"], par, delegation, j)
 
 
 def _modifier(c, v, j, par):
-    if not (lignes := _lignes(c, v)):
+    if not (lignes := lignes_budget(c, v)):
         raise Irregularite("Indiquez au moins un montant à changer")
-    c.modifier(_annee(c, v["exercice"]), v["jour"], lignes, v["acte"], par, j)
+    c.modifier(annee_de(c, v["exercice"]), v["jour"], lignes, v["acte"], par, j)
 
 
 def _affecter(c, v, j, par):
-    annee, parts = _annee(c, v["exercice"]), defaultdict(Decimal)
+    annee, parts = annee_de(c, v["exercice"]), defaultdict(Decimal)
     for x in v["parts"]:
-        parts[code(x["compte"])] += _montant(c, x["montant"]) * (1 if c.resultat(annee) > 0 else -1)
+        parts[code(x["compte"])] += montant_exact(c, x["montant"]) * (1 if c.resultat(annee) > 0 else -1)
     return c.affecter(annee, v["jour"], parts, v["acte"], par, j)
 
 
@@ -363,10 +363,10 @@ FORMES = {
     "exercice": Forme("Ouvrir un exercice", "cloturer", _exercice, lambda c, v, j, par: c.ouvrir(v["debut"], v["fin"], par, inscrit_le=j), dates=()),
     "budget": Forme("Inscrire le budget voté", "budgeter", _budget, _voter),
     "modification": Forme("Modifier le budget", "budgeter", _modification, _modifier, "Des écarts : 200 ajoute, −200 retire."),
-    "virement": Forme("Déplacer des crédits", "budgeter", _virement, lambda c, v, j, par: c.virer(_annee(c, v["exercice"]), v["jour"], code(v["de"]), code(v["vers"]), _montant(c, v["montant"]), par, j)),
-    "autorisation": Forme("Dépenser avant le vote du budget", "budgeter", _autorisation, lambda c, v, j, par: c.autoriser(_annee(c, v["exercice"]), v["jour"], code(v["section"]), _part(v["part"]), v["acte"], par, j)),
-    "fonds": Forme("Mettre de côté l'argent des projets", "ecrire", _fonds, lambda c, v, j, par: c.mettre_de_cote(_annee(c, v["exercice"]), par, j), "En fin d'année, une fois toutes les dépenses inscrites : ce qui reste de l'argent donné pour un projet l'attend."),
-    "cloture": Forme("Clore un exercice", "cloturer", _cloture, lambda c, v, j, par: c.cloturer(_annee(c, v["exercice"]), j, v["acte"], par), "Pour de bon, une fois les comptes approuvés. L'exercice suivant doit être ouvert."),
+    "virement": Forme("Déplacer des crédits", "budgeter", _virement, lambda c, v, j, par: c.virer(annee_de(c, v["exercice"]), v["jour"], code(v["de"]), code(v["vers"]), montant_exact(c, v["montant"]), par, j)),
+    "autorisation": Forme("Dépenser avant le vote du budget", "budgeter", _autorisation, lambda c, v, j, par: c.autoriser(annee_de(c, v["exercice"]), v["jour"], code(v["section"]), _part(v["part"]), v["acte"], par, j)),
+    "fonds": Forme("Mettre de côté l'argent des projets", "ecrire", _fonds, lambda c, v, j, par: c.mettre_de_cote(annee_de(c, v["exercice"]), par, j), "En fin d'année, une fois toutes les dépenses inscrites : ce qui reste de l'argent donné pour un projet l'attend."),
+    "cloture": Forme("Clore un exercice", "cloturer", _cloture, lambda c, v, j, par: c.cloturer(annee_de(c, v["exercice"]), j, v["acte"], par), "Pour de bon, une fois les comptes approuvés. L'exercice suivant doit être ouvert."),
     "affectation": Forme("Affecter le résultat", "ecrire", _affectation, _affecter),
 }  # fmt: skip
 

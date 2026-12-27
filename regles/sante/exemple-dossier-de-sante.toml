@@ -1,0 +1,17 @@
+nom = "Dossier de santé partagé"
+source = "Exemple. Les règles suivent la France (code de la santé publique, article R. 1111-46, et aide-mémoire de l'Agence du numérique en santé) : accord présumé pour l'équipe de soins, accord exprès pour les autres, lecture en urgence motivée, documents masqués, professionnels bloqués. Qui lit quoi est inventé : la liste officielle est publiée sur dmp.fr/matrice-habilitation. La conservation des lectures est notre proposition"
+conservation = { mois = 120 }
+alerte_par_jour = 60
+
+[types]
+synthese = "Synthèse du médecin traitant"
+compte_rendu = "Compte rendu"
+ordonnance = "Ordonnance"
+analyse = "Résultat d'analyse"
+imagerie = "Imagerie"
+vaccin = "Vaccination"
+
+[professions]
+medecin = ["synthese", "compte_rendu", "ordonnance", "analyse", "imagerie", "vaccin"]
+infirmier = ["synthese", "ordonnance", "analyse", "vaccin"]
+pharmacien = ["ordonnance", "vaccin"]

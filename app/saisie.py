@@ -4,9 +4,10 @@ import re
 from datetime import date
 
 from app.html import e, jour
-from modules.registres.champs import CHOIX, DATE, LISTE, NOMBRE, OUI_NON, Champ
+from modules.registres.champs import CHOIX, DATE, LISTE, NOMBRE, OUI_NON, TEXTE, Champ
 
 LIGNES_MAX = 30
+LONGS = {"texte"}  # fields that take several lines
 
 
 def lire_nombre(texte: str) -> int | float | str:
@@ -86,6 +87,8 @@ def _un(c: Champ, nom: str, valeur) -> str:
             for k, v in ({"": "Choisir"} | options).items()
         )
         saisie = f'<select name="{nom}" id="{nom}"{decrit}>{choix}</select>'
+    elif c.type == TEXTE and c.code in LONGS:
+        saisie = f'<textarea name="{nom}" id="{nom}"{decrit}>\n{e(_brut(valeur))}</textarea>'
     else:
         genre = "date" if c.type == DATE else "text"
         mode = ' inputmode="decimal"' if c.type == NOMBRE else ""
