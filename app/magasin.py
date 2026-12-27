@@ -38,6 +38,7 @@ CREATE TABLE IF NOT EXISTS liens (
   cree_par TEXT, etat TEXT NOT NULL DEFAULT 'ouvert');
 CREATE TABLE IF NOT EXISTS acces (rang INTEGER PRIMARY KEY, instant TEXT NOT NULL, compte TEXT, par TEXT, genre TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS lectures (personne TEXT PRIMARY KEY, rang INTEGER NOT NULL, seulement_moi INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS ia_preferees (personne TEXT PRIMARY KEY, lieu TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS fils (code TEXT PRIMARY KEY, personne TEXT NOT NULL, objet TEXT NOT NULL, clos_le TEXT);
 CREATE TABLE IF NOT EXISTS messages (
   rang INTEGER PRIMARY KEY, fil TEXT NOT NULL REFERENCES fils ON DELETE CASCADE, du_groupe INTEGER NOT NULL, auteur TEXT NOT NULL,
@@ -215,6 +216,7 @@ class Magasin:
             self.base.execute("DELETE FROM acces WHERE compte = ?", (compte,))
             self.base.execute("DELETE FROM fils WHERE personne = ?", (compte,))
             self.base.execute("DELETE FROM lectures WHERE personne = ?", (compte,))
+            self.base.execute("DELETE FROM ia_preferees WHERE personne = ?", (compte,))
             self.base.execute("DELETE FROM comptes WHERE id = ?", (compte,))
 
     def ajouter_cle(self, compte: str, identifiant: str, publique: bytes, compteur: int) -> None:
@@ -340,6 +342,14 @@ class Magasin:
         valeurs = (personne, max(avant[0], rang or 0), avant[1] if seulement_moi is None else seulement_moi)
         with self.ecriture():
             self.base.execute("INSERT OR REPLACE INTO lectures VALUES (?, ?, ?)", valeurs)
+
+    def ia_preferee(self, personne: str) -> str:
+        x = self._une("SELECT lieu FROM ia_preferees WHERE personne = ?", personne)
+        return x["lieu"] if x else ""
+
+    def preferer_ia(self, personne: str, lieu: str) -> None:
+        with self.ecriture():
+            self.base.execute("INSERT OR REPLACE INTO ia_preferees VALUES (?, ?)", (personne, lieu))
 
     def fils(self, personne: str | None = None, code: str | None = None) -> list[sqlite3.Row]:
         requete = "SELECT * FROM fils WHERE (?1 IS NULL OR personne = ?1) AND (?2 IS NULL OR code = ?2)"

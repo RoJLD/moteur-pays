@@ -9,6 +9,7 @@ from app.gestes import PagesGestes
 from app.groupe import ADOPTEE, DEBAT, INSCRITE, Depot, Groupe, Proposition, Vive, choix_de_regles
 from app.html import ANONYME, e, jour, md, nombre, nommer, paragraphes, pluriel
 from app.pages_achats import PagesAchats
+from app.pages_assistants import PagesAssistants
 from app.pages_association import PagesAssociation
 from app.pages_boite import PagesBoite
 from app.pages_commune import PagesCommune
@@ -43,6 +44,7 @@ class Pages(
     PagesImpots,
     PagesPersonnel,
     PagesAchats,
+    PagesAssistants,
     PagesAssociation,
     PagesBoite,
     PagesCommune,
@@ -89,6 +91,8 @@ class Pages(
                 liens.insert(-2, ("/demandes", "Demandes"))
             if self.g.etat.regles_registres and self.g.peut(compte, "tenir"):
                 liens.insert(-2, ("/registres", "Registres"))
+            if self.g.etat.ia:
+                liens.insert(-2, ("/assistant", "Assistant"))
             n = self.nombre_boite(compte)
             liens.append(("/boite", f"Ma boîte ({n})" if n else "Ma boîte"))
         elif self.g.etat.nom:
@@ -387,6 +391,8 @@ class Pages(
             corps += paragraphes(p.expose)
         if p.seance or p.decision:
             corps += f'<p><a href="/seances/{p.seance or p.decision}">Voir la séance</a></p>'
+        if self.g.lieux_pour(p.code):
+            corps += f'<p><a href="/assistant?sur={p.code}">Poser une question à l\'IA sur ce texte</a></p>'
         corps += self._suite(compte, jeton, p)
         if p.final and p.final != p.texte:
             corps += "<h2>Ce que les amendements ont changé</h2>" + self.differences(p.texte, p.final)

@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from datetime import date
 
 from app.achats import ActionsAchats, EtatAchats
+from app.assistants import ActionsAssistants, EtatAssistants
 from app.association import ActionsAssociation, EtatAssociation
 from app.avis import ActionsAvis, EtatAvis
 from app.biens import ActionsBiens, EtatBiens
@@ -180,6 +181,7 @@ class Vive:
 
 class Etat(
     EtatAchats,
+    EtatAssistants,
     EtatAssociation,
     EtatAvis,
     EtatComptes,
@@ -420,6 +422,7 @@ def _chiffrage_final(p: Proposition) -> dict | None:
 
 class Groupe(
     ActionsAchats,
+    ActionsAssistants,
     ActionsAssociation,
     ActionsAvis,
     ActionsComptes,
@@ -443,6 +446,7 @@ class Groupe(
         self.m = magasin
         self._etat = Etat()
         self._par: str | None = None  # the person acting, when it is for an organisation
+        super().__init__()
 
     @contextmanager
     def agissant(self, personne: str | None, pour: str | None) -> Iterator[None]:
@@ -634,6 +638,7 @@ class Groupe(
             if pouvoirs:
                 self._noter(compte, "pouvoirs.clos", codes=pouvoirs)
             self.m.effacer_compte(compte)
+        self.atelier_ia.oublier(compte)
         if self.copies:
             self.copies.oublier(compte)
 
