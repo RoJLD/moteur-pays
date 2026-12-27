@@ -211,7 +211,7 @@ class Registre:
             if e.get("empreinte") != empreinte(corps):
                 erreurs.append(f"Entrée {rang} : son contenu a été modifié")
             precedente = e.get("empreinte")
-        if tete is not None and tete not in {e.get("empreinte") for e in self.entrees}:
+        if tete is not None and tete not in {ORIGINE, *(e.get("empreinte") for e in self.entrees)}:
             erreurs.append("L'empreinte publiée ne figure plus dans le registre : la fin a été coupée ou réécrite")
         return erreurs
 

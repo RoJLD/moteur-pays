@@ -324,6 +324,13 @@ def test_it_comes_back_whole_and_shows_what_was_altered(annee, tmp_path):
         lire_commune(tmp_path / "a", c.regles, c.institution)
 
 
+def test_it_comes_back_before_its_first_act(tmp_path):
+    c = Commune(lire_regles_commune("exemple-fr-commune"), "fr/essai")
+    c.installer(d(3, 23), ELUS, SECRETAIRE, {"secretariat": [SECRETAIRE]})
+    c.ecrire(tmp_path / "a")
+    assert lire_commune(tmp_path / "a", c.regles, c.institution).etat == c.etat
+
+
 def test_an_error_leaves_nothing_behind(annee):
     avant = (annee.tete, annee.comptes.tete, annee.personnel.tete)
     with pytest.raises(Irregularite):

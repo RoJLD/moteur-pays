@@ -710,10 +710,12 @@ class Commune(Journal):
     # --- What touches several modules at once
 
     @d_un_bloc
-    def payer_agents(self, jour: date, mois: date, auteur: str, variables: Mapping | None = None) -> list[str]:
+    def payer_agents(
+        self, jour: date, mois: date, auteur: str, variables: Mapping | None = None, taux: Mapping | None = None
+    ) -> list[str]:
         """Establish the pay of a month and send it to the books. Returns the bills to settle."""
         self._exiger(auteur, PAIE, jour)
-        self.personnel.payer(jour, mois, auteur, variables)
+        self.personnel.payer(jour, mois, auteur, variables, taux)
         numeros = self.personnel.comptabiliser(self.comptes, mois, jour, auteur)
         self._ecrire("paie", f"paie-{mois:%Y-%m}", jour, auteur, factures=numeros)
         return numeros

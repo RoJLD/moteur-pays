@@ -1,6 +1,6 @@
 # agents
 
-The staff of an association or a municipality, their pay, what the body owns, and the letters it receives. The screens are in `app/`, but for letters.
+The staff of an association or a municipality, their pay, what the body owns, and the letters it receives. The screens are in `app/`.
 
 ```
 python lancer.py agents     # two invented employers, in 2026

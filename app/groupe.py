@@ -17,6 +17,7 @@ from app.association import ActionsAssociation, EtatAssociation
 from app.avis import ActionsAvis, EtatAvis
 from app.biens import ActionsBiens, EtatBiens
 from app.chiffrage import Fiche, changements, chiffrer
+from app.commune import ActionsCommune, EtatCommune
 from app.comptes import ActionsComptes, EtatComptes, lire_regles_comptables
 from app.courrier import ActionsCourrier
 from app.demandes import ActionsDemandes, EtatDemandes
@@ -185,6 +186,7 @@ class Etat(
     EtatDemandes,
     EtatImpots,
     EtatBiens,
+    EtatCommune,
     EtatJournaux,
     EtatPersonnel,
     EtatRegistres,
@@ -425,6 +427,7 @@ class Groupe(
     ActionsDemandes,
     ActionsRegistres,
     ActionsBiens,
+    ActionsCommune,
     ActionsImpots,
     ActionsJournaux,
     ActionsPersonnel,
