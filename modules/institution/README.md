@@ -1,42 +1,59 @@
 # institution
 
-What every institution with members does: a journal, members, offices, general meetings, accounts to approve, and what waits.
-`association/` and `cooperative/` build on it. It started as the common part of the two, taken out of `association/` without changing
-what an association does.
+What every institution with members does, and a factory: a file of rules that names its pieces is enough to make a new one.
+
+```
+python lancer.py institution     # an invented café, made only from a file
+```
 
 | File | What it does |
 |---|---|
-| `statuts.py` | the fields that all statutes share, and their checks |
-| `institution.py` | the class to build on; « What each kind adds » lists the methods a kind may fill in |
+| `statuts.py`, `institution.py` | what all share: a journal, members, offices, general meetings, accounts to approve, and what waits |
+| `pieces/` | how money comes in, and where the result of the year goes |
+| `fabrique.py` | puts the pieces named by a file together |
+| `exemple.py` | the café, over a year |
 
-## A new kind
+## The pieces
 
-1. A class of statutes: its fields, the accounts it names (`COMPTES`), the rights it gives (`GESTES`).
-2. A class on top of `Institution`. It must say how one joins (`_inscrire`, `_accueillir`). It may say who is up to date, what happens
-   when someone leaves, where the result goes, which items its meeting decides (`POINTS`), and what waits.
-3. A file of rules in `regles/`, an example, tests.
+| Piece | What it adds |
+|---|---|
+| `cotisations` | fees by period, reminders, rates voted by the meeting |
+| `dons` | gifts, and receipts for donors |
+| `parts` | shares, given back when someone leaves |
+| `ventes` | sales, to members and to others |
+| `report` | the result is carried over |
+| `partage` | a surplus goes to a reserve, to interest on shares, then to members by what they bought. Needs `parts` and `ventes` |
 
-## Three institutions compared
+An institution takes `report` or `partage`, and any of the others. `association/` and `cooperative/` are made of the same pieces; the only
+code a cooperative still adds is its review.
 
-| | Association | Cooperative | Municipality |
-|---|---|---|---|
-| Who belongs | members, by joining | members, by buying shares | councillors, by election; residents do not join |
-| Who votes | one person, one vote | one person, one vote, whatever the shares | one councillor, one vote |
-| Money comes from | fees, gifts | shares, sales | taxes, grants, services |
-| A surplus | carried over | reserves, interest on shares, dividends on purchases | carried over, investment first |
-| A decision takes effect | once the meeting is over | once the meeting is over | once published and sent |
-| Built on `institution/` | yes | yes | no |
+## A new institution
 
-Lines of Python in the engine, without screens, blank lines and comments included: 708 shared, then 466 for an association and 428 for a
-cooperative. Before the split, an association took 1,018 by itself.
+Copy `regles/institutions/exemple-fr-cafe-associatif.toml` and change it (fields in `regles/README.md`). Then:
 
-## What this says about a factory of institutions
+```python
+from modules.institution.fabrique import creer, relire
 
-- **What repeats is here.** A cooperative reused registers, books, votes, offices and meetings as they were. Its registers are
-  the very file of an association.
-- **What differs is how money comes in and how a surplus goes out.** That was code each time, not a setting.
-- **A municipality does not fit yet.** It has the same journal, notice, minutes and list of what waits, written a second time. But its acts
-  wait to be published and sent before they bind anyone, and its members are elected from outside.
-- **Next, if a factory is wanted:** pieces to pick for money (fees, gifts, shares, sales, taxes) and for the effect of a vote (at once, or
-  after formalities). A new institution would then be a file that names its pieces. Nothing of this is built.
-- **Screens are not covered.** `app/` still has pages written for each kind; a cooperative has none.
+x = creer("exemple-fr-cafe-associatif", "fr/mon_cafe")  # or the path of your file
+x.ecrire(dossier)
+x = relire(dossier, "exemple-fr-cafe-associatif", "fr/mon_cafe")
+```
+
+A piece that is missing is a file in `pieces/`, with two classes: the fields it reads, and what it does. « What each piece adds », in
+`institution.py`, lists the methods it may fill in. Each one calls `super()`, so that pieces work together.
+
+## Limits
+
+- The factory checks that pieces fit together, not that the law allows them. Which legal form may sell, or share a surplus, is for whoever
+  writes the file. Nobody with legal or accounting training has read the examples.
+- No VAT and no tax on profits, though an association that sells may owe both.
+- `partage` shares by purchases, which fits a cooperative of consumers, not one of workers.
+- Before money comes in for a new year, open that year in the books: it opens by itself only when the last one is approved or its
+  own budget is voted.
+- `app/` has no screen for an institution made this way.
+
+## What does not fit yet: a municipality
+
+It has the same journal, notice, minutes and list of what waits, written a second time in `commune/`. Three things differ: its money comes
+from taxes, grants and services; its councillors are elected from outside, and residents do not join; its acts bind no one until they are
+published and sent. The last one calls for a second kind of piece, for the effect of a vote: at once, or after formalities. It is not built.

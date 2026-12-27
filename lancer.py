@@ -26,6 +26,7 @@ python lancer.py menages         # who gains and who loses, by income and family
 python lancer.py reforme         # one file for a reform: cost, winners and losers, activity, debt (see reformes/README.md)
 python lancer.py association     # an invented association over a year (see modules/association/README.md)
 python lancer.py cooperative     # an invented cooperative shop over a year (see modules/cooperative/README.md)
+python lancer.py institution     # an invented café made only from a file of rules (see modules/institution/README.md)
 python lancer.py agents          # staff, pay, goods and letters of two invented employers (see modules/agents/README.md)
 python lancer.py commune         # an invented municipality: council, budget, canteen, civil registers (see modules/commune/README.md)
 python lancer.py organisations   # who belongs, pays and decides in the UN, IMF, EU, NATO, WTO (see modules/organisations/commande.py)
@@ -199,6 +200,10 @@ def main() -> int:
         from modules.cooperative.exemple import lancer_cooperative
 
         return lancer_cooperative(options)
+    if demande == "institution":
+        from modules.institution.exemple import lancer_institution
+
+        return lancer_institution(options)
     if demande == "comptes":
         from modules.comptabilite.commande import lancer_comptes
 

@@ -1,0 +1,34 @@
+nom = "Statuts d'un café associatif"
+source = "Exemple, à remplacer par vos statuts. Loi du 1er juillet 1901 ; activité commerciale d'une association : service-public.gouv.fr, fiches F31838 et F34104, vérifiées le 4 juillet 2025, lues le 27/12/2026. Aucun juriste ne l'a relu"
+# This file is the whole institution: no code is written for it. `python lancer.py institution` runs it.
+pieces = ["cotisations", "dons", "ventes", "report"]
+
+registres = "fr-association"
+comptabilite = "fr-association"
+assemblee = "exemple-association"
+votes = { ordinaire = "exemple-majorite-simple", statuts = "exemple-majorite-des-deux-tiers", election = "exemple-election-bureau" }
+comptes = { cotisations = "756", dons = "7541", ventes = "70", excedent = "110", deficit = "119" }
+
+periode = { mois = 12 }  # from the day each member joins
+tolerance = { mois = 1 }
+relances = [0, 30]
+mandat = { mois = 24 }
+cumul = false
+assemblee_annuelle = { mois = 6 }
+declaration_dirigeants = { mois = 3 }
+
+[clients]
+part_max = "1/2"  # the café's own choice: most of the sales go to members. The tax rules look at other things, not read here
+
+[vote]
+a_jour = true
+anciennete = { mois = 1 }
+age_min = 16
+
+[tarifs]
+habitue = { nom = "Habitué, à partir de", montant = 10, libre = true }
+structure = { nom = "Association ou entreprise", montant = 30, organisation = true }
+
+[fonctions]
+presidence = { nom = "Présidence", minimum = 1, gestes = ["convoquer", "inscrire", "declarer", "budgeter", "engager", "ordonner", "ecrire", "cloturer"] }
+tresorerie = { nom = "Trésorerie", minimum = 1, gestes = ["inscrire", "encaisser", "vendre", "budgeter", "engager", "ordonner", "payer", "ecrire", "cloturer"] }
