@@ -26,7 +26,7 @@ class PagesCalculs:
         c = CALCULS[code]
         corps = f'<h1>{e(c.titre)}</h1><p>{e(c.aide)}</p><p class="message">{AVERTIR_CALCULS}</p>'
         if resultat:
-            corps += f'<div class="lavis" role="status" id="resultat"><h2>Résultat</h2>{self._resultat(resultat)}</div>'
+            corps += f'<div class="lavis" role="status" id="resultat"><h2>Résultat</h2>{self._resultat_calcul(resultat)}</div>'
         corps += self.formulaire(f"/calculs/{code}#resultat", jeton, champs_html(c.champs(), saisie, lignes) + "<p>", "Calculer", True)  # fmt: skip
         corps += "<p>Rien n'est gardé ni envoyé.</p>"
         corps += "".join(f"<p>{e(x)}</p>" for x in c.limites)
@@ -34,7 +34,7 @@ class PagesCalculs:
         return self.cadre(c.titre, corps, compte, message, "/calculs")
 
     @staticmethod
-    def _resultat(r: Resultat) -> str:
+    def _resultat_calcul(r: Resultat) -> str:
         corps = "".join(f"<p>{e(x)}</p>" for x in r.phrases)
         etapes = "".join(f"<li><b>{e(quoi)}</b><br>{e(dit)}{f'<br><small>{e(petit)}</small>' if petit else ''}</li>" for quoi, dit, petit in r.etapes)  # fmt: skip
         corps += f'<ul class="liste">{etapes}</ul>' if etapes else ""
