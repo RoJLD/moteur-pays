@@ -3,10 +3,9 @@
 from http import HTTPStatus
 
 from app.association import ACTES
-from app.saisie import lire_saisie, nombre_lignes
+from app.gestes import lire_geste
 from app.serveur import Formulaire, Refus, Requete, routes
 from modules.deliberation.assemblees import rediger
-from modules.registres.champs import LISTE
 from modules.reglement import Irregularite
 
 ASSEMBLEE = r"/association/assemblees/(AG-\d{4}-\d\d-\d\d)"
@@ -52,28 +51,31 @@ def _acte(r: Requete, compte: str, code: str) -> None:
         raise Irregularite("Votre fonction ne le permet pas, ou il n'y a rien à faire ici pour l'instant")
 
 
+def _page(r: Requete, compte: str, code: str, **plus) -> str:
+    retour, x = ("/association", "Retour à l'association"), r.app.g.atelier(compte)
+    return r.app.pages.page_geste(compte, r.jeton, ACTES[code], x, f"/association/{code}", retour, "/association", **plus)
+
+
 @routes("GET", r"/association/([a-z-]+)")
 def _ouvrir(r: Requete, code: str) -> None:
     compte = _prevue(r)
     _acte(r, compte, code)
-    r.html(r.app.pages.acte(compte, r.jeton, code, sur=r.question("sur")))
+    r.html(_page(r, compte, code, sur=r.question("sur")))
 
 
 @routes("POST", r"/association/([a-z-]+)")
 def _agir(r: Requete, code: str) -> None:
-    compte, f, g = r.auteur(), r.formulaire, r.app.g
+    compte, g = r.auteur(), r.app.g
     _prevue(r)
     _acte(r, compte, code)
-    champs = ACTES[code].champs(g.atelier(compte))
-    s, lignes = lire_saisie(champs, f), {c.code: nombre_lignes(f, c.code) for c in champs if c.type == LISTE}
-    if f["ajouter"] in lignes:
-        lignes[f["ajouter"]] += 1
-        r.html(r.app.pages.acte(compte, r.jeton, code, s, lignes, message=("bon", "Une ligne est ajoutée.")))
+    s, lignes, ajoute = lire_geste(ACTES[code].champs(g.atelier(compte)), r.formulaire)
+    if ajoute:
+        r.html(_page(r, compte, code, saisie=s, lignes=lignes, message=("bon", "Une ligne est ajoutée.")))
         return
     try:
         mot = g.agir(compte, code, s)
     except Irregularite as e:
-        r.html(r.app.pages.acte(compte, r.jeton, code, s, lignes, message=("", f"{e}.")), HTTPStatus.CONFLICT)
+        r.html(_page(r, compte, code, saisie=s, lignes=lignes, message=("", f"{e}.")), HTTPStatus.CONFLICT)
     else:
         r.app.pages.mots[compte] = mot or "C'est enregistré"
         r.vers("/association")

@@ -51,6 +51,7 @@ class ActionsDonnees:
                     "demarche": d.demarche.nom,
                     "etapes": d.evenements,
                     "versements": [_par_mois(x) for x in s.evenements] if (s := self.suivi(code, d)) else [],
+                    "subvention": next(iter(self._evenements_de(code, "subvention")[-1:]), None),
                     "fichiers": [x["nom"] for x in m.pieces_de(code)],
                 }
                 for code, d in self.mes_demandes(compte).items()

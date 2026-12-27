@@ -19,6 +19,8 @@ REGLES = {
     "vie_privee": "exemple-groupe",
     "registres": "fr-association",
     "comptabilite": "fr-association",
+    "achats": "exemple-association",
+    "subventions": "exemple-groupe",
     "association": "exemple-fr-statuts",
 }
 TVA = """## Article 1
@@ -97,6 +99,21 @@ def groupe_invente() -> tuple[Groupe, dict[str, tuple[str, str]]]:
                      "libelle": "Assurance de l'année", "piece": "Facture A-88"}),
     ):  # fmt: skip
         g.ecrire_comptes(alix, forme, valeurs)
+    achat, _ = g.agir_achat(alix, None, "nouveau", {
+        "objet": "Un four à pain plus grand", "categorie": "Achat", "estimation": 1500, "famille": "four",
+        "criteres": [{"critere": "prix", "poids": 60}, {"critere": "consommation", "poids": 40}],
+    })  # fmt: skip
+    for entreprise, montant in (("Fours Durand", 1450), ("Maison Levain", 1290), ("Chaud Devant", 1610)):
+        g.agir_achat(alix, achat, "offre", {"entreprise": entreprise, "montant": montant})
+    aide = g.deposer_demande(
+        noa,
+        "exemple-subvention-association",
+        reponses | {"association": "Club de la Rive", "montant": 400},
+        [*envois, Envoi("comptes", "comptes.txt", "Comptes de l'année passée.\n".encode())],
+    )
+    for etape in ("recevabilité", "avis de la commission"):
+        g.franchir_etape(alix, aide, etape, "")
+    g.decider_demande(alix, aide, "accord", "", 300)
     tarif = next(iter(tarifs(g.atelier(alix))))
     bureau = [
         {"b_fonction": f, "nom": "Exemple", "prenom": p, "naissance": date(n, 5, 2), "a_tarif": tarif, "a_compte": p}

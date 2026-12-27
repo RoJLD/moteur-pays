@@ -47,6 +47,8 @@ CREATE TABLE IF NOT EXISTS registre_journal (rang INTEGER PRIMARY KEY, ecriture 
 CREATE TABLE IF NOT EXISTS registre_contenus (rang INTEGER PRIMARY KEY, contenu TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS comptes_journal (rang INTEGER PRIMARY KEY, ecriture TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS association_journal (rang INTEGER PRIMARY KEY, ecriture TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS achats_etapes (rang INTEGER PRIMARY KEY, achat TEXT NOT NULL, contenu TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS achats_par_code ON achats_etapes (achat);
 CREATE TABLE IF NOT EXISTS demandes (code TEXT PRIMARY KEY, version TEXT NOT NULL, demandeur TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS etapes (
   rang INTEGER PRIMARY KEY, demande TEXT NOT NULL REFERENCES demandes ON DELETE CASCADE, contenu TEXT NOT NULL);
@@ -389,6 +391,14 @@ class Magasin:
         with self.ecriture():
             lignes = [(x["rang"], json.dumps(x, ensure_ascii=False)) for x in ecritures]
             self.base.executemany("INSERT INTO association_journal VALUES (?, ?)", lignes)
+
+    def etapes_achat(self, achat: str) -> list[str]:
+        return [x["contenu"] for x in self._lire("SELECT contenu FROM achats_etapes WHERE achat = ? ORDER BY rang", achat)]
+
+    def garder_achat(self, achat: str, contenu: dict) -> None:
+        with self.ecriture():
+            valeurs = (achat, json.dumps(contenu, ensure_ascii=False))
+            self.base.execute("INSERT INTO achats_etapes (achat, contenu) VALUES (?, ?)", valeurs)
 
     def demande(self, code: str) -> sqlite3.Row | None:
         return self._une("SELECT * FROM demandes WHERE code = ?", code)

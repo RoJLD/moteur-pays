@@ -5,14 +5,16 @@ holds the fingerprint of its head after each writing, so that cutting its end sh
 """
 
 from collections import defaultdict
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from decimal import Decimal
 
+from app.gestes import verifier_saisie
 from modules.comptabilite.budget import situer
 from modules.comptabilite.livre import GESTES, Comptes, Ligne
 from modules.comptabilite.regles import ACTIF, CHARGE, DEPENSE, PASSIF, PIED, PRODUIT, RECETTE, ReglesComptables
-from modules.registres.champs import CHOIX, DATE, LISTE, NOMBRE, Champ, erreurs
+from modules.registres.champs import CHOIX, DATE, LISTE, NOMBRE, Champ
 from modules.reglement import Irregularite, construire, lire_fiche
 
 PERSONNE = "Le livre ne s'efface pas : pour une personne, un code plutôt que son nom"
@@ -45,7 +47,7 @@ def _comptes(c: Comptes, garder: Callable[[str], bool]) -> tuple[str, ...]:
     return tuple(f"{x} {nom}" for x, nom in sorted(c.regles.comptes.items()) if garder(x))
 
 
-def _postes(c: Comptes, sens: str, facture: bool = False) -> tuple[str, ...]:
+def postes(c: Comptes, sens: str, facture: bool = False) -> tuple[str, ...]:
     """The accounts of the chart that a budget line may name, on one side."""
 
     def convient(x: str) -> bool:
@@ -94,7 +96,7 @@ def _comptant(sens: str) -> Callable:
     def champs(c: Comptes) -> tuple[Champ, ...]:
         if c.regles.separation or not c.exercices:
             return ()
-        return (JOUR, *un_choix("compte", "Compte", _postes(c, sens)), MONTANT, LIBELLE, JUSTIFICATIF, *tresorerie(c), PROJET)
+        return (JOUR, *un_choix("compte", "Compte", postes(c, sens)), MONTANT, LIBELLE, JUSTIFICATIF, *tresorerie(c), PROJET)
 
     return champs
 
@@ -109,7 +111,7 @@ def _facture(sens: str) -> Callable:
         if not c.exercices:
             return ()
         return (
-            JOUR, *un_choix("compte", "Compte", _postes(c, sens, True)), MONTANT,
+            JOUR, *un_choix("compte", "Compte", postes(c, sens, True)), MONTANT,
             Champ("tiers", "À qui" if sens == DEPENSE else "De qui", raison=PERSONNE), LIBELLE, JUSTIFICATIF,
             Champ("echeance", "À payer avant le" if sens == DEPENSE else "Attendu avant le", DATE, obligatoire=False), PROJET,
             *un_choix("engagement", "Engagement déjà pris", ouverts, obligatoire=False),
@@ -123,7 +125,7 @@ def _engagement(sens: str) -> Callable:
         if not c.exercices:
             return ()
         tiers = Champ("tiers", "Envers qui" if sens == DEPENSE else "De qui", raison=PERSONNE)
-        return (JOUR, *un_choix("compte", "Compte", _postes(c, sens)), MONTANT, tiers, Champ("objet", "Objet"), PROJET)
+        return (JOUR, *un_choix("compte", "Compte", postes(c, sens)), MONTANT, tiers, Champ("objet", "Objet"), PROJET)
 
     return champs
 
@@ -199,7 +201,7 @@ def postes_budget(c: Comptes, signe: bool = False) -> tuple[Champ, ...]:
     seuls = {k: x for k, x in c.regles.chapitres.items() if not x.execute}
 
     def choix(sens: str) -> tuple[str, ...]:
-        return _postes(c, sens) + tuple(f"{k} {x.nom}" for k, x in seuls.items() if x.sens in (sens, "deux"))
+        return postes(c, sens) + tuple(f"{k} {x.nom}" for k, x in seuls.items() if x.sens in (sens, "deux"))
 
     return (
         Champ("recettes", "Recettes", LISTE, champs=_ligne_montant(choix(RECETTE), signe), obligatoire=not signe),
@@ -217,7 +219,7 @@ def _modification(c: Comptes) -> tuple[Champ, ...]:
 
 
 def _virement(c: Comptes) -> tuple[Champ, ...]:
-    votes, comptes = exercices(c, lambda a, x: x.vote and not x.clos), _postes(c, DEPENSE)
+    votes, comptes = exercices(c, lambda a, x: x.vote and not x.clos), postes(c, DEPENSE)
     if not votes:
         return ()
     return (
@@ -415,23 +417,28 @@ class ActionsComptes:
 
     def ecrire_comptes(self, qui: str, forme: str, valeurs: dict) -> None:
         """Do one thing in the books, and keep it. All of it is kept, or none."""
-        f, c, jour = FORMES[forme], self.comptes(qui), self.m.aujourdhui()
+        f, jour = FORMES[forme], self.m.aujourdhui()
         self._exiger(qui, f.geste)
-        if not (champs := f.champs(c)):
-            raise Irregularite("Il n'y a rien à faire ici pour l'instant")
-        valeurs = {k: v for k, v in valeurs.items() if v not in (None, "", [])}
-        if fautes := erreurs(champs, valeurs):
-            raise Irregularite(". ".join(fautes))
+        valeurs = verifier_saisie(f.champs(self.comptes(qui)), valeurs)
+        with self._livre_ouvert(qui) as c:
+            rang = len(c.entrees)
+            f.faire(c, valeurs, jour, self._par or qui)
+            if len(c.entrees) == rang:
+                raise Irregularite("Il n'y a rien à inscrire")
+
+    @contextmanager
+    def _livre_ouvert(self, qui: str) -> Iterator[Comptes]:
+        """The books, to write in along with something else. All of it is kept, or none."""
+        c = self._charger_comptes()
         rang = len(c.entrees)
         try:
             with self.m.ecriture():
-                f.faire(c, valeurs, jour, self._par or qui)
-                if len(c.entrees) == rang:
-                    raise Irregularite("Il n'y a rien à inscrire")
-                self.m.garder_comptes(c.entrees[rang:])
-                self._noter(qui, "comptes.ecrits", rang=len(c.entrees), empreinte=c.tete)
+                yield c
+                if len(c.entrees) > rang:
+                    self.m.garder_comptes(c.entrees[rang:])
+                    self._noter(qui, "comptes.ecrits", rang=len(c.entrees), empreinte=c.tete)
         except BaseException as e:
             self._comptes = None  # what was refused may have half changed them: read them again
             if isinstance(e, ValueError) and not isinstance(e, Irregularite):
-                raise Irregularite("Les règles de ces comptes ne permettent pas cette opération") from e
+                raise Irregularite("Les règles de ce groupe ne permettent pas cette opération") from e
             raise
