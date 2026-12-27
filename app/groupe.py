@@ -15,6 +15,7 @@ from datetime import date
 from app.achats import ActionsAchats, EtatAchats
 from app.association import ActionsAssociation, EtatAssociation
 from app.avis import ActionsAvis, EtatAvis
+from app.biens import ActionsBiens, EtatBiens
 from app.chiffrage import Fiche, changements, chiffrer
 from app.comptes import ActionsComptes, EtatComptes, lire_regles_comptables
 from app.courrier import ActionsCourrier
@@ -22,8 +23,10 @@ from app.demandes import ActionsDemandes, EtatDemandes
 from app.documents import ActionsDocuments, EtatDocuments
 from app.donnees import ActionsDonnees
 from app.impots import ActionsImpots, EtatImpots
+from app.journaux import ActionsJournaux, EtatJournaux
 from app.magasin import Magasin
 from app.participation import ActionsParticipation, EtatParticipation
+from app.personnel import ActionsPersonnel, EtatPersonnel
 from app.registres import ActionsRegistres, EtatRegistres
 from app.statuts import annexes, lire_copie
 from app.subventions import ActionsSubventions
@@ -175,7 +178,18 @@ class Vive:
 
 
 class Etat(
-    EtatAchats, EtatAssociation, EtatAvis, EtatComptes, EtatDemandes, EtatImpots, EtatRegistres, EtatDocuments, EtatParticipation
+    EtatAchats,
+    EtatAssociation,
+    EtatAvis,
+    EtatComptes,
+    EtatDemandes,
+    EtatImpots,
+    EtatBiens,
+    EtatJournaux,
+    EtatPersonnel,
+    EtatRegistres,
+    EtatDocuments,
+    EtatParticipation,
 ):
     """Everything the events say, up to the last one read."""
 
@@ -410,7 +424,10 @@ class Groupe(
     ActionsCourrier,
     ActionsDemandes,
     ActionsRegistres,
+    ActionsBiens,
     ActionsImpots,
+    ActionsJournaux,
+    ActionsPersonnel,
     ActionsSubventions,
     ActionsVersements,
     ActionsDocuments,
@@ -462,6 +479,7 @@ class Groupe(
             *self.controler_association(),
             *self.controler_achats(),
             *self.controler_impots(),
+            *self.controler_journaux(),
             *self.controler_demandes(),
         ]
 

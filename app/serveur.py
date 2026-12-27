@@ -714,6 +714,7 @@ import app.routes_documents
 import app.routes_donnees
 import app.routes_impots
 import app.routes_participation
+import app.routes_personnel
 import app.routes_registres
 import app.routes_versements  # noqa: F401
 
