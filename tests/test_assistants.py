@@ -11,6 +11,7 @@ from modules.assistants.acces import EXTERIEUR, LOCAL, NATURES, PERSONNEL, PUBLI
 from modules.assistants.assistant import Assistant, chiffres_a_verifier, citer
 from modules.assistants.commande import REGLES, lancer_assistant
 from modules.assistants.modeles import Appel, Claude, Jetons, Local, Tour
+from modules.assistants.offres import lire_offres, proposees, retenir
 from modules.assistants.public import COMMANDES, calculer, chercher, lire, sources_publiques
 from modules.demarches.dossier import lire_demarche
 from modules.dette_publique.scenarios import RACINE
@@ -307,6 +308,51 @@ def test_a_local_model_that_redirects_or_overflows_is_refused(ollama):
     with pytest.raises(Irregularite, match="trop long"):
         a.preparer(sources_publiques()[SUBVENTION], [Source("demande", PERSONNEL, "mot " * 5_000)])
     assert len(ollama.recus) == 1
+
+
+# --- The AIs a group offers
+
+IA_LOCALE = {"code": "maison", "nom": "IA locale", "lieu": LOCAL, "modele": "petit"}
+IA_CLAUDE = {"code": "claude", "nom": "Claude", "lieu": EXTERIEUR}
+
+
+def test_each_person_picks_among_what_the_group_offers():
+    offres = lire_offres([IA_CLAUDE, IA_LOCALE])
+    assert [x.code for x in proposees(R, offres)] == ["claude", "maison"]
+    assert retenir(R, offres, preference="claude").code == "claude"
+    assert retenir(R, offres, preference="maison").code == "maison"
+    assert retenir(R, offres).code == retenir(R, offres, preference="retirée").code == "maison"
+
+
+@pytest.mark.parametrize("nature", sorted(set(NATURES) - {PUBLIC}))
+def test_a_private_task_never_goes_outside_whatever_the_preference(nature):
+    offres = lire_offres([IA_CLAUDE, IA_LOCALE])
+    assert [x.code for x in proposees(R, offres, [PUBLIC, nature])] == ["maison"]
+    assert retenir(R, offres, [PUBLIC, nature], "claude").code == "maison"
+    with pytest.raises(Irregularite, match="aucune IA locale"):
+        retenir(R, offres[:1], [PUBLIC, nature], "claude")
+
+
+def test_nothing_goes_outside_without_a_choice():
+    with pytest.raises(Irregularite, match="Choisissez"):
+        retenir(R, lire_offres([IA_CLAUDE]), preference="maison")
+    with pytest.raises(Irregularite, match="ne propose aucune IA"):
+        retenir(R, ())
+
+
+def test_an_offer_opens_its_model(ollama):
+    offre = lire_offres([IA_LOCALE | {"adresse": ollama.adresse}])[0]
+    assert offre.ouvrir(R).nom == "petit"
+    with pytest.raises(Irregularite, match="tourne chez Ollama"):
+        lire_offres([IA_LOCALE | {"adresse": ollama.adresse, "modele": "gros"}])[0].ouvrir(R)
+
+
+@pytest.mark.parametrize(
+    "faute", [{"lieu": "ailleurs"}, {"modele": ""}, {"nom": " "}, {"cle": "secret"}, {"lieu": EXTERIEUR, "adresse": "http://x"}]
+)
+def test_a_wrong_setting_is_refused(faute):
+    with pytest.raises(ValueError):
+        lire_offres([IA_LOCALE | faute])
 
 
 # --- Claude

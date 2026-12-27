@@ -115,6 +115,10 @@ assistant.remplir(demarche, recit)  # values, each with the words of the person 
 assistant.preparer(regle, dossier)  # points to check and questions to ask, without a decision
 ```
 
+A group may offer several AIs and let each person pick, in `offres.py`. `retenir` gives the one a person prefers if it may read the
+texts of the task, else a local one. It never turns to Claude unless the person chose it. Claude's key stays in the environment of the
+machine, never in the settings.
+
 A refusal is an `Irregularite`. What a machine can check is checked: a quote must be, word for word, in what the model read; a figure
 found in nothing it read is listed; a form field must accept its value. A real quote can still be misread. Small models often misquote:
 their values are then left out. A question typed by hand may name someone: only e-mail addresses, phone, social security and account
