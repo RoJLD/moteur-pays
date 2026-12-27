@@ -1,0 +1,46 @@
+# The fifty states under the federal government. Who the members are, where their accounts come from, and what the
+# federal government hands them. State governments only: counties, cities and school districts are another level.
+nom = "États des États-Unis"
+lecteur = "packs.us.etages"
+monnaie = "$"
+au_dessus = "etat_federal"
+annee = 2023  # fiscal years that end between July 2022 and June 2023 for most states
+perimetre = "gouvernements des États, hors caisses d'assurance sociale, régies et magasins d'alcool"
+miroir_absent = "le budget fédéral du dépôt ne distingue pas ce qu'il verse aux États."
+
+# The Census Bureau's table of totals for each state, and the words it uses for the lines read here.
+[comptes]
+url = "https://www2.census.gov/programs-surveys/state/tables/2023/2023%20ASFIN%20State%20Totals.xlsx"
+recettes = "General revenue"
+depenses = "General expenditure"
+capital = "Capital outlay"  # taken off spending: what is left is current spending. It holds the little that utilities invest.
+recus = "Intergovernmental revenue"  # from the federal government and from local ones together: the codes below split it
+
+# The Census Bureau's file of amounts by item code, state governments (level 2), and the size of each state's economy.
+[sources]
+codes = "https://www2.census.gov/programs-surveys/gov-finances/tables/2023/2023_Individual_Unit_Files.zip"
+fichier_codes = "2023_Individual_Unit_Files/23statetypepu.txt"
+pib = "https://apps.bea.gov/regional/zip/SAGDP.zip"
+fichier_pib = "SAGDP1__ALL_AREAS_1997_2025.csv"
+ligne_pib = "3"  # current-dollar GDP, calendar year: not the states' fiscal year
+
+# What the federal government hands a state, by kind; each code is one of the Census Bureau's item codes.
+[transferts]
+aide_sociale = ["B79"]  # public welfare, Medicaid first
+sante = ["B42"]  # health and hospitals
+education = ["B21"]
+routes = ["B46"]
+autres = ["B01", "B22", "B30", "B50", "B59", "B80", "B89"]
+
+# What local governments hand the state: read only to check that the codes add up to the published line.
+[autres_recus]
+local = ["D11", "D21", "D30", "D42", "D46", "D50", "D79", "D80", "D89"]
+
+# Every state but Vermont must balance its operating budget in some way; capital and pension funds are usually outside.
+# The rule bears on each state's own budget, which no common source gives: here it is read on the Census Bureau's
+# general revenue against general spending less capital outlay, which is not any state's legal measure.
+[regle]
+source = "Tax Policy Center, « What are state balanced budget requirements and how do they work? », mise à jour de janvier 2024"
+url = "https://taxpolicycenter.org/briefing-book/state-and-local-tax/fiscal-federalism-and/what-are-state-balanced"
+texte = "Règle lue : presque tous les États doivent équilibrer leur budget de fonctionnement ; le capital en est le plus souvent exclu."
+reserve = "Elle porte sur le budget propre à chaque État, qu'aucune source commune ne donne : ici, recettes générales contre dépenses générales hors investissement, au sens du Census Bureau. Ce n'est la mesure légale d'aucun État."
