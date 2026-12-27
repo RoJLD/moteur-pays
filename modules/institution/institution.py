@@ -3,7 +3,7 @@
 It holds no rule of its own. Members are in `registres`, money in `comptabilite`, votes in `deliberation`; what ties them is a
 journal, chained like the others. Everyone is a random code there, so a member can be erased and the journal stays whole.
 
-An association or a cooperative adds what is its own by the methods gathered under « What each kind adds ».
+The pieces of `pieces/` add how money comes in and where the result goes, by the methods gathered under « What each piece adds ».
 Each action goes through whole or not at all: a wrong payment leaves neither half a member nor half an entry.
 """
 
@@ -22,7 +22,7 @@ from modules.deliberation.assemblees import Convocation, Point, Seance, verifier
 from modules.deliberation.textes import empreinte
 from modules.deliberation.votes import ADOPTE
 from modules.droits.mandats import Mandat
-from modules.institution.statuts import StatutsInstitution
+from modules.institution.statuts import StatutsInstitution, ajouts
 from modules.registres.registres import ACTIVE, lire_registres
 from modules.reglement import Delai, Irregularite
 
@@ -65,7 +65,17 @@ def d_un_bloc(methode):
 
 class Institution:
     POINTS: ClassVar[dict] = POINTS
-    A_REGLER: ClassVar[str] = "somme à régler"  # why someone who owes money cannot vote
+    ENTREE: ClassVar[dict[str, bool]] = {}  # what one joins with, and whether it is needed
+
+    def __init_subclass__(cls, **options):
+        super().__init_subclass__(**options)
+        cls.POINTS, cls.ENTREE = dict(POINTS), {}
+        for points in ajouts(cls, "POINTS_EN_PLUS"):
+            for genre, (requis, permis) in points.items():
+                avant = cls.POINTS.get(genre, ((), ()))
+                cls.POINTS[genre] = (avant[0] + requis, avant[1] + permis)
+        for entree in ajouts(cls, "ENTREE_EN_PLUS"):
+            cls.ENTREE |= entree
 
     def __init__(self, statuts: StatutsInstitution, institution: str):
         self.statuts, self.institution = statuts, institution
@@ -78,19 +88,25 @@ class Institution:
         self.reunions: dict[str, Reunion] = {}
         self.a_declarer: date | None = None  # day the officers changed, until it is declared
 
-    # --- What each kind adds
+    # --- What each piece adds. A piece calls `super()`, so that several work together.
 
-    def _inscrire(self, jour: date, fiche: dict | str, auteur: str, voulu, distincte: bool) -> str:
-        """Check what the member joins with, and tie the record to the institution."""
-        raise NotImplementedError
+    def _registre_voulu(self, entree: Mapping) -> str | None:
+        """`personnes` or `organisations`, when what one joins with is only for one of them."""
+        return None
 
-    def _accueillir(self, jour: date, membre: str, voulu, montant, auteur: str) -> None:
+    def _refus_de_fiche(self, entree: Mapping) -> str:
+        return "Cette fiche ne peut pas être celle d'un membre"
+
+    def _accueillir(self, jour: date, membre: str, entree: Mapping, auteur: str) -> None:
         """What a new member owes or brings: a first fee, shares."""
-        raise NotImplementedError
 
-    def a_jour(self, membre: str, jour: date) -> bool:
-        """Whether the member paid what is needed to vote."""
-        return True
+    def _a_regler(self, membre: str, jour: date) -> str | None:
+        """What the member must still pay before voting, or None."""
+        return None
+
+    def _absorbe(self) -> int:
+        """What was kept from past years, and absorbs losses before the members do."""
+        return 0
 
     def _au_depart(self, jour: date, membre: str, auteur: str) -> None:
         """Before a member's record closes."""
@@ -99,21 +115,21 @@ class Institution:
         """Refuse to erase someone to whom something is still owed."""
 
     def _repartition(self, point: dict) -> object | None:
-        """How the result of the year is shared out, when the kind does more than carry it over. The members vote on it too."""
+        """How the result of the year is shared out, when it is more than carried over. The members vote on it too."""
 
     def _affectation(self, point: dict, resultat: int, repartition) -> Mapping[str, object]:
-        """Where the result of the year goes: carried over, unless the kind says otherwise."""
-        return {self.statuts.comptes["excedent" if resultat > 0 else "deficit"]: self._signe(resultat)}
+        """Which accounts receive the result of the year. One piece answers: `report` or `partage`."""
+        raise NotImplementedError
 
     def _apres_affectation(self, point: dict, repartition, jour: date, auteur: str, acte: str) -> None:
         """Once the accounts are closed and their result shared out."""
 
     def _decider_autre(self, point: dict, jour: date, auteur: str, acte: str) -> str | None:
-        """Carry out an item that only this kind knows."""
+        """Carry out an item that only one piece knows."""
         return None
 
     def _taches(self, jour: date) -> list[tuple[date | None, str]]:
-        """What waits, for this kind only."""
+        """What waits, for each piece."""
         return []
 
     def __deepcopy__(self, memo):
@@ -238,6 +254,50 @@ class Institution:
 
     # --- Members
 
+    def _lire_entree(self, voulu) -> Mapping:
+        """What one joins with, by name. When only one thing is needed, it may be given alone."""
+        requis = [k for k, v in self.ENTREE.items() if v]
+        if not isinstance(voulu, Mapping):
+            voulu = {requis[0]: voulu} if len(requis) == 1 else {} if voulu is None else {"": voulu}
+        if set(requis) - set(voulu) or set(voulu) - set(self.ENTREE):
+            raise Irregularite(f"Pour adhérer, indiquer : {', '.join(requis) or 'rien'}")
+        return voulu
+
+    def _inscrire(
+        self, jour: date, fiche: dict | str, auteur: str, entree: Mapping, organisation: bool = False, distincte: bool = False
+    ) -> str:  # fmt: skip
+        """Check who joins, and tie the record to the institution."""
+        registre = self._registre_voulu(entree)
+        if registre is None and isinstance(fiche, str):
+            registre = next((k for k in ("personnes", "organisations") if self.statuts.fiches[k] == self._genre(fiche)), None)
+        registre = self.statuts.fiches[registre or ("organisations" if organisation else "personnes")]
+        membre = fiche if isinstance(fiche, str) else self.registres.inscrire(jour, registre, fiche, auteur, distincte=distincte)
+        if membre == self.organisation or self._genre(membre) != registre:
+            raise Irregularite(self._refus_de_fiche(entree))
+        if self._adhesion(membre, jour):
+            raise Irregularite("Cette fiche est déjà celle d'un membre")
+        self.registres.lier(jour, self.statuts.fiches["lien"], membre, self.organisation, auteur)
+        return membre
+
+    @d_un_bloc
+    def adherer(
+        self, jour: date, fiche: dict | str, voulu, auteur: str, organisation: bool = False, distincte: bool = False
+    ) -> str:  # fmt: skip
+        """Enrol a member. `fiche` is what the register asks, or the code of a record already there.
+
+        `voulu` is what they join with, such as {"tarif": "plein", "parts": 2}. `organisation` is for a new record whose fee does
+        not say it.
+        """
+        self._exiger(auteur, "inscrire", jour)
+        entree = self._lire_entree(voulu)
+        membre = self._inscrire(jour, fiche, auteur, entree, organisation, distincte)
+        self._accueillir(jour, membre, entree, auteur)
+        return membre
+
+    def a_jour(self, membre: str, jour: date) -> bool:
+        """Whether the member paid what is needed to vote."""
+        return self._a_regler(membre, jour) is None
+
     @d_un_bloc
     def fonder(
         self, jour: date, valeurs: dict | str, bureau: Mapping[str, Sequence[tuple[dict | str, str]]], debut: date | None = None,
@@ -270,17 +330,18 @@ class Institution:
         for fonction, personnes in bureau.items():
             codes[fonction] = []
             for fiche, voulu in personnes:
-                membre = self._inscrire(jour, fiche, "fondation", voulu, False)
+                entree = self._lire_entree(voulu)
+                membre = self._inscrire(jour, fiche, "fondation", entree)
                 self._noter(jour, "nomination", "fondation", **self._nommer(fonction, membre, jour, False), initiale=True)
                 codes[fonction].append(membre)
-                choix[membre] = voulu
+                choix[membre] = entree
         qui = next((m for f in codes.values() for m in f if self.peut(m, "cloturer", jour)), None)
         if qui is None:
             raise Irregularite("Une fonction pourvue au moins doit pouvoir ouvrir les comptes (geste `cloturer`)")
         if debut is not None:
             self.comptes.ouvrir(debut, fin, qui, inscrit_le=jour)
-        for membre, voulu in choix.items():
-            self._accueillir(jour, membre, voulu, None, qui)
+        for membre, entree in choix.items():
+            self._accueillir(jour, membre, entree, qui)
         return codes
 
     def _a_fondation(self, c: dict, jour: date) -> None:
@@ -347,9 +408,7 @@ class Institution:
                 return "date de naissance à demander"
             if age < v.age_min:
                 return f"a moins de {v.age_min} ans"
-        if v.a_jour and not self.a_jour(membre, jour):
-            return self.A_REGLER
-        return None
+        return self._a_regler(membre, jour) if v.a_jour else None
 
     def _fondation(self) -> date:
         return date.fromisoformat(self.vie[0]["jour"])

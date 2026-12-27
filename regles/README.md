@@ -269,6 +269,23 @@ Statutes. Every field that `associations` shares works the same: `registres`, `c
 | `clients.part_max` | most of the sales that may go to people who are not members |
 | `revision` | time between two cooperative reviews |
 
+## institutions
+
+Statutes for the factory (`modules/institution/fabrique.py`). `pieces` lists what the institution is made of, and each piece asks for its
+own fields, described above. A field without its piece is refused.
+
+| Piece | `comptes` | Other fields |
+|---|---|---|
+| always | `deficit` | those that `cooperatives` shares with `associations` |
+| `cotisations` | `cotisations` | `tarifs`, `periode`, `echeance`, `tolerance`, `relances`, `appel_comptabilise` |
+| `dons` | `dons` | `recus` |
+| `parts` | `capital`, `banque` | `parts` |
+| `ventes` | `ventes` | `clients` |
+| `report` | `excedent` | |
+| `partage`, with `parts` and `ventes` | `legale`, `statutaire`, `dus` | `partage` |
+
+Give either `report` or `partage`.
+
 ## communes
 
 One kind of municipality, tied by name to the files above: `assemblee`, `votes` (`ordinaire`, `election`), `actes`, `comptabilite`,

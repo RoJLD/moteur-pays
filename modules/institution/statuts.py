@@ -17,6 +17,11 @@ from modules.reglement import Delai, construire, lire_delai
 REGLES = Path(__file__).parent.parent.parent / "regles"
 
 
+def ajouts(classe: type, nom: str) -> list:
+    """What each class of the line adds under this name, the most general first."""
+    return [c.__dict__[nom] for c in reversed(classe.__mro__) if nom in c.__dict__]
+
+
 @dataclass(frozen=True)
 class Fonction:
     nom: str
@@ -43,7 +48,8 @@ class DroitDeVote:
 
 @dataclass(frozen=True, kw_only=True)
 class StatutsInstitution:
-    """What each kind of institution shares. A kind adds its fields, and says below what it needs."""
+    """What each kind of institution shares. A piece or a kind adds its fields, and what it needs in `GESTES_EN_PLUS`,
+    `COMPTES_EN_PLUS` and `DELAIS_EN_PLUS`: a class made of several pieces has the sum of them."""
 
     GESTES: ClassVar[Mapping[str, str]] = GESTES_COMPTABLES | {
         "convoquer": "convoquer une assemblée et en appliquer les décisions",
@@ -51,8 +57,17 @@ class StatutsInstitution:
         "encaisser": "encaisser ce que versent les membres",
         "declarer": "faire les déclarations officielles",
     }
-    COMPTES: ClassVar[tuple[str, ...]] = ("excedent", "deficit")  # the accounts that `comptes` must name
+    COMPTES: ClassVar[tuple[str, ...]] = ("deficit",)  # the accounts that `comptes` must name
     DELAIS: ClassVar[tuple[str, ...]] = ("mandat", "assemblee_annuelle", "declaration_dirigeants")
+
+    def __init_subclass__(cls, **options):
+        super().__init_subclass__(**options)
+        socle = StatutsInstitution
+        cls.GESTES = dict(socle.GESTES)
+        for gestes in ajouts(cls, "GESTES_EN_PLUS"):
+            cls.GESTES |= gestes
+        cls.COMPTES = tuple(dict.fromkeys(c for x in [*ajouts(cls, "COMPTES_EN_PLUS"), socle.COMPTES] for c in x))
+        cls.DELAIS = tuple(dict.fromkeys(d for x in [socle.DELAIS, *ajouts(cls, "DELAIS_EN_PLUS")] for d in x))
 
     nom: str
     source: str

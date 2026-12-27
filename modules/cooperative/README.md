@@ -10,7 +10,7 @@ python lancer.py cooperative     # an invented shop, over a year
 | File | What it does |
 |---|---|
 | `statuts.py` | reads the statutes, a file of `regles/cooperatives/` |
-| `cooperative.py` | shares, sales, the surplus, and what waits |
+| `cooperative.py` | the review; shares, sales and the surplus are the pieces `parts`, `ventes` and `partage` of `institution/` |
 | `exemple.py` | the invented year |
 
 ## What it takes care of
