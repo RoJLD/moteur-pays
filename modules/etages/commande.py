@@ -23,12 +23,12 @@ def afficher_essai(essai: Essai) -> None:
     print("Recettes et dépenses de fonctionnement ; capital : ce qui est remboursé de la dette dans l'année.")
     baisses = ", ".join(f"{k} −{100 * v:.0f} %" for k, v in essai.baisses.items())
     print(f"\nAprès la baisse ({baisses}). Épargne nette : ce qui reste une fois le capital remboursé.")
-    print(f"{'':28}{'perte':>9}{'épargne nette':>15}{'après':>9}{'à couper':>10}{'fonctionnement':>16}{'capital':>10}")
+    print(f"{'':28}{'perte':>9}{'épargne nette':>15}{'après':>9}{'à couper':>10}{'fonctionnement':>16}{'capital':>13}")
     for a, b in zip(avant, apres, strict=True):
         x = lire(b)
         tenu = ("couvert" if x.fonctionnement_couvert else "DÉFICIT", "couvert" if x.capital_couvert else "NON COUVERT")
         print(f"{a.nom:28}{100 * perte(a, b):8.2f} %{a.epargne_nette / 1e6:15.0f}{b.epargne_nette / 1e6:9.0f}"
-              f"{effort(b) / 1e6:10.0f}{tenu[0]:>16}{tenu[1]:>10}")  # fmt: skip
+              f"{effort(b) / 1e6:10.0f}{tenu[0]:>16}{tenu[1]:>13}")  # fmt: skip
     print("Perte en % des recettes de fonctionnement. Les dépenses ne bougent pas : personne ne réagit.")
     print("\nBaisse qui amènerait l'épargne nette à zéro, en % de ce que le niveau au-dessus verse")
     print(f"{'':28}" + "".join(f"{k:>16}" for k in (*sortes, "tout")))
