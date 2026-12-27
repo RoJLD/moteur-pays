@@ -285,6 +285,10 @@ def main() -> int:
         from modules.achats.commande import lancer_achats
 
         return lancer_achats(options)
+    if demande == "assistant":
+        from modules.assistants.commande import lancer_assistant
+
+        return lancer_assistant(options)
     if demande == "plans" and len(options) <= 1:
         return afficher_plans(*(options or ["calme"]))
     if demande == "modeles" and not options:

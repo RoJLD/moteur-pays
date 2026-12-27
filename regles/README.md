@@ -232,6 +232,12 @@ read it.
 `journal_acces` and `courrier` are the time each line of the access log, and each ended exchange of letters, is kept. `sauvegardes` is
 the number of daily copies. `demandes` is the time a request is kept once answered; without it, requests stay. `autorite` says who hears complaints in the country, and `base` why the body may keep these data.
 
+## assistants
+
+`exterieur` and `local` list what an AI may read, among `public`, `groupe`, `etat` and `personnel`, when a service outside runs it or
+when the institution does; `exterieur` can only hold `public`. `adresses` names the institution's own machines, and `tours` is the
+number of searches and calculations before the AI must answer.
+
 ## associations
 
 Statutes, tied to the files above by name: `registres`, `comptabilite` (in `modules/comptabilite/regles/`), `assemblee`, and `votes`,

@@ -1,0 +1,6 @@
+nom = "Assistants : le public pour toute IA, le privé pour une IA locale"
+source = "Exemple, à adapter : aucune limite sur les données publiques, et les données privées pour les seules IA locales souveraines. Aucun juriste ne l'a relu"
+exterieur = ["public"]                                # a service run by someone else never reads more: the code refuses it
+local = ["public", "groupe", "etat", "personnel"]     # a model on a machine the institution controls
+adresses = ["127.0.0.1", "localhost"]                 # these machines
+tours = 8                                             # searches and calculations before it must answer
