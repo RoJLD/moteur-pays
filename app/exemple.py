@@ -2,13 +2,16 @@
 
 from datetime import date, timedelta
 
+from app.abonnements import services_proposes
 from app.association import majorites, tarifs
 from app.demandes import Envoi
 from app.gestes_commune import PROPRE
 from app.groupe import Groupe
 from app.magasin import Magasin
+from app.urbanisme import LIEUX
 from modules.dette_publique.scenarios import RACINE
 from modules.participation.consultations import AVIS, UN, Question
+from modules.urbanisme.exemple import PIECES
 
 REGLES = {
     "droits": "exemple-groupe",
@@ -94,11 +97,37 @@ def mairie_inventee(g: Groupe, maintenant, alix: str, noa: str) -> None:
     agir(alix, "etat-civil", "naissance", **ariel, lieu="Ville-Modèle", parents="Camille et Max Exemple")
     agir(alix, "services", "famille", nom="Famille Exemple", quotient=640)
     agir(alix, "services", "inscription", service="Cantine", famille="Famille Exemple (famille-1)", personne="Léa Exemple")
+    urbanisme_invente(g, alix, vrai)
     trou = {"correspondant": "Un voisin", "objet": "Un trou dans la rue des Essais", "service": "Voirie", "reponse": True}
     agir(alix, "courrier", "arrivee", **trou)
     banc = "Un banc est posé devant l'école.\n\nIl est entretenu par la commune."
     agir(alix, "conseil", "point-deliberation", objet="Un banc devant l'école", texte=banc)
     agir(alix, "conseil", "convocation", seance=vrai + timedelta(days=7))
+
+
+def urbanisme_invente(g: Groupe, alix: str, jour: date) -> None:
+    """A house that Lou would like to build, and Sacha's water."""
+    lou = next(k for k, x in g.m.noms().items() if x == "Lou")
+
+    def agir(qui: str, ou: str, acte: str, sur: str = "", /, **v) -> None:
+        g.agir_commune(qui, ou, sur, acte, v)
+
+    agir(alix, "conseil", "ouvrir-urbanisme", lieu=next(iter(LIEUX)))
+    for nom in services_proposes().values():
+        agir(alix, "conseil", "ouvrir-abonnement", service=nom)
+    maison = [{"x": 23, "y": 6, "largeur": 9, "profondeur": 13}]
+    agir(
+        lou, "urbanisme", "projet", nom="Maison", parcelles=[{"parcelle": "A2"}], usage="Habitation", batiments=maison,
+        m_hauteur=6, m_pleine_terre=40, m_places=2, m_logements=1, surface_creee=110, maison=True,
+    )  # fmt: skip
+    agir(lou, "urbanisme", "pieces", "projet-1", **{f"p_{p}": p in ("situation", "masse") for p in PIECES})
+    fin = min(jour, date(2026, 12, 31))  # the prices of later years are not known
+    agir(
+        alix, "abonnements", "abonnement-fr-angers-eau", nom="Sacha Exemple", compte="Sacha", principale=True,
+        depuis=fin - timedelta(days=300), index=120,
+    )  # fmt: skip
+    agir(alix, "abonnements", "releve", "abonne-1", le=fin, index=205)
+    agir(alix, "abonnements", "facture", "abonne-1", certain=True)
 
 
 def groupe_invente() -> tuple[Groupe, dict[str, tuple[str, str]]]:

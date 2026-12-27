@@ -38,3 +38,7 @@ ol.liste{padding-left:20px;margin:0}ol.liste>li{padding:8px 0}ol.liste p{margin:
 fieldset.ligne{border:1px solid var(--trait);border-radius:6px;padding:0 16px 16px}fieldset.ligne legend{padding:0 6px}label>input,label>select,label>textarea{font-weight:400;margin-top:4px}
 pre{font:13px/1.5 ui-monospace,monospace;overflow-x:auto;background:var(--fond);border:1px solid var(--trait);border-radius:6px;padding:12px}
 table.comptes{margin-bottom:18px}table.comptes th[scope=col]:not(:first-child){font-weight:400;color:var(--sourd)}table.comptes td{white-space:nowrap}
+figure.carte{margin:24px 0}.carte svg{display:block;width:100%;min-width:560px;height:auto;font-family:system-ui,sans-serif}.carte text{fill:var(--encre)}.carte .echelle{fill:var(--sourd);font-size:3px}
+.carte .zone{fill:none;stroke:none}.carte .urbaine{fill:var(--lavis)}.carte .parcelle{fill:none;stroke:var(--sourd);stroke-width:.4}.carte .visee{stroke:var(--teal);stroke-width:1.1}
+.carte .servitude{fill:none;stroke:var(--alerte);stroke-width:.6;stroke-dasharray:2 1.5}.carte .projet{fill:var(--teal2);fill-opacity:.55;stroke:var(--teal);stroke-width:.5}
+.lavis .carte .urbaine{fill:var(--trait);fill-opacity:.6}

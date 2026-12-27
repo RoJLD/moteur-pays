@@ -3,10 +3,13 @@
 from datetime import date
 from http import HTTPStatus
 
-from app.commune import GUICHETS, IMPOSSIBLE
-from app.gestes import traiter
-from app.gestes_commune import gestes_du_guichet
+from app.abonnements import estimer
+from app.commune import GUICHETS, IMPOSSIBLE, PLUS
+from app.gestes import traiter, verifier_saisie
+from app.gestes_commune import GESTES_OUVERTURE, gestes_du_guichet
+from app.saisie import lire_nombre
 from app.serveur import Refus, Requete, routes
+from app.urbanisme import essayer_projet, essayer_taxe
 from modules.comptabilite.etats import rediger
 from modules.reglement import Irregularite
 
@@ -52,21 +55,45 @@ def _bulletin_communal(r: Requete, code: str, annee: str, mois: str) -> None:
     r.html(r.app.pages.commune_bulletin(r.lecteur(), code, date(int(annee) or 1, int(mois), 1)))
 
 
+@routes("GET", r"/commune/abonnements/comptes-reels")
+def _comptes_reels(r: Requete) -> None:
+    lus = [lire_nombre(r.question(k).replace("\u2212", "-") or "0") for k in ("trouver", "elasticite")]
+    faute = ""
+    if any(isinstance(x, str) for x in lus):
+        lus, faute = [0, 0], "Écrivez deux nombres"
+    elif lus[1] <= -1:
+        lus[0], faute = 0, "Au-delà de −1, un prix plus haut rapporte moins : le calcul n'a pas de réponse"
+    r.html(r.app.pages.comptes_reels(r.lecteur(), *lus, faute))
+
+
 @routes("GET", rf"/commune/{OU}(?:/{NUMERO})?")
 def _guichet(r: Requete, ou: str, objet: str | None) -> None:
     p, compte = r.app.pages, r.lecteur()
     entrees = {
         "conseil": p.commune_conseil, "actes": p.commune_actes, "comptes": lambda qui: p.commune_comptes(qui, None),
         "biens": p.commune_biens, "personnel": p.commune_personnel, "etat-civil": p.commune_etat_civil,
-        "services": p.commune_services, "courrier": p.commune_courrier,
+        "services": p.commune_services, "courrier": p.commune_courrier, "urbanisme": p.commune_urbanisme,
+        "abonnements": p.commune_abonnements,
     }  # fmt: skip
     fiches = {
         "conseil": p.commune_seance, "actes": p.commune_acte, "biens": p.commune_bien, "personnel": p.commune_contrat,
-        "etat-civil": p.commune_acte_civil, "services": p.commune_famille,
+        "etat-civil": p.commune_acte_civil, "services": p.commune_famille, "urbanisme": p.commune_terrain,
+        "abonnements": p.commune_abonne,
     }  # fmt: skip
     if objet and ou not in fiches:
         raise Refus(HTTPStatus.NOT_FOUND, "Page introuvable", "Cette adresse ne mène à rien")
     r.html(fiches[ou](compte, objet) if objet else entrees[ou](compte))
+
+
+# What a form can show without keeping anything: the words on its button. An estimate has nothing else to do.
+ESSAIS = {
+    ("personnel", "paie"): "Voir les bulletins, sans rien établir",
+    ("urbanisme", "projet"): "Voir ce que dit le plan, sans rien déposer",
+}
+
+
+def _calcul_seul(ou: str, acte: str) -> bool:
+    return ou in ("urbanisme", "abonnements") and acte.startswith("estimation")
 
 
 def _preparer(r: Requete, compte: str, ou: str, objet: str, acte: str):
@@ -78,15 +105,18 @@ def _preparer(r: Requete, compte: str, ou: str, objet: str, acte: str):
     if (geste := g.gestes_commune(compte, ou, x).get(acte)) is None:
         raise Irregularite(IMPOSSIBLE)
     base = f"/commune/{ou}"
-    a_sa_page = objet.startswith(("contrat-", "bien-", "CM-", "famille-")) or ou in ("actes", "etat-civil")
+    a_sa_page = objet.startswith(("contrat-", "bien-", "CM-", "famille-")) or ou in ("actes", "etat-civil", *PLUS)
     retour = f"{base}/{objet}" if objet and a_sa_page and acte != "effacement" else base
+    if acte in GESTES_OUVERTURE:
+        retour = "/commune"
 
     def montrer(**plus) -> str:
-        dans = '<p><button name="simuler" value="oui">Voir les bulletins, sans rien établir</button></p>' if acte == "paie" else ""  # fmt: skip
+        dans = f'<p><button name="simuler" value="oui">{mot}</button></p>' if (mot := ESSAIS.get((ou, acte))) else ""
         chemin = f"{base}/{objet}/{acte}" if objet else f"{base}/{acte}"
         return r.app.pages.page_geste(
-            compte, r.jeton, geste, x, chemin, (retour, "Revenir sans rien faire"), "/commune", dans=dans, **plus
-        )
+            compte, r.jeton, geste, x, chemin, (retour, "Revenir sans rien faire"), "/commune", dans=dans,
+            bouton="Calculer" if _calcul_seul(ou, acte) else "Déposer" if acte == "projet" else "Enregistrer", **plus
+        )  # fmt: skip
 
     return x, geste.champs(x), montrer, retour
 
@@ -104,8 +134,15 @@ def _agir_en_mairie(r: Requete, ou: str, objet: str | None, acte: str) -> None:
     def essayer(s: dict) -> str | None:
         if ou == "etat-civil" and acte == "copie":
             return pages.copie_d_acte(compte, objet, g.delivrer_copie(compte, objet, s))
-        if acte == "paie" and r.formulaire["simuler"]:
-            return montrer(saisie=s, avant=pages.essai_paie(x.bureau, *g.essayer_paie_communale(compte, s)))
-        return None
+        if _calcul_seul(ou, acte):
+            v = verifier_saisie(champs, s)
+            if ou == "urbanisme":
+                return montrer(saisie=s, avant=pages.essai_taxe(x, essayer_taxe(x, v)))
+            return montrer(saisie=s, avant=pages.essai_facture(*estimer(x, acte.removeprefix("estimation-"), v)))
+        if (ou, acte) not in ESSAIS or not r.formulaire["simuler"]:
+            return None
+        if ou == "urbanisme":
+            return montrer(saisie=s, avant=pages.essai_projet(x, *essayer_projet(x, verifier_saisie(champs, s))))
+        return montrer(saisie=s, avant=pages.essai_paie(x.bureau, *g.essayer_paie_communale(compte, s)))
 
     traiter(r, compte, champs, montrer, lambda s: (retour, g.agir_commune(compte, ou, objet, acte, s)), essayer)

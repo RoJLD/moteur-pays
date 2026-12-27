@@ -190,7 +190,7 @@ def _verifier(loi: Legislation) -> None:
 def lire_legislation(*chemins: Path | str) -> Legislation:
     """Read a country's files, then any reform, in that order."""
     loi = Legislation()
-    for chemin in map(Path, chemins):
+    for chemin in (Path(c) if isinstance(c, str) else c for c in chemins):  # or anything with a name and a text to read
         _ajouter(loi, tomllib.loads(chemin.read_text(encoding="utf-8")), chemin.name)
     _verifier(loi)
     return loi
