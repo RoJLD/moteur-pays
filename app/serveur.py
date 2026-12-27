@@ -401,7 +401,11 @@ def _simulateur(r: Requete) -> None:
 @routes("GET", r"/propositions/nouvelle")
 def _nouvelle(r: Requete) -> None:
     compte, depuis = r.lecteur(), r.question("depuis")
-    r.html(r.app.pages.nouvelle_proposition(compte, r.jeton, r.app.g.brouillon(depuis) if depuis else None))
+    if (ia := r.question("ia")).isdecimal():
+        saisie = r.app.g.brouillon_ia(compte, int(ia))
+    else:
+        saisie = r.app.g.brouillon(depuis) if depuis else None
+    r.html(r.app.pages.nouvelle_proposition(compte, r.jeton, saisie))
 
 
 def _saisie(r: Requete) -> dict:
@@ -706,6 +710,7 @@ def _fermer(r: Requete) -> None:
 
 
 import app.routes_achats
+import app.routes_assistants
 import app.routes_association
 import app.routes_boite
 import app.routes_commune

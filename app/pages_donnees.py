@@ -44,7 +44,15 @@ class PagesDonnees:
             ("Le fait d'avoir voté à bulletin secret ou répondu à une consultation", "Empêcher de voter deux fois", "Jusqu'au dépouillement",
              "Pendant une séance, la liste de ceux qui ont voté. Le contenu n'est relié à personne"),
             ("Les documents versés, qui peuvent parler de vous", "Garder les papiers du groupe", "Selon le genre du document", "Les membres, ou les seules personnes qui tiennent les archives"),
+            ("Ce que vous demandez à une IA, et ce qu'elle répond, si le groupe en utilise une", "Vous répondre",
+             "Jusqu'à l'arrêt de l'app, ou jusqu'à ce que vous l'effaciez. Rien n'en est écrit sur le disque, sauf votre IA habituelle, gardée jusqu'à votre départ", "Personne d'autre que vous. Si une IA lit une demande que vous avez faite au groupe, cela se voit dans vos accès"),
         ]  # fmt: skip
+
+    def _ce_qui_sort(self) -> str:
+        if (ia := self.g.etat.ia) and ia.claude:
+            return ("Tout reste sur l'ordinateur où l'app tourne, sauf ce que vous écrivez vous-même à Claude : votre question et les données publiques "
+                    "qu'il lit partent chez Anthropic, sur internet. L'app ne lui donne ni les débats, ni les demandes, ni aucune fiche. Aucune page ne mesure ce que vous faites. ")  # fmt: skip
+        return "Tout reste sur l'ordinateur où l'app tourne. Rien n'est envoyé ailleurs, et aucune page ne mesure ce que vous faites. "
 
     def vie_privee(self, compte: str | None) -> str:
         etat = self.g.etat
@@ -56,7 +64,7 @@ class PagesDonnees:
         gardees = self.g.copies_gardees()
         corps = (
             f"<h1>Vie privée</h1><p>Le responsable de ces données est le groupe « {e(etat.nom)} ». {e(r.base) + '.' if r and r.base else ''}</p>"
-            "<p>Tout reste sur l'ordinateur où l'app tourne. Rien n'est envoyé ailleurs, et aucune page ne mesure ce que vous faites. "
+            f"<p>{self._ce_qui_sort()}"
             "Le seul cookie sert à rester entré, douze heures au plus.</p>"
             '<h2>Ce qui est gardé</h2><div class="defile" tabindex="0" role="region" aria-label="Ce qui est gardé"><table class="mots">'
             '<tr><th scope="col">Quoi</th><th scope="col">Pourquoi</th><th scope="col">Combien de temps</th><th scope="col">Qui le voit</th></tr>'

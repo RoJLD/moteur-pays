@@ -40,7 +40,10 @@ def _fermer(r: Requete, code: str) -> None:
 
 @routes("GET", DEMARCHE)
 def _demarche(r: Requete, code: str) -> None:
-    r.html(r.app.pages.demarche(r.lecteur(), r.jeton, code))
+    compte, ia = r.lecteur(), r.question("ia")
+    saisie = r.app.g.reponses_ia(compte, int(ia), code) if ia.isdecimal() else None
+    message = ("", "Ces réponses viennent d'une IA. Vérifiez-les une par une avant d'envoyer.") if saisie else None
+    r.html(r.app.pages.demarche(compte, r.jeton, code, saisie, message=message))
 
 
 @routes("POST", DEMARCHE)

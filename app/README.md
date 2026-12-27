@@ -130,6 +130,20 @@ reads, where each figure cites its article. The app compares figures, not meanin
     can estimate a bill, and read who really pays for the services of one area, from its published accounts.
 - Its books and registers are apart from those of the group. Each is a chain, and the chain of the group vouches for its end.
 
+## Assistants
+
+- Organisers choose under "Ce que fait le groupe" a model of this machine, served by Ollama, or Claude, or both. Nothing is on at first. Each person
+  keeps their usual one among those. The key for Claude stays in the environment of the machine: no page asks for it.
+- Anyone can ask a question on the public data, or on a proposal, and search without any AI. Whoever may propose can have a draft
+  written, then take it up in the usual form. A person can tell their story and get answers proposed for a request, each with their own
+  words beside it. Whoever examines a request can get what to check in it; the person concerned sees that an AI read it.
+- Claude only gets the question and public data. Debates, stories and requests are for the model of this machine
+  (`modules/assistants` refuses the rest).
+- Every answer says a machine wrote it, which quotes were not found in what it read, and which figures it read nowhere. An answer files,
+  sends and decides nothing.
+- One piece of work at a time, in a thread of its own that never reads the group. Answers stay in memory, for whoever asked, until the
+  app stops.
+
 ## Registers
 
 - People, organisations, addresses and goods, as `regles/registres/` describes them, for those with the right `tenir` only. Opening a
@@ -202,6 +216,9 @@ problems only: nobody using a screen reader has tried it, and the simulator was 
   map. The app keeps the list of documents handed in, not the drawings. A neighbour cannot contest a permit here.
 - Bills for water and waste are not sent, nor written in the books of the town: such a service has books of its own. Reminders are
   shown, not sent. How long to keep permits and closed subscriptions is for the town to set: nothing asks to erase them.
+- An AI has only been tried here with scripted answers: its quality depends on the model. What someone types to Claude leaves the
+  machine; only e-mail addresses, phone, social security and account numbers stop it. Attached files are not read. Every member can ask,
+  without a limit on what Claude costs.
 - The name of a councillor stays in the acts and minutes after their account is closed.
 - **Do not pay anyone with this yet**: no payroll professional has read it, nothing is declared, and rates stop at the end of 2026. When
   the file of a pay changes, organisers take the new rates themselves.

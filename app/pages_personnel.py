@@ -72,6 +72,7 @@ class PagesPersonnel:
             liste = self.liste("code", g.communes_possibles()).replace('id="code"', 'id="commune"')
             contenu = f'{nom}<label for="commune">Règles</label>{liste}<p>'
             corps += self.formulaire("/commune/regles", jeton, contenu, "Ouvrir la mairie")
+        corps += self.reglages_ia(jeton)
         return self.cadre("Ce que fait le groupe", corps, compte, message, "/membres")
 
     # --- The staff

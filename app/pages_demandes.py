@@ -94,6 +94,8 @@ class PagesDemandes:
         corps = f"<h1>{e(d.nom)}</h1><p>Le groupe a {duree(d.delai)} pour répondre. {SILENCE.get(d.silence, '')}</p><p><small>{e(d.source)}.</small></p>"
         if examen:
             corps += f'<div class="lavis" role="status" id="resultat"><h2>Ce que donnent vos réponses</h2>{self._examen(examen)}<p>Rien n\'a été envoyé ni gardé. Une personne décide, et peut décider autrement.</p></div>'
+        if d.champs and self.g.etat.ia and self.g.etat.ia.local:
+            corps += f'<p><a href="/assistant/demarches/{e(code)}">Raconter ma situation, pour qu\'une IA de cet ordinateur propose des réponses</a></p>'
         contenu = champs_html(d.champs, saisie, lignes)
         if d.droit:
             contenu += '<p><button name="simuler" value="oui">Voir ce que j\'aurais, sans rien envoyer</button></p>'
@@ -231,6 +233,12 @@ class PagesDemandes:
             corps += f'<div class="lavis"><h2>{e(recours[code])}</h2><div class="alinea">{paragraphes(x["motif"])}</div>{f(f"{base}/reponse", jeton, contenu, "Répondre au recours", True)}</div>'
         if manquent is None:
             return corps
+        if self.g.etat.ia and self.g.etat.ia.local:
+            contenu = self.champ("question", "Ce que vous voulez vérifier, facultatif", lignes="petit", requis=False) + "<p>"
+            contenu += f"<p>{e(self.g.etat.ia.lieux['local'])}, lit la demande et relève les points à regarder. La personne verra qu'une IA l'a lue. Les fichiers joints ne sont pas lus.</p>"
+            corps += (
+                f"<details><summary>Préparer avec l'IA</summary>{f(f'/assistant{base}', jeton, contenu, 'Préparer')}</details>"
+            )
         examen = None
         if d.demarche.droit:
             corps += "<h2>Ce que donne le calcul</h2>"

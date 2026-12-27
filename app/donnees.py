@@ -60,6 +60,8 @@ class ActionsDonnees:
             "contrats_de_travail": self.mon_dossier_d_agent(compte),
             "mairie": self.ma_mairie(compte),
             "association": self.mon_adhesion(compte),
+            "assistant": self.mes_travaux_ia(compte),
+            "ia_habituelle": m.ia_preferee(compte),
             "boite": {"lu_jusqu_a": rang, "seulement_ce_qui_me_concerne": seulement_moi},
             # Until they are counted. What was answered or voted there is kept apart, and nobody can tell it from the others.
             "scrutins_secrets_en_cours_ou_vous_avez_vote": m.emargements_de(compte),
