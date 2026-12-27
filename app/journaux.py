@@ -11,6 +11,7 @@ from modules.agents.journal import ORIGINE, Journal
 from modules.deliberation.textes import empreinte
 from modules.reglement import Irregularite
 
+A_PART = ("echanges.",)  # read back by whoever keeps them: they are erased another way
 LIVRES = {"commune.comptes", "commune.actes"}  # whole entries, that nobody may erase
 
 
@@ -68,6 +69,8 @@ class ActionsJournaux:
     def controler_journaux(self) -> list[str]:
         fautes = []
         for nom, tete in self.etat.tetes.items():
+            if nom.startswith(A_PART):
+                continue
             j = Journal()
             j.journal, j.contenus = self.m.journal(nom)
             if j.tete != tete or (not _livre_intact(j.journal) if nom in LIVRES else j.verifier()):

@@ -719,6 +719,7 @@ import app.routes_comptes
 import app.routes_demandes
 import app.routes_documents
 import app.routes_donnees
+import app.routes_echanges
 import app.routes_impots
 import app.routes_participation
 import app.routes_personnel

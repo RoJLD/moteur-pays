@@ -137,6 +137,7 @@ def test_requests_from_the_pages(essai):  # noqa: F811
     assert "Prime" in noa.lire("/demandes").title() and "À instruire" not in noa.lire("/demandes")
     assert noa.demander("GET", "/demandes/N1")[0].status == 409  # Sacha's
     assert "Le Four partagé" in sacha.lire("/demandes/N1")
+    avant = len(g.etat.demandes)
     base = f"/demarches/{PRIME}"
     noa.lire(base)
     champs = {"c.residence": "oui", "c.couple": "non", "c.logement": "non", "n.personnes": "1"}
@@ -144,7 +145,7 @@ def test_requests_from_the_pages(essai):  # noqa: F811
     r, page = envoyer(noa, base, champs | {"ajouter": "personnes"})
     assert r.status == 200 and 'name="n.personnes" value="2"' in page and 'value="1990-05-01"' in page
     r, page = envoyer(noa, base, champs | {"n.personnes": "2", "simuler": "oui"})
-    assert r.status == 200 and "€ par mois" in page and len(g.etat.demandes) == 3
+    assert r.status == 200 and "€ par mois" in page and len(g.etat.demandes) == avant
     r, page = envoyer(noa, base, champs | {"c.couple": ""}, [("piece.identite", "a.png", b"x")])
     assert r.status == 409 and "Choisissez à nouveau vos fichiers" in page
     r, _ = envoyer(noa, base, champs, [("piece.identite", "carte d'été.png", b"\x89PNG"), ("piece.salaires", "", b"")])

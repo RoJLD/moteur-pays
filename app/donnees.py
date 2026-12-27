@@ -60,6 +60,8 @@ class ActionsDonnees:
             "contrats_de_travail": self.mon_dossier_d_agent(compte),
             "mairie": self.ma_mairie(compte),
             "association": self.mon_adhesion(compte),
+            "lectures_de_vos_fiches": self.lectures_sur(compte),
+            "dossier_de_sante": self.mon_dossier_sante(compte),
             "assistant": self.mes_travaux_ia(compte),
             "ia_habituelle": m.ia_preferee(compte),
             "boite": {"lu_jusqu_a": rang, "seulement_ce_qui_me_concerne": seulement_moi},
@@ -95,3 +97,4 @@ class ActionsDonnees:
             self.m.purger_acces(lambda depart: passe(regles.journal_acces, depart, jour))
             self.m.purger_courrier(lambda clos_le: passe(regles.courrier, clos_le, jour))
             self.purger_demandes()
+            self.purger_echanges()
