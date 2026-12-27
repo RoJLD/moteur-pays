@@ -184,6 +184,10 @@ government debt securities of one country held by another's residents, in US dol
 (the IMF's International Financial Statistics; `monnaies.toml` says under which area each currency is read).
 `python -m packs.monde.extraire creances changes` freezes the tables named and leaves the others as they are.
 
+`biens_communs.toml` describes what every country draws on: for the carbon budget, what is left before each temperature
+and the table of yearly emissions (`python -m packs.monde.extraire emissions`, Our World in Data after the Global Carbon
+Budget).
+
 To link one more country: a line in `pays.toml`, the extraction again, and its name in a scenario of `scenarios/monde/`.
 Countries are linked over the years they share.
 

@@ -65,6 +65,30 @@ def echanges(codes: list[str]) -> dict:
     return DOSSIER.figer_table("echanges", champs, sorted(tuple(x[c] for c in champs) for x in lignes), fiche)
 
 
+EMISSIONS = "https://raw.githubusercontent.com/owid/co2-data/master/owid-co2-data.csv"
+
+
+def emissions(codes: list[str]) -> dict:
+    """CO2 emitted a year by each country and by the world, land-use change included, in millions of tonnes.
+
+    The world's line is the source's own: it also holds international transport and the countries not listed here.
+    """
+    lignes = [
+        (x["iso_code"] or MONDE, x["year"], x["co2_including_luc"])
+        for x in csv.DictReader(io.StringIO(telecharger(EMISSIONS, "text/csv")))
+        if (x["iso_code"] in codes or x["country"] == "World") and x["year"] >= DEBUT and x["co2_including_luc"]
+    ]
+    fiche = {
+        "titre": "Émissions de CO2 par an, combustibles fossiles et usage des terres, en millions de tonnes",
+        "source": "Our World in Data, d'après le Global Carbon Budget 2026 du Global Carbon Project ; dépôt archivé, "
+        "dernière mise à jour le 10 novembre 2026",
+        "producteur": "Our World in Data",
+        "licence": "CC BY 4.0, source et auteurs à citer : https://creativecommons.org/licenses/by/4.0/",
+        "url": EMISSIONS,
+    }
+    return DOSSIER.figer_table("emissions", ("REF_AREA", "TIME_PERIOD", "OBS_VALUE"), sorted(lignes), fiche)
+
+
 def _series(url: str) -> list[dict]:
     reponse = json.loads(telecharger(url))["series"]
     if reponse["num_found"] > len(reponse["docs"]):
@@ -126,6 +150,7 @@ if __name__ == "__main__":
         "echanges": lambda: echanges(isos + zones),
         "creances": lambda: creances(sorted(x["iso2"] for x in registre().values())),
         "changes": changes,
+        "emissions": lambda: emissions(isos),
     }
     # Naming tables freezes those only and leaves the others as they are.
     choisies = sys.argv[1:] or list(tables)

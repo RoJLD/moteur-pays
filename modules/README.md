@@ -319,9 +319,19 @@ The ECB's EAGLE model finds under 0.1 % for the rest of the euro area after such
 react, and 0.25 % at most when they are held. That estimate is for the rest of the euro area, not France, and its model has
 prices: the comparison gives an order of magnitude and no more.
 
-Left out: prices and inflation, exchange rates, who holds whose debt, what a higher rate does to activity, and any reaction
+Left out: prices and inflation, exchange rates, what holders of a debt do when it worries them, what a higher rate does to activity, and any reaction
 of the rest of the world. Trade shares are those of one year and do not move. The shared rate ignores inflation, so it is a
 first sketch of a central bank, not the ECB's behaviour.
 
 `aide_commerce/` describes the development aid of six donors, and carries a ban, a tariff or a trade agreement with chosen partners into
 the branches of a country. It uses trade in goods by partner and product, not the matrix of `monde/`: see its README.
+
+## What no country owns
+
+`biens_communs/` reads a reserve that everyone's use runs down: today the carbon budget. France alone cutting its CO2 by
+5 % a year moves the date the 2 °C budget runs out by 18 days, the six countries of the world layer by 2 years, and
+everyone keeps it until 2100. See `biens_communs/README.md`.
+
+```
+python lancer.py biens_communs
+```
