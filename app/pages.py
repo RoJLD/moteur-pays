@@ -7,6 +7,7 @@ from decimal import Decimal
 
 from app.groupe import ADOPTEE, DEBAT, INSCRITE, Depot, Groupe, Proposition, Vive, choix_de_regles
 from app.html import ANONYME, e, jour, md, nombre, nommer, paragraphes, pluriel
+from app.pages_association import PagesAssociation
 from app.pages_boite import PagesBoite
 from app.pages_comptes import PagesComptes
 from app.pages_demandes import PagesDemandes
@@ -33,10 +34,19 @@ AIDE_TEXTE = "Séparez les paragraphes par une ligne vide. Pour plusieurs articl
 
 
 class Pages(
-    PagesBoite, PagesComptes, PagesDemandes, PagesDocuments, PagesDonnees, PagesParticipation, PagesRegistres, PagesVersements
+    PagesAssociation,
+    PagesBoite,
+    PagesComptes,
+    PagesDemandes,
+    PagesDocuments,
+    PagesDonnees,
+    PagesParticipation,
+    PagesRegistres,
+    PagesVersements,
 ):
     def __init__(self, groupe: Groupe, essai: dict[str, str] | None = None):
         self.g = groupe
+        super().__init__()
         self.essai = essai or {}  # invented people one can enter as, in the trial only
 
     def cadre(
@@ -49,6 +59,8 @@ class Pages(
                 liens.insert(2, ("/participation", "Participation"))
             if self.g.etat.conservation:
                 liens.insert(-2, ("/documents", "Documents"))
+            if self.g.etat.statuts:
+                liens.insert(-2, ("/association", "Association"))
             if self.g.etat.regles_comptables:
                 liens.insert(-2, ("/comptes", "Comptes"))
             if self.g.demandes_prevues():
@@ -122,6 +134,7 @@ class Pages(
             "vie_privee": "exemple-groupe",
             "registres": "exemple-petite-institution",
             "comptabilite": "fr-association",
+            "association": "",
         }
         titres = {
             "assemblee": "Comment se tient une séance", "vote": "Ce qu'il faut pour adopter un texte",
@@ -131,8 +144,10 @@ class Pages(
             "vie_privee": "Combien de temps garder ce qui concerne les personnes",
             "registres": "Ce que contiennent les registres",
             "comptabilite": "Comment se tiennent les comptes",
+            "association": "Si le groupe est une association, ses statuts",
         }  # fmt: skip
         choix = choix_de_regles()
+        choix["association"] = {"": "Ce n'est pas une association"} | choix["association"]
         regles = "".join(f'<label for="{g}">{e(t)}</label>{self.liste(g, choix[g], defauts.get(g))}' for g, t in titres.items())
         corps = (
             "<h1>Créer le groupe</h1><p>Vous en serez la première personne. Vous pourrez ensuite inviter les autres et leur donner des rôles.</p>"

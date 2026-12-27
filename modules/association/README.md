@@ -1,7 +1,7 @@
 # association
 
 An association from day to day: who is a member, who paid, what the general meeting decides, and the accounts it approves. It ties
-`registres/`, `comptabilite/` and `deliberation/` together. No screen yet.
+`registres/`, `comptabilite/` and `deliberation/` together. Its screens are in `app/`.
 
 ```
 python lancer.py association     # an invented association, over a year
