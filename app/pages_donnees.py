@@ -34,7 +34,7 @@ class PagesDonnees:
              "Le temps prévu par les règles de la paie après la fin du contrat, puis une personne efface", "Vous, et les personnes qui recrutent, ordonnent ou paient"),
             ("Les achats du groupe : noms des entreprises, leurs offres, et qui a noté, choisi ou s'est retiré", "Acheter dans les règles, et le prouver",
              "Toujours", "L'entreprise choisie et le montant : les membres. Le reste : les personnes qui tiennent les comptes"),
-            ("Votre adhésion, si le groupe est une association : fiche, cotisations, dons, fonctions, présences et votes en assemblée", "Tenir la liste des membres, et prouver les décisions",
+            ("Votre adhésion, si le groupe est une association ou une autre institution : fiche, cotisations, dons, parts, achats, fonctions, présences et votes en assemblée", "Tenir la liste des membres, et prouver les décisions",
              "Votre fiche : selon le registre, après votre départ. Le reste : toujours, sous un code qui ne mène plus à personne une fois la fiche effacée",
              "Vous et le bureau de l'association. Les votes publics et les présences en assemblée : ses membres"),
             ("Jusqu'où vous avez lu votre boîte", "Vous montrer ce qui est nouveau", jusque, "Personne d'autre"),

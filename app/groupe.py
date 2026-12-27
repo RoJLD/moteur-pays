@@ -26,13 +26,14 @@ from app.documents import ActionsDocuments, EtatDocuments
 from app.donnees import ActionsDonnees
 from app.echanges import ActionsEchanges, EtatEchanges
 from app.impots import ActionsImpots, EtatImpots
+from app.institution import ActionsInstitution, EtatInstitution
 from app.journaux import ActionsJournaux, EtatJournaux
 from app.magasin import Magasin
 from app.participation import ActionsParticipation, EtatParticipation
 from app.personnel import ActionsPersonnel, EtatPersonnel
 from app.registres import ActionsRegistres, EtatRegistres
 from app.sante import ActionsSante
-from app.statuts import annexes, lire_copie
+from app.statuts import ASSOCIATION, annexes, lire_copie
 from app.subventions import ActionsSubventions
 from app.versements import ActionsVersements
 from modules.achats.regles import lire_regles_achats, lire_regles_subventions
@@ -185,6 +186,7 @@ class Etat(
     EtatAchats,
     EtatAssistants,
     EtatAssociation,
+    EtatInstitution,
     EtatAvis,
     EtatComptes,
     EtatDemandes,
@@ -236,6 +238,7 @@ class Etat(
             copies = {k: Fiche(f"{k}.toml", t) for k, t in c["annexes"].items()}
             fiche = Fiche("association.toml", texte)
             self.statuts = lire_copie(fiche, copies, self.regles_registres, self.regles_comptables)
+            self.classe_institution = ASSOCIATION
         self.mandats, self.registre = Mandats(self.droits), Registre(self.actes, self.institution)
 
     def _mandat_donne(self, c, auteur, jour) -> None:
@@ -427,6 +430,7 @@ class Groupe(
     ActionsAchats,
     ActionsAssistants,
     ActionsAssociation,
+    ActionsInstitution,
     ActionsAvis,
     ActionsComptes,
     ActionsCourrier,

@@ -3,6 +3,7 @@
 python -m app                       # the group kept in donnees/groupe.db, created on the first run
 python -m app chemin/groupe.db      # a group kept elsewhere
 python -m app essai                 # an invented group, gone when the app stops
+python -m app essai institution     # the same with nothing in it, to compose an institution and try it
 python -m app --restaurer COPIE     # start again from a copy; the present file is set aside
 Add --port 8001 to use another port than 8000, and --copie DOSSIER to also copy the group each day to another disk.
 """
@@ -14,7 +15,7 @@ import threading
 import time
 from pathlib import Path
 
-from app.exemple import groupe_invente
+from app.exemple import groupe_a_composer, groupe_invente
 from app.groupe import Groupe
 from app.magasin import Magasin
 from app.sauvegarde import SauvegardeImpossible, Sauvegardes
@@ -46,13 +47,16 @@ def _restaurer(copies: Sauvegardes, copie: Path) -> None:
 def main() -> None:
     a = argparse.ArgumentParser(prog="python -m app", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("base", nargs="?", default="donnees/groupe.db")
+    a.add_argument("quoi", nargs="?", choices=["institution"], help="avec essai")
     a.add_argument("--port", type=int, default=8000)
     a.add_argument("--copie", type=Path, metavar="DOSSIER")
     a.add_argument("--restaurer", type=Path, metavar="COPIE")
     options = a.parse_args()
     essai, fondation = None, None
+    if options.quoi and options.base != "essai":
+        a.error("« institution » suit « essai »")
     if options.base == "essai":
-        groupe, essai = groupe_invente()
+        groupe, essai = groupe_a_composer() if options.quoi else groupe_invente()
     else:
         chemin = Path(options.base)
         chemin.parent.mkdir(parents=True, exist_ok=True)

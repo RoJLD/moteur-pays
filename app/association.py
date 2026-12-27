@@ -1,6 +1,7 @@
-"""A group that is an association: members, fees, gifts, general meetings and offices, on the group's own records and books.
+"""A group that is an association, or an institution composed in the app: members, money, general meetings and offices, on the group's
+own records and books.
 
-`modules/association` does the work. Its journal is kept apart, and the chain of the group holds the fingerprint of its head, as for the
+`modules/institution` does the work, and each form shows only if the statutes have the piece it needs. Its journal is kept apart, and the chain of the group holds the fingerprint of its head, as for the
 registers and the books. A member there is a record; `relies` says which account of the app, if any, belongs to it. What an account
 may do comes from the office its record holds, never from a role in the group.
 """
@@ -8,8 +9,10 @@ may do comes from the office its record holds, never from a role in the group.
 import json
 import re
 from collections.abc import Callable, Iterable
-from dataclasses import dataclass, field
-from datetime import date
+from dataclasses import dataclass, field, replace
+from datetime import date, timedelta
+from decimal import Decimal
+from fractions import Fraction
 
 from app.comptes import (
     JOUR,
@@ -29,22 +32,27 @@ from app.comptes import (
 from app.gestes import Geste, verifier_saisie
 from app.registres import TENIR
 from app.tenue import Tenue
-from modules.association.association import BUDGET, COMPTES, DISCUSSION, ELECTION, RESOLUTION, TARIFS, Association
-from modules.association.statuts import GESTES, Statuts
 from modules.comptabilite.livre import Comptes, de
+from modules.deliberation.actes import FORMALITE, PUBLICATION
+from modules.institution.fabrique import PIECES
+from modules.institution.institution import BUDGET, COMPTES, DISCUSSION, ELECTION, RESOLUTION, Institution
+from modules.institution.pieces.cotisations import TARIFS
+from modules.institution.statuts import StatutsInstitution
 from modules.registres.champs import DATE, LISTE, NOMBRE, OUI_NON, Champ
 from modules.registres.registres import ACTIVE, CLOSE, Registres
-from modules.reglement import Irregularite
+from modules.reglement import Delai, Irregularite
 
-PROPRES = ("inscrire", "encaisser", "convoquer", "declarer")  # the acts that are not of the books
+PROPRES = ("inscrire", "encaisser", "convoquer", "declarer", "vendre", "publier")  # the acts that are not of the books
 SANS_NOM = "Le journal ne s'efface pas : rien de personnel"
 EFFACEE = "Fiche effacée"
+ACTES_TENUS = "association.actes"  # the journal of the decisions, when they wait to be published
 
 
 class EtatAssociation:
     def __init__(self):
         super().__init__()
-        self.statuts: Statuts | None = None  # none for a group that is not an association
+        self.statuts: StatutsInstitution | None = None  # none for a group that is neither
+        self.classe_institution: type[Institution] | None = None
         self.tete_association: str | None = None
         self.relies: dict[str, str] = {}  # account to its record
 
@@ -57,6 +65,11 @@ class EtatAssociation:
             self.relies[c["compte"]] = c["membre"]
 
 
+def a_piece(a: Institution, piece: str) -> bool:
+    """Whether the institution has this piece of the factory."""
+    return isinstance(a, PIECES[piece][1])
+
+
 # --- What each form asks and does
 
 
@@ -65,14 +78,17 @@ class Atelier:
     """What a form works on. `liens` collects the accounts to tie to members once the rest is done."""
 
     g: object
-    a: Association
+    a: Institution
     jour: date
     qui: str
     liens: list[tuple[str | None, str]] = field(default_factory=list)
 
     @property
-    def s(self) -> Statuts:
+    def s(self) -> StatutsInstitution:
         return self.a.statuts
+
+    def a_piece(self, piece: str) -> bool:
+        return a_piece(self.a, piece)
 
     def dit(self, montant: int) -> str:
         return self.a.comptes.regles.ecrire_montant(montant)
@@ -103,6 +119,8 @@ class Atelier:
 
     def dues(self, intactes: bool = False) -> tuple[str, ...]:
         """Fees left to pay. `intactes`: only those on which nothing was paid."""
+        if not self.a_piece("cotisations"):
+            return ()
         membres = set(self.a.membres(self.jour))
         return tuple(
             f"{x.code} {self.g.nom_membre(self.a, x.membre)}, {self.dit(x.reste())}"
@@ -113,6 +131,8 @@ class Atelier:
 
 def tarifs(x: Atelier, organisation: bool | None = None) -> dict[str, str]:
     """Fees as offered to a new member, with their amount of the day, each leading to its code."""
+    if not x.a_piece("cotisations"):
+        return {}
     return {
         f"{t.nom}, {x.dit(x.a.tarif(k, x.jour))}": k
         for k, t in x.s.tarifs.items()
@@ -138,10 +158,34 @@ def _compte(x: Atelier) -> tuple[Champ, ...]:
     return un_choix("a_compte", "Son compte dans l'app", tuple(x.comptes()), obligatoire=False, raison=raison)
 
 
+def _entree(x: Atelier, organisation: bool | None = None, libre: bool = True) -> tuple[Champ, ...] | None:
+    """What a new member brings: a fee, shares, both, or nothing. None when no fee fits them."""
+    champs: tuple[Champ, ...] = ()
+    if x.a_piece("cotisations"):
+        if not (prix := tuple(tarifs(x, organisation))):
+            return None
+        champs = (*un_choix("a_tarif", "Cotisation", prix), *((LIBRE,) if libre else ()))
+    if x.a_piece("parts"):
+        p, r = x.s.parts, x.a.comptes.regles
+        minimum = p.minimum_organisation if organisation else p.minimum
+        champs += (Champ("a_parts", "Nombre de parts achetées", NOMBRE, minimum=minimum,
+                         raison=f"{r.ecrire_montant(x.s.valeur)} l'une, payées aujourd'hui à la banque"),)  # fmt: skip
+    return champs
+
+
+def _apport(x: Atelier, v: dict) -> dict:
+    """The same, as the institution reads it."""
+    apport = {}
+    if "a_tarif" in v:
+        apport = {"tarif": tarifs(x)[v["a_tarif"]], "montant": _libre(x, v)}
+    return apport | ({"parts": v["a_parts"]} if "a_parts" in v else {})
+
+
 def _adhesion(organisation: bool) -> Callable:
     def champs(x: Atelier) -> tuple[Champ, ...]:
-        prix, fiche = tuple(tarifs(x, organisation)), _fiche(x, "organisations" if organisation else "personnes")
-        return (*fiche, *un_choix("a_tarif", "Cotisation", prix), LIBRE, *_compte(x), HOMONYME) if prix else ()
+        if (entree := _entree(x, organisation)) is None:
+            return ()
+        return *_fiche(x, "organisations" if organisation else "personnes"), *entree, *_compte(x), HOMONYME
 
     return champs
 
@@ -149,7 +193,7 @@ def _adhesion(organisation: bool) -> Callable:
 def _adherer(organisation: bool) -> Callable:
     def faire(x: Atelier, v: dict, par: str) -> str:
         fiche = _remplie(_fiche(x, "organisations" if organisation else "personnes"), v)
-        membre = x.a.adherer(x.jour, fiche, tarifs(x)[v["a_tarif"]], par, _libre(x, v), v.get("a_distincte", False))
+        membre = x.a.adherer(x.jour, fiche, _apport(x, v), par, organisation, v.get("a_distincte", False))
         return _accueillir(x, v, membre)
 
     return faire
@@ -162,7 +206,12 @@ def _libre(x: Atelier, v: dict):
 def _accueillir(x: Atelier, v: dict, membre: str) -> str:
     if v.get("a_compte"):
         x.liens.append((x.comptes()[v["a_compte"]], membre))
-    return f"{x.g.nom_membre(x.a, membre)} est membre, et sa cotisation est appelée"
+    nom, suite = x.g.nom_membre(x.a, membre), []
+    if x.a_piece("cotisations"):
+        suite.append("sa cotisation est appelée")
+    if x.a_piece("parts"):
+        suite.append("ses parts sont inscrites")
+    return f"{nom} est membre" + "".join(f", et {y}" for y in suite)
 
 
 def _anciennes(x: Atelier) -> dict[str, str]:
@@ -175,14 +224,13 @@ def _adhesion_connue(x: Atelier) -> tuple[Champ, ...]:
         return ()
     return (
         *un_choix("fiche", "Fiche du registre", fiches),
-        *un_choix("a_tarif", "Cotisation", tuple(tarifs(x))),
-        LIBRE,
+        *(_entree(x) or ()),
         *_compte(x),
     )
 
 
 def _adherer_connue(x: Atelier, v: dict, par: str) -> str:
-    membre = x.a.adherer(x.jour, _anciennes(x)[v["fiche"]], tarifs(x)[v["a_tarif"]], par, _libre(x, v))
+    membre = x.a.adherer(x.jour, _anciennes(x)[v["fiche"]], _apport(x, v), par)
     return _accueillir(x, v, membre)
 
 
@@ -214,6 +262,8 @@ def _encaisser(x: Atelier, v: dict, par: str) -> None:
 
 
 def _don(x: Atelier) -> tuple[Champ, ...]:
+    if not x.a_piece("dons"):
+        return ()
     qui = un_choix("donateur", "De qui", tuple(x.connues()), obligatoire=False, raison="Sans nom, aucun reçu ne sera possible")
     return JOUR, MONTANT, *qui, *tresorerie(x.a.comptes), JUSTIFICATIF, PROJET
 
@@ -227,7 +277,7 @@ def _donner(x: Atelier, v: dict, par: str) -> None:
 def _rejet(x: Atelier) -> tuple[Champ, ...]:
     recus = tuple(
         f"{d.piece} {x.g.nom_membre(x.a, d.donateur) if d.donateur else 'Don anonyme'}, {x.dit(d.montant)} le {d.jour:%d/%m/%Y}"
-        for d in reversed(x.a.dons)
+        for d in reversed(getattr(x.a, "dons", ()))
         if not next(e for e in x.a.comptes.exercices.values() if e.debut <= d.jour <= e.fin).clos
     )
     return (*un_choix("recu", "Versement", recus), JOUR, MOTIF) if recus else ()
@@ -249,6 +299,8 @@ def _annuler(x: Atelier, v: dict, par: str) -> None:
 
 
 def _renouvellement(x: Atelier) -> tuple[Champ, ...]:
+    if not x.a_piece("cotisations"):
+        return ()
     ligne = (*_membre(x), *un_choix("a_tarif", "Cotisation", tuple(tarifs(x))))
     return (
         Champ("horizon", "Appeler celles qui finissent d'ici, en jours", NOMBRE, minimum=0),
@@ -297,8 +349,10 @@ def _effacer(x: Atelier, v: dict, par: str) -> str:
 
 
 def _recu(x: Atelier) -> tuple[Champ, ...]:
+    if not x.a_piece("dons") or not x.s.recus.habilitee:
+        return ()
     donateurs = tuple(x.noms(dict.fromkeys(d.donateur for d in x.a.dons if d.donateur)))
-    if not x.s.recus.habilitee or not donateurs:
+    if not donateurs:
         return ()
     return *un_choix("donateur", "Pour", donateurs), Champ("annee", "Année des dons", NOMBRE, minimum=1901)
 
@@ -310,7 +364,126 @@ def _etablir(x: Atelier, v: dict, par: str) -> str:
 
 
 def _declaration(x: Atelier) -> tuple[Champ, ...]:
-    return (Champ("reference", "Référence du récépissé"),) if x.a.a_declarer else ()
+    return (Champ("reference", "Référence du récépissé"),) if x.a.a_declarer and x.s.declaration_dirigeants else ()
+
+
+def _annee_suivante(x: Atelier) -> tuple[Champ, ...]:
+    """Asked for once the last year of accounts is about to end: without the next one, no money can come in."""
+    fin = max((e.fin for e in x.a.comptes.exercices.values()), default=None)
+    if fin is None or (fin - x.jour).days > 60:
+        return ()
+    return (
+        Champ("fin", "Dernier jour de la nouvelle année de comptes", DATE, raison=f"Elle commence le {_lendemain(fin):%d/%m/%Y}"),
+    )
+
+
+def _lendemain(jour: date) -> date:
+    return jour + timedelta(days=1)
+
+
+def _ouvrir_annee(x: Atelier, v: dict, par: str) -> str:
+    debut = _lendemain(max(e.fin for e in x.a.comptes.exercices.values()))
+    x.a.comptes.ouvrir(debut, v["fin"], par, inscrit_le=x.jour)
+    return "L'année de comptes est ouverte"
+
+
+def _un_an(x: Atelier) -> dict:
+    return {"fin": Delai(mois=12).fin(_lendemain(max(e.fin for e in x.a.comptes.exercices.values()))) - timedelta(days=1)}
+
+
+# --- Shares, sales, and decisions that wait
+
+
+def _entier(n: float, quoi: str) -> int:
+    if n != int(n):
+        raise Irregularite(f"{quoi} : un nombre entier est attendu")
+    return int(n)
+
+
+def _souscription(x: Atelier) -> tuple[Champ, ...]:
+    return (*_membre(x), Champ("parts", "Nombre de parts", NOMBRE, minimum=1)) if x.a_piece("parts") else ()
+
+
+def _remboursement(x: Atelier) -> tuple[Champ, ...]:
+    if not x.a_piece("parts") or not x.a.a_rembourser:
+        return ()
+    return *un_choix("membre", "À qui", tuple(x.noms(x.a.a_rembourser))), JUSTIFICATIF
+
+
+def _rembourser(x: Atelier, v: dict, par: str) -> str:
+    return f"Versé : {x.dit(x.a.rembourser(x.jour, x.noms(x.a.a_rembourser)[v['membre']], v['piece'], par))}"
+
+
+def _vente(x: Atelier) -> tuple[Champ, ...]:
+    if not x.a_piece("ventes"):
+        return ()
+    raison = "Laissez vide pour une vente à quelqu'un qui n'est pas membre"
+    qui = un_choix("acheteur", "À quel membre", tuple(x.membres()), obligatoire=False, raison=raison)
+    return MONTANT, *qui, *tresorerie(x.a.comptes), JUSTIFICATIF
+
+
+def _vendre(x: Atelier, v: dict, par: str) -> None:
+    membre = x.membres()[v["acheteur"]] if v.get("acheteur") else None
+    x.a.vendre(x.jour, montant_exact(x.a.comptes, v["montant"]), code(v["par"]), v["piece"], par, membre)
+
+
+def _annulation_vente(x: Atelier) -> tuple[Champ, ...]:
+    if not x.a_piece("ventes"):
+        return ()
+    clos = [e for e in x.a.comptes.exercices.values() if e.clos]
+    ventes = tuple(
+        f"{y.piece} {x.dit(y.montant)} le {y.jour:%d/%m/%Y}, {x.g.nom_membre(x.a, y.membre) if y.membre else 'non-membre'}"
+        for y in reversed(x.a.ventes)
+        if not any(e.debut <= y.jour <= e.fin for e in clos)
+    )
+    return (*un_choix("vente", "Vente", ventes), MOTIF) if ventes else ()
+
+
+def _versement(x: Atelier) -> tuple[Champ, ...]:
+    if not x.a_piece("partage") or not x.a.a_verser:
+        return ()
+    return *un_choix("membre", "À qui", tuple(x.noms(x.a.a_verser))), JUSTIFICATIF
+
+
+def _verser(x: Atelier, v: dict, par: str) -> str:
+    return f"Versé : {x.dit(x.a.verser(x.jour, x.noms(x.a.a_verser)[v['membre']], v['piece'], par))}"
+
+
+def _formalites(x: Atelier) -> dict[str, tuple[str, str]]:
+    """What is left to do for each decision: words to choose from, each leading to (number, formality)."""
+    if not x.a_piece("formalites"):
+        return {}
+    r, annules = x.a.actes, x.a.actes._annulations()
+    return {
+        f"{n} {a['objet']} : {f}": (n, f)
+        for n, a in r.actes().items()
+        if n not in annules
+        for f in r.regles.formalites
+        if f not in r.formalites(n)
+    }
+
+
+def _publier(x: Atelier, v: dict, par: str) -> str:
+    numero, formalite = _formalites(x)[v["decision"]]
+    if (depuis := x.a.accomplir(x.jour, numero, formalite, par)) is None:
+        return f"{numero} : c'est noté. {x.a._reste_a_faire(numero).capitalize()}"
+    a_faire = (e := x.a.effets.get(numero)) and e.fait is None
+    return f"{numero} compte à partir du {depuis:%d/%m/%Y}" + (". Il reste à l'appliquer" if a_faire else "")
+
+
+def _applicables(x: Atelier) -> tuple[str, ...]:
+    if not x.a_piece("formalites"):
+        return ()
+    en_vigueur = ((n, x.a.actes.en_vigueur_le(n)) for n, e in x.a.effets.items() if e.fait is None)
+    return tuple(f"{n} {x.a.effets[n].point['objet']}" for n, depuis in en_vigueur if depuis and depuis <= x.jour)
+
+
+def _annulables(x: Atelier) -> tuple[Champ, ...]:
+    if not x.a_piece("formalites"):
+        return ()
+    annules = x.a.actes._annulations()
+    actes = tuple(f"{n} {a['objet']}" for n, a in x.a.actes.actes().items() if n not in annules)
+    return (*un_choix("decision", "Décision", actes), Champ("motif", "Pourquoi, et par qui", raison=SANS_NOM)) if actes else ()
 
 
 # --- The agenda of a general meeting
@@ -327,7 +500,7 @@ def _sans_quorum(x: Atelier) -> tuple[str, ...]:
 
 def majorites(x: Atelier) -> dict[str, str]:
     regles = x.s.regles_votes
-    noms = {"ordinaire": "Ordinaire"}
+    noms = {"renforcee": "Renforcée"}
     return {f"{noms.get(k, k.capitalize())} : {r.nom}": k for k, r in regles.items() if k != "election"}
 
 
@@ -342,15 +515,37 @@ def _ordre_du_jour(x: Atelier) -> tuple[Champ, ...]:
     candidats = tuple(x.noms(m for m in a.membres(x.jour) if a._genre(m) == x.s.fiches["personnes"]))
     ligne_tarif = (*un_choix("a_tarif", "Cotisation", tuple(tarifs(x))), Champ("montant", "Nouveau montant", NOMBRE, minimum=0))
     fonctions = tuple(f.nom for f in x.s.fonctions.values())
+    tarifs_a_voter = (
+        Champ("depuis", "Nouvelles cotisations à partir du", DATE, obligatoire=False),
+        Champ("tarifs", "Nouvelles cotisations", LISTE, champs=ligne_tarif, obligatoire=False),
+    )
+    partage = (
+        Champ(
+            "interet",
+            "Intérêt versé sur les parts, en %",
+            NOMBRE,
+            minimum=0,
+            obligatoire=False,
+            raison="Seulement avec des comptes à approuver",
+        ),
+        Champ(
+            "ristournes",
+            "Somme rendue aux membres, selon leurs achats",
+            NOMBRE,
+            minimum=0,
+            obligatoire=False,
+            raison="Seulement avec des comptes à approuver",
+        ),
+    )
     return (
         Champ("seance", "Jour de l'assemblée", DATE),
         *un_choix("apres", "À la suite de celle-ci, sans quorum", _sans_quorum(x), obligatoire=False),
         Champ("discussions", "Points à discuter, sans vote", LISTE, champs=(Champ("objet", "Objet"),), obligatoire=False),
         *un_choix("comptes", "Approuver les comptes de", ouverts, obligatoire=False),
+        *(partage if x.a_piece("partage") else ()),
         *un_choix("budget", "Voter le budget de", futurs, obligatoire=False, raison="Remplissez alors ses recettes et ses dépenses"),
         *(Champ(y.code, y.nom, LISTE, champs=y.champs, obligatoire=False) for y in postes_budget(c)),
-        Champ("depuis", "Nouvelles cotisations à partir du", DATE, obligatoire=False),
-        Champ("tarifs", "Nouvelles cotisations", LISTE, champs=ligne_tarif, obligatoire=False),
+        *(tarifs_a_voter if x.a_piece("cotisations") else ()),
         Champ("resolutions", "Résolutions", LISTE, obligatoire=False, champs=(
             Champ("objet", "Objet"), Champ("texte", "Texte mis aux voix"), *un_choix("vote", "Majorité", tuple(majorites(x))))),
         Champ("elections", "Élections", LISTE, obligatoire=False, raison="Une ligne par candidature",
@@ -366,8 +561,15 @@ def _points(x: Atelier, v: dict) -> list[dict]:
 
     for y in v.get("discussions", ()):
         ajouter(DISCUSSION, y["objet"])
+    partage = {}
+    if v.get("interet"):
+        partage["interet"] = str(Fraction(Decimal(str(v["interet"]))) / 100)
+    if v.get("ristournes"):
+        partage["ristournes"] = str(montant_exact(c, v["ristournes"]))
     if v.get("comptes"):
-        ajouter(COMPTES, f"Comptes {v['comptes']}", annee=annee_de(c, v["comptes"]))
+        ajouter(COMPTES, f"Comptes {v['comptes']}", annee=annee_de(c, v["comptes"]), **partage)
+    elif partage:
+        raise Irregularite("Un partage se vote avec les comptes de l'année à approuver")
     lignes = [[s, compte, str(m)] for s, compte, m in lignes_budget(c, v)]
     if bool(lignes) != bool(v.get("budget")):
         raise Irregularite("Un budget à voter dit son année, ses recettes et ses dépenses")
@@ -404,7 +606,7 @@ def _convoquer(x: Atelier, v: dict, par: str) -> str:
 
 def _fondation(x: Atelier) -> tuple[Champ, ...]:
     ligne = (*un_choix("b_fonction", "Fonction", tuple(f.nom for f in x.s.fonctions.values())), *_fiche(x, "personnes"),
-             *un_choix("a_tarif", "Cotisation", tuple(tarifs(x, False))),
+             *(_entree(x, False, libre=False) or ()),
              *un_choix("a_compte", "Son compte dans l'app", tuple(_tous_les_comptes(x)), obligatoire=False))  # fmt: skip
     annee = (
         Champ("a_debut", "Premier jour de l'exercice comptable", DATE),
@@ -426,19 +628,20 @@ def _fonder(x: Atelier, v: dict, par: str) -> str:
     bureau, siens = {}, {}
     for y in v["bureau"]:
         f = fonctions[y["b_fonction"]]
-        bureau.setdefault(f, []).append((_remplie(_fiche(x, "personnes"), y), tarifs(x)[y["a_tarif"]]))
+        bureau.setdefault(f, []).append((_remplie(_fiche(x, "personnes"), y), _apport(x, y)))
         siens.setdefault(f, []).append(comptes.get(y.get("a_compte")))
     fiche, r = _remplie(_fiche(x, "organisations"), v), x.a.registres
     # Its record may be in the registers already.
     deja = [f for f in r.ressemblantes(x.s.fiches["organisations"], fiche) if r.etat(f, x.jour) == ACTIVE]
     codes = x.a.fonder(x.jour, deja[0] if deja else fiche, bureau, v.get("a_debut"), v.get("a_fin"))
     x.liens += [(c, m) for f in codes for c, m in zip(siens[f], codes[f], strict=True) if c]
-    return "L'association est créée"
+    return f"L'{x.g.sorte()} est créée"
 
 
 def _au_depart(x: Atelier) -> dict:
     jour = x.jour
-    fonctions = [{"b_fonction": f.nom} for f in x.s.fonctions.values() for _ in range(max(1, f.minimum))]
+    parts = {"a_parts": x.s.parts.minimum} if x.a_piece("parts") else {}
+    fonctions = [{"b_fonction": f.nom} | parts for f in x.s.fonctions.values() for _ in range(max(1, f.minimum))]
     return {
         "nom": x.g.etat.nom,
         "a_debut": jour.replace(month=1, day=1),
@@ -462,6 +665,9 @@ ACTES = {
     "adhesion": Geste("Nouveau membre", "inscrire", _adhesion(False), _adherer(False), courante=True),
     "encaissement": Geste("Encaisser une cotisation", "encaisser", _encaissement, _encaisser, courante=True, depart=_aujourdhui),
     "don": Geste("Inscrire un don", "encaisser", _don, _donner, courante=True, depart=_aujourdhui),
+    "vente": Geste("Enregistrer une vente", "vendre", _vente, _vendre, "Une vente d'aujourd'hui, ou le total de plusieurs.", True),
+    "publication": Geste("Publier une décision", "publier", lambda x: un_choix("decision", "Décision", tuple(_formalites(x))), _publier, "À noter une fois que c'est fait : la décision est affichée, ou envoyée. Le texte à publier se trouve dans la liste des décisions.", True),
+    "execution": Geste("Appliquer une décision", "convoquer", lambda x: un_choix("decision", "Décision", _applicables(x)), lambda x, v, par: x.a.executer(x.jour, code(v["decision"]), par), "Elle a été votée, puis publiée : elle peut maintenant changer les comptes, le budget ou les cotisations.", True),
     "assemblee": Geste("Convoquer une assemblée générale", "convoquer", _ordre_du_jour, _convoquer, "Laissez vide ce qui n'est pas à l'ordre du jour. Chaque décision est essayée avant : rien d'impossible n'est mis aux voix.", True),
     "organisation": Geste("Nouvelle organisation membre", "inscrire", _adhesion(True), _adherer(True)),
     "adhesion-connue": Geste("Faire adhérer une fiche du registre", "inscrire", _adhesion_connue, _adherer_connue),
@@ -473,12 +679,18 @@ ACTES = {
     "erreur": Geste("Annuler une cotisation appelée par erreur", "encaisser", _levee(True), _annuler),
     "rejet": Geste("Versement refusé par la banque", "encaisser", _rejet, lambda x, v, par: x.a.rejeter(v["jour"], code(v["recu"]), v["motif"], par, inscrit_le=x.jour), "La cotisation redevient due.", depart=_aujourdhui),
     "recu": Geste("Établir un reçu fiscal", "encaisser", _recu, _etablir, "Pour les dons d'une année finie. L'association répond de son droit à en établir."),
+    "souscription": Geste("Ajouter des parts à un membre", "encaisser", _souscription, lambda x, v, par: x.a.souscrire(x.jour, x.membres()[v["membre"]], _entier(v["parts"], "Nombre de parts"), par), "Payées aujourd'hui à la banque. Cela ne donne pas plus de voix."),
+    "remboursement": Geste("Rembourser les parts d'un ancien membre", "encaisser", _remboursement, _rembourser, "Les pertes de l'institution, s'il y en a, réduisent ce qui est rendu."),
+    "versement": Geste("Verser intérêts et ristournes", "encaisser", _versement, _verser, "Ce que l'assemblée a voté pour chaque membre."),
+    "annulation-vente": Geste("Annuler une vente", "vendre", _annulation_vente, lambda x, v, par: x.a.annuler_vente(x.jour, code(v["vente"]), v["motif"], par)),
+    "annulation-decision": Geste("Noter l'annulation d'une décision", "publier", _annulables, lambda x, v, par: x.a.annuler_acte(x.jour, code(v["decision"]), v["motif"], par), "Par un juge, ou par l'institution elle-même. Ce qu'une décision déjà appliquée a changé reste à défaire."),
+    "annee": Geste("Ouvrir une nouvelle année de comptes", "cloturer", _annee_suivante, _ouvrir_annee, "Il en faut une pour chaque jour où de l'argent entre ou sort.", depart=_un_an),
     "declaration": Geste("Noter une déclaration faite", "declarer", _declaration, _simple("declarer", "reference"), "Le changement de dirigeants a été déclaré à la préfecture."),
 }  # fmt: skip
 
 
 class ActionsAssociation:
-    _association: Association | None = None
+    _association: Institution | None = None
     _lue: tuple = ()
 
     # --- Reading
@@ -486,20 +698,34 @@ class ActionsAssociation:
     def _tetes(self) -> tuple:
         return self.etat.tete_registres, self.etat.tete_comptes, self.etat.tete_association
 
-    def _charger_association(self) -> Association:
+    def sorte(self) -> str:
+        """What the pages call it."""
+        return "association" if self.etat.composition is None else "institution"
+
+    def gestes_association(self) -> dict[str, Geste]:
+        return ACTES | {FONDATION: replace(ACTES[FONDATION], titre=f"Créer l'{self.sorte()}")}
+
+    def _nouvelle_institution(self) -> Institution:
+        """Empty, with its journals still to be read."""
+        a = self.etat.classe_institution(self.etat.statuts, self.etat.institution)
+        a.vie = self.m.vie_association()
+        if a_piece(a, "formalites"):
+            a.actes.entrees = self.m.journal(ACTES_TENUS)[0]
+        return a
+
+    def _charger_association(self) -> Institution:
         """The records are the group's own object; the books are read apart, since rights are not asked the same way there."""
         if self.etat.statuts is None:
-            raise Irregularite("Ce groupe n'a pas été créé comme une association")
+            raise Irregularite("Ce groupe n'a pas été créé comme une association, et aucune institution n'y est composée")
         if self._association is None or self._lue != self._tetes():
             if fautes := self.controler_association():
                 raise Irregularite(fautes[0])
-            a = Association(self.etat.statuts, self.etat.institution)
+            a = self._nouvelle_institution()
             a.registres = self._charger_registres()
             a.comptes = Comptes(self.etat.regles_comptables, self.etat.institution, a.peut)
             a.comptes.entrees = self.m.ecritures_comptables()
             for e in a.comptes.entrees:
                 a.comptes._appliquer(e)
-            a.vie = self.m.vie_association()
             for e in a.vie:
                 a._appliquer(e)
             self._association, self._lue = a, self._tetes()
@@ -508,15 +734,16 @@ class ActionsAssociation:
     def controler_association(self) -> list[str]:
         if self.etat.statuts is None:
             return []
-        a = Association(self.etat.statuts, self.etat.institution)
+        a = self._nouvelle_institution()
         a.registres, a.comptes = self._relire_registres(), self._relire_comptes()
-        a.vie = self.m.vie_association()
         if not a.vie:
             return ["Le journal de l'association manque"] if self.etat.tete_association else []
         fautes = a.verifier(self.etat.tete_association)
+        if a_piece(a, "formalites") and a.actes.tete != a.vie[-1]["actes"]:
+            fautes.append("Le registre des décisions n'est pas celui que le journal connaît")
         return [f"L'association a été modifiée hors de l'app. {x}" for x in fautes]
 
-    def association(self, qui: str) -> Association:
+    def association(self, qui: str) -> Institution:
         """To read. What each page shows of it depends on who asks."""
         self._exiger(qui, "lire")
         return self._charger_association()
@@ -538,6 +765,8 @@ class ActionsAssociation:
         return membre if a and a._adhesion(membre, self.m.aujourdhui()) else None
 
     def peut_association(self, qui: str, geste: str) -> bool:
+        if self.etat.statuts is None or geste not in self.etat.statuts.GESTES:
+            return False
         membre = self.membre_de(qui) if self.peut(qui, "lire") else None
         return membre is not None and self._charger_association().peut(membre, geste, self.m.aujourdhui())
 
@@ -545,18 +774,18 @@ class ActionsAssociation:
         """Whether this person sees the list of members and what each one paid."""
         return any(self.peut_association(qui, x) for x in PROPRES)
 
-    def nom_membre(self, a: Association, membre: str) -> str:
+    def nom_membre(self, a: Institution, membre: str) -> str:
         try:
             return self.nom_fiche(a.registres, membre)
         except Irregularite:
             return EFFACEE
 
-    def en_noms(self, a: Association, texte: str) -> str:
+    def en_noms(self, a: Institution, texte: str) -> str:
         """Names in place of the codes that the engine writes."""
         genres = "|".join(re.escape(x) for x in a.registres.regles.registres)
         return re.sub(rf"\b(?:{genres})-[0-9a-f]{{12}}\b", lambda m: self.nom_membre(a, m[0]), texte)
 
-    def fiche_membre(self, qui: str, membre: str) -> Association:
+    def fiche_membre(self, qui: str, membre: str) -> Institution:
         """Everything about one member, for the officers. It leaves a line in the access log."""
         a = self.association(qui)
         if not self.tient_l_association(qui) or a._adhesion(membre, self.m.aujourdhui()) is None:
@@ -591,16 +820,18 @@ class ActionsAssociation:
 
     def actes_possibles(self, qui: str) -> dict[str, Geste]:
         x = self.atelier(qui)
-        return {k: f for k, f in ACTES.items() if self._permis(qui, f) and f.champs(x)}
+        return {k: f for k, f in self.gestes_association().items() if self._permis(qui, f) and f.champs(x)}
 
     def agir(self, qui: str, acte: str, valeurs: dict) -> str | None:
         """Do one thing in the association, and keep it. All of it is kept, or none. Returns what to say about it."""
         f, x = ACTES[acte], self.atelier(qui)
+        if f.droit is not None and f.droit not in self.etat.statuts.GESTES:
+            raise Irregularite("Les règles de cette institution ne prévoient pas ce geste")
         if not self._permis(qui, f):
             raise Irregularite(
-                f"Votre fonction ne permet pas {de(GESTES[f.droit])}"
+                f"Votre fonction ne permet pas {de(self.etat.statuts.GESTES[f.droit])}"
                 if f.droit
-                else "L'association existe déjà, ou votre rôle ne permet pas de la créer"
+                else f"L'{self.sorte()} existe déjà, ou votre rôle ne permet pas de la créer"
             )
         valeurs = verifier_saisie(f.champs(x), valeurs)
         return self._garder(x, lambda par: f.faire(x, valeurs, par))
@@ -610,6 +841,7 @@ class ActionsAssociation:
         a, qui = x.a, x.qui
         rangs = len(a.registres.journal), len(a.comptes.entrees), len(a.vie)
         connus = set(a.registres.contenus)
+        rang_decisions = len(a.actes.entrees) if a_piece(a, "formalites") else 0
         try:
             with self.m.ecriture():
                 suite = action(self.membre_de(qui) or "")
@@ -620,6 +852,12 @@ class ActionsAssociation:
                 if len(c.entrees) > rangs[1]:
                     self.m.garder_comptes(c.entrees[rangs[1] :])
                     self._noter(qui, "comptes.ecrits", rang=len(c.entrees), empreinte=c.tete)
+                decisions = a.actes.entrees if a_piece(a, "formalites") else []  # an act of the institution puts a copy in place
+                if len(decisions) > rang_decisions:
+                    self.m.garder_journal(ACTES_TENUS, decisions[rang_decisions:], {}, set())
+                    faites = (e["contenu"] for e in decisions[rang_decisions:] if e["genre"] == FORMALITE)
+                    publiee = next((c["numero"] for c in faites if c["formalite"] == PUBLICATION), None)
+                    dit |= {"publiee": publiee} if publiee else {}
                 if len(a.vie) > rangs[2]:
                     self.m.garder_vie(a.vie[rangs[2] :])
                     convoquee = next((e["contenu"]["seance"] for e in a.vie[rangs[2] :] if e["genre"] == "convocation"), None)
@@ -630,7 +868,7 @@ class ActionsAssociation:
         except BaseException as err:
             message = self.en_noms(a, str(err)) if isinstance(err, Irregularite) else ""
             if isinstance(err, ValueError) and not isinstance(err, Irregularite):
-                message = "Les règles de cette association ne permettent pas cette opération"
+                message = f"Les règles de cette {self.sorte()} ne permettent pas cette opération"
             self._association = None
             if message:
                 raise Irregularite(message) from err

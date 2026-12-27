@@ -131,6 +131,15 @@ def urbanisme_invente(g: Groupe, alix: str, jour: date) -> None:
     agir(alix, "abonnements", "facture", "abonne-1", certain=True)
 
 
+def groupe_a_composer() -> tuple[Groupe, dict[str, tuple[str, str]]]:
+    """Four people and no institution yet: a place to compose one and to try it."""
+    g = Groupe(Magasin(":memory:"))
+    alix = g.m.creer_compte("Alix")
+    g.fonder("Atelier d'institutions", REGLES | {"registres": "exemple-petite-institution", "association": ""}, alix)
+    autres = [g.accueillir(g.inviter(alix, ["membre"]), nom) for nom in ("Noa", "Sacha", "Lou")]
+    return g, {alix: ("Alix", "qui organise, et compose l'institution")} | {c: (g.m.noms()[c], "membre") for c in autres}
+
+
 def groupe_invente() -> tuple[Groupe, dict[str, tuple[str, str]]]:
     m = Magasin(":memory:")
     maintenant = m.maintenant

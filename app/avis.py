@@ -149,6 +149,12 @@ class EtatAvis:
                 texte = f"L'assemblée générale du {date.fromisoformat(quand):%d/%m/%Y} {texte}"
                 yield set(self.relies), texte, f"/association/assemblees/AG-{quand}"
 
+        if numero := c.get("publiee"):
+            yield set(self.relies), f"La décision {numero} est publiée", f"/association/decisions#{numero}"
+
+    def _dire_institution_composee(self, c, auteur):
+        yield None, "Les règles d'une institution sont composées pour le groupe", "/association"
+
     def _dire_membre_relie(self, c, auteur):
         if c["compte"]:
             yield {c["compte"]}, "Votre compte est relié à votre adhésion", "/association"
@@ -342,12 +348,12 @@ class ActionsAvis:
             return
         if not self.fondee():
             if "fondation" in self.actes_possibles(personne):
-                yield Tache("Créer l'association : sa fiche et son premier bureau", "/association/fondation")
+                yield Tache(f"Créer l'{self.sorte()} : sa fiche et son premier bureau", "/association/fondation")
             return
         if (membre := self.membre_de(personne)) is None:
             return
         a = self.association(personne)
-        for x in a.appels.values():
+        for x in getattr(a, "appels", {}).values():
             if x.membre == membre and (reste := x.reste(jour)) > 0:
                 yield Tache(f"Régler votre cotisation : {a.comptes.regles.ecrire_montant(reste)}", "/association", x.echeance)
         for r in a.reunions.values():
