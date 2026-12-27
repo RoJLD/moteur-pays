@@ -48,5 +48,15 @@
     "extrait_le": "2026-12-26",
     "observations": 77,
     "sha256": "eaca4eee3bfb83e047c488f9dc902f43f1da12c0cf57141a924f507f1f6e405e"
+  },
+  "budget_union": {
+    "titre": "Dépenses du budget de l'Union par État membre, plan de relance à part, et revenu national brut, en millions d'euros",
+    "source": "Commission européenne, « EU spending and revenue 2000-2025 », lu dans la copie publique datasets/eu-budget-by-country (Datahub), qui cite le classeur de la Commission",
+    "producteur": "Commission européenne",
+    "licence": "CC BY 4.0 d'après la copie lue ; la licence du classeur de la Commission n'a pas pu être ouverte d'ici",
+    "url": "https://raw.githubusercontent.com/datasets/eu-budget-by-country/main/data/eu-budget-by-country.csv",
+    "extrait_le": "2026-12-27",
+    "observations": 303,
+    "sha256": "89dc22b393c4526247b2f5e3e4f89b5a336902b5512ca8b6d203c6a9e9975d81"
   }
 }

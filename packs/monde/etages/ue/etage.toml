@@ -10,8 +10,23 @@ grand_livre = "organisations/ue/contributions.csv"  # who pays what, in millions
 total_publie = 184460.213
 tolerance_addition = 1000.0  # euros: the ledger keeps thousandths of a million
 
-# What a State gets back from the Union's budget is not in the repository: nothing is handed down here.
+miroir_absent = "la copie lue du classeur de la Commission n'a pas de ligne de total, et le classeur lui-même n'a pas pu être ouvert d'ici."
+
+# What the Union spends in each State, by kind. It mostly goes to farms, regions and firms, not through the State's own
+# accounts: a cut is read on what each member gets and pays, never on its deficit.
 [transferts]
+depenses = ["Dépenses du budget de l'Union dans l'État, plan de relance à part"]
+relance = ["Dépenses du plan de relance NextGenerationEU, financées par l'emprunt de l'Union"]
+
+# Where they are read: the frozen table of `packs/monde`, its last year, which is the year before the payments' year.
+[recus]
+table = "budget_union"
+revenu = "gni"  # national income, the yardstick the table gives for every member
+codes = { EL = "gr" }  # the Commission's own code for Greece
+
+[recus.colonnes]
+depenses = "expenditure"
+relance = "ngeu_expenditure"
 
 # What members pay, by kind; each name is one of the ledger's.
 [versements]

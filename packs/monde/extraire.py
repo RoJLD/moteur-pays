@@ -89,6 +89,31 @@ def emissions(codes: list[str]) -> dict:
     return DOSSIER.figer_table("emissions", ("REF_AREA", "TIME_PERIOD", "OBS_VALUE"), sorted(lignes), fiche)
 
 
+BUDGET_UNION = "https://raw.githubusercontent.com/datasets/eu-budget-by-country/main/data/eu-budget-by-country.csv"
+
+
+def budget_union() -> dict:
+    """What the Union spends in each member State a year, its recovery plan apart, and the State's income, in millions of euros.
+
+    The Commission's own workbook is not reachable from here; this is a public copy of it, which names it as its source.
+    """
+    champs = ("year", "country_code", "expenditure", "ngeu_expenditure", "gni")
+    lignes = [
+        tuple(x[c] for c in champs)
+        for x in csv.DictReader(io.StringIO(telecharger(BUDGET_UNION, "text/csv")))
+        if x["year"] >= DEBUT and x["expenditure"]
+    ]
+    fiche = {
+        "titre": "Dépenses du budget de l'Union par État membre, plan de relance à part, et revenu national brut, en millions d'euros",
+        "source": "Commission européenne, « EU spending and revenue 2000-2025 », lu dans la copie publique "
+        "datasets/eu-budget-by-country (Datahub), qui cite le classeur de la Commission",
+        "producteur": "Commission européenne",
+        "licence": "CC BY 4.0 d'après la copie lue ; la licence du classeur de la Commission n'a pas pu être ouverte d'ici",
+        "url": BUDGET_UNION,
+    }
+    return DOSSIER.figer_table("budget_union", champs, sorted(lignes), fiche)
+
+
 def _series(url: str) -> list[dict]:
     reponse = json.loads(telecharger(url))["series"]
     if reponse["num_found"] > len(reponse["docs"]):
@@ -151,6 +176,7 @@ if __name__ == "__main__":
         "creances": lambda: creances(sorted(x["iso2"] for x in registre().values())),
         "changes": changes,
         "emissions": lambda: emissions(isos),
+        "budget_union": budget_union,
     }
     # Naming tables freezes those only and leaves the others as they are.
     choisies = sys.argv[1:] or list(tables)

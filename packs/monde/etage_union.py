@@ -50,11 +50,30 @@ def _comptes(etat: str, annee: int, monnaie: str) -> tuple[float, float, float]:
     return 1e6 * recettes, 1e6 * (recettes + an.deficit * an.pib), 1e6 * an.pib
 
 
+def _recus(code: str) -> tuple[dict[str, dict[str, float]], dict[str, float]]:
+    """recus[state][kind] and each State's national income, for the last year the frozen table gives, in the currency's unit."""
+    e = fiche_etage(code)["recus"]
+    lignes = donnees.DOSSIER.lire_table(e["table"])
+    annee = max(x["year"] for x in lignes)
+    recus, revenus = {}, {}
+    for x in lignes:
+        if x["year"] == annee:
+            etat = e["codes"].get(x["country_code"], x["country_code"].lower())
+            recus[etat] = {sorte: 1e6 * float(x[colonne] or 0) for sorte, colonne in e["colonnes"].items()}
+            revenus[etat] = 1e6 * float(x[e["revenu"]])
+    return recus, revenus
+
+
 def membres(code: str) -> list[Membre]:
     e, sortie = fiche_etage(code), []
-    for etat, verses in sorted(_versements(code).items()):
+    recus, revenus = _recus(code)
+    versements = _versements(code)
+    if set(recus) != set(versements):
+        raise ValueError(f"{code}: not the same members pay and receive: {', '.join(sorted(set(recus) ^ set(versements)))}")
+    for etat, verses in sorted(versements.items()):
         recettes, depenses, pib = _comptes(etat, e["annee"], e["monnaie_iso"])
-        sortie.append(Membre(donnees_etats().get(etat, etat), recettes, depenses, 0.0, {}, verses, pib))
+        nom = donnees_etats().get(etat, etat)
+        sortie.append(Membre(nom, recettes, depenses, 0.0, recus[etat], verses, pib, {e["recus"]["revenu"]: revenus[etat]}))
     return sortie
 
 
