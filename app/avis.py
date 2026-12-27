@@ -126,6 +126,9 @@ class EtatAvis:
         if not self.serie(d).reserve:  # a reserved document is not even said to exist
             yield None, f"Un document est versé : {d.titre}", f"/documents/{d.code}"
 
+    def _dire_impot_ouvert(self, c, auteur):
+        yield None, f"Le groupe collecte un impôt : {self.impots[c['code']].impot.nom}", "/impots"
+
     def _dire_achat_ecrit(self, c, auteur):
         if c.get("signe"):
             yield None, f"Le groupe a signé l'achat {c['achat']}", f"/achats/{c['achat']}"
@@ -213,6 +216,7 @@ class ActionsAvis:
             *self._attentes_demandes(personne, droits, jour),
             *self._attentes_comptes(personne, droits, jour),
             *self._attentes_association(personne, jour),
+            *(Tache(*x) for x in self.attentes_fiscales(personne)),
             *self._attentes_achats(personne, droits, jour),
         ]
         if "archiver" in droits:

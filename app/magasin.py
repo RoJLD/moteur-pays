@@ -49,6 +49,9 @@ CREATE TABLE IF NOT EXISTS comptes_journal (rang INTEGER PRIMARY KEY, ecriture T
 CREATE TABLE IF NOT EXISTS association_journal (rang INTEGER PRIMARY KEY, ecriture TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS achats_etapes (rang INTEGER PRIMARY KEY, achat TEXT NOT NULL, contenu TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS achats_par_code ON achats_etapes (achat);
+CREATE TABLE IF NOT EXISTS impots_etapes (
+    rang INTEGER PRIMARY KEY, compte TEXT NOT NULL, redevable TEXT NOT NULL, contenu TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS impots_par_compte ON impots_etapes (compte);
 CREATE TABLE IF NOT EXISTS demandes (code TEXT PRIMARY KEY, version TEXT NOT NULL, demandeur TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS etapes (
   rang INTEGER PRIMARY KEY, demande TEXT NOT NULL REFERENCES demandes ON DELETE CASCADE, contenu TEXT NOT NULL);
@@ -433,6 +436,19 @@ class Magasin:
             self.base.execute("DELETE FROM demandes WHERE code = ?", (code,))
 
     # --- Access log
+
+    def comptes_fiscaux(self) -> dict[str, str]:
+        """The number of each tax account, and whose it is."""
+        lignes = self._lire("SELECT compte, redevable FROM impots_etapes GROUP BY compte ORDER BY min(rang)")
+        return {x["compte"]: x["redevable"] for x in lignes}
+
+    def etapes_impot(self, compte: str) -> list[str]:
+        return [x["contenu"] for x in self._lire("SELECT contenu FROM impots_etapes WHERE compte = ? ORDER BY rang", compte)]
+
+    def garder_impot(self, compte: str, redevable: str, contenu: dict) -> None:
+        with self.ecriture():
+            valeurs = (compte, redevable, json.dumps(contenu, ensure_ascii=False))
+            self.base.execute("INSERT INTO impots_etapes (compte, redevable, contenu) VALUES (?, ?, ?)", valeurs)
 
     def tracer(self, genre: str, compte: str | None, par: str | None = None) -> None:
         with self.ecriture():

@@ -88,6 +88,18 @@ reads, where each figure cites its article. The app compares figures, not meanin
   be given back. Whoever asked sees it all and gives the account. Nobody handles their own grant.
 - The app publishes no notice, writes to no bidder and moves no money: it says what to do and keeps the dates.
 
+## Taxes
+
+- Organisers choose which taxes of `regles/impots/` the group collects. Their rules are copied; the dated rates they point to are read
+  in the repository.
+- Whoever owes declares, sees the calculation before sending anything, answers a correction, asks for more time and contests. The group
+  sends notices, proposes corrections, answers, records payments and waives. Interest and surcharges come from the rules.
+- The page only offers what the rules accept that day: money from a correction cannot be asked for while the time to answer runs.
+- An account is seen by its holder and by those who handle taxes, never for themselves. Each opening by the latter is logged. The chain
+  only holds a number and sealed fingerprints: not even who has an account.
+- What the group did late or alone, or is about to lose, shows on its own page. Another page tells what goods that enter owe, and keeps
+  nothing.
+
 ## Registers
 
 - People, organisations, addresses and goods, as `regles/registres/` describes them, for those with the right `tenir` only. Opening a
@@ -151,6 +163,9 @@ problems only: nobody using a screen reader has tried it, and the simulator was 
 - A purchase cannot be split into lots, and offers are typed in by whoever buys: nothing proves when a bidder sent theirs, and whoever
   holds the machine can read them early.
 - What a purchase holds, bidders' names included, is never erased. A bill or a payment can be entered late, other steps are dated today.
+- Taxes: no tax lawyer or accountant has read these rules, and the pages say so. The app does not know who must declare what. A payment
+  cannot be dated before the last thing written on the account, nothing goes in the books of the group, accounts are never erased, and
+  returns to check are not drawn here.
 - Closing an account leaves the register record of the same person, even when the association ties the two.
 - A group cannot become an association after it is founded, and its statutes do not change: they were copied that day.
 - A group founded before requests and registers existed has neither, since its rules were copied that day.

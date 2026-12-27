@@ -5,6 +5,7 @@ The association, the purchases and the grants are each a table of these. The pag
 
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
+from http import HTTPStatus
 
 from app.html import e
 from app.saisie import champs_html, lire_saisie, nombre_lignes
@@ -54,14 +55,14 @@ def liens_gestes(base: str, gestes: dict[str, Geste], autres: str = "Autres gest
 
 
 class PagesGestes:
-    def page_geste(self, compte, jeton, geste: Geste, x, action: str, retour: tuple[str, str], ici: str, saisie=None, lignes=None, sur="", message=None) -> str:  # fmt: skip
-        """`sur` is what it is about, when one comes from a link beside it."""
+    def page_geste(self, compte, jeton, geste: Geste, x, action: str, retour: tuple[str, str], ici: str, saisie=None, lignes=None, sur="", message=None, avant="", dans="") -> str:  # fmt: skip
+        """`sur` is what it is about, when one comes from a link beside it. `avant` goes before the form, and `dans` before its button."""
         champs = geste.champs(x)
         saisie = saisie if saisie is not None else geste.depart(x)
         if sur:
             saisie |= {c.code: y for c in champs for y in c.choix if y.partition(" ")[0] == sur}
-        corps = f"<h1>{e(geste.titre)}</h1>" + (f"<p>{e(geste.aide)}</p>" if geste.aide else "")
-        corps += self.formulaire(action, jeton, champs_html(champs, saisie, lignes) + "<p>", "Enregistrer", True)
+        corps = f"<h1>{e(geste.titre)}</h1>" + (f"<p>{e(geste.aide)}</p>" if geste.aide else "") + avant
+        corps += self.formulaire(action, jeton, champs_html(champs, saisie, lignes) + dans + "<p>", "Enregistrer", True)
         return self.cadre(geste.titre, corps + f'<p><a href="{retour[0]}">{e(retour[1])}</a></p>', compte, message, ici)
 
 
@@ -71,3 +72,24 @@ def lire_geste(champs: tuple[Champ, ...], formulaire) -> tuple[dict, dict[str, i
     if ajoute := formulaire["ajouter"] in lignes:
         lignes[formulaire["ajouter"]] += 1
     return lire_saisie(champs, formulaire), lignes, ajoute
+
+
+def traiter(
+    r, compte: str, champs: tuple[Champ, ...], montrer: Callable[..., str], faire: Callable, essayer=lambda _: None
+) -> None:
+    """Answer a form that was sent. `montrer` gives it back with what was typed, `faire` takes the answers and says where to go and
+    what to tell there, and `essayer` may give a page instead, when only a calculation was asked for."""
+    s, lignes, ajoute = lire_geste(champs, r.formulaire)
+    if ajoute:
+        r.html(montrer(saisie=s, lignes=lignes, message=("bon", "Une ligne est ajoutée.")))
+        return
+    try:
+        if page := essayer(dict(s)):
+            r.html(page)
+            return
+        ou, mot = faire(s)
+    except Irregularite as e:
+        r.html(montrer(saisie=s, lignes=lignes, message=("", f"{e}.")), HTTPStatus.CONFLICT)
+    else:
+        r.app.pages.mots[compte] = mot or "C'est enregistré"
+        r.vers(ou)
