@@ -1,0 +1,10 @@
+nom = "Choix de déclarations de TVA à relire"
+source = "Exemple inventé : ni les critères, ni leurs seuils, ni leurs poids ne sont ceux d'une administration"
+regles = ["regles/impots/controles/criteres/exemple-tva.toml"]
+hasard = "1/4"
+
+[criteres]
+encaisse_plus = 3
+credits_repetes = 2
+marge_faible = 1
+retards = 1

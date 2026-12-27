@@ -705,6 +705,7 @@ def _fermer(r: Requete) -> None:
     r.vers("/entree")
 
 
+import app.routes_association
 import app.routes_boite
 import app.routes_comptes
 import app.routes_demandes

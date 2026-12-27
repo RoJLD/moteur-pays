@@ -178,6 +178,11 @@ currency. `python -m packs.monde.extraire` freezes, for all of them at once, the
 (goods and services, millions of US dollars, 2015 to 2024) and each country's exports, imports and GDP. The table is
 balanced by the OECD: what one country reports as sold is what the other reports as bought.
 
+The same command freezes who holds whose public debt (the IMF's survey of portfolio investment, read through DBnomics:
+government debt securities of one country held by another's residents, in US dollars) and end-of-year exchange rates
+(the IMF's International Financial Statistics; `monnaies.toml` says under which area each currency is read).
+`python -m packs.monde.extraire creances changes` freezes the tables named and leaves the others as they are.
+
 To link one more country: a line in `pays.toml`, the extraction again, and its name in a scenario of `scenarios/monde/`.
 Countries are linked over the years they share.
 

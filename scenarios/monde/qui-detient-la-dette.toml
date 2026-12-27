@@ -1,0 +1,21 @@
+nom = "Trois relances, un taux commun : qui touche les intérêts"
+# Écrite le 26 décembre 2026 avant le premier essai. Les montants détenus (FMI, enquête CPIS, fin 2023) étaient déjà
+# lus ; les parts de dette et les flux d'intérêts ne l'étaient pas.
+hypothese = "Quand la France, l'Allemagne et l'Italie relancent ensemble et que le taux commun monte, le surcroît d'intérêts que chacune verse aux résidents des deux autres reste, en 2035, sous 0,02 % du PIB de celui qui le reçoit. La France reçoit de l'Italie plus qu'elle ne lui verse, et verse à l'Allemagne plus qu'elle n'en reçoit."
+ecrite_le = 2026-12-26
+pays = ["fr", "de", "it", "us", "jp", "kr"]
+annee_commerce = 2023
+canaux = ["commerce", "taux"]
+unions = ["zone_euro"]
+
+[choc.fr.solde_an]
+2027 = -1.0
+2028 = -1.0
+
+[choc.de.solde_an]
+2027 = -1.0
+2028 = -1.0
+
+[choc.it.solde_an]
+2027 = -1.0
+2028 = -1.0

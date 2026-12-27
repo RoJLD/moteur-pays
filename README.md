@@ -56,6 +56,7 @@ python lancer.py comptes                          # the budget and the books of 
 python lancer.py association                      # an invented association over a year: members, fees, general meeting, accounts
 python lancer.py agents                           # payslips, leave, goods and letters of two invented employers (France, 2026)
 python lancer.py commune                          # an invented municipality: council, budget, civil registers, canteen (France, 2026)
+python lancer.py fiscalite                        # declare, pay, correct and contest a tax; bring goods in (France)
 python lancer.py monde                            # countries linked by trade; add `controles` for its five checks
 python lancer.py equilibre carbone=100            # which branches grow or shrink once prices have moved
 python lancer.py territoires carbone=100 rendu    # which French departments win or lose, in money and jobs
@@ -83,7 +84,7 @@ easy to change; no generator is built.
 | `traites/` | treaties and pledges: who is bound, since when, and to what |
 | `scenarios/` | one parameter file per trial |
 | `ecran/` | the prototype's screens |
-| `app/` | the app where a group proposes, consults, debates, votes, publishes, answers requests and keeps its documents, registers and books; how it protects its members is in its README |
+| `app/` | the app where a group proposes, consults, debates, votes, publishes, answers requests and keeps its documents, registers and books, or runs an association; how it protects its members is in its README |
 
 ## What is settled
 
