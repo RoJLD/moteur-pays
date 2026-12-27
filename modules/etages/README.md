@@ -35,6 +35,40 @@ What the run shows beyond the hypothesis: grants are no longer the lever. The sh
 cut of 6 % of it would bring the net savings of Hauts-de-France to zero; for the other mainland regions it takes 15 to
 32 %.
 
+## The share of VAT, and the departments
+
+A cut of 10 % of the regions' share of VAT leaves Hauts-de-France alone unable to cover the principal it repays with its
+savings, and no region in deficit on current spending. That was not a blind guess: the first run had shown each region's
+margin.
+
+The same cut on the 95 departments was written blind: more than a quarter would no longer cover their principal, fewer
+than five would fall into deficit on current spending. It held: 28 of 95, and one. Ten departments do not cover it before
+any cut.
+
+```
+python lancer.py etages scenarios/etages/tva-moins-10.toml
+python lancer.py etages scenarios/etages/departements-tva-moins-10.toml
+```
+
+## The same level between the States and the Union
+
+A level also carries what members pay upward. `packs/monde/etages/ue` describes the 27 member States under the European
+Union: what each pays into the budget of 2026, by kind, from the ledger of `packs/organisations/ue`, and the 3 % deficit
+rule. A State's own receipts, spending and GDP are those its engine projects for the year; only France, Germany and Italy
+have one in euros, so the rule is read on three members of 27.
+
+```
+python lancer.py etages scenarios/etages/ue-ressource-rnb-plus-10.toml
+```
+
+Written before the run: a rise of 10 % of the resource based on national income costs each of the three 0.06 to 0.08
+point of GDP of deficit, within 0.01 point of each other, and Italy stays under 3 %. It held: 0.068 to 0.070 point, and
+Italy goes from 2.90 to 2.97 %. Written too: it would take a rise of more than 50 % to take Italy past 3 %. **It did not
+hold**: 15 % is enough.
+
+What is missing is named: what each State gets back from the Union is not in the repository, so nothing comes down in
+this level, and nothing says what the Union does with the money.
+
 ## Checks, written before the first run
 
 1. **Addition.** The regions read one by one give back, account by account, the total of the regions already frozen in
@@ -43,7 +77,7 @@ cut of 6 % of it would bring the net savings of Hauts-de-France to zero; for the
 3. **Off.** With no cut, every region has the figures of its own accounts. Judges the calculation.
 4. **Another member.** Departments take the regions' place without a change to the level's code. Judges the calculation.
 
-Three pass. The mirror is incomplete and says why: the State's budget in `packs/fr/budget` has one line for all local
+For the regions, three pass. The mirror is incomplete and says why: the State's budget in `packs/fr/budget` has one line for all local
 authorities together, 45.2 billion euros, and does not say what goes to regions. Regions say they receive 17.9 billion of
 current transfers from the State.
 
@@ -54,3 +88,6 @@ current transfers from the State.
 - Main budgets only. Corsica, Martinique and Guyana are single authorities with a department's tasks too, and are left out.
 - One year, 2025. Accounts are those of the year as closed, not the budget as voted.
 - Money that members pay each other is counted on both sides when they are added up.
+
+For the Union, two pass: the 27 members add up to the published total of 184.5 billion euros, and with no change each
+keeps its accounts. The mirror has one source only, and no other kind of member is named.

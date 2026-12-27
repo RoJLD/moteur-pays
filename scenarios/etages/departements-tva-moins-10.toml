@@ -1,0 +1,8 @@
+nom = "L'État baisse de 10 % la part de TVA des départements"
+# Écrite le 27 décembre 2026 avant le premier essai, sans avoir lu les comptes d'aucun département.
+hypothese = "Avec 10 % de part de TVA en moins, plus d'un quart des 95 départements ne couvrent plus le remboursement de leur capital par leur épargne, et moins de cinq passent en déficit de fonctionnement. Les départements sont plus fragiles que les régions parce que leurs dépenses sociales laissent moins d'épargne."
+ecrite_le = 2026-12-27
+etage = "fr/etages/departements"
+
+[baisse]
+tva = 10.0

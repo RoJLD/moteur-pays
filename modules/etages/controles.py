@@ -5,20 +5,28 @@ from importlib import import_module
 
 from modules.dette_publique.controles import Controle, Ligne
 from modules.etages.essai import Essai, fiche, lancer, membres
-from modules.etages.etage import additionner, couper
+from modules.etages.etage import additionner, couper, relever
 
 
 def addition(essai: Essai) -> Controle:
     """The members one by one against the total published for all of them, when the level's reader can give one."""
-    lecteur = import_module(fiche(essai.etage)["lecteur"])
+    e = fiche(essai.etage)
+    lecteur = import_module(e["lecteur"])
     if not hasattr(lecteur, "ecarts_au_total"):
         return Controle("Addition", [Ligne("Total publié des membres", "le même", "non publié", "absent")])
     ecarts = lecteur.ecarts_au_total(essai.etage.rsplit("/", 1)[-1])
     pire = max(ecarts.values(), key=abs, default=0.0)
-    obtenu = f"{len(ecarts)} comptes comparés, plus grand écart {pire:.2f}"
+    obtenu = f"{len(ecarts)} montants comparés, plus grand écart {pire:.2f}"
     return Controle(
         "Addition",
-        [Ligne("Membres un à un contre le total déjà figé", "aucun écart", obtenu, "ok" if abs(pire) < 1 else "echec")],
+        [
+            Ligne(
+                "Membres un à un contre le total publié",
+                "aucun écart",
+                obtenu,
+                "ok" if abs(pire) <= e.get("tolerance_addition", 1) else "echec",
+            )
+        ],
     )
 
 
@@ -38,7 +46,7 @@ def miroir(essai: Essai) -> Controle:
 
 
 def arret(essai: Essai) -> Controle:
-    avant, apres = lancer(replace(essai, baisses={}))
+    avant, apres = lancer(replace(essai, baisses={}, hausses={}))
     etat = "ok" if avant == apres else "echec"
     return Controle(
         "Sans baisse",
@@ -53,9 +61,10 @@ def autre_membre(essai: Essai) -> Controle:
     if not autre:
         return Controle("Autre membre", [Ligne("Autre sorte de membre", "tourne", "aucune nommée", "absent")], "calcul")
     avant = membres(autre)
-    apres = [couper(m, essai.baisses) for m in avant]
+    baisses = {k: v for k, v in essai.baisses.items() if k in fiche(autre)["transferts"]}
+    apres = [relever(couper(m, baisses), {}) for m in avant]
     total, coupe = additionner(avant, ""), additionner(apres, "")
-    attendu = total.recettes - sum(total.recus[k] * part for k, part in essai.baisses.items())
+    attendu = total.recettes - sum(total.recus[k] * part for k, part in baisses.items())
     etat = "ok" if avant and abs(coupe.recettes - attendu) < 1 else "echec"
     return Controle(
         "Autre membre",

@@ -1,11 +1,11 @@
-"""A level: members under one roof, the money the roof hands them, and the rule that binds them.
+"""A level: members under one roof, the money that goes down and up between them, and the rule that binds them.
 
-Nothing here knows which country, which kind of member or which grant. A member is its current receipts and spending,
-what it repays of its debt, and what the upper level hands it, by kind. No behaviour: a member that receives less is
-read as it stands, it does not react.
+Nothing here knows which country, which kind of member or which grant. A member is its receipts and spending, what it
+repays of its debt, what the upper level hands it and what it pays the upper level, by kind. No behaviour: a member that
+receives less or pays more is read as it stands, it does not react.
 """
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 
 
 @dataclass(frozen=True)
@@ -15,6 +15,8 @@ class Membre:
     depenses: float  # current spending, interest included
     remboursement: float  # principal of the debt repaid in the year
     recus: dict[str, float]  # current receipts from the upper level, by kind
+    verses: dict[str, float] = field(default_factory=dict)  # spending paid to the upper level, by kind
+    taille: float = 0.0  # what a rule measures the member against, when it has one: its whole economy
 
     @property
     def epargne(self) -> float:
@@ -43,24 +45,40 @@ def couper(membre: Membre, baisses: dict[str, float]) -> Membre:
     return replace(membre, recettes=membre.recettes - sum(membre.recus.values()) + sum(recus.values()), recus=recus)
 
 
+def relever(membre: Membre, hausses: dict[str, float]) -> Membre:
+    """The member once the upper level asks a share more of each kind of payment. Its receipts do not move."""
+    if inconnus := set(hausses) - set(membre.verses):
+        raise ValueError(f"{membre.nom}: no payment called {', '.join(sorted(inconnus))}")
+    verses = {k: x * (1 + hausses.get(k, 0.0)) for k, x in membre.verses.items()}
+    return replace(membre, depenses=membre.depenses - sum(membre.verses.values()) + sum(verses.values()), verses=verses)
+
+
 def perte(avant: Membre, apres: Membre) -> float:
     """What the member lost, as a share of its current receipts before."""
     return (avant.recettes - apres.recettes) / avant.recettes
 
 
-def lire(membre: Membre) -> Lecture:
-    return Lecture(membre.epargne >= 0, membre.epargne_nette >= 0)
+def lire(membre: Membre, deficit_permis: float = 0.0) -> Lecture:
+    """`deficit_permis` is the shortfall the rule allows, as a share of the member's size: 0 when loans pay for nothing current."""
+    seuil = -deficit_permis * membre.taille
+    return Lecture(membre.epargne >= seuil, membre.epargne_nette >= seuil)
 
 
-def effort(membre: Membre) -> float:
-    """The cut in current spending that brings net savings back to zero; 0 when they are not negative."""
-    return max(0.0, -membre.epargne_nette)
+def effort(membre: Membre, deficit_permis: float = 0.0) -> float:
+    """The cut in spending that brings the member back to what the rule allows; 0 when it is within it."""
+    return max(0.0, -deficit_permis * membre.taille - membre.epargne_nette)
 
 
 def marge(membre: Membre, sortes: tuple[str, ...]) -> float | None:
     """The cut of these kinds of transfer, as a share, that brings net savings to zero. None when they hand over nothing."""
     recu = sum(membre.recus[k] for k in sortes)
     return membre.epargne_nette / recu if recu else None
+
+
+def marge_de_hausse(membre: Membre, sortes: tuple[str, ...], deficit_permis: float) -> float | None:
+    """The rise of these kinds of payment, as a share, that takes the member to the edge of the rule. Negative when it is past it."""
+    verse = sum(membre.verses[k] for k in sortes)
+    return (membre.epargne_nette + deficit_permis * membre.taille) / verse if verse else None
 
 
 def additionner(membres: list[Membre], nom: str) -> Membre:
@@ -72,4 +90,6 @@ def additionner(membres: list[Membre], nom: str) -> Membre:
         sum(m.depenses for m in membres),
         sum(m.remboursement for m in membres),
         {k: sum(m.recus.get(k, 0.0) for m in membres) for k in sortes},
+        {k: sum(m.verses.get(k, 0.0) for m in membres) for k in sorted({k for m in membres for k in m.verses})},
+        sum(m.taille for m in membres),
     )

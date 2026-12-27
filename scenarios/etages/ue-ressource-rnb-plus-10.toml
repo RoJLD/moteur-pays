@@ -1,0 +1,10 @@
+nom = "L'Union relève de 10 % sa ressource assise sur le revenu national"
+# Écrite le 27 décembre 2026 avant le premier essai. Les contributions de 2026 et les déficits projetés (5,4 % pour la
+# France, 4,3 % pour l'Allemagne, 2,9 % pour l'Italie, à une décimale) étaient lus ; rien n'avait été calculé.
+hypothese = "Une hausse de 10 % de la ressource assise sur le revenu national coûte à la France, à l'Allemagne et à l'Italie entre 0,06 et 0,08 point de PIB de déficit chacune, à moins de 0,01 point l'une de l'autre. L'Italie reste sous 3 % de déficit ; il faudrait plus de 50 % de hausse pour l'en faire sortir."
+ecrite_le = 2026-12-27
+etage = "monde/etages/ue"
+
+# What the members pay the upper level, raised by a share. Nothing says what the Union does with the money.
+[hausse]
+rnb = 10.0

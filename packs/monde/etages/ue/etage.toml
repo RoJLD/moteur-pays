@@ -1,0 +1,28 @@
+# The member States under the European Union: what each pays into its budget, and the deficit rule that binds them.
+nom = "États membres de l'Union européenne"
+lecteur = "packs.monde.etage_union"
+monnaie = "€"
+monnaie_iso = "EUR"  # a member with another currency has its payments only
+au_dessus = "ue"
+annee = 2026
+grand_livre = "organisations/ue/contributions.csv"  # who pays what, in millions; described in packs/organisations
+# The total the Council's document gives, as checked in tests/test_organisations.py, in millions.
+total_publie = 184460.213
+tolerance_addition = 1000.0  # euros: the ledger keeps thousandths of a million
+
+# What a State gets back from the Union's budget is not in the repository: nothing is handed down here.
+[transferts]
+
+# What members pay, by kind; each name is one of the ledger's.
+[versements]
+rnb = ["Ressource assise sur le revenu national brut"]
+tva = ["Ressource assise sur la TVA"]
+plastiques = ["Ressource sur les emballages plastiques non recyclés"]
+rabais = ["Rabais forfaitaires et leur financement"]
+# Customs duties are collected for the Union and are not a State's spending: they are read, and never raised.
+douanes = ["Droits de douane et autres ressources traditionnelles, collectés pour l'Union"]
+
+[regle]
+deficit_permis = 3.0  # % of GDP
+source = "Parlement européen, fiche thématique 89, « The EU framework for fiscal policies »"
+url = "https://www.europarl.europa.eu/factsheets/en/sheet/89/the-eu-framework-for-fiscal-policies"

@@ -1,0 +1,9 @@
+nom = "L'État baisse de 10 % la part de TVA des régions"
+# Écrite le 27 décembre 2026. Ce n'est pas une hypothèse à l'aveugle : le premier essai avait déjà montré, région par
+# région, la baisse de TVA qui ramène l'épargne nette à zéro (6 % pour les Hauts-de-France, 15 à 32 % ailleurs en métropole).
+hypothese = "Avec 10 % de part de TVA en moins, les Hauts-de-France sont la seule région qui ne couvre plus le remboursement de son capital par son épargne. Aucune ne passe en déficit de fonctionnement."
+ecrite_le = 2026-12-27
+etage = "fr/etages/regions"
+
+[baisse]
+tva = 10.0
