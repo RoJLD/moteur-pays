@@ -76,6 +76,18 @@ reads, where each figure cites its article. The app compares figures, not meanin
 - The books never forget: write a code rather than a person's name. They are chained, and the chain of the group vouches for their end.
 - Not certified accounting software. No bank statement is read, though the engine can match one.
 
+## Purchases and grants
+
+- A group picks how it buys and how it grants, from `regles/achats/` and `regles/subventions/`, or does neither. Both need its books:
+  what is promised, owed and paid is written there in the same go.
+- A purchase starts with the need and its estimate, which give the procedure. Offers stay closed until the last day to answer, marks
+  are kept with who gave them, and the contract waits for the time left to the other bidders to object.
+- Every member sees what is bought, from whom, for how much and under which procedure. Offers, marks and points to check are for those
+  who keep the books. Whoever has a link with a bidder steps back, and can no longer mark, choose or sign.
+- A granted request that carries an amount, and is not a benefit, can be followed: agreement, payments, account of the use, and what must
+  be given back. Whoever asked sees it all and gives the account. Nobody handles their own grant.
+- The app publishes no notice, writes to no bidder and moves no money: it says what to do and keeps the dates.
+
 ## Registers
 
 - People, organisations, addresses and goods, as `regles/registres/` describes them, for those with the right `tenir` only. Opening a
@@ -136,6 +148,9 @@ problems only: nobody using a screen reader has tried it, and the simulator was 
 - Votes on a text are for, against or abstain.
 - Only a member can make a request: nobody can file one for a person who has no account. The day of the decision counts as the day the
   person learned it. Days off are weekends only, without public holidays.
+- A purchase cannot be split into lots, and offers are typed in by whoever buys: nothing proves when a bidder sent theirs, and whoever
+  holds the machine can read them early.
+- What a purchase holds, bidders' names included, is never erased. A bill or a payment can be entered late, other steps are dated today.
 - Closing an account leaves the register record of the same person, even when the association ties the two.
 - A group cannot become an association after it is founded, and its statutes do not change: they were copied that day.
 - A group founded before requests and registers existed has neither, since its rules were copied that day.

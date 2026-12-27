@@ -5,8 +5,10 @@ import re
 from datetime import date
 from decimal import Decimal
 
+from app.gestes import PagesGestes
 from app.groupe import ADOPTEE, DEBAT, INSCRITE, Depot, Groupe, Proposition, Vive, choix_de_regles
 from app.html import ANONYME, e, jour, md, nombre, nommer, paragraphes, pluriel
+from app.pages_achats import PagesAchats
 from app.pages_association import PagesAssociation
 from app.pages_boite import PagesBoite
 from app.pages_comptes import PagesComptes
@@ -34,12 +36,14 @@ AIDE_TEXTE = "Séparez les paragraphes par une ligne vide. Pour plusieurs articl
 
 
 class Pages(
+    PagesAchats,
     PagesAssociation,
     PagesBoite,
     PagesComptes,
     PagesDemandes,
     PagesDocuments,
     PagesDonnees,
+    PagesGestes,
     PagesParticipation,
     PagesRegistres,
     PagesVersements,
@@ -63,6 +67,8 @@ class Pages(
                 liens.insert(-2, ("/association", "Association"))
             if self.g.etat.regles_comptables:
                 liens.insert(-2, ("/comptes", "Comptes"))
+            if self.g.achats_prevus():
+                liens.insert(-2, ("/achats", "Achats"))
             if self.g.demandes_prevues():
                 liens.insert(-2, ("/demandes", "Demandes"))
             if self.g.etat.regles_registres and self.g.peut(compte, "tenir"):
@@ -134,6 +140,8 @@ class Pages(
             "vie_privee": "exemple-groupe",
             "registres": "exemple-petite-institution",
             "comptabilite": "fr-association",
+            "achats": "exemple-association",
+            "subventions": "exemple-groupe",
             "association": "",
         }
         titres = {
@@ -144,10 +152,17 @@ class Pages(
             "vie_privee": "Combien de temps garder ce qui concerne les personnes",
             "registres": "Ce que contiennent les registres",
             "comptabilite": "Comment se tiennent les comptes",
+            "achats": "Comment le groupe achète",
+            "subventions": "Comment il verse des subventions",
             "association": "Si le groupe est une association, ses statuts",
         }  # fmt: skip
         choix = choix_de_regles()
-        choix["association"] = {"": "Ce n'est pas une association"} | choix["association"]
+        for g, rien in (
+            ("achats", "Rien n'est prévu"),
+            ("subventions", "Il n'en verse pas"),
+            ("association", "Ce n'est pas une association"),
+        ):
+            choix[g] = {"": rien} | choix[g]
         regles = "".join(f'<label for="{g}">{e(t)}</label>{self.liste(g, choix[g], defauts.get(g))}' for g, t in titres.items())
         corps = (
             "<h1>Créer le groupe</h1><p>Vous en serez la première personne. Vous pourrez ensuite inviter les autres et leur donner des rôles.</p>"

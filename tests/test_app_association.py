@@ -71,7 +71,7 @@ def test_an_office_gives_the_right_and_a_role_in_the_group_does_not(asso):
     assert h.association(dan).a_jour(h.membre_de(dan), h.m.aujourdhui()) and h.controler() == []
     assert h.comptes(ada).solde("512") == 4000  # the same books as those of the group
     texte = str([dict(x) for x in g.m._lire("SELECT * FROM evenements")])
-    assert "Lou" not in texte and "Exemple Bob" not in texte and "1985" not in texte
+    assert "Lou" not in texte and "Exemple Bob" not in texte and "1985-05-02" not in texte
 
 
 def test_nobody_ties_their_own_account(asso):

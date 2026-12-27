@@ -12,6 +12,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import date
 
+from app.achats import ActionsAchats, EtatAchats
 from app.association import ActionsAssociation, EtatAssociation
 from app.avis import ActionsAvis, EtatAvis
 from app.chiffrage import Fiche, changements, chiffrer
@@ -24,7 +25,9 @@ from app.magasin import Magasin
 from app.participation import ActionsParticipation, EtatParticipation
 from app.registres import ActionsRegistres, EtatRegistres
 from app.statuts import annexes, lire_copie
+from app.subventions import ActionsSubventions
 from app.versements import ActionsVersements
+from modules.achats.regles import lire_regles_achats, lire_regles_subventions
 from modules.association.statuts import lire_statuts
 from modules.deliberation.actes import PUBLICATION, Acte, Registre, ReglesActes, lire_regles_actes
 from modules.deliberation.assemblees import Assemblee, Convocation, Point, Seance, lire_assemblee
@@ -60,6 +63,8 @@ LECTEURS = {
     "vie_privee": lire_vie_privee,
     "registres": lire_regles_registres,
     "comptabilite": lire_regles_comptables,
+    "achats": lire_regles_achats,
+    "subventions": lire_regles_subventions,
     "association": lire_statuts,
 }
 DOSSIERS = {
@@ -72,9 +77,11 @@ DOSSIERS = {
     "vie_privee": "regles/vie_privee",
     "registres": "regles/registres",
     "comptabilite": "modules/comptabilite/regles",
+    "achats": "regles/achats",
+    "subventions": "regles/subventions",
     "association": "regles/associations",
 }
-FACULTATIFS = {"association"}  # what only some groups are
+FACULTATIFS = {"achats", "subventions", "association"}  # what only some groups need
 
 
 def choix_de_regles() -> dict[str, dict[str, str]]:
@@ -166,7 +173,7 @@ class Vive:
         return next((c for c in self.points if c not in self.resultats and c not in self.tombes), None)
 
 
-class Etat(EtatAssociation, EtatAvis, EtatComptes, EtatDemandes, EtatRegistres, EtatDocuments, EtatParticipation):
+class Etat(EtatAchats, EtatAssociation, EtatAvis, EtatComptes, EtatDemandes, EtatRegistres, EtatDocuments, EtatParticipation):
     """Everything the events say, up to the last one read."""
 
     def __init__(self):
@@ -194,12 +201,13 @@ class Etat(EtatAssociation, EtatAvis, EtatComptes, EtatDemandes, EtatRegistres, 
 
     def _groupe_cree(self, c, auteur, jour) -> None:
         # The rules are copied into the event: changing a file later does not change what the group agreed on.
-        lues = {g: LECTEURS[g](Fiche(f"{g}.toml", texte)) for g, texte in c["regles"].items() if g not in FACULTATIFS}
+        lues = {g: LECTEURS[g](Fiche(f"{g}.toml", texte)) for g, texte in c["regles"].items() if g != "association"}
         self.nom, self.institution, self.organe = c["nom"], c["institution"], c["organe"]
         self.assemblee, self.vote, self.actes, self.droits = (lues[g] for g in ("assemblee", "vote", "actes", "droits"))
         self.participation, self.conservation = lues.get("participation"), lues.get("conservation")
         self.vie_privee, self.regles_registres = lues.get("vie_privee"), lues.get("registres")
         self.regles_comptables = lues.get("comptabilite")
+        self.regles_achats, self.regles_subventions = lues.get("achats"), lues.get("subventions")
         if texte := c["regles"].get("association"):
             copies = {k: Fiche(f"{k}.toml", t) for k, t in c["annexes"].items()}
             fiche = Fiche("association.toml", texte)
@@ -392,12 +400,14 @@ def _chiffrage_final(p: Proposition) -> dict | None:
 
 
 class Groupe(
+    ActionsAchats,
     ActionsAssociation,
     ActionsAvis,
     ActionsComptes,
     ActionsCourrier,
     ActionsDemandes,
     ActionsRegistres,
+    ActionsSubventions,
     ActionsVersements,
     ActionsDocuments,
     ActionsDonnees,
@@ -446,6 +456,7 @@ class Groupe(
             *self.controler_registres(),
             *self.controler_comptes(),
             *self.controler_association(),
+            *self.controler_achats(),
             *self.controler_demandes(),
         ]
 

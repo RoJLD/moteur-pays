@@ -26,12 +26,13 @@ from app.comptes import (
     tresorerie,
     un_choix,
 )  # fmt: skip
+from app.gestes import Geste, verifier_saisie
 from app.registres import TENIR
 from app.tenue import Tenue
 from modules.association.association import BUDGET, COMPTES, DISCUSSION, ELECTION, RESOLUTION, TARIFS, Association
 from modules.association.statuts import GESTES, Statuts
 from modules.comptabilite.livre import Comptes, de
-from modules.registres.champs import DATE, LISTE, NOMBRE, OUI_NON, Champ, erreurs
+from modules.registres.champs import DATE, LISTE, NOMBRE, OUI_NON, Champ
 from modules.registres.registres import ACTIVE, CLOSE, Registres
 from modules.reglement import Irregularite
 
@@ -455,23 +456,6 @@ def _aujourdhui(x: Atelier) -> dict:
     return {"jour": x.jour}
 
 
-def _vide(x: Atelier) -> dict:
-    return {}
-
-
-@dataclass(frozen=True)
-class Geste:
-    """One thing to do in the association. `champs` is empty when there is nothing to do it on."""
-
-    titre: str
-    droit: str | None  # one of PROPRES, given by an office. None for the start, when there is no office yet
-    champs: Callable[[Atelier], tuple[Champ, ...]]
-    faire: Callable  # returns what to say, if anything
-    aide: str = ""
-    courante: bool = False
-    depart: Callable[[Atelier], dict] = _vide  # what is filled in at first
-
-
 FONDATION = "fondation"
 ACTES = {
     FONDATION: Geste("Créer l'association", None, _fondation, _fonder, "Sa fiche, son premier bureau, et la première année de ses comptes.", depart=_au_depart),
@@ -618,11 +602,7 @@ class ActionsAssociation:
                 if f.droit
                 else "L'association existe déjà, ou votre rôle ne permet pas de la créer"
             )
-        if not (champs := f.champs(x)):
-            raise Irregularite("Il n'y a rien à faire ici pour l'instant")
-        valeurs = {k: v for k, v in valeurs.items() if v not in (None, "", [])}
-        if fautes := erreurs(champs, valeurs):
-            raise Irregularite(". ".join(fautes))
+        valeurs = verifier_saisie(f.champs(x), valeurs)
         return self._garder(x, lambda par: f.faire(x, valeurs, par))
 
     def _garder(self, x: Atelier, action: Callable[[str], str | None], **dit) -> str | None:

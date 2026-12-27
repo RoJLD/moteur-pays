@@ -7,6 +7,7 @@ from the state each time, so that it goes away by itself once done.
 from dataclasses import dataclass
 from datetime import date
 
+from app.achats import statut
 from app.participation import A_REPONDRE, OUVERTE, VOTE
 from modules.comptabilite.etats import echeances
 from modules.comptabilite.livre import GESTES
@@ -125,6 +126,10 @@ class EtatAvis:
         if not self.serie(d).reserve:  # a reserved document is not even said to exist
             yield None, f"Un document est versé : {d.titre}", f"/documents/{d.code}"
 
+    def _dire_achat_ecrit(self, c, auteur):
+        if c.get("signe"):
+            yield None, f"Le groupe a signé l'achat {c['achat']}", f"/achats/{c['achat']}"
+
     def _dire_association_ecrite(self, c, auteur):
         for cle, texte in (("convoquee", "est convoquée"), ("tenue", "a son procès-verbal")):
             if quand := c.get(cle):
@@ -208,6 +213,7 @@ class ActionsAvis:
             *self._attentes_demandes(personne, droits, jour),
             *self._attentes_comptes(personne, droits, jour),
             *self._attentes_association(personne, jour),
+            *self._attentes_achats(personne, droits, jour),
         ]
         if "archiver" in droits:
             n = sum(self.eliminable(d) for d in etat.documents.values())
@@ -288,6 +294,24 @@ class ActionsAvis:
         if "cloturer" in droits:
             for x in echeances(c, jour):
                 yield Tache(x, "/comptes")
+
+    def _attentes_achats(self, personne, droits, jour):
+        if not self.achats_prevus():
+            return
+        if self.etat.regles_achats and "engager" in droits:
+            for n, x in self.achats(personne).items():
+                info = x.m._dernier("information")
+                if statut(x) == "à choisir":
+                    yield Tache(f"Choisir une entreprise pour l'achat {n} : {x.m.objet}", f"/achats/{n}")
+                elif statut(x) == "à signer" and not (info and (fin := x.m.signable_apres()) and jour <= fin):
+                    yield Tache(f"Faire avancer l'achat {n}, une entreprise est choisie : {x.m.objet}", f"/achats/{n}")
+        for n, x in self.subventions(personne).items():
+            lien = f"/subventions/{n}"
+            if x.dossier.demandeur != personne:
+                if x.s is None and "engager" in droits:
+                    yield Tache(f"Suivre le versement de la subvention {n}", lien)
+            elif x.engagee and x.s.verse and (limite := x.s.compte_rendu_avant()) and not x.s._dernier("compte rendu"):
+                yield Tache("Dire à quoi votre subvention a servi", lien, limite)
 
     def _attentes_association(self, personne, jour):
         if self.etat.statuts is None:

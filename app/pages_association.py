@@ -2,7 +2,8 @@
 
 from datetime import date
 
-from app.association import ACTES, FONDATION
+from app.association import FONDATION
+from app.gestes import liens_gestes
 from app.html import e, jour, md, pluriel
 from app.saisie import champs_html, nombre_lignes, valeurs_html
 from app.tenue import Tenue, nom_voix
@@ -31,7 +32,7 @@ class PagesAssociation:
         if membre := g.membre_de(compte):
             corps += self._mon_adhesion(a, membre, aujourdhui)
         if actes:
-            corps += self._liens_actes(actes)
+            corps += liens_gestes("/association", actes)
         if tient := g.tient_l_association(compte):
             corps += self._suivi_du_bureau(a, actes, aujourdhui)
         corps += self._bureau(a, aujourdhui)
@@ -58,20 +59,6 @@ class PagesAssociation:
     @staticmethod
     def _dernier(x: Appel) -> date:
         return date.fromordinal(x.fin.toordinal() - 1)
-
-    @staticmethod
-    def _liens_actes(actes: dict) -> str:
-        def liens(courants: bool) -> str:
-            return "".join(
-                f'<a class="bouton" href="/association/{k}">{e(f.titre)}</a>' for k, f in actes.items() if f.courante == courants
-            )
-
-        corps = f'<div class="rangee">{x}</div>' if (x := liens(True)) else ""
-        if autres := liens(False):
-            corps += (
-                f'<details{"" if x else " open"}><summary>Autres gestes</summary><div class="rangee">{autres}</div></details>'
-            )
-        return corps
 
     def _suivi_du_bureau(self, a: Association, actes: dict, aujourdhui: date) -> str:
         g, dit, corps = self.g, a.comptes.regles.ecrire_montant, ""
@@ -113,22 +100,6 @@ class PagesAssociation:
             etat = "procès-verbal enregistré" if r.pv else "à venir" if r.seance > aujourdhui else "procès-verbal attendu"
             lignes += f'<li><a href="/association/assemblees/{r.code}">Assemblée générale du {jour(r.seance)}</a> <span class="statut">{etat}</span></li>'
         return f'<h2>Assemblées générales</h2><ul class="liste">{lignes}</ul>' if lignes else ""
-
-    # --- Forms
-
-    def acte(self, compte: str, jeton: str, code: str, saisie=None, lignes=None, sur: str = "", message=None) -> str:
-        """The form of one act. `sur` is what it is about, when one comes from a link beside it."""
-        x, geste = self.g.atelier(compte), ACTES[code]
-        champs = geste.champs(x)
-        saisie = saisie if saisie is not None else geste.depart(x)
-        if sur:
-            saisie |= {c.code: y for c in champs for y in c.choix if y.partition(" ")[0] == sur}
-        corps = f"<h1>{e(geste.titre)}</h1>" + (f"<p>{e(geste.aide)}</p>" if geste.aide else "")
-        contenu = champs_html(champs, saisie, lignes) + "<p>"
-        corps += self.formulaire(
-            f"/association/{code}", jeton, contenu, "Convoquer" if code == "assemblee" else "Enregistrer", True
-        )
-        return self.cadre(geste.titre, corps + RETOUR, compte, message, "/association")
 
     # --- Members
 

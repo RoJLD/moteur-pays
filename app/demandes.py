@@ -10,6 +10,7 @@ import secrets
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date
+from decimal import Decimal
 
 from app.chiffrage import Fiche
 from app.versements import versements_possibles
@@ -53,21 +54,25 @@ class Envoi:
     contenu: bytes
 
 
-def _coder(objet):
+def coder(objet):
     """As plain JSON, days included, those that name an amount by its month too."""
     if isinstance(objet, date):
         return {"$jour": objet.isoformat()}
+    if isinstance(objet, Decimal):
+        return {"$nombre": str(objet)}
     if isinstance(objet, dict):
         if any(isinstance(k, date) for k in objet):
-            return {"$mois": [[k.isoformat(), _coder(v)] for k, v in objet.items()]}
-        return {k: _coder(v) for k, v in objet.items()}
-    return [_coder(x) for x in objet] if isinstance(objet, list | tuple) else objet
+            return {"$mois": [[k.isoformat(), coder(v)] for k, v in objet.items()]}
+        return {k: coder(v) for k, v in objet.items()}
+    return [coder(x) for x in objet] if isinstance(objet, list | tuple) else objet
 
 
-def _decoder(texte: str) -> dict:
+def decoder(texte: str) -> dict:
     def lire(o: dict):
         if set(o) == {"$jour"}:
             return date.fromisoformat(o["$jour"])
+        if set(o) == {"$nombre"}:
+            return Decimal(o["$nombre"])
         return {date.fromisoformat(k): v for k, v in o["$mois"]} if set(o) == {"$mois"} else o
 
     return json.loads(texte, object_hook=lire)
@@ -156,13 +161,13 @@ class ActionsDemandes:
         return d
 
     def _evenements_de(self, code: str, genre: str) -> list[dict]:
-        """`evenement` for the request itself, `versement` for the payments that follow it."""
-        lus = (_decoder(x["contenu"]) for x in self.m.etapes(code))
+        """`evenement` for the request itself, `versement` or `subvention` for the payments that follow it."""
+        lus = (decoder(x["contenu"]) for x in self.m.etapes(code))
         return [x[genre] for x in lus if genre in x]
 
     def _sceller(self, qui: str, code: str, genre: str, etapes: list[dict], fichiers: list[dict] = ()) -> None:
         for etape in etapes:
-            contenu = _coder({genre: etape, "fichiers": fichiers, "sel": secrets.token_hex(16)})
+            contenu = coder({genre: etape, "fichiers": fichiers, "sel": secrets.token_hex(16)})
             self.m.ajouter_etape(code, contenu)
             self._noter(qui, "demande.ecrite", demande=code, scelle=empreinte(contenu))
 
@@ -345,6 +350,9 @@ class ActionsDemandes:
         if self.en_attente(d) or etat.depuis is None:
             return None
         reponses = [x["jour"] for r in d.demarche.recours if (x := d._reponse(r.code, self.m.aujourdhui()))]
+        if not self.subvention_finie(code):
+            return None
+        reponses += [e["jour"] for x in self._evenements_de(code, "subvention")[-1:] for e in x["evenements"]]
         if s := self.suivi(code, d):
             if not self.versements_finis(s):
                 return None

@@ -143,6 +143,8 @@ class PagesDemandes:
         corps += self._ou_on_en_est(d, etat, sienne)
         if s := self.g.suivi(code, d):
             corps += self._versements(code, s, jeton, sienne)
+        elif (sienne or self.g.tient_les_comptes(compte)) and self.g._guichet(code):
+            corps += f'<p><a class="bouton" href="/subventions/{code}">Voir ses versements</a></p>'
         noms = {p.code: p.nom for p in d.demarche.pieces}
         manquent = [p for p in noms if p not in d._recues()]
         if en_cours and sienne and manquent:
