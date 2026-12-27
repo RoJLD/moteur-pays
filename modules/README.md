@@ -211,6 +211,20 @@ They take one month's income as unchanged, so the amount is an order of magnitud
 - Not here: real maps, curved borders, relief, the look of a building, demolition, housing estates, and what councils exempt.
   Prefer metres in a projected system: degrees would give wrong areas.
 
+## Water, waste and transport
+
+`services_publics/` follows a service from the reading of a meter to its accounts.
+
+- `python lancer.py services` reads the real 2025 accounts of the services of Angers Loire Métropole: what users, taxes and grants
+  pay, what running the service leaves, and the price rise a given spending would need.
+- `python lancer.py services facture tests/services/eau.toml` computes one bill down to the vote behind each price. The water bill
+  the council publishes for 120 m³ is found to the cent, before and after the rise of April 2026.
+- `abonnement` keeps readings, bills cut wherever a price changes, leaks (what exceeds twice the usual use is given back once a
+  repair is proved), payments and reminders. `flux` turns bills into ledger entries, none of which names a user.
+- A service is a file of `regles/services/`; one that charges by the bin is given as an invented example.
+- Not here: direct debit, a scale by blocks of use when the price changes mid-bill, and the link between a bill and a published
+  account, which also holds sales to other towns.
+
 ## Budget and books
 
 `comptabilite/` keeps the budget and the books of a small institution, from the vote to the closing, and turns them into flows of
@@ -309,9 +323,19 @@ The ECB's EAGLE model finds under 0.1 % for the rest of the euro area after such
 react, and 0.25 % at most when they are held. That estimate is for the rest of the euro area, not France, and its model has
 prices: the comparison gives an order of magnitude and no more.
 
-Left out: prices and inflation, exchange rates, who holds whose debt, what a higher rate does to activity, and any reaction
+Left out: prices and inflation, exchange rates, what holders of a debt do when it worries them, what a higher rate does to activity, and any reaction
 of the rest of the world. Trade shares are those of one year and do not move. The shared rate ignores inflation, so it is a
 first sketch of a central bank, not the ECB's behaviour.
 
 `aide_commerce/` describes the development aid of six donors, and carries a ban, a tariff or a trade agreement with chosen partners into
 the branches of a country. It uses trade in goods by partner and product, not the matrix of `monde/`: see its README.
+
+## What no country owns
+
+`biens_communs/` reads a reserve that everyone's use runs down: today the carbon budget. France alone cutting its CO2 by
+5 % a year moves the date the 2 °C budget runs out by 18 days, the six countries of the world layer by 2 years, and
+everyone keeps it until 2100. See `biens_communs/README.md`.
+
+```
+python lancer.py biens_communs
+```

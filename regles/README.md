@@ -215,6 +215,36 @@ one for each kind of decision: `ordinaire`, `election`, and others such as `stat
 | `tarifs.<code>` | `montant`, `age_min`, `age_max`, `organisation`, `libre` (the member may give more) |
 | `fonctions.<code>` | `minimum` and `nombre` of holders, `gestes` they may do |
 
+## communes
+
+One kind of municipality, tied by name to the files above: `assemblee`, `votes` (`ordinaire`, `election`), `actes`, `comptabilite`,
+`etat_civil`, `services`, `paie`, `patrimoine`.
+
+| Field | What it sets |
+|---|---|
+| `sieges`, `adjoints` | seats of the council, and the largest share of them that may be deputies |
+| `reunion` | the longest time between two sittings |
+| `retrait_comptes` | whether the mayor stays out of the vote on the accounts |
+| `affectation`, `subventions` | accounts that receive the result (`reserve`, `excedent`, `deficit`), and the one grants are paid from |
+| `types` | which type of act is a `deliberation`, an `arrete`, a `decision` |
+| `fonctions.<code>` | `gestes` it may do; `elue = true` when it comes from an election. `maire` and `adjoint` name two of them |
+| `delegations.<code>` | what the council may let the mayor decide; `plafonne = true` when it must set an amount |
+| `reponse`, `conservation_courrier` | time to answer a letter, and to keep it |
+
+## etat_civil
+
+`registres.<code>`: `lettre` (starts the numbers), `champs`, `evenement` (the field that holds the day), `delai` to declare it (after,
+a judgment is needed), `extrait` (fields anyone may be told), `ouvert = true` when anyone may have a full copy, `communicable` (years
+after which anyone may). `proches` lists who may have a full copy at any time.
+
+## quotidien
+
+Everyday services of a municipality.
+
+`services.<code>`: `unite`, `compte`, `tarif` as `[income index from which it applies, price]`, `places`, `jours` open (Monday is 0),
+`reservable = true` for a place one books. `facture_minimum`: less waits for the next bill. `revision`: when incomes are asked again.
+`conservation`: how long a family's file is kept once it uses nothing.
+
 ## paie
 
 What makes a payslip. The figures themselves are dated rules (`legislation`), shared with the rest of the engine: a rate is written once.
@@ -248,30 +278,12 @@ entries.
   `urbaine`, `protege`, need an `accord`, or have `silence_refus`.
 - A cadastre: `parcelles`, each with its `contour` in metres, and its `detenteurs` as codes with shares.
 
-## communes
-
-One kind of municipality, tied by name to the files above: `assemblee`, `votes` (`ordinaire`, `election`), `actes`, `comptabilite`,
-`etat_civil`, `services`, `paie`, `patrimoine`.
+## services
 
 | Field | What it sets |
 |---|---|
-| `sieges`, `adjoints` | seats of the council, and the largest share of them that may be deputies |
-| `reunion` | the longest time between two sittings |
-| `retrait_comptes` | whether the mayor stays out of the vote on the accounts |
-| `affectation`, `subventions` | accounts that receive the result (`reserve`, `excedent`, `deficit`), and the one grants are paid from |
-| `types` | which type of act is a `deliberation`, an `arrete`, a `decision` |
-| `fonctions.<code>` | `gestes` it may do; `elue = true` when it comes from an election. `maire` and `adjoint` name two of them |
-| `delegations.<code>` | what the council may let the mayor decide; `plafonne = true` when it must set an amount |
-| `reponse`, `conservation_courrier` | time to answer a letter, and to keep it |
-
-## etat_civil
-
-`registres.<code>`: `lettre` (starts the numbers), `champs`, `evenement` (the field that holds the day), `delai` to declare it (after,
-a judgment is needed), `extrait` (fields anyone may be told), `ouvert = true` when anyone may have a full copy, `communicable` (years
-after which anyone may). `proches` lists who may have a full copy at any time.
-
-## services
-
-`services.<code>`: `unite`, `compte`, `tarif` as `[income index from which it applies, price]`, `places`, `jours` open (Monday is 0),
-`reservable = true` for a place one books. `facture_minimum`: less waits for the next bill. `revision`: when incomes are asked again.
-`conservation`: how long a family's file is kept once it uses nothing.
+| `regles`, `parts` | dated rules that price the service; each part names its rule, who receives it (`vers`) and its `operation` |
+| `quantite`, `duree`, `unite` | the data that hold what was used and the share of a year billed |
+| `paiement`, `relances` | time to pay, then each reminder with its own time; `apres_aide` waits for the answer to a request for help |
+| `fuite` | beyond `facteur` times the usual use of the last `annees`, the excess is given back if a repair is proved within `attestation` |
+| `aide`, `coupure_interdite` | how long a request for help holds reminders back; whether a main home can be cut off |

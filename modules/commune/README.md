@@ -10,7 +10,7 @@ python lancer.py commune     # an invented municipality, from March to October 2
 |---|---|
 | `commune.py` | sittings, elections, acts, what they change, what the mayor decides alone, and what waits (`a_faire`) |
 | `etat_civil.py`, `regles/etat_civil/` | births, unions, deaths, notes in the margin, copies |
-| `services.py`, `regles/services/` | canteen, after-school care, a hall to book, and the bills |
+| `services.py`, `regles/quotidien/` | canteen, after-school care, a hall to book, and the bills |
 | `regles.py`, `regles/communes/` | seats, functions, delegations, and the names of the other rule files |
 | `exemple.py` | the invented municipality |
 

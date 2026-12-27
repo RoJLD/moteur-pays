@@ -8,6 +8,7 @@ python lancer.py regles tests/regles/cas.toml   # dated rules applied to one cas
 python lancer.py cas-types       # France's own rules applied to typical households (see modules/regles/cas_types.py)
 python lancer.py droit tests/demarches/prime-parent-seul.toml  # what a request entitles to (see modules/demarches/commande.py)
 python lancer.py urbanisme tests/urbanisme/maison.toml  # may this be built, what to ask, what tax (see modules/urbanisme/commande.py)
+python lancer.py services        # who pays for water, waste and transport, and one bill (see modules/services_publics/commande.py)
 python lancer.py cout            # what a change of rules costs, and who gains (see modules/foyers/README.md)
 python lancer.py branches        # who depends on whom, in 38 branches (see modules/branches/commande.py)
 python lancer.py circuit         # what a measure does once everyone has reacted (see modules/circuit/commande.py)
@@ -17,6 +18,7 @@ python lancer.py pauvrete        # who is poor, and what new rules do to poverty
 python lancer.py prospective     # France in 2070 under several climates, populations and productivities (see modules/prospective)
 python lancer.py faillites       # which shock makes firms fail, and how far it travels (see modules/faillites/commande.py)
 python lancer.py monde           # several countries linked by trade (see modules/monde/commande.py)
+python lancer.py biens_communs   # what no country owns: the carbon budget and who uses it (see modules/biens_communs)
 python lancer.py equilibre       # which branches grow or shrink once prices have moved (see modules/equilibre/commande.py)
 python lancer.py territoires     # which departments win or lose (see modules/territoires/commande.py)
 python lancer.py menages         # who gains and who loses, by income and family (see modules/menages/commande.py)
@@ -163,6 +165,10 @@ def main() -> int:
         from modules.monde.commande import lancer_monde
 
         return lancer_monde(options)
+    if demande == "biens_communs":
+        from modules.biens_communs.commande import lancer_biens_communs
+
+        return lancer_biens_communs(options)
     if demande == "circuit":
         from modules.circuit.commande import lancer_circuit
 
@@ -235,6 +241,10 @@ def main() -> int:
         from modules.urbanisme.commande import lancer_urbanisme
 
         return lancer_urbanisme(options)
+    if demande == "services":
+        from modules.services_publics.commande import lancer_services
+
+        return lancer_services(options)
     if demande == "cout":
         from modules.foyers.cout import lancer_cout
 

@@ -1,0 +1,12 @@
+nom = "La France baisse seule ses émissions de 5 % par an"
+# Écrite le 26 décembre 2026 avant le premier essai. Les émissions de 2025 et les budgets restants étaient déjà lus,
+# et les ordres de grandeur posés à la main ; aucun calcul du module n'avait tourné.
+hypothese = "Si la France baisse seule ses émissions de CO2 de 5 % par an à partir de 2027, la date où le budget des 2 °C est épuisé recule de moins d'un mois."
+ecrite_le = 2026-12-26
+bien = "climat"
+pays = ["fr", "de", "it", "us", "jp", "kr"]
+horizon = 2100
+
+[effort.fr]  # % de baisse par an, à partir de `des`
+des = 2027
+baisse_an = 5.0

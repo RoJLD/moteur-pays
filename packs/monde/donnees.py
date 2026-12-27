@@ -99,3 +99,18 @@ def change(code: str, annee: int) -> float:
     (taux,) = (float(x["OBS_VALUE"]) for x in DOSSIER.lire_table("changes")
                if x["CURRENCY"] == monnaie and int(x["TIME_PERIOD"]) == annee)  # fmt: skip
     return taux
+
+
+@cache
+def biens_communs() -> dict[str, dict]:
+    return DOSSIER.toml("biens_communs.toml")
+
+
+def usages(bien: str, codes: list[str]) -> dict[int, dict[str, float]]:
+    """usages[year][user]: what each of `codes` draws on the common good, and the world's total under `MONDE`."""
+    iso = {registre()[c]["iso"]: c for c in codes} | {MONDE: MONDE}
+    sortie: dict[int, dict[str, float]] = {}
+    for x in DOSSIER.lire_table(biens_communs()[bien]["table"]):
+        if x["REF_AREA"] in iso:
+            sortie.setdefault(int(x["TIME_PERIOD"]), {})[iso[x["REF_AREA"]]] = float(x["OBS_VALUE"])
+    return sortie

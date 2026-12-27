@@ -103,12 +103,14 @@ class Marche:
     def procedure(self) -> Procedure:
         return self.regles.procedures[self.code_procedure]
 
-    def _noter(self, jour: date, genre: str, **contenu) -> None:
-        self.evenements.append({"jour": jour, "genre": genre} | contenu)
+    def _noter(self, jour: date, genre: str, inscrit_le: date | None = None, **contenu) -> None:
+        tard = {"inscrit_le": inscrit_le} if inscrit_le else {}
+        self.evenements.append({"jour": jour, "genre": genre} | tard | contenu)
 
-    def _apres(self, jour: date) -> None:
-        """Called before anything changes, so that a refused step leaves no trace."""
-        if jour < (self.evenements[-1]["jour"] if self.evenements else self.besoin):
+    def _apres(self, jour: date, inscrit_le: date | None = None) -> None:
+        """Called before anything changes, so that a refused step leaves no trace. What counts is the day it is written down."""
+        dernier = self.evenements[-1] if self.evenements else {"jour": self.besoin}
+        if (inscrit_le or jour) < (dernier.get("inscrit_le") or dernier["jour"]):
             raise Irregularite("Un événement ne peut pas être daté avant le précédent")
 
     def _tous(self, genre: str) -> list[dict]:
@@ -124,9 +126,9 @@ class Marche:
         if self._dernier("signature"):
             raise Irregularite("Le marché est déjà signé")
 
-    def _signe(self, jour: date) -> dict:
-        self._apres(jour)
-        if (s := self._dernier("signature")) is None:
+    def _signe(self, jour: date, inscrit_le: date | None = None) -> dict:
+        self._apres(jour, inscrit_le)
+        if (s := self._dernier("signature")) is None or jour < s["jour"]:
             raise Irregularite("Le marché n'est pas encore signé")
         return s
 
@@ -353,26 +355,29 @@ class Marche:
         annulees = self.depense.comptes.annulees
         return sum((e["montant"] for e in self._tous("facture") if e["numero"] not in annulees), Decimal(0))
 
-    def facturer(self, jour: date, montant, piece: str, auteur: str) -> str:
-        """Accept a bill, before tax. `jour` is when it was received, from which the time to pay runs. Returns its number."""
-        self._signe(jour)
+    def facturer(self, jour: date, montant, piece: str, auteur: str, inscrit_le: date | None = None) -> str:
+        """Accept a bill, before tax. `jour` is when it was received, from which the time to pay runs.
+
+        `inscrit_le` is the day it is entered, when that is later. Returns its number.
+        """
+        self._signe(jour, inscrit_le)
         m, avant = exact(montant), self.facture
         if m <= 0 or avant + m > self.constate:
             raise Irregularite("Une facture ne dépasse pas ce qui a été livré ou réalisé")
         echeance = self.regles.paiement.delai.fin(jour, self.calendrier)
         # The tax is rounded on the running total, so that the bills add up to the contract.
         ttc = self._ttc(avant + m) - self.depense.montant(self.depense.du)
-        numero = self.depense.ordonner(jour, ttc, self.objet, piece, auteur, echeance)
-        self._noter(jour, "facture", numero=numero, montant=m, echeance=echeance)
+        numero = self.depense.ordonner(jour, ttc, self.objet, piece, auteur, echeance, inscrit_le)
+        self._noter(jour, "facture", inscrit_le, numero=numero, montant=m, echeance=echeance)
         return numero
 
-    def payer(self, jour: date, numero: str, tresorerie: str, auteur: str) -> Decimal | None:
+    def payer(self, jour: date, numero: str, tresorerie: str, auteur: str, inscrit_le: date | None = None) -> Decimal | None:
         """Pay a bill in full. Returns what is owed on top when it is late, or None when the rate of that period is unknown."""
-        self._signe(jour)
-        self.depense.payer(jour, numero, tresorerie, auteur)
+        self._signe(jour, inscrit_le)
+        self.depense.payer(jour, numero, tresorerie, auteur, inscrit_le=inscrit_le)
         facture = self.depense.comptes.factures[numero]
         retard = self.regles.paiement.penalite(self.depense.montant(facture.montant), facture.echeance, jour)
-        self._noter(jour, "paiement", numero=numero, retard=retard)
+        self._noter(jour, "paiement", inscrit_le, numero=numero, retard=retard)
         return retard
 
     def terminer(self, jour: date, auteur: str) -> None:

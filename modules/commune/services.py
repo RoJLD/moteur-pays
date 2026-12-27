@@ -12,7 +12,7 @@ from modules.comptabilite.livre import Comptes
 from modules.comptabilite.regles import RECETTE, ReglesComptables
 from modules.reglement import Delai, Irregularite, construire, lire_delai, lire_fiche
 
-REGLES = Path(__file__).parent.parent.parent / "regles" / "services"
+REGLES = Path(__file__).parent.parent.parent / "regles" / "quotidien"
 Tarif = tuple[tuple[int, object], ...]  # (income index from which it applies, price)
 
 UN_AN = Delai(mois=12)

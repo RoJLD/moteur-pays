@@ -1,0 +1,12 @@
+nom = "Le monde entier baisse ses émissions de 5 % par an"
+# Écrite le 26 décembre 2026 avant le premier essai. Les émissions de 2025 et les budgets restants étaient déjà lus,
+# et les ordres de grandeur posés à la main ; aucun calcul du module n'avait tourné.
+hypothese = "Si tous les pays baissent leurs émissions de CO2 de 5 % par an à partir de 2027, le budget des 2 °C n'est pas épuisé avant 2100, celui de 1,7 °C l'est entre 2040 et 2046, et celui de 1,5 °C l'est quand même avant 2031."
+ecrite_le = 2026-12-26
+bien = "climat"
+pays = ["fr", "de", "it", "us", "jp", "kr"]
+horizon = 2100
+
+[effort.tous]  # % de baisse par an, à partir de `des`
+des = 2027
+baisse_an = 5.0

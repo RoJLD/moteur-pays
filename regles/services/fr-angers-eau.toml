@@ -1,0 +1,26 @@
+nom = "Eau et assainissement, Angers Loire Métropole"
+source = "Délibérations de 2026 d'Angers Loire Métropole ; service-public.gouv.fr, page A16180 (impayés) ; justice.fr (fuites)"
+regles = ["regles/services/fr-angers-eau-tarif.toml"]
+quantite = "volume"
+duree = "annee"
+unite = "m³"
+paiement = { jours = 14 }
+aide = { mois = 2 }  # a request to the housing solidarity fund
+coupure_interdite = true  # code de l'action sociale et des familles, art. L. 115-3
+fuite = { facteur = 2, annees = 3, attestation = { mois = 1 } }  # code général des collectivités territoriales, art. L. 2224-12-4
+parts = [
+    { regle = "part_eau", vers = "eau", operation = "P11" },
+    { regle = "part_assainissement", vers = "assainissement", operation = "P11" },
+    { regle = "part_agence", vers = "agence_eau", operation = "D2" },
+    { regle = "part_tva", vers = "etat", operation = "D211" },
+]
+relances = [
+    { nom = "Première lettre", delai = {} },
+    { nom = "Seconde lettre, avec l'aide possible du fonds de solidarité pour le logement", delai = { jours = 15 } },
+    { nom = "Recouvrement", delai = { jours = 15 }, apres_aide = true },
+]
+a_verifier = [
+    "Le délai de quinze jours avant le recouvrement est notre lecture : la page ne donne que celui de la première lettre",
+    "Fuite : ce que devient la part d'assainissement n'est pas dit par la page lue ; elle est plafonnée ici comme l'eau",
+    "Sans trois ans de relevés, la consommation de référence du quartier est à fournir",
+]

@@ -1,0 +1,32 @@
+nom = "Les six pays baissent leurs émissions de 5 % par an"
+# Écrite le 26 décembre 2026 avant le premier essai. Les émissions de 2025 et les budgets restants étaient déjà lus,
+# et les ordres de grandeur posés à la main ; aucun calcul du module n'avait tourné.
+hypothese = "Si la France, l'Allemagne, l'Italie, les États-Unis, le Japon et la Corée du Sud baissent leurs émissions de CO2 de 5 % par an à partir de 2027 et que le reste du monde ne bouge pas, le budget des 2 °C dure moins de 3 ans de plus, et celui de 1,5 °C moins de 2 mois de plus."
+ecrite_le = 2026-12-26
+bien = "climat"
+pays = ["fr", "de", "it", "us", "jp", "kr"]
+horizon = 2100
+
+[effort.fr]  # % de baisse par an, à partir de `des`
+des = 2027
+baisse_an = 5.0
+
+[effort.de]  # % de baisse par an, à partir de `des`
+des = 2027
+baisse_an = 5.0
+
+[effort.it]  # % de baisse par an, à partir de `des`
+des = 2027
+baisse_an = 5.0
+
+[effort.us]  # % de baisse par an, à partir de `des`
+des = 2027
+baisse_an = 5.0
+
+[effort.jp]  # % de baisse par an, à partir de `des`
+des = 2027
+baisse_an = 5.0
+
+[effort.kr]  # % de baisse par an, à partir de `des`
+des = 2027
+baisse_an = 5.0
