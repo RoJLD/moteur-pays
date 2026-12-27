@@ -232,6 +232,10 @@ the shared ledger: see its README.
 
 `association/` ties registers, books and meetings together for an association: see its README.
 
+`agents/` holds the staff of an association or a municipality, their pay, what the body owns, and its letters: see its README.
+
+`commune/` runs a municipality: council, budget, staff, civil registers and everyday services, tied together: see its README.
+
 ## Taxes and customs
 
 `fiscalite/` holds the tax account of a person or a firm, from the return to the appeal, the customs duties of an import, and the choice

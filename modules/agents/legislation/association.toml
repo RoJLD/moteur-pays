@@ -1,0 +1,124 @@
+# What a small association adds to the general rules, for an employee who is not a cadre.
+
+[entites.employeur]
+nom = "Employeur"
+membres = "individu"
+
+[donnees.salaire_base]
+nom = "Salaire brut du contrat pour un mois entier"
+entite = "individu"
+
+[donnees.primes]
+nom = "Primes du mois, ou retenue si le montant est négatif"
+entite = "individu"
+defaut = 0
+
+[donnees.frais]
+nom = "Remboursement de frais, dont l'abonnement de transport"
+entite = "individu"
+defaut = 0
+
+[donnees.cadre]
+nom = "Cadre"
+entite = "individu"
+defaut = false
+
+[donnees.complementaire_agent]
+nom = "Complémentaire santé obligatoire, part du salarié pour le mois"
+entite = "individu"
+defaut = 0
+
+[donnees.complementaire_employeur]
+nom = "Complémentaire santé obligatoire, part de l'employeur pour le mois"
+entite = "individu"
+defaut = 0
+
+[parametres.e_formation_petite]
+nom = "Formation professionnelle, moins de 11 salariés"
+unite = "part"
+versions = [{ debut = 2026-01-01, valeur = 0.0055, source = "Code du travail, art. L. 6331-1", lien = "https://entreprendre.service-public.gouv.fr/vosdroits/F22570" }]
+
+[parametres.e_formation_grande]
+nom = "Formation professionnelle, 11 salariés et plus"
+unite = "part"
+versions = [{ debut = 2026-01-01, valeur = 0.01, source = "Code du travail, art. L. 6331-3", lien = "https://entreprendre.service-public.gouv.fr/vosdroits/F22570" }]
+
+[donnees.effectif_11]
+nom = "Employeur d'au moins 11 salariés"
+entite = "individu"
+defaut = false
+
+[regles.e_formation]
+nom = "Formation professionnelle, taux"
+entite = "individu"
+versions = [{ debut = 2026-01-01, formule = "e_formation_grande if effectif_11 else e_formation_petite", source = "Code du travail, art. L. 6331-1 et L. 6331-3" }]
+
+[regles.salaire_du_mois]
+nom = "Salaire du mois"
+entite = "individu"
+versions = [{ debut = 2026-01-01, formule = "salaire_base * part_du_mois", source = "Code du travail, art. L. 3242-1" }]
+
+[regles.non_cadre]
+nom = "N'est pas cadre"
+entite = "individu"
+versions = [{ debut = 2026-01-01, formule = "not cadre", source = "Définition" }]
+
+[regles.base_csg]
+nom = "Salaire soumis à la CSG, avec la part de l'employeur à la complémentaire"
+entite = "individu"
+[[regles.base_csg.versions]]
+debut = 2026-01-01
+formule = "sous_quatre_plafonds * assiette_csg + max(0, salaire_brut - sous_quatre_plafonds) + complementaire_employeur"
+source = "CSS, art. L. 136-1-1 et L. 136-2"
+
+[regles.base_cet]
+nom = "Salaire soumis à la contribution d'équilibre technique"
+entite = "individu"
+versions = [{ debut = 2026-01-01, formule = "min(salaire_brut, 8 * plafond * presence) if salaire_brut > plafond * presence else 0", source = "Accord national Agirc-Arrco du 17 novembre 2017" }]
+
+[regles.coefficient_paie]
+nom = "Coefficient de la réduction générale, sur l'année"
+entite = "individu"
+[[regles.coefficient_paie.versions]]
+debut = 2026-01-01
+formule = "0 if salaire_brut <= 0 or salaire_brut >= 3 * smic_reduction * presence else arrondi(reduction_min + (reduction_grande if effectif_50 else reduction_petite) * puissance(min(1, (3 * smic_reduction * presence / salaire_brut - 1) / 2), reduction_exposant), 0.0001)"
+source = "CSS, art. L. 241-13 et D. 241-7"
+lien = "https://entreprendre.service-public.gouv.fr/vosdroits/F24542"
+
+[regles.reduction_retraite]
+nom = "Réduction générale, part de la retraite complémentaire"
+entite = "individu"
+[[regles.reduction_retraite.versions]]
+debut = 2026-01-01
+formule = "-arrondi(salaire_brut * coefficient_paie * e_complementaire_1 / (reduction_min + (reduction_grande if effectif_50 else reduction_petite)), 0.01)"
+source = "CSS, art. L. 241-13 et D. 241-7"
+
+[regles.reduction_urssaf]
+nom = "Réduction générale, part de l'Urssaf"
+entite = "individu"
+[[regles.reduction_urssaf.versions]]
+debut = 2026-01-01
+formule = "-arrondi(salaire_brut * coefficient_paie, 0.01) - reduction_retraite"
+source = "CSS, art. L. 241-13 et D. 241-7"
+
+# Tax on wages: owed by employers that do not charge VAT. The 2026 thresholds and allowance were read on unofficial sites that
+# agree with each other; the tax office's own pages still gave 2025's on 26 December 2026.
+[baremes.taxe_salaires]
+nom = "Taxe sur les salaires, par salarié et par an"
+unite = "€"
+versions = [{ debut = 2026-01-01, tranches = [[0, 0.0425], [9229, 0.085], [18423, 0.136]], source = "CGI, art. 231", lien = "https://travail-industrie.com/outils/chiffres-taux/taxe-sur-salaires" }]
+
+[parametres.taxe_salaires_abattement]
+nom = "Abattement des associations sur la taxe sur les salaires"
+unite = "€"
+versions = [{ debut = 2026-01-01, valeur = 24256, source = "CGI, art. 1679 A", lien = "https://travail-industrie.com/outils/chiffres-taux/taxe-sur-salaires" }]
+
+[regles.taxe_individuelle]
+nom = "Taxe sur les salaires pour une personne"
+entite = "individu"
+versions = [{ debut = 2026-01-01, formule = "bareme(taxe_salaires, salaire_brut * 12 / mois_payes) * mois_payes / 12 if mois_payes > 0 else 0", source = "CGI, art. 231" }]
+
+[regles.taxe_employeur]
+nom = "Taxe sur les salaires de l'année"
+entite = "employeur"
+versions = [{ debut = 2026-01-01, formule = "max(0, arrondi(somme(taxe_individuelle), 1) - taxe_salaires_abattement)", source = "CGI, art. 231 et 1679 A" }]

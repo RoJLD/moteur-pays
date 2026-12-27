@@ -1,0 +1,62 @@
+# Read after packs/fr/regles/commun.toml and cotisations.toml. Those take one month at a time; a payslip adds up the year:
+# `salaire_brut` is then the gross pay since January, and ceilings follow the time worked.
+
+[donnees.temps]
+nom = "Temps de travail, en part d'un temps plein"
+entite = "individu"
+defaut = 1
+
+[donnees.part_du_mois]
+nom = "Part du mois due : 1, sauf arrivée, départ ou absence non payée"
+entite = "individu"
+defaut = 1
+
+[donnees.presence]
+nom = "Mois payés depuis janvier, en temps plein"
+entite = "individu"
+defaut = 1
+
+[donnees.mois_payes]
+nom = "Mois payés depuis janvier"
+entite = "individu"
+defaut = 1
+
+[regles.smic_mensuel]
+nom = "Smic du mois, pour ce temps de travail"
+entite = "individu"
+[[regles.smic_mensuel.versions]]
+debut = 2026-01-01
+formule = "arrondi(smic_horaire * 35 * 52 / 12 * temps * part_du_mois, 0.01)"
+source = "Code du travail, art. L. 3231-2 et suivants"
+
+[regles.sous_plafond]
+nom = "Salaire sous le plafond"
+entite = "individu"
+[[regles.sous_plafond.versions]]
+debut = 2026-01-01
+formule = "min(salaire_brut, plafond * presence)"
+source = "CSS, art. L. 241-3 et R. 242-2"
+
+[regles.au_dessus]
+nom = "Salaire entre un et huit plafonds"
+entite = "individu"
+[[regles.au_dessus.versions]]
+debut = 2026-01-01
+formule = "max(0, min(salaire_brut, 8 * plafond * presence) - plafond * presence)"
+source = "Accord national Agirc-Arrco du 17 novembre 2017"
+
+[regles.sous_quatre_plafonds]
+nom = "Salaire jusqu'à quatre plafonds"
+entite = "individu"
+[[regles.sous_quatre_plafonds.versions]]
+debut = 2026-01-01
+formule = "min(salaire_brut, 4 * plafond * presence)"
+source = "Convention d'assurance chômage"
+
+[regles.petit_employeur]
+nom = "Moins de 50 salariés"
+entite = "individu"
+[[regles.petit_employeur.versions]]
+debut = 2026-01-01
+formule = "not effectif_50"
+source = "Définition"

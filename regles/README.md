@@ -215,6 +215,60 @@ one for each kind of decision: `ordinaire`, `election`, and others such as `stat
 | `tarifs.<code>` | `montant`, `age_min`, `age_max`, `organisation`, `libre` (the member may give more) |
 | `fonctions.<code>` | `minimum` and `nombre` of holders, `gestes` they may do |
 
+## communes
+
+One kind of municipality, tied by name to the files above: `assemblee`, `votes` (`ordinaire`, `election`), `actes`, `comptabilite`,
+`etat_civil`, `services`, `paie`, `patrimoine`.
+
+| Field | What it sets |
+|---|---|
+| `sieges`, `adjoints` | seats of the council, and the largest share of them that may be deputies |
+| `reunion` | the longest time between two sittings |
+| `retrait_comptes` | whether the mayor stays out of the vote on the accounts |
+| `affectation`, `subventions` | accounts that receive the result (`reserve`, `excedent`, `deficit`), and the one grants are paid from |
+| `types` | which type of act is a `deliberation`, an `arrete`, a `decision` |
+| `fonctions.<code>` | `gestes` it may do; `elue = true` when it comes from an election. `maire` and `adjoint` name two of them |
+| `delegations.<code>` | what the council may let the mayor decide; `plafonne = true` when it must set an amount |
+| `reponse`, `conservation_courrier` | time to answer a letter, and to keep it |
+
+## etat_civil
+
+`registres.<code>`: `lettre` (starts the numbers), `champs`, `evenement` (the field that holds the day), `delai` to declare it (after,
+a judgment is needed), `extrait` (fields anyone may be told), `ouvert = true` when anyone may have a full copy, `communicable` (years
+after which anyone may). `proches` lists who may have a full copy at any time.
+
+## quotidien
+
+Everyday services of a municipality.
+
+`services.<code>`: `unite`, `compte`, `tarif` as `[income index from which it applies, price]`, `places`, `jours` open (Monday is 0),
+`reservable = true` for a place one books. `facture_minimum`: less waits for the next bill. `revision`: when incomes are asked again.
+`conservation`: how long a family's file is kept once it uses nothing.
+
+## paie
+
+What makes a payslip. The figures themselves are dated rules (`legislation`), shared with the rest of the engine: a rate is written once.
+
+| Field | What it sets |
+|---|---|
+| `valable` | first and last day the rates were read for: outside, no payslip |
+| `gains.<code>` | what is paid: `montant` (a rule or a piece of data), `compte`; `soumis = false` for a refund of costs |
+| `lignes` | each contribution: `base` with the rates `agent` and `employeur`, or `montant_agent` and `montant_employeur`; `si`, `deductible`, `employeur_imposable` |
+| `organismes.<code>` | who receives them: `compte`, and `jour` of the next month |
+| `impot` | the default scale, used when no personal rate is given |
+| `annuelles` | taxes on the payroll of the year |
+| `prorata` | an incomplete month: `trentieme` or `ouvres` (days worked) |
+| `minimum`, `conditions` | the least wage, and the cases this file does not cover, which are refused |
+| `postes` | whether the assembly must create a post before anyone is hired |
+| `conges` | `par_mois` or `semaines`, the start of the year of leave, `jours` (`ouvres`, `ouvrables`), `arrondi`, `report` |
+| `conservation` | how long a file is kept after the contract ends |
+
+## patrimoine
+
+`categories.<code>` gives the account of a kind of good, the account and the years over which it loses value, and its `controles`, each
+with `tous`. `dotation` and `sortie` are expense accounts; without `sortie`, a sale is refused. `chapitres` is for budgets that vote these
+entries.
+
 ## urbanisme
 
 - A country's file (`fr.toml`): `regles`, dated rules that must define `formalite`, `delai_instruction`, `architecte` and
