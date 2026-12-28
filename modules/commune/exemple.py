@@ -64,11 +64,11 @@ def rendre_executoires(c: Commune, jour: date, numeros) -> list[str]:
     return [c.executer(jour, n, SECRETAIRE) for n in numeros if n in c.etat.effets]
 
 
-def installer(regles: str = "exemple-fr-commune") -> Commune:
+def installer(regles: str = "exemple-fr-commune", institution: str = "fr/commune_exemple") -> Commune:
     """The council, the mayor, two deputies, and the books of the year."""
     c = Commune(
         lire_regles_commune(regles),
-        "fr/commune_exemple",
+        institution,
         {"effectif_50": False, "taux_centre_gestion": 0.011, "taux_accidents": 0.0166},
     )
     agents = {"secretariat": [SECRETAIRE], "comptable": [COMPTABLE]}

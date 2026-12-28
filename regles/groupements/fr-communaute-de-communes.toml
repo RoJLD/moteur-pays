@@ -1,0 +1,31 @@
+nom = "Communauté de communes"
+source = "France, code général des collectivités territoriales, article L. 5211-6-1 (sièges) lu le 28/12/2026 dans une traduction, french-business-law.com ; L. 5211-5 et L. 5211-17 (transferts, majorité, arrêté) d'après la préfecture d'Eure-et-Loir, fiche 43 ; code général des impôts, article 1609 nonies C (compensation, charges) d'après la Banque des territoires. Les trois mois donnés aux communes pour répondre à un transfert, et leur silence qui vaut accord, sont cités de l'article L. 5211-17 sans avoir été relus"
+organe = "Conseil communautaire"
+assemblee = "fr-conseil-municipal-3500-et-plus"
+vote = "fr-deliberation-communale"
+actes = "fr-commune"
+type_acte = "deliberation"
+
+# Seats for the communes together: up to so many inhabitants, so many seats.
+[sieges]
+bareme = [[3499, 16], [4999, 18], [9999, 22], [19999, 26], [29999, 30], [39999, 34], [49999, 38], [74999, 40], [99999, 42], [149999, 48], [199999, 56], [249999, 64], [349999, 72], [499999, 80], [699999, 90], [1000000, 100]]
+au_dela = 130
+plafond = "1/2"  # no commune holds more than this share
+seuil_complement = "3/10"  # when seats given to communes that had none pass this share of the table's number
+complement = "1/10"  # this share of all seats is added
+
+# What the communes must agree to. Either pair of thresholds is enough.
+[consultations.transfert]
+nom = "Transfert d'une compétence"
+delai = { mois = 3 }
+silence = "favorable"
+majorites = [{ communes = "2/3", habitants = "1/2", plus_que = true }, { communes = "1/2", habitants = "2/3" }]
+accord_plus_peuplee = "1/4"  # the largest commune must agree when it holds more than this share of the inhabitants
+arrete = true  # the State's representative then makes the order
+
+[consultations.charges]
+nom = "Évaluation des charges transférées"
+delai = { mois = 3 }
+silence = "sans_avis"
+majorites = [{ communes = "2/3", habitants = "1/2" }, { communes = "1/2", habitants = "2/3" }]
+arrete = false

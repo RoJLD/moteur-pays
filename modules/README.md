@@ -398,6 +398,25 @@ everyone keeps it until 2100. See `biens_communs/README.md`.
 python lancer.py biens_communs
 ```
 
+## Communes together
+
+`collectivites/` ties several municipalities of `commune/`: the grouping they form, what they hand over to it and the money
+that follows, and the prefecture that reads the acts of all. See `collectivites/README.md`.
+
+```
+python lancer.py collectivites
+```
+
+## Grants shared among many
+
+`dotations/` reads what the State hands each French commune, and says who gains and who loses when an envelope moves. First
+run: 500 million euros moved to the equalising grants take from the largest cities and the smallest villages. See
+`dotations/README.md`.
+
+```
+python lancer.py dotations
+```
+
 ## Between two levels
 
 `etages/` holds what sits between members and what is above them: the addition of their accounts, the money handed down

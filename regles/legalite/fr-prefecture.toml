@@ -1,0 +1,10 @@
+nom = "Contrôle des actes des communes et de leurs groupements"
+source = "France, code général des collectivités territoriales, articles L. 2131-1 à L. 2131-6 d'après collectivites-locales.gouv.fr et la préfecture du Loiret ; articles L. 1612-2 et L. 1612-14 d'après la préfecture de l'Aube, fiche 10 ; lus le 28/12/2026. La prorogation du délai par un recours gracieux, et le silence de deux mois qui vaut refus, sont cités sans avoir été relus"
+types = ["deliberation", "arrete", "decision"]
+recours = { mois = 2, franc = true, report = true }  # to refer an act to the court, from the day it was received complete
+reponse = { mois = 2 }  # silence is then a refusal
+
+[budget]
+transmission = { jours = 15 }  # after the last day to vote it
+deficit = [[19999, "1/10"]]  # up to so many inhabitants, the deficit that calls the regional audit chamber
+deficit_au_dela = "1/20"

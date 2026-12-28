@@ -38,6 +38,7 @@ TACHES = {
     "budget": ("packs.fr.budget_etat", "extraire"),
     "local": ("packs.fr.local", "extraire"),
     "etages": ("packs.fr.etages", "regions", "departements", "communes", "groupements"),
+    "dotations": ("packs.fr.dotations_communes",),
     "etages_us": ("packs.us.etages", "etats"),
     "etages_fiches": (
         "packs.etages_par_fiche",

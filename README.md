@@ -68,6 +68,8 @@ python lancer.py cooperative                      # an invented cooperative shop
 python lancer.py institution                      # an invented café run by an association, made only from a file that names its pieces
 python lancer.py agents                           # payslips, leave, goods and letters of two invented employers (France, 2026)
 python lancer.py commune                          # an invented municipality: council, budget, civil registers, canteen (France, 2026)
+python lancer.py collectivites                    # three invented communes, their grouping, and the prefecture that reads their acts (France, 2026)
+python lancer.py dotations                        # who gains and who loses, commune by commune, when the State's grants move (France)
 python lancer.py fiscalite                        # declare, pay, correct and contest a tax; bring goods in (France)
 python lancer.py monde                            # countries linked by trade; add `controles` for its five checks
 python lancer.py equilibre carbone=100            # which branches grow or shrink once prices have moved
