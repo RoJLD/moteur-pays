@@ -1,0 +1,18 @@
+# The same groupings as `groupements/`, one by one, with the metropolis of Lyon. What each adds up to is computed when the
+# accounts are frozen, by the rules `groupements/etage.toml` names: keeping every account of each would take too much room.
+nom = "Groupements de communes à fiscalité propre, un à un"
+lecteur = "packs.fr.un_a_un"
+monnaie = "€"
+annee = 2025
+comme = "fr/etages/groupements"
+jeu = "balances-comptables-des-groupements-a-fiscalite-propre-depuis-2010"
+categories = ["GFP", "EPT", "ML"]
+montrer = 15  # members printed, the hardest hit; there are over a thousand
+
+[transferts]
+dotations = "comme `groupements`"
+tva = "comme `groupements`"
+participations = "comme `groupements`"
+
+[regle]
+source = "Ministère de l'économie et des finances, collectivites-locales.gouv.fr, « Principes du recours à l'emprunt »"

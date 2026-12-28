@@ -344,12 +344,40 @@ before writing, no department had. **Three parts of five held, one half held, on
 
 The mirror fails department by department and is left failing, but its large gaps are explained. The Greater Paris
 metropolis is filed under Paris and pays communes of the departments around it: 2.39 billion too much there, 2.33
-missing in 092, 093 and 094. The metropolis of Lyon is filed with the departments, not the groupings: its accounts show
-213 million of compensation and 32 of solidarity grant, which is what the communes of 069 get beyond what their
-groupings pay. With Lyon added, the two French totals of compensation agree within a million euros, 11 666 on each side.
+missing in 092, 093 and 094. The ministry files the metropolis of Lyon among the groupings, but our pack counts it with
+the departments, whose tasks it has: its accounts show 213 million of compensation and 32 of solidarity grant, which is
+what the communes of 069 get beyond what their groupings pay. With Lyon added, the two French totals of compensation
+agree within a million euros, 11 666 on each side.
 
-So a scenario on this link says nothing sound of the communes around Paris and Lyon. The files do not say either whether
-a grouping may lower its solidarity grant: some must pay one.
+So this run says nothing sound of the communes around Paris and Lyon; the next one does. The files do not say either
+whether a grouping may lower its solidarity grant: some must pay one.
+
+### Groupings and communes one by one
+
+```
+python lancer.py etages scenarios/chaines/fr-groupements-communes-un-a-un.toml
+python lancer.py etages scenarios/chaines/fr-groupements-communes-un-a-un.toml controles
+```
+
+The same cut, on 1 266 groupings, Lyon included, and 34 859 communes, each under its own grouping. The groupings lose 984
+million, pass 263 on to their communes and keep 721. **Of the four parts of the hypothesis, two held and two did not.**
+
+- Communes bear 180 to 290 million: yes, 263, or 0.26 % of their receipts. The run by department said 343, because adding
+  up hides a grouping that pays no solidarity grant behind a neighbour that does.
+- More than half of the groupings pay no solidarity grant and keep their whole loss: yes, 944 of 1 266.
+- Fewer than fifty communes lose more than 2 % of their receipts: **no, 896**, among 7 270 that lose something. The hardest
+  hit are villages: Hermin loses 24 %, Quiévelon 21 %, Rumont 20 %. The average says nothing of them.
+- Both sides agree on the compensation within 1 % for nine communes in ten: **it cannot be read**. A grouping's accounts
+  give what it pays in all, not to whom. By grouping, 984 of 1 108 agree, 89 %, so it does not hold there either.
+
+Around Paris and Lyon the two sides now agree, on 3 372 and 213 million of compensation. The widest gap left is a grouping
+that the map of communes has and the accounts of 2025 do not, for 30 million, against two groupings of Moselle at 15 each:
+probably a merger after 2025, not checked.
+
+Three limits. The map of who belongs to whom is today's, not that of 2025: 47 communes have no grouping in the accounts, and
+lose nothing here. A grouping shares its cut in proportion to the solidarity grant each commune has, where a real one would
+vote its own criteria. A commune's receipts and spending come from the ministry's individual accounts, which count
+depreciation: the 2 844 communes that spend more than they receive before the cut are not those of the other levels.
 
 ## A level's file that says how to read its source
 

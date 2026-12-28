@@ -444,3 +444,49 @@ def test_a_link_on_another_level_s_money_names_kinds_that_are_current():
     with pytest.MonkeyPatch.context() as m, pytest.raises(ValueError, match="transfers the level does not have"):
         m.setattr(chaine, "fiche", lambda etage: e)
         chaine.lien("haut", "bas")
+
+
+@pytest.fixture(scope="module")
+def un_a_un():
+    from modules.etages.chaine import lancer_chaine, lire_chaine
+
+    return tuple(lancer_chaine(lire_chaine(CHAINE.with_name("fr-groupements-communes-un-a-un.toml"))).values())
+
+
+def test_a_grouping_without_a_solidarity_grant_keeps_its_whole_loss_and_villages_bear_the_most(un_a_un):
+    groupements, communes = un_a_un
+    perdu, repris = sum(groupements.recu_en_moins.values()), sum(communes.garde.values())
+    assert perdu == pytest.approx(984.3e6, rel=1e-3) and repris == pytest.approx(263.0e6, rel=1e-3)
+    assert sum(groupements.garde.values()) + repris == pytest.approx(perdu)
+    verse: dict[str, float] = {}
+    for m in communes.avant:
+        verse[m.cle] = verse.get(m.cle, 0) + m.voisins["fr/etages/groupements_un_a_un"]["solidarite"]
+    sans = [m for m in groupements.avant if verse.get(m.cle, 0) <= 0]
+    assert len(sans) == 944
+    assert all(groupements.garde[m.nom] == pytest.approx(groupements.recu_en_moins[m.nom], abs=1) for m in sans)
+    assert sum(communes.garde[m.nom] > 0.02 * m.recettes for m in communes.avant) == 896
+
+
+def test_one_by_one_greater_paris_and_lyon_pay_what_their_communes_receive():
+    from packs.fr.un_a_un import miroir_voisins
+
+    paires = miroir_voisins("communes_une_a_une", "fr/etages/groupements_un_a_un")["compensation"]
+    for nom, millions in (("Metropole Du Grand Paris", 3371.7), ("Met De Lyon", 213.0)):
+        paye, recu = paires[nom]
+        assert paye == pytest.approx(millions * 1e6, rel=1e-3) and recu == pytest.approx(paye, rel=1e-3)
+
+
+def test_communes_overseas_carry_the_codes_of_the_national_statistics_office():
+    from packs.fr.un_a_un import _insee, dossier
+
+    noms = {x["code"]: x["nom"] for x in dossier("communes_une_a_une").lire_table("membres")}
+    assert noms["97302"] == "Cayenne" and noms["97209"] == "Fort-De-France"
+    assert _insee("102", "302") == "97302" and _insee("103", "209") == "97209"
+
+
+def test_a_level_with_thousands_of_members_prints_only_the_hardest_hit(capsys):
+    from modules.etages.commande import lancer_etages
+
+    assert fiche("fr/etages/groupements_un_a_un")["montrer"] == 15
+    lancer_etages([str(CHAINE.with_name("fr-groupements-communes-un-a-un.toml"))])
+    assert len(capsys.readouterr().out.splitlines()) < 120
