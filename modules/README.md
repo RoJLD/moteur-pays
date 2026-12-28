@@ -14,8 +14,14 @@ rise with the debt, ageing, indexed bonds, cash reserves (`emprunts_an`). With a
 
 `python lancer.py modeles` gives the engine the GDP path of Mésange or ThreeME and compares the public balance found.
 Spending comes within 0.15 point of GDP of both. A VAT cut costs 0.3 point too much against Mésange, and lower employer
-contributions 0.4: the engine misses what jobs and prices bring back to the budget, so it is too harsh on tax cuts, and too
+contributions 0.4, a carbon tax 0.3 against both: the engine misses what jobs and prices bring back to the budget, so it is too harsh on tax cuts, and too
 kind to tax rises.
+
+`plans/branches.py` then says what a plan does to emissions and to industry. Activity lost through what households, public
+services or investors buy falls on the branches that supply them, with fixed recipes. A carbon tax follows instead the study
+its school names, which includes the change of fuels. One point of GDP of it comes to 61 euros per tonne here, 62.5 in the
+Treasury's paper. Climate damage avoided is not counted, and the revenue does not shrink with emissions beyond what lost
+activity takes away.
 
 `organisations/` says who can stop a decision in the UN, IMF, EU, NATO or WTO, and counts any vote there, with the counting of
 `deliberation/`. `traites/` holds published series against what a treaty promises; its verdicts are not legal findings.

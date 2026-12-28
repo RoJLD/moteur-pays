@@ -41,10 +41,10 @@ def test_pensions_go_to_retired_households_unless_told_otherwise(tmp_path):
     assert lire_reforme(ecrire(tmp_path, mesure + 'part = "modestes"\n')).parts == ("modestes",)
 
 
-def test_every_measure_of_a_plan_is_placed_except_the_retirement_age():
+def test_every_measure_of_a_plan_is_placed_except_those_read_by_study_alone():
     from modules.plans.hypotheses import leviers
 
-    assert set(leviers()) - set(CORRESPONDANCES) == {"age"}
+    assert set(leviers()) - set(CORRESPONDANCES) == {"age", "taxe_carbone", "aide_industrie"}
 
 
 @pytest.mark.parametrize(

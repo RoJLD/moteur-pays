@@ -12,3 +12,5 @@ every school of thought; add a world of `hypotheses/mondes/` to see them in a ra
 | `fin` | last year of a temporary measure |
 
 The hypotheses of the first five plans were written after similar trials had been run, so they are not blind predictions.
+Those of `transition` and `reindustrialisation` were written before any run. The first was half wrong: emissions do fall under
+every school, but the debt ends slightly lower than without a plan under five of the seven.

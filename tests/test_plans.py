@@ -8,6 +8,7 @@ import pytest
 from ecran.construire import ICI
 from modules.dette_publique.dynamique import Reglages, projeter
 from modules.dette_publique.scenarios import base
+from modules.plans.branches import filieres, lire, poids_des_usages, prix_de_la_tonne
 from modules.plans.hypotheses import ecoles, etudes, interpoler, leviers, profil, profils, revue
 from modules.plans.lecture import comparer_aux_modeles, dette, poids
 from modules.plans.plan import (
@@ -40,9 +41,43 @@ def test_every_value_has_a_study_and_every_measure_several():
     assert all(v["source"] for v in revue()["reaction_taux"]["valeurs"].values())
 
 
-def test_schools_that_are_not_complete_say_so():
+def test_the_two_schools_that_read_branches_and_carbon_say_what_they_leave_out():
     assert len(E) == 7
-    assert all("Incomplète" in E[c].limites for c in ("politique-industrielle", "ecologique"))
+    assert "climat" in E["ecologique"].limites and "filière" in E["politique-industrielle"].limites
+    assert not any("Incomplète" in e.limites for e in E.values())
+
+
+def test_a_carbon_tax_cuts_emissions_as_the_study_of_each_school_says():
+    p = Plan("taxe", "x", (Mesure("taxe_carbone", 1.0, 2028),))
+    for e in E.values():
+        lu = lire(p, e, T.annees)
+        assert lu.emissions[T.annees.index(2027)] == 0
+        assert lu.emissions[T.annees.index(2028)] == -e.emissions.valeurs[0]
+        assert lu.emissions[T.annees.index(2032)] == -e.emissions.a(5)
+
+
+def test_one_point_of_carbon_tax_costs_per_tonne_what_the_treasury_says():
+    """62.5 EUR per tonne in its working paper 2026/1; here from the emissions and the accounts of the branches."""
+    assert prix_de_la_tonne("fr") == pytest.approx(62.5, rel=0.05)
+
+
+def test_the_uses_of_a_country_weigh_on_industry_and_emissions_as_a_whole():
+    p = poids_des_usages("fr")
+    assert p["fonctionnement"].emissions < p["investissement"].emissions < 1 < p["tva"].emissions
+    assert p["aide_industrie"].industrie > 3 and p["age"].industrie == p["age"].emissions == 1
+
+
+def test_helping_industry_works_late_or_not_at_all():
+    p = Plan("aide", "x", (Mesure("aide_industrie", -0.5, 2027),))
+    fins = {c: lire(p, e, T.annees).industrie for c, e in E.items()}
+    assert fins["politique-industrielle"][T.annees.index(2030)] == 0 < fins["politique-industrielle"][-1]
+    assert fins["orthodoxie"][-1] < 0
+
+
+def test_branches_that_keep_little_income_at_home_are_told_apart():
+    f = {x.code: x for x in filieres("fr")}
+    assert len(f) == 13 and all(0 < x.reste_ici < 100 for x in f.values())
+    assert min(f.values(), key=lambda x: x.reste_ici).code == "CD"  # refining sells imported crude
 
 
 def test_interpolation_is_flat_outside_the_known_years():
@@ -141,6 +176,7 @@ def test_the_gap_with_official_models_is_known():
     """Not a tolerance: the gaps found on 2026-12-26. If they move, the model or the data moved."""
     ecarts = {(c.choc, c.etude.split("modèle ")[-1][:7]): round(c.ecart, 1) for c in comparer_aux_modeles()}
     assert ecarts[("fonctionnement", "Mésange")] == 0.1 and ecarts[("fonctionnement", "ThreeME")] == 0.1
+    assert [ecarts[("taxe_carbone", m)] for m in ("Mésange", "ThreeME")] == [0.3, 0.3]
     assert ecarts[("tva", "Mésange")] == 0.3 and ecarts[("tva", "ThreeME")] == 0.1
 
 
@@ -158,13 +194,18 @@ def test_a_plan_file_must_be_complete(tmp_path):
 def test_the_browser_plans_match_python(monde):
     from ecran.construire import ecole_js, monde_js
 
-    p = Plan("tout", "x", (Mesure("age", 2, 2028, 8), Mesure("tva", 1, 2027, 3, 2032), Mesure("investissement", -1, 2027, 2)))
+    p = Plan("tout", "x", (Mesure("age", 2, 2028, 8), Mesure("tva", 1, 2027, 3, 2032), Mesure("investissement", -1, 2027, 2),
+                             Mesure("taxe_carbone", 1, 2028, 5), Mesure("aide_industrie", -0.5, 2027, 3, 2033)))  # fmt: skip
     vieux = [sum(v) / 100 for v in zip(*vieillissement("fr", "publie", T.annees).values(), strict=True)]
     code = (ICI / "moteur.js").read_text(encoding="utf-8") + (ICI / "plans.js").read_text(encoding="utf-8")
     entree = [[asdict(m) for m in p.mesures], [ecole_js(e) for e in E.values()], monde_js(monde, T.annees), vieux]
     code += f"\nconst [m,E,w,v]={json.dumps(entree)},d={json.dumps(asdict(DEPART))},t={json.dumps(asdict(T))};"
-    code += "\nconsole.log(JSON.stringify(E.map(e=>projeter(d,t,reglagesDuPlan(m,e,w,v,t.annees,d.recettes)))))"
-    js = json.loads(subprocess.run(["node", "-"], input=code, capture_output=True, text=True, check=True).stdout)
+    code += f"const P={json.dumps({k: asdict(x) for k, x in poids_des_usages('fr').items()})};"
+    code += "\nconsole.log(JSON.stringify([E.map(e=>projeter(d,t,reglagesDuPlan(m,e,w,v,t.annees,d.recettes))),"
+    code += "E.map(e=>empreinteDuPlan(m,e,P,t.annees))]))"
+    js, empreintes = json.loads(subprocess.run(["node", "-"], input=code, capture_output=True, text=True, check=True).stdout)
+    for e, x in zip(E.values(), empreintes, strict=True):
+        assert [x["emissions"], x["industrie"]] == [pytest.approx(y) for y in asdict(lire(p, e, T.annees)).values()]
     for e, trajectoire in zip(E.values(), js, strict=True):
         for a, b in zip(simuler(p, e, monde), trajectoire, strict=True):
             assert [b["dette"], b["interets"], b["ratio"], b["deficit"], b["pib"]] == pytest.approx(
