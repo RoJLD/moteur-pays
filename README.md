@@ -14,6 +14,7 @@ figures are found again and the outside orders of magnitude are met, which does 
 ```
 python lancer.py scenarios/hausse-des-taux.toml   # run a scenario from its parameter file
 python lancer.py controles                        # the four checks
+python lancer.py recul                            # how far past debts strayed from their deficits, for every country
 python lancer.py atlas                            # build the atlas: institutions, and who pays what to whom, in sorties/atlas.html
 python lancer.py ecran                            # build the screens in sorties/: index.html, every country; plans.html, recovery plans; simulateur.html, a reform for France
 python lancer.py pays                             # the same calculations for every country, side by side

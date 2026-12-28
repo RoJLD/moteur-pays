@@ -122,6 +122,25 @@ def afficher_pays(p: Parametres) -> None:
         print(f"{pack.NOM:14}{nombres}{choc:19.0f}  {perimetre:12} {reussis} sur 4")
 
 
+def afficher_recul() -> None:
+    """How far the debt strays from its deficits, tried on every past year."""
+    from modules.dette_publique.recul import recul
+
+    print("Erreur moyenne sur la dette, en points de PIB, si l'on avait connu la croissance et les déficits à l'avance.")
+    print("Une vraie prévision se trompe davantage : elle ignore aussi ces deux-là.\n")
+    print(f"{'':14}{'Déficit seul':>24}{'Avec le rythme récent':>26}")
+    print(f"{'':14}{'3 ans':>14}{'5 ans':>10}{'3 ans':>16}{'5 ans':>10}{'essais à 5 ans':>17}")
+    for code in PAYS:
+        pack = charger_pack(code)
+        apu = pack.charger(pack.PERIMETRES[0]).apu
+        trois, cinq = recul(apu, 3), recul(apu, 5)
+        valeurs = [e[k].ecart_moyen for k in ("deficit_seul", "rythme_recent") for e in (trois, cinq)]
+        a, b, c, d = (f"{v:.1f}".replace(".", ",") for v in valeurs)
+        print(f"{pack.NOM:14}{a:>14}{b:>10}{c:>16}{d:>10}{cinq['deficit_seul'].essais:>17}")
+    print("\nRythme récent : ce que la dette a pris en plus du déficit, en moyenne sur les cinq années d'avant.")
+    print("Les essais se chevauchent et sont peu nombreux : c'est un ordre de grandeur.")
+
+
 def afficher_plans(code_monde: str) -> int:
     """Every plan of plans/ under every school, in one world."""
     from modules.plans.hypotheses import ecoles
@@ -306,6 +325,12 @@ def main() -> int:
         return lancer_assistant(options)
     if demande == "plans" and len(options) <= 1:
         return afficher_plans(*(options or ["calme"]))
+    if demande == "recul":
+        if options:
+            print(__doc__)
+            return 2
+        afficher_recul()
+        return 0
     if demande == "modeles" and not options:
         return afficher_modeles()
     codes = [o for o in options if o in PAYS]

@@ -84,6 +84,25 @@ def test_the_french_rate_shock_exceeds_the_senates_by_the_interest_on_interest()
     assert (apres[-1].interets - avant[-1].interets) / 1e3 == pytest.approx(38, abs=0.5)
 
 
+def test_the_japanese_rate_shock_is_early_rather_than_too_strong():
+    """The ministry's three years, in bn JPY: the gap is there at once and does not widen."""
+    ministere = {2027: 800, 2028: 2100, 2029: 3800}
+    depart, t = sur_perimetre(*base("jp"), {"dette": 1_080_000})
+    paires = zip(projeter(depart, t), projeter(depart, t, Reglages(debut=2027, taux=0.01)), strict=True)
+    ecarts = {a.annee: (b.interets - a.interets) / 1e3 - ministere[a.annee] for a, b in paires if a.annee in ministere}
+    assert all(900 < e < 1400 for e in ecarts.values())
+    assert ecarts[2029] <= ecarts[2027]
+
+
+def test_italy_pays_its_old_tax_credits_beyond_its_deficit():
+    depart, t = base("it")
+    sans = projeter(depart, replace(t, placements=()))
+    assert t.placements[:5] == pytest.approx((0.021, 0.013, -0.001, -0.001, 0.0))
+    ecart = {a.annee: 100 * (a.ratio - b.ratio) for a, b in zip(projeter(depart, t), sans, strict=True)}
+    assert ecart[2026] == pytest.approx(2.1, abs=0.05)
+    assert 2.5 < ecart[2031] < 3.2  # growth wears it down
+
+
 def test_a_narrower_debt_follows_the_path_it_was_given():
     depart, t = base("us")
     chemin = projeter(*sur_perimetre(depart, t, {"ratios": [100.6, 120.2]}))
