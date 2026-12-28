@@ -1,0 +1,8 @@
+nom = "Chaque État verse 10 % de moins à ses comtés"
+# Écrite le 28 décembre 2026 avant le premier essai, sans avoir lu aucun chiffre des comtés.
+hypothese = "Si chaque État verse 10 % de moins à ses comtés, ceux-ci perdent ensemble entre 2 et 4 % de leurs recettes, moins que les districts scolaires."
+ecrite_le = 2026-12-28
+etage = "us/etages/comtes"
+
+[baisse]
+etat = 10.0

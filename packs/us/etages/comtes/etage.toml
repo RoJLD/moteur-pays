@@ -1,0 +1,38 @@
+# One kind of local government under the states. A member is not one government but all those of this kind in one
+# state, added up by the Census Bureau: the file of amounts by item code gives nothing finer without reading each unit.
+nom = "Comtés des États-Unis, par État"
+lecteur = "packs.us.etages"
+monnaie = "$"
+au_dessus = "us/etages/etats"
+annee = 2022  # a year of the Census of Governments: every government is counted, and kinds are told apart
+niveau = "5"  # the Census Bureau's level of estimate
+perimetre = "les comtés de chaque État ensemble, hors régies, magasins d'alcool et caisses de retraite"
+tolerance_addition = 1000.0  # the file is in thousands of dollars
+
+[sources]
+codes = "https://www2.census.gov/programs-surveys/gov-finances/tables/2022/2022_Individual_Unit_File.zip"
+fichier_codes = "2022_Individual_Unit_files/22statetypepu.txt"
+
+# How receipts and spending are added up from item codes: by the code's letter, the functions left out aside. The Census
+# Bureau publishes no table by kind of local government to set these sums against: they are our reading of its codes.
+[formules]
+recettes = "TABCDU"  # taxes, charges, from the federal government, from the state, from local governments, miscellaneous
+depenses = "EFGIJKLMNOPQRS"  # current operations, capital outlay, interest, assistance, paid to other governments
+capital = "FGK"  # construction, land and equipment: taken off spending, what is left is current spending
+hors = ["90", "91", "92", "93", "94"]  # liquor stores and the four utilities
+
+# What comes down, by who hands it. On the receiving side the file has one code for each and no purpose.
+[transferts]
+etat = ["C89"]
+federal = ["B89"]
+
+# What the level above says it pays: the states' own codes for money handed to local governments, in the same file.
+[miroir_codes]
+niveau = "2"
+lettres = "MQ"  # to local governments by function, and to school districts
+
+[regle]
+source = "Tax Policy Center, « What are state balanced budget requirements and how do they work? », mise à jour de janvier 2024"
+url = "https://taxpolicycenter.org/briefing-book/state-and-local-tax/fiscal-federalism-and/what-are-state-balanced"
+texte = "Aucune règle commune n'est lue pour les collectivités : la source ne parle que des États."
+reserve = "L'équilibre montré est celui des recettes générales contre les dépenses générales hors investissement, au sens du Census Bureau. Ce n'est la mesure légale d'aucune collectivité."
