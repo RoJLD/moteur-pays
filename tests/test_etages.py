@@ -193,3 +193,36 @@ def test_a_level_that_repays_nothing_prints_no_column_for_principal(capsys):
     afficher_essai(lire_essai(DEFAUT.parent / "us-aide-sociale-moins-10.toml"))
     sortie = capsys.readouterr().out
     assert "capital" not in sortie.split("Règle lue")[0] and "en % du PIB" in sortie and "Census Bureau" in sortie
+
+
+def test_local_governments_are_read_by_kind_from_files_alone_and_add_up_to_the_file_s_own_total():
+    from packs.us.etages import ecarts_au_total
+
+    tailles = {k: len(membres(f"us/etages/{k}")) for k in ("collectivites", "comtes", "villes", "districts_scolaires")}
+    assert tailles == {"collectivites": 51, "comtes": 48, "villes": 51, "districts_scolaires": 45}
+    for k in tailles:
+        assert max(abs(v) for v in ecarts_au_total(k).values()) <= 1000
+    districts = additionner(membres("us/etages/districts_scolaires"), "tout")
+    assert districts.recus["etat"] / districts.recettes == pytest.approx(0.55, abs=0.005)
+    assert "Hawaii" not in {m.nom for m in membres("us/etages/districts_scolaires")}
+
+
+def test_a_tenth_off_state_aid_costs_school_districts_twice_what_it_costs_counties():
+    pertes = {}
+    for nom in ("us-districts-scolaires-etat-moins-10", "us-comtes-etat-moins-10"):
+        avant, apres = lancer(lire_essai(DEFAUT.parent / f"{nom}.toml"))
+        pertes[nom] = perte(additionner(avant, "t"), additionner(apres, "t"))
+        if "districts" in nom:
+            par_etat = {a.nom: perte(a, b) for a, b in zip(avant, apres, strict=True)}
+            assert max(par_etat, key=par_etat.get) == "Vermont" and min(par_etat, key=par_etat.get) == "Rhode Island"
+            assert [sum(not lire(m).fonctionnement_couvert for m in x) for x in (avant, apres)] == [7, 10]
+    assert pertes == pytest.approx({"us-districts-scolaires-etat-moins-10": 0.0550, "us-comtes-etat-moins-10": 0.0262}, abs=1e-4)
+
+
+def test_the_mirror_sets_what_states_say_they_pay_school_districts_against_what_districts_say_they_get():
+    par_nom = {c.nom: c for c in controler(lire_essai(DEFAUT.parent / "us-districts-scolaires-etat-moins-10.toml"))}
+    assert par_nom["Miroir"].etat == "echec" and "7 membres sur 45" in par_nom["Miroir"].lignes[0].obtenu
+    assert "Nevada" in par_nom["Miroir"].lignes[0].note
+    assert [par_nom[k].etat for k in ("Addition", "Sans baisse", "Autre membre")] == ["ok", "ok", "ok"]
+    comtes = {c.nom: c for c in controler(lire_essai(DEFAUT.parent / "us-comtes-etat-moins-10.toml"))}
+    assert comtes["Miroir"].etat == "partiel" and "cette sorte de collectivité" in comtes["Miroir"].lignes[0].note

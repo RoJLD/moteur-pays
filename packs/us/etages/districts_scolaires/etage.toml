@@ -30,7 +30,8 @@ federal = ["B89"]
 # What the level above says it pays: the states' own codes for money handed to local governments, in the same file.
 [miroir_codes]
 niveau = "2"
-lettres = "MQ"  # to local governments by function, and to school districts
+lettres = "Q"  # what states hand school districts
+sorte = "etat"  # the kind of transfer it is set against
 
 [regle]
 source = "Tax Policy Center, « What are state balanced budget requirements and how do they work? », mise à jour de janvier 2024"

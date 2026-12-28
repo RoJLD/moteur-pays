@@ -125,14 +125,61 @@ Against the size of its economy New Mexico loses most, 0.71 % of GDP, then West 
 
 What limits the reading: almost every state must balance its operating budget, but on its own budget and by its own
 measure, which no common source gives. The balance read here is the Census Bureau's, the same for all, and is no
-state's legal one. Capital outlay taken off spending holds the little that state utilities invest. GDP is of the
+state's legal one. Capital outlay is taken off spending once what utilities and liquor stores invest is taken off it,
+since that part is not in general spending; this was settled after the first run and changes no state's reading. GDP is of the
 calendar year, accounts of fiscal years that mostly end in June. Counties, cities and school districts are another
 level, not read. Social insurance funds, utilities and liquor stores are left out.
 
 One check fails and is left failing: for California and Idaho the item codes give 4.5 and 0.8 billion dollars more
-received from other governments than the table of totals does. The two files were not revised on the same date. Nine
-other states differ too, by 16 million at most, and the fifty add up to the line published for all of them. The
-scenario reads the item codes.
+received from other governments than the table of totals does. Nine other states differ too, by 16 million at most,
+and the fifty add up to the line published for all of them. The scenario reads the item codes.
+
+Looked at again since: the gap is not peculiar to these two states or to this line. For the six states looked at, the state's own
+record in the file of units carries the same amounts as the file by item code, so the gap is between two publications,
+not inside one. The table of totals is dated September 2025, the files by code July 2026, and the survey's methodology
+says published figures are revised each year for two years. Capital outlay differs between the two in 17 states. No
+later table of totals is published to confirm that revisions are the whole story, so the check stays failing.
+
+## Below the states: counties, cities, school districts
+
+Four more files, no new code in the level: `packs/us/etages/comtes`, `villes`, `districts_scolaires` and
+`collectivites` for all local governments together. A member is every government of one kind in one state, added up by
+the Census Bureau, for 2022, a year when every government is counted. Receipts and spending are added up from item
+codes by formulas written in each file, because no table by kind of government is published to read them from.
+
+```
+python lancer.py etages scenarios/etages/us-districts-scolaires-etat-moins-10.toml
+python lancer.py etages scenarios/etages/us-comtes-etat-moins-10.toml
+```
+
+School districts draw 400 of their 728 billion dollars of receipts from their state. Each state hands its districts
+10 % less. Written blind, before any figure of school districts or of one state had been read. **Four parts held, two
+did not.**
+
+- They lose between 4 and 5.5 % of receipts together: 5.50 %, at the very edge.
+- Fewer than 46 states have school districts in the file: 45. Alaska, Hawaii, Maryland, North Carolina and Virginia
+  have none of their own, schools there belong to the state, a county or a city.
+- From under 3 % to over 7 % by state: **no**, the least hit is Rhode Island at 3.15 %; the most is Vermont at 9.75 %.
+- At least two of the five hardest hit among Vermont, New Mexico, Idaho, Minnesota, Washington, Kansas, Arkansas and
+  Delaware: four are, Vermont, Arkansas, Washington and New Mexico, with Nevada.
+- At least two of the five least hit among Illinois, Nebraska, New Hampshire, South Dakota, Texas, Pennsylvania and
+  Missouri: two are, New Hampshire and Nebraska, with Rhode Island, Connecticut and New Jersey.
+- Districts of fewer than ten states spend more than their receipts before, of more than fifteen after: seven before,
+  but **ten after, not more than fifteen**.
+
+Counties, written blind too: they lose between 2 and 4 % together, less than school districts. It held: 2.62 %.
+
+The mirror is a real one here: the states' own codes say what they hand school districts, state by state. Together
+they say 396 billion and districts say 400, but only 7 states of 45 agree within 1 %, and Nevada, Montana and Arkansas
+are off by a quarter or more. The check fails and is left failing; fiscal years that do not match and money classed
+differently by the two sides are likely reasons, not ones read in the data. For counties and cities the states do not
+say what they hand each kind, and the mirror says so.
+
+What limits the reading: a member is a sum over a state, not one district; the formulas are our reading of the codes,
+within 0.2 % of the published table for receipts of all local governments in 2022 but 2.7 % above it for spending;
+federal money that reaches schools through the state counts as the state's; no rule is read, the source speaks of
+states only. The four files hang from the states' file by name only: a cut by the federal government does not yet come
+down through the states to them.
 
 ## Checks, written before the first run
 

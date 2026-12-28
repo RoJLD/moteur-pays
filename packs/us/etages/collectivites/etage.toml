@@ -30,6 +30,7 @@ federal = ["B89"]
 [miroir_codes]
 niveau = "2"
 lettres = "MQ"  # to local governments by function, and to school districts
+sorte = "etat"  # the kind of transfer it is set against
 
 [regle]
 source = "Tax Policy Center, « What are state balanced budget requirements and how do they work? », mise à jour de janvier 2024"

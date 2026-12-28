@@ -5,7 +5,7 @@
     "url": "https://www2.census.gov/programs-surveys/state/tables/2023/2023%20ASFIN%20State%20Totals.xlsx",
     "producteur": "U.S. Census Bureau",
     "licence": "Citer le U.S. Census Bureau comme source des données d'origine seulement, comme le demande le tableau",
-    "extrait_le": "2026-12-27",
+    "extrait_le": "2026-12-28",
     "observations": 204,
     "sha256": "b6d3faa83903cd7be8d28ff34a2842fe1448b620280ba4dec7ee104786e34eac"
   },
@@ -15,9 +15,9 @@
     "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2023/2023_Individual_Unit_Files.zip",
     "producteur": "U.S. Census Bureau",
     "licence": "Citer le U.S. Census Bureau comme source des données d'origine seulement, comme le demande le tableau",
-    "extrait_le": "2026-12-27",
-    "observations": 736,
-    "sha256": "e04b1dc29880c49ee1c347b94b59956d2c9316f6061c3af752550056f60ee4df"
+    "extrait_le": "2026-12-28",
+    "observations": 799,
+    "sha256": "0d4cba826bfb2a97d3beec767d7afe4e3fc578d4f75208b7ed9d39776977a08f"
   },
   "pib": {
     "titre": "PIB par État en dollars courants, 2023, en millions de dollars",
@@ -25,7 +25,7 @@
     "producteur": "BEA",
     "licence": "Domaine public (administration fédérale américaine)",
     "url": "https://apps.bea.gov/regional/zip/SAGDP.zip",
-    "extrait_le": "2026-12-27",
+    "extrait_le": "2026-12-28",
     "observations": 60,
     "sha256": "85f2ce72362be7171f3e29a92c22a275d583249ea38f02d55027dbed3b4f91cc"
   }

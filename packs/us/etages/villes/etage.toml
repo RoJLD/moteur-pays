@@ -7,6 +7,7 @@ au_dessus = "us/etages/etats"
 annee = 2022  # a year of the Census of Governments: every government is counted, and kinds are told apart
 niveau = "6"  # the Census Bureau's level of estimate
 perimetre = "les villes et municipalités de chaque État ensemble, hors régies, magasins d'alcool et caisses de retraite"
+miroir_absent = "les États ne disent pas ce qu'ils versent à cette sorte de collectivité en particulier."
 tolerance_addition = 1000.0  # the file is in thousands of dollars
 
 [sources]
@@ -25,11 +26,6 @@ hors = ["90", "91", "92", "93", "94"]  # liquor stores and the four utilities
 [transferts]
 etat = ["C89"]
 federal = ["B89"]
-
-# What the level above says it pays: the states' own codes for money handed to local governments, in the same file.
-[miroir_codes]
-niveau = "2"
-lettres = "MQ"  # to local governments by function, and to school districts
 
 [regle]
 source = "Tax Policy Center, « What are state balanced budget requirements and how do they work? », mise à jour de janvier 2024"

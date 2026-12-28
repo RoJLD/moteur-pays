@@ -39,6 +39,24 @@ def miroir(essai: Essai) -> Controle:
     e = fiche(essai.etage)
     recu = sum(sum(m.recus.values()) for m in membres(essai.etage)) / 1e6
     publie = e.get("miroir")
+    lecteur = import_module(e["lecteur"])
+    paires = lecteur.miroir(essai.etage.rsplit("/", 1)[-1]) if hasattr(lecteur, "miroir") else None
+    if paires:
+        # Member by member: what the level above says it pays each, against what each says it gets.
+        seuil = e.get("tolerance_miroir", 0.01)
+        ecarts = {k: (paye - recu) / recu for k, (paye, recu) in paires.items() if recu}
+        hors = sorted((k for k, v in ecarts.items() if abs(v) > seuil), key=lambda k: -abs(ecarts[k]))
+        paye, recu = (sum(x[i] for x in paires.values()) / 1e6 for i in (0, 1))
+        note = f"Le niveau au-dessus dit verser {paye:_.0f} millions et les membres disent recevoir {recu:_.0f}.".replace(
+            "_", " "
+        )
+        if hors:
+            note += f" Plus grands écarts : {' ; '.join(f'{k} {100 * ecarts[k]:+.0f} %' for k in hors[:3])}."
+        obtenu = f"{len(ecarts) - len(hors)} membres sur {len(ecarts)} à moins de {100 * seuil:.0f} %"
+        ligne = Ligne(
+            "Ce que le niveau au-dessus dit verser, membre par membre", "le même", obtenu, "echec" if hors else "ok", note
+        )
+        return Controle("Miroir", [ligne])
     if not publie:
         manque = e.get("miroir_absent", "le budget du niveau au-dessus ne les distingue pas.")
         note = f"Les membres disent recevoir {recu:,.0f} millions ; ".replace(",", " ") + manque
