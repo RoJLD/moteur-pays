@@ -139,6 +139,13 @@ the 24th of the first month after the period.
 | `formulaire` | field of the form to field read, to fill the form in for the person |
 | `urgence`, `differe` | may be read without a request in an emergency; how long before the person sees it, for an inspection |
 
+## federation
+
+| Field | What it sets |
+|---|---|
+| `accord` | more than this share of the other members must sign to let one in or out, or to replace a lost key |
+| `validite`, `taille_max` | seconds during which a message can be used, and its size in bytes |
+
 ## entreprises
 
 | File | What it sets |

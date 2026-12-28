@@ -1,0 +1,5 @@
+nom = "Fédération d'institutions"
+source = "Exemple, à adapter. En France, les administrations s'échangent ce qui est strictement nécessaire à une demande (code des relations entre le public et l'administration, article L. 114-8). L'idée d'échanges signés, directs, notés des deux côtés, vient de X-Road, en Estonie. Les nombres sont notre proposition"
+accord = "1/2"  # more than half of the other members let one in, out, or give it a new key
+validite = 120  # seconds
+taille_max = 65536  # bytes
