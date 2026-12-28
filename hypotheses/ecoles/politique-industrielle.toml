@@ -1,9 +1,10 @@
 nom = "Politique industrielle"
 ordre = 5
-idee = "L'État oriente l'investissement : le réduire coûte cher, et l'effet se juge dans la durée."
-limites = "Incomplète : sans branches d'activité, ni la réindustrialisation ni le choix des filières ne sont représentés. Elle ne se distingue ici que par le poids de l'investissement"
+idee = "L'État oriente l'investissement et aide des filières choisies : l'effet passe par la productivité, donc il se juge sur quinze ans."
+limites = "En 2035, l'essentiel de ce que cette école attend n'est pas encore arrivé. L'aide est supposée aussi utile dans chaque filière : le moteur montre ce que chacune garde en France, pas laquelle réussirait"
 reaction_taux = "commission"
 age = "cor_ofce"
+emissions = "threeme_2026"
 
 [leviers]
 fonctionnement = "threeme_2026"
@@ -15,3 +16,5 @@ impot_menages = "mesange_menages"
 cotisations_employeurs = "cor_ofce"
 impot_societes = "ofce_societes"
 patrimoine = "avant_garde"
+aide_industrie = "cir_tresor"
+taxe_carbone = "threeme_2026"

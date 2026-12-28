@@ -6,7 +6,7 @@ the code. Each `extraits/manifeste.json` gives the source, licence, address, dat
 | Publisher | Where | Terms |
 |---|---|---|
 | OECD | `ocde/`, `structure/`, `flux/`, `branches/`, `menages/`, `regalien/`, and the extracts of `us`, `jp`, `kr` | CC BY 4.0, source to cite: https://www.oecd.org/en/about/terms-conditions.html |
-| OECD | `packs/monde/extraits/`: trade between countries (TiVA, 2026 edition), and each country's exports, imports and GDP | CC BY 4.0, source to cite: https://www.oecd.org/en/about/terms-conditions.html |
+| OECD | `packs/monde/extraits/`: trade between countries and with the euro area as a whole (TiVA, 2026 edition), and each country's exports, imports and GDP | CC BY 4.0, source to cite: https://www.oecd.org/en/about/terms-conditions.html |
 | ECB, with Insee, Banque de France, Destatis, Bundesbank, Istat, Banca d'Italia | `extraits/` of `fr`, `de`, `it` | free reuse, source quoted, statistics not modified: https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html |
 | Insee (quarterly public debt, series 010777616) | `packs/fr/insee/` | Licence Ouverte 2.0: https://www.insee.fr/fr/information/2008466 |
 | IMF | `fmi.csv`, all of `packs/br/`; the Government Finance Statistics are read on DBnomics, which republishes them unchanged | reuse with attribution; commercial reuse needs the IMF's permission: https://www.imf.org/en/about/copyright-and-terms |

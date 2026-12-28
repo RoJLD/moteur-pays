@@ -4,6 +4,7 @@ idee = "L'activité dépend toujours de la demande : couper dans la dépense ou 
 limites = "Les effets retenus pour le fonctionnement et l'investissement sont mesurés dans une économie en creux et tenus pour durables. Pour les prestations, la même étude donne 2,45, une valeur trop imprécise pour être reprise : l'effet français de l'OFCE la remplace"
 reaction_taux = "aucune"
 age = "cor_ofce"
+emissions = "threeme_2026"
 
 [leviers]
 fonctionnement = "gechert_creux"
@@ -15,3 +16,5 @@ impot_menages = "gechert_creux"
 cotisations_employeurs = "gechert_creux"
 impot_societes = "gechert_creux"
 patrimoine = "avant_garde"
+aide_industrie = "cir_tresor"
+taxe_carbone = "gechert_creux"

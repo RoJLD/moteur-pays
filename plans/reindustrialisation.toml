@@ -1,0 +1,16 @@
+nom = "Aider l'industrie"
+ordre = 6
+hypothese = "Un demi-point d'aide à l'industrie, payé par le fonctionnement de l'État, ne se voit presque pas dans la dette de 2035 : ses effets viennent plus tard."
+ecrite_le = 2026-12-28
+
+[[mesures]]
+levier = "aide_industrie"
+montant = -0.5
+debut = 2028
+annees = 3
+
+[[mesures]]
+levier = "fonctionnement"
+montant = 0.5
+debut = 2028
+annees = 3

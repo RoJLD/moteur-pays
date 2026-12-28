@@ -6,7 +6,7 @@ from pathlib import Path
 from modules.dette_publique.scenarios import charger_pack, multiplicateurs
 from modules.monde.commerce import RESTE
 from modules.monde.controles import controler, effet
-from modules.monde.essai import CANAUX, DEFAUT, Essai, construire, creances, emprunts, hypotheses, lancer, lire_essai
+from modules.monde.essai import CANAUX, DEFAUT, Essai, changes, construire, creances, emprunts, hypotheses, lancer, lire_essai
 from modules.monde.regles_budgetaires import lire
 from packs.monde import donnees
 
@@ -18,6 +18,7 @@ def afficher_essai(essai: Essai) -> None:
     monde, annees, matrice = lancer(essai, multiplicateur=central)
     seul = lancer(essai, liens=False, multiplicateur=central)[0]
     reference = lancer(replace(essai, chocs={}), liens=False, multiplicateur=central)[0]
+    en_jeu = changes(essai, annees)
     print(f"{essai.nom}\nHypothèse écrite avant l'essai : {essai.hypothese}\n")
     print(f"Liens : {' ; '.join(CANAUX[c] for c in essai.canaux)}.")
     print(f"Commerce de {matrice.annee}. Part des exportations de chaque pays achetée par les autres, en % :")
@@ -26,7 +27,12 @@ def afficher_essai(essai: Essai) -> None:
         parts = ", ".join(f"{noms[p]} {100 * x:.0f}" for p, x in matrice.debouches(c).items())
         print(f"  {noms[c]:14} {parts}")
     touchees = sorted(
-        ({a for choc in essai.chocs.values() for a in choc} | {a for e in essai.emprunts.values() for a in e}) & set(annees)
+        (
+            {a for choc in essai.chocs.values() for a in choc}
+            | {a for e in essai.emprunts.values() for a in e}
+            | {a for par_an in essai.cours.values() for a in par_an}
+        )
+        & set(annees)
     )
     periode = f"moyenne {touchees[0]} à {touchees[-1]}"
 
@@ -36,7 +42,11 @@ def afficher_essai(essai: Essai) -> None:
 
     def pib(resultat, c: str) -> float:
         paires = zip(resultat.rendus[c].detail, reference.rendus[c].detail, strict=True)
-        return sum(100 * (a.pib / b.pib - 1) for a, b in paires if a.annee in touchees) / len(touchees)
+        # GDP is in money: prices that left their path are taken off, so that the figure is a volume.
+        prix = dict(zip(annees, resultat.recus[c].prix or (0.0,) * len(annees), strict=True))
+        return sum(100 * (a.pib / b.pib / (1 + prix.get(a.annee, 0.0)) - 1) for a, b in paires if a.annee in touchees) / len(
+            touchees
+        )
 
     print(f"\nÉcart au fil de l'eau, {periode} : PIB en %, exportations en %, taux d'emprunt en point")
     print(f"{'':14}{'PIB seul':>10}{'PIB relié':>11}{'exportations':>14}{'taux':>8}")
@@ -44,6 +54,8 @@ def afficher_essai(essai: Essai) -> None:
         recu = monde.recus[c]
         vendu, taux = 100 * moyenne(recu.exportations), 100 * moyenne(recu.taux)
         print(f"{noms[c]:14}{pib(seul, c):10.3f}{pib(monde, c):11.3f}{vendu:14.3f}{taux:8.3f}")
+    if en_jeu:
+        afficher_changes(essai, en_jeu, monde, annees, matrice, noms, moyenne, periode)
     communs = emprunts(essai, construire(essai, central)[0], annees)
     part = {c: 100 * sum(e.part(c)[-1] for e in communs if c in e.pib) for c in essai.pays}
     print(f"\nDette publique en {annees[-1]}, en % du PIB" + (", et part de la dette commune" if communs else ""))
@@ -69,7 +81,49 @@ def afficher_essai(essai: Essai) -> None:
             )
         print(f"Repère publié : {r.repere} %, au plus {r.haut} %. {r.source}")
         print(f"Réaction des importations : {hypotheses()['elasticite_importations']['source']}")
-    print("\nNi prix, ni taux de change, ni effet des taux sur l'activité. Maquette, pas un chiffrage.")
+    if en_jeu:
+        print("\nLes monnaies bougent parce que le scénario le dit : rien ici ne dit pourquoi, ni ce qu'en font les taux.")
+        print("Ni effet des taux sur l'activité, ni mouvement de capitaux. Maquette, pas un chiffrage.")
+    else:
+        print("\nNi prix, ni taux de change, ni effet des taux sur l'activité. Maquette, pas un chiffrage.")
+
+
+def afficher_changes(essai: Essai, en_jeu, monde, annees, matrice, noms: dict[str, str], moyenne, periode: str) -> None:
+    """What the currencies that move do to each country's trade and prices, then to what its residents hold abroad."""
+    h = hypotheses()
+    bouge = ", ".join(f"{m} {max(par_an.values(), key=abs):+.0f} % au plus" for m, par_an in essai.cours.items())
+    print(f"\nMonnaies qui bougent contre celles qui ne bougent pas : {bouge}")
+    print(f"{periode}, en % : la monnaie contre celles des partenaires, puis ce que les prix font aux échanges")
+    print(f"{'':14}{'monnaie':>9}{'ventes':>9}{'achats':>9}{'solde, % PIB':>14}{'prix conso':>12}")
+    pays = construire(essai, 0.0)[0]
+    for c in essai.pays:
+        serie = range(len(annees))
+        effectif, vendu, achete = (
+            100 * moyenne(tuple(f(c, matrice, i) for i in serie))
+            for f in (en_jeu.effectif, en_jeu.exportations, en_jeu.importations)
+        )
+        solde = pays[c].ouverture * vendu - pays[c].importations * achete
+        print(f"{noms[c]:14}{effectif:9.2f}{vendu:9.2f}{achete:9.2f}{solde:14.2f}{100 * moyenne(monde.recus[c].prix):12.3f}")
+    e, r = h["elasticite_commerce_change"], h["repercussion_change_prix"]
+    print(f"Échanges : {e[essai.cas]} % de volume par % de change. {e['source']}.")
+    print("La même étude trouve en moyenne 1,5 % du PIB de solde extérieur pour 10 % de change, sur tout le commerce d'un pays.")
+    print(f"Prix : {r[essai.cas]} % par % de change. {r['source']}.")
+    print("Le commerce entre pays d'une même monnaie ne bouge pas ; le reste du monde est en euros pour sa part connue.")
+    c = creances(essai)
+    fin = max(a for par_an in essai.cours.values() for a in par_an)
+    cours = {p: essai.cours.get(en_jeu.monnaies[p], {}).get(fin, 0.0) / 100 for p in essai.pays}
+    print(
+        f"\nCe que les titres publics détenus à l'étranger gagnent en valeur avec les monnaies de {fin}, en % du PIB du détenteur"
+    )
+    print(f"{'détenteur':14}" + "".join(f"{noms[x][:12]:>13}" for x in essai.pays) + f"{'ensemble':>13}")
+    for d in (d for d in essai.pays if d in c.parts):
+        gains = {x: 100 * c.reevaluation(d, x, cours[d], cours[x]) for x in essai.pays if x in c.parts[d]}
+        cases = "".join(f"{gains[x] + 0.0:13.3f}" if x in gains else f"{'':13}" for x in essai.pays)
+        print(f"{noms[d]:14}{cases}{sum(gains.values()) + 0.0:13.3f}")
+    print(
+        f"Titres de fin {c.annee}, comme si chaque dette était toute dans la monnaie de son émetteur. Une lecture, pas un lien :"
+    )
+    print("ce gain ou cette perte ne change ici ni la dépense des détenteurs ni les taux.")
 
 
 def afficher_regles(essai: Essai, reference, monde, noms: dict[str, str]) -> None:

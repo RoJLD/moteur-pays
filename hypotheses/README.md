@@ -19,7 +19,9 @@ Every contested value has a source, and studies are never averaged: a school nam
 
 - **Which study goes with which school is our choice**, not the authors'. It is one line per measure in `ecoles/`.
 - **The schools are equal**: neither averaged nor ranked. A range between schools is not a probability.
-- The industrial and ecological schools are incomplete, and say so: industries and carbon come with wave 3.
-- Values were read on 2026-12-26 in the documents linked, through an automatic extraction of their tables. Reread the
+- A carbon tax and aid to industry are read by study, like every measure. A school also names the study that says how far a
+  carbon tax cuts emissions. Aid to industry rests on few studies: the research tax credit in France, scaled up from 0.19
+  point of GDP, and misplaced aid in China.
+- Values were read on 2026-12-26, and on 2026-12-28 for carbon and industry, in the documents linked, through an automatic extraction of their tables. Reread the
   table before quoting a value elsewhere.
 - Steps of a plan add up. A large plan in a weak economy probably costs more than the sum of its parts.

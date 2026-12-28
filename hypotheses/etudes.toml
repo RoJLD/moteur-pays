@@ -4,6 +4,7 @@
 # % at the end of each year in `annees`. A negative number is a gain. Between two years the value is interpolated; after
 # the last one it holds. More spending or a lower tax has the same effect with the opposite sign.
 # `soldes` is the public balance the same study finds after a shock that costs 1 point: the model is compared with it.
+# `emissions` is the fall in greenhouse gases (%) that the same study finds, for a carbon tax only.
 # `lecture` says what was done to the published figure when it was not taken as is.
 
 [mesange_2026]
@@ -13,9 +14,13 @@ annees = [1, 2, 5, 10, 30]
 [mesange_2026.effets]
 fonctionnement = [0.76, 1.01, 0.88, 0.54, 0.27]
 tva = [0.30, 0.65, 0.81, 0.78, 0.71]
+taxe_carbone = [0.38, 0.65, 0.76, 0.75, 0.63]
 [mesange_2026.soldes]
 fonctionnement = [-0.53, -0.34, -0.53, -0.68, -0.79]
 tva = [-0.80, -0.37, -0.37, -0.44, -0.46]
+taxe_carbone = [-0.77, -0.32, -0.30, -0.32, -0.37]
+[mesange_2026.emissions]
+taxe_carbone = [9.53, 10.9, 11.9, 11.8, 11.3]
 
 [threeme_2026]
 titre = "DG Trésor, document de travail 2026/1, modèle ThreeME de l'Ademe et de l'OFCE"
@@ -24,9 +29,57 @@ annees = [1, 2, 5, 10, 30]
 [threeme_2026.effets]
 fonctionnement = [0.68, 0.79, 0.90, 0.80, 0.46]
 tva = [0.46, 0.63, 1.08, 1.36, 1.38]
+taxe_carbone = [0.51, 0.63, 0.87, 1.03, 1.00]
 [threeme_2026.soldes]
 fonctionnement = [-0.72, -0.57, -0.49, -0.53, -0.69]
 tva = [-0.89, -0.68, -0.40, -0.33, -0.29]
+taxe_carbone = [-1.01, -0.79, -0.52, -0.44, -0.39]
+[threeme_2026.emissions]
+taxe_carbone = [2.49, 4.37, 6.32, 6.82, 6.95]
+
+[threeme_hybride]
+titre = "DG Trésor, document de travail 2026/1, modèle ThreeME hybride, qui décrit logements, véhicules et énergies"
+url = "https://www.tresor.economie.gouv.fr/Articles/5b5cdeb3-3940-4a81-85f5-354a265c18fd/files/407979ec-b663-4f49-a5cc-34ab7920cd3b"
+annees = [1, 2, 5, 10, 30]
+lecture = "Taxe de 62,5 euros par tonne, soit 1 point de PIB, gardée pour réduire le déficit, comme dans les deux autres modèles du document"
+[threeme_hybride.effets]
+taxe_carbone = [0.30, 0.01, 0.52, 1.13, 0.73]
+[threeme_hybride.soldes]
+taxe_carbone = [-0.97, -0.96, -0.62, -0.28, -0.33]
+[threeme_hybride.emissions]
+taxe_carbone = [4.47, 5.69, 7.19, 8.10, 7.74]
+
+[metcalf_stock]
+titre = "Metcalf et Stock, taxes carbone de l'Europe depuis 1990, NBER 27488"
+url = "https://www.nber.org/papers/w27488.pdf"
+annees = [1]
+lecture = "Les auteurs ne trouvent pas d'effet significatif sur le PIB : lu comme zéro. Leur marge d'erreur est large, et plusieurs pays rendaient l'argent"
+[metcalf_stock.effets]
+taxe_carbone = [0.0]
+
+[cir_tresor]
+titre = "DG Trésor, Trésor-Éco 290, crédit d'impôt recherche de 2008, sans financement"
+url = "https://www.tresor.economie.gouv.fr/Articles/7e114a21-4f00-4d51-8e58-523b99ae76aa/files/0ab81d2a-0f49-42d5-8101-85c5a37c019d"
+annees = [1, 5, 15]
+lecture = "0,6 point de PIB gagné en quinze ans pour 0,19 point d'aide, ramené à 1 point : une grande aide rend sans doute moins. Rien avant cinq ans, date où les gains de productivité apparaissent. Une aide à la recherche, pas à toute usine"
+[cir_tresor.effets]
+aide_industrie = [0.0, 0.0, 3.16]
+
+[cir_quest]
+titre = "DG Trésor, Trésor-Éco 290, crédit d'impôt recherche de 2008, modèle QUEST"
+url = "https://www.tresor.economie.gouv.fr/Articles/7e114a21-4f00-4d51-8e58-523b99ae76aa/files/0ab81d2a-0f49-42d5-8101-85c5a37c019d"
+annees = [1, 5, 15]
+lecture = "0,2 point de PIB en quinze ans pour 0,19 point d'aide, ramené à 1 point. L'aide y est payée par un impôt forfaitaire, dont l'effet reste compris dans ce chiffre"
+[cir_quest.effets]
+aide_industrie = [0.0, 0.0, 1.05]
+
+[fmi_chine]
+titre = "FMI, Perspectives d'octobre 2025, chapitre 3, encadré 3.1, d'après Garcia-Macia, Kothari et Tao"
+url = "https://www.imf.org/-/media/files/publications/weo/2025/october/english/ch3.pdf"
+annees = [1, 13]
+lecture = "En Chine de 2011 à 2023, 4 points de PIB d'aides mal réparties ont coûté jusqu'à 2 points de PIB : lu comme un demi-point par point au bout de treize ans. C'est le haut de la fourchette, dans une autre économie"
+[fmi_chine.effets]
+aide_industrie = [0.0, -0.5]
 
 [mesange_2017]
 titre = "Insee et DG Trésor, présentation de Mésange, mars 2017"
@@ -107,6 +160,7 @@ url = "https://www.boeckler.de/pdf/v_2015_07_26_gechert.pdf"
 annees = [1]
 lecture = "Multiplicateur cumulé, recalculé à partir des coefficients publiés, tenu constant dans le temps faute de profil"
 [gechert_moyen.effets]
+taxe_carbone = [0.26]
 fonctionnement = [0.59]
 investissement = [1.38]
 prestations = [0.30]
@@ -123,6 +177,7 @@ url = "https://www.boeckler.de/pdf/v_2015_07_26_gechert.pdf"
 annees = [1]
 lecture = "Même lecture, dans une économie en creux. Le tenir constant revient à supposer que la perte ne se rattrape pas"
 [gechert_creux.effets]
+taxe_carbone = [0.28]
 fonctionnement = [1.36]
 investissement = [1.78]
 prestations = [2.45]
@@ -139,6 +194,7 @@ url = "https://www.nber.org/papers/w24246.pdf"
 annees = [1, 2, 3]
 lecture = "Baisse de dépense : un demi-point pendant moins de deux ans, puis rien. Hausse d'impôt : multiplicateur cumulé de 1,5 en expansion, tenu constant. L'étude ne sépare ni les dépenses ni les impôts entre eux"
 [alesina.effets]
+taxe_carbone = [1.5, 1.5, 1.5]
 fonctionnement = [0.5, 0.5, 0.0]
 investissement = [0.5, 0.5, 0.0]
 prestations = [0.5, 0.5, 0.0]

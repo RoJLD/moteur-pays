@@ -46,6 +46,7 @@ python lancer.py droit                            # what a request for a benefit
 python lancer.py urbanisme tests/urbanisme/maison.toml  # may this house be built, what to ask for, and the tax due
 python lancer.py services                         # who pays for water, waste and transport around Angers, and what a price rise brings
 python -m modules.echanges.exemple                # one institution uses what another knows, and the person sees it
+python -m modules.federation.exemple              # two institutions on two servers, with no central base
 python -m modules.entreprises.exemple             # an invented restaurant: opening, trademark, inspection, budget
 python -m modules.agriculture.exemple             # an invented farm: request, advance, check, balance
 python -m modules.energie.exemple                 # an invented household: energy voucher, bill, unpaid bill
@@ -68,11 +69,12 @@ python lancer.py cooperative                      # an invented cooperative shop
 python lancer.py institution                      # an invented café run by an association, made only from a file that names its pieces
 python lancer.py agents                           # payslips, leave, goods and letters of two invented employers (France, 2026)
 python lancer.py commune                          # an invented municipality: council, budget, civil registers, canteen (France, 2026)
+python lancer.py continuite                       # an invented municipality under a cyberattack: its box, work on paper, back to normal
 python lancer.py collectivites                    # three invented communes, their grouping, and the prefecture that reads their acts (France, 2026)
 python lancer.py dotations                        # who gains and who loses, commune by commune, when the State's grants move (France)
 python lancer.py dotations formule                # the same grants computed by the law's own formula, commune by commune (France, 2025)
 python lancer.py fiscalite                        # declare, pay, correct and contest a tax; bring goods in (France)
-python lancer.py monde                            # countries linked by trade; add `controles` for its five checks
+python lancer.py monde                            # countries linked by trade; add `controles` for its six checks
 python lancer.py equilibre carbone=100            # which branches grow or shrink once prices have moved
 python lancer.py territoires carbone=100 rendu    # which French departments win or lose, in money and jobs
 python lancer.py prospective                      # France in 2070 under several climates, populations and productivities

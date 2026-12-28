@@ -145,6 +145,13 @@ the 24th of the first month after the period.
 | `formulaire` | field of the form to field read, to fill the form in for the person |
 | `urgence`, `differe` | may be read without a request in an emergency; how long before the person sees it, for an inspection |
 
+## federation
+
+| Field | What it sets |
+|---|---|
+| `accord` | more than this share of the other members must sign to let one in or out, or to replace a lost key |
+| `validite`, `taille_max` | seconds during which a message can be used, and its size in bytes |
+
 ## entreprises
 
 | File | What it sets |
@@ -329,6 +336,16 @@ Everyday services of a municipality.
 `services.<code>`: `unite`, `compte`, `tarif` as `[income index from which it applies, price]`, `places`, `jours` open (Monday is 0),
 `reservable = true` for a place one books. `facture_minimum`: less waits for the next bill. `revision`: when incomes are asked again.
 `conservation`: how long a family's file is kept once it uses nothing.
+
+## continuite
+
+| Field | What it sets |
+|---|---|
+| `fraicheur`, `essai` | how old a box may be, and the time between two trials of starting again from one |
+| `appuis.<code>` | whom to call; `telephone` only for a public number, the others are given when the box is made |
+| `gestes` | what to do first, in order; `heures` from the moment the attack is noticed, `appui` whom to call for it |
+| `services` | how long each can stop (`heures`), how it goes on (`papier`), sheets printed for it (`feuilles`), slips it writes (`genres`) |
+| `attente` | account for wages paid in excess, until they are taken back |
 
 ## paie
 

@@ -122,6 +122,88 @@ def _age(naissance: date, jour: date) -> int:
     return jour.year - naissance.year - ((jour.month, jour.day) < (naissance.month, naissance.day))
 
 
+# --- One reading, step by step. The first step is for whoever asks, the others for whoever keeps the data
+
+
+def raison(
+    jour: date,
+    x: Lecture,
+    ici: Institution,
+    agent: str,
+    dossier: Dossier | None,
+    urgence: str,
+    demarche: Demarche | None,
+) -> str:
+    """Why the reading is allowed, in words the person will read, or a refusal."""
+    if agent != PERSONNE:
+        ici.mandats.exiger(agent, x.droit, jour)
+    if demarche:
+        if demarche.nom not in x.procedures:
+            raise Irregularite("Cette démarche ne donne pas droit à cette lecture")
+        return f"Vous remplissez une demande : {demarche.nom}"
+    if dossier:
+        if dossier.demarche.nom not in x.procedures:
+            raise Irregularite("Cette démarche ne donne pas droit à cette lecture")
+        if dossier.institution.rpartition("/")[2] != ici.code:
+            raise Irregularite("Cette demande est faite à une autre institution")
+        if (statut := dossier.etat(jour).statut) not in (INCOMPLET, INSTRUCTION, EN_RETARD):
+            raise Irregularite(f"Cette demande n'est pas en cours d'instruction : {statut}")
+        return f"{x.finalite}, pour votre demande : {dossier.demarche.nom}"
+    if urgence.strip():
+        if not x.urgence:
+            raise Irregularite("Cette lecture n'est pas permise en urgence")
+        return f"En urgence : {urgence}"
+    if x.procedures:
+        raise Irregularite("Cette lecture demande une demande en cours")
+    return x.finalite
+
+
+def trouver(jour: date, x: Lecture, registres: Registres, traits: dict) -> str:
+    """One record and one only, or nothing: a near match would show someone else's data."""
+    if any(v in (None, "") for v in traits.values()):
+        raise Irregularite("Il manque de quoi trouver la personne")
+    trouvees = registres.retrouver(x.registre, jour, traits)
+    if len(trouvees) != 1:
+        raise Irregularite("Personne introuvable avec ces informations, ou plusieurs à la fois")
+    return trouvees[0]
+
+
+def _valeurs(jour: date, x: Lecture, registres: Registres, fiche: str) -> dict:
+    propres, valeurs = registres.lire(fiche, jour), {}
+    for champ in x.champs:
+        lien, _, code = champ.rpartition(".")
+        source = propres
+        if lien:
+            liens = [y for y in registres.liens(fiche, jour, lien) if y.de == fiche]
+            source = registres.lire(liens[0].vers, jour) if len(liens) == 1 else {}  # several: nobody chooses for the person
+        if code in source:
+            valeurs[champ] = source[code]
+    return valeurs
+
+
+def repondre(jour: date, x: Lecture, registres: Registres, fiche: str, code: str, annonce: Mapping) -> Reponse:
+    valeurs = _valeurs(jour, x, registres, fiche)
+    if x.reponse != OUI_NON:
+        return Reponse(code, valeurs)
+    if x.age_minimum is not None:
+        naissance = valeurs.get(x.champs[0])
+        return Reponse(code, oui=None if naissance is None else _age(naissance, jour) >= x.age_minimum)
+    if set(annonce) != set(x.champs):
+        raise Irregularite("Dire quelles valeurs vérifier, ni plus ni moins")
+    connues = len(valeurs) == len(x.champs)
+    return Reponse(code, oui=all(valeurs[c] == annonce[c] for c in x.champs) if connues else None)
+
+
+def en_mots(x: Lecture, registres: Registres) -> list[str]:
+    regles, noms = registres.regles, []
+    for champ in x.champs:
+        lien, _, code = champ.rpartition(".")
+        types = regles.liens[lien].vers if lien else (x.registre,)
+        nom = next(c.nom for t in types for c in regles.registres[t].champs if c.code == code)
+        noms.append(f"{nom} (réponse par oui ou non)" if x.reponse == OUI_NON else nom)
+    return noms
+
+
 class Echanges:
     def __init__(self, regles: ReglesEchanges, institutions: list[Institution]):
         self.regles, self.institutions = regles, {i.code: i for i in institutions}
@@ -157,15 +239,15 @@ class Echanges:
         code = f"lecture-{secrets.token_hex(6)}"
         fiche, sujet = None, dossier.demandeur if dossier else PERSONNE if demarche else ""
         try:
-            pourquoi = self._raison(jour, x, ici, agent, dossier, urgence, demarche)
+            pourquoi = raison(jour, x, ici, agent, dossier, urgence, demarche)
             if dossier:
                 identite = next(e for e in dossier.evenements if e["genre"] == "dépôt")["reponses"]
-            fiche = self._trouver(jour, x, la_bas.registres, {k: (identite or {}).get(v) for k, v in x.identite.items()})
-            reponse = self._repondre(jour, x, la_bas.registres, fiche, code, annonce or {})
+            fiche = trouver(jour, x, la_bas.registres, {k: (identite or {}).get(v) for k, v in x.identite.items()})
+            reponse = repondre(jour, x, la_bas.registres, fiche, code, annonce or {})
         except Irregularite as e:
             self._tracer(jour, REFUS, code, agent, ici, la_bas, fiche or "", sujet, type_, motif=str(e))
             raise
-        trace = {"champs": self._en_mots(x, la_bas.registres), "pourquoi": pourquoi, "urgence": bool(urgence and not dossier)}
+        trace = {"champs": en_mots(x, la_bas.registres), "pourquoi": pourquoi, "urgence": bool(urgence and not dossier)}
         self._tracer(jour, LECTURE, code, agent, ici, la_bas, fiche, sujet, type_, **trace)
         return reponse
 
@@ -182,86 +264,6 @@ class Echanges:
         if inconnus := set(x.formulaire) - connus:
             raise ValueError(f"the form has no field {', '.join(sorted(inconnus))}")
         return Reponse(lue.code, {f: lue.valeurs[c] for f, c in x.formulaire.items() if c in lue.valeurs})
-
-    # --- One reading, step by step
-
-    def _raison(
-        self,
-        jour: date,
-        x: Lecture,
-        ici: Institution,
-        agent: str,
-        dossier: Dossier | None,
-        urgence: str,
-        demarche: Demarche | None,
-    ) -> str:
-        """Why the reading is allowed, in words the person will read, or a refusal."""
-        if agent != PERSONNE:
-            ici.mandats.exiger(agent, x.droit, jour)
-        if demarche:
-            if demarche.nom not in x.procedures:
-                raise Irregularite("Cette démarche ne donne pas droit à cette lecture")
-            return f"Vous remplissez une demande : {demarche.nom}"
-        if dossier:
-            if dossier.demarche.nom not in x.procedures:
-                raise Irregularite("Cette démarche ne donne pas droit à cette lecture")
-            if dossier.institution.rpartition("/")[2] != ici.code:
-                raise Irregularite("Cette demande est faite à une autre institution")
-            if (statut := dossier.etat(jour).statut) not in (INCOMPLET, INSTRUCTION, EN_RETARD):
-                raise Irregularite(f"Cette demande n'est pas en cours d'instruction : {statut}")
-            return f"{x.finalite}, pour votre demande : {dossier.demarche.nom}"
-        if urgence.strip():
-            if not x.urgence:
-                raise Irregularite("Cette lecture n'est pas permise en urgence")
-            return f"En urgence : {urgence}"
-        if x.procedures:
-            raise Irregularite("Cette lecture demande une demande en cours")
-        return x.finalite
-
-    @staticmethod
-    def _trouver(jour: date, x: Lecture, registres: Registres, traits: dict) -> str:
-        """One record and one only, or nothing: a near match would show someone else's data."""
-        if any(v in (None, "") for v in traits.values()):
-            raise Irregularite("Il manque de quoi trouver la personne")
-        trouvees = registres.retrouver(x.registre, jour, traits)
-        if len(trouvees) != 1:
-            raise Irregularite("Personne introuvable avec ces informations, ou plusieurs à la fois")
-        return trouvees[0]
-
-    @staticmethod
-    def _valeurs(jour: date, x: Lecture, registres: Registres, fiche: str) -> dict:
-        propres, valeurs = registres.lire(fiche, jour), {}
-        for champ in x.champs:
-            lien, _, code = champ.rpartition(".")
-            source = propres
-            if lien:
-                liens = [y for y in registres.liens(fiche, jour, lien) if y.de == fiche]
-                source = registres.lire(liens[0].vers, jour) if len(liens) == 1 else {}  # several: nobody chooses for the person
-            if code in source:
-                valeurs[champ] = source[code]
-        return valeurs
-
-    def _repondre(self, jour: date, x: Lecture, registres: Registres, fiche: str, code: str, annonce: Mapping) -> Reponse:
-        valeurs = self._valeurs(jour, x, registres, fiche)
-        if x.reponse != OUI_NON:
-            return Reponse(code, valeurs)
-        if x.age_minimum is not None:
-            naissance = valeurs.get(x.champs[0])
-            return Reponse(code, oui=None if naissance is None else _age(naissance, jour) >= x.age_minimum)
-        if set(annonce) != set(x.champs):
-            raise Irregularite("Dire quelles valeurs vérifier, ni plus ni moins")
-        connues = len(valeurs) == len(x.champs)
-        return Reponse(code, oui=all(valeurs[c] == annonce[c] for c in x.champs) if connues else None)
-
-    @staticmethod
-    def _en_mots(x: Lecture, registres: Registres) -> list[str]:
-        regles, noms = registres.regles, []
-        for champ in x.champs:
-            lien, _, code = champ.rpartition(".")
-            types = regles.liens[lien].vers if lien else (x.registre,)
-            nom = next(c.nom for t in types for c in regles.registres[t].champs if c.code == code)
-            noms.append(f"{nom} (réponse par oui ou non)" if x.reponse == OUI_NON else nom)
-        return noms
 
     @staticmethod
     def _tracer(

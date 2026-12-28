@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plans de redressement</title>
-<meta name="claude:search" content="Comparateur de plans de redressement de la France. On compose deux plans, dépenses, impôts, investissement et retraites, et la page montre ce que devient la dette, l'activité et le déficit jusqu'en 2035 sous sept écoles économiques, avec la fourchette entre elles. Chaque valeur renvoie à une étude. Une fiche résume chaque plan.">
+<meta name="claude:search" content="Comparateur de plans de redressement de la France. On compose deux plans, dépenses, impôts, taxe carbone, aide à l'industrie, investissement et retraites, et la page montre ce que deviennent la dette, l'activité, les émissions et l'industrie jusqu'en 2035 sous sept écoles économiques, avec la fourchette entre elles. Chaque valeur renvoie à une étude. Une fiche résume chaque plan.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#eef2f2);--mute:light-dark(#565d63,#a3afb1);--rule:light-dark(#d5d9da,#2c383b);--teal:light-dark(#0b5d63,#4fb3b9);--teal2:light-dark(#0b5d63,#0a474c);--wash:light-dark(#e9f1f1,#142225);--btn:light-dark(#fff,#0d1416);--a:light-dark(#257de0,#338ced);--b:light-dark(#f47230,#e76624);--neg:light-dark(#b3541e,#e08a52)}
@@ -60,18 +60,21 @@ details{border-top:1px solid var(--rule);padding:12px 0}summary{cursor:pointer;f
 <div class="legende"><span><i class="point a"></i>Plan A</span><span><i class="point b"></i>Plan B</span><span><i class="tiret"></i>Sans plan</span></div>
 <div class="petits" id="petits"></div>
 <h3 style="margin-top:32px">Les mêmes résultats en chiffres, en 2035</h3>
-<div class="scroll"><table id="table" style="--bg:var(--wash)"></table></div></section>
+<div class="scroll"><table id="table" style="--bg:var(--wash)"></table></div><p class="mute" style="margin-top:10px"><small>Dette, déficit et intérêts en % du PIB. Activité, émissions et industrie en %, par rapport à la même année sans plan.</small></p></section>
 <section><h2>Ce qui pèse le plus dans le résultat</h2>
 <p><span>Une hypothèse à la fois va d'un bout à l'autre de ce que disent les études, les autres restent celles de l'école choisie. Plus la barre est longue, plus le résultat tient à cette hypothèse.</span></p>
 <div class="reglages" style="margin-bottom:16px"><div><label for="p-ecole">École</label><select id="p-ecole"></select></div><div><label for="p-plan">Plan</label><select id="p-plan"><option value="0">Plan A</option><option value="1">Plan B</option></select></div></div>
 <div id="poids"></div></section>
+<section><h2>Choisir les filières à aider</h2>
+<p><span>Une aide ne vaut pas la même chose selon la branche. Certaines gardent en France l'essentiel de ce qu'elles vendent, d'autres le reversent à des fournisseurs étrangers. Et une taxe carbone ne les touche pas également.</span></p>
+<div class="scroll"><table id="filieres"></table></div><p class="mute" style="margin-top:10px"><small id="n-filieres"></small></p></section>
 <section class="wash"><h2>À regarder à côté de la dette</h2>
 <p><span>Un plan peut réduire la dette et dégrader le reste. Ces chiffres décrivent la situation actuelle : le modèle ne calcule pas ce qu'un plan leur ferait.</span></p>
 <div class="scroll"><table id="bord" style="--bg:var(--wash)"></table></div></section>
 <section><h2>D'où viennent les hypothèses</h2>
 <div class="duo"><div id="ecoles"></div><div><h3>Comparé aux modèles officiels</h3><p class="mute"><small>Solde public hors intérêts, en points de PIB, après une mesure permanente qui coûte 1 point. L'effet sur le PIB vient de l'étude, seul le solde met ce calcul à l'épreuve.</small></p><div class="scroll"><table id="modeles"></table></div>
 <p style="margin-top:14px"><small id="n-modeles"></small></p>
-<h3 style="margin-top:26px">Ce qui manque</h3><ul><li>Les effets s'additionnent. Un grand plan dans une économie faible coûte sans doute plus cher que la somme de ses parties.</li><li>L'activité perdue est un écart au PIB. L'emploi, les prix et les revenus de chacun ne sont pas calculés.</li><li>La qualité des services publics, le carbone et les branches d'activité ne sont pas représentés.</li><li>Quelle étude correspond à quelle école est un choix fait ici, pas celui des auteurs.</li></ul></div></div></section>
+<h3 style="margin-top:26px">Ce qui manque</h3><ul><li>Les effets s'additionnent. Un grand plan dans une économie faible coûte sans doute plus cher que la somme de ses parties.</li><li>L'activité perdue est un écart au PIB. L'emploi, les prix et les revenus de chacun ne sont pas calculés.</li><li>Les émissions et l'industrie sont lues par les branches d'activité, à recettes de fabrication fixes. Seule la taxe carbone fait changer d'énergie. Les dégâts du climat évités ne sont pas comptés.</li><li>L'aide à l'industrie agit sur quinze ans dans les études : en 2035, on n'en voit qu'une partie.</li><li>La qualité des services publics n'est pas représentée.</li><li>Quelle étude correspond à quelle école est un choix fait ici, pas celui des auteurs.</li></ul></div></div></section>
 </main>
 <main id="fiche" hidden><header><div class="corps"><div class="boutons"><button type="button" id="retour">Revenir à la comparaison</button><button type="button" id="copier">Copier le texte de la fiche</button></div><div id="f-corps"></div></div></header></main>
 <div id="bulle" hidden></div>
@@ -84,7 +87,7 @@ const n=(x,d=0)=>(x<0&&+x.toFixed(d)?'−':'')+Math.abs(x).toLocaleString('fr-FR
 const fin2=x=>Math.abs(x*10-Math.round(x*10))>1e-6?2:1;
 const signe=(x,d=0)=>(+x.toFixed(d)>0?'+':'')+n(x,d);
 const T=D.trajectoire,A=T.annees,FIN=A.at(-1),K=Object.keys(D.leviers),PIB=D.depart.pib/1e5;
-const MES={dette:{nom:'Dette',u:'% du PIB',d:0,v:(x)=>100*x.ratio},activite:{nom:'Activité',u:'% du PIB, écart avec « sans plan »',d:1,v:(x,s)=>100*(x.pib/s.pib-1)},deficit:{nom:'Déficit',u:'% du PIB',d:1,v:x=>100*x.deficit},interets:{nom:"Charge d'intérêts",u:'% du PIB',d:1,v:x=>100*x.interets/x.pib}};
+const MES={dette:{nom:'Dette',u:'% du PIB',d:0,v:(x)=>100*x.ratio},activite:{nom:'Activité',u:'% du PIB, écart avec « sans plan »',d:1,v:(x,s)=>100*(x.pib/s.pib-1)},deficit:{nom:'Déficit',u:'% du PIB',d:1,v:x=>100*x.deficit},interets:{nom:"Charge d'intérêts",u:'% du PIB',d:1,v:x=>100*x.interets/x.pib},emissions:{nom:'Émissions',u:'%, écart avec « sans plan »',d:1,v:x=>x.emissions},industrie:{nom:'Industrie',u:'% du revenu de l\'industrie, écart avec « sans plan »',d:1,v:x=>x.industrie}};
 const copie=o=>JSON.parse(JSON.stringify(o));
 const vide={montant:0,debut:2028,annees:6,fin:null};
 // A plan on screen holds one line per measure; a preset holds several of the same one only if its file does.
@@ -92,7 +95,7 @@ const depuis=p=>({code:p.code,nom:p.nom,hypothese:p.hypothese,m:Object.fromEntri
 let E={plans:[depuis(D.plans[1]),depuis(D.plans[2])],edite:0,mesure:'dette',monde:0,age:'publie',ecole:'neo-keynesienne',poids:0};
 const actives=p=>K.filter(k=>p.m[k].montant).map(k=>({...p.m[k],levier:k}));
 const vieuxDe=a=>A.map((_,i)=>Object.values(D.ages[a].postes).reduce((t,x)=>t+x[i],0)/100);
-const calcul=(mesures,e,age=E.age)=>projeter(D.depart,T,reglagesDuPlan(mesures,e,D.mondes[E.monde],vieuxDe(age),A,D.depart.recettes));
+const calcul=(mesures,e,age=E.age)=>{const x=empreinteDuPlan(mesures,e,D.poids,A);return projeter(D.depart,T,reglagesDuPlan(mesures,e,D.mondes[E.monde],vieuxDe(age),A,D.depart.recettes)).map((a,i)=>({...a,emissions:x.emissions[i],industrie:x.industrie[i]}))};
 const lettre=i=>'Plan '+'AB'[i];
 const unite=k=>D.leviers[k].unite?'an':'pt';
 const presse=(id,k)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===String(k)));
@@ -152,8 +155,8 @@ function petits(){
   });
 }
 function table(){
-  const c=[['Dette',MES.dette],['Activité',MES.activite],['Déficit',MES.deficit],['Intérêts',MES.interets]];
-  $('table').innerHTML=`<thead><tr><th class="name">En % du PIB</th>${c.flatMap(([t])=>[0,1].map(i=>`<th>${t}, ${'AB'[i]}</th>`)).join('')}<th>Dette sans plan</th></tr></thead><tbody>`+R.map(r=>`<tr><td class="name">${esc(r.e.nom)}</td>${c.flatMap(([,m])=>r.p.map(t=>`<td>${m===MES.activite?signe(m.v(t.at(-1),r.sans.at(-1)),1):n(m.v(t.at(-1),r.sans.at(-1)),m.d)}</td>`)).join('')}<td>${n(100*r.sans.at(-1).ratio)}</td></tr>`).join('')+'</tbody>';
+  const c=[['Dette',MES.dette],['Activité',MES.activite],['Déficit',MES.deficit],['Intérêts',MES.interets],['Émissions',MES.emissions],['Industrie',MES.industrie]];
+  $('table').innerHTML=`<thead><tr><th class="name">École</th>${c.flatMap(([t])=>[0,1].map(i=>`<th>${t}, ${'AB'[i]}</th>`)).join('')}<th>Dette sans plan</th></tr></thead><tbody>`+R.map(r=>`<tr><td class="name">${esc(r.e.nom)}</td>${c.flatMap(([,m])=>r.p.map(t=>`<td>${[MES.activite,MES.emissions,MES.industrie].includes(m)?signe(m.v(t.at(-1),r.sans.at(-1)),1):n(m.v(t.at(-1),r.sans.at(-1)),m.d)}</td>`)).join('')}<td>${n(100*r.sans.at(-1).ratio)}</td></tr>`).join('')+'</tbody>';
 }
 const NOMP={reaction_taux:'Réaction des taux à la dette',vieillissement:'Vieillissement'};
 function poids(){
@@ -164,7 +167,7 @@ function poids(){
   const x=l.map(([k,v])=>[k,Math.min(...v),Math.max(...v)]).sort((p,q)=>(q[2]-q[1])-(p[2]-p[1])),a=Math.min(...x.map(v=>v[1])),b=Math.max(...x.map(v=>v[2]),a+1);
   $('poids').innerHTML=x.map(([k,p,q])=>`<div class="ecart"><span>${esc(k)}</span><span><i style="margin-left:${97*(p-a)/(b-a)}%;width:${97*(q-p)/(b-a)}%"></i></span><span>${n(p)} à ${n(q)} %</span></div>`).join('')+`<small>Dette en ${FIN}, en % du PIB, sous l'école choisie.</small>`;
 }
-const bornesM=k=>k==='age'?[-2,4,1]:[-3,Math.max(1,Math.min(3,Math.floor(D.assiettes[k]))),.05];
+const bornesM=k=>k==='age'?[-2,4,1]:[-3,D.assiettes[k]<1?Math.floor(20*D.assiettes[k])/20:Math.min(3,Math.floor(D.assiettes[k])),.05];
 function editeur(){
   const p=E.plans[E.edite];
   $('mesures').innerHTML=K.map(k=>{const l=D.leviers[k],[a,b,s]=bornesM(k),ans=(x,y,v,t)=>Array.from({length:y-x+1},(_,i)=>`<option value="${x+i}" ${x+i===v?'selected':''}>${t(x+i)}</option>`).join('');
@@ -175,16 +178,18 @@ function editeur(){
 function legendes(){
   const p=E.plans[E.edite];
   K.forEach(k=>{const l=D.leviers[k],v=p.m[k].montant;$('o-'+k).textContent=v?signe(v,k==='age'?0:fin2(v))+' '+unite(k)+(Math.abs(v)>1&&k==='age'?'s':''):'aucun';
-    $('n-'+k).textContent=(v?(v>0?l.plus:l.moins)+'. ':'')+(D.assiettes[k]?`Pèse ${n(D.assiettes[k],1)} % du PIB en ${D.annee_assiettes}.`:'Un an de plus ou de moins avant la retraite.');$('d-'+k).hidden=!v});
+    $('n-'+k).textContent=(v?(v>0?l.plus:l.moins)+'. ':'')+(D.assiettes[k]?`Pèse ${n(D.assiettes[k],1)} % du PIB en ${D.annee_assiettes}.${l.precision?` ${l.precision}.`:''}${k==='taxe_carbone'&&v?` Soit environ ${n(Math.abs(v)*D.prix_tonne)} € par tonne sur toutes les émissions.`:''}`:'Un an de plus ou de moins avant la retraite.');$('d-'+k).hidden=!v});
   const t=K.filter(k=>k!=='age').reduce((s,k)=>s+p.m[k].montant,0);
   $('total').innerHTML=`<b>${lettre(E.edite)}, ${esc(p.nom.toLowerCase())} : ${signe(t,fin2(t))} point${Math.abs(t)>=2?'s':''} de PIB</b> une fois tout en place, hors âge de la retraite et avant effet sur l'activité, soit environ ${n(t*PIB)} Md€ par an au PIB de 2025.`;
 }
 const SRC=k=>{const s=D.etudes[k];return`<a href="${esc(s.url)}">${esc(s.titre)}</a>`};
 function fixes(){
   $('un-point').textContent=n(PIB)+' Md€';
-  $('ecoles').innerHTML='<h3>Les sept écoles, à égalité</h3>'+D.ecoles.map(e=>`<details><summary>${esc(e.nom)}</summary><p>${esc(e.idee)}</p>${e.limites?`<p class="mute">${esc(e.limites)}.</p>`:''}<ul>${K.filter(k=>k!=='age').map(k=>{const q=e.leviers[k];return`<li>${esc(D.leviers[k].nom)} : ${[1,2,5].map(a=>n(interpoler(q.annees,q.valeurs,a),2)).join(', ')}. <small>${SRC(q.etude)}</small></li>`}).join('')}<li>Réaction des taux : ${n(e.reaction_taux,1)} centième${e.reaction_taux>=2?'s':''} de point par point de dette.</li></ul><small>Perte de PIB en %, après 1, 2 et 5 ans, pour 1 point de PIB d'effort.</small></details>`).join('')+'<details><summary>Comment les études ont été lues</summary><ul>'+Object.entries(D.etudes).filter(([,s])=>s.lecture).map(([k,s])=>`<li>${SRC(k)} : <small>${esc(s.lecture)}.</small></li>`).join('')+'</ul></details>';
-  $('modeles').innerHTML='<thead><tr><th class="name">Mesure et modèle</th><th>Un an, publié</th><th>Ici</th><th>5 ans, publié</th><th>Ici</th></tr></thead><tbody>'+D.modeles.map(m=>{const i=m.annees.indexOf(5);return`<tr><td class="name">${esc(D.leviers[m.choc].nom)}<br><small>${/ThreeME/.test(m.etude)?'ThreeME':'Mésange'}</small></td>${[m.publie[0],m.obtenu[0],m.publie[i],m.obtenu[i]].map(x=>`<td>${n(x,2)}</td>`).join('')}</tr>`}).join('')+'</tbody>';
-  $('n-modeles').textContent="Le calcul est proche des modèles pour la dépense. Il sous-estime ce qu'une baisse de TVA ou de cotisations rapporte en retour, donc il est trop favorable aux hausses d'impôts, de 0,4 point au plus.";
+  $('ecoles').innerHTML='<h3>Les sept écoles, à égalité</h3>'+D.ecoles.map(e=>`<details><summary>${esc(e.nom)}</summary><p>${esc(e.idee)}</p>${e.limites?`<p class="mute">${esc(e.limites)}.</p>`:''}<ul>${K.filter(k=>k!=='age').map(k=>{const q=e.leviers[k];return`<li>${esc(D.leviers[k].nom)} : ${[1,2,5].map(a=>n(interpoler(q.annees,q.valeurs,a),2)).join(', ')}. <small>${SRC(q.etude)}</small></li>`}).join('')}<li>Émissions évitées par 1 point de taxe carbone : ${[1,2,5].map(a=>n(interpoler(e.emissions.annees,e.emissions.valeurs,a),1)).join(', ')} %. <small>${SRC(e.emissions.etude)}</small></li><li>Réaction des taux : ${n(e.reaction_taux,1)} centième${e.reaction_taux>=2?'s':''} de point par point de dette.</li></ul><small>Perte de PIB en %, après 1, 2 et 5 ans, pour 1 point de PIB d'effort.</small></details>`).join('')+'<details><summary>Comment les études ont été lues</summary><ul>'+Object.entries(D.etudes).filter(([,s])=>s.lecture).map(([k,s])=>`<li>${SRC(k)} : <small>${esc(s.lecture)}.</small></li>`).join('')+'</ul></details>';
+  $('modeles').innerHTML='<thead><tr><th class="name">Mesure et modèle</th><th>Un an, publié</th><th>Ici</th><th>5 ans, publié</th><th>Ici</th></tr></thead><tbody>'+D.modeles.map(m=>{const i=m.annees.indexOf(5);return`<tr><td class="name">${esc(D.leviers[m.choc].nom)}<br><small>${/hybride/.test(m.etude)?'ThreeME hybride':/ThreeME/.test(m.etude)?'ThreeME':'Mésange'}</small></td>${[m.publie[0],m.obtenu[0],m.publie[i],m.obtenu[i]].map(x=>`<td>${n(x,2)}</td>`).join('')}</tr>`}).join('')+'</tbody>';
+  $('n-modeles').textContent="Le calcul est proche des modèles pour la dépense. Il sous-estime ce qu'une baisse de TVA, de cotisations ou de taxe carbone rapporte en retour, donc il est trop favorable aux hausses d'impôts, de 0,4 point au plus.";
+  $('filieres').innerHTML='<thead><tr><th class="name">Branche</th><th>Reste en France, pour 100 € vendus</th><th>Émissions, tonnes par million d\'euros vendu</th><th>Hausse de ses prix, 1 point de taxe carbone</th></tr></thead><tbody>'+D.filieres.map(f=>`<tr><td class="name">${esc(f.nom)}</td><td>${n(f.reste_ici)} €</td><td>${n(f.tonnes)}</td><td>${n(f.hausse_prix,1)} %</td></tr>`).join('')+'</tbody>';
+  $('n-filieres').textContent=`Fournisseurs français compris, comptes de ${D.annee_branches}. La hausse des prix suppose une taxe d'environ ${n(D.prix_tonne)} € par tonne, répercutée en entier, avant que personne ne change ses achats. Ce tableau ne dit pas quelle filière réussirait.`;
   const pays=Object.keys(D.indicateurs.chomage.pays);
   $('bord').innerHTML=`<thead><tr><th class="name">Indicateur</th>${pays.map(p=>`<th>${esc(p)}</th>`).join('')}</tr></thead><tbody>`+Object.values(D.indicateurs).map(x=>`<tr><td class="name">${esc(x.nom)}<br><small>${esc(x.unite)}</small></td>${pays.map(p=>x.pays[p]?`<td>${n(x.pays[p][1],1)}<br><small>${x.pays[p][0]}</small></td>`:'<td>non publié</td>').join('')}</tr>`).join('')+'</tbody>';
 }
@@ -198,15 +203,15 @@ function contenu(i){
   const p=E.plans[i],ms=actives(p),b=bornes(i),s=R.map(r=>100*r.sans.at(-1).ratio),act=R.map(r=>MES.activite.v(r.p[i].at(-1),r.sans.at(-1))),mo=D.mondes[E.monde];
   return{titre:p.nom,resume:`La dette irait ${entre(b)} du PIB en ${FIN} selon l'école. Sans plan, elle irait ${entre([Math.min(...s),Math.max(...s)])}. L'activité serait de ${signe(Math.min(...act),1)} à ${signe(Math.max(...act),1)} % par rapport à la même année sans plan.`,
     mesures:ms.length?ms.map(phrase):['Aucune mesure'],
-    resultats:R.map(r=>[r.e.nom,n(100*r.p[i].at(-1).ratio),signe(MES.activite.v(r.p[i].at(-1),r.sans.at(-1)),1),n(100*r.p[i].at(-1).deficit,1)]),
+    resultats:R.map(r=>[r.e.nom,n(100*r.p[i].at(-1).ratio),signe(MES.activite.v(r.p[i].at(-1),r.sans.at(-1)),1),n(100*r.p[i].at(-1).deficit,1),signe(r.p[i].at(-1).emissions,1),signe(r.p[i].at(-1).industrie,1)]),
     hypotheses:[mo.description||"Croissance, prix et taux des hypothèses du Gouvernement et du Sénat, sans choc.",E.age==='aucun'?'Vieillissement non pris en compte.':`Vieillissement : ${D.ages[E.age].nom.toLowerCase()}.`,"L'effet de chaque mesure sur l'activité vient d'une étude publiée, différente selon l'école. Les écoles sont à égalité, sans moyenne."],
-    limites:["Des ordres de grandeur pour débattre, pas un chiffrage officiel. "+D.mention+".","L'emploi, les revenus de chacun, la qualité des services et le carbone ne sont pas calculés.","Les hausses de TVA et de cotisations sont jugées trop favorablement, de 0,4 point de PIB par point au plus.","Les écoles politique industrielle et écologique sont incomplètes."]};
+    limites:["Des ordres de grandeur pour débattre, pas un chiffrage officiel. "+D.mention+".","L'emploi, les revenus de chacun, la qualité des services et les dégâts du climat évités ne sont pas calculés.","Les hausses de TVA, de cotisations et de taxe carbone sont jugées trop favorablement, de 0,4 point de PIB par point au plus.","Les effets d'une aide à l'industrie viennent en grande partie après 2035."]};
 }
 function fiche(){
   const c=contenu(ouverte),li=x=>'<ul>'+x.map(y=>`<li>${esc(y)}</li>`).join('')+'</ul>';
-  $('f-corps').innerHTML=`<h1>${esc(c.titre)}</h1><p style="font-size:19px">${esc(c.resume)}</p><h2 style="margin-top:28px">Ce que contient le plan</h2>${li(c.mesures)}<h2 style="margin-top:28px">Ce qu'il donne en ${FIN}</h2><div class="scroll"><table><thead><tr><th class="name">École</th><th>Dette, % du PIB</th><th>Activité, écart en %</th><th>Déficit, % du PIB</th></tr></thead><tbody>${c.resultats.map(r=>`<tr>${r.map((x,j)=>`<td${j?'':' class="name"'}>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><h2 style="margin-top:28px">Sur quoi il repose</h2>${li(c.hypotheses)}<h2 style="margin-top:28px">Ce qu'il ne dit pas</h2>${li(c.limites)}`;
+  $('f-corps').innerHTML=`<h1>${esc(c.titre)}</h1><p style="font-size:19px">${esc(c.resume)}</p><h2 style="margin-top:28px">Ce que contient le plan</h2>${li(c.mesures)}<h2 style="margin-top:28px">Ce qu'il donne en ${FIN}</h2><div class="scroll"><table><thead><tr><th class="name">École</th><th>Dette, % du PIB</th><th>Activité, écart en %</th><th>Déficit, % du PIB</th><th>Émissions, écart en %</th><th>Industrie, écart en %</th></tr></thead><tbody>${c.resultats.map(r=>`<tr>${r.map((x,j)=>`<td${j?'':' class="name"'}>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><h2 style="margin-top:28px">Sur quoi il repose</h2>${li(c.hypotheses)}<h2 style="margin-top:28px">Ce qu'il ne dit pas</h2>${li(c.limites)}`;
 }
-function texte(i){const c=contenu(i),l=x=>x.map(y=>'- '+y).join('\n');return`${c.titre}\n\n${c.resume}\n\nCe que contient le plan\n${l(c.mesures)}\n\nCe qu'il donne en ${FIN}\n${l(c.resultats.map(r=>`${r[0]} : dette ${r[1]} % du PIB, activité ${r[2]} %, déficit ${r[3]} % du PIB`))}\n\nSur quoi il repose\n${l(c.hypotheses)}\n\nCe qu'il ne dit pas\n${l(c.limites)}\n`}
+function texte(i){const c=contenu(i),l=x=>x.map(y=>'- '+y).join('\n');return`${c.titre}\n\n${c.resume}\n\nCe que contient le plan\n${l(c.mesures)}\n\nCe qu'il donne en ${FIN}\n${l(c.resultats.map(r=>`${r[0]} : dette ${r[1]} % du PIB, activité ${r[2]} %, déficit ${r[3]} % du PIB, émissions ${r[4]} %, industrie ${r[5]} %`))}\n\nSur quoi il repose\n${l(c.hypotheses)}\n\nCe qu'il ne dit pas\n${l(c.limites)}\n`}
 function route(){
   const h=location.hash.slice(1),i={'fiche-a':0,'fiche-b':1}[h],p=D.plans.find(x=>'fiche-'+x.code===h),voir=i!==undefined||!!p;
   if(p){E.plans[0]=depuis(p);ouverte=0;editeur();tout()}else if(i!==undefined)ouverte=i;

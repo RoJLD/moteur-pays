@@ -1,0 +1,16 @@
+nom = "Taxe carbone et investissement"
+ordre = 5
+hypothese = "Un point de taxe carbone qui paie un point d'investissement public baisse les émissions sous toutes les écoles, sans alléger la dette."
+ecrite_le = 2026-12-28
+
+[[mesures]]
+levier = "taxe_carbone"
+montant = 1.0
+debut = 2028
+annees = 5
+
+[[mesures]]
+levier = "investissement"
+montant = -1.0
+debut = 2028
+annees = 5

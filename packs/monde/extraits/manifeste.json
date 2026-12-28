@@ -58,5 +58,15 @@
     "extrait_le": "2026-12-27",
     "observations": 303,
     "sha256": "89dc22b393c4526247b2f5e3e4f89b5a336902b5512ca8b6d203c6a9e9975d81"
+  },
+  "commerce_zones": {
+    "titre": "Exportations et importations brutes de biens et services avec une union monétaire entière, en millions de dollars",
+    "source": "OCDE, Échanges en valeur ajoutée (TiVA), édition 2026, jeu DF_MAINLV",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/EXGR+IMGR.DEU+FRA+ITA+JPN+KOR+USA._T.EA21..A?startPeriod=2015&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-28",
+    "observations": 120,
+    "sha256": "7ba91914a09160a42c01e33bf5a87169198966619d0e4676d061afd0c6d8ab01"
   }
 }

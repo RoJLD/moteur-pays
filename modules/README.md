@@ -14,8 +14,14 @@ rise with the debt, ageing, indexed bonds, cash reserves (`emprunts_an`). With a
 
 `python lancer.py modeles` gives the engine the GDP path of Mésange or ThreeME and compares the public balance found.
 Spending comes within 0.15 point of GDP of both. A VAT cut costs 0.3 point too much against Mésange, and lower employer
-contributions 0.4: the engine misses what jobs and prices bring back to the budget, so it is too harsh on tax cuts, and too
+contributions 0.4, a carbon tax 0.3 against both: the engine misses what jobs and prices bring back to the budget, so it is too harsh on tax cuts, and too
 kind to tax rises.
+
+`plans/branches.py` then says what a plan does to emissions and to industry. Activity lost through what households, public
+services or investors buy falls on the branches that supply them, with fixed recipes. A carbon tax follows instead the study
+its school names, which includes the change of fuels. One point of GDP of it comes to 61 euros per tonne here, 62.5 in the
+Treasury's paper. Climate damage avoided is not counted, and the revenue does not shrink with emissions beyond what lost
+activity takes away.
 
 `organisations/` says who can stop a decision in the UN, IMF, EU, NATO or WTO, and counts any vote there, with the counting of
 `deliberation/`. `traites/` holds published series against what a treaty promises; its verdicts are not legal findings.
@@ -203,8 +209,8 @@ between them. `python -m modules.registres.exemple` runs an invented one.
   common number. A yes or no can replace a date of birth.
 - Each reading, refused ones too, leaves the same line on both sides. The person sees who read what and why, and can have it looked
   into by someone else than its author. The log never holds what was read.
-- Not here: checking who is asking (password, certificate), the network between two machines, and encryption. `app/` keeps its own
-  log of readings inside a group.
+- Not here: checking who is asking (password). `app/` keeps its own log of readings inside a group.
+- `federation/` does the same between separate machines, with signed messages and a list of members that nobody owns: see its README.
 
 `demarches/droit.py` answers "what am I entitled to?" with the dated rules of the country, on the day of the request.
 
@@ -294,6 +300,8 @@ See their READMEs.
 
 `commune/` runs a municipality: council, budget, staff, civil registers and everyday services, tied together: see its README.
 
+`continuite/` keeps a municipality working when its machines no longer answer: see its README.
+
 ## Taxes and customs
 
 `fiscalite/` holds the tax account of a person or a firm, from the return to the appeal, the customs duties of an import, and the choice
@@ -308,7 +316,7 @@ total and does not react.
 
 ```
 python lancer.py monde                                                 # a German stimulus; France and Italy linked
-python lancer.py monde controles                                       # the five checks
+python lancer.py monde controles                                       # the six checks
 python lancer.py monde scenarios/monde/six-pays.toml                   # the same with the six countries
 python lancer.py monde scenarios/monde/relance-americaine.toml         # an American stimulus
 python lancer.py monde scenarios/monde/relance-allemande-zone-euro.toml  # with the euro area's shared interest rate
@@ -381,7 +389,53 @@ The ECB's EAGLE model finds under 0.1 % for the rest of the euro area after such
 react, and 0.25 % at most when they are held. That estimate is for the rest of the euro area, not France, and its model has
 prices: the comparison gives an order of magnitude and no more.
 
-Left out: prices and inflation, exchange rates, what holders of a debt do when it worries them, what a higher rate does to activity, and any reaction
+### A currency that moves
+
+```
+python lancer.py monde scenarios/monde/euro-plus-10.toml  # the euro is worth 10 % more against every other currency
+```
+
+A third channel, `canaux = ["commerce", "changes"]`, lets a scenario say what a currency is worth each year, in % away
+from its path, against the currencies that do not move (`[change.EUR]`). Nothing says why it moves. Two things follow.
+
+- **Trade.** When the buyer's currency gains 1 % on the seller's, the buyer buys 0.18 % more from that seller. Each flow
+  is moved once, from the buyer's side, so every sale keeps its buyer and the world still closes. Trade inside one
+  currency does not move. The figure is our product of two of Leigh and others (IMF, 2017): the share of an
+  exchange-rate move that reaches prices, times how volumes answer prices; an average of 60 economies, none of it
+  France's own. What prices make a country buy abroad instead of at home is demand lost, through the same multiplier.
+- **Prices.** Consumer prices fall 0.04 % per % the currency gains on its partners', after the ECB's Economic Bulletin
+  (3/2020), an estimate for the euro area that is "not always significantly different from zero". The country's
+  projection takes it as inflation the year it moves.
+
+The trade table names six countries, and 73 % of what France sells goes to the rest of the world. So
+`packs/monde/extraits/commerce_zones.csv` freezes each country's trade with the euro area as a whole: a third of what
+France sells to the rest of the world is sold in euros, and does not move. The OECD's table has the 21 members of 2026
+for every year.
+
+For France, the hypothesis was written before the channel's code. **Five parts of six held.**
+
+- French exports of 2027 are 0.8 to 1.2 % under their path: **no, 1.27 %.** Prices take 1.08 % off; the rest is what
+  Germany and Italy, hit too, no longer buy.
+- French GDP is 0.3 to 0.8 % lower: 0.72 %.
+- French debt of 2035 is 2 to 5 points of GDP higher: 4.78, of which 1.7 from the first year, when GDP in euros is
+  1.1 % smaller. Trade makes nearly all of it; prices alone would add 0.11 point.
+- Germany loses more activity than France, Italy less than Germany: 0.91 %, 0.72 %, 0.68 %.
+- The United States gain under 0.1 % of activity: 0.07 %.
+- US, Japanese and Korean public debt held by French residents loses under 0.5 % of French GDP in value: 0.48 %.
+
+With the low and high ends of both figures, French debt of 2035 is 3.8 to 5.6 points higher. The same IMF study finds
+1.5 % of GDP of net exports for a 10 % move on average, on all of a country's trade; here France's net exports lose
+0.74 % of GDP, on the 60 % of its trade that changes currency.
+
+What holders gain or lose is a reading (`Creances.reevaluation`), as if each debt were all in its issuer's currency: it
+changes neither what holders spend nor any rate.
+
+**What is still missing of "prices, exchange rates and capital".** A currency moves because the scenario says so: no
+interest rate, no trade balance and no flow of capital moves it. A country's rate does not reach another's outside a
+union. Export prices in the seller's money, the terms of trade and energy priced in dollars are not there. Everything
+happens the year the currency moves, when the study finds most, not all, of the effect within a year.
+
+Left out: what holders of a debt do when it worries them, what a higher rate does to activity, and any reaction
 of the rest of the world. Trade shares are those of one year and do not move. The shared rate ignores inflation, so it is a
 first sketch of a central bank, not the ECB's behaviour.
 

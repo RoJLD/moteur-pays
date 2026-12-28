@@ -1,62 +1,90 @@
 # The measures a plan can hold, in the order they are shown. A positive amount improves the public balance: less spending
 # or more tax. A negative one does the opposite. `assiette` is what the measure bears on, read in packs/<code>/structure.
+# `passe_par` is the use of the country the measure goes through: it says which branches gain or lose activity.
+# `precision` says what the base holds when its name does not.
 
 [fonctionnement]
 nom = "Fonctionnement des services publics"
 plus = "Économies sur les salaires et les achats publics"
 moins = "Moyens supplémentaires"
+passe_par = "administrations"
 assiette = { natures = ["D1", "P2"] }
 
 [investissement]
 nom = "Investissement public"
 plus = "Moins d'investissement"
 moins = "Plus d'investissement"
+passe_par = "investissement"
 assiette = { natures = ["P51G"] }
+
+[aide_industrie]
+nom = "Aides à l'industrie et à la recherche"
+plus = "Aides réduites"
+moins = "Aides augmentées"
+passe_par = "industrie"
+precision = "Soutien à l'industrie et recherche économique, sans les allègements de cotisations ni les autres aides aux entreprises"
+assiette = { fonctions = ["GF0404", "GF0408"] }
 
 [pensions]
 nom = "Pensions de retraite"
 plus = "Pensions qui montent moins vite que les prix"
 moins = "Pensions revalorisées"
+passe_par = "menages"
 assiette = { fonctions = ["GF1002"] }
 
 [prestations]
 nom = "Autres prestations versées aux ménages"
 plus = "Prestations réduites"
 moins = "Prestations augmentées"
+passe_par = "menages"
 assiette = { fonctions = ["GF1001", "GF1003", "GF1004", "GF1005", "GF1006", "GF1007"] }
 
 [age]
 nom = "Âge de la retraite"
 plus = "Départ plus tardif"
 moins = "Départ plus précoce"
+passe_par = "ensemble"
 unite = "an"
 
 [tva]
 nom = "TVA"
 plus = "TVA augmentée"
 moins = "TVA baissée"
+passe_par = "menages"
 assiette = { impots = ["T_5111"] }
 
 [impot_menages]
 nom = "Impôt sur le revenu et CSG"
 plus = "Impôt augmenté"
 moins = "Impôt baissé"
+passe_par = "menages"
 assiette = { impots = ["T_1100"] }
 
 [cotisations_employeurs]
 nom = "Cotisations des employeurs"
 plus = "Cotisations augmentées"
 moins = "Cotisations baissées"
+passe_par = "ensemble"
 assiette = { impots = ["T_2200"] }
 
 [impot_societes]
 nom = "Impôt sur les sociétés"
 plus = "Impôt augmenté"
 moins = "Impôt baissé"
+passe_par = "ensemble"
 assiette = { impots = ["T_1200"] }
 
 [patrimoine]
 nom = "Impôts sur le patrimoine"
 plus = "Impôts augmentés"
 moins = "Impôts baissés"
+passe_par = "menages"
 assiette = { impots = ["T_4000"] }
+
+[taxe_carbone]
+nom = "Taxe carbone"
+plus = "Taxe augmentée"
+moins = "Taxe baissée"
+passe_par = "emissions"
+precision = "Toutes les accises, tabac et alcool compris"
+assiette = { impots = ["T_5121"] }
