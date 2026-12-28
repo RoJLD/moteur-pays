@@ -1,0 +1,20 @@
+{
+  "balances": {
+    "nom": "Communes, par département",
+    "titre": "balances-comptables-des-communes-en-2025",
+    "source": "https://data.economie.gouv.fr/explore/dataset/balances-comptables-des-communes-en-2025/",
+    "licence": "Licence Ouverte 2.0",
+    "extrait_le": "2026-12-28",
+    "observations": 67770,
+    "sha256": "139d99f0ad038026460bda725eacd839f3f70367754b27bb74dc4c5a5647331a"
+  },
+  "membres": {
+    "nom": "Nom de chaque budget",
+    "titre": "balances-comptables-des-communes-en-2025",
+    "source": "https://data.economie.gouv.fr/explore/dataset/balances-comptables-des-communes-en-2025/",
+    "licence": "Licence Ouverte 2.0",
+    "extrait_le": "2026-12-28",
+    "observations": 101,
+    "sha256": "7b253ba57e441f951759247ae9474320eb27e9d061b05879298245f282e16741"
+  }
+}

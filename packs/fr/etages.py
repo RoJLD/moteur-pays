@@ -36,18 +36,22 @@ def extraire(code: str) -> None:
     e, regles = fiche_etage(code), _table()
     long = max(len(k) for nom in ("comptes", "hors_flux") for k in regles[nom])
     categories = ",".join(f'"{c}"' for c in e["categories"])
-    lignes = exporter(
-        e["jeu"], select=f"ident,lbudg,compte,{SOMMES}", group_by="ident,lbudg,compte",
-        where=f'cbudg="1" and categ in ({categories}) and {e["annee_ou"]}',
-    )  # fmt: skip
+    # A level whose members are groups of authorities names the column that tells the groups apart.
+    cle = e.get("cle", "ident")
+    champs = "ident,lbudg" if cle == "ident" else cle
+    ou = f'cbudg="1" and categ in ({categories})' + (e["annee_ou"] and f" and {e['annee_ou']}")
+    lignes = exporter(e["jeu"], select=f"{champs},compte,{SOMMES}", group_by=f"{champs},compte", where=ou)
     sommes: dict[tuple[str, str], list[float]] = {}
     for x in lignes:
-        cumul = sommes.setdefault((x["ident"], x["compte"][:long]), [0.0] * 4)
+        cumul = sommes.setdefault((x[cle], x["compte"][:long]), [0.0] * 4)
         for i, c in enumerate(CHAMPS[2:]):
             cumul[i] += float(x[c] or 0)
     # A line with nothing on it says nothing: left out.
     table = [(ident, compte, *(repr(round(v, 2)) for v in s)) for (ident, compte), s in sorted(sommes.items()) if any(s)]
-    noms = sorted({(x["ident"], x["lbudg"].title()) for x in lignes})
+    if cle == "ident":
+        noms = sorted({(x["ident"], x["lbudg"].title()) for x in lignes})
+    else:
+        noms = sorted({(x[cle], e["nom_membre"].format(cle=x[cle])) for x in lignes})
     d = dossier(code)
     d.ecrire_manifeste(
         {

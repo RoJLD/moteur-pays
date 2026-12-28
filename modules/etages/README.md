@@ -284,7 +284,39 @@ known and what the State hands departments was not. **Four parts of five held.**
 
 Three levels and two years are in it: the Union's payments are those planned for 2026, the State's
 accounts those its engine projects for 2026, the authorities' accounts those closed for 2025. Communes and their
-groupings are not in the chain.
+groupings are not in this chain; the next one has them.
+
+### With communes and their groupings
+
+```
+python lancer.py etages scenarios/chaines/ue-france-quatre-niveaux.toml
+```
+
+`packs/fr/etages/communes/` and `groupements/` are two more levels under the same member, France. A member there is not
+one commune but **all the communes of one department added up**, and likewise the groupings that raise their own taxes:
+the level's file names the column that tells members apart (`cle = "ndept"`), and the code that freezes accounts groups
+by it. There are some 35 000 communes, and each one's accounts would take hundreds of megabytes. So nothing here says
+anything of a single commune: a department whose communes cover their debt together can hold many that do not. Members
+carry the department's code as the dataset writes it, not its name. Paris is among the communes, as the dataset files it,
+though it also does a department's tasks.
+
+Same rise, same 70 % passed on, now shared among four levels in proportion to what the State hands each: 17.9 billion
+to regions, 30.7 to departments, 18.5 to communes and 23.0 to groupings. Written before any account of a commune or of
+a grouping was read; what the State hands them was guessed from memory at 18 and 28 billion. **Every part held.**
+
+- Regions lose 0.7 to 1.1 % of current receipts together, departments 0.5 to 0.8 %, communes 0.2 to 0.5 %, groupings
+  0.6 to 1.3 %: 0.94 %, 0.67 %, 0.29 % and 0.71 %.
+- Twelve to fifteen departments no longer cover the principal they repay, against ten before and eighteen when two
+  levels bore the cut: thirteen. One still falls short of its current spending.
+- Communes added up by department cover current spending and principal everywhere, before and after: they do.
+- Groupings of fewer than five departments no longer cover their principal: one, those of department 033.
+
+Communes lose least because the State's money is a smaller part of what they live on: 18 % of their current receipts,
+against 43 % for groupings and 57 % for regions. The communes of department 092 lose 0.06 %, the groupings of
+department 075 lose most, 1.13 %.
+
+Not here: what communes and their groupings pay each other, which is large and would matter for a chain going from
+groupings down to communes; syndicates without taxes of their own; annex budgets.
 
 ## A level's file that says how to read its source
 
