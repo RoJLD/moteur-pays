@@ -34,3 +34,22 @@ function reglagesDuPlan(mesures, ecole, monde, vieux, annees, recettes) {
     reaction_taux: ecole.reaction_taux / 100, part_indexee: monde.part_indexee, repercussion_prix: monde.repercussion_prix,
   };
 }
+
+// modules/plans/branches.py: gaps with the same year without the plan, in %, for emissions and for the income of industry.
+function empreinteDuPlan(mesures, ecole, poids, annees) {
+  const emissions = annees.map(() => 0), industrie = annees.map(() => 0);
+  for (const m of mesures) {
+    const marches = Array.from({ length: m.annees }, (_, i) => [m.debut + i, m.montant / m.annees]);
+    if (m.fin != null) marches.push([m.fin + 1, -m.montant]);
+    for (const [debut, pas] of marches)
+      annees.forEach((annee, i) => {
+        const n = annee - debut + 1;
+        if (n < 1) return;
+        const p = ecole.leviers[m.levier], e = ecole.emissions;
+        const pib = pas * (m.levier === "age" ? interpoler(ecole.age.annees, ecole.age.pib, n) : -interpoler(p.annees, p.valeurs, n));
+        emissions[i] += pib * poids[m.levier].emissions - (m.levier === "taxe_carbone" ? pas * interpoler(e.annees, e.valeurs, n) : 0);
+        industrie[i] += pib * poids[m.levier].industrie;
+      });
+  }
+  return { emissions, industrie };
+}

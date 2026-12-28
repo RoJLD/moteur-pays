@@ -10,6 +10,7 @@ from modules.dette_publique.controles import TOLERANCE_REJEU, bilan, controler, 
 from modules.dette_publique.parametres import PERIMETRES, SECTIONS, Parametres, lire_parametres
 from modules.dette_publique.rejeu import rejouer
 from modules.dette_publique.scenarios import RACINE, base, charger_pack, lancer, multiplicateurs
+from modules.plans.branches import annee_des_branches, filieres, poids_des_usages, prix_de_la_tonne
 from modules.plans.hypotheses import Ecole, ecoles, etudes, leviers, profils, revue
 from modules.plans.lecture import comparer_aux_modeles
 from modules.plans.plan import SERIES, Monde, assiettes, mondes, plans, vieillissement
@@ -161,6 +162,10 @@ def donnees_plans(pays: str = "fr") -> dict:
         "leviers": leviers(),
         "assiettes": assiettes(pays),
         "annee_assiettes": max(set(s.depenses()) & set(s.impots()) & set(c.apu)),
+        "poids": {k: asdict(p) for k, p in poids_des_usages(pays).items()},
+        "filieres": [asdict(f) for f in filieres(pays)],
+        "prix_tonne": prix_de_la_tonne(pays),
+        "annee_branches": annee_des_branches(pays),
         "ecoles": [ecole_js(e) for e in ecoles().values()],
         "etudes": {k: {"titre": e["titre"], "url": e["url"], "lecture": e.get("lecture", "")} for k, e in etudes().items() if k != "age"},
         "profils": {k: [asdict(p) for p in profils(k)] for k in leviers() if k != "age"},
