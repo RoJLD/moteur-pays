@@ -203,8 +203,8 @@ between them. `python -m modules.registres.exemple` runs an invented one.
   common number. A yes or no can replace a date of birth.
 - Each reading, refused ones too, leaves the same line on both sides. The person sees who read what and why, and can have it looked
   into by someone else than its author. The log never holds what was read.
-- Not here: checking who is asking (password, certificate), the network between two machines, and encryption. `app/` keeps its own
-  log of readings inside a group.
+- Not here: checking who is asking (password). `app/` keeps its own log of readings inside a group.
+- `federation/` does the same between separate machines, with signed messages and a list of members that nobody owns: see its README.
 
 `demarches/droit.py` answers "what am I entitled to?" with the dated rules of the country, on the day of the request.
 

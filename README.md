@@ -46,6 +46,7 @@ python lancer.py droit                            # what a request for a benefit
 python lancer.py urbanisme tests/urbanisme/maison.toml  # may this house be built, what to ask for, and the tax due
 python lancer.py services                         # who pays for water, waste and transport around Angers, and what a price rise brings
 python -m modules.echanges.exemple                # one institution uses what another knows, and the person sees it
+python -m modules.federation.exemple              # two institutions on two servers, with no central base
 python -m modules.entreprises.exemple             # an invented restaurant: opening, trademark, inspection, budget
 python -m modules.agriculture.exemple             # an invented farm: request, advance, check, balance
 python -m modules.energie.exemple                 # an invented household: energy voucher, bill, unpaid bill
