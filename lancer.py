@@ -42,6 +42,7 @@ python lancer.py plans choc-de-taux          # the same in another world of hypo
 python lancer.py evaluation      # what a reform promised and what was observed (see modules/evaluation/commande.py)
 python lancer.py transparence    # interests, meetings and lobbying, on invented people (see modules/transparence/commande.py)
 python lancer.py regalien        # justice, police, rescue, defence, diplomacy, asylum (see modules/regalien/commande.py)
+python lancer.py etat            # what a State needs to run: staff, buildings, IT projects (see modules/etat/commande.py)
 python lancer.py achats          # purchases, contracts and grants, up to the payment (see modules/achats/commande.py)
 python lancer.py modeles                     # the same shocks as the official models
 python lancer.py atlas
@@ -330,6 +331,10 @@ def main() -> int:
         from modules.regalien.commande import lancer_regalien
 
         return lancer_regalien(options)
+    if demande == "etat":
+        from modules.etat.commande import lancer_etat
+
+        return lancer_etat(options)
     if demande == "achats":
         from modules.achats.commande import lancer_achats
 

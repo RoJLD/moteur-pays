@@ -37,6 +37,8 @@ the code. Each `extraits/manifeste.json` gives the source, licence, address, dat
 | UN, WTO, NATO, Council of the EU, IMF (membership, contributions, populations, votes) | `packs/organisations/` | figures retyped, sources in each `pack.toml` and `decisions.toml`; UN and WTO accession dates read on Wikipedia, IMF votes in an arXiv article |
 | Insee (incomes, housing, jobs by department, regional accounts), SDES | `packs/fr/territoires/` | Licence Ouverte 2.0; two figures of SDES and one of Insee are quoted with their address in `territoires.toml` |
 | French budget department, performance reports and State jobs | `packs/fr/performance/`, `packs/fr/regalien/extraits/emplois.csv` | Licence Ouverte 2.0 |
+| French State property department (buildings at the end of 2021), Dinum (big IT projects), budget department (pay in the 2025 bill) | `packs/fr/etat/extraits/` | Licence Ouverte 2.0; buildings added up here, without their addresses |
+| Senate reports, press articles on two decrees | `packs/fr/etat/etat.toml`, `regles/etat/fr.toml` | figures retyped, each with its address |
 | Studies and official documents on past reforms | `packs/*/evaluations/` | a few figures quoted, each with its address |
 | OpenFisca-France | `tests/openfisca/resultats.json` | its answers to our test cases only; OpenFisca itself is under the AGPL and is not included |
 

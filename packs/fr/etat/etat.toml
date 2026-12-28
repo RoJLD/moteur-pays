@@ -1,0 +1,165 @@
+# The upkeep of the French State: staff, buildings, digital tools. Every figure has its address. Read in December 2026.
+nom = "France"
+devise = "€"
+regles = "regles/etat/fr.toml"
+
+# Full-time posts over a year (ETPT) allowed to each ministry. `credits` holds the ministry's numbers in `extraits/salaires.csv`,
+# what the budget of `annee_du_cout` sets aside for staff, employers' pension contributions included.
+[emplois]
+annee_du_cout = 2025
+lien_2025 = "https://www.senat.fr/rap/l24-144-3/l24-144-31.pdf"
+lien_2027 = "https://www.senat.fr/rap/l26-156-3/l26-156-3_mono.html"
+source = "Sénat, rapports généraux sur les projets de loi de finances pour 2025 et 2027 (plafonds proposés, avant vote)"
+# Hires minus departures planned for 2027 in full-time posts, and what the same report says they weigh in 2027's own ceilings.
+schema = { annee = 2027, postes = 8025, effet = 3987 }
+
+[[emplois.ministeres]]
+nom = "Éducation nationale"
+credits = [6]
+2025 = 1077652
+2027 = 1092923
+
+[[emplois.ministeres]]
+nom = "Intérieur"
+credits = [9]
+2025 = 298689
+2027 = 302483
+
+[[emplois.ministeres]]
+nom = "Armées"
+credits = [70]
+2025 = 271117
+2027 = 277877
+
+[[emplois.ministeres]]
+nom = "Action et comptes publics"
+credits = [7]
+2025 = 114133
+2027 = 113034
+
+[[emplois.ministeres]]
+nom = "Justice"
+credits = [10]
+2025 = 95599
+2027 = 99702
+
+# In 2025 most of these posts were counted with local authorities (35 114) and only 2 027 here: the two are added.
+[[emplois.ministeres]]
+nom = "Transition écologique, territoires"
+credits = [23, 45]
+2025 = 37141
+2027 = 34399 # 34 249, and 150 for regional planning
+
+[[emplois.ministeres]]
+nom = "Agriculture"
+credits = [3]
+2025 = 30531
+2027 = 30095
+
+[[emplois.ministeres]]
+nom = "Affaires étrangères"
+credits = [1]
+2025 = 13892
+2027 = 13909
+
+[[emplois.ministeres]]
+nom = "Travail et solidarités"
+credits = [36]
+2025 = 12758
+2027 = 12672
+
+[[emplois.ministeres]]
+nom = "Économie"
+credits = [21]
+2025 = 10903
+2027 = 12769
+
+[[emplois.ministeres]]
+nom = "Services du Premier ministre"
+credits = [12]
+2025 = 10477
+2027 = 10498
+
+[[emplois.ministeres]]
+nom = "Culture"
+credits = [2]
+2025 = 9159
+2027 = 8867
+
+[[emplois.ministeres]]
+nom = "Outre-mer"
+credits = [44]
+2025 = 5708
+2027 = 5588
+
+[[emplois.ministeres]]
+nom = "Enseignement supérieur"
+credits = [38]
+2025 = 5104
+2027 = 5075
+
+[[emplois.ministeres]]
+nom = "Sports"
+credits = [42]
+2025 = 2301
+2027 = 1412
+
+[[emplois.ministeres]]
+nom = "Logement"
+credits = [39]
+2025 = 291
+2027 = 291
+
+[immobilier]
+annee = 2021
+# How the inventory words a building's condition, from the best to the worst; the last two are the ones to repair or leave.
+etats = ["Très satisfaisant", "Satisfaisant", "Peu satisfaisant", "Pas satisfaisant"]
+a_reprendre = ["Peu satisfaisant", "Pas satisfaisant"]
+bureau = "Bureau"
+proprietaire = "Etat"
+# Kinds that are built and lived or worked in; the rest is land, roads and works.
+batiments = [
+    "Bureau", "Logement", "Bâtiment technique", "Bâtiment d'enseignement ou de sport", "Bâtiment sanitaire ou social",
+    "Bâtiment culturel", "Bâtiment agricole ou d'élevage", "Commerce", "Édifice du culte",
+]
+# Usable square metres per workplace, State and operators together.
+occupation = { annee = 2024, avant = 24.57, annee_avant = 2019, valeur = 25.25 }
+source = "Sénat, rapport n° 685 (2025-2026)"
+lien = "https://www.senat.fr/rap/l25-685/l25-685.html"
+
+# What replaces a paid suite, taken as it is: nothing is rewritten here.
+[[outils]]
+besoin = "Messagerie instantanée"
+outil = "Tchap"
+
+[[outils]]
+besoin = "Réunions à distance"
+outil = "Visio"
+code = "https://github.com/suitenumerique/meet"
+
+[[outils]]
+besoin = "Écrire à plusieurs"
+outil = "Docs"
+code = "https://github.com/suitenumerique/docs"
+
+[[outils]]
+besoin = "Ranger et partager des fichiers"
+outil = "Fichiers"
+code = "https://github.com/suitenumerique/drive"
+
+[[outils]]
+besoin = "Tableaux et petites bases"
+outil = "Grist"
+code = "https://github.com/gristlabs/grist-core"
+
+[[outils]]
+besoin = "Envoyer de gros fichiers"
+outil = "FranceTransfert"
+
+[[outils]]
+besoin = "Courrier électronique"
+outil = "Messagerie"
+
+[[outils]]
+besoin = "Se connecter partout avec un seul compte"
+outil = "ProConnect"

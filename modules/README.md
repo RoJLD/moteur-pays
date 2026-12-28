@@ -180,6 +180,14 @@ Not done: framework agreements, negotiation, subcontractors, price revision, pay
 `regalien/` covers budgets and organisation only, nothing operational. `domaines.toml` ties each mission to the functions of the
 national accounts, `packs/<country>/regalien/` to a country's programmes and ministries. `cible defense 3.5 2035` prices a target.
 
+`etat/` covers what a State needs to run, for a country whose pack has an `etat/` folder. `python lancer.py etat` shows posts and
+their average cost by ministry, buildings and their condition, and how the big IT projects moved from one edition to the next.
+`etat recruter 1000 9` says what hires in September cost this year and the next; `etat bureaux 25000 1000 cout=300` what space
+could be given up; `etat avis projet 12` whether a purchase must first be shown. Office tools are only listed, to be taken as they are.
+Limits: the building inventory dates from 2021 and most conditions are blank; ceilings are those proposed, not voted; the average
+cost includes pension contributions, so one more hire costs less at first; a cost that rises may come from a wider project.
+Payslips are in `agents/`, purchases in `achats/`; nothing here manages one agent or one building.
+
 `deliberation/` turns a proposal into a decision that can be checked: `textes` (compare, amend, keep arguments on their
 passage), `votes`, `assemblees` (notice, quorum, minutes), `actes` (a register whose past cannot change unnoticed) and `fabrique`
 (does the coded rule say what the adopted text says?). `demarches/` follows a request from its form to the appeal. Both read the

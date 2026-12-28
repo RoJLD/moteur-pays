@@ -1,0 +1,38 @@
+nom = "Administration interne de l'État"
+source = "France, décret n° 2019-1088 du 25 octobre 2019, art. 3, modifié par le décret n° 2026-193 du 18 mars 2026 ; circulaire de 2023 sur l'occupation des bureaux, citée par le Sénat (rapport n° 685, 2025-2026)"
+# Read in press articles and a Senate report, not in the decrees themselves: have them checked before relying on them.
+
+# From which amount, in millions, a purchase must first be shown to the body that watches over IT, and how long it has to answer.
+# `silence` is what no answer means, with the words of regles/demarches.
+[[avis]]
+objet = "projet"
+nom = "Grand projet informatique, coût total"
+debut = 2019-10-27
+seuil = 9
+jours = 15
+silence = "acceptation"
+lien = "https://acteurspublics.fr/articles/le-gouvernement-officialise-les-nouveaux-pouvoirs-de-controle-de-la-dsi-de-letat/"
+
+[[avis]]
+objet = "projet"
+nom = "Grand projet informatique, coût total"
+debut = 2026-03-20
+seuil = 15
+jours = 15
+silence = "acceptation"
+lien = "https://acteurspublics.fr/articles/le-gouvernement-officialise-les-nouveaux-pouvoirs-de-controle-de-la-dsi-de-letat/"
+
+[[avis]]
+objet = "logiciel"
+nom = "Suite collaborative ou logiciel en ligne chez un hébergeur privé, coût par an, TVA comprise"
+debut = 2026-03-20
+seuil = 2
+jours = 30
+silence = "acceptation"
+lien = "https://www.weka.fr/actualite/?p=212495"
+
+# Usable square metres of office for each person who works there.
+[bureaux]
+cible = 16
+plafond = 18
+lien = "https://www.senat.fr/rap/l25-685/l25-685.html"
