@@ -1,6 +1,7 @@
 """The states of the United States one by one, as members of a level under the federal government.
 
 python -m packs.us.etages etats        # freeze the accounts of every state
+python -m packs.us.etages comtes villes districts_scolaires collectivites   # and of its local governments, by kind
 
 Three public files: the Census Bureau's table of state government finances, its file of amounts by item code, which
 splits what the federal government hands a state by purpose, and the Bureau of Economic Analysis' GDP by state.
@@ -76,7 +77,7 @@ def _comptes(e: dict) -> list[tuple[str, ...]]:
 
 def _codes(e: dict) -> list[tuple[str, ...]]:
     """(state code, item code, thousands of dollars) for state governments and the codes the level names."""
-    voulus = {c for nom in ("transferts", "autres_recus") for codes in e[nom].values() for c in codes}
+    voulus = {c for nom in ("transferts", "autres_recus", "capital_hors_general") for codes in e[nom].values() for c in codes}
     with zipfile.ZipFile(io.BytesIO(_octets(e["sources"]["codes"]))) as z:
         lignes = z.read(e["sources"]["fichier_codes"]).decode("latin-1").splitlines()
     # Fixed positions, from the file's technical documentation: state 1-2, level 3, item code 5-7, amount 9-20.
@@ -91,8 +92,44 @@ def _pib(e: dict) -> list[tuple[str, ...]]:
     return sorted((x["GeoFIPS"].strip(' "')[:2], x["GeoName"].strip(" *"), x[str(e["annee"])]) for x in lignes)
 
 
+def _lignes_codes(e: dict) -> list[str]:
+    with zipfile.ZipFile(io.BytesIO(_octets(e["sources"]["codes"]))) as z:
+        return z.read(e["sources"]["fichier_codes"]).decode("latin-1").splitlines()
+
+
+def _general(e: dict, code: str, lettres: str) -> bool:
+    """Whether an item code counts in a sum: its letter is one of the sum's, and its function is not one left out."""
+    return code[0] in lettres and code[1:].isdigit() and code[1:] not in e["formules"]["hors"]
+
+
+def _extraire_par_codes(code: str) -> None:
+    """Freeze, for one level of estimate, every amount a formula or a transfer reads, and what the level above says it pays."""
+    e, d = fiche_etage(code), dossier(code)
+    lettres = "".join(v for k, v in e["formules"].items() if k != "hors")
+    transferts = {c for codes in e["transferts"].values() for c in codes}
+    miroir = e.get("miroir_codes", {})
+    lignes = []
+    # Fixed positions, from the file's technical documentation: state 1-2, level 3, item code 5-7, amount 9-20.
+    for x in _lignes_codes(e):
+        niveau, item = x[2], x[4:7]
+        if (niveau == e["niveau"] and (_general(e, item, lettres) or item in transferts)) or (
+            niveau == miroir.get("niveau") and item[0] in miroir["lettres"]
+        ):
+            lignes.append((x[0:2], niveau, item, x[8:20].strip()))
+    fiche = {
+        "titre": f"{e['nom']} : montants par code, {e['annee']}, en milliers de dollars",
+        "source": f"{CENSUS}, Census of Governments, Survey of State and Local Government Finances, fichiers publics",
+        "producteur": CENSUS,
+        "licence": CITER,
+        "url": e["sources"]["codes"],
+    }
+    d.ecrire_manifeste({"codes": d.figer_table("codes", ("fips", "niveau", "code", "milliers"), sorted(lignes), fiche)})
+
+
 def extraire(code: str) -> None:
     e, d = fiche_etage(code), dossier(code)
+    if "niveau" in e:
+        return _extraire_par_codes(code)
     census = {"producteur": CENSUS, "licence": CITER}
     d.ecrire_manifeste(
         {
@@ -131,16 +168,75 @@ def _lus(code: str) -> tuple[dict[str, dict[str, float]], dict[str, dict[str, fl
     return comptes, codes, {x["etat"]: 1e6 * float(x["millions"]) for x in pib}
 
 
+PAYS = "00"  # the file's own line for all states together
+
+
+def _par_etat(code: str, niveau: str) -> dict[str, dict[str, float]]:
+    """In dollars, amounts by item code for each state code, at one level of estimate."""
+    sortie: dict[str, dict[str, float]] = {}
+    for x in dossier(code).lire_table("codes"):
+        if x["niveau"] == niveau:
+            sortie.setdefault(x["fips"], {})[x["code"]] = 1e3 * float(x["milliers"])
+    return sortie
+
+
+def _sommes(e: dict, codes: dict[str, float]) -> dict[str, float]:
+    """Receipts, spending, capital outlay and each kind of transfer, added up from item codes as the level's file says."""
+    sommes = {
+        nom: sum(v for k, v in codes.items() if _general(e, k, lettres))
+        for nom, lettres in e["formules"].items()
+        if nom != "hors"
+    }
+    return sommes | {sorte: sum(codes.get(k, 0.0) for k in ks) for sorte, ks in e["transferts"].items()}
+
+
+def _noms() -> dict[str, str]:
+    """State codes and names, from the table frozen for the states themselves."""
+    return {x["fips"]: x["etat"] for x in dossier("etats").lire_table("pib")}
+
+
+def _membres_par_codes(code: str) -> list[Membre]:
+    """All the governments of one kind in each state, as one member: a state with none of this kind has no member."""
+    e, noms, sortie = fiche_etage(code), _noms(), []
+    for fips, codes in sorted(_par_etat(code, e["niveau"]).items()):
+        s = _sommes(e, codes)
+        if fips != PAYS and s["recettes"]:
+            sortie.append(
+                Membre(noms[fips], s["recettes"], s["depenses"] - s["capital"], 0.0, {k: s[k] for k in e["transferts"]})
+            )
+    return sortie
+
+
+def miroir(code: str) -> dict[str, tuple[float, float]] | None:
+    """For each member, what its state says it pays this kind of government and what the member says it gets from it."""
+    e = fiche_etage(code)
+    if "miroir_codes" not in e:
+        return None
+    payes = _par_etat(code, e["miroir_codes"]["niveau"])
+    noms = _noms()
+    return {
+        noms[fips]: (
+            sum(payes.get(fips, {}).values()),
+            sum(codes.get(k, 0.0) for k in e["transferts"][e["miroir_codes"]["sorte"]]),
+        )
+        for fips, codes in sorted(_par_etat(code, e["niveau"]).items())
+        if fips != PAYS
+    }
+
+
 def membres(code: str) -> list[Membre]:
     """Each state's general revenue, its general spending less capital outlay, and what the federal government hands it."""
     e = fiche_etage(code)
+    if "niveau" in e:
+        return _membres_par_codes(code)
     comptes, codes, pib = _lus(code)
     sortie = []
     for etat, c in sorted(comptes.items()):
         if etat == ENSEMBLE:
             continue
         recus = {sorte: sum(codes[etat].get(k, 0.0) for k in ks) for sorte, ks in e["transferts"].items()}
-        sortie.append(Membre(etat, c["recettes"], c["depenses"] - c["capital"], 0.0, recus, {}, pib[etat]))
+        capital = c["capital"] - sum(codes[etat].get(k, 0.0) for ks in e["capital_hors_general"].values() for k in ks)
+        sortie.append(Membre(etat, c["recettes"], c["depenses"] - capital, 0.0, recus, {}, pib[etat]))
     return sortie
 
 
@@ -148,6 +244,11 @@ def ecarts_au_total(code: str) -> dict[str, float]:
     """Two sums against what the table publishes, in dollars: the states against the line for all of them together,
     and for each state the item codes, federal and local, against its line of intergovernmental revenue."""
     e = fiche_etage(code)
+    if "niveau" in e:
+        par_etat = _par_etat(code, e["niveau"])
+        pays = _sommes(e, par_etat[PAYS])
+        etats = [_sommes(e, codes) for fips, codes in par_etat.items() if fips != PAYS]
+        return {f"{nom}, tous les États": sum(x[nom] for x in etats) - pays[nom] for nom in pays}
     comptes, codes, _ = _lus(code)
     etats = [k for k in comptes if k != ENSEMBLE]
     ecarts = {

@@ -14,7 +14,7 @@ miroir_absent = "le budget fédéral du dépôt ne distingue pas ce qu'il verse 
 url = "https://www2.census.gov/programs-surveys/state/tables/2023/2023%20ASFIN%20State%20Totals.xlsx"
 recettes = "General revenue"
 depenses = "General expenditure"
-capital = "Capital outlay"  # taken off spending: what is left is current spending. It holds the little that utilities invest.
+capital = "Capital outlay"  # taken off spending, once what utilities and liquor stores invest is taken off it: see below
 recus = "Intergovernmental revenue"  # from the federal government and from local ones together: the codes below split it
 
 # The Census Bureau's file of amounts by item code, state governments (level 2), and the size of each state's economy.
@@ -32,6 +32,11 @@ sante = ["B42"]  # health and hospitals
 education = ["B21"]
 routes = ["B46"]
 autres = ["B01", "B22", "B30", "B50", "B59", "B80", "B89"]
+
+# Capital outlay of utilities and liquor stores: it is in the table's line of capital outlay and not in general spending,
+# so it is taken off that line before the line is taken off general spending.
+[capital_hors_general]
+regies = ["F90", "F91", "F92", "F93", "F94", "G90", "G91", "G92", "G93", "G94", "K90", "K91", "K92", "K93", "K94"]
 
 # What local governments hand the state: read only to check that the codes add up to the published line.
 [autres_recus]

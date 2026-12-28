@@ -1,0 +1,10 @@
+nom = "Chaque État verse 10 % de moins à ses districts scolaires"
+# Écrite le 28 décembre 2026 avant le premier essai. Étaient lus : les totaux de toutes les collectivités locales du pays
+# ensemble (elles tirent 30 % de leurs recettes des États). Aucun chiffre des districts scolaires, ni d'un État en
+# particulier, n'avait été regardé : tout ce qui suit est écrit à l'aveugle, de mémoire générale.
+hypothese = "Si chaque État verse 10 % de moins à ses districts scolaires, ceux-ci perdent ensemble entre 4 et 5,5 % de leurs recettes. Moins de 46 États ont des districts scolaires dans le fichier, parce qu'ailleurs l'école dépend du comté, de la ville ou de l'État. La perte va de moins de 3 % à plus de 7 % selon l'État. Parmi les cinq plus touchés, au moins deux sont dans cette liste : Vermont, Nouveau-Mexique, Idaho, Minnesota, Washington, Kansas, Arkansas, Delaware. Parmi les cinq moins touchés, au moins deux sont dans celle-ci : Illinois, Nebraska, New Hampshire, Dakota du Sud, Texas, Pennsylvanie, Missouri. Avant la baisse, les districts de moins de dix États dépensent en fonctionnement plus que leurs recettes, et après la baisse ceux de plus de quinze États."
+ecrite_le = 2026-12-28
+etage = "us/etages/districts_scolaires"
+
+[baisse]
+etat = 10.0
