@@ -1,0 +1,13 @@
+nom = "500 millions d'euros passent de la dotation forfaitaire des communes aux dotations de solidarité rurale et urbaine"
+# Écrite le 28 décembre 2026, avant d'avoir croisé dotations et population. Étaient connus les totaux de 2025 : 6,60
+# milliards de dotation forfaitaire, 2,19 de solidarité rurale, 2,76 de solidarité urbaine, 69,2 millions d'habitants
+# comptés dans leurs communes et 102,8 milliards de recettes de fonctionnement. Une commune perd dès qu'elle reçoit en
+# solidarité moins des trois quarts environ de sa dotation forfaitaire : cela suit de ces totaux.
+hypothese = "Entre 40 et 60 % des communes perdent, et moins de cent perdent plus de 1 % de leurs recettes de fonctionnement. Prises ensemble, les communes de moins de 2 000 habitants gagnent, celles de 2 000 à 9 999 perdent, et celles de 10 000 habitants et plus gagnent. La moitié de tout ce qui est gagné va à moins de 300 communes."
+ecrite_le = 2026-12-28
+niveau = "fr/dotations"
+
+# In millions. What one grant loses and what others gain are shared in proportion to what each commune gets today.
+[variation]
+forfaitaire = -500.0
+solidarite = 500.0
