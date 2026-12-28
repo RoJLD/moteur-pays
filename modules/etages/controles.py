@@ -4,7 +4,7 @@ from dataclasses import replace
 from importlib import import_module
 
 from modules.dette_publique.controles import Controle, Ligne
-from modules.etages.essai import Essai, fiche, lancer, membres
+from modules.etages.essai import Essai, cle_lecteur, fiche, lancer, membres
 from modules.etages.etage import additionner, couper, relever
 
 
@@ -14,7 +14,7 @@ def addition(essai: Essai) -> Controle:
     lecteur = import_module(e["lecteur"])
     if not hasattr(lecteur, "ecarts_au_total"):
         return Controle("Addition", [Ligne("Total publié des membres", "le même", "non publié", "absent")])
-    ecarts = lecteur.ecarts_au_total(essai.etage.rsplit("/", 1)[-1])
+    ecarts = lecteur.ecarts_au_total(cle_lecteur(lecteur, essai.etage))
     pire = max(ecarts.values(), key=abs, default=0.0)
     obtenu = f"{len(ecarts)} montants comparés, plus grand écart {pire:.2f}"
     tolere = e.get("tolerance_addition", 1)
@@ -40,7 +40,7 @@ def miroir(essai: Essai) -> Controle:
     recu = sum(sum(m.recus.values()) for m in membres(essai.etage)) / 1e6
     publie = e.get("miroir")
     lecteur = import_module(e["lecteur"])
-    paires = lecteur.miroir(essai.etage.rsplit("/", 1)[-1]) if hasattr(lecteur, "miroir") else None
+    paires = lecteur.miroir(cle_lecteur(lecteur, essai.etage)) if hasattr(lecteur, "miroir") else None
     if paires:
         # Member by member: what the level above says it pays each, against what each says it gets.
         seuil = e.get("tolerance_miroir", 0.01)

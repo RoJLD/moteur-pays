@@ -203,8 +203,11 @@ level, and each member's accounts of 2025 frozen by `python -m packs.fr.etages r
 the six digits the reading needs, and lines with nothing on them are left out.
 `us/etages/etats/` holds the fifty state governments of the United States the same way, frozen by
 `python -m packs.us.etages etats` from two files of the Census Bureau and one of the Bureau of Economic Analysis.
-`us/etages/comtes/`, `villes/`, `communes/`, `districts_scolaires/` and `collectivites/` hold its local governments by kind, one member
-a state, added up from the Census Bureau's item codes of 2022 by the formulas each `etage.toml` writes.
+`us/etages/comtes/`, `villes/`, `communes/`, `districts_scolaires/`, `districts_speciaux/` and `collectivites/` hold its
+local governments by kind, one member a state, added up from the Census Bureau's item codes of 2022 by the formulas each
+`etage.toml` writes. They have no reader of their own: `packs/etages_par_fiche.py` reads any source that is a long table of
+amounts by member and item, of fixed width or CSV, from what the level's file says under `[lecture]`
+(`python -m packs.etages_par_fiche us/etages/comtes`).
 `monde/etages/ue/` describes the member States under the European Union the same way; `packs/monde/etage_union.py` reads
 what each pays from `organisations/ue`, what the Union spends in it from the frozen table `budget_union`
 (`python -m packs.monde.extraire budget_union`, the Commission's workbook read in a public copy), and its accounts from

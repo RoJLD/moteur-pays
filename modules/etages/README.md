@@ -257,6 +257,23 @@ With every kind of general government in the list, the outliers go: what New Eng
 their schools now takes its share. Special districts are still left out, and so is the District of Columbia, which
 has no state above it.
 
+## A level's file that says how to read its source
+
+The local governments of the United States no longer have a reader written for them. Their `etage.toml` names
+`packs/etages_par_fiche` as reader and says under `[lecture]` where the source is, whether it is of fixed width or CSV,
+alone or in a zip, where each field sits, which group of lines to keep and what unit amounts are in; `[formules]` lists
+the items that add up to receipts, spending and capital outlay; `[lecture.noms]` says where members' names come from.
+Moving the five levels to it changed no figure: every member is the same to the cent as with the reader it replaces.
+Special districts were then added with a file alone, `packs/us/etages/districts_speciaux`, and no line of code.
+
+```
+python -m packs.etages_par_fiche us/etages/districts_speciaux
+```
+
+What it does not do: the source must be a long table, one amount a line, by member and by item. The states' own
+table is a workbook laid out for reading, France's accounts take the rules of a chart of accounts, and the Union's
+members take figures from their engines: those three keep readers of their own.
+
 Four checks, written with the code before the first run. Three judge the calculation and pass: what is lost at the
 top is what all levels bear in the end, 71.7 billion dollars; with shares at zero nothing comes down; nobody receives
 less than nothing. The fourth says what the files could not link: five states have no school districts and two have

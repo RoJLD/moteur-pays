@@ -1,0 +1,61 @@
+# One kind of local government under the states. A member is not one government but all those of this kind in one
+# state, added up by the Census Bureau: the file of amounts by item code gives nothing finer without reading each unit.
+nom = "Districts spéciaux des États-Unis, par État"
+lecteur = "packs.etages_par_fiche"  # the file below says how to read the source: no code of its own
+monnaie = "$"
+au_dessus = "us/etages/etats"
+annee = 2022  # a year of the Census of Governments: every government is counted, and kinds are told apart
+perimetre = "les districts spéciaux (eau, hôpitaux, transports, pompiers…) de chaque État ensemble, hors régies, magasins d'alcool et caisses de retraite"
+miroir_absent = "les États ne disent pas ce qu'ils versent à cette sorte de collectivité en particulier."
+tolerance_addition = 1000.0  # the file is in thousands of dollars
+
+# Where the source is and how to read it. Positions are those of the file's technical documentation.
+[lecture]
+url = "https://www2.census.gov/programs-surveys/gov-finances/tables/2022/2022_Individual_Unit_File.zip"
+dans_zip = "2022_Individual_Unit_files/22statetypepu.txt"
+encodage = "latin-1"
+format = "largeur_fixe"
+groupe = "8"  # the Census Bureau's level of estimate
+ensemble = "00"  # the file's own line for all states together
+unite = 1000.0  # amounts are in thousands of dollars
+source = "U.S. Census Bureau, Census of Governments, Survey of State and Local Government Finances, fichiers publics"
+producteur = "U.S. Census Bureau"
+licence = "Citer le U.S. Census Bureau comme source des données d'origine seulement, comme le demande le tableau"
+
+[lecture.colonnes]
+membre = [1, 2]  # state code
+groupe = [3, 3]
+code = [5, 7]  # item code
+montant = [9, 20]
+
+# Members' names are not in the file: they come from the table of states' names frozen for the states themselves.
+[lecture.noms]
+etage = "us/etages/etats"
+table = "pib"
+cle = "fips"
+nom = "etat"
+
+# How receipts and spending are added up from item codes: a letter says what an item is, two digits its function. The Census
+# Bureau publishes no table by kind of local government to set these sums against: they are our reading of its codes.
+[formules]
+recettes = ["T[0-9][0-9]", "A[0-9][0-9]", "B[0-9][0-9]", "C[0-9][0-9]", "D[0-9][0-9]", "U[0-9][0-9]"]  # taxes, charges, from the federal government, from the state, from local governments, miscellaneous
+depenses = ["E[0-9][0-9]", "F[0-9][0-9]", "G[0-9][0-9]", "I[0-9][0-9]", "J[0-9][0-9]", "K[0-9][0-9]", "L[0-9][0-9]", "M[0-9][0-9]", "N[0-9][0-9]", "O[0-9][0-9]", "P[0-9][0-9]", "Q[0-9][0-9]", "R[0-9][0-9]", "S[0-9][0-9]"]  # current operations, capital outlay, interest, assistance, paid to other governments
+capital = ["F[0-9][0-9]", "G[0-9][0-9]", "K[0-9][0-9]"]  # construction, land and equipment: taken off spending, what is left is current spending
+hors = ["?90", "?91", "?92", "?93", "?94"]  # liquor stores and the four utilities, left out of every sum
+
+# What comes down, by who hands it. On the receiving side the file has one code for each and no purpose.
+[transferts]
+etat = ["C89"]
+federal = ["B89"]
+
+# Where this level hangs from another: the kind of money that comes from it, and which member above each member here
+# belongs to. A level can hang from several. The District of Columbia has no state above it: nothing comes down to it.
+[liens."us/etages/etats"]
+sorte = "etat"
+parent = "meme_nom"  # a member here is the local governments of one state: it hangs from the state of the same name
+
+[regle]
+source = "Tax Policy Center, « What are state balanced budget requirements and how do they work? », mise à jour de janvier 2024"
+url = "https://taxpolicycenter.org/briefing-book/state-and-local-tax/fiscal-federalism-and/what-are-state-balanced"
+texte = "Aucune règle commune n'est lue pour les collectivités : la source ne parle que des États."
+reserve = "L'équilibre montré est celui des recettes générales contre les dépenses générales hors investissement, au sens du Census Bureau. Ce n'est la mesure légale d'aucune collectivité."

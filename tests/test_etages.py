@@ -5,7 +5,7 @@ import pytest
 
 from modules.etages.commande import afficher_essai
 from modules.etages.controles import controler
-from modules.etages.essai import DEFAUT, lancer, lire_essai, membres
+from modules.etages.essai import DEFAUT, fiche, lancer, lire_essai, membres
 from modules.etages.etage import Membre, additionner, couper, effort, lire, marge, marge_de_hausse, perte, relever, rendre
 
 A = Membre("a", 100.0, 80.0, 15.0, {"dotations": 20.0, "impot": 40.0})
@@ -196,12 +196,12 @@ def test_a_level_that_repays_nothing_prints_no_column_for_principal(capsys):
 
 
 def test_local_governments_are_read_by_kind_from_files_alone_and_add_up_to_the_file_s_own_total():
-    from packs.us.etages import ecarts_au_total
+    from packs.etages_par_fiche import ecarts_au_total
 
     tailles = {k: len(membres(f"us/etages/{k}")) for k in ("collectivites", "comtes", "villes", "districts_scolaires")}
     assert tailles == {"collectivites": 51, "comtes": 48, "villes": 51, "districts_scolaires": 45}
     for k in tailles:
-        assert max(abs(v) for v in ecarts_au_total(k).values()) <= 1000
+        assert max(abs(v) for v in ecarts_au_total(f"us/etages/{k}").values()) <= 1000
     districts = additionner(membres("us/etages/districts_scolaires"), "tout")
     assert districts.recus["etat"] / districts.recettes == pytest.approx(0.55, abs=0.005)
     assert "Hawaii" not in {m.nom for m in membres("us/etages/districts_scolaires")}
@@ -328,3 +328,28 @@ def test_with_cities_and_townships_in_the_chain_no_state_takes_everything_off_it
     assert sum(sum(e.garde.values()) for e in etats.values()) == pytest.approx(
         sum(etats["us/etages/etats"].recu_en_moins.values())
     )
+
+
+def test_a_level_described_by_its_file_alone_is_read_with_no_code_of_its_own():
+    from packs import etages_par_fiche
+
+    assert fiche("us/etages/districts_speciaux")["lecteur"] == "packs.etages_par_fiche"
+    speciaux = membres("us/etages/districts_speciaux")
+    assert len(speciaux) == 51 and all(m.recettes > 0 for m in speciaux)
+    assert max(abs(v) for v in etages_par_fiche.ecarts_au_total("us/etages/districts_speciaux").values()) <= 1000
+    assert not hasattr(__import__("packs.us.etages", fromlist=["x"]), "miroir")
+
+
+def test_the_file_driven_reader_reads_fixed_width_and_csv_alike(monkeypatch):
+    from packs import etages_par_fiche as lecteur
+
+    fixe = {"format": "largeur_fixe", "colonnes": {"membre": [1, 2], "groupe": [3, 3], "code": [5, 7], "montant": [9, 20]}}
+    virgules = {"format": "csv", "colonnes": {"membre": "qui", "groupe": "g", "code": "c", "montant": "m"}}
+    textes = {"largeur_fixe": "016 T01          120\n", "csv": "qui,g,c,m\n01,6,T01,120\n"}
+    for lecture in (fixe, virgules):
+        monkeypatch.setattr(lecteur, "_texte", lambda x: textes.get(x["format"], ""))
+        assert lecteur._lignes(lecture) == [{"membre": "01", "groupe": "6", "code": "T01", "montant": "120"}]
+    with pytest.raises(ValueError, match="unknown format"):
+        lecteur._lignes(fixe | {"format": "xlsx"})
+    e = {"formules": {"recettes": ["T[0-9][0-9]"], "hors": ["?9[0-4]"]}}
+    assert lecteur._compte(e, "T01", ["T[0-9][0-9]"]) and not lecteur._compte(e, "T91", ["T[0-9][0-9]"])
