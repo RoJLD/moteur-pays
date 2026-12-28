@@ -1,0 +1,29 @@
+# Expected, then published
+
+`python lancer.py attentes` sets what the engine expected of France's public accounts beside what came out.
+
+An expectation is a file of `attentes/fr/`, written before the publication with everything needed to compute it again: the
+starting point, the assumptions, who made them, and the margin. It is never changed. `ecrire_nouveau` refuses to write over
+one, and the checks of a pull request fail when it modifies or deletes one. A better model or a better assumption makes a new
+expectation for a later figure, not a new version of this one.
+
+## The yearly accounts (`comptes.py`)
+
+The gap on the debt splits exactly between: the year before as revised, growth, interest, the rest of the deficit, and what
+the debt gained outside the deficit, which the engine supposes to be zero. France's deficit is not ours: it comes from the
+Senate's report, so a gap there is not the engine's.
+
+The engine is judged on interest, given everything published, rates included. Tried on the past it misses by 0 to 12 bn EUR a
+year, most in 2021 to 2023: it does not know that part of the debt follows prices.
+
+Margins are what eight past years out of ten did not exceed: 1.3 point of GDP for a debt supposed to rise by the deficit
+alone, and 0.2 for a deficit judged on three quarters, since three quarters of 2026 were out when it was frozen. Few years,
+so an order of magnitude. The error on growth is not counted in the first.
+
+Insee gives the debt ratio before the year's GDP, which is then read from it, within 0.05 %. The annual accounts replace the
+quarterly ones as soon as the ECB has them, so the comparison can move a little in the following months.
+
+For the next year, once its calibration is ready: `comptes.figer(2027, {cause: author}, "when it comes out")`.
+
+`.github/workflows/donnees.yml` reads Insee every working day. When a figure meets its expectation, the pull request it opens
+starts with the comparison.

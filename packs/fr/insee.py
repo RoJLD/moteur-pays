@@ -1,58 +1,83 @@
-"""France's quarterly public debt, read where Insee publishes it: `python -m packs.fr.insee`.
+"""France's public accounts read where Insee publishes them first: `python -m packs.fr.insee`.
 
-The ECB takes up the same figure about a month later. The address is the one Insee's own page of the series calls; it is not
-documented, so anything unexpected in the answer is refused rather than guessed.
+The ECB takes up the same figures weeks later. Insee's macroeconomic data bank answers without a key. Quarterly accounts are
+corrected for seasons, and their four quarters add up to the year's published balance and interest.
 """
 
-import json
-import re
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from packs.commun import Dossier
 from packs.ocde import telecharger
 
-SERIE = "010777616"
-TITRE = "Dette trimestrielle des administrations publiques au sens de Maastricht - Ensemble"
-PAGE = f"https://www.insee.fr/fr/statistiques/serie/{SERIE}"
+API = "https://api.insee.fr/series/BDM/V1/data/SERIES_BDM"
 DOSSIER = Dossier(Path(__file__).parent / "insee")
-DEBUT = "2025-Q1"
-LIGNE = re.compile(r"<td>(\d{4})</td>\s*<td>T([1-4])</td>\s*<td[^>]*>([^<]*)</td>")
+# Each extract: its title, its first period, and for each series the start of its title and its power of ten.
+EXTRAITS = {
+    "dette_trim": (
+        "Dette trimestrielle des administrations publiques au sens de Maastricht, Md€",
+        "2010-Q1",
+        {"010777616": ("Dette trimestrielle des administrations publiques au sens de Maastricht - Ensemble", "9")},
+    ),
+    "comptes_trim": (
+        "Solde public et intérêts versés, M€ corrigés des saisons, et dette en % du PIB, trimestriel",
+        "2010-Q1",
+        {
+            "011794759": ("Capacité (+) ou besoin (-) de financement des administrations publiques - Valeur", "6"),
+            "011794584": ("Intérêts versés par les administrations publiques - Valeur", "6"),
+            "010777608": ("Dette trimestrielle des administrations publiques au sens de Maastricht - Ensemble - En point de PIB", "0"),
+        },
+    ),
+}  # fmt: skip
+SOLDE, INTERETS, DETTE_PIB = EXTRAITS["comptes_trim"][2]
 
 
-def lire_reponse(texte: str) -> list[tuple[str, str, str]]:
-    """(series, quarter, bn EUR) for each quarter of the answer, as published."""
-    reponse = json.loads(texte)
-    (fiche,) = reponse["series"]
-    if (fiche["idbank"], fiche["uniteMesure"], fiche["uniteMuliplicateur"]) != (SERIE, "EUROS", 9) or TITRE not in fiche["titre"]:
-        raise RuntimeError(f"Insee, series {SERIE}: not the debt in billions of euros any more")
-    corps = reponse["html"].partition("<tbody>")[2]
-    lignes = LIGNE.findall(corps)
-    if not lignes or len(lignes) != corps.count("<tr>"):
-        raise RuntimeError(f"Insee, series {SERIE}: the table is not laid out as before")
-    sortie = []
-    for annee, trimestre, valeur in lignes:
-        # A letter in brackets says that the figure was revised or is provisional.
-        nombre = re.sub(r"\(\w+\)|\s|&nbsp;", "", valeur).replace(",", ".")
-        sortie.append((SERIE, f"{annee}-Q{trimestre}", str(float(nombre))))
-    return sortie
+def lire_reponse(texte: str, series: dict[str, tuple[str, str]]) -> list[tuple[str, str, str]]:
+    """(series, period, value) as published. A series that is missing, renamed or rescaled is refused."""
+    lignes, vues = [], set()
+    for serie in ET.fromstring(texte).iter("Series"):
+        code = serie.get("IDBANK")
+        titre, puissance = series.get(code, (None, None))
+        if titre is None or not serie.get("TITLE_FR", "").startswith(titre) or serie.get("UNIT_MULT") != puissance:
+            raise RuntimeError(f"Insee, series {code}: not the one expected any more, « {serie.get('TITLE_FR')} »")
+        observations = [(code, o.get("TIME_PERIOD"), o.get("OBS_VALUE")) for o in serie.iter("Obs")]
+        lignes += [x for x in observations if x[2] not in (None, "NaN")]
+        vues.add(code)
+    if absentes := series.keys() - vues:
+        raise RuntimeError(f"Insee: no answer for {', '.join(sorted(absentes))}")
+    return lignes
 
 
 def rafraichir() -> None:
-    lignes = [x for x in lire_reponse(telecharger(f"https://www.insee.fr/fr/statistiques/serie/ajax/{SERIE}")) if x[1] >= DEBUT]
-    fiche = {
-        "titre": f"{TITRE}, Md€",
-        "source": f"Insee, série {SERIE}",
-        "producteur": "Insee",
-        "licence": "Licence Ouverte 2.0 : https://www.insee.fr/fr/information/2008466",
-        "url": PAGE,
-    }
-    DOSSIER.ecrire_manifeste({"dette_trim": DOSSIER.figer("dette_trim", lignes, fiche)})
-    print(f"dette_trim: {len(lignes)} observations")
+    fiches = {}
+    for nom, (titre, debut, series) in EXTRAITS.items():
+        url = f"{API}/{'+'.join(series)}?startPeriod={debut}"
+        fiche = {
+            "titre": titre,
+            "source": "Insee, Banque de données macroéconomiques",
+            "producteur": "Insee",
+            "licence": "Licence Ouverte 2.0 : https://www.insee.fr/fr/information/2008466",
+            "url": url,
+        }
+        fiches[nom] = DOSSIER.figer(nom, lire_reponse(telecharger(url, "application/xml"), series), fiche)
+        print(f"{nom}: {fiches[nom]['observations']} observations")
+    DOSSIER.ecrire_manifeste(fiches)
 
 
 def dette_trimestrielle() -> dict[str, float]:
     """In M EUR, like the rest of the pack."""
     return {x["periode"]: round(x["valeur"] * 1e3, 1) for x in DOSSIER.lire("dette_trim")}
+
+
+def comptes_trimestriels(serie: str) -> dict[str, float]:
+    return {x["periode"]: x["valeur"] for x in DOSSIER.lire("comptes_trim") if x["cle"] == serie}
+
+
+def somme_annuelle(serie: str, annee: int) -> float | None:
+    """The year's four quarters added up, or None until the fourth is out."""
+    lus = comptes_trimestriels(serie)
+    trimestres = [lus.get(f"{annee}-Q{t}") for t in range(1, 5)]
+    return None if None in trimestres else sum(trimestres)
 
 
 if __name__ == "__main__":

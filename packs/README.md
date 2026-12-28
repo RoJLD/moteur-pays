@@ -5,7 +5,7 @@ accounting base, for any member country. `fmi.py` does it with the IMF's public 
 the OECD. `bce.py` does the same with the ECB,
 which has more detail for the euro area: France, Germany and Italy read it, and take only the outlook from the OECD.
 
-France's quarterly debt is the exception: `fr/insee.py` reads it at Insee, a month before the ECB has it.
+France's quarterly debt, balance and interest are the exception: `fr/insee.py` reads them at Insee, weeks before the ECB has them.
 
 ## The pack format
 

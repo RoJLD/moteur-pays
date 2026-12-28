@@ -1,9 +1,10 @@
-# Asks every source again twice a month and opens a pull request when a figure moved. Never writes to main.
+# Asks every source again twice a month, and France's accounts every working day after Insee's morning releases. Opens a pull request when a figure moved. Never writes to main.
 name: donnees
 
 on:
   schedule:
     - cron: "23 3 1,15 * *"
+    - cron: "17 9 * * 1-5"  # a few seconds: only the sources of `attentes/`
   workflow_dispatch:
 
 permissions:
@@ -19,6 +20,7 @@ jobs:
     timeout-minutes: 240  # the OECD allows 60 downloads an hour, and there are about a hundred
     env:
       GH_TOKEN: ${{ github.token }}
+      SOURCES: ${{ github.event.schedule == '17 9 * * 1-5' && 'dette_insee' || '' }}  # empty: all of them
     steps:
       - uses: actions/checkout@v5
         with:
@@ -28,7 +30,7 @@ jobs:
           python-version: "3.13"
       - id: donnees
         run: |
-          python -m packs.rafraichir && echo "complet=oui" >> "$GITHUB_OUTPUT" || echo "complet=non" >> "$GITHUB_OUTPUT"
+          python -m packs.rafraichir $SOURCES && echo "complet=oui" >> "$GITHUB_OUTPUT" || echo "complet=non" >> "$GITHUB_OUTPUT"
           cat sorties/rafraichissement.md >> "$GITHUB_STEP_SUMMARY"
           test -z "$(git status --porcelain packs)" || echo "change=oui" >> "$GITHUB_OUTPUT"
       - name: Build the screens with the new figures
@@ -45,14 +47,19 @@ jobs:
       - name: Open the pull request
         if: steps.donnees.outputs.change == 'oui'
         run: |
-          branche="donnees/$(date -u +%Y-%m-%d)-$GITHUB_RUN_ID"
+          genre=$(test -n "$SOURCES" && echo publications || echo donnees)
+          anciennes=$(gh pr list --state open --json number,headRefName --jq ".[] | select(.headRefName | startswith(\"$genre/\")) | .number")
+          for n in $anciennes; do  # the same figures already wait in an open pull request: do not open it again every day
+            git fetch -q --depth=1 origin "pull/$n/head"
+            if git diff --quiet FETCH_HEAD -- $(git diff --name-only -- '*.csv'); then echo "Déjà proposé : #$n"; exit 0; fi
+          done
+          branche="$genre/$(date -u +%Y-%m-%d)-$GITHUB_RUN_ID"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branche"
           git add packs
           git commit -m "Refresh the data from its sources"
           git push origin "$branche"
-          anciennes=$(gh pr list --state open --json number,headRefName --jq '.[] | select(.headRefName | startswith("donnees/")) | .number')
           head -c 60000 sorties/rafraichissement.md > corps.md
           if ! gh pr create --base main --head "$branche" --title "Refresh the data ($(date -u +%Y-%m-%d))" --body-file corps.md; then
             echo "::error::Ouvrir la pull request à la main : $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branche"
