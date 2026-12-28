@@ -313,3 +313,18 @@ def test_a_level_gives_one_share_to_split_or_a_share_to_each_step_never_both(tmp
         chemin.write_text(contenu, encoding="utf-8")
         with pytest.raises(ValueError, match=message):
             lire_chaine(chemin)
+
+
+def test_with_cities_and_townships_in_the_chain_no_state_takes_everything_off_its_school_districts():
+    from modules.etages.chaine import lancer_chaine, lire_chaine
+
+    etats = lancer_chaine(lire_chaine(CHAINE.with_name("us-aide-sociale-descend-quatre-sortes.toml")))
+    assert len(etats) == 5 and len(etats["us/etages/communes"].avant) == 20
+    districts = etats["us/etages/districts_scolaires"]
+    pertes = {a.nom: districts.garde[a.nom] / a.recettes for a in districts.avant}
+    assert max(pertes, key=pertes.get) == "New Mexico" and max(pertes.values()) < 0.12
+    assert pertes["Connecticut"] == pytest.approx(0.042, abs=0.001)
+    assert all(b.recus["etat"] > 0 for e in etats.values() for a, b in zip(e.avant, e.apres, strict=True) if a.recus.get("etat"))
+    assert sum(sum(e.garde.values()) for e in etats.values()) == pytest.approx(
+        sum(etats["us/etages/etats"].recu_en_moins.values())
+    )

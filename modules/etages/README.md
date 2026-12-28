@@ -235,7 +235,27 @@ hands each (`[repartit]` in the scenario, in place of a share for each step). **
 The proportion mends Tennessee, where counties run the schools and are in the chain. It does not mend New England:
 Connecticut and Rhode Island have no counties, their schools belong to towns, and towns are not in the chain, so the
 whole share still lands on a few districts. A proportion is only as good as the list of levels it is taken over.
-Towns and cities are the levels to add next.
+
+So cities and townships were added, townships with one more file, `packs/us/etages/communes`, and a third scenario,
+its hypothesis committed first. No figure of cities or townships had been read; the two earlier chains were known.
+
+```
+python lancer.py etages scenarios/chaines/us-aide-sociale-descend-quatre-sortes.toml
+```
+
+Same cut, same 70 %, split over school districts, counties, cities and townships. **Every part held.**
+
+- Districts lose 3.8 to 4.5 % together and cities 0.8 to 2 %: 4.26 % and 1.15 %. Counties lose 1.98 %, townships 1.36 %.
+- No state's districts lose more than 12 %, Connecticut's and Rhode Island's under 10 %: the most is New Mexico at
+  10.9 %; Connecticut 4.2 %, Rhode Island 3.5 %, Massachusetts 4.5 %, Tennessee 5.9 %.
+- At least three of the five hardest hit among Arizona, New Mexico, Kentucky, Louisiana, Oklahoma, West Virginia and
+  Maine: four are, New Mexico, West Virginia, Kentucky and Oklahoma, with Arkansas.
+- No state takes off all it hands one kind of government: none does.
+- Districts of eight to ten states then spend more than their receipts: ten, against seven before.
+
+With every kind of general government in the list, the outliers go: what New England's towns and cities receive for
+their schools now takes its share. Special districts are still left out, and so is the District of Columbia, which
+has no state above it.
 
 Four checks, written with the code before the first run. Three judge the calculation and pass: what is lost at the
 top is what all levels bear in the end, 71.7 billion dollars; with shares at zero nothing comes down; nobody receives
