@@ -5,6 +5,8 @@ accounting base, for any member country. `fmi.py` does it with the IMF's public 
 the OECD. `bce.py` does the same with the ECB,
 which has more detail for the euro area: France, Germany and Italy read it, and take only the outlook from the OECD.
 
+France's quarterly debt is the exception: `fr/insee.py` reads it at Insee, a month before the ECB has it.
+
 ## The pack format
 
 `pack.toml` names the country and lists its files: institutions, and one table per publication of flows. `format.py` gives
@@ -129,6 +131,9 @@ France in the wider scope: OECD, quarterly public sector debt, end of 2025, 3,71
 Each check says what it judges: published figures compared with each other ("source"), or the model compared with an
 outside estimate ("calcul"). Tolerances have not moved since the first version.
 
+- **France.** All four checks pass, one of them narrowly: a point more on rates costs 49 bn EUR of interest in 2035, against
+  40 at the Senate, 22 % too much for 25 % allowed. The model borrows to pay that extra interest; if it did not, it would
+  find 38. Whether the Senate counts it is not known.
 - **South Korea.** Rates, growth and balances alone would have brought the debt to 23 % of GDP in 2025; it was 53 %. Money
   was borrowed without paying for a deficit. The pension funds' surplus, invested, explains 17 points. The government's
   other claims, where its lending is probably filed since the OECD shows no loan by it, bring the total to 54 %. The two

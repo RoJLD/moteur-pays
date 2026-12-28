@@ -28,6 +28,7 @@ RAPPORT = RACINE / "sorties" / "rafraichissement.md"
 PAUSE = 61.0  # seconds between two downloads from the OECD
 TACHES = {
     "fr": ("packs.fr.extraire",),
+    "dette_insee": ("packs.fr.insee",),
     "de": ("packs.de.extraire",),
     "it": ("packs.it.extraire",),
     "us": ("packs.us.extraire",),
