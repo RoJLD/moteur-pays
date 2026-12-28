@@ -1,0 +1,1111 @@
+ministere,type,type_proprietaire,etat_de_sante,biens,surface_m2
+Affaires sociales - Travail,Bureau,Commune,Satisfaisant,1,27
+Affaires sociales - Travail,Bureau,Département,,1,83
+Affaires sociales - Travail,Bureau,Département,Satisfaisant,1,930
+Affaires sociales - Travail,Bureau,Département | Etat,Très satisfaisant,1,2278
+Affaires sociales - Travail,Bureau,EPA,Très satisfaisant,1,152
+Affaires sociales - Travail,Bureau,EPCI,,1,45
+Affaires sociales - Travail,Bureau,EPCI,Satisfaisant,1,661
+Affaires sociales - Travail,Bureau,EPL,,1,74
+Affaires sociales - Travail,Bureau,EPL,Satisfaisant,2,2246
+Affaires sociales - Travail,Bureau,EPL | SEM,Satisfaisant,1,314
+Affaires sociales - Travail,Bureau,Etat,,40,32335
+Affaires sociales - Travail,Bureau,Etat,Pas satisfaisant,5,31754
+Affaires sociales - Travail,Bureau,Etat,Peu satisfaisant,19,26066
+Affaires sociales - Travail,Bureau,Etat,Satisfaisant,56,58056
+Affaires sociales - Travail,Bureau,Etat,Très satisfaisant,11,61427
+Affaires sociales - Travail,Bureau,Pers.Mor.Privé,,14,8469
+Affaires sociales - Travail,Bureau,Pers.Mor.Privé,Pas satisfaisant,1,2812
+Affaires sociales - Travail,Bureau,Pers.Mor.Privé,Peu satisfaisant,5,6751
+Affaires sociales - Travail,Bureau,Pers.Mor.Privé,Satisfaisant,30,74708
+Affaires sociales - Travail,Bureau,Pers.Mor.Privé,Très satisfaisant,4,6730
+Affaires sociales - Travail,Bureau,Pers.Mor.Privé | Personne Physique,Satisfaisant,1,481
+Affaires sociales - Travail,Bureau,Personne Physique,,2,0
+Affaires sociales - Travail,Bureau,Personne Physique,Peu satisfaisant,1,584
+Affaires sociales - Travail,Bureau,Personne Physique,Satisfaisant,4,1420
+Affaires sociales - Travail,Bureau,Personne Physique,Très satisfaisant,2,328
+Affaires sociales - Travail,Bureau,SEM,Satisfaisant,2,3989
+Affaires sociales - Travail,Bureau,SEM,Très satisfaisant,1,6291
+Affaires sociales - Travail,Bâtiment culturel,Etat,,1,155
+Affaires sociales - Travail,Bâtiment d'enseignement ou de sport,Etat,,257,212157
+Affaires sociales - Travail,Bâtiment d'enseignement ou de sport,Etat,Satisfaisant,4,7824
+Affaires sociales - Travail,Bâtiment d'enseignement ou de sport,Etat,Très satisfaisant,2,10810
+Affaires sociales - Travail,Bâtiment sanitaire ou social,Etat,,87,15800
+Affaires sociales - Travail,Bâtiment sanitaire ou social,Etat,Satisfaisant,1,512
+Affaires sociales - Travail,Bâtiment technique,Etat,,81,12919
+Affaires sociales - Travail,Bâtiment technique,Etat,Pas satisfaisant,2,3629
+Affaires sociales - Travail,Bâtiment technique,Etat,Peu satisfaisant,1,2783
+Affaires sociales - Travail,Bâtiment technique,Etat,Satisfaisant,4,7270
+Affaires sociales - Travail,Bâtiment technique,Pers.Mor.Privé,,5,1876
+Affaires sociales - Travail,Bâtiment technique,Pers.Mor.Privé,Satisfaisant,1,230
+Affaires sociales - Travail,Bâtiment technique,Personne Physique,,1,17
+Affaires sociales - Travail,Espace aménagé,EPL,,1,24
+Affaires sociales - Travail,Espace aménagé,Etat,,8,9076
+Affaires sociales - Travail,Espace aménagé,Etat,Très satisfaisant,1,1372
+Affaires sociales - Travail,Espace aménagé,Pers.Mor.Privé,,5,2160
+Affaires sociales - Travail,Espace aménagé,Personne Physique,,3,150
+Affaires sociales - Travail,Espace naturel,Commune,,1,21512
+Affaires sociales - Travail,Espace naturel,Etat,,130,3576908
+Affaires sociales - Travail,Logement,Etat,,50,14106
+Affaires sociales - Travail,Logement,Etat,Pas satisfaisant,1,234
+Affaires sociales - Travail,Logement,Etat,Peu satisfaisant,5,11043
+Affaires sociales - Travail,Logement,Etat,Satisfaisant,1,143
+Affaires sociales - Travail,Logement,Etat,Très satisfaisant,4,1949
+Affaires sociales - Travail,Logement,Pers.Mor.Privé,,2,257
+Affaires sociales - Travail,Logement,Personne Physique,,5,451
+Affaires sociales - Travail,Ouvrage d'art des réseaux et voiries,Etat,,1,3
+Affaires sociales - Travail,Ouvrage d'art des réseaux et voiries,Etat,Satisfaisant,1,0
+Affaires sociales - Travail,Réseaux et voirie,Etat,,5,127099
+Affaires sociales - Travail,Édifice du culte,Etat,,1,408
+Affaires étrangères,Bureau,Autre Proprié.,,97,65358
+Affaires étrangères,Bureau,Autre Proprié.,Pas satisfaisant,1,392
+Affaires étrangères,Bureau,EPST,,1,0
+Affaires étrangères,Bureau,Etat,,245,351878
+Affaires étrangères,Bureau,Etat,Pas satisfaisant,2,2336
+Affaires étrangères,Bureau,Etat,Peu satisfaisant,8,28842
+Affaires étrangères,Bureau,Etat,Satisfaisant,7,66947
+Affaires étrangères,Bureau,Etat,Très satisfaisant,3,11571
+Affaires étrangères,Bureau,Pers.Mor.Privé,,59,47072
+Affaires étrangères,Bureau,Pers.Mor.Privé,Satisfaisant,1,461
+Affaires étrangères,Bureau,Personne Physique,,34,17745
+Affaires étrangères,Bâtiment agricole ou d'élevage,Etat,,1,70
+Affaires étrangères,Bâtiment culturel,Autre Proprié.,,74,51100
+Affaires étrangères,Bâtiment culturel,Commune,,3,937
+Affaires étrangères,Bâtiment culturel,EPIC,,2,2117
+Affaires étrangères,Bâtiment culturel,EPL,,1,507
+Affaires étrangères,Bâtiment culturel,Etat,,94,123773
+Affaires étrangères,Bâtiment culturel,Pers.Mor.Privé,,29,18845
+Affaires étrangères,Bâtiment culturel,Personne Physique,,34,19385
+Affaires étrangères,Bâtiment culturel,Région,,1,188
+Affaires étrangères,Bâtiment d'enseignement ou de sport,Autre Proprié.,,21,14601
+Affaires étrangères,Bâtiment d'enseignement ou de sport,Etat,,435,618349
+Affaires étrangères,Bâtiment d'enseignement ou de sport,Etat | Pers.Mor.Privé,,1,1873
+Affaires étrangères,Bâtiment d'enseignement ou de sport,Pers.Mor.Privé,,1,4479
+Affaires étrangères,Bâtiment d'enseignement ou de sport,Personne Physique,,1,1376
+Affaires étrangères,Bâtiment sanitaire ou social,Autre Proprié.,,4,4235
+Affaires étrangères,Bâtiment sanitaire ou social,Etat,,56,104193
+Affaires étrangères,Bâtiment sanitaire ou social,Etat,Peu satisfaisant,1,300
+Affaires étrangères,Bâtiment technique,Autre Proprié.,,21,1698
+Affaires étrangères,Bâtiment technique,Commune,,1,25
+Affaires étrangères,Bâtiment technique,Etat,,78,29858
+Affaires étrangères,Bâtiment technique,Etat,Pas satisfaisant,1,2808
+Affaires étrangères,Bâtiment technique,Etat,Très satisfaisant,1,632
+Affaires étrangères,Bâtiment technique,Pers.Mor.Privé,,7,3487
+Affaires étrangères,Bâtiment technique,Pers.Mor.Privé,Très satisfaisant,1,21046
+Affaires étrangères,Bâtiment technique,Personne Physique,,5,1358
+Affaires étrangères,Commerce,Commune | EPIC,,1,721
+Affaires étrangères,Commerce,Etat,,3,1515
+Affaires étrangères,Espace aménagé,Autre Proprié.,,8,187
+Affaires étrangères,Espace aménagé,Commune,,1,48
+Affaires étrangères,Espace aménagé,Etat,,7,3742
+Affaires étrangères,Espace aménagé,Pers.Mor.Privé,,22,238
+Affaires étrangères,Espace aménagé,Personne Physique,,2,0
+Affaires étrangères,Espace naturel,Autre Proprié.,,11,120559
+Affaires étrangères,Espace naturel,Commune,,1,1500
+Affaires étrangères,Espace naturel,Etat,,51,2775307
+Affaires étrangères,Logement,Autre Proprié.,,231,62422
+Affaires étrangères,Logement,Autre Proprié.,Satisfaisant,1,450
+Affaires étrangères,Logement,Autre Proprié. | Etat,,1,105
+Affaires étrangères,Logement,EPA,,1,180
+Affaires étrangères,Logement,Etat,,633,288871
+Affaires étrangères,Logement,Etat,Pas satisfaisant,1,92
+Affaires étrangères,Logement,Etat,Peu satisfaisant,1,469
+Affaires étrangères,Logement,Etat,Satisfaisant,3,990
+Affaires étrangères,Logement,Etat,Très satisfaisant,1,689
+Affaires étrangères,Logement,Etat | Pers.Mor.Privé,,1,43911
+Affaires étrangères,Logement,Pers.Mor.Privé,,26,5955
+Affaires étrangères,Logement,Personne Physique,,75,18732
+Affaires étrangères,Monument et mémorial,Autre Proprié.,,1,8
+Affaires étrangères,Monument et mémorial,Etat,,8,5555
+Affaires étrangères,Réseaux et voirie,Autre Proprié.,,1,396
+Affaires étrangères,Édifice du culte,Autre Proprié.,,1,648
+Affaires étrangères,Édifice du culte,Etat,,10,10915
+Agriculture,Bureau,Commune,Peu satisfaisant,1,11
+Agriculture,Bureau,Département,,1,12
+Agriculture,Bureau,Département,Pas satisfaisant,1,836
+Agriculture,Bureau,Département,Peu satisfaisant,1,754
+Agriculture,Bureau,EPIC,,3,631
+Agriculture,Bureau,EPIC,Pas satisfaisant,1,12
+Agriculture,Bureau,Etat,,29,12137
+Agriculture,Bureau,Etat,Pas satisfaisant,1,1177
+Agriculture,Bureau,Etat,Peu satisfaisant,19,8717
+Agriculture,Bureau,Etat,Satisfaisant,80,68432
+Agriculture,Bureau,Etat,Très satisfaisant,14,12773
+Agriculture,Bureau,Pers.Mor.Privé,,9,1187
+Agriculture,Bureau,Pers.Mor.Privé,Satisfaisant,3,6199
+Agriculture,Bureau,Pers.Mor.Privé,Très satisfaisant,1,13070
+Agriculture,Bureau,Personne Physique,,1,56
+Agriculture,Bureau,Région,,1,206
+Agriculture,Bureau,SEM,,2,202
+Agriculture,Bâtiment agricole ou d'élevage,Etat,,21,2636
+Agriculture,Bâtiment agricole ou d'élevage,Etat,Pas satisfaisant,21,5078
+Agriculture,Bâtiment agricole ou d'élevage,Etat,Peu satisfaisant,4,1136
+Agriculture,Bâtiment agricole ou d'élevage,Etat,Satisfaisant,23,5259
+Agriculture,Bâtiment agricole ou d'élevage,Etat,Très satisfaisant,1,360
+Agriculture,Bâtiment culturel,Etat,,5,1657
+Agriculture,Bâtiment culturel,Etat,Peu satisfaisant,1,246
+Agriculture,Bâtiment culturel,Etat,Satisfaisant,2,5165
+Agriculture,Bâtiment culturel,Etat,Très satisfaisant,1,2249
+Agriculture,Bâtiment d'enseignement ou de sport,Commune,,1,650
+Agriculture,Bâtiment d'enseignement ou de sport,Département,,1,607
+Agriculture,Bâtiment d'enseignement ou de sport,Etat,,34,299762
+Agriculture,Bâtiment d'enseignement ou de sport,Etat,Pas satisfaisant,8,27473
+Agriculture,Bâtiment d'enseignement ou de sport,Etat,Peu satisfaisant,22,28368
+Agriculture,Bâtiment d'enseignement ou de sport,Etat,Satisfaisant,79,137788
+Agriculture,Bâtiment d'enseignement ou de sport,Etat,Très satisfaisant,19,8739
+Agriculture,Bâtiment sanitaire ou social,Etat,,24,20515
+Agriculture,Bâtiment sanitaire ou social,Etat,Pas satisfaisant,3,1777
+Agriculture,Bâtiment sanitaire ou social,Etat,Peu satisfaisant,6,3576
+Agriculture,Bâtiment sanitaire ou social,Etat,Satisfaisant,16,10214
+Agriculture,Bâtiment sanitaire ou social,Etat,Très satisfaisant,3,964
+Agriculture,Bâtiment technique,Commune,,2,82
+Agriculture,Bâtiment technique,Département,,1,58
+Agriculture,Bâtiment technique,EPIC,,1,205
+Agriculture,Bâtiment technique,Etat,,169,24680
+Agriculture,Bâtiment technique,Etat,Pas satisfaisant,171,13887
+Agriculture,Bâtiment technique,Etat,Peu satisfaisant,519,25679
+Agriculture,Bâtiment technique,Etat,Satisfaisant,1649,79531
+Agriculture,Bâtiment technique,Etat,Très satisfaisant,59,16206
+Agriculture,Bâtiment technique,Pers.Mor.Privé,,3,818
+Agriculture,Commerce,Etat,,2,123
+Agriculture,Commerce,Etat,Pas satisfaisant,1,0
+Agriculture,Commerce,Etat,Satisfaisant,1,112
+Agriculture,Espace aménagé,Commune,,1,0
+Agriculture,Espace aménagé,Etat,,21,462853
+Agriculture,Espace aménagé,Etat,Satisfaisant,39,237949
+Agriculture,Espace aménagé,Etat,Très satisfaisant,5,132716
+Agriculture,Espace aménagé,Pers.Mor.Privé,,3,412
+Agriculture,Espace naturel,Commune,,4,1271813
+Agriculture,Espace naturel,Département,,2,0
+Agriculture,Espace naturel,EPA,,1,0
+Agriculture,Espace naturel,EPIC,,1,728
+Agriculture,Espace naturel,Etat,,1474,16030618396
+Agriculture,Espace naturel,Etat,Très satisfaisant,1,4044
+Agriculture,Logement,Commune,,2,163
+Agriculture,Logement,Etat,,52,9893
+Agriculture,Logement,Etat,Pas satisfaisant,25,8283
+Agriculture,Logement,Etat,Peu satisfaisant,114,28948
+Agriculture,Logement,Etat,Satisfaisant,736,77350
+Agriculture,Logement,Etat,Très satisfaisant,29,2938
+Agriculture,Logement,Pers.Mor.Privé,,1,100
+Agriculture,Logement,Pers.Mor.Privé,Satisfaisant,1,155
+Agriculture,Logement,Personne Physique,,7,181
+Agriculture,Logement,Personne Physique,Peu satisfaisant,1,95
+Agriculture,Ouvrage d'art des réseaux et voiries,Etat,,5,389
+Agriculture,Ouvrage d'art des réseaux et voiries,Etat,Pas satisfaisant,2,0
+Agriculture,Ouvrage d'art des réseaux et voiries,Etat,Très satisfaisant,1,0
+Agriculture,Réseaux et voirie,Etat,,5,4593
+Armées,Bureau,Autre Proprié.,,54,15575
+Armées,Bureau,Autre Proprié.,Pas satisfaisant,7,4180
+Armées,Bureau,Autre Proprié.,Peu satisfaisant,41,9010
+Armées,Bureau,Autre Proprié.,Satisfaisant,18,6671
+Armées,Bureau,Autre Proprié.,Très satisfaisant,4,11207
+Armées,Bureau,Commune,,14,12355
+Armées,Bureau,Commune,Peu satisfaisant,5,1715
+Armées,Bureau,Commune,Satisfaisant,8,4288
+Armées,Bureau,Commune | Etat,,1,280
+Armées,Bureau,Commune | Etat,Satisfaisant,1,5187
+Armées,Bureau,EPCI,,2,418
+Armées,Bureau,EPCI,Satisfaisant,1,179
+Armées,Bureau,EPIC,,1,161
+Armées,Bureau,EPIC,Satisfaisant,1,426
+Armées,Bureau,EPL,Peu satisfaisant,2,249
+Armées,Bureau,EPL,Satisfaisant,1,120
+Armées,Bureau,Etat,,1443,1250676
+Armées,Bureau,Etat,Pas satisfaisant,184,160813
+Armées,Bureau,Etat,Peu satisfaisant,811,840141
+Armées,Bureau,Etat,Satisfaisant,646,673781
+Armées,Bureau,Etat,Très satisfaisant,37,42889
+Armées,Bureau,OPH,Satisfaisant,1,249
+Armées,Bureau,Pers.Mor.Privé,,30,137824
+Armées,Bureau,Pers.Mor.Privé,Pas satisfaisant,1,489
+Armées,Bureau,Pers.Mor.Privé,Peu satisfaisant,8,21308
+Armées,Bureau,Pers.Mor.Privé,Satisfaisant,17,46738
+Armées,Bureau,Pers.Mor.Privé,Très satisfaisant,1,12845
+Armées,Bureau,Pers.Mor.Privé | Personne Physique,Satisfaisant,1,246
+Armées,Bureau,Personne Physique,,9,3153
+Armées,Bureau,Personne Physique,Peu satisfaisant,2,280
+Armées,Bureau,Personne Physique,Satisfaisant,1,170
+Armées,Bureau,Région,,2,213
+Armées,Bureau,Région,Très satisfaisant,1,15
+Armées,Bureau,SEM,Satisfaisant,1,570
+Armées,Bâtiment agricole ou d'élevage,Autre Proprié.,,16,953
+Armées,Bâtiment agricole ou d'élevage,Commune,,4,440
+Armées,Bâtiment agricole ou d'élevage,EPIC,,3,266
+Armées,Bâtiment agricole ou d'élevage,Etat,,523,107787
+Armées,Bâtiment agricole ou d'élevage,Etat,Pas satisfaisant,1,104
+Armées,Bâtiment agricole ou d'élevage,Etat,Peu satisfaisant,5,922
+Armées,Bâtiment agricole ou d'élevage,Etat,Satisfaisant,7,1531
+Armées,Bâtiment agricole ou d'élevage,Personne Physique,,5,245
+Armées,Bâtiment culturel,Autre Proprié.,,11,8765
+Armées,Bâtiment culturel,Commune,,1,227
+Armées,Bâtiment culturel,Commune,Satisfaisant,1,350
+Armées,Bâtiment culturel,Etat,,307,199544
+Armées,Bâtiment culturel,Etat,Pas satisfaisant,4,4743
+Armées,Bâtiment culturel,Etat,Peu satisfaisant,20,11668
+Armées,Bâtiment culturel,Etat,Satisfaisant,22,18239
+Armées,Bâtiment culturel,Etat,Très satisfaisant,11,1390
+Armées,Bâtiment d'enseignement ou de sport,Autre Proprié.,,34,9090
+Armées,Bâtiment d'enseignement ou de sport,Autre Proprié.,Pas satisfaisant,1,39
+Armées,Bâtiment d'enseignement ou de sport,Autre Proprié.,Peu satisfaisant,1,111
+Armées,Bâtiment d'enseignement ou de sport,Autre Proprié.,Satisfaisant,1,312
+Armées,Bâtiment d'enseignement ou de sport,Commune,,12,4971
+Armées,Bâtiment d'enseignement ou de sport,Commune,Satisfaisant,1,1678
+Armées,Bâtiment d'enseignement ou de sport,Commune,Très satisfaisant,1,97
+Armées,Bâtiment d'enseignement ou de sport,EPCI,,3,234
+Armées,Bâtiment d'enseignement ou de sport,Etat,,1923,1488362
+Armées,Bâtiment d'enseignement ou de sport,Etat,Pas satisfaisant,44,19306
+Armées,Bâtiment d'enseignement ou de sport,Etat,Peu satisfaisant,72,118630
+Armées,Bâtiment d'enseignement ou de sport,Etat,Satisfaisant,53,59787
+Armées,Bâtiment d'enseignement ou de sport,Etat,Très satisfaisant,11,22388
+Armées,Bâtiment d'enseignement ou de sport,Pers.Mor.Privé,,7,33251
+Armées,Bâtiment d'enseignement ou de sport,Personne Physique,,1,0
+Armées,Bâtiment sanitaire ou social,Autre Proprié.,,362,70487
+Armées,Bâtiment sanitaire ou social,Autre Proprié.,Peu satisfaisant,5,1049
+Armées,Bâtiment sanitaire ou social,Autre Proprié.,Satisfaisant,2,343
+Armées,Bâtiment sanitaire ou social,Commune,,19,9721
+Armées,Bâtiment sanitaire ou social,Commune,Peu satisfaisant,1,377
+Armées,Bâtiment sanitaire ou social,Commune,Satisfaisant,2,2853
+Armées,Bâtiment sanitaire ou social,Commune,Très satisfaisant,1,68
+Armées,Bâtiment sanitaire ou social,Département,,2,73
+Armées,Bâtiment sanitaire ou social,EPA,Peu satisfaisant,1,198
+Armées,Bâtiment sanitaire ou social,EPCI,,1,30
+Armées,Bâtiment sanitaire ou social,EPIC,,13,88720
+Armées,Bâtiment sanitaire ou social,Etat,,2809,2120106
+Armées,Bâtiment sanitaire ou social,Etat,Pas satisfaisant,29,26362
+Armées,Bâtiment sanitaire ou social,Etat,Peu satisfaisant,73,50960
+Armées,Bâtiment sanitaire ou social,Etat,Satisfaisant,74,90654
+Armées,Bâtiment sanitaire ou social,Etat,Très satisfaisant,10,1960
+Armées,Bâtiment sanitaire ou social,Pers.Mor.Privé,,25,19397
+Armées,Bâtiment sanitaire ou social,Personne Physique,,23,2436
+Armées,Bâtiment sanitaire ou social,SEM,,9,824
+Armées,Bâtiment technique,Autre Proprié.,,1205,139517
+Armées,Bâtiment technique,Autre Proprié.,Pas satisfaisant,6,994
+Armées,Bâtiment technique,Autre Proprié.,Peu satisfaisant,7,1372
+Armées,Bâtiment technique,Autre Proprié.,Satisfaisant,10,7580
+Armées,Bâtiment technique,Autres Pers.Pub,,1,14
+Armées,Bâtiment technique,Commune,,106,35807
+Armées,Bâtiment technique,Commune,Pas satisfaisant,1,212
+Armées,Bâtiment technique,Commune,Peu satisfaisant,1,192
+Armées,Bâtiment technique,Commune,Satisfaisant,2,435
+Armées,Bâtiment technique,Département,,10,379
+Armées,Bâtiment technique,EPA,,3,531
+Armées,Bâtiment technique,EPA | Etat,,1,3
+Armées,Bâtiment technique,EPCI,,10,2759
+Armées,Bâtiment technique,EPIC,,50,8918
+Armées,Bâtiment technique,EPIC,Peu satisfaisant,1,12
+Armées,Bâtiment technique,EPL,Peu satisfaisant,1,533
+Armées,Bâtiment technique,Etat,,21996,8870208
+Armées,Bâtiment technique,Etat,Pas satisfaisant,150,130064
+Armées,Bâtiment technique,Etat,Peu satisfaisant,369,280379
+Armées,Bâtiment technique,Etat,Satisfaisant,307,290715
+Armées,Bâtiment technique,Etat,Très satisfaisant,36,44115
+Armées,Bâtiment technique,Pers.Mor.Privé,,44,58482
+Armées,Bâtiment technique,Pers.Mor.Privé,Satisfaisant,1,32186
+Armées,Bâtiment technique,Personne Physique,,25,886
+Armées,Bâtiment technique,Région,,6,4542
+Armées,Bâtiment technique,SEM,,7,262
+Armées,Commerce,Etat,,2,10464
+Armées,Commerce,Personne Physique,,3,389
+Armées,Espace aménagé,Autre Proprié.,,270,6746767
+Armées,Espace aménagé,Commune,,109,17052131
+Armées,Espace aménagé,Département,,14,3066453
+Armées,Espace aménagé,EPA,,3,5050067
+Armées,Espace aménagé,EPCI,,7,49417
+Armées,Espace aménagé,EPIC,,12,196439
+Armées,Espace aménagé,EPL,,3,94594
+Armées,Espace aménagé,Etat,,11722,503615704
+Armées,Espace aménagé,Etat,Peu satisfaisant,1,10
+Armées,Espace aménagé,Etat,Satisfaisant,3,10194
+Armées,Espace aménagé,Etat,Très satisfaisant,2,0
+Armées,Espace aménagé,Etat | Pers.Mor.Privé,,1,185
+Armées,Espace aménagé,Pers.Mor.Privé,,60,291351
+Armées,Espace aménagé,Pers.Mor.Privé,Très satisfaisant,1,600
+Armées,Espace aménagé,Pers.Mor.Privé | Personne Physique,,1,0
+Armées,Espace aménagé,Personne Physique,,38,7841
+Armées,Espace aménagé,SEM,,1,733
+Armées,Espace naturel,Autre Proprié.,,109,552448
+Armées,Espace naturel,Commune,,64,29998922
+Armées,Espace naturel,Commune | Etat,,2,7476819
+Armées,Espace naturel,Département | Etat,,1,2000
+Armées,Espace naturel,EPIC,,4,3267
+Armées,Espace naturel,Etat,,1487,226147164
+Armées,Espace naturel,Etat | Personne Physique,,1,163181
+Armées,Espace naturel,Pers.Mor.Privé,,13,136444
+Armées,Espace naturel,Pers.Mor.Privé | Personne Physique,,1,483600
+Armées,Espace naturel,Personne Physique,,17,295142
+Armées,Espace naturel,Région,,1,1900
+Armées,Logement,Autre Proprié.,,444,276774
+Armées,Logement,Autre Proprié.,Peu satisfaisant,2,579
+Armées,Logement,Autres Pers.Pub,,1,163
+Armées,Logement,Commune,,60,27301
+Armées,Logement,Commune,Satisfaisant,1,1388
+Armées,Logement,Département,,1,248
+Armées,Logement,Département,Satisfaisant,1,578
+Armées,Logement,EPA,,5,767
+Armées,Logement,EPIC,,15,3744
+Armées,Logement,EPL,,4,1445
+Armées,Logement,Etat,,6747,4962527
+Armées,Logement,Etat,Pas satisfaisant,21,11590
+Armées,Logement,Etat,Peu satisfaisant,32,45553
+Armées,Logement,Etat,Satisfaisant,59,87640
+Armées,Logement,Etat,Très satisfaisant,4,22435
+Armées,Logement,Pers.Mor.Privé,,941,135453
+Armées,Logement,Pers.Mor.Privé,Satisfaisant,2,286
+Armées,Logement,Pers.Mor.Privé,Très satisfaisant,1,84
+Armées,Logement,Pers.Mor.Privé | Personne Physique,,22,6552
+Armées,Logement,Pers.Mor.Privé | SEM,,1,456
+Armées,Logement,Personne Physique,,3112,262529
+Armées,Logement,Personne Physique,Satisfaisant,3,487
+Armées,Logement,Région,,1,120
+Armées,Logement,SEM,,112,11592
+Armées,Monument et mémorial,Autre Proprié.,,3,3053
+Armées,Monument et mémorial,Commune,,5,1847
+Armées,Monument et mémorial,EPL,,1,8
+Armées,Monument et mémorial,Etat,,755,892420
+Armées,Monument et mémorial,Etat,Pas satisfaisant,2,0
+Armées,Monument et mémorial,Etat,Peu satisfaisant,5,0
+Armées,Monument et mémorial,Etat,Satisfaisant,3,0
+Armées,Monument et mémorial,Etat,Très satisfaisant,1,0
+Armées,Ouvrage d'art des réseaux et voiries,Autre Proprié.,,323,106333
+Armées,Ouvrage d'art des réseaux et voiries,Autre Proprié.,Pas satisfaisant,1,17
+Armées,Ouvrage d'art des réseaux et voiries,Autre Proprié.,Satisfaisant,1,1341
+Armées,Ouvrage d'art des réseaux et voiries,Autre Proprié.,Très satisfaisant,1,17
+Armées,Ouvrage d'art des réseaux et voiries,Commune,,26,7680
+Armées,Ouvrage d'art des réseaux et voiries,Département,,11,8009
+Armées,Ouvrage d'art des réseaux et voiries,EPA,,2,26
+Armées,Ouvrage d'art des réseaux et voiries,EPCI,,2,27
+Armées,Ouvrage d'art des réseaux et voiries,EPIC,,17,250759
+Armées,Ouvrage d'art des réseaux et voiries,EPIC,Satisfaisant,1,967
+Armées,Ouvrage d'art des réseaux et voiries,EPL,,1,28
+Armées,Ouvrage d'art des réseaux et voiries,Etat,,9174,15797254
+Armées,Ouvrage d'art des réseaux et voiries,Etat,Pas satisfaisant,13,17708
+Armées,Ouvrage d'art des réseaux et voiries,Etat,Peu satisfaisant,25,23673
+Armées,Ouvrage d'art des réseaux et voiries,Etat,Satisfaisant,24,21695
+Armées,Ouvrage d'art des réseaux et voiries,Etat,Très satisfaisant,5,6349
+Armées,Ouvrage d'art des réseaux et voiries,Etat | Pers.Mor.Privé,,1,22
+Armées,Ouvrage d'art des réseaux et voiries,Pers.Mor.Privé,,32,29149
+Armées,Ouvrage d'art des réseaux et voiries,Personne Physique,,12,26411
+Armées,Ouvrage d'art des réseaux et voiries,Région,,5,2044
+Armées,Réseaux et voirie,Autre Proprié.,,83,714452
+Armées,Réseaux et voirie,Commune,,15,283726
+Armées,Réseaux et voirie,Département,,6,26056
+Armées,Réseaux et voirie,EPA,,1,1917
+Armées,Réseaux et voirie,EPIC,,4,22326
+Armées,Réseaux et voirie,Etat,,4237,70017284
+Armées,Réseaux et voirie,Etat,Très satisfaisant,2,11059
+Armées,Réseaux et voirie,Etat | Personne Physique,,2,194045
+Armées,Réseaux et voirie,Pers.Mor.Privé,,17,133413
+Armées,Réseaux et voirie,Personne Physique,,1,15
+Armées,Réseaux et voirie,Région,,3,8681
+Armées,Édifice du culte,Autre Proprié.,,5,1078
+Armées,Édifice du culte,Etat,,131,37175
+Armées,Édifice du culte,Etat,Pas satisfaisant,4,572
+Armées,Édifice du culte,Etat,Peu satisfaisant,10,2350
+Armées,Édifice du culte,Etat,Satisfaisant,2,248
+Armées,Édifice du culte,Pers.Mor.Privé,,3,186
+Armées,Édifice du culte,SEM,,1,499
+Biens remis au Domaine,Bureau,Autre Proprié. | Etat | Personne Physique,,1,615
+Biens remis au Domaine,Bureau,Etat,,92,76232
+Biens remis au Domaine,Bureau,Etat,Pas satisfaisant,23,23150
+Biens remis au Domaine,Bureau,Etat,Peu satisfaisant,42,38581
+Biens remis au Domaine,Bureau,Etat,Satisfaisant,66,43414
+Biens remis au Domaine,Bureau,Etat,Très satisfaisant,9,3262
+Biens remis au Domaine,Bâtiment agricole ou d'élevage,Etat,,11,501
+Biens remis au Domaine,Bâtiment agricole ou d'élevage,Etat,Peu satisfaisant,9,7200
+Biens remis au Domaine,Bâtiment agricole ou d'élevage,Etat,Satisfaisant,1,73
+Biens remis au Domaine,Bâtiment agricole ou d'élevage,Etat,Très satisfaisant,5,5845
+Biens remis au Domaine,Bâtiment culturel,Etat,,8,18457
+Biens remis au Domaine,Bâtiment culturel,Etat,Satisfaisant,2,262
+Biens remis au Domaine,Bâtiment d'enseignement ou de sport,Etat,,49,81764
+Biens remis au Domaine,Bâtiment d'enseignement ou de sport,Etat,Peu satisfaisant,2,1694
+Biens remis au Domaine,Bâtiment d'enseignement ou de sport,Etat,Satisfaisant,2,163
+Biens remis au Domaine,Bâtiment sanitaire ou social,Etat,,58,65693
+Biens remis au Domaine,Bâtiment sanitaire ou social,Etat,Pas satisfaisant,3,3153
+Biens remis au Domaine,Bâtiment sanitaire ou social,Etat,Peu satisfaisant,3,5240
+Biens remis au Domaine,Bâtiment sanitaire ou social,Etat,Satisfaisant,4,1856
+Biens remis au Domaine,Bâtiment technique,Etat,,425,160234
+Biens remis au Domaine,Bâtiment technique,Etat,Pas satisfaisant,13,6196
+Biens remis au Domaine,Bâtiment technique,Etat,Peu satisfaisant,23,2422
+Biens remis au Domaine,Bâtiment technique,Etat,Satisfaisant,45,4741
+Biens remis au Domaine,Bâtiment technique,Etat,Très satisfaisant,10,367
+Biens remis au Domaine,Commerce,Etat,,4,1134
+Biens remis au Domaine,Espace aménagé,Etat,,219,449830
+Biens remis au Domaine,Espace aménagé,Etat,Peu satisfaisant,1,750
+Biens remis au Domaine,Espace aménagé,Etat,Satisfaisant,1,0
+Biens remis au Domaine,Espace naturel,Commune,,6,89615
+Biens remis au Domaine,Espace naturel,Commune | Etat,,2,3115
+Biens remis au Domaine,Espace naturel,Département,,2,13398
+Biens remis au Domaine,Espace naturel,Etat,,2444,143663852
+Biens remis au Domaine,Logement,Commune,,1,126
+Biens remis au Domaine,Logement,Etat,,311,104361
+Biens remis au Domaine,Logement,Etat,Pas satisfaisant,12,2730
+Biens remis au Domaine,Logement,Etat,Peu satisfaisant,28,6439
+Biens remis au Domaine,Logement,Etat,Satisfaisant,47,15394
+Biens remis au Domaine,Logement,Etat,Très satisfaisant,11,8155
+Biens remis au Domaine,Logement,Personne Physique,,2,280
+Biens remis au Domaine,Monument et mémorial,Etat,,31,102147
+Biens remis au Domaine,Ouvrage d'art des réseaux et voiries,Etat,,117,741612
+Biens remis au Domaine,Réseaux et voirie,Etat,,92,824318
+Biens remis au Domaine,Édifice du culte,Etat,,4,1282
+Culture,Bureau,Commune,,5,955
+Culture,Bureau,Commune,Satisfaisant,4,1718
+Culture,Bureau,Commune,Très satisfaisant,1,147
+Culture,Bureau,Etat,,30,23806
+Culture,Bureau,Etat,Pas satisfaisant,11,8179
+Culture,Bureau,Etat,Peu satisfaisant,4,9335
+Culture,Bureau,Etat,Satisfaisant,38,88969
+Culture,Bureau,Etat,Très satisfaisant,17,12129
+Culture,Bureau,Pers.Mor.Privé,,4,5958
+Culture,Bureau,Pers.Mor.Privé,Peu satisfaisant,2,3228
+Culture,Bureau,Pers.Mor.Privé,Satisfaisant,1,563
+Culture,Bureau,Personne Physique,,2,280
+Culture,Bâtiment agricole ou d'élevage,Etat,,19,15787
+Culture,Bâtiment agricole ou d'élevage,Etat,Pas satisfaisant,3,2345
+Culture,Bâtiment culturel,Autre Proprié.,,1,107
+Culture,Bâtiment culturel,Commune,,4,688
+Culture,Bâtiment culturel,Commune | Etat,,2,0
+Culture,Bâtiment culturel,Département,,1,2200
+Culture,Bâtiment culturel,EPIC,Satisfaisant,1,1520
+Culture,Bâtiment culturel,Etat,,240,623282
+Culture,Bâtiment culturel,Etat,Pas satisfaisant,3,68124
+Culture,Bâtiment culturel,Etat,Peu satisfaisant,27,505444
+Culture,Bâtiment culturel,Etat,Satisfaisant,46,171639
+Culture,Bâtiment culturel,Etat,Très satisfaisant,24,84509
+Culture,Bâtiment d'enseignement ou de sport,Etat,,16,34866
+Culture,Bâtiment d'enseignement ou de sport,Etat,Pas satisfaisant,2,17385
+Culture,Bâtiment d'enseignement ou de sport,Etat,Peu satisfaisant,13,72486
+Culture,Bâtiment d'enseignement ou de sport,Etat,Satisfaisant,34,98110
+Culture,Bâtiment d'enseignement ou de sport,Etat,Très satisfaisant,5,20515
+Culture,Bâtiment sanitaire ou social,Commune,,1,507
+Culture,Bâtiment sanitaire ou social,Etat,,10,7790
+Culture,Bâtiment sanitaire ou social,Etat,Satisfaisant,3,1477
+Culture,Bâtiment technique,Commune,,28,12124
+Culture,Bâtiment technique,Département,,12,6291
+Culture,Bâtiment technique,EPCI,,1,445
+Culture,Bâtiment technique,EPL,,1,500
+Culture,Bâtiment technique,Etat,,273,188001
+Culture,Bâtiment technique,Etat,Pas satisfaisant,2,0
+Culture,Bâtiment technique,Etat,Peu satisfaisant,18,59646
+Culture,Bâtiment technique,Etat,Satisfaisant,29,19149
+Culture,Bâtiment technique,Etat,Très satisfaisant,9,81706
+Culture,Bâtiment technique,Pers.Mor.Privé,,10,11617
+Culture,Bâtiment technique,SEM,,2,2664
+Culture,Commerce,Etat,,32,8365
+Culture,Commerce,Etat,Satisfaisant,1,1002
+Culture,Espace aménagé,Commune,,2,572
+Culture,Espace aménagé,Département,,5,3158
+Culture,Espace aménagé,Etat,,35,102783
+Culture,Espace aménagé,Etat,Satisfaisant,2,30000
+Culture,Espace naturel,Département,,1,18685
+Culture,Espace naturel,Etat,,208,59372232
+Culture,Espace naturel,Personne Physique,,1,6697
+Culture,Logement,Commune,,1,54
+Culture,Logement,Etat,,197,60278
+Culture,Logement,Etat,Pas satisfaisant,11,6629
+Culture,Logement,Etat,Peu satisfaisant,8,6382
+Culture,Logement,Etat,Satisfaisant,14,4677
+Culture,Logement,Etat,Très satisfaisant,16,13791
+Culture,Logement,Pers.Mor.Privé,,2,381
+Culture,Logement,Personne Physique,,4,418
+Culture,Monument et mémorial,Etat,,159,1395029
+Culture,Ouvrage d'art des réseaux et voiries,Etat,,9,16079
+Culture,Réseaux et voirie,Etat,,4,2449
+Culture,Édifice du culte,Département,,1,339
+Culture,Édifice du culte,Etat,,114,309449
+Culture,Édifice du culte,Etat,Pas satisfaisant,1,0
+Culture,Édifice du culte,Etat,Satisfaisant,1,2094
+Divers,Bureau,Etat,,185,148433
+Divers,Bureau,Etat,Pas satisfaisant,2,1796
+Divers,Bureau,Etat,Peu satisfaisant,11,7025
+Divers,Bureau,Etat,Satisfaisant,27,18498
+Divers,Bureau,Etat,Très satisfaisant,8,56749
+Divers,Bâtiment agricole ou d'élevage,Etat,,295,267524
+Divers,Bâtiment agricole ou d'élevage,Etat,Satisfaisant,1,127
+Divers,Bâtiment agricole ou d'élevage,Etat,Très satisfaisant,1,131
+Divers,Bâtiment culturel,Etat,,106,171304
+Divers,Bâtiment culturel,Etat,Satisfaisant,1,652
+Divers,Bâtiment d'enseignement ou de sport,Etat,,87,327662
+Divers,Bâtiment d'enseignement ou de sport,Etat,Pas satisfaisant,1,945
+Divers,Bâtiment d'enseignement ou de sport,Etat,Satisfaisant,1,436
+Divers,Bâtiment sanitaire ou social,Etat,,83,112452
+Divers,Bâtiment sanitaire ou social,Etat,Peu satisfaisant,5,7825
+Divers,Bâtiment sanitaire ou social,Etat,Satisfaisant,9,25207
+Divers,Bâtiment sanitaire ou social,Etat,Très satisfaisant,1,4062
+Divers,Bâtiment technique,Etat,,742,391197
+Divers,Bâtiment technique,Etat,Peu satisfaisant,3,847
+Divers,Bâtiment technique,Etat,Satisfaisant,15,9130
+Divers,Bâtiment technique,Etat,Très satisfaisant,4,2298
+Divers,Commerce,Etat,,10,669
+Divers,Espace aménagé,Etat,,206,2075890
+Divers,Espace naturel,Etat,,2329,1233156812
+Divers,Logement,Etat,,204,189842
+Divers,Logement,Etat,Peu satisfaisant,1,71
+Divers,Logement,Etat,Satisfaisant,3,1385
+Divers,Monument et mémorial,Etat,,4,30
+Divers,Ouvrage d'art des réseaux et voiries,Etat,,190,2455416
+Divers,Réseaux et voirie,Etat,,140,2487413
+Divers,Édifice du culte,Etat,,8,2080
+Economie - Finances,,Etat,,39,254161
+Economie - Finances,,Etat,Satisfaisant,1,6097
+Economie - Finances,,Pers.Mor.Privé,,27,40307
+Economie - Finances,,Personne Physique,,1,1000
+Economie - Finances,Bureau,Autre Proprié.,,13,2664
+Economie - Finances,Bureau,Autre Proprié.,Peu satisfaisant,2,1496
+Economie - Finances,Bureau,Autre Proprié.,Satisfaisant,11,2919
+Economie - Finances,Bureau,Autre Proprié.,Très satisfaisant,2,581
+Economie - Finances,Bureau,Autre Proprié. | Pers.Mor.Privé,Satisfaisant,1,240
+Economie - Finances,Bureau,Autres Pers.Pub,,6,3800
+Economie - Finances,Bureau,Autres Pers.Pub,Satisfaisant,4,512
+Economie - Finances,Bureau,Autres Pers.Pub,Très satisfaisant,3,1382
+Economie - Finances,Bureau,Commune,,63,8220
+Economie - Finances,Bureau,Commune,Pas satisfaisant,36,11603
+Economie - Finances,Bureau,Commune,Peu satisfaisant,175,61060
+Economie - Finances,Bureau,Commune,Satisfaisant,441,147341
+Economie - Finances,Bureau,Commune,Très satisfaisant,41,13858
+Economie - Finances,Bureau,Commune | EPCI,Peu satisfaisant,1,471
+Economie - Finances,Bureau,Commune | Etat,Peu satisfaisant,2,2802
+Economie - Finances,Bureau,Commune | Etat,Satisfaisant,1,481
+Economie - Finances,Bureau,Commune | Pers.Mor.Privé,Peu satisfaisant,1,367
+Economie - Finances,Bureau,Commune | Personne Physique,Satisfaisant,1,368
+Economie - Finances,Bureau,Département,,3,487
+Economie - Finances,Bureau,Département,Pas satisfaisant,1,1576
+Economie - Finances,Bureau,Département,Peu satisfaisant,6,5371
+Economie - Finances,Bureau,Département,Satisfaisant,19,9652
+Economie - Finances,Bureau,Département,Très satisfaisant,4,1775
+Economie - Finances,Bureau,EPA,,2,578
+Economie - Finances,Bureau,EPA,Satisfaisant,4,1951
+Economie - Finances,Bureau,EPCI,,13,1173
+Economie - Finances,Bureau,EPCI,Pas satisfaisant,2,231
+Economie - Finances,Bureau,EPCI,Peu satisfaisant,13,4354
+Economie - Finances,Bureau,EPCI,Satisfaisant,59,17505
+Economie - Finances,Bureau,EPCI,Très satisfaisant,17,4962
+Economie - Finances,Bureau,EPIC,,22,3440
+Economie - Finances,Bureau,EPIC,Peu satisfaisant,4,1728
+Economie - Finances,Bureau,EPIC,Satisfaisant,24,7527
+Economie - Finances,Bureau,EPIC,Très satisfaisant,4,1281
+Economie - Finances,Bureau,EPIC | Pers.Mor.Privé,Peu satisfaisant,1,1689
+Economie - Finances,Bureau,EPIC | Pers.Mor.Privé,Satisfaisant,1,528
+Economie - Finances,Bureau,EPIC | Pers.Mor.Privé | SEM,Satisfaisant,1,367
+Economie - Finances,Bureau,EPL,,10,2287
+Economie - Finances,Bureau,EPL,Pas satisfaisant,2,578
+Economie - Finances,Bureau,EPL,Peu satisfaisant,18,8008
+Economie - Finances,Bureau,EPL,Satisfaisant,45,17474
+Economie - Finances,Bureau,EPL,Très satisfaisant,7,2885
+Economie - Finances,Bureau,EPL | Pers.Mor.Privé,,1,145
+Economie - Finances,Bureau,EPL | Pers.Mor.Privé,Satisfaisant,2,281
+Economie - Finances,Bureau,Etat,,48,55887
+Economie - Finances,Bureau,Etat,Pas satisfaisant,22,56360
+Economie - Finances,Bureau,Etat,Peu satisfaisant,214,555028
+Economie - Finances,Bureau,Etat,Satisfaisant,651,1489018
+Economie - Finances,Bureau,Etat,Très satisfaisant,69,181023
+Economie - Finances,Bureau,Etat | Pers.Mor.Privé,Satisfaisant,5,10602
+Economie - Finances,Bureau,Etat | Pers.Mor.Privé | Personne Physique,Satisfaisant,1,2074
+Economie - Finances,Bureau,OPH,Peu satisfaisant,2,822
+Economie - Finances,Bureau,OPH,Satisfaisant,4,2316
+Economie - Finances,Bureau,Pers.Mor.Privé,,97,44666
+Economie - Finances,Bureau,Pers.Mor.Privé,Pas satisfaisant,3,944
+Economie - Finances,Bureau,Pers.Mor.Privé,Peu satisfaisant,33,37662
+Economie - Finances,Bureau,Pers.Mor.Privé,Satisfaisant,204,231853
+Economie - Finances,Bureau,Pers.Mor.Privé,Très satisfaisant,62,61697
+Economie - Finances,Bureau,Personne Physique,,6,1127
+Economie - Finances,Bureau,Personne Physique,Pas satisfaisant,1,195
+Economie - Finances,Bureau,Personne Physique,Peu satisfaisant,12,2588
+Economie - Finances,Bureau,Personne Physique,Satisfaisant,30,9159
+Economie - Finances,Bureau,Région,,5,963
+Economie - Finances,Bureau,Région,Peu satisfaisant,2,353
+Economie - Finances,Bureau,Région,Satisfaisant,8,1579
+Economie - Finances,Bureau,Région,Très satisfaisant,1,123
+Economie - Finances,Bureau,SEM,,1,276
+Economie - Finances,Bureau,SEM,Peu satisfaisant,1,230
+Economie - Finances,Bureau,SEM,Satisfaisant,9,6633
+Economie - Finances,Bureau,SEM,Très satisfaisant,1,3505
+Economie - Finances,Bâtiment culturel,Etat,,1,2548
+Economie - Finances,Bâtiment culturel,Etat,Satisfaisant,2,4105
+Economie - Finances,Bâtiment d'enseignement ou de sport,Etat,,25,102834
+Economie - Finances,Bâtiment d'enseignement ou de sport,Etat,Peu satisfaisant,3,13897
+Economie - Finances,Bâtiment d'enseignement ou de sport,Etat,Satisfaisant,8,40474
+Economie - Finances,Bâtiment d'enseignement ou de sport,Etat,Très satisfaisant,3,9602
+Economie - Finances,Bâtiment d'enseignement ou de sport,Pers.Mor.Privé,Satisfaisant,1,8945
+Economie - Finances,Bâtiment sanitaire ou social,Commune,,1,0
+Economie - Finances,Bâtiment sanitaire ou social,Département | Etat,Peu satisfaisant,1,848
+Economie - Finances,Bâtiment sanitaire ou social,Etat,,74,34097
+Economie - Finances,Bâtiment sanitaire ou social,Etat,Peu satisfaisant,1,1672
+Economie - Finances,Bâtiment sanitaire ou social,Etat,Satisfaisant,12,15756
+Economie - Finances,Bâtiment sanitaire ou social,Etat,Très satisfaisant,6,4926
+Economie - Finances,Bâtiment sanitaire ou social,Pers.Mor.Privé,Très satisfaisant,1,360
+Economie - Finances,Bâtiment sanitaire ou social,Personne Physique,Peu satisfaisant,1,564
+Economie - Finances,Bâtiment technique,Autre Proprié.,,1,0
+Economie - Finances,Bâtiment technique,Autre Proprié.,Peu satisfaisant,1,250
+Economie - Finances,Bâtiment technique,Autres Pers.Pub,,1,0
+Economie - Finances,Bâtiment technique,Commune,,9,1826735
+Economie - Finances,Bâtiment technique,Commune,Peu satisfaisant,1,24
+Economie - Finances,Bâtiment technique,Commune,Satisfaisant,1,16
+Economie - Finances,Bâtiment technique,Commune,Très satisfaisant,1,0
+Economie - Finances,Bâtiment technique,Département,,1,20
+Economie - Finances,Bâtiment technique,EPA,Satisfaisant,2,554
+Economie - Finances,Bâtiment technique,EPCI,Satisfaisant,1,33
+Economie - Finances,Bâtiment technique,EPIC,,10,16485
+Economie - Finances,Bâtiment technique,EPIC,Satisfaisant,2,3600
+Economie - Finances,Bâtiment technique,EPL,,6,155
+Economie - Finances,Bâtiment technique,EPL,Satisfaisant,3,1904
+Economie - Finances,Bâtiment technique,Etat,,253,647728
+Economie - Finances,Bâtiment technique,Etat,Pas satisfaisant,6,9910
+Economie - Finances,Bâtiment technique,Etat,Peu satisfaisant,26,50206
+Economie - Finances,Bâtiment technique,Etat,Satisfaisant,106,158565
+Economie - Finances,Bâtiment technique,Etat,Très satisfaisant,16,16550
+Economie - Finances,Bâtiment technique,Etat | Pers.Mor.Privé,Satisfaisant,1,186
+Economie - Finances,Bâtiment technique,OPH,Peu satisfaisant,1,0
+Economie - Finances,Bâtiment technique,Pers.Mor.Privé,,44,13415
+Economie - Finances,Bâtiment technique,Pers.Mor.Privé,Pas satisfaisant,1,0
+Economie - Finances,Bâtiment technique,Pers.Mor.Privé,Peu satisfaisant,2,930
+Economie - Finances,Bâtiment technique,Pers.Mor.Privé,Satisfaisant,23,9865
+Economie - Finances,Bâtiment technique,Pers.Mor.Privé,Très satisfaisant,3,85
+Economie - Finances,Bâtiment technique,Personne Physique,,25,2475
+Economie - Finances,Bâtiment technique,Personne Physique,Satisfaisant,2,838
+Economie - Finances,Bâtiment technique,Personne Physique,Très satisfaisant,1,95
+Economie - Finances,Bâtiment technique,Région,,2,17
+Economie - Finances,Bâtiment technique,Région,Satisfaisant,2,99
+Economie - Finances,Bâtiment technique,SEM,,1,13648
+Economie - Finances,Espace aménagé,Autre Proprié.,,2,4180
+Economie - Finances,Espace aménagé,Commune,,6,1187
+Economie - Finances,Espace aménagé,Commune,Peu satisfaisant,1,240
+Economie - Finances,Espace aménagé,Commune,Satisfaisant,4,0
+Economie - Finances,Espace aménagé,EPIC,,2,831
+Economie - Finances,Espace aménagé,EPL,,1,491
+Economie - Finances,Espace aménagé,Etat,,30,54981
+Economie - Finances,Espace aménagé,Etat,Pas satisfaisant,2,6303
+Economie - Finances,Espace aménagé,Etat,Satisfaisant,11,10006
+Economie - Finances,Espace aménagé,Etat,Très satisfaisant,5,17145
+Economie - Finances,Espace aménagé,Pers.Mor.Privé,,18,13807
+Economie - Finances,Espace aménagé,Pers.Mor.Privé,Satisfaisant,9,84
+Economie - Finances,Espace aménagé,Personne Physique,,4,1856
+Economie - Finances,Espace aménagé,Personne Physique,Pas satisfaisant,1,0
+Economie - Finances,Espace aménagé,SEM,,1,50
+Economie - Finances,Espace naturel,Autre Proprié.,,2,0
+Economie - Finances,Espace naturel,Commune,,1,853
+Economie - Finances,Espace naturel,Etat,,29,719836
+Economie - Finances,Espace naturel,Personne Physique,,1,0
+Economie - Finances,Logement,Autre Proprié.,,4,327
+Economie - Finances,Logement,Autres Pers.Pub,,1,78
+Economie - Finances,Logement,Commune,,8,833
+Economie - Finances,Logement,Commune,Satisfaisant,3,407
+Economie - Finances,Logement,EPL,,1,104
+Economie - Finances,Logement,Etat,,48,27200
+Economie - Finances,Logement,Etat,Pas satisfaisant,4,691
+Economie - Finances,Logement,Etat,Peu satisfaisant,8,11262
+Economie - Finances,Logement,Etat,Satisfaisant,17,8562
+Economie - Finances,Logement,Etat,Très satisfaisant,3,654
+Economie - Finances,Logement,Pers.Mor.Privé,,6,4780
+Economie - Finances,Logement,Personne Physique,,9,528
+Economie - Finances,Logement,Personne Physique,Satisfaisant,1,70
+Economie - Finances,Monument et mémorial,Etat,,1,100
+Economie - Finances,Monument et mémorial,Etat,Peu satisfaisant,1,67
+Economie - Finances,Ouvrage d'art des réseaux et voiries,Etat,,4,28
+Economie - Finances,Ouvrage d'art des réseaux et voiries,Etat,Très satisfaisant,1,583
+Economie - Finances,Ouvrage d'art des réseaux et voiries,Pers.Mor.Privé,,1,36
+Economie - Finances,Réseaux et voirie,Pers.Mor.Privé,Satisfaisant,1,999
+Education nationale - Enseignement supérieur,Bureau,Autre Proprié.,,1,93
+Education nationale - Enseignement supérieur,Bureau,Autres Pers.Pub,,1,208
+Education nationale - Enseignement supérieur,Bureau,Autres Pers.Pub,Satisfaisant,1,77
+Education nationale - Enseignement supérieur,Bureau,Collect. locale,,1,279
+Education nationale - Enseignement supérieur,Bureau,Commune,,298,46441
+Education nationale - Enseignement supérieur,Bureau,Commune,Pas satisfaisant,10,1593
+Education nationale - Enseignement supérieur,Bureau,Commune,Peu satisfaisant,56,14049
+Education nationale - Enseignement supérieur,Bureau,Commune,Satisfaisant,288,62152
+Education nationale - Enseignement supérieur,Bureau,Commune,Très satisfaisant,33,5883
+Education nationale - Enseignement supérieur,Bureau,Commune | Département,Satisfaisant,1,192
+Education nationale - Enseignement supérieur,Bureau,Commune | EPCI,Satisfaisant,1,131
+Education nationale - Enseignement supérieur,Bureau,Commune | Pers.Mor.Privé,,1,238
+Education nationale - Enseignement supérieur,Bureau,Commune | SEM,Satisfaisant,1,153
+Education nationale - Enseignement supérieur,Bureau,Département,,20,4964
+Education nationale - Enseignement supérieur,Bureau,Département,Peu satisfaisant,5,2337
+Education nationale - Enseignement supérieur,Bureau,Département,Satisfaisant,23,8968
+Education nationale - Enseignement supérieur,Bureau,Département,Très satisfaisant,7,9461
+Education nationale - Enseignement supérieur,Bureau,EPA,,2,535
+Education nationale - Enseignement supérieur,Bureau,EPCI,,14,2342
+Education nationale - Enseignement supérieur,Bureau,EPCI,Peu satisfaisant,3,1273
+Education nationale - Enseignement supérieur,Bureau,EPCI,Satisfaisant,8,2651
+Education nationale - Enseignement supérieur,Bureau,EPCI,Très satisfaisant,3,457
+Education nationale - Enseignement supérieur,Bureau,EPIC,,3,670
+Education nationale - Enseignement supérieur,Bureau,EPIC,Pas satisfaisant,1,230
+Education nationale - Enseignement supérieur,Bureau,EPIC,Satisfaisant,3,793
+Education nationale - Enseignement supérieur,Bureau,EPIC | Pers.Mor.Privé,Satisfaisant,1,1350
+Education nationale - Enseignement supérieur,Bureau,EPL,,9,1977
+Education nationale - Enseignement supérieur,Bureau,EPL,Peu satisfaisant,2,645
+Education nationale - Enseignement supérieur,Bureau,EPL,Satisfaisant,4,2832
+Education nationale - Enseignement supérieur,Bureau,EPL,Très satisfaisant,1,93
+Education nationale - Enseignement supérieur,Bureau,Etat,,291,426670
+Education nationale - Enseignement supérieur,Bureau,Etat,Pas satisfaisant,15,31367
+Education nationale - Enseignement supérieur,Bureau,Etat,Peu satisfaisant,65,115962
+Education nationale - Enseignement supérieur,Bureau,Etat,Satisfaisant,144,259413
+Education nationale - Enseignement supérieur,Bureau,Etat,Très satisfaisant,30,85751
+Education nationale - Enseignement supérieur,Bureau,OPH,,4,1089
+Education nationale - Enseignement supérieur,Bureau,OPH,Satisfaisant,2,455
+Education nationale - Enseignement supérieur,Bureau,OPH,Très satisfaisant,1,513
+Education nationale - Enseignement supérieur,Bureau,Pers.Mor.Privé,,45,15415
+Education nationale - Enseignement supérieur,Bureau,Pers.Mor.Privé,Pas satisfaisant,1,109
+Education nationale - Enseignement supérieur,Bureau,Pers.Mor.Privé,Peu satisfaisant,4,696
+Education nationale - Enseignement supérieur,Bureau,Pers.Mor.Privé,Satisfaisant,55,53162
+Education nationale - Enseignement supérieur,Bureau,Pers.Mor.Privé,Très satisfaisant,20,27191
+Education nationale - Enseignement supérieur,Bureau,Personne Physique,,10,2076
+Education nationale - Enseignement supérieur,Bureau,Personne Physique,Peu satisfaisant,1,598
+Education nationale - Enseignement supérieur,Bureau,Personne Physique,Satisfaisant,24,3622
+Education nationale - Enseignement supérieur,Bureau,Personne Physique,Très satisfaisant,1,197
+Education nationale - Enseignement supérieur,Bureau,Région,,12,4226
+Education nationale - Enseignement supérieur,Bureau,Région,Peu satisfaisant,1,94
+Education nationale - Enseignement supérieur,Bureau,Région,Satisfaisant,3,456
+Education nationale - Enseignement supérieur,Bureau,Région,Très satisfaisant,1,168
+Education nationale - Enseignement supérieur,Bureau,SEM,,5,1158
+Education nationale - Enseignement supérieur,Bureau,SEM,Pas satisfaisant,1,4747
+Education nationale - Enseignement supérieur,Bureau,SEM,Peu satisfaisant,2,194
+Education nationale - Enseignement supérieur,Bureau,SEM,Satisfaisant,1,212
+Education nationale - Enseignement supérieur,Bureau,SEM,Très satisfaisant,1,311
+Education nationale - Enseignement supérieur,Bâtiment agricole ou d'élevage,Etat,,30,16108
+Education nationale - Enseignement supérieur,Bâtiment culturel,EPA,,1,1600
+Education nationale - Enseignement supérieur,Bâtiment culturel,Etat,,152,504710
+Education nationale - Enseignement supérieur,Bâtiment culturel,Etat,Peu satisfaisant,2,613
+Education nationale - Enseignement supérieur,Bâtiment culturel,Etat,Satisfaisant,1,1165
+Education nationale - Enseignement supérieur,Bâtiment culturel,Etat,Très satisfaisant,3,6464
+Education nationale - Enseignement supérieur,Bâtiment d'enseignement ou de sport,Autre Proprié.,,1,11659
+Education nationale - Enseignement supérieur,Bâtiment d'enseignement ou de sport,Commune,,3,8850
+Education nationale - Enseignement supérieur,Bâtiment d'enseignement ou de sport,Commune,Satisfaisant,2,263
+Education nationale - Enseignement supérieur,Bâtiment d'enseignement ou de sport,Commune | Etat,,1,4400
+Education nationale - Enseignement supérieur,Bâtiment d'enseignement ou de sport,Département,,1,1716
+Education nationale - Enseignement supérieur,Bâtiment d'enseignement ou de sport,Département | Etat,,1,20
+Education nationale - Enseignement supérieur,Bâtiment d'enseignement ou de sport,EPA,,2,10047
+Education nationale - Enseignement supérieur,Bâtiment d'enseignement ou de sport,Etat,,3461,10528534
+Education nationale - Enseignement supérieur,Bâtiment d'enseignement ou de sport,Etat,Pas satisfaisant,37,20760
+Education nationale - Enseignement supérieur,Bâtiment d'enseignement ou de sport,Etat,Peu satisfaisant,40,46635
+Education nationale - Enseignement supérieur,Bâtiment d'enseignement ou de sport,Etat,Satisfaisant,44,40331
+Education nationale - Enseignement supérieur,Bâtiment d'enseignement ou de sport,Etat,Très satisfaisant,19,39262
+Education nationale - Enseignement supérieur,Bâtiment d'enseignement ou de sport,OPH,Très satisfaisant,1,559
+Education nationale - Enseignement supérieur,Bâtiment d'enseignement ou de sport,Pers.Mor.Privé,,2,1548
+Education nationale - Enseignement supérieur,Bâtiment d'enseignement ou de sport,Région,,1,1282
+Education nationale - Enseignement supérieur,Bâtiment sanitaire ou social,Commune,,4,1596
+Education nationale - Enseignement supérieur,Bâtiment sanitaire ou social,Etat,,297,455032
+Education nationale - Enseignement supérieur,Bâtiment sanitaire ou social,Etat,Pas satisfaisant,42,109768
+Education nationale - Enseignement supérieur,Bâtiment sanitaire ou social,Etat,Peu satisfaisant,132,345305
+Education nationale - Enseignement supérieur,Bâtiment sanitaire ou social,Etat,Satisfaisant,222,412318
+Education nationale - Enseignement supérieur,Bâtiment sanitaire ou social,Etat,Très satisfaisant,152,401365
+Education nationale - Enseignement supérieur,Bâtiment sanitaire ou social,OPH,,2,4000
+Education nationale - Enseignement supérieur,Bâtiment technique,Autres Pers.Pub,,2,9187
+Education nationale - Enseignement supérieur,Bâtiment technique,Commune,,2,325
+Education nationale - Enseignement supérieur,Bâtiment technique,EPL,,1,0
+Education nationale - Enseignement supérieur,Bâtiment technique,Etat,,1034,1115463
+Education nationale - Enseignement supérieur,Bâtiment technique,Etat,Pas satisfaisant,2,0
+Education nationale - Enseignement supérieur,Bâtiment technique,Etat,Peu satisfaisant,10,11708
+Education nationale - Enseignement supérieur,Bâtiment technique,Etat,Satisfaisant,31,26761
+Education nationale - Enseignement supérieur,Bâtiment technique,Etat,Très satisfaisant,4,9669
+Education nationale - Enseignement supérieur,Bâtiment technique,Pers.Mor.Privé,,1,690
+Education nationale - Enseignement supérieur,Bâtiment technique,Pers.Mor.Privé,Satisfaisant,1,600
+Education nationale - Enseignement supérieur,Bâtiment technique,Personne Physique,,2,191
+Education nationale - Enseignement supérieur,Bâtiment technique,Personne Physique,Satisfaisant,1,941
+Education nationale - Enseignement supérieur,Commerce,Etat,,8,0
+Education nationale - Enseignement supérieur,Commerce,Etat,Pas satisfaisant,1,2619
+Education nationale - Enseignement supérieur,Commerce,Etat,Satisfaisant,5,16251
+Education nationale - Enseignement supérieur,Espace aménagé,Commune,,2,1781
+Education nationale - Enseignement supérieur,Espace aménagé,Etat,,105,478438
+Education nationale - Enseignement supérieur,Espace aménagé,Etat,Peu satisfaisant,1,6968
+Education nationale - Enseignement supérieur,Espace aménagé,Etat | Pers.Mor.Privé,,1,1500
+Education nationale - Enseignement supérieur,Espace aménagé,Pers.Mor.Privé,,7,4451
+Education nationale - Enseignement supérieur,Espace naturel,Autre Proprié.,,1,36025
+Education nationale - Enseignement supérieur,Espace naturel,Commune,,5,73998
+Education nationale - Enseignement supérieur,Espace naturel,Département,,21,55800
+Education nationale - Enseignement supérieur,Espace naturel,Etat,,129,8893841
+Education nationale - Enseignement supérieur,Espace naturel,Pers.Mor.Privé,,1,0
+Education nationale - Enseignement supérieur,Espace naturel,Région,,1,0
+Education nationale - Enseignement supérieur,Logement,Commune,,1,748
+Education nationale - Enseignement supérieur,Logement,Département,,1,0
+Education nationale - Enseignement supérieur,Logement,EPA,,1,125
+Education nationale - Enseignement supérieur,Logement,Etat,,420,237414
+Education nationale - Enseignement supérieur,Logement,Etat,Pas satisfaisant,15,15345
+Education nationale - Enseignement supérieur,Logement,Etat,Peu satisfaisant,32,62002
+Education nationale - Enseignement supérieur,Logement,Etat,Satisfaisant,87,129076
+Education nationale - Enseignement supérieur,Logement,Etat,Très satisfaisant,29,48098
+Education nationale - Enseignement supérieur,Logement,Pers.Mor.Privé,,7,885
+Education nationale - Enseignement supérieur,Logement,Pers.Mor.Privé,Très satisfaisant,1,133
+Education nationale - Enseignement supérieur,Logement,Personne Physique,,31,2943
+Education nationale - Enseignement supérieur,Logement,Personne Physique,Satisfaisant,4,488
+Education nationale - Enseignement supérieur,Monument et mémorial,Etat,,3,0
+Education nationale - Enseignement supérieur,Ouvrage d'art des réseaux et voiries,Etat,,34,1608
+Education nationale - Enseignement supérieur,Ouvrage d'art des réseaux et voiries,Etat,Peu satisfaisant,1,0
+Education nationale - Enseignement supérieur,Ouvrage d'art des réseaux et voiries,Etat,Très satisfaisant,1,150
+Education nationale - Enseignement supérieur,Réseaux et voirie,Etat,,11,58538
+Education nationale - Enseignement supérieur,Édifice du culte,Etat,,1,746
+Education nationale - Enseignement supérieur,Édifice du culte,Etat,Peu satisfaisant,1,1925
+Justice,Bureau,Autres Pers.Pub,,1,0
+Justice,Bureau,Autres Pers.Pub,Très satisfaisant,1,666
+Justice,Bureau,Commune,,19,3598
+Justice,Bureau,Commune,Pas satisfaisant,2,2155
+Justice,Bureau,Commune,Peu satisfaisant,16,8648
+Justice,Bureau,Commune,Satisfaisant,69,49319
+Justice,Bureau,Commune,Très satisfaisant,19,17012
+Justice,Bureau,Commune | Département,Satisfaisant,4,10301
+Justice,Bureau,Commune | Département,Très satisfaisant,1,1217
+Justice,Bureau,Commune | Département | Etat,Satisfaisant,1,1030
+Justice,Bureau,Commune | Département | Etat,Très satisfaisant,1,21546
+Justice,Bureau,Commune | Etat,,1,338
+Justice,Bureau,Département,,10,10234
+Justice,Bureau,Département,Pas satisfaisant,2,5074
+Justice,Bureau,Département,Peu satisfaisant,37,71696
+Justice,Bureau,Département,Satisfaisant,128,319610
+Justice,Bureau,Département,Très satisfaisant,31,87448
+Justice,Bureau,Département | EPL,Très satisfaisant,1,505
+Justice,Bureau,Département | Etat,Peu satisfaisant,1,12084
+Justice,Bureau,Département | Etat,Satisfaisant,7,45468
+Justice,Bureau,Département | Etat,Très satisfaisant,3,21139
+Justice,Bureau,Département | Pers.Mor.Privé,Satisfaisant,2,887
+Justice,Bureau,EPCI,,3,428
+Justice,Bureau,EPCI,Peu satisfaisant,1,364
+Justice,Bureau,EPCI,Satisfaisant,4,3371
+Justice,Bureau,EPCI,Très satisfaisant,1,450
+Justice,Bureau,EPIC,,1,429
+Justice,Bureau,EPIC,Satisfaisant,1,2007
+Justice,Bureau,EPIC,Très satisfaisant,1,234
+Justice,Bureau,EPL,Satisfaisant,2,450
+Justice,Bureau,EPL | Pers.Mor.Privé,Satisfaisant,1,770
+Justice,Bureau,Etat,,131,66198
+Justice,Bureau,Etat,Pas satisfaisant,7,24685
+Justice,Bureau,Etat,Peu satisfaisant,31,120964
+Justice,Bureau,Etat,Satisfaisant,155,292297
+Justice,Bureau,Etat,Très satisfaisant,82,305570
+Justice,Bureau,Etat | Pers.Mor.Privé,,2,942
+Justice,Bureau,Etat | Pers.Mor.Privé,Satisfaisant,3,1990
+Justice,Bureau,Etat | Pers.Mor.Privé,Très satisfaisant,2,1524
+Justice,Bureau,Etat | Pers.Mor.Privé | Personne Physique,Très satisfaisant,1,793
+Justice,Bureau,Etat | Personne Physique,Satisfaisant,1,264
+Justice,Bureau,OPH,,3,365
+Justice,Bureau,Pers.Mor.Privé,,204,82163
+Justice,Bureau,Pers.Mor.Privé,Pas satisfaisant,1,680
+Justice,Bureau,Pers.Mor.Privé,Peu satisfaisant,16,36471
+Justice,Bureau,Pers.Mor.Privé,Satisfaisant,124,79894
+Justice,Bureau,Pers.Mor.Privé,Très satisfaisant,45,142068
+Justice,Bureau,Pers.Mor.Privé | Personne Physique,Satisfaisant,1,140
+Justice,Bureau,Personne Physique,,27,5728
+Justice,Bureau,Personne Physique,Peu satisfaisant,4,758
+Justice,Bureau,Personne Physique,Satisfaisant,19,5914
+Justice,Bureau,Personne Physique,Très satisfaisant,1,349
+Justice,Bureau,Région,Peu satisfaisant,1,306
+Justice,Bureau,Région,Satisfaisant,2,3471
+Justice,Bureau,SEM,,2,462
+Justice,Bureau,SEM,Satisfaisant,1,541
+Justice,Bâtiment agricole ou d'élevage,Etat,,1,860
+Justice,Bâtiment culturel,Etat,,1,24
+Justice,Bâtiment d'enseignement ou de sport,Autre Proprié.,,2,210
+Justice,Bâtiment d'enseignement ou de sport,Autre Proprié.,Peu satisfaisant,1,360
+Justice,Bâtiment d'enseignement ou de sport,Commune,,1,712
+Justice,Bâtiment d'enseignement ou de sport,Commune,Satisfaisant,1,140
+Justice,Bâtiment d'enseignement ou de sport,EPL,,1,400
+Justice,Bâtiment d'enseignement ou de sport,Etat,,64,26473
+Justice,Bâtiment d'enseignement ou de sport,Etat,Peu satisfaisant,4,10156
+Justice,Bâtiment d'enseignement ou de sport,Etat,Satisfaisant,13,20427
+Justice,Bâtiment d'enseignement ou de sport,Etat,Très satisfaisant,7,22722
+Justice,Bâtiment d'enseignement ou de sport,OPH,,1,65
+Justice,Bâtiment d'enseignement ou de sport,Pers.Mor.Privé,,5,741
+Justice,Bâtiment d'enseignement ou de sport,Pers.Mor.Privé,Peu satisfaisant,1,900
+Justice,Bâtiment d'enseignement ou de sport,Pers.Mor.Privé,Satisfaisant,3,1344
+Justice,Bâtiment d'enseignement ou de sport,Personne Physique,,8,2541
+Justice,Bâtiment d'enseignement ou de sport,Personne Physique,Satisfaisant,1,212
+Justice,Bâtiment sanitaire ou social,Autre Proprié.,,4,3626
+Justice,Bâtiment sanitaire ou social,Autres Pers.Pub,,3,90
+Justice,Bâtiment sanitaire ou social,Commune,,3,345
+Justice,Bâtiment sanitaire ou social,Commune,Satisfaisant,1,32
+Justice,Bâtiment sanitaire ou social,Département,,2,3662
+Justice,Bâtiment sanitaire ou social,Département,Satisfaisant,2,30
+Justice,Bâtiment sanitaire ou social,EPA,,1,0
+Justice,Bâtiment sanitaire ou social,EPCI,,2,5303
+Justice,Bâtiment sanitaire ou social,EPIC,,1,154
+Justice,Bâtiment sanitaire ou social,EPL,,4,650
+Justice,Bâtiment sanitaire ou social,EPL,Pas satisfaisant,1,177
+Justice,Bâtiment sanitaire ou social,EPL,Satisfaisant,1,15
+Justice,Bâtiment sanitaire ou social,EPL | Pers.Mor.Privé,Peu satisfaisant,1,128
+Justice,Bâtiment sanitaire ou social,Etat,,468,1428697
+Justice,Bâtiment sanitaire ou social,Etat,Pas satisfaisant,7,64409
+Justice,Bâtiment sanitaire ou social,Etat,Peu satisfaisant,17,90121
+Justice,Bâtiment sanitaire ou social,Etat,Satisfaisant,50,152383
+Justice,Bâtiment sanitaire ou social,Etat,Très satisfaisant,13,11349
+Justice,Bâtiment sanitaire ou social,Etat | Pers.Mor.Privé,Satisfaisant,1,533
+Justice,Bâtiment sanitaire ou social,OPH,,1,353
+Justice,Bâtiment sanitaire ou social,Pers.Mor.Privé,,65,184978
+Justice,Bâtiment sanitaire ou social,Pers.Mor.Privé,Peu satisfaisant,2,308
+Justice,Bâtiment sanitaire ou social,Pers.Mor.Privé,Satisfaisant,5,24155
+Justice,Bâtiment sanitaire ou social,Pers.Mor.Privé,Très satisfaisant,4,1142
+Justice,Bâtiment sanitaire ou social,Pers.Mor.Privé | Personne Physique,,1,398
+Justice,Bâtiment sanitaire ou social,Personne Physique,,11,1306
+Justice,Bâtiment sanitaire ou social,Personne Physique,Satisfaisant,1,12
+Justice,Bâtiment technique,Autre Proprié.,,1,150
+Justice,Bâtiment technique,Commune,,2,94
+Justice,Bâtiment technique,Département,,3,44
+Justice,Bâtiment technique,Département,Peu satisfaisant,1,2290
+Justice,Bâtiment technique,Département,Très satisfaisant,1,806
+Justice,Bâtiment technique,EPL,,1,12
+Justice,Bâtiment technique,Etat,,180,41165
+Justice,Bâtiment technique,Etat,Pas satisfaisant,1,10616
+Justice,Bâtiment technique,Etat,Satisfaisant,15,4284
+Justice,Bâtiment technique,Etat,Très satisfaisant,12,10129
+Justice,Bâtiment technique,Etat | Personne Physique,,1,17
+Justice,Bâtiment technique,Pers.Mor.Privé,,22,679
+Justice,Bâtiment technique,Pers.Mor.Privé,Pas satisfaisant,6,1407
+Justice,Bâtiment technique,Pers.Mor.Privé,Peu satisfaisant,2,1008
+Justice,Bâtiment technique,Pers.Mor.Privé,Satisfaisant,5,5725
+Justice,Bâtiment technique,Personne Physique,,16,55
+Justice,Bâtiment technique,Personne Physique,Pas satisfaisant,1,480
+Justice,Bâtiment technique,Personne Physique,Satisfaisant,1,260
+Justice,Espace aménagé,Commune,,10,5244
+Justice,Espace aménagé,EPCI,,1,23946
+Justice,Espace aménagé,Etat,,94,400094
+Justice,Espace aménagé,Etat,Satisfaisant,2,1001
+Justice,Espace aménagé,Pers.Mor.Privé,,31,1436
+Justice,Espace aménagé,Pers.Mor.Privé,Satisfaisant,1,12
+Justice,Espace aménagé,Pers.Mor.Privé | Personne Physique,,1,38
+Justice,Espace aménagé,Personne Physique,,23,473
+Justice,Espace aménagé,Personne Physique,Satisfaisant,2,15
+Justice,Espace naturel,Autre Proprié.,,1,0
+Justice,Espace naturel,Autre Proprié. | Etat,,1,1013
+Justice,Espace naturel,Commune,,3,10901
+Justice,Espace naturel,Département,,4,66009
+Justice,Espace naturel,EPCI,,2,12789
+Justice,Espace naturel,Etat,,241,5161673
+Justice,Espace naturel,Etat,Très satisfaisant,1,6938
+Justice,Espace naturel,Pers.Mor.Privé,,1,10364
+Justice,Logement,Autre Proprié.,,4,1021
+Justice,Logement,Commune,,4,218
+Justice,Logement,Département,,1,100
+Justice,Logement,Département,Peu satisfaisant,1,85
+Justice,Logement,Département,Satisfaisant,1,585
+Justice,Logement,EPIC,,4,4135
+Justice,Logement,EPL,,14,987
+Justice,Logement,Etat,,499,115112
+Justice,Logement,Etat,Peu satisfaisant,5,2548
+Justice,Logement,Etat,Satisfaisant,9,3692
+Justice,Logement,Etat,Très satisfaisant,3,2174
+Justice,Logement,OPH,,9,457
+Justice,Logement,Pers.Mor.Privé,,182,13749
+Justice,Logement,Pers.Mor.Privé,Peu satisfaisant,1,82
+Justice,Logement,Pers.Mor.Privé,Satisfaisant,2,358
+Justice,Logement,Personne Physique,,514,39882
+Justice,Logement,Personne Physique,Satisfaisant,1,75
+Justice,Logement,SEM,,1,0
+Justice,Logement,SEM,Très satisfaisant,1,4144
+Justice,Monument et mémorial,Etat,,1,0
+Justice,Ouvrage d'art des réseaux et voiries,Etat,,2,291
+Justice,Édifice du culte,Etat,,1,90
+Multi-occupation,,Etat,,3,13973
+Multi-occupation,,Etat,Satisfaisant,1,2583
+Multi-occupation,,Pers.Mor.Privé,,1,952
+Multi-occupation,Bureau,Autre Proprié.,,2,3286
+Multi-occupation,Bureau,Commune,Peu satisfaisant,1,3696
+Multi-occupation,Bureau,Commune,Satisfaisant,3,2447
+Multi-occupation,Bureau,Commune,Très satisfaisant,1,653
+Multi-occupation,Bureau,Commune | Département | Pers.Mor.Privé,Satisfaisant,1,1663
+Multi-occupation,Bureau,Commune | EPST,Satisfaisant,1,1006
+Multi-occupation,Bureau,Département,Peu satisfaisant,1,2154
+Multi-occupation,Bureau,Département,Satisfaisant,4,5315
+Multi-occupation,Bureau,Département,Très satisfaisant,1,713
+Multi-occupation,Bureau,EPA,Satisfaisant,2,4515
+Multi-occupation,Bureau,EPA,Très satisfaisant,1,3624
+Multi-occupation,Bureau,EPCI,,1,161
+Multi-occupation,Bureau,EPCI,Satisfaisant,1,270
+Multi-occupation,Bureau,EPCI,Très satisfaisant,2,1194
+Multi-occupation,Bureau,EPIC | Etat | Pers.Mor.Privé,Satisfaisant,1,4206
+Multi-occupation,Bureau,Etat,,24,94987
+Multi-occupation,Bureau,Etat,Pas satisfaisant,6,21474
+Multi-occupation,Bureau,Etat,Peu satisfaisant,33,111493
+Multi-occupation,Bureau,Etat,Satisfaisant,75,210104
+Multi-occupation,Bureau,Etat,Très satisfaisant,16,49323
+Multi-occupation,Bureau,Etat | Pers.Mor.Privé,Satisfaisant,1,1140
+Multi-occupation,Bureau,Pers.Mor.Privé,,9,25213
+Multi-occupation,Bureau,Pers.Mor.Privé,Peu satisfaisant,5,15601
+Multi-occupation,Bureau,Pers.Mor.Privé,Satisfaisant,13,57315
+Multi-occupation,Bureau,Pers.Mor.Privé,Très satisfaisant,8,30438
+Multi-occupation,Bureau,SEM,,1,683
+Multi-occupation,Bureau,SEM,Satisfaisant,1,2045
+Multi-occupation,Bâtiment culturel,Etat,,6,110220
+Multi-occupation,Bâtiment culturel,Etat,Peu satisfaisant,1,23364
+Multi-occupation,Bâtiment culturel,Etat,Satisfaisant,5,93037
+Multi-occupation,Bâtiment culturel,Etat,Très satisfaisant,2,6160
+Multi-occupation,Bâtiment d'enseignement ou de sport,Commune,Satisfaisant,1,45146
+Multi-occupation,Bâtiment d'enseignement ou de sport,EPA | Etat,Très satisfaisant,1,14378
+Multi-occupation,Bâtiment d'enseignement ou de sport,Etat,,53,343020
+Multi-occupation,Bâtiment d'enseignement ou de sport,Etat,Pas satisfaisant,2,3191
+Multi-occupation,Bâtiment d'enseignement ou de sport,Etat,Peu satisfaisant,3,37077
+Multi-occupation,Bâtiment d'enseignement ou de sport,Etat,Satisfaisant,7,32102
+Multi-occupation,Bâtiment d'enseignement ou de sport,Etat,Très satisfaisant,5,12292
+Multi-occupation,Bâtiment d'enseignement ou de sport,Etat | Pers.Mor.Privé,,1,17926
+Multi-occupation,Bâtiment d'enseignement ou de sport,Pers.Mor.Privé,Très satisfaisant,1,3005
+Multi-occupation,Bâtiment d'enseignement ou de sport,Région,,1,13614
+Multi-occupation,Bâtiment sanitaire ou social,Département,,1,12570
+Multi-occupation,Bâtiment sanitaire ou social,Département,Très satisfaisant,1,2545
+Multi-occupation,Bâtiment sanitaire ou social,Etat,,19,18945
+Multi-occupation,Bâtiment sanitaire ou social,Etat,Pas satisfaisant,1,0
+Multi-occupation,Bâtiment sanitaire ou social,Etat,Peu satisfaisant,1,580
+Multi-occupation,Bâtiment sanitaire ou social,Etat,Satisfaisant,3,2425
+Multi-occupation,Bâtiment sanitaire ou social,Etat,Très satisfaisant,1,946
+Multi-occupation,Bâtiment technique,Commune | SEM,,1,235
+Multi-occupation,Bâtiment technique,Etat,,67,110958
+Multi-occupation,Bâtiment technique,Etat,Pas satisfaisant,3,3479
+Multi-occupation,Bâtiment technique,Etat,Peu satisfaisant,4,5739
+Multi-occupation,Bâtiment technique,Etat,Satisfaisant,8,9824
+Multi-occupation,Bâtiment technique,Etat,Très satisfaisant,2,31088
+Multi-occupation,Bâtiment technique,Etat | Pers.Mor.Privé,,1,5727
+Multi-occupation,Bâtiment technique,Pers.Mor.Privé,,1,240
+Multi-occupation,Bâtiment technique,Pers.Mor.Privé,Peu satisfaisant,1,0
+Multi-occupation,Bâtiment technique,Pers.Mor.Privé,Satisfaisant,1,24202
+Multi-occupation,Espace aménagé,Etat,,15,38547
+Multi-occupation,Espace aménagé,Etat,Peu satisfaisant,1,0
+Multi-occupation,Espace aménagé,Etat,Satisfaisant,2,265787
+Multi-occupation,Espace aménagé,Pers.Mor.Privé,,2,1191
+Multi-occupation,Espace naturel,Etat,,7,12050640
+Multi-occupation,Espace naturel,Etat,Satisfaisant,1,56370
+Multi-occupation,Espace naturel,Région,,1,0
+Multi-occupation,Logement,Etat,,12,13248
+Multi-occupation,Logement,Etat,Peu satisfaisant,1,125
+Multi-occupation,Logement,Etat,Satisfaisant,1,2028
+Multi-occupation,Logement,Pers.Mor.Privé,,1,353
+Multi-occupation,Ouvrage d'art des réseaux et voiries,Etat,,3,1285
+Multi-occupation,Réseaux et voirie,Etat,,7,677472
+Services du Premier Ministre,,Etat,,3,2751
+Services du Premier Ministre,Bureau,Commune,Satisfaisant,3,9158
+Services du Premier Ministre,Bureau,Commune,Très satisfaisant,1,2940
+Services du Premier Ministre,Bureau,Département,Pas satisfaisant,1,1437
+Services du Premier Ministre,Bureau,Département,Peu satisfaisant,5,8403
+Services du Premier Ministre,Bureau,Département,Satisfaisant,9,8463
+Services du Premier Ministre,Bureau,Département,Très satisfaisant,1,1152
+Services du Premier Ministre,Bureau,Département | EPCI,Peu satisfaisant,1,7674
+Services du Premier Ministre,Bureau,Département | Etat,Peu satisfaisant,1,1038
+Services du Premier Ministre,Bureau,Etat,,27,71458
+Services du Premier Ministre,Bureau,Etat,Pas satisfaisant,2,7959
+Services du Premier Ministre,Bureau,Etat,Peu satisfaisant,5,10274
+Services du Premier Ministre,Bureau,Etat,Satisfaisant,34,92518
+Services du Premier Ministre,Bureau,Etat,Très satisfaisant,14,15435
+Services du Premier Ministre,Bureau,Etat | Pers.Mor.Privé,Pas satisfaisant,1,682
+Services du Premier Ministre,Bureau,Etat | Pers.Mor.Privé,Satisfaisant,1,188
+Services du Premier Ministre,Bureau,Pers.Mor.Privé,,7,53119
+Services du Premier Ministre,Bureau,Pers.Mor.Privé,Pas satisfaisant,1,2933
+Services du Premier Ministre,Bureau,Pers.Mor.Privé,Peu satisfaisant,3,906
+Services du Premier Ministre,Bureau,Pers.Mor.Privé,Satisfaisant,12,23587
+Services du Premier Ministre,Bureau,Pers.Mor.Privé,Très satisfaisant,2,7458
+Services du Premier Ministre,Bureau,Pers.Mor.Privé | SEM,,1,8624
+Services du Premier Ministre,Bureau,Personne Physique,Très satisfaisant,1,157
+Services du Premier Ministre,Bâtiment sanitaire ou social,Etat,,2,971
+Services du Premier Ministre,Bâtiment sanitaire ou social,Etat,Satisfaisant,2,1380
+Services du Premier Ministre,Bâtiment technique,EPIC,,1,1700
+Services du Premier Ministre,Bâtiment technique,Etat,,6,16453
+Services du Premier Ministre,Bâtiment technique,Etat,Satisfaisant,5,963
+Services du Premier Ministre,Bâtiment technique,Etat,Très satisfaisant,2,72
+Services du Premier Ministre,Bâtiment technique,Pers.Mor.Privé,,10,6467
+Services du Premier Ministre,Bâtiment technique,Pers.Mor.Privé,Pas satisfaisant,1,200
+Services du Premier Ministre,Bâtiment technique,Pers.Mor.Privé,Satisfaisant,5,2730
+Services du Premier Ministre,Bâtiment technique,Pers.Mor.Privé,Très satisfaisant,2,2238
+Services du Premier Ministre,Bâtiment technique,Personne Physique,,1,1231
+Services du Premier Ministre,Espace aménagé,Commune,,2,843
+Services du Premier Ministre,Espace aménagé,Pers.Mor.Privé,,3,490
+Services du Premier Ministre,Espace aménagé,Pers.Mor.Privé,Peu satisfaisant,1,128
+Services du Premier Ministre,Espace aménagé,Pers.Mor.Privé,Très satisfaisant,1,250
+Services du Premier Ministre,Espace naturel,EPL,,1,140
+Services du Premier Ministre,Espace naturel,Etat,,2,376
+Services du Premier Ministre,Logement,Etat,,4,887
+Services du Premier Ministre,Logement,Etat,Satisfaisant,1,98
+Services du Premier Ministre,Logement,Pers.Mor.Privé,,1,65
+Services du Premier Ministre,Logement,Personne Physique,,3,249

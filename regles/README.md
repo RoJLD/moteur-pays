@@ -373,3 +373,9 @@ entries.
 | `paiement`, `relances` | time to pay, then each reminder with its own time; `apres_aide` waits for the answer to a request for help |
 | `fuite` | beyond `facteur` times the usual use of the last `annees`, the excess is given back if a repair is proved within `attestation` |
 | `aide`, `coupure_interdite` | how long a request for help holds reminders back; whether a main home can be cut off |
+
+## etat
+
+`avis` lists the purchases to show before they start: `objet`, `debut` (the day the rule applies), `seuil` in millions, `jours` to
+answer, and `silence`, `acceptation` or `rejet`. The latest rule in force on the day wins. `bureaux` gives `cible` and `plafond`, in usable
+square metres for each person.

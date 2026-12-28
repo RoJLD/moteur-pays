@@ -59,6 +59,7 @@ TACHES = {
     "aide_commerce": ("packs.aide_commerce.extraire",),
     "regalien": ("modules.regalien.extraire",),
     "performance": ("packs.fr.performance",),
+    "administration": ("packs.fr.etat",),
 }
 ETATS = {"ok": "passe", "echec": "échoue", "absent": "pas encore jugé", None: "n'existe pas"}
 

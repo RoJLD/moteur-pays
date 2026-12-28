@@ -1,0 +1,26 @@
+{
+  "parc": {
+    "titre": "parc_immobilier_etat_20211231",
+    "source": "https://data.economie.gouv.fr/explore/dataset/parc_immobilier_etat_20211231/",
+    "licence": "Licence Ouverte 2.0",
+    "extrait_le": "2026-12-28",
+    "observations": 1110,
+    "sha256": "3be4bf01c457a10e4eeb008dcdf1cdab74d99c57a582fec72b501c3b43a889b4"
+  },
+  "projets": {
+    "titre": "panorama-des-grands-projets-numeriques-de-letat",
+    "source": "https://www.data.gouv.fr/datasets/panorama-des-grands-projets-numeriques-de-letat/",
+    "licence": "Licence Ouverte 2.0",
+    "extrait_le": "2026-12-28",
+    "observations": 1143,
+    "sha256": "84ef8d26c4bf36d9db4559c7e35fa9dfa83f535c0586760d619e6e0df53c58ae"
+  },
+  "salaires": {
+    "titre": "plf25-depenses-2025-selon-destination",
+    "source": "https://data.economie.gouv.fr/explore/dataset/plf25-depenses-2025-selon-destination/",
+    "licence": "Licence Ouverte 2.0",
+    "extrait_le": "2026-12-28",
+    "observations": 20,
+    "sha256": "42c1e68ca41b5c1d0a7d18299e242b911588c02f533d599265ed69cab8144dec"
+  }
+}
