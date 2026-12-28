@@ -1,0 +1,96 @@
+# How the State's general operating grant is shared among the communes of mainland France in 2025, read in the four technical
+# notes of the interior ministry (DGCL), as published by the prefecture of the Loire:
+# https://www.loire.gouv.fr/Actions-de-l-Etat/Collectivites-locales/DGF-2025
+# The code of local authorities (CGCT, articles L. 2334-1 to L. 2334-23) was not read: legifrance refuses automated readers.
+nom = "Dotation globale de fonctionnement des communes de métropole, 2025"
+calcul = "packs.fr.dgf"
+annee = 2025
+lue_le = 2026-12-28
+
+# Money shared in mainland France, in euros. The overseas quota is shared by other rules, not computed here.
+# For the flat grant, `ecretement` is what is taken off it to pay for the rest.
+[masses]
+ecretement = 113717911  # 114 014 212 for the whole country, less 296 301 taken from overseas communes, added up from the amounts
+dsu = 2757963613
+bourg_centre = 793036723
+perequation = 945796129
+cible = 479438624
+nationale = 570784483
+majoration = 170142655
+
+# What the notes publish, compared with what the computation finds from the envelopes alone. Never used as an input.
+[valeurs_de_point]
+ecretement = 11.837228
+progression_grandes = 0.86265589
+progression_petites = 0.5955883
+bourg_centre = 54.506174
+perequation = [7.035302, 0.338034, 49.215909, 3.871412]
+cible = [9.160977, 0.544128, 75.736705, 5.278943]
+nationale_moins_de_200000 = 71.44441855
+nationale_200000_et_plus = 49.18250844
+majoration = 20.21130655
+
+# Means of each size of commune, from the smallest. The rural note prints 845.156599 for the first financial potential, but
+# its double beside it, and the national note, give 841.156599.
+[strates]
+bornes = [500, 1000, 2000, 3500, 5000, 7500, 10000, 15000, 20000, 35000, 50000, 75000, 100000, 200000]
+potentiel_financier = [841.156599, 865.834388, 941.0866, 1022.412371, 1113.106428, 1185.401376, 1280.623569, 1314.50666, 1357.8703, 1401.227275, 1448.390872, 1530.404703, 1716.694298, 1436.513652, 1779.861345]
+produits_post_tp = [181.87115, 193.583945, 205.05966, 199.206584, 209.418009, 217.199499, 239.937593, 229.440125, 240.613268, 248.529443, 251.635262, 280.60433, 355.534071, 256.640091, 377.195333]
+effort_fiscal = [0.964621, 1.008214, 1.037071, 1.078638, 1.110126, 1.15028, 1.184088, 1.211005, 1.197548, 1.201359, 1.197958, 1.143906, 1.059117, 1.275424, 0.998709]
+revenu = [15222.736077, 15850.913123, 16346.414731, 16762.202054, 16882.909824, 16945.310712, 17306.924897]
+
+# An eligible commune gets no less and no more than these shares of last year's. The rural note says it of the whole grant;
+# the amounts paid show it is applied to each of the four parts of `perequation` and `cible`.
+[encadrement]
+plancher = 0.9
+plafond = 1.2
+garantie_de_sortie = 0.5
+
+# The flat grant: last year's, plus a sum for each inhabitant gained or lost, less the skimming.
+[forfaitaire]
+par_habitant = 64.46291197
+coefficient_log = 0.38431089  # 1 up to 500 inhabitants, 2 from 200 000, between the two 1 + this x log10(inhabitants / 500)
+potentiel_moyen = 744.504275
+seuil = 0.85  # of the mean potential, above which a commune is skimmed
+plafond_recettes = 0.01
+
+# Two groups, each ranked by a mix of resources and needs. `eligibles` counts the communes kept from the top.
+[dsu]
+poids = { potentiel = 0.30, logements_sociaux = 0.15, aides_logement = 0.30, revenu = 0.25 }
+exclusion_potentiel = 2.5
+effort_max = 1.3
+coefficients = [4.0, 0.5]  # first and last ranks
+qpv = 2.0
+zfu = 1.0
+garantie_population = 0.9
+# Large rural communes born of a merger are shut out, unless one of those that merged had the grant the year before. That
+# history is not in the file: Mézidon Vallée d'Auge and Boulazac Isle Manoire are let in because they were paid.
+rurales_admises = ["14431", "24053"]
+grandes = { de = 10000, eligibles = 712, potentiel = 1495.563202, logements_sociaux = 0.221698, aides_logement = 0.400584, revenu = 18518.76299, valeur_nouvelles = 16.32407632 }
+petites = { de = 5000, eligibles = 127, potentiel = 1224.359067, logements_sociaux = 0.144223, aides_logement = 0.25701, revenu = 17940.143398, valeur_nouvelles = 14.13692234 }
+
+[dsr]
+habitants_max = 10000
+potentiel_max = 2.0
+effort_max = 1.2
+potentiel_moyen = 1025.746416
+potentiel_hectare = 704.139973
+parts = [0.3, 0.3, 0.3, 0.1]  # wealth, roads, children of 3 to 16, wealth per hectare
+part_canton = 0.15
+habitants_chef_lieu_arrondissement = 20000
+unite_urbaine_part = 0.10
+unite_urbaine_habitants = 250000
+frr = { bourg_centre = 1.3, perequation = 1.2, cible = 1.0 }
+cible_nombre = 10000
+cible_poids = { potentiel = 0.7, revenu = 0.3 }
+
+[dnp]
+potentiel_max = 1.05
+effort_min = 0.85
+taux_cfe = 53.72
+grande_potentiel_max = 0.85
+grandes = 200000
+par_habitant_avant = 11.080775  # last year's mean for communes of 200 000 and more, which sets their share
+sans_fiscalite = { moyenne = 12.444411, isolee = 8, en_groupement = 12 }  # a commune that levies no direct tax, per inhabitant
+post_tp_max = 0.85
+versement_min = 300

@@ -1,0 +1,26 @@
+{
+  "criteres": {
+    "titre": "Critères de répartition",
+    "source": [
+      "https://data.ofgl.fr/explore/dataset/dotations-communes/",
+      "https://www.insee.fr/fr/statistiques/fichier/8377162/v_mvt_commune_2025.csv"
+    ],
+    "producteur": "DGCL",
+    "licence": "aucune licence indiquée ; information publique de l'État, réutilisée en citant la source et la date",
+    "extrait_le": "2026-12-28",
+    "observations": 34746,
+    "sha256": "0e6ae2d684f889c2d3982303dec8e0fe3332c3a27798d28a16219fe05d119629"
+  },
+  "verses": {
+    "titre": "Montants notifiés",
+    "source": [
+      "https://data.ofgl.fr/explore/dataset/dotations-communes/",
+      "https://www.insee.fr/fr/statistiques/fichier/8377162/v_mvt_commune_2025.csv"
+    ],
+    "producteur": "DGCL",
+    "licence": "aucune licence indiquée ; information publique de l'État, réutilisée en citant la source et la date",
+    "extrait_le": "2026-12-28",
+    "observations": 34746,
+    "sha256": "aa8e93ed717f4aa080ea2659c5c27b71d4c2b3bac9bbef695b9554bc10cc3460"
+  }
+}

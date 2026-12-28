@@ -1,4 +1,5 @@
-"""python lancer.py dotations [scenario file] [commune=NAME or code] [controles]"""
+"""python lancer.py dotations [scenario file] [commune=NAME or code] [controles]
+python lancer.py dotations formule [scenario file] [commune=NAME or code] [controles]"""
 
 import tomllib
 from importlib import import_module
@@ -98,11 +99,17 @@ def afficher(essai: dict, commune: str | None = None) -> None:
         extremes = sorted(tous, key=lambda b: ordre * soldes[b.code] / b.recettes)[:5]
         dits = (f"{b.nom} ({b.habitants} hab., {100 * soldes[b.code] / b.recettes:+.1f} %)" for b in extremes)
         print(f"{titre}, en part des recettes : {' ; '.join(dits)}")
-    print("\nChaque enveloppe bouge en proportion de ce que chacun reçoit aujourd'hui : la formule légale n'est pas recalculée,")
+    print(
+        "\nChaque enveloppe bouge en proportion de ce que chacun reçoit aujourd'hui : sans la formule légale (voir `dotations formule`),"
+    )
     print("et personne n'entre dans une dotation ni n'en sort. Personne ne réagit. Maquette, pas un chiffrage.")
 
 
 def lancer_dotations(options: list[str]) -> int:
+    if options[:1] == ["formule"]:
+        from modules.dotations.formule import lancer_formule
+
+        return lancer_formule(options[1:])
     commune = next((o.partition("=")[2] for o in options if o.startswith("commune=")), None)
     fichiers = [o for o in options if o != "controles" and not o.startswith("commune=")]
     if len(fichiers) > 1:
