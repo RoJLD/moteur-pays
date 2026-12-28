@@ -109,6 +109,7 @@ class _Etat:
     delegations: dict[str, int | None] = field(default_factory=dict)  # power to its ceiling
     decisions: list[Decision] = field(default_factory=list)
     installe_le: date | None = None
+    reprises: dict[str, str] = field(default_factory=dict)  # notebooks kept on paper and typed in since, with their fingerprint
 
 
 def d_un_bloc(methode):
@@ -733,6 +734,17 @@ class Commune(Journal):
 
     def _a_facturation(self, code: str, c: dict, jour: date) -> None:
         pass  # services and books hold it
+
+    @d_un_bloc
+    def reprendre_cahier(self, jour: date, cahier: str, empreinte: str, nombre: int, auteur: str) -> None:
+        """Note that what was written on paper while the machines were down is now typed in: see `modules/continuite`."""
+        self._exiger(auteur, "conseil", jour)
+        if cahier in self.etat.reprises:
+            raise Irregularite(f"Le cahier {cahier} est déjà repris")
+        self._ecrire("reprise", cahier, jour, auteur, empreinte=empreinte, nombre=nombre)
+
+    def _a_reprise(self, code: str, c: dict, jour: date) -> None:
+        self.etat.reprises[code] = c["empreinte"]
 
     # --- What waits
 
