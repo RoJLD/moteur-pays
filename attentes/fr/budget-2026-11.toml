@@ -1,0 +1,27 @@
+# Frozen before the publication and never changed since: see modules/attentes/README.md.
+# bn EUR since January. The rule: last year's total, plus the lead or delay already seen this year.
+
+mois = "2026-11"
+fige_le = 2026-12-28
+connu = "2026-10"
+solde = -153.4
+marge = 6.4  # what the rule did not exceed on eight past years out of ten
+
+[postes]  # spending counted as positive
+"Autres impôts" = 77.60
+"Charge de la dette" = 58.39
+"Comptes spéciaux" = -15.28
+"Dotation des pouvoirs publics" = 1.14
+"Fonctionnement" = 66.75
+"Fonds de concours" = 6.21
+"Impôt sur le revenu" = 83.08
+"Impôt sur les sociétés" = 41.56
+"Interventions" = 125.32
+"Investissement" = 21.84
+"Opérations financières" = 0.91
+"Personnel" = 146.48
+"Recettes non fiscales" = 28.22
+"TVA" = 98.34
+"Taxe sur les produits énergétiques" = 14.30
+"Versé aux collectivités sur les recettes" = 41.18
+"Versé à l'Union européenne" = 25.42

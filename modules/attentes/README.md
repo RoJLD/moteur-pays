@@ -23,7 +23,20 @@ so an order of magnitude. The error on growth is not counted in the first.
 Insee gives the debt ratio before the year's GDP, which is then read from it, within 0.05 %. The annual accounts replace the
 quarterly ones as soon as the ECB has them, so the comparison can move a little in the following months.
 
+## The State's monthly budget (`budget.py`)
+
+One file per month. The rule: last year's total since January, plus the lead or delay already seen this year. It knows neither
+the budget that was voted nor a tax moved from one month to another; the comparison names the lines that made the gap. The
+margin is what the same rule did not exceed on eight past years out of ten, for the same month foreseen from the same one:
+4 to 16 bn EUR, the largest in June and December. The balance is the State's alone, in its own accounts, not the public
+deficit of the national accounts.
+
+Totals (Insee) and detail (ministry of finance) may come out on different days: the message then says that the detail is
+missing. Once both are out, the workflow freezes the next month: `python lancer.py attentes figer`.
+
+## Keeping it going
+
 For the next year, once its calibration is ready: `comptes.figer(2027, {cause: author}, "when it comes out")`.
 
-`.github/workflows/donnees.yml` reads Insee every working day. When a figure meets its expectation, the pull request it opens
+`.github/workflows/donnees.yml` reads both sources every working day. When a figure meets its expectation, the pull request it opens
 starts with the comparison.
