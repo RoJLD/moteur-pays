@@ -18,6 +18,7 @@ from app.pages_comptes import PagesComptes
 from app.pages_demandes import PagesDemandes
 from app.pages_documents import PagesDocuments
 from app.pages_donnees import PagesDonnees
+from app.pages_dotations import PagesDotations
 from app.pages_echanges import PagesEchanges
 from app.pages_impots import PagesImpots
 from app.pages_institution import PagesInstitution
@@ -52,6 +53,7 @@ class Pages(
     PagesAssociation,
     PagesBoite,
     PagesCalculs,
+    PagesDotations,
     PagesCommune,
     PagesComptes,
     PagesDemandes,
