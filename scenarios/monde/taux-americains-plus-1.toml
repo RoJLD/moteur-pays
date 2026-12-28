@@ -1,0 +1,22 @@
+nom = "Les taux américains montent de 1 point : le dollar monte et les taux longs des autres suivent en partie"
+# Écrite le 28 décembre 2026 avant d'avoir écrit le code des deux liens et avant tout calcul. Étaient connus : les deux
+# hypothèses lues dans leurs sources (3,6 % de change par point d'écart de taux, 0,40 point de taux long ailleurs par
+# point américain), les résultats de l'essai de l'euro à +10 % et la part des États-Unis dans les exportations de
+# chacun. N'étaient pas connus : ce que 0,4 point de taux long coûte à la France, à l'Allemagne ou à l'Italie, ni ce
+# qu'un point coûte aux États-Unis.
+hypothese = "Quand les taux américains montent de 1 point de 2027 à 2035, la dette française de 2035 est plus haute de 1 à 2,5 points de PIB, et la contagion des taux longs fait plus de neuf dixièmes de cet écart. Le dollar plus cher relève les exportations françaises de moins de 0,1 % et le PIB français de moins de 0,05 %. La dette américaine de 2035 est plus haute de 6 à 12 points de PIB. En points de PIB, la dette française monte plus que l'italienne, et l'allemande est celle des trois qui monte le moins. Des cinq autres pays, la Corée du Sud est celui dont l'activité gagne le plus au dollar plus cher."
+ecrite_le = 2026-12-28
+pays = ["fr", "de", "it", "us", "jp", "kr"]
+annee_commerce = 2023
+canaux = ["commerce", "changes", "taux_change", "contagion"]
+
+[choc.us.taux_an]  # points added to the rates on new borrowing, short and long
+2027 = 1.0
+2028 = 1.0
+2029 = 1.0
+2030 = 1.0
+2031 = 1.0
+2032 = 1.0
+2033 = 1.0
+2034 = 1.0
+2035 = 1.0
