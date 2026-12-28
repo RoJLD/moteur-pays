@@ -69,3 +69,15 @@ sources = ["us"]  # the countries whose rates the others catch; no figure was re
 source = "Siena et Szczerbowicz, « Spillovers to the euro area from a sudden rise in the US term premium », Banque de France, bloc-notes Éco n° 53, 2018 : une hausse de 100 points de base de la prime de terme américaine est associée à 40 points de base en zone euro"
 url = "https://www.banque-france.fr/en/publications-and-statistics/publications/spillovers-euro-area-sudden-rise-us-term-premium"
 note = "L'hypothèse de simulation des auteurs, pour la prime de terme et la zone euro ; appliquée ici à toute hausse des taux américains, et au Japon et à la Corée du Sud faute de chiffre propre. Bas : aucune contagion. Haut : fourchette choisie."
+
+[frein_taux_activite]
+nom = "Part retenue de la baisse du PIB que le modèle de la Banque de France trouve quand un taux monte de 1 point"
+valeur = 1.0
+bas = 0.0
+haut = 2.7
+# % of GDP lost one, two, three and four years after a rise of one point; the fourth year's loss is held afterwards.
+court = [0.02, 0.09, 0.14, 0.17]
+long = [0.04, 0.10, 0.16, 0.19]
+source = "Aldama et Ouvrard, « Basic Model Elasticities of the Macroeconomic Model for France of the Banque de France (FR-BDF) », document de travail 750, 2020, tableaux 4 et 5 : hausse de 100 points de base du taux court, puis du taux long, tenue quatre ans, la France seule touchée, sans réaction de la politique monétaire"
+url = "https://www.banque-france.fr/system/files/2023-03/wp750_en.pdf"
+note = "Estimé pour la France et appliqué ici à tous les pays. Le modèle s'arrête à quatre ans : la perte de la quatrième année est tenue ensuite, ce que la source ne dit pas. Une hausse des deux taux est la somme des deux profils. Bas : aucun frein. Haut : le modèle Mésange trouve 0,8 % à trois ans, contre 0,30 % ici pour les deux taux (blog de l'OFCE, 5 décembre 2022, https://ofce.github.io/Blog_OFCE/en/2022/20221205_EA/20221205_EA.html)."

@@ -474,9 +474,39 @@ For France, written before the code of the two links. **Every part held.**
 With the low and high ends of the figures, French debt of 2035 moves by -0.1 to +2.5 points: the low end is no
 contagion at all, and then only the dollar acts.
 
+### Rates that brake activity
+
+```
+python lancer.py monde scenarios/monde/taux-americains-plus-1-avec-frein.toml  # the same rise, with the brake
+```
+
+With `frein` among the channels, a rate that rises takes off the country's GDP what the Banque de France's model of
+France finds (Aldama and Ouvrard, 2020): a point of the long rate costs 0.04 % of GDP the first year, 0.10, 0.16, then
+0.19 % the fourth; a point of the short rate 0.02, 0.09, 0.14, then 0.17 %. A rise of both is the sum. The model stops
+at four years: the fourth year's loss is held afterwards, which the source does not say. It is France's figure,
+applied to every country. The loss is the model's whole effect and goes through no multiplier; the imports it removes
+are sales the partners lose, so the brake of one country reaches the others through trade. It works on any rate the
+country sees: its own shock, a union's shared rate, what its long rate catches from another country.
+
+The same American rise, written before the brake's code. **Five parts of seven held.**
+
+- French GDP of 2027 stays above its path, the dearer dollar outweighing the brake: +0.007 %.
+- It is under its path from 2029 at the latest: from 2028.
+- In 2035 it is 0.03 to 0.10 % lower: 0.075 %.
+- French debt of 2035 is 1.8 to 2.2 points of GDP higher, 0.15 to 0.55 more than without the brake: **no, 2.22 and
+  0.58.** The brake does not only take 0.075 % off: it also cancels the 0.03 % the dollar gave.
+- American GDP of 2035 is 0.35 to 0.50 % lower: **no, 0.51 %.** The dearer dollar's own 0.14 % was left out of the
+  written range.
+- American debt is 10.3 to 11.5 points higher: 11.24.
+- In what France loses in 2035, its own long rates count more than its partners' lower purchases: 0.076 % against
+  about 0.03 %, the dollar giving 0.03 % back.
+
+With the high end of every figure, Mésange's stronger brake among them, French GDP of 2035 is 0.39 % lower and French
+debt 5.0 points higher.
+
 **What is still missing of "prices, exchange rates and capital".** Only a rise written in the scenario moves a
-currency: a union's shared rate, trade balances and flows of capital do not. Rates still do nothing to activity, here
-or abroad, so the American rise costs the United States no growth. No one sells a debt that worries them.
+currency: a union's shared rate, trade balances and flows of capital do not. No one sells a debt that worries them.
+The brake is one country's profile lent to all, and it stops moving after four years.
 
 Left out: what holders of a debt do when it worries them, what a higher rate does to activity, and any reaction
 of the rest of the world. Trade shares are those of one year and do not move. The shared rate ignores inflation, so it is a

@@ -76,6 +76,16 @@ def afficher_essai(essai: Essai) -> None:
         qui = ", ".join(noms[s.source] for s in sources)
         print(f"\nTaux longs : {k[essai.cas]} point ailleurs par point de hausse des taux de {qui}. {k['source']}.")
         print("La colonne taux est ce que les autres ajoutent au taux long de chacun ; la hausse propre d'un pays n'y est pas.")
+    if "frein" in essai.canaux:
+        f = hypotheses()["frein_taux_activite"]
+        print(
+            f"\nFrein des taux : un point de taux long ôte {f['long'][0]} % de PIB la première année et {f['long'][-1]} % la quatrième,"
+        )
+        print(f"un point de taux court {f['court'][0]} % et {f['court'][-1]} %. {f['source']}.")
+        print(
+            f"PIB de {annees[-1]}, écart au fil de l'eau en % : "
+            + ", ".join(f"{noms[c]} {100 * (monde.rendus[c].activite[-1]):.3f}" for c in essai.pays)
+        )
     if en_jeu:
         afficher_changes(essai, en_jeu, monde, annees, matrice, noms, moyenne, periode)
     communs = emprunts(essai, construire(essai, central)[0], annees)
@@ -106,7 +116,12 @@ def afficher_essai(essai: Essai) -> None:
     if en_jeu:
         if "taux_change" in essai.canaux:
             print("\nSeule la hausse de taux écrite dans le scénario fait bouger une monnaie : ni le taux commun d'une union,")
-            print("ni les échanges, ni les capitaux ne le font. Ni effet des taux sur l'activité. Maquette, pas un chiffrage.")
+            suite = (
+                "Maquette, pas un chiffrage."
+                if "frein" in essai.canaux
+                else "Ni effet des taux sur l'activité. Maquette, pas un chiffrage."
+            )
+            print(f"ni les échanges, ni les capitaux ne le font. {suite}")
         else:
             print("\nLes monnaies bougent parce que le scénario le dit : rien ici ne dit pourquoi, ni ce qu'en font les taux.")
             print("Ni effet des taux sur l'activité, ni mouvement de capitaux. Maquette, pas un chiffrage.")
