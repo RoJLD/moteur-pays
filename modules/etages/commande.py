@@ -115,13 +115,14 @@ def afficher_chaine(chaine: Chaine) -> None:
     print(f"{chaine.essai.nom}\nHypothèse écrite avant l'essai : {chaine.essai.hypothese}")
     for etage, x in etats.items():
         e = fiche(etage)
-        parts = [f"{100 * d.part:.0f} % vers {fiche(d.vers)['nom']}" for d in chaine.descentes if d.de == etage]
+        vers = [d for d in chaine.descentes if d.de == etage]
+        if etage in dict(chaine.repartit):
+            noms = " et ".join(fiche(d.vers)["nom"] for d in vers)
+            parts = f"{100 * dict(chaine.repartit)[etage]:.0f} % de sa perte, en proportion de ce qu'il verse à : {noms}"
+        else:
+            parts = " et ".join(f"{100 * d.part:.0f} % vers {fiche(d.vers)['nom']}" for d in vers)
         print(f"\n{e['nom']}, comptes de {e['annee']}, en millions de {e['monnaie']}")
-        print(
-            "Chaque membre répercute sur les siens "
-            + (" et ".join(parts) if parts else "rien : dernier niveau de la chaîne")
-            + "."
-        )
+        print("Chaque membre répercute sur les siens " + (parts or "rien : dernier niveau de la chaîne") + ".")
         print(
             f"{'':28}{'reçu en moins':>14}{'répercuté':>11}{'gardé':>9}{'en % des recettes':>19}{'épargne':>10}{'après':>9}{'fonctionnement':>16}"
         )

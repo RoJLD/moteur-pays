@@ -18,13 +18,16 @@ from modules.etages.etage import Membre
 class Descente:
     de: str  # the level whose members pass on
     vers: str  # the level whose members bear it
-    part: float  # share of its loss a member takes off what it hands its own members
+    part: float | None  # share of its loss a member takes off what it hands its own members; None when `repartit` says it
 
 
 @dataclass(frozen=True)
 class Chaine:
     essai: Essai  # what changes at the top
     descentes: tuple[Descente, ...]
+    # By level: the share of its loss a member passes on in all, split among the levels below it in proportion to what
+    # it hands each. A level is either here or gives a share to each of its steps, never both.
+    repartit: tuple[tuple[str, float], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -53,33 +56,40 @@ def est_chaine(chemin: Path) -> bool:
 
 def lire_chaine(chemin: Path) -> Chaine:
     x = tomllib.loads(chemin.read_text(encoding="utf-8"))
-    descentes = tuple(Descente(d["de"], d["vers"], d["part"] / 100) for d in x.get("descend", []))
+    repartit = {k: v["part"] / 100 for k, v in x.get("repartit", {}).items()}
+    descentes = tuple(Descente(d["de"], d["vers"], d["part"] / 100 if "part" in d else None) for d in x.get("descend", []))
     if not descentes:
         raise ValueError(f"{chemin.name}: a chain names at least one `[[descend]]`")
-    connus, parts = {x["etage"]}, {}
+    connus, parts = {x["etage"]}, dict(repartit)
+    if inconnus := set(repartit) - {d.de for d in descentes}:
+        raise ValueError(f"{chemin.name}: `repartit` names a level nothing comes down from: {', '.join(sorted(inconnus))}")
     for d in descentes:
+        if (d.part is None) != (d.de in repartit):
+            raise ValueError(f"{chemin.name}: a step from {d.de} has its own `part`, or the level has `repartit`, not both")
         if d.de not in connus:
             raise ValueError(f"{chemin.name}: {d.de} passes on before anything has come down to it")
         if d.vers in connus:
             raise ValueError(f"{chemin.name}: {d.vers} is reached twice; a level bears from one level above in a chain")
         lien(d.de, d.vers)
-        parts[d.de] = parts.get(d.de, 0.0) + d.part
+        parts[d.de] = parts.get(d.de, 0.0) + (d.part or 0.0)
         connus.add(d.vers)
-    if hors := [k for k, v in parts.items() if not 0 <= v <= 1 + 1e-9] + [d.vers for d in descentes if d.part < 0]:
+    if hors := [k for k, v in parts.items() if not 0 <= v <= 1 + 1e-9] + [
+        d.vers for d in descentes if d.part is not None and d.part < 0
+    ]:
         raise ValueError(f"{chemin.name}: shares passed on are between 0 and 100 % of the loss in all: {', '.join(hors)}")
     # The top of the chain is an ordinary scenario on a level: read by the same rules, the chain's own settings aside.
-    if inconnus := set(x) - CHAMPS - {"descend"}:
+    if inconnus := set(x) - CHAMPS - {"descend", "repartit"}:
         raise ValueError(f"{chemin.name}: unknown settings: {', '.join(sorted(inconnus))}")
-    return Chaine(lire_essai(chemin, ignores={"descend"}), descentes)
+    return Chaine(lire_essai(chemin, ignores={"descend", "repartit"}), descentes, tuple(sorted(repartit.items())))
 
 
-def descendre(haut: Etat, bas: list[Membre], sorte: str, part: float) -> tuple[Etat, Etat]:
-    """Each member above takes `part` of what it lost off what it hands its member below, never more than it hands."""
+def descendre(haut: Etat, bas: list[Membre], sorte: str, parts: dict[str, float]) -> tuple[Etat, Etat]:
+    """Each member above takes its share of what it lost off what it hands its member below, never more than it hands."""
     par_nom = {m.nom: m for m in bas}
     apres_haut, garde, apres_bas, moins = [], dict(haut.garde), [], {}
     for m in haut.apres:
         enfant = par_nom.get(m.nom)
-        retenu = min(part * haut.recu_en_moins[m.nom], enfant.recus[sorte]) if enfant else 0.0
+        retenu = min(parts[m.nom] * haut.recu_en_moins[m.nom], enfant.recus[sorte]) if enfant else 0.0
         apres_haut.append(replace(m, depenses=m.depenses - retenu))
         garde[m.nom] -= retenu
         if enfant:
@@ -98,9 +108,29 @@ def lancer_chaine(chaine: Chaine) -> dict[str, Etat]:
     avant, apres = lancer(chaine.essai)
     perdu = {a.nom: a.epargne - b.epargne for a, b in zip(avant, apres, strict=True)}
     etats = {chaine.essai.etage: Etat(avant, apres, perdu, dict(perdu))}
+    repartit = dict(chaine.repartit)
     for d in chaine.descentes:
-        etats[d.de], etats[d.vers] = descendre(etats[d.de], membres(d.vers), lien(d.de, d.vers)["sorte"], d.part)
+        bas, sorte = membres(d.vers), lien(d.de, d.vers)["sorte"]
+        if d.part is not None:
+            parts = dict.fromkeys(etats[d.de].recu_en_moins, d.part)
+        else:
+            parts = _en_proportion(chaine, d, repartit[d.de], {m.nom: m.recus[sorte] for m in bas})
+        etats[d.de], etats[d.vers] = descendre(etats[d.de], bas, sorte, parts)
     return etats
+
+
+def _en_proportion(chaine: Chaine, d: Descente, part: float, verse_ici: dict[str, float]) -> dict[str, float]:
+    """For each member above, the share of its loss that goes to this level: what it hands here over what it hands every
+    level below it that the chain names."""
+    verse_partout: dict[str, float] = {}
+    for autre in chaine.descentes:
+        if autre.de == d.de:
+            sorte = lien(autre.de, autre.vers)["sorte"]
+            for m in membres(autre.vers):
+                verse_partout[m.nom] = verse_partout.get(m.nom, 0.0) + m.recus[sorte]
+    return {nom: part * verse_ici.get(nom, 0.0) / tout if tout else 0.0 for nom, tout in verse_partout.items()} | {
+        nom: 0.0 for nom in {m.nom for m in membres(d.de)} - set(verse_partout)
+    }
 
 
 def controler_chaine(chaine: Chaine) -> list[Controle]:
@@ -111,7 +141,7 @@ def controler_chaine(chaine: Chaine) -> list[Controle]:
     porte = sum(sum(e.garde.values()) for e in etats.values())
     conserve = Ligne("Ce qui est perdu en haut contre ce que tous portent à la fin", f"{perdu / 1e6:.0f}", f"{porte / 1e6:.0f}",
                      "ok" if abs(perdu - porte) < 1 else "echec")  # fmt: skip
-    rien = lancer_chaine(replace(chaine, descentes=tuple(replace(d, part=0.0) for d in chaine.descentes)))
+    rien = lancer_chaine(replace(chaine, descentes=tuple(replace(d, part=0.0) for d in chaine.descentes), repartit=()))
     intacts = all(rien[d.vers].avant == rien[d.vers].apres for d in chaine.descentes)
     seul = lancer(chaine.essai)[1] == rien[haut].apres
     arret = Ligne("Avec des parts à zéro", "rien ne descend, le haut est l'essai seul", "identique" if intacts and seul else "différent",
