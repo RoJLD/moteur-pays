@@ -222,6 +222,8 @@ level, and each member's accounts of 2025 frozen by `python -m packs.fr.etages r
 the six digits the reading needs, and lines with nothing on them are left out.
 `fr/etages/communes/` and `groupements/` are frozen the same way (`python -m packs.fr.etages communes groupements`), but
 a member there is all the communes, or all the groupings, of one department added up.
+`fr/etages/groupements_un_a_un/` and `communes_une_a_une/` hold each grouping and each commune, tied by the official map of
+communes read on geo.api.gouv.fr, and are frozen by `python -m packs.fr.un_a_un`.
 `us/etages/etats/` holds the fifty state governments of the United States the same way, frozen by
 `python -m packs.us.etages etats` from two files of the Census Bureau and one of the Bureau of Economic Analysis.
 `us/etages/comtes/`, `villes/`, `communes/`, `districts_scolaires/`, `districts_speciaux/` and `collectivites/` hold its

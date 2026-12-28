@@ -14,6 +14,7 @@ import io
 import sys
 import urllib.request
 import zipfile
+from collections.abc import Iterable
 from fnmatch import fnmatchcase
 from functools import cache
 from pathlib import Path
@@ -150,15 +151,32 @@ def membres_par_plan(etage: str) -> list[Membre]:
     its kind of operation, whether it is a receipt or a payment, and who the other party is.
     """
     e, d = fiche_etage(etage), dossier(etage)
+    noms = {x["ident"]: x["nom"] for x in d.lire_table("membres")}
+    voisins, comptes = e.get("voisins", {}), _soldes(etage)
+    sortie = [
+        Membre(
+            noms[k].removeprefix(e.get("prefixe", "")),
+            m["recettes"],
+            m["depenses"],
+            m["remboursement"],
+            {s: m[s] for s in e["transferts"]},
+            voisins={v: {s: _solde(comptes[k], f["recu"], 1) for s, f in x.items() if f["courant"]} for v, x in voisins.items()},
+            cle=k,
+        )
+        for k, m in additionner_par_plan(e, d.lire_table("balances")).items()
+    ]
+    return sorted(sortie, key=lambda m: m.nom)
+
+
+def additionner_par_plan(e: dict, lignes: Iterable[dict[str, str]]) -> dict[str, dict[str, float]]:
+    """For each `ident`, receipts, spending, principal repaid and each kind of transfer, by the chart the level names."""
     plan = e["plan"]
     chemin = RACINE / plan["regles"]
     regles = Dossier(chemin.parent).toml(chemin.name)
-    noms = {x["ident"]: x["nom"] for x in d.lire_table("membres")}
     sortes = {detail: sorte for sorte, details in e["transferts"].items() for detail in details}
     hors_dette = tuple(e["dette"]["hors_remboursement"])
-    voisins, comptes = e.get("voisins", {}), _soldes(etage)
-    sommes: dict[str, dict] = {}
-    for x in d.lire_table("balances"):
+    sommes: dict[str, dict[str, float]] = {}
+    for x in lignes:
         m = sommes.setdefault(
             x["ident"], {"recettes": 0.0, "depenses": 0.0, "remboursement": 0.0} | dict.fromkeys(e["transferts"], 0.0)
         )
@@ -180,19 +198,7 @@ def membres_par_plan(etage: str) -> list[Membre]:
             m["recettes"] += recu
             if regle.get("autre") == plan["au_dessus"] and regle["nom"] in sortes:
                 m[sortes[regle["nom"]]] += recu
-    sortie = [
-        Membre(
-            noms[k].removeprefix(e.get("prefixe", "")),
-            m["recettes"],
-            m["depenses"],
-            m["remboursement"],
-            {s: m[s] for s in e["transferts"]},
-            voisins={v: {s: _solde(comptes[k], f["recu"], 1) for s, f in x.items() if f["courant"]} for v, x in voisins.items()},
-            cle=k,
-        )
-        for k, m in sommes.items()
-    ]
-    return sorted(sortie, key=lambda m: m.nom)
+    return sommes
 
 
 def ecarts_au_total(etage: str) -> dict[str, float]:

@@ -63,10 +63,11 @@ def lien(de: str, vers: str) -> dict:
     return {"sortes": sortes, "parent": x["parent"], "voisin": voisin}
 
 
-def _parent(x: dict, m: Membre, haut: list[Membre]) -> str:
-    if x["parent"] == MEME_CLE:
-        return next((h.nom for h in haut if h.cle == m.cle), "")
-    return m.nom if x["parent"] == MEME_NOM else x["parent"]
+def _parents(x: dict, bas: list[Membre], haut: list[Membre]) -> dict[str, str]:
+    """For each member, by its name, the one above it hangs from; nothing when its source names none that is there."""
+    par_cle = {h.cle: h.nom for h in haut} if x["parent"] == MEME_CLE else {}
+    fixe = None if x["parent"] in (MEME_CLE, MEME_NOM) else x["parent"]
+    return {m.nom: fixe or (par_cle.get(m.cle, "") if x["parent"] == MEME_CLE else m.nom) for m in bas}
 
 
 def _recus(x: dict, m: Membre) -> dict[str, float]:
@@ -118,8 +119,9 @@ def descendre(haut: Etat, bas: list[Membre], x: dict, parts: dict[str, float]) -
     Among several members below, and among several kinds of money, it is taken in proportion to what each gets.
     """
     siens: dict[str, list[Membre]] = {}
+    parent = _parents(x, bas, haut.avant)
     for m in bas:
-        siens.setdefault(_parent(x, m, haut.avant), []).append(m)
+        siens.setdefault(parent[m.nom], []).append(m)
     apres_haut, garde, moins = [], dict(haut.garde), {}
     for m in haut.apres:
         tout = sum(_verse(x, enfant) for enfant in siens.get(m.nom, []))
@@ -134,7 +136,7 @@ def descendre(haut: Etat, bas: list[Membre], x: dict, parts: dict[str, float]) -
         apres_bas.append(retirer(m, x["voisin"], {k: retenu * r / verse if verse else 0.0 for k, r in _recus(x, m).items()}))
     porte = {m.nom: moins.get(m.nom, 0.0) for m in bas}
     parents = {m.nom for m in haut.avant}
-    sans_parent = tuple(m.nom for m in bas if _parent(x, m, haut.avant) not in parents)
+    sans_parent = tuple(m.nom for m in bas if parent[m.nom] not in parents)
     return replace(haut, apres=apres_haut, garde=garde), Etat(bas, apres_bas, porte, dict(porte), sans_parent)
 
 
@@ -159,9 +161,10 @@ def _en_proportion(chaine: Chaine, d: Descente, part: float, parents: list[str])
     verse_ici, verse_partout = dict.fromkeys(parents, 0.0), dict.fromkeys(parents, 0.0)
     for autre in chaine.descentes:
         if autre.de == d.de:
-            x, haut = lien(autre.de, autre.vers), membres(autre.de)
-            for m in membres(autre.vers):
-                if (parent := _parent(x, m, haut)) in verse_partout:
+            x, bas = lien(autre.de, autre.vers), membres(autre.vers)
+            siens = _parents(x, bas, membres(autre.de))
+            for m in bas:
+                if (parent := siens[m.nom]) in verse_partout:
                     verse_partout[parent] += _verse(x, m)
                     if autre.vers == d.vers:
                         verse_ici[parent] += _verse(x, m)
@@ -201,11 +204,11 @@ def controler_chaine(chaine: Chaine) -> list[Controle]:
         e = etats[d.vers]
         x = lien(d.de, d.vers)
         parents = {m.nom for m in etats[d.de].avant}
-        sans_enfant = sorted(parents - {_parent(x, m, etats[d.de].avant) for m in e.avant})
+        sans_enfant = sorted(parents - set(_parents(x, e.avant, etats[d.de].avant).values()))
         garde = "" if d.part is None else ", qui gardent donc leur part"
         note = "; ".join(
             x for x in (
-                f"sans membre au-dessus : {', '.join(e.sans_parent)}" if e.sans_parent else "",
+                f"sans membre au-dessus : {_liste(list(e.sans_parent))}" if e.sans_parent else "",
                 f"au-dessus sans membre ici{garde} : {_liste(sans_enfant)}" if sans_enfant else "",
             ) if x
         )  # fmt: skip

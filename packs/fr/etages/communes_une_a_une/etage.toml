@@ -1,0 +1,23 @@
+# Every commune, with the grouping it belongs to. What the State hands each is in `packs/fr/dotations`, not here.
+nom = "Communes, une à une"
+lecteur = "packs.fr.un_a_un"
+monnaie = "€"
+annee = 2025
+jeu = "balances-comptables-des-communes-en-2025"
+reperes = "comptes-individuels-des-communes-fichier-global-2025"
+appartenance = "https://geo.api.gouv.fr/communes?fields=code,codeEpci"  # today's map
+montrer = 15
+
+[transferts]
+
+[voisins."fr/etages/groupements_un_a_un"]
+compensation = { nom = "Attribution de compensation", recu = ["73211"], verse = ["739211"], courant = true }
+solidarite = { nom = "Dotation de solidarité communautaire", recu = ["73212"], verse = ["739212"], courant = true }
+
+# Why the solidarity grant alone: see `communes/etage.toml`.
+[liens."fr/etages/groupements_un_a_un"]
+sortes = ["solidarite"]
+parent = "meme_cle"
+
+[regle]
+source = "Ministère de l'économie et des finances, collectivites-locales.gouv.fr, « Principes du recours à l'emprunt »"

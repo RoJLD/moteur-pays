@@ -135,7 +135,8 @@ def afficher_chaine(chaine: Chaine) -> None:
             x.recu_en_moins | {"Ensemble": sum(x.recu_en_moins.values())},
             x.garde | {"Ensemble": sum(x.garde.values())},
         )
-        for a, b in (*lignes, ensemble):
+        # A level with too many members to print says how many of the hardest hit to show.
+        for a, b in (*lignes[: e.get("montrer")], ensemble):
             # A member with no accounts read is not judged; a level whose rule allows a deficit is read against it.
             juge = a.nom != "Ensemble" and a.recettes
             tenu = "" if not juge else "couvert" if lire(b, permis).fonctionnement_couvert else "DÉFICIT"
