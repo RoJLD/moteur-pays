@@ -178,8 +178,49 @@ say what they hand each kind, and the mirror says so.
 What limits the reading: a member is a sum over a state, not one district; the formulas are our reading of the codes,
 within 0.2 % of the published table for receipts of all local governments in 2022 but 2.7 % above it for spending;
 federal money that reaches schools through the state counts as the state's; no rule is read, the source speaks of
-states only. The four files hang from the states' file by name only: a cut by the federal government does not yet come
-down through the states to them.
+states only.
+
+## Levels hung from one another
+
+A level's file can say which level it hangs from, under `[liens]`: the kind of money that comes from it, and which
+member above each of its members belongs to. A file can name several. `modules/etages/chaine.py` then lets a change at
+the top come down: a scenario of `scenarios/chaines/` is an ordinary scenario on the top level, plus one `[[descend]]`
+for each step, which says what share of its loss a member takes off what it hands its own members. A step can start
+from any level something has already come down to, so a chain can be as long as the files allow. The layer still names
+no country and no kind of government.
+
+```
+python lancer.py etages scenarios/chaines/us-aide-sociale-descend.toml
+python lancer.py etages scenarios/chaines/us-aide-sociale-descend.toml controles
+```
+
+The federal government hands the states 10 % less for public welfare; each state passes half of its loss on to its
+school districts and a fifth to its counties. Those shares are the scenario's assumption: no source says what a state
+would do. Written before the first run of the descent, when each state's loss and the receipts of all districts and
+all counties together were known. **Of six parts, one held and one came close.**
+
+- Districts lose about 4.9 % of receipts together: **no, 4.51 %**. Five states have no school districts of their own
+  and keep that share, and three states would take off more than they hand their districts.
+- Counties lose about 2.6 %: close, 2.50 %, a little under for the same reason.
+- The hardest hit districts are Arizona's, over 8 %: **no**. Arizona's lose 8.8 %, but Tennessee's lose 61 %,
+  Connecticut's 39 %, Rhode Island's 32 % and Massachusetts' 28 %.
+- At least two of the five hardest hit among New Mexico, Kentucky, Louisiana, New York and Oklahoma: **none**.
+- Districts of more than twelve states then spend more than their receipts, against seven before: **eleven**.
+- Two states are left in deficit, the two that were before the federal cut: yes, California and New Hampshire.
+
+What the run teaches is where hanging levels from one another stops making sense. In Tennessee, Connecticut, Rhode
+Island and Massachusetts most schools belong to a city or a county, and the few independent districts are small: half
+the state's loss lands on a sliver. A share of the loss, the same for every state, is too blunt a rule; one in
+proportion to what each state hands each kind of government is the obvious next one, and was not tried after seeing
+this.
+
+Four checks, written with the code before the first run. Three judge the calculation and pass: what is lost at the
+top is what all levels bear in the end, 71.7 billion dollars; with shares at zero nothing comes down; nobody receives
+less than nothing. The fourth says what the files could not link: five states have no school districts and two have
+no counties, and they keep their share.
+
+Limits: the states are read for 2023 and local governments for 2022; a member's parent is found by its name only; a
+level bears from one level above in a chain, though its file may name several; nobody reacts otherwise.
 
 ## Checks, written before the first run
 
