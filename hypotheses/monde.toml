@@ -32,3 +32,21 @@ bas = 0.0
 haut = 1.0
 source = "Taylor, Discretion versus Policy Rules in Practice, 1993 : coefficient de 0,5 sur l'écart de production. La réaction à l'inflation manque, faute de prix dans cette couche ; fourchette choisie"
 url = "https://web.stanford.edu/~johntayl/PolRulLinkpapers/The_Taylor_Rule_Is_It_a_Useful_Guide_to_Understanding_Monetary_Policy_Hetzel-Spring-2000.pdf"
+
+[elasticite_commerce_change]
+nom = "Hausse du volume acheté, en %, quand la monnaie de l'acheteur gagne 1 % sur celle du vendeur"
+valeur = 0.18
+bas = 0.15
+haut = 0.20
+source = "Leigh, Lian, Poplawski-Ribeiro, Szymanski, Tsyrennikov et Yang, « Exchange Rates and Trade: A Disconnect? », document de travail du FMI 17/58, 2017, tableau 4 : moyenne simple de 60 économies, 1980 à 2014. Part du change passée dans les prix (0,552 à l'exportation, 0,605 à l'importation) fois la réaction des volumes aux prix (0,321 et 0,298), soit 0,177 et 0,180"
+url = "https://www.imf.org/external/pubs/ft/wp/2017/wp1758.pdf"
+note = "Notre produit de deux chiffres du tableau, pas un chiffre de l'étude. Bas : les mêmes parts avec la réaction des volumes à un an (0,260 et 0,258). Haut : la mesure en prix à la consommation, côté importations (0,608 fois 0,333). Estimée sur le change effectif réel de chaque pays et appliquée ici à chaque paire de monnaies, prix intérieurs figés. Une moyenne de 60 pays : aucun chiffre propre à la France ou à la zone euro n'y est donné."
+
+[repercussion_change_prix]
+nom = "Baisse des prix à la consommation, en %, quand la monnaie gagne 1 % sur celles de ses partenaires"
+valeur = 0.04
+bas = 0.0
+haut = 0.08
+source = "Ortega, Osbat et Rubene, « The transmission of exchange rate changes to euro area inflation », Bulletin économique de la BCE, 3/2020 : une dépréciation de 1 % relève l'indice des prix à la consommation d'environ 0,04 % en un an, estimation qui n'est pas toujours différente de zéro"
+url = "https://www.ecb.europa.eu/pub/economic-bulletin/articles/2020/html/ecb.ebart202003_01~7fc0abdec2.en.html"
+note = "Estimée pour la zone euro et appliquée ici à tous les pays. Bas : zéro, que l'article n'écarte pas. Haut : le double, fourchette choisie."

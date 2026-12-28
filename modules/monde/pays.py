@@ -2,7 +2,9 @@
 
 Sales abroad lift activity like any other demand, through the same multiplier as public spending. A rate set by a union
 only changes what new borrowing costs: its effect on activity is left out. Money a union borrows for the country is spent:
-it lifts activity and leaves the country's own balance alone, until its part of the interest comes. No country is named here.
+it lifts activity and leaves the country's own balance alone, until its part of the interest comes. What prices make
+the country buy abroad instead of at home is demand lost, through the same multiplier; consumer prices that leave their
+path are inflation, the year they move. No country is named here.
 """
 
 from dataclasses import dataclass, replace
@@ -22,6 +24,7 @@ class PaysReduit:
     elasticite: float  # % of imports per % of GDP
     # The world's calendar. A country projected over more years hears nothing from abroad in the others.
     annees: tuple[int, ...]
+    importations: float = 0.0  # imports over GDP; only needed when currencies move
 
     @cached_property
     def reference(self) -> list[Annee]:
@@ -34,7 +37,9 @@ class PaysReduit:
 
     def repondre(self, recu: Recu) -> Rendu:
         annees = self._projeter(recu)
-        ecarts = {a.annee: a.pib / r.pib - 1 for a, r in zip(annees, self.reference, strict=True)}
+        # GDP is in money: prices that left their path are taken off, so that activity is a volume.
+        prix = dict(zip(self.annees, recu.prix or (0.0,) * len(self.annees), strict=True))
+        ecarts = {a.annee: a.pib / r.pib / (1 + prix.get(a.annee, 0.0)) - 1 for a, r in zip(annees, self.reference, strict=True)}
         activite = tuple(ecarts[a] for a in self.annees)
         return Rendu(tuple(self.elasticite * y for y in activite), activite, annees)
 
@@ -42,16 +47,28 @@ class PaysReduit:
         """The country's shock with what comes from abroad: the activity its sales cause, and its union's rate."""
         x = self.reglages
         zero = (0.0,) * len(self.annees)
-        series = (recu.exportations, recu.taux, recu.transferts or zero, recu.contributions or zero)
-        vendu, taux, verse, paye = (dict(zip(self.annees, serie, strict=True)) for serie in series)
-        activite, taux_an, solde_an = [], [], []
+        series = (recu.exportations, recu.taux, recu.transferts or zero, recu.contributions or zero, recu.achats or zero)
+        vendu, taux, verse, paye, achete = (dict(zip(self.annees, serie, strict=True)) for serie in series)
+        # Prices come as a level; the projection takes the inflation of each year.
+        niveaux = recu.prix or zero
+        hausse = dict(
+            zip(self.annees, ((1 + b) / (1 + a) - 1 for a, b in zip((0.0, *niveaux), niveaux, strict=False)), strict=True)
+        )
+        activite, taux_an, solde_an, prix_an = [], [], [], []
         for i, annee in enumerate(self.trajectoire.annees):
             solde = x.solde_an[i] if x.solde_an else 0.0
-            demande = self.multiplicateur * (self.ouverture * vendu.get(annee, 0.0) + verse.get(annee, 0.0) - solde)
+            commerce = self.ouverture * vendu.get(annee, 0.0) - self.importations * achete.get(annee, 0.0)
+            demande = self.multiplicateur * (commerce + verse.get(annee, 0.0) - solde)
             activite.append((x.activite_an[i] if x.activite_an else 0.0) + demande)
             taux_an.append((x.taux_an[i] if x.taux_an else 0.0) + taux.get(annee, 0.0))
             solde_an.append(solde - paye.get(annee, 0.0))
+            prix_an.append((x.prix_an[i] if x.prix_an else 0.0) + hausse.get(annee, 0.0))
         avec = replace(
-            x, multiplicateur=self.multiplicateur, activite_an=tuple(activite), taux_an=tuple(taux_an), solde_an=tuple(solde_an)
+            x,
+            multiplicateur=self.multiplicateur,
+            activite_an=tuple(activite),
+            taux_an=tuple(taux_an),
+            solde_an=tuple(solde_an),
+            prix_an=tuple(prix_an) if recu.prix else x.prix_an,
         )
         return projeter(self.depart, self.trajectoire, avec)

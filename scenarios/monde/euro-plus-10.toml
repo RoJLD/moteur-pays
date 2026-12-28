@@ -1,0 +1,22 @@
+nom = "L'euro monte de 10 % contre toutes les autres monnaies"
+# Écrite le 28 décembre 2026 avant d'avoir écrit le code du canal et avant tout calcul. Étaient connus : les deux
+# hypothèses lues dans leurs sources (0,18 % de volume échangé par 1 % de change, 0,04 % de prix à la consommation par
+# 1 %), le total des exportations françaises de 2023 et leur part vers l'Union à 27 (45 %). N'étaient pas connus : la
+# part vers la zone euro, les mêmes parts pour l'Allemagne et l'Italie, le multiplicateur retenu par la couche monde.
+hypothese = "Quand l'euro vaut 10 % de plus contre toutes les autres monnaies de 2027 à 2035, les exportations françaises de 2027 sont de 0,8 à 1,2 % sous leur trajectoire et le PIB français de 0,3 à 0,8 %. La dette française de 2035 est plus haute de 2 à 5 points de PIB. L'Allemagne perd plus d'activité que la France, et l'Italie moins que l'Allemagne. Les États-Unis gagnent de l'activité, moins de 0,1 %. Les titres publics américains, japonais et coréens détenus par des résidents français perdent en valeur moins de 0,5 % du PIB français."
+ecrite_le = 2026-12-28
+pays = ["fr", "de", "it", "us", "jp", "kr"]
+annee_commerce = 2023
+canaux = ["commerce", "changes"]
+
+# What each currency is worth, in % away from its path, against the currencies that do not move.
+[change.EUR]
+2027 = 10.0
+2028 = 10.0
+2029 = 10.0
+2030 = 10.0
+2031 = 10.0
+2032 = 10.0
+2033 = 10.0
+2034 = 10.0
+2035 = 10.0

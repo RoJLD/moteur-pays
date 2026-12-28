@@ -4,6 +4,9 @@
 [zone_euro]
 nom = "Zone euro"
 iso = "EA20"
+# The union as a trading partner in the OECD's trade table, which has the 21 members of 2026 for every year: Croatia and
+# Bulgaria are counted in it before they joined.
+iso_commerce = "EA21"
 monnaie = "EUR"
 membres = ["fr", "de", "it"]
 
