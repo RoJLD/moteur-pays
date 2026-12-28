@@ -415,3 +415,39 @@ def test_rate_shocks_are_refused_where_they_make_no_sense(tmp_path):
     sans.write_text(texte.replace('"changes", "taux_change"', '"taux_change"'), encoding="utf-8")
     with pytest.raises(ValueError, match="only with the channel `changes`"):
         lire_essai(sans)
+
+
+FREIN = DEFAUT.with_name("taux-americains-plus-1-avec-frein.toml")
+
+
+def test_rates_brake_activity_at_home_and_abroad_by_the_published_profile():
+    from modules.monde.pays import _frein
+
+    # One point from the first year: the profile year after year, its last value held.
+    assert [_frein([0.01] * 6, (0.04, 0.10, 0.16, 0.19), i) for i in range(6)] == pytest.approx(
+        [0.0004, 0.0010, 0.0016, 0.0019, 0.0019, 0.0019]
+    )
+    # A rise that comes later starts its own count; one that is taken back gives the activity back with the same delay.
+    assert _frein([0.0, 0.01, 0.01], (0.04, 0.10), 2) == pytest.approx(0.0010)
+    assert _frein([0.01, 0.0, 0.0], (0.04, 0.10), 2) == pytest.approx(0.0)
+    assert _frein([0.01], (), 0) == 0
+
+    essai = lire_essai(FREIN)
+    monde, annees, _ = lancer(essai)
+    sans = lancer(replace(essai, chocs_taux={}))[0]
+    france = [100 * x for x in monde.rendus["fr"].activite]
+    assert france[annees.index(2027)] > 0 > france[annees.index(2028)]  # the dearer dollar first, then the brake
+    assert france[-1] == pytest.approx(-0.075, abs=0.001)
+    assert 100 * monde.rendus["us"].activite[-1] == pytest.approx(-0.507, abs=0.001)
+    dette = {c: 100 * (monde.rendus[c].detail[-1].ratio - sans.rendus[c].detail[-1].ratio) for c in ("fr", "us")}
+    assert dette == pytest.approx({"fr": 2.22, "us": 11.24}, abs=0.01)
+    assert abs(max(monde.ecarts, key=abs)) < 1e-9 * monde.commerce
+    assert "echec" not in {c.etat for c in controler(essai, CENTRAL)}
+
+
+def test_without_its_channel_the_brake_changes_nothing():
+    essai = lire_essai(TAUX)
+    assert all(p.frein_long == () for p in construire(essai, CENTRAL)[0].values())
+    nul = replace(lire_essai(FREIN), hypotheses={"frein_taux_activite": 0.0})
+    for c in essai.pays:
+        assert [a.dette for a in lancer(nul)[0].rendus[c].detail] == [a.dette for a in lancer(essai)[0].rendus[c].detail]

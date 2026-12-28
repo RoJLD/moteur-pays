@@ -36,6 +36,7 @@ CANAUX = {
     "changes": "ce qu'une monnaie qui bouge fait aux échanges et aux prix",
     "taux_change": "la monnaie d'un pays dont les taux montent gagne sur les autres",
     "contagion": "une part de la hausse des taux d'un pays passe aux taux longs des autres",
+    "frein": "une hausse de taux freine l'activité du pays",
 }
 CAS = ("valeur", "bas", "haut")
 
@@ -148,8 +149,20 @@ def construire(essai: Essai, multiplicateur: float) -> tuple[dict[str, PaysRedui
             taux_an=tuple(taux.get(a, 0.0) / 100 for a in t.annees) if taux else (),
         )
         ouverture, achats = (donnees.ouverture(code, essai.annee_commerce, flux) for flux in ("P6", "P7"))
-        pays[code] = PaysReduit(depart, t, reglages, multiplicateur, ouverture, elasticite(essai, code), annees, achats)
+        court, long = frein(essai)
+        pays[code] = PaysReduit(
+            depart, t, reglages, multiplicateur, ouverture, elasticite(essai, code), annees, achats, court, long
+        )
     return pays, annees
+
+
+def frein(essai: Essai) -> tuple[tuple[float, ...], tuple[float, ...]]:
+    """What a point of the short rate, then of the long rate, takes off GDP year after year, when the channel is on."""
+    if "frein" not in essai.canaux:
+        return (), ()
+    h = hypotheses()["frein_taux_activite"]
+    echelle = essai.hypotheses.get("frein_taux_activite", h[essai.cas])
+    return tuple(echelle * x for x in h["court"]), tuple(echelle * x for x in h["long"])
 
 
 def unions(essai: Essai) -> tuple[Union, ...]:
