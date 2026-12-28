@@ -257,6 +257,35 @@ With every kind of general government in the list, the outliers go: what New Eng
 their schools now takes its share. Special districts are still left out, and so is the District of Columbia, which
 has no state above it.
 
+## The same chain in France: the Union, the State, regions and departments
+
+The State is no member of a level in France itself: it is France, one of the 27 members under the Union. The files of
+the regions and of the departments now say they hang from that one member, and that what comes from it is of three
+kinds. So a link can name one parent for every member and several kinds of money; among several members below, and
+among kinds, a cut is taken in proportion to what each gets.
+
+```
+python lancer.py etages scenarios/chaines/ue-france-collectivites.toml
+```
+
+The Union raises the resource based on national income by 10 %, which costs France 2.13 billion euros, and the State
+passes 70 % of it on to its regions and departments in proportion to what it hands them, 17.9 and 30.7 billion. The
+share is the scenario's assumption. Written before the run, when the cost to France and the regions' accounts were
+known and what the State hands departments was not. **Four parts of five held.**
+
+- Regions lose 1.5 to 2.2 % of current receipts together, departments 0.8 to 1.6 %: 1.75 % and 1.25 %.
+- No region falls under the rule: none does.
+- The hardest hit region is Hauts-de-France, Guadeloupe or La Réunion: Hauts-de-France, 1.96 %. Guadeloupe and La
+  Réunion are the two least hit, so two of the three names were wrong and the sentence held by the third.
+- Eleven to fourteen departments no longer cover the principal they repay, against ten before: **no, eighteen**, and
+  one no longer covers its current spending.
+- France's deficit read by the 3 % rule improves by less than 0.06 point of GDP against the rise alone: 0.049 point,
+  from 5.47 % to 5.42 %.
+
+Three levels and two years are in it: the Union's payments are those planned for 2026, the State's
+accounts those its engine projects for 2026, the authorities' accounts those closed for 2025. Communes and their
+groupings are not in the chain.
+
 ## A level's file that says how to read its source
 
 The local governments of the United States no longer have a reader written for them. Their `etage.toml` names
@@ -270,9 +299,14 @@ Special districts were then added with a file alone, `packs/us/etages/districts_
 python -m packs.etages_par_fiche us/etages/districts_speciaux
 ```
 
-What it does not do: the source must be a long table, one amount a line, by member and by item. The states' own
-table is a workbook laid out for reading, France's accounts take the rules of a chart of accounts, and the Union's
-members take figures from their engines: those three keep readers of their own.
+The same reader then learned a chart of accounts. France's regions and departments say under `[plan]` which file
+holds the chart's rules, which classes of accounts are flows, which are payments, which operations are capital and
+what the rules call the party above; `membres_par_plan` adds accounts up from that. Every member is the same as with
+the code it replaces, to a millionth of a euro. The French reader keeps two things only: fetching the accounts from
+the ministry's site, which answers queries and gives no file, and the check against the totals of `packs/fr/local`.
+
+What it does not do: the states' own table is a workbook laid out for reading, and the Union's members take figures
+from their engines: those two keep readers of their own.
 
 Four checks, written with the code before the first run. Three judge the calculation and pass: what is lost at the
 top is what all levels bear in the end, 71.7 billion dollars; with shares at zero nothing comes down; nobody receives

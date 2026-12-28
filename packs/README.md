@@ -207,7 +207,8 @@ the six digits the reading needs, and lines with nothing on them are left out.
 local governments by kind, one member a state, added up from the Census Bureau's item codes of 2022 by the formulas each
 `etage.toml` writes. They have no reader of their own: `packs/etages_par_fiche.py` reads any source that is a long table of
 amounts by member and item, of fixed width or CSV, from what the level's file says under `[lecture]`
-(`python -m packs.etages_par_fiche us/etages/comtes`).
+(`python -m packs.etages_par_fiche us/etages/comtes`). It also adds up accounts kept by a chart of accounts, from the rules
+a level's file names under `[plan]`: France's regions and departments are read that way.
 `monde/etages/ue/` describes the member States under the European Union the same way; `packs/monde/etage_union.py` reads
 what each pays from `organisations/ue`, what the Union spends in it from the frozen table `budget_union`
 (`python -m packs.monde.extraire budget_union`, the Commission's workbook read in a public copy), and its accounts from

@@ -22,6 +22,15 @@ dotations = [
 tva = ["Part de TVA reversée par l'État"]
 participations = ["Participations de l'État", "Remboursement de TVA"]
 
+# How accounts add up: by the rules of the M57 chart of accounts, the longest prefix of an account applying.
+# `packs/etages_par_fiche` reads them: no code here says what an account is.
+[plan]
+regles = "fr/local/comptes.toml"
+classes = "1267"  # the classes of accounts that are flows
+classes_de_depense = "26"  # a payment unless the rule says otherwise; a receipt elsewhere
+capital = ["P5", "NP", "D9", "F4", "F5"]  # operations of the investment section; every other one is current
+au_dessus = "etat"  # the name the rules give the party above
+
 # What counts as principal repaid. Our reading of the M57 chart, settled after the first run showed one region repaying
 # 169 million on account 16449 and borrowing the same 169 million on it: a cash line drawn and paid back within the year.
 [dette]
@@ -30,6 +39,12 @@ hors_remboursement = [
     "16449",  # drawing option on a cash line
     "1688",  # interest accrued, not principal
 ]
+
+# Where this level hangs from another. The State is no member of a level in France itself: it is France, one of the
+# member States under the Union. Every authority here hangs from that one member, and what comes from it is of these kinds.
+[liens."monde/etages/ue"]
+sortes = ["dotations", "tva", "participations"]
+parent = "France"
 
 # Loans pay for investment only: they may cover neither a deficit of the operating section nor the principal of the debt.
 [regle]

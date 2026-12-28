@@ -353,3 +353,39 @@ def test_the_file_driven_reader_reads_fixed_width_and_csv_alike(monkeypatch):
         lecteur._lignes(fixe | {"format": "xlsx"})
     e = {"formules": {"recettes": ["T[0-9][0-9]"], "hors": ["?9[0-4]"]}}
     assert lecteur._compte(e, "T01", ["T[0-9][0-9]"]) and not lecteur._compte(e, "T91", ["T[0-9][0-9]"])
+
+
+def test_a_chain_comes_down_from_the_union_through_france_to_its_regions_and_departments():
+    from modules.etages.chaine import controler_chaine, lancer_chaine, lire_chaine
+
+    chaine = lire_chaine(CHAINE.with_name("ue-france-collectivites.toml"))
+    etats = lancer_chaine(chaine)
+    haut, regions, departements = (etats[k] for k in ("monde/etages/ue", "fr/etages/regions", "fr/etages/departements"))
+    assert haut.garde["France"] == pytest.approx(0.3 * haut.recu_en_moins["France"])
+    assert haut.garde["Allemagne"] == haut.recu_en_moins["Allemagne"]  # nothing hangs from it in the chain
+    pertes = [sum(e.garde.values()) / sum(m.recettes for m in e.avant) for e in (regions, departements)]
+    assert pertes == pytest.approx([0.0175, 0.0125], abs=1e-4)
+    # Within one parent, every member and every kind of money loses the same share of what the parent hands.
+    parts = {b.recus[k] / a.recus[k] for a, b in zip(regions.avant, regions.apres, strict=True) for k in a.recus if a.recus[k]}
+    assert max(parts) == pytest.approx(min(parts))
+    assert [sum(not lire(m).capital_couvert for m in x) for x in (departements.avant, departements.apres)] == [10, 18]
+    assert all(lire(m).capital_couvert for m in regions.apres)
+    assert [c.etat for c in controler_chaine(chaine)][:3] == ["ok", "ok", "ok"]
+
+
+def test_a_link_names_transfers_the_level_has(tmp_path, monkeypatch):
+    from modules.etages import chaine
+
+    monkeypatch.setattr(
+        chaine, "fiche", lambda etage: {"transferts": {"a": []}, "liens": {"haut": {"sorte": "b", "parent": "X"}}}
+    )
+    with pytest.raises(ValueError, match="transfers the level does not have"):
+        chaine.lien("haut", "bas")
+
+
+def test_french_accounts_are_added_up_from_the_chart_s_rules_named_in_the_level_s_file():
+    from packs.etages_par_fiche import membres_par_plan
+
+    assert "plan" in fiche("fr/etages/regions") and fiche("fr/etages/regions")["plan"]["regles"] == "fr/local/comptes.toml"
+    assert membres_par_plan("fr/etages/regions") == membres("fr/etages/regions")
+    assert not hasattr(__import__("packs.fr.etages", fromlist=["x"]), "_flux")

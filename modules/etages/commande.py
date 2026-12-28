@@ -126,18 +126,24 @@ def afficher_chaine(chaine: Chaine) -> None:
         print(
             f"{'':28}{'reçu en moins':>14}{'répercuté':>11}{'gardé':>9}{'en % des recettes':>19}{'épargne':>10}{'après':>9}{'fonctionnement':>16}"
         )
-        lignes = sorted(zip(x.avant, x.apres, strict=True), key=lambda ab: -x.garde[ab[0].nom] / ab[0].recettes)
+        permis = e["regle"].get("deficit_permis", 0.0) / 100
+        lignes = sorted(
+            zip(x.avant, x.apres, strict=True), key=lambda ab: -x.garde[ab[0].nom] / ab[0].recettes if ab[0].recettes else 0.0
+        )
         ensemble = (additionner(x.avant, "Ensemble"), additionner(x.apres, "Ensemble"))
         moins, garde = (
             x.recu_en_moins | {"Ensemble": sum(x.recu_en_moins.values())},
             x.garde | {"Ensemble": sum(x.garde.values())},
         )
         for a, b in (*lignes, ensemble):
-            tenu = "" if a.nom == "Ensemble" else "couvert" if lire(b).fonctionnement_couvert else "DÉFICIT"
+            # A member with no accounts read is not judged; a level whose rule allows a deficit is read against it.
+            juge = a.nom != "Ensemble" and a.recettes
+            tenu = "" if not juge else "couvert" if lire(b, permis).fonctionnement_couvert else "DÉFICIT"
             print(f"{a.nom:28}{moins[a.nom] / 1e6:14.0f}{(moins[a.nom] - garde[a.nom]) / 1e6:11.0f}{garde[a.nom] / 1e6:9.0f}"
-                  f"{100 * garde[a.nom] / a.recettes:17.2f} %{a.epargne / 1e6:10.0f}{b.epargne / 1e6:9.0f}{tenu:>16}")  # fmt: skip
-        rouges = [sum(not lire(m).fonctionnement_couvert for m in ms) for ms in (x.avant, x.apres)]
-        print(f"Dépensent en fonctionnement plus que leurs recettes : {rouges[0]} membres avant, {rouges[1]} après.")
+                  f"{100 * garde[a.nom] / a.recettes if a.recettes else 0.0:17.2f} %{a.epargne / 1e6:10.0f}{b.epargne / 1e6:9.0f}{tenu:>16}")  # fmt: skip
+        rouges = [sum(not lire(m, permis).fonctionnement_couvert for m in ms if m.recettes) for ms in (x.avant, x.apres)]
+        seuil = f"au-delà du déficit permis de {100 * permis:.0f} % de leur taille" if permis else "plus que leurs recettes"
+        print(f"Dépensent en fonctionnement {seuil} : {rouges[0]} membres avant, {rouges[1]} après.")
     print("\nLes parts répercutées sont l'hypothèse de l'essai : aucune source ne dit ce qu'un membre ferait.")
     print("Un membre ne retire jamais plus que ce qu'il verse. Celui qui n'a personne en dessous garde sa part.")
     print("Les niveaux ne sont pas tous de la même année. Personne ne réagit autrement. Maquette, pas un chiffrage.")
