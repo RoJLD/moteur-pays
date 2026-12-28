@@ -154,6 +154,13 @@ reads, where each figure cites its article. The app compares figures, not meanin
   The points that share out school places are invented.
 - The PAC is the campaign of 2026, and school grants the year 2026-2027.
 
+## What the State pays a commune
+
+- Search any commune of mainland France by name or code, from the page of calculations: each part of the State's grant in 2025, what
+  the app finds by applying the legal formula itself, why the commune gets it or not, and what one scenario would change for it.
+- Public figures, frozen in `packs/`: nothing is fetched or kept. The first look computes the whole country twice, in ten seconds or
+  so; it starts as soon as the search page opens. When the app cannot find the amount paid, the page says so.
+
 ## Requests that read the registers
 
 - An organiser ties the two under "Ce que fait le groupe". Whoever examines a request can then read what the rule lists for it, without

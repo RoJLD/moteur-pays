@@ -14,6 +14,7 @@ from packs.fr.donnees_publiques import exporter, telecharger
 
 DOSSIER = Dossier(Path(__file__).parent / "dotations" / "formule")
 SITE, JEU = "https://data.ofgl.fr", "dotations-communes"
+NOMS = "https://www.insee.fr/fr/statistiques/fichier/8377162/v_commune_2025.csv"
 MOUVEMENTS = "https://www.insee.fr/fr/statistiques/fichier/8377162/v_mvt_commune_2025.csv"
 
 FUSION, CHANGE_DE_CODE = "32", "50"  # Insee's codes of events
@@ -43,6 +44,7 @@ def extraire() -> None:
         lus = dict(zip(demandes, e.map(lambda d: _lire(*d), demandes), strict=True))
     reperes = lus[annee, *f["criteres"]["habitants"]]
     codes = sorted(c for c in reperes if _metropole(c))
+    noms = {x["COM"]: x["LIBELLE"] for x in _insee(NOMS) if x["TYPECOM"] == "COM"}
     nouveaux, fusionnees = _mouvements(annee)
     avant = _avant(f, annee, lus, set(codes), nouveaux)
     valeur = lambda x: _court(float(x["valeur"])) if x else ""
@@ -50,7 +52,7 @@ def extraire() -> None:
     lignes = [
         (
             c,
-            reperes[c]["commune"].rsplit(" (", 1)[0].title(),
+            noms.get(c) or reperes[c]["commune"].rsplit(" (", 1)[0].title(),
             reperes[c]["code_insee_cheflieu"],
             1 if c in fusionnees else "",
             *(valeur(lus[annee, *v].get(c)) for v in f["criteres"].values()),
@@ -58,18 +60,22 @@ def extraire() -> None:
         )
         for c in codes
     ]
-    notice = {"source": [f"{SITE}/explore/dataset/{JEU}/", MOUVEMENTS], "producteur": "DGCL", "licence": f["licence"]}
+    notice = {"source": [f"{SITE}/explore/dataset/{JEU}/", NOMS, MOUVEMENTS], "producteur": "DGCL", "licence": f["licence"]}
     fiches = {"criteres": DOSSIER.figer_table("criteres", champs, lignes, {"titre": "Critères de répartition"} | notice)}
     lignes = [(c, *(valeur(lus[annee, *v].get(c)) for v in f["verses"].values())) for c in codes]
     fiches["verses"] = DOSSIER.figer_table("verses", ("code", *f["verses"]), lignes, {"titre": "Montants notifiés"} | notice)
     DOSSIER.ecrire_manifeste(fiches)
 
 
+def _insee(url: str) -> list[dict[str, str]]:
+    return list(csv.DictReader(io.StringIO(telecharger(url).decode("utf-8-sig"))))
+
+
 def _mouvements(annee: int) -> tuple[dict[str, str], set[str]]:
     """New codes of the communes that merged or changed code during the year before, and which new ones come of a merger.
     The few that split are left as they were: nothing published says how last year's money is divided."""
     codes, fusionnees = {}, set()
-    for x in csv.DictReader(io.StringIO(telecharger(MOUVEMENTS).decode("utf-8-sig"))):
+    for x in _insee(MOUVEMENTS):
         recent = f"{annee - 1}-01-01" < x["DATE_EFF"] <= f"{annee}-01-01"
         if recent and x["MOD"] in (FUSION, CHANGE_DE_CODE) and x["TYPECOM_AV"] == x["TYPECOM_AP"] == "COM":
             codes[x["COM_AV"]] = x["COM_AP"]

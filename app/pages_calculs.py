@@ -20,6 +20,7 @@ class PagesCalculs:
                 if c.theme == theme
             )
             corps += f'<h2>{e(theme)}</h2><ul class="liste">{lignes}</ul>'
+        corps += '<h2>Collectivités</h2><ul class="liste"><li><a href="/dotations">Dotations de l\'État aux communes</a><br><small>Ce que l\'État verse à une commune de France, part par part, et pourquoi.</small></li></ul>'
         return self.cadre("Calculs", corps, compte, ici="/calculs")
 
     def calcul(self, compte: str, jeton: str, code: str, saisie=None, lignes=None, resultat: Resultat | None = None, message=None) -> str:  # fmt: skip
