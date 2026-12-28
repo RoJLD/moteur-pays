@@ -1,0 +1,20 @@
+{
+  "balances": {
+    "nom": "Groupements de communes à fiscalité propre, par département",
+    "titre": "balances-comptables-des-groupements-a-fiscalite-propre-depuis-2010",
+    "source": "https://data.economie.gouv.fr/explore/dataset/balances-comptables-des-groupements-a-fiscalite-propre-depuis-2010/",
+    "licence": "Licence Ouverte 2.0",
+    "extrait_le": "2026-12-28",
+    "observations": 46131,
+    "sha256": "96e02398b3a3808d4c5e072bfc56d959801eae8aec389978b89ec02333f235bc"
+  },
+  "membres": {
+    "nom": "Nom de chaque budget",
+    "titre": "balances-comptables-des-groupements-a-fiscalite-propre-depuis-2010",
+    "source": "https://data.economie.gouv.fr/explore/dataset/balances-comptables-des-groupements-a-fiscalite-propre-depuis-2010/",
+    "licence": "Licence Ouverte 2.0",
+    "extrait_le": "2026-12-28",
+    "observations": 101,
+    "sha256": "2797405d2ff6a4c14ee9b10921c1c932efe6bcf36bec66d9e560ed4eac6ec987"
+  }
+}

@@ -373,6 +373,24 @@ def test_a_chain_comes_down_from_the_union_through_france_to_its_regions_and_dep
     assert [c.etat for c in controler_chaine(chaine)][:3] == ["ok", "ok", "ok"]
 
 
+def test_communes_and_their_groupings_join_the_french_chain_as_members_added_up_by_department():
+    from modules.etages.chaine import controler_chaine, lancer_chaine, lire_chaine
+    from packs.fr.etages import ecarts_au_total
+
+    chaine = lire_chaine(CHAINE.with_name("ue-france-quatre-niveaux.toml"))
+    etats = lancer_chaine(chaine)
+    bas = [etats[f"fr/etages/{k}"] for k in ("regions", "departements", "communes", "groupements")]
+    assert [len(e.avant) for e in bas] == [14, 95, 101, 101]
+    # Four levels share what the State passes on, so each loses less than when two did.
+    assert sum(sum(e.garde.values()) for e in bas) == pytest.approx(0.7 * etats["monde/etages/ue"].recu_en_moins["France"])
+    pertes = [sum(e.garde.values()) / sum(m.recettes for m in e.avant) for e in bas]
+    assert pertes == pytest.approx([0.0094, 0.0067, 0.0029, 0.0071], abs=1e-4)
+    assert [sum(not lire(m).capital_couvert for m in e.apres) for e in bas] == [0, 13, 0, 1]
+    # Members added up by department add up to the total `packs/fr/local` froze for their kind, account by account.
+    assert all(max(abs(v) for v in ecarts_au_total(k).values()) < 1 for k in ("communes", "groupements"))
+    assert [c.etat for c in controler_chaine(chaine)][:3] == ["ok", "ok", "ok"]
+
+
 def test_a_link_names_transfers_the_level_has(tmp_path, monkeypatch):
     from modules.etages import chaine
 
