@@ -3,6 +3,7 @@
 from pathlib import Path
 
 from packs import bce
+from packs.fr import insee
 
 NOM, MONNAIE = "France", "€"
 ARRONDI = 10.0  # M EUR: the sources round each series to the nearest million
@@ -14,4 +15,5 @@ SOUS_SECTEURS = {"S1311": "État et organismes centraux", "S1313": "Collectivit�
 PACK = bce.PackBCE(Path(__file__).parent, "FR", "FRA", SOUS_SECTEURS, "Insee", "Banque de France")
 OCDE = PACK.ocde
 DOSSIER, lire, toml, manifeste = PACK.dossier, PACK.lire, PACK.toml, PACK.manifeste
-charger, maturites, dette_trimestrielle = PACK.charger, PACK.maturites, PACK.dette_trimestrielle
+charger, maturites = PACK.charger, PACK.maturites
+dette_trimestrielle = insee.dette_trimestrielle  # Insee has the last quarter a month before the ECB

@@ -70,7 +70,18 @@ def test_a_surplus_put_aside_repays_no_debt():
 def test_known_mismatches_are_the_only_ones(pays, echecs):
     controles = controler(pays)
     assert {x.objet for c in controles for x in c.lignes if x.etat == "echec"} == echecs
-    assert "non validée" in mention(controles)
+    assert ("non validée" in mention(controles)) == (pays != "fr")
+
+
+def test_the_french_rate_shock_exceeds_the_senates_by_the_interest_on_interest():
+    """The note beside the Senate's 40 bn says 38 once the extra interest is not itself borrowed."""
+    depart, t = base("fr", 2035)
+    avant, soldes = projeter(depart, t), [0.0] * len(t.annees)
+    for _ in range(60):  # the primary effort that pays each year's extra interest, so that the debt stays on its path
+        apres = projeter(depart, t, Reglages(debut=2027, taux=0.01, solde_an=tuple(soldes)))
+        soldes = [s + b.deficit - a.deficit for s, a, b in zip(soldes, avant, apres, strict=True)]
+    assert apres[-1].dette == pytest.approx(avant[-1].dette, rel=1e-6)
+    assert (apres[-1].interets - avant[-1].interets) / 1e3 == pytest.approx(38, abs=0.5)
 
 
 def test_a_narrower_debt_follows_the_path_it_was_given():

@@ -1,0 +1,12 @@
+{
+  "dette_trim": {
+    "titre": "Dette trimestrielle des administrations publiques au sens de Maastricht - Ensemble, Md€",
+    "source": "Insee, série 010777616",
+    "producteur": "Insee",
+    "licence": "Licence Ouverte 2.0 : https://www.insee.fr/fr/information/2008466",
+    "url": "https://www.insee.fr/fr/statistiques/serie/010777616",
+    "extrait_le": "2026-12-28",
+    "observations": 7,
+    "sha256": "d4b7feb13790116bd977264fe699203167813f8f598035fc6a7feeb51f18bb5d"
+  }
+}

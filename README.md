@@ -8,7 +8,8 @@ Italy followed.
 
 Opened on 2026-12-26. The first prototype answers one question: who lends to whom in France, and what becomes of the
 public debt if rates, growth or the primary balance change. It gives orders of magnitude for debate, not an official
-costing, and says « maquette non validée » until its four checks all pass.
+costing, and says « maquette non validée » until its four checks all pass. Only France passes them so far: its published
+figures are found again and the outside orders of magnitude are met, which does not make a projection a forecast.
 
 ```
 python lancer.py scenarios/hausse-des-taux.toml   # run a scenario from its parameter file
