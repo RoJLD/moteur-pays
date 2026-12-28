@@ -26,7 +26,7 @@ points = 1.0
 debut = 2027
 annee = 2029
 valeur = 3800.0
-note = "Calculé sur les seules obligations ordinaires de l'État, comme le ministère. Il compte les paiements de l'année budgétaire, ce calcul les intérêts courus : l'écart peut venir de là, sans que ce soit établi"
+note = "Calculé sur les seules obligations ordinaires de l'État, comme le ministère. L'écart est là dès 2027 et ne grandit pas ensuite : un décalage dans le temps plutôt qu'une dette trop sensible. Le ministère compte les paiements de l'année budgétaire, ce calcul les intérêts courus, ce qui peut l'expliquer sans que ce soit établi"
 source = "Ministère des Finances du Japon, Debt Management Report 2026 : https://www.mof.go.jp/english/policy/jgbs/publication/debt_management_report/2026/esaimu2026-3-ho.pdf"
 # Ordinary government bonds at the end of fiscal 2024: https://www.mof.go.jp/policy/budget/fiscal_condition/related_data/202604_00.pdf
 perimetre = { dette = 1080000 }

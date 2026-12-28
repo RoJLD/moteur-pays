@@ -17,7 +17,7 @@ source = "Istat, 21 octobre 2026 : https://www.istat.it/comunicato-stampa/notifi
 [dette_attendue]
 annee = 2031
 ratio = 135.6  # % of GDP
-note = "Le modèle ne compte pas les crédits d'impôt immobiliers de 2020 à 2024, qui font encore monter la dette italienne en 2026 et 2027 sans creuser le déficit"
+note = "Les crédits d'impôt immobiliers payés en 2026 et 2027 sont comptés. Reste un écart de 1,8 point, dont 0,3 parce que le FMI part d'une dette de 137,1 % en 2025, et l'Istat de 136,7 %"
 source = "FMI, octobre 2026 : https://www.imf.org/external/datamapper/GGXWDG_NGDP"
 source_note = "Ministère italien de l'Économie, Documento programmatico di finanza pubblica 2026 : https://www.dirittobancario.it/wp-content/uploads/2026/10/Documento-programmatico-di-finanza-pubblica-2026-MEF-06-ottobre-2026-1.pdf"
 
