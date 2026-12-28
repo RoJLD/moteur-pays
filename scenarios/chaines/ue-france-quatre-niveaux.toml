@@ -1,0 +1,30 @@
+nom = "L'Union relève de 10 % la contribution assise sur le revenu national, et l'État français répercute 70 % de ce qu'il paie en plus sur ses régions, départements, communes et groupements, en proportion de ce qu'il leur verse"
+# Écrite le 28 décembre 2026 avant d'avoir lu un seul compte de commune ou de groupement. Étaient connus : la chaîne à
+# deux niveaux (régions et départements), ce que l'État leur verse (17,9 et 30,7 milliards) et ce que la hausse coûte à
+# la France. Ce que l'État verse aux communes et aux groupements est estimé de mémoire, autour de 18 et 28 milliards.
+hypothese = "Avec les communes et leurs groupements dans la chaîne, les régions perdent ensemble entre 0,7 et 1,1 % de leurs recettes de fonctionnement, les départements entre 0,5 et 0,8 %, les communes entre 0,2 et 0,5 % et les groupements entre 0,6 et 1,3 %. Entre douze et quinze départements ne couvrent plus le remboursement de leur capital, contre dix avant la hausse et dix-huit quand seuls régions et départements portaient la baisse. Prises ensemble par département, les communes couvrent partout leur fonctionnement et leur capital, avant comme après. Les groupements de moins de cinq départements ne couvrent pas leur capital après la baisse."
+ecrite_le = 2026-12-28
+etage = "monde/etages/ue"
+
+[hausse]
+rnb = 10.0
+
+# The share is the scenario's assumption: no source says what the State would do.
+[repartit."monde/etages/ue"]
+part = 70.0
+
+[[descend]]
+de = "monde/etages/ue"
+vers = "fr/etages/regions"
+
+[[descend]]
+de = "monde/etages/ue"
+vers = "fr/etages/departements"
+
+[[descend]]
+de = "monde/etages/ue"
+vers = "fr/etages/communes"
+
+[[descend]]
+de = "monde/etages/ue"
+vers = "fr/etages/groupements"

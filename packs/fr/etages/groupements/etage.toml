@@ -1,0 +1,54 @@
+# The groupings of communes that raise their own taxes, under the State. A member is all those of one department, added
+# up, by the department the dataset files each grouping under.
+nom = "Groupements de communes à fiscalité propre, par département"
+lecteur = "packs.fr.etages"
+monnaie = "€"
+au_dessus = "etat"
+jeu = "balances-comptables-des-groupements-a-fiscalite-propre-depuis-2010"
+annee = 2025
+annee_ou = 'exer="2025"'
+categories = ["GFP", "EPT"]
+cle = "ndept"  # what tells members apart in the dataset: the department's code
+nom_membre = "Groupements du département {cle}"
+
+# The State's current transfers, by kind; each name is one of `packs/fr/local/comptes.toml`.
+# The share of VAT is a tax the State hands over, not a grant it sets each year: it is a kind of its own.
+[transferts]
+dotations = [
+    "Dotation globale de fonctionnement",
+    "Dotation générale de décentralisation",
+    "Dotation de formation professionnelle",
+    "Dotations pour les élus locaux",
+    "Compensations de l'État",
+]
+tva = ["Part de TVA reversée par l'État"]
+participations = ["Participations de l'État", "Remboursement de TVA"]
+
+# How accounts add up: by the rules of the M57 chart of accounts, the longest prefix of an account applying.
+# `packs/etages_par_fiche` reads them: no code here says what an account is.
+[plan]
+regles = "fr/local/comptes.toml"
+classes = "1267"  # the classes of accounts that are flows
+classes_de_depense = "26"  # a payment unless the rule says otherwise; a receipt elsewhere
+capital = ["P5", "NP", "D9", "F4", "F5"]  # operations of the investment section; every other one is current
+au_dessus = "etat"  # the name the rules give the party above
+
+# What counts as principal repaid. Our reading of the M57 chart, settled after the first run showed one region repaying
+# 169 million on account 16449 and borrowing the same 169 million on it: a cash line drawn and paid back within the year.
+[dette]
+comptes = "16"
+hors_remboursement = [
+    "16449",  # drawing option on a cash line
+    "1688",  # interest accrued, not principal
+]
+
+# Where this level hangs from another. The State is no member of a level in France itself: it is France, one of the
+# member States under the Union. Every authority here hangs from that one member, and what comes from it is of these kinds.
+[liens."monde/etages/ue"]
+sortes = ["dotations", "tva", "participations"]
+parent = "France"
+
+# Loans pay for investment only: they may cover neither a deficit of the operating section nor the principal of the debt.
+[regle]
+source = "Ministère de l'économie et des finances, collectivites-locales.gouv.fr, « Principes du recours à l'emprunt »"
+url = "https://www.collectivites-locales.gouv.fr/gerer-les-finances-publiques-locales/execution-des-recettes-et-des-depenses-locales/recettes-locales/emprunts-et-tresorerie/principes-du-recours-lemprunt"
