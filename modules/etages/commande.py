@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+from modules.etages.chaine import Chaine, controler_chaine, est_chaine, lancer_chaine, lire_chaine
 from modules.etages.controles import controler
 from modules.etages.essai import DEFAUT, Essai, fiche, hausses, lancer, lire_essai
 from modules.etages.etage import additionner, effort, lire, marge, marge_de_hausse, perte, relever
@@ -108,16 +109,57 @@ def afficher_essai(essai: Essai) -> None:
     print("Ni effet sur l'activité, ni réaction des membres, ni budgets annexes. Maquette, pas un chiffrage.")
 
 
+def afficher_chaine(chaine: Chaine) -> None:
+    """Level by level, top first: what came down to each member, what it passed on, and where that leaves it."""
+    etats = lancer_chaine(chaine)
+    print(f"{chaine.essai.nom}\nHypothèse écrite avant l'essai : {chaine.essai.hypothese}")
+    for etage, x in etats.items():
+        e = fiche(etage)
+        parts = [f"{100 * d.part:.0f} % vers {fiche(d.vers)['nom']}" for d in chaine.descentes if d.de == etage]
+        print(f"\n{e['nom']}, comptes de {e['annee']}, en millions de {e['monnaie']}")
+        print(
+            "Chaque membre répercute sur les siens "
+            + (" et ".join(parts) if parts else "rien : dernier niveau de la chaîne")
+            + "."
+        )
+        print(
+            f"{'':28}{'reçu en moins':>14}{'répercuté':>11}{'gardé':>9}{'en % des recettes':>19}{'épargne':>10}{'après':>9}{'fonctionnement':>16}"
+        )
+        lignes = sorted(zip(x.avant, x.apres, strict=True), key=lambda ab: -x.garde[ab[0].nom] / ab[0].recettes)
+        ensemble = (additionner(x.avant, "Ensemble"), additionner(x.apres, "Ensemble"))
+        moins, garde = (
+            x.recu_en_moins | {"Ensemble": sum(x.recu_en_moins.values())},
+            x.garde | {"Ensemble": sum(x.garde.values())},
+        )
+        for a, b in (*lignes, ensemble):
+            tenu = "" if a.nom == "Ensemble" else "couvert" if lire(b).fonctionnement_couvert else "DÉFICIT"
+            print(f"{a.nom:28}{moins[a.nom] / 1e6:14.0f}{(moins[a.nom] - garde[a.nom]) / 1e6:11.0f}{garde[a.nom] / 1e6:9.0f}"
+                  f"{100 * garde[a.nom] / a.recettes:17.2f} %{a.epargne / 1e6:10.0f}{b.epargne / 1e6:9.0f}{tenu:>16}")  # fmt: skip
+        rouges = [sum(not lire(m).fonctionnement_couvert for m in ms) for ms in (x.avant, x.apres)]
+        print(f"Dépensent en fonctionnement plus que leurs recettes : {rouges[0]} membres avant, {rouges[1]} après.")
+    print("\nLes parts répercutées sont l'hypothèse de l'essai : aucune source ne dit ce qu'un membre ferait.")
+    print("Un membre ne retire jamais plus que ce qu'il verse. Celui qui n'a personne en dessous garde sa part.")
+    print("Les niveaux ne sont pas tous de la même année. Personne ne réagit autrement. Maquette, pas un chiffrage.")
+
+
 def lancer_etages(options: list[str]) -> int:
     fichiers = [o for o in options if o != "controles"]
     if len(fichiers) > 1:
         print(__doc__)
         return 2
-    essai = lire_essai(Path(fichiers[0]) if fichiers else DEFAUT)
-    if "controles" not in options:
-        afficher_essai(essai)
-        return 0
-    controles = controler(essai)
+    chemin = Path(fichiers[0]) if fichiers else DEFAUT
+    if est_chaine(chemin):
+        chaine = lire_chaine(chemin)
+        if "controles" not in options:
+            afficher_chaine(chaine)
+            return 0
+        controles = controler_chaine(chaine)
+    else:
+        essai = lire_essai(chemin)
+        if "controles" not in options:
+            afficher_essai(essai)
+            return 0
+        controles = controler(essai)
     for c in controles:
         juge = {"source": "compare des chiffres publiés entre eux", "calcul": "juge le calcul"}[c.origine]
         print(f"\n[{SIGNES[c.etat]}] {c.nom} ({juge})")

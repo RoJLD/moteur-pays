@@ -32,6 +32,12 @@ niveau = "2"
 lettres = "MQ"  # to local governments by function, and to school districts
 sorte = "etat"  # the kind of transfer it is set against
 
+# Where this level hangs from another: the kind of money that comes from it, and which member above each member here
+# belongs to. A level can hang from several. The District of Columbia has no state above it: nothing comes down to it.
+[liens."us/etages/etats"]
+sorte = "etat"
+parent = "meme_nom"  # a member here is the local governments of one state: it hangs from the state of the same name
+
 [regle]
 source = "Tax Policy Center, « What are state balanced budget requirements and how do they work? », mise à jour de janvier 2024"
 url = "https://taxpolicycenter.org/briefing-book/state-and-local-tax/fiscal-federalism-and/what-are-state-balanced"

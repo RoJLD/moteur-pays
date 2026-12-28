@@ -1,0 +1,22 @@
+nom = "L'État fédéral verse 10 % de moins pour l'aide sociale, et les États en répercutent une partie sur leurs districts scolaires et leurs comtés"
+# Écrite le 28 décembre 2026 avant le premier essai de la descente. Étaient connus : la perte de chaque État (essai déjà
+# fait), les recettes de tous les districts et de tous les comtés ensemble, d'où viennent par simple calcul les deux
+# premiers chiffres, et les lignes de l'Alabama, de l'Arizona et du Wyoming pour les districts. Le reste est à l'aveugle.
+hypothese = "Si les États répercutent la moitié de leur perte sur leurs districts scolaires et un cinquième sur leurs comtés, les districts perdent ensemble environ 4,9 % de leurs recettes et les comtés environ 2,6 %. Les districts les plus touchés sont ceux de l'Arizona, avec plus de 8 % de leurs recettes ; parmi les cinq États les plus touchés figurent au moins deux de cette liste : Nouveau-Mexique, Kentucky, Louisiane, New York, Oklahoma. Les districts de plus de douze États dépensent alors en fonctionnement plus que leurs recettes, contre sept avant. Du côté des États, il n'en reste que deux en déficit de fonctionnement, les deux qui l'étaient déjà avant la baisse fédérale."
+ecrite_le = 2026-12-28
+etage = "us/etages/etats"
+
+[baisse]
+aide_sociale = 10.0
+
+# What each member passes on to its own members: a share of what it loses, taken off what it hands them.
+# The shares are the scenario's assumption, not something read: no source says what a state would do.
+[[descend]]
+de = "us/etages/etats"
+vers = "us/etages/districts_scolaires"
+part = 50.0
+
+[[descend]]
+de = "us/etages/etats"
+vers = "us/etages/comtes"
+part = 20.0

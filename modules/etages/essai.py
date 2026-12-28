@@ -35,8 +35,9 @@ def membres(etage: str) -> list[Membre]:
     return import_module(fiche(etage)["lecteur"]).membres(Path(etage).name)
 
 
-def lire_essai(chemin: Path) -> Essai:
-    x = tomllib.loads(chemin.read_text(encoding="utf-8"))
+def lire_essai(chemin: Path, ignores: frozenset[str] | set[str] = frozenset()) -> Essai:
+    """`ignores` names settings another reader handles: a chain's own, when the scenario is the top of a chain."""
+    x = {k: v for k, v in tomllib.loads(chemin.read_text(encoding="utf-8")).items() if k not in ignores}
     if inconnus := set(x) - CHAMPS:
         raise ValueError(f"{chemin.name}: unknown settings: {', '.join(sorted(inconnus))}")
     if not x.get("hypothese"):

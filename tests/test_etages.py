@@ -226,3 +226,59 @@ def test_the_mirror_sets_what_states_say_they_pay_school_districts_against_what_
     assert [par_nom[k].etat for k in ("Addition", "Sans baisse", "Autre membre")] == ["ok", "ok", "ok"]
     comtes = {c.nom: c for c in controler(lire_essai(DEFAUT.parent / "us-comtes-etat-moins-10.toml"))}
     assert comtes["Miroir"].etat == "partiel" and "cette sorte de collectivité" in comtes["Miroir"].lignes[0].note
+
+
+CHAINE = DEFAUT.parent.parent / "chaines" / "us-aide-sociale-descend.toml"
+
+
+def test_what_is_lost_at_the_top_is_what_all_levels_bear_once_it_has_come_down():
+    from modules.etages.chaine import lancer_chaine, lire_chaine
+
+    etats = lancer_chaine(lire_chaine(CHAINE))
+    haut, districts, comtes = (etats[f"us/etages/{k}"] for k in ("etats", "districts_scolaires", "comtes"))
+    assert sum(haut.recu_en_moins.values()) == pytest.approx(sum(sum(e.garde.values()) for e in etats.values()))
+    assert haut.garde["Hawaii"] == pytest.approx(0.8 * haut.recu_en_moins["Hawaii"])  # no school districts: it keeps that half
+    assert haut.garde["Wyoming"] == pytest.approx(0.3 * haut.recu_en_moins["Wyoming"])
+    pertes = [sum(e.garde.values()) / sum(m.recettes for m in e.avant) for e in (districts, comtes)]
+    assert pertes == pytest.approx([0.0451, 0.0250], abs=1e-4)
+    par_etat = {a.nom: districts.garde[a.nom] / a.recettes for a in districts.avant}
+    assert max(par_etat, key=par_etat.get) == "Tennessee" and par_etat["Arizona"] == pytest.approx(0.088, abs=0.001)
+    assert all(b.recus["etat"] >= 0 for b in districts.apres) and sum(b.recus["etat"] < 1 for b in districts.apres) == 3
+
+
+def test_a_chain_s_checks_judge_the_calculation_and_name_what_files_cannot_link():
+    from modules.etages.chaine import controler_chaine, lire_chaine
+
+    par_nom = {c.nom: c for c in controler_chaine(lire_chaine(CHAINE))}
+    assert [par_nom[k].etat for k in ("Conservation", "Parts à zéro", "Plancher")] == ["ok", "ok", "ok"]
+    assert par_nom["Liens"].etat == "partiel" and "Hawaii" in par_nom["Liens"].lignes[0].note
+
+
+def test_a_chain_refuses_a_level_that_does_not_hang_from_the_one_above_and_shares_over_the_whole_loss(tmp_path):
+    from modules.etages.chaine import est_chaine, lire_chaine
+
+    texte = CHAINE.read_text(encoding="utf-8")
+    assert est_chaine(CHAINE) and not est_chaine(DEFAUT)
+    faux = {
+        "does not say it hangs": texte.replace('vers = "us/etages/comtes"', 'vers = "fr/etages/regions"'),
+        "between 0 and 100": texte.replace("part = 50.0", "part = 90.0"),
+        "before anything has come down": texte.replace(
+            'de = "us/etages/etats"\nvers = "us/etages/comtes"', 'de = "us/etages/villes"\nvers = "us/etages/comtes"'
+        ),
+        "reached twice": texte.replace('vers = "us/etages/comtes"', 'vers = "us/etages/districts_scolaires"'),
+    }
+    for message, contenu in faux.items():
+        chemin = tmp_path / "c.toml"
+        chemin.write_text(contenu, encoding="utf-8")
+        with pytest.raises(ValueError, match=message):
+            lire_chaine(chemin)
+
+
+def test_the_chain_prints_every_level_top_first(capsys):
+    from modules.etages.chaine import lire_chaine
+    from modules.etages.commande import afficher_chaine
+
+    afficher_chaine(lire_chaine(CHAINE))
+    sortie = capsys.readouterr().out
+    assert sortie.index("États des États-Unis, comptes") < sortie.index("Districts scolaires des États-Unis, par État, comptes")
+    assert "50 % vers Districts scolaires" in sortie and "dernier niveau de la chaîne" in sortie

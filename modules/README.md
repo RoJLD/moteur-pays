@@ -403,6 +403,8 @@ python lancer.py biens_communs
 `etages/` holds what sits between members and what is above them: the addition of their accounts, the money handed down
 and the rule that binds them. First run: the fourteen regions under the State. A cut of 10 % of the State's grants costs a
 mainland region under 1 % of its current receipts; the share of VAT is the lever that counts. See `etages/README.md`.
+Levels can hang from one another, so that a change at the top comes down from level to level: `etages/chaine.py`, first
+run from the federal government of the United States through the states to school districts and counties.
 
 ```
 python lancer.py etages
