@@ -31,6 +31,12 @@ hors_remboursement = [
     "1688",  # interest accrued, not principal
 ]
 
+# Where this level hangs from another. The State is no member of a level in France itself: it is France, one of the
+# member States under the Union. Every authority here hangs from that one member, and what comes from it is of these kinds.
+[liens."monde/etages/ue"]
+sortes = ["dotations", "tva", "participations"]
+parent = "France"
+
 # Loans pay for investment only: they may cover neither a deficit of the operating section nor the principal of the debt.
 [regle]
 source = "Ministère de l'économie et des finances, collectivites-locales.gouv.fr, « Principes du recours à l'emprunt »"

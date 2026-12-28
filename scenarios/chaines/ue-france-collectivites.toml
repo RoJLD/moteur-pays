@@ -1,0 +1,22 @@
+nom = "L'Union relève de 10 % la contribution assise sur le revenu national, et l'État français répercute 70 % de ce qu'il paie en plus sur ses régions et ses départements, en proportion de ce qu'il leur verse"
+# Écrite le 28 décembre 2026 avant le premier essai de cette chaîne. Étaient connus : ce que la hausse coûte à la France
+# (2,1 milliards), les comptes des régions et ce que l'État leur verse (17,9 milliards), et que dix départements ne
+# couvraient déjà pas leur capital. Ce que l'État verse aux départements n'avait pas été relu : c'est estimé de mémoire.
+hypothese = "Si l'État français répercute 70 % de ce que la hausse lui coûte, environ 1,5 milliard d'euros, les régions perdent ensemble entre 1,5 et 2,2 % de leurs recettes de fonctionnement et les départements entre 0,8 et 1,6 %. Aucune région ne passe sous la règle : toutes couvrent encore leur fonctionnement et le remboursement de leur capital. La région la plus touchée en proportion de ses recettes est les Hauts-de-France, la Guadeloupe ou La Réunion. Entre onze et quatorze départements ne couvrent plus leur capital, contre dix avant. Le déficit français lu par la règle des 3 % ne s'améliore que de moins de 0,06 point de PIB par rapport à la hausse seule."
+ecrite_le = 2026-12-28
+etage = "monde/etages/ue"
+
+[hausse]
+rnb = 10.0
+
+# The shares are the scenario's assumption: no source says what the State would do.
+[repartit."monde/etages/ue"]
+part = 70.0
+
+[[descend]]
+de = "monde/etages/ue"
+vers = "fr/etages/regions"
+
+[[descend]]
+de = "monde/etages/ue"
+vers = "fr/etages/departements"
