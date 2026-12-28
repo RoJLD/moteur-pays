@@ -21,6 +21,13 @@ unknown field is refused, so a misspelt rule is never ignored.
 
 These sources were read in official summaries, not all in the statute itself: have them checked before relying on them.
 
+## groupements, legalite
+
+Read by `modules/collectivites`. A grouping's file gives the table of seats, the cap, the seats added when many communes had
+none, then for each consultation its time to answer, what silence means (`favorable` or `sans_avis`), the pairs of thresholds
+(`communes`, `habitants`, `plus_que` for more than the share) and whether an order of the State is needed. A `legalite` file
+gives the types of act to send, the time to go to court and to answer, and what makes a budget late or a deficit large.
+
 ## assemblees
 
 | Field | What it sets |
