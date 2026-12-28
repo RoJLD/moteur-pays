@@ -31,6 +31,7 @@ python lancer.py agents          # staff, pay, goods and letters of two invented
 python lancer.py commune         # an invented municipality: council, budget, canteen, civil registers (see modules/commune/README.md)
 python lancer.py collectivites   # three invented communes, their grouping, and the prefecture that reads their acts (France, 2026)
 python lancer.py dotations       # who gains and who loses, commune by commune, when the State's grants move (France)
+python lancer.py dotations formule   # the same grants by the law's own formula
 python lancer.py organisations   # who belongs, pays and decides in the UN, IMF, EU, NATO, WTO (see modules/organisations/commande.py)
 python lancer.py aide_commerce   # development aid, embargoes, tariffs and trade agreements (see modules/aide_commerce/commande.py)
 python lancer.py traites         # who promised what, and who keeps it (see modules/traites/commande.py)

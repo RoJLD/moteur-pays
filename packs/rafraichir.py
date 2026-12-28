@@ -39,6 +39,7 @@ TACHES = {
     "local": ("packs.fr.local", "extraire"),
     "etages": ("packs.fr.etages", "regions", "departements", "communes", "groupements"),
     "dotations": ("packs.fr.dotations_communes",),
+    "dotations_criteres": ("packs.fr.dgf_criteres",),
     "un_a_un": ("packs.fr.un_a_un",),
     "etages_us": ("packs.us.etages", "etats"),
     "etages_fiches": (

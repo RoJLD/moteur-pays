@@ -17,6 +17,8 @@ the code. Each `extraits/manifeste.json` gives the source, licence, address, dat
 | Eurostat, read on DBnomics, which republishes it unchanged | `packs/de/branches/extraits/symetrique.csv` | reuse with source quoted: https://ec.europa.eu/eurostat/help/copyright-notice |
 | BEA and US Treasury | `packs/us/extraits/` | public domain |
 | French ministries, public directory | `packs/fr/budget/`, `local/`, `dotations/`, `etages/`, `communes/`, `services/`, `annuaire/` | Licence Ouverte 2.0 |
+| Interior ministry (DGCL), criteria and amounts of the grants to communes, read at the observatory of local finance (data.ofgl.fr); Insee, list of merged communes | `packs/fr/dotations/formule/` | no licence stated for the first: public information of the State, reused with its source and date; Licence Ouverte 2.0 for Insee |
+| Interior ministry (DGCL), technical notes of 2025, read on the site of the prefecture of the Loire | `regles/dotations/` | rates retyped, address in the file |
 | geo.api.gouv.fr (which grouping each commune belongs to) | `packs/fr/etages/communes_une_a_une/` | Licence Ouverte 2.0 |
 | U.S. Census Bureau (state government finances, public-use files by item code), Bureau of Economic Analysis (GDP by state) | `packs/us/etages/` | US federal government works; the Census table asks to cite the Census Bureau as the source of the original data only |
 | Official French pages (taxes, benefits, contributions) | `packs/fr/regles/`, `regles/demarches/droits/` | rates and amounts retyped, each with its address; one comes from an unofficial site, one from a press article |
