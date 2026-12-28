@@ -66,6 +66,22 @@ def miroir(essai: Essai) -> Controle:
     return Controle("Miroir", [Ligne(publie["source"], f"{publie['montant']:.0f}", f"{recu:.0f}", etat)])
 
 
+def miroir_voisins(etage: str, voisin: str) -> Controle:
+    """Kind by kind, what another level says it pays this one against what this one says it gets, wherever both are read."""
+    e = fiche(etage)
+    lecteur, seuil, lignes = import_module(e["lecteur"]), e.get("tolerance_miroir", 0.01), []
+    for sorte, paires in lecteur.miroir_voisins(cle_lecteur(lecteur, etage), voisin).items():
+        ecarts = {k: recu - paye for k, (paye, recu) in paires.items() if recu or paye}
+        hors = sorted((k for k, x in ecarts.items() if abs(x) > seuil * max(paires[k])), key=lambda k: -abs(ecarts[k]))
+        paye, recu = (sum(x[i] for x in paires.values()) / 1e6 for i in (0, 1))
+        note = f"{len(ecarts) - len(hors)} sur {len(ecarts)} à moins de {100 * seuil:.0f} %"
+        if hors:
+            note += f". Plus grands écarts, en millions : {' ; '.join(f'{k} {ecarts[k] / 1e6:+.0f}' for k in hors[:5])}"
+        ligne = Ligne(e["voisins"][voisin][sorte]["nom"], f"{paye:.0f}", f"{recu:.0f}", "echec" if hors else "ok", note)
+        lignes.append(ligne)
+    return Controle(f"Miroir avec {voisin}", lignes)
+
+
 def arret(essai: Essai) -> Controle:
     avant, apres = lancer(replace(essai, baisses={}, hausses={}))
     etat = "ok" if avant == apres else "echec"

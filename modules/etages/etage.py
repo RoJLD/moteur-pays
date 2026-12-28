@@ -18,6 +18,9 @@ class Membre:
     verses: dict[str, float] = field(default_factory=dict)  # spending paid to the upper level, by kind
     taille: float = 0.0  # what a rule measures the member against, when it has one: its whole economy
     reperes: dict[str, float] = field(default_factory=dict)  # other yardsticks a level publishes for every member, by name
+    # Current receipts from another level that is not the upper one, by that level then by kind: already in `recettes`.
+    voisins: dict[str, dict[str, float]] = field(default_factory=dict)
+    cle: str = ""  # what the source files the member under, when members of two levels share it
 
     @property
     def net(self) -> float:
@@ -73,6 +76,14 @@ def perte(avant: Membre, apres: Membre) -> float:
     return (avant.recettes - apres.recettes) / avant.recettes
 
 
+def retirer(membre: Membre, voisin: str | None, parts: dict[str, float]) -> Membre:
+    """The member once these amounts are taken off what one level hands it: the upper one, or the one `voisin` names."""
+    avant = membre.recus if voisin is None else membre.voisins[voisin]
+    apres = avant | {k: avant[k] - x for k, x in parts.items()}
+    change = {"recus": apres} if voisin is None else {"voisins": membre.voisins | {voisin: apres}}
+    return replace(membre, recettes=membre.recettes - sum(parts.values()), **change)
+
+
 def lire(membre: Membre, deficit_permis: float = 0.0) -> Lecture:
     """`deficit_permis` is the shortfall the rule allows, as a share of the member's size: 0 when loans pay for nothing current."""
     seuil = -deficit_permis * membre.taille
@@ -108,4 +119,11 @@ def additionner(membres: list[Membre], nom: str) -> Membre:
         {k: sum(m.verses.get(k, 0.0) for m in membres) for k in sorted({k for m in membres for k in m.verses})},
         sum(m.taille for m in membres),
         {k: sum(m.reperes.get(k, 0.0) for m in membres) for k in sorted({k for m in membres for k in m.reperes})},
+        {
+            v: {
+                k: sum(m.voisins[v][k] for m in membres if v in m.voisins)
+                for k in next(m.voisins[v] for m in membres if v in m.voisins)
+            }
+            for v in sorted({v for m in membres for v in m.voisins})
+        },
     )

@@ -48,6 +48,20 @@ hors_remboursement = [
 sortes = ["dotations", "tva", "participations"]
 parent = "France"
 
+# What the groupings hand the communes, by kind: the accounts on which each side writes it. `courant` is false for money of
+# the investment section, which is only set side by side. The names are those of the M57 chart.
+[voisins."fr/etages/groupements"]
+compensation = { nom = "Attribution de compensation", recu = ["73211"], verse = ["739211"], courant = true }
+solidarite = { nom = "Dotation de solidarité communautaire", recu = ["73212"], verse = ["739212"], courant = true }
+subventions = { nom = "Participations du groupement", recu = ["74751"], verse = ["657341"], courant = true }
+equipement = { nom = "Subventions d'équipement", recu = ["13151", "13251"], verse = ["204141"], courant = false }
+
+# A grouping sets the solidarity grant each year. It cannot do so with the compensation: it is owed for the taxes a commune
+# handed over, and a grouping lowers it alone only when its own tax base falls (general tax code, article 1609 nonies C).
+[liens."fr/etages/groupements"]
+sortes = ["solidarite"]
+parent = "meme_cle"
+
 # Loans pay for investment only: they may cover neither a deficit of the operating section nor the principal of the debt.
 [regle]
 source = "Ministère de l'économie et des finances, collectivites-locales.gouv.fr, « Principes du recours à l'emprunt »"

@@ -48,6 +48,13 @@ hors_remboursement = [
 sortes = ["dotations", "tva", "participations"]
 parent = "France"
 
+# What the communes hand their groupings, by kind, as in `communes/etage.toml`.
+[voisins."fr/etages/communes"]
+compensation = { nom = "Attribution de compensation négative", recu = ["73211"], verse = ["739211"], courant = true }
+subventions = { nom = "Participations des communes membres", recu = ["74741"], verse = ["657351"], courant = true }
+compensation_investissement = { nom = "Attribution de compensation d'investissement", recu = ["13146", "13246"], verse = ["2046"], courant = false }
+equipement = { nom = "Subventions d'équipement", recu = ["13141", "13241"], verse = ["204151"], courant = false }
+
 # Loans pay for investment only: they may cover neither a deficit of the operating section nor the principal of the debt.
 [regle]
 source = "Ministère de l'économie et des finances, collectivites-locales.gouv.fr, « Principes du recours à l'emprunt »"

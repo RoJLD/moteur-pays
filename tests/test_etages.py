@@ -407,3 +407,40 @@ def test_french_accounts_are_added_up_from_the_chart_s_rules_named_in_the_level_
     assert "plan" in fiche("fr/etages/regions") and fiche("fr/etages/regions")["plan"]["regles"] == "fr/local/comptes.toml"
     assert membres_par_plan("fr/etages/regions") == membres("fr/etages/regions")
     assert not hasattr(__import__("packs.fr.etages", fromlist=["x"]), "_flux")
+
+
+def test_what_groupings_take_back_from_communes_is_capped_by_the_solidarity_grant_they_pay():
+    from modules.etages.chaine import controler_chaine, lancer_chaine, lire_chaine
+
+    chaine = lire_chaine(CHAINE.with_name("fr-groupements-communes.toml"))
+    groupements, communes = lancer_chaine(chaine).values()
+    perdu, repris = sum(groupements.recu_en_moins.values()), sum(communes.garde.values())
+    assert perdu == pytest.approx(936.4e6, rel=1e-3) and repris == pytest.approx(343.0e6, rel=1e-3)
+    assert sum(groupements.garde.values()) + repris == pytest.approx(perdu)
+    for a, b in zip(communes.avant, communes.apres, strict=True):
+        avant, apres = a.voisins["fr/etages/groupements"], b.voisins["fr/etages/groupements"]
+        assert apres["solidarite"] >= min(0.0, avant["solidarite"]) - 1e-6
+        assert {k: v for k, v in apres.items() if k != "solidarite"} == {k: v for k, v in avant.items() if k != "solidarite"}
+        assert (
+            a.recettes - b.recettes == pytest.approx(avant["solidarite"] - apres["solidarite"], abs=0.01) and a.recus == b.recus
+        )
+    assert [c.etat for c in controler_chaine(chaine)] == ["ok", "ok", "ok", "ok", "echec"]
+
+
+def test_groupings_and_communes_agree_on_compensation_once_the_metropolis_of_lyon_is_counted():
+    from packs.etages_par_fiche import miroir_voisins
+    from packs.fr.local import DOSSIER
+
+    paires = miroir_voisins("fr/etages/communes", "fr/etages/groupements")["compensation"]
+    paye, recu = (sum(x[i] for x in paires.values()) for i in (0, 1))
+    lyon = sum(float(x["d"]) for x in DOSSIER.lire_table("balances") if x["categ"] == "ML" and x["compte"] == "739211")
+    assert recu - paye > 200e6 and recu - paye == pytest.approx(lyon, abs=1e6)
+
+
+def test_a_link_on_another_level_s_money_names_kinds_that_are_current():
+    from modules.etages import chaine
+
+    e = {"transferts": {}, "voisins": {"haut": {"a": {"courant": False}}}, "liens": {"haut": {"sorte": "a", "parent": "X"}}}
+    with pytest.MonkeyPatch.context() as m, pytest.raises(ValueError, match="transfers the level does not have"):
+        m.setattr(chaine, "fiche", lambda etage: e)
+        chaine.lien("haut", "bas")

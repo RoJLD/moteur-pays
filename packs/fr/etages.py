@@ -11,6 +11,7 @@ from functools import cache
 from pathlib import Path
 
 from modules.etages.etage import Membre
+from packs import etages_par_fiche
 from packs.commun import Dossier
 from packs.etages_par_fiche import membres_par_plan
 from packs.fr.donnees_publiques import exporter, fiche
@@ -67,6 +68,10 @@ def membres(code: str) -> list[Membre]:
     The level's own file says how its accounts add up; `packs/etages_par_fiche` reads them by the chart's rules.
     """
     return membres_par_plan(f"fr/etages/{code}")
+
+
+def miroir_voisins(code: str, voisin: str) -> dict[str, dict[str, tuple[float, float]]]:
+    return etages_par_fiche.miroir_voisins(f"fr/etages/{code}", voisin)
 
 
 def ecarts_au_total(code: str) -> dict[str, float]:
