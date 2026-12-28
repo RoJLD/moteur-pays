@@ -1,9 +1,10 @@
 nom = "Écologique"
 ordre = 6
-idee = "L'investissement public prépare la transition, et taxer la consommation pèse surtout sur l'activité polluante."
-limites = "Incomplète : ni le carbone, ni les dégâts du climat, ni l'énergie ne sont représentés. Le PIB n'est pas non plus la mesure que cette école retient"
+idee = "Un prix du carbone et l'investissement public font baisser les émissions, et l'économie s'adapte en changeant d'énergie et d'équipements."
+limites = "Les dégâts du climat évités ne sont pas comptés, ni ce qu'un investissement vert ferait de plus qu'un autre. Le PIB n'est pas non plus la mesure que cette école retient"
 reaction_taux = "commission"
 age = "cor_ofce"
+emissions = "threeme_hybride"
 
 [leviers]
 fonctionnement = "threeme_2026"
@@ -15,3 +16,5 @@ impot_menages = "mesange_menages"
 cotisations_employeurs = "cor_ofce"
 impot_societes = "ofce_societes"
 patrimoine = "avant_garde"
+aide_industrie = "cir_quest"
+taxe_carbone = "threeme_hybride"

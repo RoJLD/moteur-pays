@@ -40,6 +40,7 @@ class Ecole:
     ordre: int
     leviers: dict[str, Profil]
     age: Age
+    emissions: Profil  # greenhouse gases avoided (%) by a carbon tax of 1 point of GDP, by number of years since
     reaction_taux: float  # hundredths of a point of rate per point of GDP of debt
     lecture_taux: str
 
@@ -83,6 +84,14 @@ def profil(etude: str, levier: str) -> Profil:
     return Profil(etude, tuple(e["annees"]), tuple(valeurs))
 
 
+def emissions_evitees(etude: str) -> Profil:
+    """What a carbon tax of 1 point of GDP does to emissions, activity included."""
+    e = etudes()[etude]
+    if "emissions" not in e:
+        raise ValueError(f"{etude} says nothing about emissions")
+    return Profil(etude, tuple(e["annees"]), tuple(e["emissions"]["taxe_carbone"]))
+
+
 def profils(levier: str) -> list[Profil]:
     """Every study that measures one lever."""
     return [profil(nom, levier) for nom, e in etudes().items() if levier in e.get("effets", {})]
@@ -106,6 +115,7 @@ def ecoles() -> dict[str, Ecole]:
             Ecole(
                 chemin.stem, f["nom"], f["idee"], f.get("limites", ""), f["ordre"],
                 {k: profil(v, k) for k, v in f["leviers"].items()}, age(f["age"]),
+                emissions_evitees(f["emissions"]),
                 revue()["reaction_taux"]["valeurs"][lecture]["valeur"], lecture,
             )
         )  # fmt: skip

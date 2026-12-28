@@ -84,6 +84,11 @@ class EtatCivil(Journal):
             raise Irregularite(f"Acte introuvable : {numero}")
         return self.actes[numero]
 
+    def prochain(self, registre: str, annee: int) -> str:
+        """The number that the next act of this register takes."""
+        rang = 1 + sum(a.registre == registre and a.dresse_le.year == annee for a in self.actes.values())
+        return f"{self.regles.registres[registre].lettre}-{annee}-{rang:04}"
+
     def dresser(
         self, jour: date, registre: str, valeurs: Mapping[str, object], officier: str, jugement: str | None = None
     ) -> str:
@@ -99,8 +104,7 @@ class EtatCivil(Journal):
             raise Irregularite("Un acte ne se dresse pas avant l'événement")
         if r.delai and jugement is None and jour > (limite := r.delai.fin(evenement, self.calendrier)):
             raise Irregularite(f"Déclaration trop tardive : elle était possible jusqu'au {limite:%d/%m/%Y}. Il faut un jugement")
-        rang = 1 + sum(a.registre == registre and a.dresse_le.year == jour.year for a in self.actes.values())
-        numero = f"{r.lettre}-{jour.year}-{rang:04}"
+        numero = self.prochain(registre, jour.year)
         codees = {k: v.isoformat() if isinstance(v, date) else v for k, v in valeurs.items() if v not in (None, "")}
         self._noter("etat_civil", "acte", numero, jour, officier, registre=registre, valeurs=codees, jugement=jugement)
         return numero

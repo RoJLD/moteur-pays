@@ -3,6 +3,7 @@ ordre = 3
 idee = "La demande compte à court terme, l'offre à long terme : une mesure pèse deux à cinq ans, puis son effet s'estompe."
 reaction_taux = "commission"
 age = "cor_tresor"
+emissions = "mesange_2026"
 
 [leviers]
 fonctionnement = "mesange_2026"
@@ -14,3 +15,5 @@ impot_menages = "mesange_menages"
 cotisations_employeurs = "mesange_2017"
 impot_societes = "ofce_societes"
 patrimoine = "avant_garde"
+aide_industrie = "cir_tresor"
+taxe_carbone = "mesange_2026"

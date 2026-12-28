@@ -4,6 +4,7 @@ idee = "Dépenser mieux permet de dépenser moins : une économie de fonctionnem
 limites = "La qualité du service rendu n'est pas mesurée : le modèle ne voit pas la différence entre une économie sans perte de service et une coupe"
 reaction_taux = "commission"
 age = "cor_tresor"
+emissions = "mesange_2026"
 
 [leviers]
 fonctionnement = "gechert_moyen"
@@ -15,3 +16,5 @@ impot_menages = "mesange_menages"
 cotisations_employeurs = "mesange_2017"
 impot_societes = "ofce_societes"
 patrimoine = "avant_garde"
+aide_industrie = "fmi_chine"
+taxe_carbone = "mesange_2026"

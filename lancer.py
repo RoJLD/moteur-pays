@@ -29,6 +29,7 @@ python lancer.py cooperative     # an invented cooperative shop over a year (see
 python lancer.py institution     # an invented café made only from a file of rules (see modules/institution/README.md)
 python lancer.py agents          # staff, pay, goods and letters of two invented employers (see modules/agents/README.md)
 python lancer.py commune         # an invented municipality: council, budget, canteen, civil registers (see modules/commune/README.md)
+python lancer.py continuite      # an invented municipality under a cyberattack: its box, three weeks on paper, back to normal
 python lancer.py collectivites   # three invented communes, their grouping, and the prefecture that reads their acts (France, 2026)
 python lancer.py dotations       # who gains and who loses, commune by commune, when the State's grants move (France)
 python lancer.py organisations   # who belongs, pays and decides in the UN, IMF, EU, NATO, WTO (see modules/organisations/commande.py)
@@ -214,6 +215,10 @@ def main() -> int:
         from modules.commune.exemple import lancer_commune
 
         return lancer_commune(options)
+    if demande == "continuite":
+        from modules.continuite.exemple import lancer_continuite
+
+        return lancer_continuite(options)
     if demande == "collectivites":
         from modules.collectivites.exemple import lancer_collectivites
 

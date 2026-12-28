@@ -141,6 +141,20 @@ def vieillissement(pays: str, lecture: str, annees: tuple[int, ...]) -> dict[str
     return sortie
 
 
+def activite_par_levier(plan: Plan, ecole: Ecole, annees: tuple[int, ...]) -> dict[str, list[float]]:
+    """{measure: what it does to GDP each year, as a fraction}."""
+    sortie: dict[str, list[float]] = {}
+    for m in plan.mesures:
+        serie = sortie.setdefault(m.levier, [0.0] * len(annees))
+        for debut, pas in m.marches():
+            for i, annee in enumerate(annees):
+                if annee >= debut:
+                    n = annee - debut + 1
+                    pib = interpoler(ecole.age.annees, ecole.age.pib, n) if m.levier == "age" else -ecole.leviers[m.levier].a(n)
+                    serie[i] += pas * pib / 100
+    return sortie
+
+
 def effets(plan: Plan, ecole: Ecole, depart: Depart, annees: tuple[int, ...]) -> tuple[list[float], list[float]]:
     """The plan's own effect each year: (balance before any effect on activity, GDP), both as fractions."""
     solde, activite = [0.0] * len(annees), [0.0] * len(annees)

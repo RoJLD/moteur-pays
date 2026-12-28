@@ -331,6 +331,16 @@ Everyday services of a municipality.
 `reservable = true` for a place one books. `facture_minimum`: less waits for the next bill. `revision`: when incomes are asked again.
 `conservation`: how long a family's file is kept once it uses nothing.
 
+## continuite
+
+| Field | What it sets |
+|---|---|
+| `fraicheur`, `essai` | how old a box may be, and the time between two trials of starting again from one |
+| `appuis.<code>` | whom to call; `telephone` only for a public number, the others are given when the box is made |
+| `gestes` | what to do first, in order; `heures` from the moment the attack is noticed, `appui` whom to call for it |
+| `services` | how long each can stop (`heures`), how it goes on (`papier`), sheets printed for it (`feuilles`), slips it writes (`genres`) |
+| `attente` | account for wages paid in excess, until they are taken back |
+
 ## paie
 
 What makes a payslip. The figures themselves are dated rules (`legislation`), shared with the rest of the engine: a rate is written once.

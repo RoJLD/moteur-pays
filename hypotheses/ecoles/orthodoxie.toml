@@ -3,6 +3,7 @@ ordre = 2
 idee = "La confiance des prêteurs passe d'abord : réduire la dépense coûte peu, augmenter les impôts coûte cher, et une dette haute renchérit l'emprunt."
 reaction_taux = "commission_dette_haute"
 age = "cor_imip"
+emissions = "mesange_2026"
 
 [leviers]
 fonctionnement = "alesina"
@@ -14,3 +15,5 @@ impot_menages = "alesina"
 cotisations_employeurs = "alesina"
 impot_societes = "alesina"
 patrimoine = "alesina"
+aide_industrie = "fmi_chine"
+taxe_carbone = "alesina"
