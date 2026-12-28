@@ -1,0 +1,21 @@
+nom = "Les taux américains montent de 1 point, et les taux freinent l'activité chez chacun"
+# Écrite le 28 décembre 2026 avant d'avoir écrit le code du frein et avant tout calcul. Étaient connus : le profil lu
+# dans sa source (un point de taux long coûte 0,04, 0,10, 0,16 puis 0,19 % de PIB sur quatre ans, un point de taux court
+# 0,02, 0,09, 0,14 puis 0,17 %), et les résultats du même essai sans frein : dette française +1,64 point, américaine
+# +9,63, PIB français +0,03 %.
+hypothese = "Quand les taux freinent aussi l'activité, le PIB français de 2027 reste au-dessus de sa trajectoire, parce que le dollar plus cher pèse encore plus que le frein, puis passe dessous à partir de 2029 au plus tard ; en 2035 il est de 0,03 à 0,10 % plus bas. La dette française de 2035 est plus haute de 1,8 à 2,2 points de PIB, soit 0,15 à 0,55 point de plus que sans frein. Le PIB américain de 2035 est de 0,35 à 0,50 % plus bas et la dette américaine plus haute de 10,3 à 11,5 points. Dans l'activité que la France perd en 2035, ses propres taux longs comptent plus que les achats en moins de ses partenaires."
+ecrite_le = 2026-12-28
+pays = ["fr", "de", "it", "us", "jp", "kr"]
+annee_commerce = 2023
+canaux = ["commerce", "changes", "taux_change", "contagion", "frein"]
+
+[choc.us.taux_an]  # points added to the rates on new borrowing, short and long
+2027 = 1.0
+2028 = 1.0
+2029 = 1.0
+2030 = 1.0
+2031 = 1.0
+2032 = 1.0
+2033 = 1.0
+2034 = 1.0
+2035 = 1.0
