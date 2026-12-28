@@ -1,0 +1,9 @@
+# Written before comparing any two editions. What was known: the number of projects in each edition (42 to 61), and a few costs
+# seen while reading the columns.
+nom = "Coût et durée des grands projets informatiques de l'État, d'une édition du panorama à la suivante"
+ecrite_le = 2026-12-28
+hypothese = "Plus de la moitié des projets suivis sur au moins trois éditions ont vu leur coût estimé monter, et leur durée prévue s'est allongée de plus d'un an en médiane."
+# The two claims as numbers, so the command says by itself whether they held.
+editions = 3
+part_en_hausse = 0.5
+annees_de_plus = 1.0
