@@ -282,3 +282,34 @@ def test_the_chain_prints_every_level_top_first(capsys):
     sortie = capsys.readouterr().out
     assert sortie.index("États des États-Unis, comptes") < sortie.index("Districts scolaires des États-Unis, par État, comptes")
     assert "50 % vers Districts scolaires" in sortie and "dernier niveau de la chaîne" in sortie
+
+
+def test_a_loss_passed_on_in_proportion_mends_tennessee_and_not_states_whose_schools_belong_to_towns():
+    from modules.etages.chaine import controler_chaine, lancer_chaine, lire_chaine
+
+    chaine = lire_chaine(CHAINE.with_name("us-aide-sociale-descend-en-proportion.toml"))
+    etats = lancer_chaine(chaine)
+    haut, districts, comtes = (etats[f"us/etages/{k}"] for k in ("etats", "districts_scolaires", "comtes"))
+    assert all(haut.garde[n] == pytest.approx(0.3 * haut.recu_en_moins[n]) for n in ("Hawaii", "Wyoming", "Tennessee"))
+    pertes = {a.nom: districts.garde[a.nom] / a.recettes for a in districts.avant}
+    assert pertes["Tennessee"] == pytest.approx(0.080, abs=0.001) and pertes["Connecticut"] == pytest.approx(0.389, abs=0.001)
+    assert [b.nom for b in districts.apres if b.recus["etat"] < 1] == ["Connecticut", "Rhode Island"]
+    # Within a state, districts and counties lose the same share of what the state hands them.
+    parts = [{a.nom: e.garde[a.nom] / a.recus["etat"] for a in e.avant if a.recus["etat"]} for e in (districts, comtes)]
+    assert parts[0]["Texas"] == pytest.approx(parts[1]["Texas"])
+    assert [c.etat for c in controler_chaine(chaine)][:3] == ["ok", "ok", "ok"]
+
+
+def test_a_level_gives_one_share_to_split_or_a_share_to_each_step_never_both(tmp_path):
+    from modules.etages.chaine import lire_chaine
+
+    texte = CHAINE.with_name("us-aide-sociale-descend-en-proportion.toml").read_text(encoding="utf-8")
+    faux = {
+        "not both": texte.replace('vers = "us/etages/comtes"', 'vers = "us/etages/comtes"\npart = 10.0'),
+        "nothing comes down from": texte.replace('[repartit."us/etages/etats"]', '[repartit."us/etages/villes"]'),
+    }
+    for message, contenu in faux.items():
+        chemin = tmp_path / "c.toml"
+        chemin.write_text(contenu, encoding="utf-8")
+        with pytest.raises(ValueError, match=message):
+            lire_chaine(chemin)

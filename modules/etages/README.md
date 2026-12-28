@@ -214,12 +214,35 @@ the state's loss lands on a sliver. A share of the loss, the same for every stat
 proportion to what each state hands each kind of government is the obvious next one, and was not tried after seeing
 this.
 
+The next rule was then written and run as a scenario of its own, its hypothesis committed first and not blind, since
+the first chain was known:
+
+```
+python lancer.py etages scenarios/chaines/us-aide-sociale-descend-en-proportion.toml
+```
+
+Each state passes on 70 % of its loss, split between its school districts and its counties in proportion to what it
+hands each (`[repartit]` in the scenario, in place of a share for each step). **Three parts of six held.**
+
+- Districts lose 4.7 to 5.2 % together and counties 2.3 to 2.7 %: yes, 5.09 % and 2.34 %.
+- Districts of nine to twelve states then spend more than their receipts: yes, eleven.
+- No state's districts lose more than 12 %: **no**. Tennessee's fall from 61 % to 8 %, but Connecticut's still
+  lose 39 %, Massachusetts' 38 % and Rhode Island's 32 %.
+- At least two of the five hardest hit among Arizona, New Mexico, Kentucky, Louisiana and Oklahoma: **no**, only New
+  Mexico, after Connecticut, Massachusetts, Rhode Island and Maine.
+- No state takes off all it hands: **no**, Connecticut and Rhode Island take everything off their districts.
+
+The proportion mends Tennessee, where counties run the schools and are in the chain. It does not mend New England:
+Connecticut and Rhode Island have no counties, their schools belong to towns, and towns are not in the chain, so the
+whole share still lands on a few districts. A proportion is only as good as the list of levels it is taken over.
+Towns and cities are the levels to add next.
+
 Four checks, written with the code before the first run. Three judge the calculation and pass: what is lost at the
 top is what all levels bear in the end, 71.7 billion dollars; with shares at zero nothing comes down; nobody receives
 less than nothing. The fourth says what the files could not link: five states have no school districts and two have
 no counties, and they keep their share.
 
-Limits: the states are read for 2023 and local governments for 2022; a member's parent is found by its name only; a
+Limits: a proportion is taken over the levels the chain names, not over all a member hands; the states are read for 2023 and local governments for 2022; a member's parent is found by its name only; a
 level bears from one level above in a chain, though its file may name several; nobody reacts otherwise.
 
 ## Checks, written before the first run

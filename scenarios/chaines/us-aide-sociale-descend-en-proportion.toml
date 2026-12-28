@@ -1,0 +1,23 @@
+nom = "L'État fédéral verse 10 % de moins pour l'aide sociale, et chaque État répercute 70 % de sa perte sur ses districts scolaires et ses comtés, en proportion de ce qu'il leur verse"
+# Écrite le 28 décembre 2026 avant le premier essai de ce partage. Le premier essai de descente, à parts fixes, était
+# connu en entier : ce n'est pas écrit à l'aveugle. Les deux premiers chiffres sont une estimation faite de tête à partir
+# des totaux nationaux. Rien n'avait été calculé État par État avec cette règle.
+hypothese = "Si chaque État répercute 70 % de sa perte en proportion de ce qu'il verse à ses districts scolaires et à ses comtés, les districts perdent ensemble entre 4,7 et 5,2 % de leurs recettes et les comtés entre 2,3 et 2,7 %. Aucun État ne voit ses districts perdre plus de 12 % de leurs recettes, contre 61 % au Tennessee avec des parts fixes. Parmi les cinq États où les districts perdent le plus figurent au moins deux de cette liste : Arizona, Nouveau-Mexique, Kentucky, Louisiane, Oklahoma. Les districts de neuf à douze États dépensent alors en fonctionnement plus que leurs recettes. Aucun État ne retire à ses districts ou à ses comtés tout ce qu'il leur verse."
+ecrite_le = 2026-12-28
+etage = "us/etages/etats"
+
+[baisse]
+aide_sociale = 10.0
+
+# What a member passes on in all, split among the levels below it that the chain names, in proportion to what it hands
+# each. The share is the scenario's assumption, the same 70 % as the two fixed shares of the first chain together.
+[repartit."us/etages/etats"]
+part = 70.0
+
+[[descend]]
+de = "us/etages/etats"
+vers = "us/etages/districts_scolaires"
+
+[[descend]]
+de = "us/etages/etats"
+vers = "us/etages/comtes"
