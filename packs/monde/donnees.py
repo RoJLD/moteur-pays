@@ -3,7 +3,7 @@
 from functools import cache
 from pathlib import Path
 
-from modules.monde.commerce import Matrice
+from modules.monde.commerce import RESTE, Matrice
 from modules.monde.regles_budgetaires import Regles
 from packs.commun import Dossier
 
@@ -66,12 +66,35 @@ def matrice(codes: list[str], annee: int) -> Matrice:
     return Matrice.avec_reste(annee, ventes, exportations, importations)
 
 
-def ouverture(code: str, annee: int) -> float:
-    """Exports over GDP in the country's own accounts."""
+def ouverture(code: str, annee: int, flux: str = "P6") -> float:
+    """Exports over GDP in the country's own accounts; imports with `P7`."""
     iso = registre()[code]["iso"]
     v = {x["TRANSACTION"]: float(x["OBS_VALUE"]) for x in DOSSIER.lire_table("echanges")
          if x["REF_AREA"] == iso and int(x["TIME_PERIOD"]) == annee}  # fmt: skip
-    return v["P6"] / v["B1GQ"]
+    return v[flux] / v["B1GQ"]
+
+
+def reste_par_monnaie(codes: list[str], annee: int) -> tuple[dict[str, dict[str, float]], dict[str, dict[str, float]]]:
+    """Of what each country sells to the rest of the world, then of what it buys from it, the share in a union's currency.
+
+    A union's trade with a country, less that of its members among `codes`, is what the rest of the world does in the
+    union's currency. Currencies outside any union are not told apart.
+    """
+    m, iso = matrice(codes, annee), {c: registre()[c]["iso"] for c in codes}
+    zones = {u["iso_commerce"]: u for u in unions().values() if "iso_commerce" in u}
+    v = {(x["MEASURE"], x["REF_AREA"], x["COUNTERPART_AREA"]): float(x["OBS_VALUE"])
+         for x in DOSSIER.lire_table("commerce_zones") if int(x["TIME_PERIOD"]) == annee}  # fmt: skip
+    ventes, achats = {c: {} for c in codes}, {c: {} for c in codes}
+    for zone, u in zones.items():
+        membres = [c for c in codes if registre()[c]["monnaie"] == u["monnaie"]]
+        for c in codes:
+            vendu = v["EXGR", iso[c], zone] - sum(m.ventes[c][p] for p in membres if p != c)
+            achete = v["IMGR", iso[c], zone] - sum(m.ventes[p][c] for p in membres if p != c)
+            if vendu < 0 or achete < 0:
+                raise ValueError(f"commerce {annee}: {c} trades more with members of {zone} than with {zone}")
+            ventes[c][u["monnaie"]] = vendu / m.ventes[c][RESTE]
+            achats[c][u["monnaie"]] = achete / m.ventes[RESTE][c]
+    return ventes, achats
 
 
 def annees_des_creances() -> list[int]:

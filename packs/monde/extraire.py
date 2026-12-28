@@ -45,6 +45,31 @@ def commerce(codes: list[str]) -> dict:
     return DOSSIER.figer_table("commerce", champs, sorted(tuple(x[c] for c in champs) for x in lignes), fiche)
 
 
+def commerce_zones(codes: list[str], zones: list[str]) -> dict:
+    """What each country sells to, and buys from, each currency union as a whole, in millions of US dollars.
+
+    The trade table names six countries; the others are the rest of the world. This says how much of that rest uses a
+    union's currency, which is needed once a currency moves.
+    """
+    flux = "OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2"
+    url = (
+        f"{API_COMMERCE}/{flux}/EXGR+IMGR.{'+'.join(codes)}._T.{'+'.join(zones)}..A"
+        f"?startPeriod={DEBUT}&dimensionAtObservation=AllDimensions"
+    )
+    lignes = _lignes(url)
+    if {(x["UNIT_MEASURE"], x["UNIT_MULT"]) for x in lignes} != {("USD", "6")}:
+        raise RuntimeError("commerce_zones: expected millions of US dollars")
+    champs = ("MEASURE", "REF_AREA", "COUNTERPART_AREA", "TIME_PERIOD", "OBS_VALUE")
+    fiche = {
+        "titre": "Exportations et importations brutes de biens et services avec une union monétaire entière, en millions de dollars",
+        "source": "OCDE, Échanges en valeur ajoutée (TiVA), édition 2026, jeu DF_MAINLV",
+        "producteur": "OCDE",
+        "licence": LICENCES["OCDE"],
+        "url": url,
+    }
+    return DOSSIER.figer_table("commerce_zones", champs, sorted(tuple(x[c] for c in champs) for x in lignes), fiche)
+
+
 def echanges(codes: list[str]) -> dict:
     """GDP, exports and imports in the national accounts, in millions of the national currency."""
     flux = "OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE1,2.0"
@@ -172,6 +197,7 @@ if __name__ == "__main__":
     zones = sorted(x["iso"] for x in unions().values())  # a union has a GDP, and no trade table of its own
     tables = {
         "commerce": lambda: commerce(isos),
+        "commerce_zones": lambda: commerce_zones(isos, sorted(x["iso_commerce"] for x in unions().values())),
         "echanges": lambda: echanges(isos + zones),
         "creances": lambda: creances(sorted(x["iso2"] for x in registre().values())),
         "changes": changes,

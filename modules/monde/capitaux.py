@@ -26,6 +26,10 @@ class Creances:
         """What the holder has of the issuer's debt, share of the holder's GDP."""
         return self._echelle(detenteur, emetteur) * self.dettes[emetteur]
 
+    def reevaluation(self, detenteur: str, emetteur: str, cours_detenteur: float, cours_emetteur: float) -> float:
+        """What the holder gains when currencies move, share of its GDP, were the whole debt in the issuer's currency."""
+        return self.exposition(detenteur, emetteur) * ((1 + cours_emetteur) / (1 + cours_detenteur) - 1)
+
     def de_l_etranger(self, emetteur: str) -> float:
         """The share of the issuer's debt held by all the known holders together."""
         return sum(p[emetteur] for p in self.parts.values() if emetteur in p)

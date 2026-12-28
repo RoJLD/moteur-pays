@@ -1,4 +1,4 @@
-"""The trial's five checks: what linking countries must not break, and what it must get right."""
+"""The trial's six checks: what linking countries must not break, and what it must get right."""
 
 import time
 from dataclasses import replace
@@ -6,7 +6,7 @@ from dataclasses import replace
 from modules.dette_publique.controles import Controle, Ligne
 from modules.dette_publique.dynamique import projeter
 from modules.dette_publique.scenarios import charger_pack
-from modules.monde.essai import Essai, construire, lancer
+from modules.monde.essai import Essai, changes, construire, lancer
 from packs.monde import donnees
 
 TOLERANCE_COMMERCE = 1e-9  # share of the trade linked
@@ -106,5 +106,37 @@ def ordre_de_grandeur(essai: Essai, multiplicateur: float) -> Controle:
     )  # fmt: skip
 
 
+def monnaies(essai: Essai, multiplicateur: float) -> Controle:
+    """Currencies that move must leave alone what they have no hold on."""
+    nom = "Une monnaie qui bouge ne touche que ce qui change de monnaie"
+    if not essai.cours:
+        return Controle(nom, [Ligne("Monnaie qui bouge", "une au moins", "aucune dans le scénario", "absent")], "calcul")
+    annees = lancer(essai, multiplicateur=multiplicateur)[1]
+    sans = lancer(replace(essai, cours={}), multiplicateur=multiplicateur)[0]
+    nul = replace(essai, hypotheses=essai.hypotheses | {"elasticite_commerce_change": 0.0, "repercussion_change_prix": 0.0})
+    eteint = lancer(nul, multiplicateur=multiplicateur)[0]
+    pire = max(
+        abs(a.dette - b.dette) for c in essai.pays for a, b in zip(eteint.rendus[c].detail, sans.rendus[c].detail, strict=True)
+    )
+    en_jeu = changes(essai, annees)
+    # Alone in the world with those who share its currency, a country sees no price move.
+    entre_soi = replace(en_jeu, ventes_au_reste={}, achats_au_reste={})
+    memes = {m: [c for c in essai.pays if en_jeu.monnaies[c] == m] for m in essai.cours}
+    dedans = max(
+        (abs(ecart) for m, pays in memes.items() for c in pays for i in range(len(annees))
+         for part, ecart in entre_soi._ecarts(c, {p: 1.0 for p in pays if p != c}, {}, i)[:-1]),
+        default=0.0,
+    )  # fmt: skip
+    return Controle(
+        nom,
+        [
+            Ligne("Dette de chaque pays, réactions des échanges et des prix mises à zéro", "celle du scénario sans monnaie qui bouge",
+                  "écart nul" if pire == 0 else f"{pire:.3g} M", _etat(pire == 0)),
+            Ligne("Change entre deux pays de la même monnaie", "nul", "nul" if dedans == 0 else f"{dedans:.3g}", _etat(dedans == 0)),
+        ],
+        "calcul",
+    )  # fmt: skip
+
+
 def controler(essai: Essai, multiplicateur: float) -> list[Controle]:
-    return [f(essai, multiplicateur) for f in (seuls, coherence, arret, ajout, ordre_de_grandeur)]
+    return [f(essai, multiplicateur) for f in (seuls, coherence, arret, ajout, ordre_de_grandeur, monnaies)]

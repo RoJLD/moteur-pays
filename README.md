@@ -71,7 +71,7 @@ python lancer.py commune                          # an invented municipality: co
 python lancer.py collectivites                    # three invented communes, their grouping, and the prefecture that reads their acts (France, 2026)
 python lancer.py dotations                        # who gains and who loses, commune by commune, when the State's grants move (France)
 python lancer.py fiscalite                        # declare, pay, correct and contest a tax; bring goods in (France)
-python lancer.py monde                            # countries linked by trade; add `controles` for its five checks
+python lancer.py monde                            # countries linked by trade; add `controles` for its six checks
 python lancer.py equilibre carbone=100            # which branches grow or shrink once prices have moved
 python lancer.py territoires carbone=100 rendu    # which French departments win or lose, in money and jobs
 python lancer.py prospective                      # France in 2070 under several climates, populations and productivities

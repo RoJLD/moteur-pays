@@ -115,9 +115,9 @@ def test_links_off_a_country_without_a_shock_gives_its_usual_baseline(pays):
         assert monde.rendus[pays].detail == projeter(*base(pays))
 
 
-def test_the_trial_passes_its_five_checks():
-    etats = {c.nom: c.etat for c in controler(ESSAI, CENTRAL)}
-    assert len(etats) == 5 and set(etats.values()) == {"ok"}, etats
+def test_the_trial_passes_its_five_checks_and_has_no_currency_for_the_sixth():
+    etats = [c.etat for c in controler(ESSAI, CENTRAL)]
+    assert etats == ["ok"] * 5 + ["partiel"], etats
 
 
 def test_a_stimulus_reaches_partners_through_trade_only_when_linked():
@@ -301,3 +301,67 @@ def test_a_shared_rate_moves_little_interest_between_the_three_and_france_pays_m
     argent = {paire: x * c.tailles[paire[0]] for paire, x in recu.items()}
     assert argent["de", "fr"] > argent["fr", "de"]  # written before: France pays Germany more than it receives
     assert argent["it", "fr"] > argent["fr", "it"]  # written before: the reverse with Italy. It did not hold.
+
+
+EURO = DEFAUT.with_name("euro-plus-10.toml")
+
+
+def test_a_currency_that_rises_moves_trade_where_the_currency_changes_and_the_world_still_closes():
+    from modules.monde.essai import changes
+
+    essai = lire_essai(EURO)
+    monde, annees, matrice = lancer(essai)
+    en_jeu, i = changes(essai, annees), annees.index(2027)
+    assert abs(max(monde.ecarts, key=abs)) < 1e-9 * monde.commerce
+    # The three members see the whole rise against their partners outside; the others see the euro's share of their trade.
+    assert [en_jeu.effectif(c, matrice, i) for c in ("fr", "de", "it")] == pytest.approx([0.10] * 3)
+    assert -0.03 < en_jeu.effectif("us", matrice, i) < 0
+    assert en_jeu.exportations("fr", matrice, 0) == 0 and monde.recus["fr"].prix[0] == 0  # 2026: the euro is on its path
+    # France sells 40 % of its exports inside the euro area: prices take 0.18 % per % off the rest.
+    assert 100 * en_jeu.exportations("fr", matrice, i) == pytest.approx(-1.08, abs=0.01)
+    assert 100 * en_jeu.importations("fr", matrice, i) == pytest.approx(1.00, abs=0.01)
+    assert monde.recus["fr"].prix[i] == pytest.approx(-0.004)
+    activite = {c: 100 * monde.rendus[c].activite[i] for c in essai.pays}
+    assert activite["de"] < activite["fr"] < activite["it"] < 0 < activite["us"] < 0.1
+    assert activite["fr"] == pytest.approx(-0.719, abs=0.001)
+    sans = lancer(replace(essai, cours={}))[0]
+    dette = [100 * (r.rendus["fr"].detail[-1].ratio) for r in (sans, monde)]
+    assert dette[1] - dette[0] == pytest.approx(4.78, abs=0.01)
+
+
+def test_the_euro_scenario_passes_the_currency_check_and_reads_what_holders_lose():
+    from modules.monde.essai import creances
+
+    essai = lire_essai(EURO)
+    etats = {c.nom: c.etat for c in controler(essai, CENTRAL)}
+    assert etats["Une monnaie qui bouge ne touche que ce qui change de monnaie"] == "ok"
+    assert "echec" not in etats.values()
+    c = creances(essai)
+    assert c.reevaluation("fr", "de", 0.1, 0.1) == 0
+    perte = sum(c.reevaluation("fr", e, 0.1, 0.0) for e in ("us", "jp", "kr"))
+    assert 100 * perte == pytest.approx(-0.479, abs=0.001)
+
+
+def test_currencies_are_refused_without_their_channel_or_their_country(tmp_path):
+    texte = EURO.read_text(encoding="utf-8")
+    sans_canal = tmp_path / "a.toml"
+    sans_canal.write_text(texte.replace('canaux = ["commerce", "changes"]', 'canaux = ["commerce"]'), encoding="utf-8")
+    with pytest.raises(ValueError, match="only with the channel"):
+        lire_essai(sans_canal)
+    inconnue = tmp_path / "b.toml"
+    inconnue.write_text(texte.replace("[change.EUR]", "[change.GBP]"), encoding="utf-8")
+    with pytest.raises(ValueError, match="no country of `pays` uses GBP"):
+        lire_essai(inconnue)
+
+
+def test_a_flow_between_two_currencies_moves_once_from_the_buyer_s_side():
+    from modules.monde.changes import Changes
+    from modules.monde.commerce import Matrice
+
+    m = Matrice.avec_reste(2000, {"a": {"b": 10.0}, "b": {"a": 20.0}}, {"a": 10.0, "b": 20.0}, {"a": 20.0, "b": 10.0})
+    x = Changes({"a": "A", "b": "B"}, {"A": (0.1,)}, {}, {}, 0.5, 0.2)
+    # a's currency gains 10 %: it buys 5 % more from b, and b buys 5 % less from a.
+    assert (x.importations("a", m, 0), x.exportations("b", m, 0)) == pytest.approx((0.05, 0.05))
+    assert (x.exportations("a", m, 0), x.importations("b", m, 0)) == pytest.approx((-0.05, -0.05))
+    assert (x.prix("a", m, 0), x.prix("b", m, 0)) == pytest.approx((-0.02, 0.02))
+    assert x.du_reste(m, ("a", "b"), 0) == 0
