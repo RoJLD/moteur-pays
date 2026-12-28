@@ -1,0 +1,19 @@
+# What the State hands each commune out of the general operating grant, by kind, and what the commune is measured against.
+nom = "Dotation globale de fonctionnement des communes"
+lecteur = "packs.fr.dotations_communes"
+annee = 2025
+monnaie = "€"
+jeu_comptes = "balances-comptables-des-communes-en-2025"
+jeu_reperes = "comptes-individuels-des-communes-fichier-global-2025"
+
+# The accounts each kind is written on, from the M57 chart. `solidarite` holds the two grants that equalise by need: rural
+# communes (741121) and poorer towns (741123). `autres` is the rest, repayments of the grant (74119) taken off.
+[sortes]
+forfaitaire = { nom = "Dotation forfaitaire", comptes = ["74111"] }
+solidarite = { nom = "Solidarité rurale et urbaine", comptes = ["741121", "741123"] }
+nationale = { nom = "Dotation nationale de péréquation", comptes = ["741127"] }
+autres = { nom = "Autres parts", comptes = ["7411", "741124", "741125", "741126", "741128", "74114", "74119"] }
+
+# Lower bounds of the sizes communes are read by, in inhabitants.
+[tailles]
+bornes = [0, 200, 500, 2000, 3500, 10000, 20000, 50000, 100000]

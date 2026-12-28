@@ -398,6 +398,16 @@ everyone keeps it until 2100. See `biens_communs/README.md`.
 python lancer.py biens_communs
 ```
 
+## Grants shared among many
+
+`dotations/` reads what the State hands each French commune, and says who gains and who loses when an envelope moves. First
+run: 500 million euros moved to the equalising grants take from the largest cities and the smallest villages. See
+`dotations/README.md`.
+
+```
+python lancer.py dotations
+```
+
 ## Between two levels
 
 `etages/` holds what sits between members and what is above them: the addition of their accounts, the money handed down

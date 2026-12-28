@@ -1,0 +1,13 @@
+{
+  "communes": {
+    "titre": "Dotation globale de fonctionnement par commune ; recettes en milliers d'euros",
+    "source": [
+      "https://data.economie.gouv.fr/explore/dataset/balances-comptables-des-communes-en-2025/",
+      "https://data.economie.gouv.fr/explore/dataset/comptes-individuels-des-communes-fichier-global-2025/"
+    ],
+    "licence": "Licence Ouverte 2.0",
+    "extrait_le": "2026-12-28",
+    "observations": 34873,
+    "sha256": "5159ae787c25dbb59c11bd157f63f685d5bf453c1b0849695aa26fc1e649a304"
+  }
+}

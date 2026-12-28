@@ -201,6 +201,11 @@ Countries are linked over the years they share.
 `unions.toml` lists currency unions: their currency, the OECD's code for their GDP, and the members that have a pack.
 A union's budget rules sit there too, as data: the ceiling on the deficit and the fall asked of the debt, with their source.
 
+## Grants, commune by commune
+
+`fr/dotations/` holds, for each French commune, its inhabitants, its current receipts and each part of the State's general
+operating grant in 2025, for `modules/dotations`: `python -m packs.fr.dotations_communes`.
+
 ## Members of a level
 
 `fr/etages/` holds France's regions and departments one by one, for `modules/etages`: an `etage.toml` that describes the
