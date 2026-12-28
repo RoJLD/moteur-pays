@@ -1,0 +1,16 @@
+nom = "L'État baisse de 10 % ses dotations aux groupements, et chacun en reprend la moitié sur la dotation de solidarité qu'il verse à ses propres communes"
+# Écrite le 28 décembre 2026, avant d'avoir lu les comptes d'un seul groupement. Était connu le même essai par département :
+# 936 millions perdus par les groupements, 343 repris sur les communes, 48 départements où la dotation de solidarité ne
+# suffit pas. Additionner par département cache les groupements qui n'en versent pas derrière ceux qui en versent.
+hypothese = "Les communes portent moins que dans l'essai par département : entre 180 et 290 millions au lieu de 343. Plus de la moitié des groupements ne versent aucune dotation de solidarité et gardent toute leur perte. Moins de cinquante communes perdent plus de 2 % de leurs recettes de fonctionnement. Pour l'attribution de compensation, commune par commune, les deux côtés concordent à 1 % près dans plus de neuf communes sur dix."
+ecrite_le = 2026-12-28
+etage = "fr/etages/groupements_un_a_un"
+
+[baisse]
+dotations = 10.0
+
+# The share is the scenario's assumption: no source says what a grouping would do.
+[[descend]]
+de = "fr/etages/groupements_un_a_un"
+vers = "fr/etages/communes_une_a_une"
+part = 50.0
