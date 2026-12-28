@@ -1,0 +1,16 @@
+nom = "500 millions d'euros de plus pour la solidarité rurale et urbaine, pris par l'écrêtement, selon la formule légale"
+# Écrite le 28 décembre 2026, avant le calcul. Était connu l'essai où les mêmes 500 millions bougent en proportion de ce que
+# chacun reçoit : 56 % des communes perdaient, 1 277 perdaient plus de 1 % de leurs recettes, les moins de 2 000 habitants
+# perdaient 4 millions et les 10 000 et plus en perdaient 7.
+hypothese = "L'écrêtement vise les communes riches et il est plafonné : moins de communes perdent que dans l'essai en proportion, entre 30 et 50 %, et aucune ne perd plus de 1 % de ses recettes de l'écrêtement ajouté. Les communes de moins de 2 000 habitants gagnent ensemble, et plus d'argent change de mains que les 187 millions de l'essai en proportion. Le plafond de 1 % des recettes empêche une partie des communes de payer davantage, et la valeur de point de l'écrêtement fait plus que quintupler."
+ecrite_le = 2026-12-28
+regles = "fr-dgf-2025"
+
+# In millions, added to the envelopes shared in mainland France. The two grants grow in the ratio they have today, and the
+# three rural fractions in the ratio the committee of local finance chose for 2025.
+[variation]
+ecretement = 500.0
+dsu = 277.0
+bourg_centre = 66.9
+perequation = 133.8
+cible = 22.3
