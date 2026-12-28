@@ -224,6 +224,8 @@ the six digits the reading needs, and lines with nothing on them are left out.
 a member there is all the communes, or all the groupings, of one department added up.
 `fr/etages/groupements_un_a_un/` and `communes_une_a_une/` hold each grouping and each commune, tied by the official map of
 communes read on geo.api.gouv.fr, and are frozen by `python -m packs.fr.un_a_un`.
+`fr/dotations/formule/` holds what the legal formula of the State's grants reads of each commune, last year's amounts on this
+year's map, and what each was paid (`python -m packs.fr.dgf_criteres`; `colonnes.toml` names each column's source).
 `us/etages/etats/` holds the fifty state governments of the United States the same way, frozen by
 `python -m packs.us.etages etats` from two files of the Census Bureau and one of the Bureau of Economic Analysis.
 `us/etages/comtes/`, `villes/`, `communes/`, `districts_scolaires/`, `districts_speciaux/` and `collectivites/` hold its

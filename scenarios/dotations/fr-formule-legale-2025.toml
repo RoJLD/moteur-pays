@@ -1,0 +1,6 @@
+nom = "Les dotations de 2025 recalculées par la formule légale, commune par commune"
+# Écrite le 28 décembre 2026, après lecture des quatre notes techniques de 2025 de la DGCL (formules, masses, valeurs de
+# point) et des critères d'une seule commune, Angers, mais avant d'avoir comparé un seul montant recalculé à un montant versé.
+hypothese = "Pour chaque part, au moins 95 % des communes de métropole retrouvent à 1 % près le montant versé. Les valeurs de point, que le calcul retrouve à partir des seules masses, tombent à moins de 0,5 % de celles de la note. La part qui se recalcule le moins bien est la dotation nationale de péréquation, à cause de ses quatre portes d'entrée ; celle qui se recalcule le mieux est la fraction « péréquation » de la solidarité rurale. Les conditions d'entrée de la fraction « bourg-centre » désignent les bonnes communes dans plus de 98 % des cas."
+ecrite_le = 2026-12-28
+regles = "fr-dgf-2025"

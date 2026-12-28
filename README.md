@@ -73,6 +73,7 @@ python lancer.py commune                          # an invented municipality: co
 python lancer.py continuite                       # an invented municipality under a cyberattack: its box, work on paper, back to normal
 python lancer.py collectivites                    # three invented communes, their grouping, and the prefecture that reads their acts (France, 2026)
 python lancer.py dotations                        # who gains and who loses, commune by commune, when the State's grants move (France)
+python lancer.py dotations formule                # the same grants computed by the law's own formula, commune by commune (France, 2025)
 python lancer.py fiscalite                        # declare, pay, correct and contest a tax; bring goods in (France)
 python lancer.py monde                            # countries linked by trade; add `controles` for its six checks
 python lancer.py equilibre carbone=100            # which branches grow or shrink once prices have moved

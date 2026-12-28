@@ -21,6 +21,12 @@ unknown field is refused, so a misspelt rule is never ignored.
 
 These sources were read in official summaries, not all in the statute itself: have them checked before relying on them.
 
+## dotations
+
+How a State shares its grants among its communes in one year: the envelopes, the weights, floors and ceilings, who may
+enter, and the values of a point its notes publish, kept only to compare. `calcul` names the pack that applies them. Read
+by `modules/dotations/formule.py`.
+
 ## groupements, legalite
 
 Read by `modules/collectivites`. A grouping's file gives the table of seats, the cap, the seats added when many communes had

@@ -1,0 +1,14 @@
+nom = "300 millions d'euros de plus pour la solidarité rurale et urbaine, pris par l'écrêtement, selon la formule légale"
+# Écrite le 28 décembre 2026, après avoir vu que 500 millions ne passent pas : à 1 % des recettes de chaque commune,
+# l'écrêtement prend au plus 456 millions en tout, 342 de plus qu'en 2025. Aucun autre résultat n'était connu.
+hypothese = "Entre 30 et 50 % des communes perdent, et aucune ne perd plus de 1 % de ses recettes. Les communes de moins de 2 000 habitants gagnent ensemble, celles de 2 000 à 9 999 perdent, celles de 10 000 et plus gagnent. Plus de 150 millions changent de mains. Plus de la moitié des communes écrêtées butent sur le plafond de 1 %."
+ecrite_le = 2026-12-28
+regles = "fr-dgf-2025"
+
+# In millions, split as in the attempt with 500.
+[variation]
+ecretement = 300.0
+dsu = 166.2
+bourg_centre = 40.1
+perequation = 80.3
+cible = 13.4

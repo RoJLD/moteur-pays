@@ -48,3 +48,65 @@ def test_one_commune_is_found_by_name_or_code_and_a_scenario_needs_its_hypothesi
     x.write_text('nom = "x"\nhypothese = "h"\nniveau = "fr/dotations"\n[variation]\ninconnue = 1\n', encoding="utf-8")
     with pytest.raises(ValueError, match="no grant called"):
         lire_essai(x)
+
+
+def test_an_envelope_is_shared_by_weight_between_a_floor_and_a_ceiling():
+    from modules.dotations.partage import EnveloppeImpossible, partager
+
+    assert partager(100, {"a": 1, "b": 3}).montants == {"a": 25, "b": 75}
+    p = partager(100, {"a": 1, "b": 1, "c": 1}, {"a": 10, "b": 60}, 0.9, 1.2)
+    assert p.montants == pytest.approx({"a": 12, "b": 54, "c": 34}) and p.valeur == pytest.approx(34)
+    assert partager(50, {"a": 1, "b": 1}, au_plus={"a": 5}).montants == pytest.approx({"a": 5, "b": 45})
+    with pytest.raises(EnveloppeImpossible, match="ceilings"):
+        partager(50, {"a": 1}, au_plus={"a": 5})
+    with pytest.raises(EnveloppeImpossible, match="floors"):
+        partager(50, {"a": 1}, {"a": 100}, 0.9, 1.2)
+    with pytest.raises(ValueError, match="nobody"):
+        partager(50, {})
+
+
+@pytest.fixture(scope="module")
+def legal():
+    from modules.dotations.formule import lire_regles
+    from packs.fr.dgf import calculer, communes
+
+    regles = lire_regles("fr-dgf-2025")
+    return regles, calculer(regles, communes())
+
+
+def test_the_legal_formula_finds_what_each_commune_was_paid(legal):
+    from modules.dotations.formule import ecarts
+    from packs.fr.dgf import PARTS, verses
+
+    _, c = legal
+    loin = {p: len(ecarts(c.montants[p], verses()[p], 0.01)) for p in PARTS}
+    assert loin.pop("dsu") == 11 and loin.pop("forfaitaire") <= 21
+    assert loin.pop("perequation") <= 6 and max(loin.values()) <= 4 and loin["bourg_centre"] == loin["nationale"] == 0
+    assert not ecarts(c.montants["bourg_centre"], verses()["bourg_centre"], 0.0)
+
+
+def test_the_value_of_a_point_comes_out_of_the_envelope_alone(legal):
+    from modules.dotations.formule import points_publies
+
+    regles, c = legal
+    for k, publie in points_publies(regles).items():
+        assert c.points[k] == pytest.approx(publie, rel=3e-3 if k.startswith("progression") else 1e-5), k
+
+
+def test_the_law_lets_through_300_million_but_not_500(capsys):
+    from modules.dotations.formule import DEFAUT as TROIS_CENTS
+    from modules.dotations.formule import essayer, lancer_formule, lire_essai
+
+    tous, soldes, avant, apres = essayer(lire_essai(TROIS_CENTS))
+    groupes = par_taille(tous, soldes, [0, 2000, 10000])
+    assert [round(g.solde / 1e6) for g in groupes] == [25, 8, -33]
+    assert min(soldes[b.code] / b.recettes for b in tous) > -0.01
+    assert apres.points["ecretement"] > 15 * avant.points["ecretement"]
+    assert lancer_formule([str(TROIS_CENTS.with_name("fr-500-millions-par-la-formule.toml"))]) == 0
+    assert "n'en laissent passer que 456" in capsys.readouterr().out
+
+
+def test_one_commune_computed_against_paid(capsys):
+    assert lancer_dotations(["formule", "commune=Angers"]) == 0
+    dit = capsys.readouterr().out
+    assert "29 510 360    29 510 360" in dit and "750 653       750 653" in dit
