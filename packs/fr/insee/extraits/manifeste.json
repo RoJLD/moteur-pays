@@ -1,12 +1,22 @@
 {
   "dette_trim": {
-    "titre": "Dette trimestrielle des administrations publiques au sens de Maastricht - Ensemble, Md€",
-    "source": "Insee, série 010777616",
+    "titre": "Dette trimestrielle des administrations publiques au sens de Maastricht, Md€",
+    "source": "Insee, Banque de données macroéconomiques",
     "producteur": "Insee",
     "licence": "Licence Ouverte 2.0 : https://www.insee.fr/fr/information/2008466",
-    "url": "https://www.insee.fr/fr/statistiques/serie/010777616",
+    "url": "https://api.insee.fr/series/BDM/V1/data/SERIES_BDM/010777616?startPeriod=2010-Q1",
     "extrait_le": "2026-12-28",
-    "observations": 7,
-    "sha256": "d4b7feb13790116bd977264fe699203167813f8f598035fc6a7feeb51f18bb5d"
+    "observations": 67,
+    "sha256": "0d358b8e14eec452d5d7df9229dabe2b54f562bc6035ad15beb75c883b7e465e"
+  },
+  "comptes_trim": {
+    "titre": "Solde public et intérêts versés, M€ corrigés des saisons, et dette en % du PIB, trimestriel",
+    "source": "Insee, Banque de données macroéconomiques",
+    "producteur": "Insee",
+    "licence": "Licence Ouverte 2.0 : https://www.insee.fr/fr/information/2008466",
+    "url": "https://api.insee.fr/series/BDM/V1/data/SERIES_BDM/011794759+011794584+010777608?startPeriod=2010-Q1",
+    "extrait_le": "2026-12-28",
+    "observations": 201,
+    "sha256": "39620ee4385e932b684a507e8bb165f6a7f5d17f3e07ed1b19c652b83b79faea"
   }
 }

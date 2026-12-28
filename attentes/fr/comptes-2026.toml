@@ -1,0 +1,38 @@
+# Frozen before the publication and never changed since: see modules/attentes/README.md.
+
+annee = 2026
+fige_le = 2026-12-28
+publication = "L'Insee annonce la dette de fin 2026 pour le 26 mars 2027"
+
+[attendu]  # M€: debt 118.9 % of GDP, deficit 5.4 %; then the debt in 2030, % of GDP
+pib = 3047886
+dette = 3624697
+deficit = 164586
+interets = 72928
+dette_horizon = 126.79
+
+[marges]  # points of GDP that eight past years out of ten did not exceed
+dette = 1.3  # when the debt is supposed to rise by the deficit alone
+deficit = 0.2  # when a year is judged on its first three quarters
+
+[auteurs]  # who made each assumption
+croissance = "la nôtre, d'après les deux premiers trimestres"
+interets = "notre calcul, avec le taux à dix ans moyen de janvier à novembre"
+deficit_hors_interets = "déduit du déficit de 5,4 % repris au Sénat"
+
+[depart]  # M€ and fractions
+annee = 2025
+pib = 2991056.0
+dette = 3460111.0
+interets = 65721.0
+dette_precedente = 3306097.0
+part_courte = 0.09282303371192427
+part_refinancee = 0.0781717864000283
+taux_court = 0.022000000000000002
+recettes = 0.5223974409038146
+
+[trajectoire]  # 2026 to 2030; a year without a targeted deficit keeps the primary balance of the last one
+croissance = [0.019, 0.027000000000000003, 0.03, 0.03, 0.03]
+taux_long = [0.04, 0.043, 0.043, 0.043, 0.043]
+taux_court = [0.022000000000000002, 0.03, 0.03, 0.03, 0.03]
+deficit_vise = [0.054000000000000006, 0.05]

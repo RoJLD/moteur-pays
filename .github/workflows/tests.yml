@@ -22,6 +22,12 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
+      - name: Refuse a change to an expectation already frozen
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch -q --depth=1 origin "$GITHUB_BASE_REF"
+          touches=$(git diff --name-only --no-renames --diff-filter=MDT FETCH_HEAD HEAD -- attentes)
+          test -z "$touches" || { echo "::error::Une attente figée ne se modifie pas : $touches"; exit 1; }
       - run: pip install pytest==9.1.1 ruff==0.16.9
       - run: ruff check .
       - run: ruff format --check .

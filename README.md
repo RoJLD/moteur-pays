@@ -102,6 +102,7 @@ easy to change; no generator is built.
 | `reformes/` | reforms: the format of a plan, plus who gets or pays |
 | `traites/` | treaties and pledges: who is bound, since when, and to what |
 | `scenarios/` | one parameter file per trial |
+| `attentes/` | what we expected of the public accounts, frozen before they come out and never changed |
 | `ecran/` | the prototype's screens |
 | `app/` | the app where a group proposes, consults, debates, votes, publishes, answers requests and keeps its documents, registers and books, buys, grants, collects taxes, pays staff, calculates from the published rules, asks an AI, or runs an association or a town hall; how it protects its members is in its README |
 

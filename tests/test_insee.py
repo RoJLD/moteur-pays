@@ -1,37 +1,26 @@
-import json
-
 import pytest
 
 from packs import bce
 from packs.fr import insee, pack
 
-
-def reponse(lignes: str, **fiche) -> str:
-    serie = {"idbank": insee.SERIE, "uniteMesure": "EUROS", "uniteMuliplicateur": 9, "titre": insee.TITRE} | fiche
-    return json.dumps({"series": [serie], "html": f"<table><thead><tr></tr></thead><tbody>{lignes}</tbody></table>"})
+SERIES = {"1": ("Dette - Ensemble", "9")}
 
 
-def ligne(annee: str, trimestre: str, valeur: str) -> str:
-    return f'<tr>\n <td>{annee}</td>\n <td>{trimestre}</td>\n <td class="nombre">{valeur}</td>\n</tr>'
+def reponse(titre="Dette - Ensemble - Base 2020", puissance="9", code="1") -> str:
+    obs = '<Obs TIME_PERIOD="2026-Q3" OBS_VALUE="3631.2"/><Obs TIME_PERIOD="2026-Q4" OBS_VALUE="NaN"/>'
+    return f'<m:D xmlns:m="m"><m:S><Series IDBANK="{code}" TITLE_FR="{titre}" UNIT_MULT="{puissance}">{obs}</Series></m:S></m:D>'
 
 
-def test_the_table_is_read_as_published():
-    texte = reponse(ligne("2026", "T3", "3 631,2") + ligne("2026", "T2", "(r) 3\u202f593,8"))
-    assert insee.lire_reponse(texte) == [(insee.SERIE, "2026-Q3", "3631.2"), (insee.SERIE, "2026-Q2", "3593.8")]
+def test_the_series_is_read_as_published():
+    assert insee.lire_reponse(reponse(), SERIES) == [("1", "2026-Q3", "3631.2")]
 
 
 @pytest.mark.parametrize(
-    "texte",
-    [
-        reponse(ligne("2026", "T3", "3 631,2"), uniteMuliplicateur=6),
-        reponse(ligne("2026", "T3", "3 631,2"), titre="Dette nette"),
-        reponse(ligne("2026", "T3", "3 631,2") + "<tr><td>2026</td></tr>"),
-        reponse(""),
-    ],
+    "texte", [reponse(puissance="6"), reponse(titre="Dette nette"), reponse(code="2"), '<m:D xmlns:m="m"></m:D>']
 )
 def test_an_unexpected_answer_is_refused(texte):
     with pytest.raises(RuntimeError):
-        insee.lire_reponse(texte)
+        insee.lire_reponse(texte, SERIES)
 
 
 def test_insee_and_the_ecb_agree_but_for_what_insee_revised_since():

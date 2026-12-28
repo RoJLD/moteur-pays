@@ -5,7 +5,8 @@
 
 Files change in place, for `git diff` to show; nothing is committed here. The report, in French, goes to
 `sorties/rafraichissement.md`. A source that fails leaves its extracts as they were and is named in the report, and the
-exit code is then 1. `.github/workflows/donnees.yml` runs this twice a month and opens a pull request.
+exit code is then 1. `.github/workflows/donnees.yml` runs this twice a month, and every working day for `PUBLICATIONS`, and
+opens a pull request. When an expectation of `attentes/` meets its figure, the report starts with the comparison.
 """
 
 import contextlib
@@ -153,6 +154,7 @@ def differences(avant: dict[Path, bytes]) -> list[str]:
 
 def mesurer() -> dict:
     """The headline results and the checks of every country, with the files as they are now."""
+    from modules.attentes.comptes import messages
     from modules.dette_publique.controles import controler
     from modules.dette_publique.dynamique import Reglages, projeter
     from modules.dette_publique.scenarios import base, charger_pack
@@ -182,7 +184,7 @@ def mesurer() -> dict:
     for p in plans().values():
         for code, ratio in dette(p).par_ecole.items():
             resultats[f"France, plan « {p.nom} », école {ecoles()[code].nom}, dette 2035"] = ratio
-    return {"resultats": resultats, "controles": controles, "avertissements": avertissements}
+    return {"resultats": resultats, "controles": controles, "avertissements": avertissements, "attentes": messages()}
 
 
 def _mesurer_a_part() -> dict:
@@ -218,6 +220,10 @@ def rapport(donnees: list[str], avant: dict, apres: dict, echecs: dict[str, str]
         if "erreur" in avant:
             t += [f"Le moteur ne tournait pas avec les données d'avant (`{avant['erreur']}`) : tout apparaît comme nouveau.", ""]
             avant = {"resultats": {}, "controles": {}}
+        # A publication we had an expectation for comes first: it is what the reader waits for.
+        for nom, message in apres.get("attentes", {}).items():
+            if message != avant.get("attentes", {}).get(nom):
+                t += [message]
         t += ["## Résultats qui changent", ""]
         x, y = avant["resultats"], apres["resultats"]
         change = [n for n in {**x, **y} if _pourcent(x.get(n)) != _pourcent(y.get(n))]
