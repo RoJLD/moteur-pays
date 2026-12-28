@@ -50,3 +50,22 @@ haut = 0.08
 source = "Ortega, Osbat et Rubene, « The transmission of exchange rate changes to euro area inflation », Bulletin économique de la BCE, 3/2020 : une dépréciation de 1 % relève l'indice des prix à la consommation d'environ 0,04 % en un an, estimation qui n'est pas toujours différente de zéro"
 url = "https://www.ecb.europa.eu/pub/economic-bulletin/articles/2020/html/ecb.ebart202003_01~7fc0abdec2.en.html"
 note = "Estimée pour la zone euro et appliquée ici à tous les pays. Bas : zéro, que l'article n'écarte pas. Haut : le double, fourchette choisie."
+
+[reaction_change_taux]
+nom = "Hausse de la monnaie, en %, quand les taux du pays montent de 1 point de plus que ceux des autres"
+valeur = 3.6
+bas = 2.5
+haut = 5.9
+source = "Curcuru, « The Sensitivity of the U.S. Dollar Exchange Rate to Changes in Monetary Policy Expectations », IFDP Notes, Réserve fédérale, 2017 : le dollar gagne 3,61 % sur l'euro par point de surprise sur le taux attendu à deux ans, de 2002 à 2017 (tableau 2)"
+url = "https://www.federalreserve.gov/econres/notes/ifdp-notes/the-sensitivity-of-the-us-dollar-exchange-rate-to-changes-in-monetary-policy-expectations-20170922.pdf"
+note = "Mesurée du midi d'une annonce de la Fed au midi suivant, et tenue ici tant que l'écart de taux dure : rien dans la note ne le dit. Bas : le bas de la fourchette que la note donne pour la plupart des monnaies. Haut : la même mesure sur l'écart de taux entre dollar et euro depuis 2010 (5,92, tableau 3). Estimée pour le dollar et appliquée à toute monnaie."
+
+[contagion_taux_longs]
+nom = "Hausse du taux long des autres pays, en point, quand celui des États-Unis monte de 1 point"
+valeur = 0.40
+bas = 0.0
+haut = 0.60
+sources = ["us"]  # the countries whose rates the others catch; no figure was read for any other
+source = "Siena et Szczerbowicz, « Spillovers to the euro area from a sudden rise in the US term premium », Banque de France, bloc-notes Éco n° 53, 2018 : une hausse de 100 points de base de la prime de terme américaine est associée à 40 points de base en zone euro"
+url = "https://www.banque-france.fr/en/publications-and-statistics/publications/spillovers-euro-area-sudden-rise-us-term-premium"
+note = "L'hypothèse de simulation des auteurs, pour la prime de terme et la zone euro ; appliquée ici à toute hausse des taux américains, et au Japon et à la Corée du Sud faute de chiffre propre. Bas : aucune contagion. Haut : fourchette choisie."

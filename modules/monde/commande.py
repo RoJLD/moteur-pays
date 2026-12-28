@@ -6,7 +6,19 @@ from pathlib import Path
 from modules.dette_publique.scenarios import charger_pack, multiplicateurs
 from modules.monde.commerce import RESTE
 from modules.monde.controles import controler, effet
-from modules.monde.essai import CANAUX, DEFAUT, Essai, changes, construire, creances, emprunts, hypotheses, lancer, lire_essai
+from modules.monde.essai import (
+    CANAUX,
+    DEFAUT,
+    Essai,
+    changes,
+    construire,
+    contagions,
+    creances,
+    emprunts,
+    hypotheses,
+    lancer,
+    lire_essai,
+)
 from modules.monde.regles_budgetaires import lire
 from packs.monde import donnees
 
@@ -17,7 +29,7 @@ def afficher_essai(essai: Essai) -> None:
     central = multiplicateurs()["central"]["valeur"]
     monde, annees, matrice = lancer(essai, multiplicateur=central)
     seul = lancer(essai, liens=False, multiplicateur=central)[0]
-    reference = lancer(replace(essai, chocs={}), liens=False, multiplicateur=central)[0]
+    reference = lancer(replace(essai, chocs={}, chocs_taux={}), liens=False, multiplicateur=central)[0]
     en_jeu = changes(essai, annees)
     print(f"{essai.nom}\nHypothèse écrite avant l'essai : {essai.hypothese}\n")
     print(f"Liens : {' ; '.join(CANAUX[c] for c in essai.canaux)}.")
@@ -31,6 +43,7 @@ def afficher_essai(essai: Essai) -> None:
             {a for choc in essai.chocs.values() for a in choc}
             | {a for e in essai.emprunts.values() for a in e}
             | {a for par_an in essai.cours.values() for a in par_an}
+            | {a for par_an in essai.chocs_taux.values() for a in par_an}
         )
         & set(annees)
     )
@@ -52,8 +65,17 @@ def afficher_essai(essai: Essai) -> None:
     print(f"{'':14}{'PIB seul':>10}{'PIB relié':>11}{'exportations':>14}{'taux':>8}")
     for c in essai.pays:
         recu = monde.recus[c]
-        vendu, taux = 100 * moyenne(recu.exportations), 100 * moyenne(recu.taux)
+        # The rate a union adds, and what the long rate alone catches from another country.
+        vendu, taux = (
+            100 * moyenne(recu.exportations),
+            100 * (moyenne(recu.taux) + (moyenne(recu.taux_long) if recu.taux_long else 0.0)),
+        )
         print(f"{noms[c]:14}{pib(seul, c):10.3f}{pib(monde, c):11.3f}{vendu:14.3f}{taux:8.3f}")
+    if sources := contagions(essai, annees):
+        k = hypotheses()["contagion_taux_longs"]
+        qui = ", ".join(noms[s.source] for s in sources)
+        print(f"\nTaux longs : {k[essai.cas]} point ailleurs par point de hausse des taux de {qui}. {k['source']}.")
+        print("La colonne taux est ce que les autres ajoutent au taux long de chacun ; la hausse propre d'un pays n'y est pas.")
     if en_jeu:
         afficher_changes(essai, en_jeu, monde, annees, matrice, noms, moyenne, periode)
     communs = emprunts(essai, construire(essai, central)[0], annees)
@@ -82,8 +104,12 @@ def afficher_essai(essai: Essai) -> None:
         print(f"Repère publié : {r.repere} %, au plus {r.haut} %. {r.source}")
         print(f"Réaction des importations : {hypotheses()['elasticite_importations']['source']}")
     if en_jeu:
-        print("\nLes monnaies bougent parce que le scénario le dit : rien ici ne dit pourquoi, ni ce qu'en font les taux.")
-        print("Ni effet des taux sur l'activité, ni mouvement de capitaux. Maquette, pas un chiffrage.")
+        if "taux_change" in essai.canaux:
+            print("\nSeule la hausse de taux écrite dans le scénario fait bouger une monnaie : ni le taux commun d'une union,")
+            print("ni les échanges, ni les capitaux ne le font. Ni effet des taux sur l'activité. Maquette, pas un chiffrage.")
+        else:
+            print("\nLes monnaies bougent parce que le scénario le dit : rien ici ne dit pourquoi, ni ce qu'en font les taux.")
+            print("Ni effet des taux sur l'activité, ni mouvement de capitaux. Maquette, pas un chiffrage.")
     else:
         print("\nNi prix, ni taux de change, ni effet des taux sur l'activité. Maquette, pas un chiffrage.")
 
@@ -91,7 +117,7 @@ def afficher_essai(essai: Essai) -> None:
 def afficher_changes(essai: Essai, en_jeu, monde, annees, matrice, noms: dict[str, str], moyenne, periode: str) -> None:
     """What the currencies that move do to each country's trade and prices, then to what its residents hold abroad."""
     h = hypotheses()
-    bouge = ", ".join(f"{m} {max(par_an.values(), key=abs):+.0f} % au plus" for m, par_an in essai.cours.items())
+    bouge = ", ".join(f"{m} {100 * max(serie, key=abs):+.1f} % au plus" for m, serie in en_jeu.cours.items())
     print(f"\nMonnaies qui bougent contre celles qui ne bougent pas : {bouge}")
     print(f"{periode}, en % : la monnaie contre celles des partenaires, puis ce que les prix font aux échanges")
     print(f"{'':14}{'monnaie':>9}{'ventes':>9}{'achats':>9}{'solde, % PIB':>14}{'prix conso':>12}")
@@ -109,9 +135,12 @@ def afficher_changes(essai: Essai, en_jeu, monde, annees, matrice, noms: dict[st
     print("La même étude trouve en moyenne 1,5 % du PIB de solde extérieur pour 10 % de change, sur tout le commerce d'un pays.")
     print(f"Prix : {r[essai.cas]} % par % de change. {r['source']}.")
     print("Le commerce entre pays d'une même monnaie ne bouge pas ; le reste du monde est en euros pour sa part connue.")
+    if "taux_change" in essai.canaux:
+        t = h["reaction_change_taux"]
+        print(f"Monnaie : {t[essai.cas]} % par point de taux de plus que les autres. {t['source']}.")
     c = creances(essai)
-    fin = max(a for par_an in essai.cours.values() for a in par_an)
-    cours = {p: essai.cours.get(en_jeu.monnaies[p], {}).get(fin, 0.0) / 100 for p in essai.pays}
+    fin = annees[-1]
+    cours = {p: en_jeu.cours.get(en_jeu.monnaies[p], (0.0,))[-1] for p in essai.pays}
     print(
         f"\nCe que les titres publics détenus à l'étranger gagnent en valeur avec les monnaies de {fin}, en % du PIB du détenteur"
     )
