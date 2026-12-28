@@ -12,15 +12,14 @@ from pathlib import Path
 
 from modules.etages.etage import Membre
 from packs.commun import Dossier
-from packs.format import Livre
+from packs.etages_par_fiche import membres_par_plan
 from packs.fr.donnees_publiques import exporter, fiche
 from packs.fr.local import DOSSIER as DOSSIER_LOCAL
-from packs.fr.local import _flux, _table
+from packs.fr.local import _table
 
 RACINE = Path(__file__).parent / "etages"
 CHAMPS = ("ident", "compte", "d", "c", "od", "oc")
 SOMMES = "sum(obnetdeb) as d,sum(obnetcre) as c,sum(oobdeb) as od,sum(oobcre) as oc"
-CAPITAL = {"P5", "NP", "D9", "F4", "F5"}  # operations of the investment section; every other one is current
 
 
 def dossier(code: str) -> Dossier:
@@ -59,37 +58,11 @@ def extraire(code: str) -> None:
 
 
 def membres(code: str) -> list[Membre]:
-    """Each authority's current receipts and spending, the principal it repays, and what the State hands it, by kind."""
-    e, d = fiche_etage(code), dossier(code)
-    noms = {x["ident"]: x["nom"] for x in d.lire_table("membres")}
-    sortes = {detail: sorte for sorte, details in e["transferts"].items() for detail in details}
-    par_membre: dict[str, list[dict[str, str]]] = {}
-    for x in d.lire_table("balances"):
-        par_membre.setdefault(x["ident"], []).append(x)
-    sortie = []
-    for ident, lignes in par_membre.items():
-        livre = Livre()
-        _flux(livre, ident, lignes)
-        # Principal repaid: what is paid back on the debt accounts, order entries taken off, the accounts left out aside.
-        remboursement = sum(
-            float(x["d"] or 0) - float(x["od"] or 0)
-            for x in lignes
-            if x["compte"].startswith(e["dette"]["comptes"])
-            and not x["compte"].startswith(tuple(e["dette"]["hors_remboursement"]))
-        )
-        recettes = depenses = 0.0
-        recus = dict.fromkeys(e["transferts"], 0.0)
-        for (_, de, vers, operation, _, detail, _), montant in livre.montants.items():
-            if operation in CAPITAL:
-                continue
-            if vers == ident:
-                recettes += montant
-                if de == e["au_dessus"] and detail in sortes:
-                    recus[sortes[detail]] += montant
-            else:
-                depenses += montant
-        sortie.append(Membre(noms[ident].removeprefix(e.get("prefixe", "")), recettes, depenses, remboursement, recus))
-    return sorted(sortie, key=lambda m: m.nom)
+    """Each authority's current receipts and spending, the principal it repays, and what the State hands it, by kind.
+
+    The level's own file says how its accounts add up; `packs/etages_par_fiche` reads them by the chart's rules.
+    """
+    return membres_par_plan(f"fr/etages/{code}")
 
 
 def ecarts_au_total(code: str) -> dict[str, float]:

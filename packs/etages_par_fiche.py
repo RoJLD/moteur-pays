@@ -5,7 +5,8 @@ python -m packs.etages_par_fiche us/etages/comtes us/etages/villes      # freeze
 The file is a long table, one amount a line: who, which group of lines, which item, how much. It may be of fixed width
 or CSV, alone or inside a zip. `[lecture]` says where each field is, which group to keep and what unit amounts are in;
 `[formules]` says which items add up to receipts, spending and capital outlay; `[transferts]` names the items that come
-from above. A source that is not such a table, or whose reading takes rules of its own, still needs a reader of its own.
+from above. Accounts kept by a chart of accounts are added up by `membres_par_plan`, from the chart's rules that the
+level's file names. A source that is neither still needs a reader of its own.
 """
 
 import csv
@@ -111,6 +112,60 @@ def membres(etage: str) -> list[Membre]:
         if cle != e["lecture"].get("ensemble") and s["recettes"]:
             sortie.append(Membre(noms[cle], s["recettes"], s["depenses"] - s["capital"], 0.0, {k: s[k] for k in e["transferts"]}))
     return sortie
+
+
+def _plus_long(code: str, regles: dict):
+    return next((regles[code[:n]] for n in range(len(code), 0, -1) if code[:n] in regles), None)
+
+
+def membres_par_plan(etage: str) -> list[Membre]:
+    """Members whose accounts follow a chart of accounts: the level's file names the chart's rules and how to read them.
+
+    The frozen table has, for each member and account, what was debited and credited and, of those, the entries that
+    only move amounts inside the budget, which are taken off. The longest prefix of an account gives its rule: its name,
+    its kind of operation, whether it is a receipt or a payment, and who the other party is.
+    """
+    e, d = fiche_etage(etage), dossier(etage)
+    plan = e["plan"]
+    chemin = RACINE / plan["regles"]
+    regles = Dossier(chemin.parent).toml(chemin.name)
+    noms = {x["ident"]: x["nom"] for x in d.lire_table("membres")}
+    sortes = {detail: sorte for sorte, details in e["transferts"].items() for detail in details}
+    hors_dette = tuple(e["dette"]["hors_remboursement"])
+    sommes: dict[str, dict] = {}
+    for x in d.lire_table("balances"):
+        m = sommes.setdefault(
+            x["ident"], {"recettes": 0.0, "depenses": 0.0, "remboursement": 0.0} | dict.fromkeys(e["transferts"], 0.0)
+        )
+        compte = x["compte"]
+        debit, credit = float(x["d"] or 0) - float(x["od"] or 0), float(x["c"] or 0) - float(x["oc"] or 0)
+        # Principal repaid: what is paid back on the debt accounts, the accounts the file leaves out aside.
+        if compte.startswith(e["dette"]["comptes"]) and not compte.startswith(hors_dette):
+            m["remboursement"] += debit
+        if compte[0] not in plan["classes"] or _plus_long(compte, regles["hors_flux"]) or not (debit or credit):
+            continue
+        regle = _plus_long(compte, regles["comptes"])
+        if regle is None or regle["operation"] in plan["capital"]:
+            continue
+        sens = regle.get("sens", "depense" if compte[0] in plan["classes_de_depense"] else "recette")
+        if sens != "recette":
+            m["depenses"] += debit - (0 if sens == "deux" else credit)
+        if sens != "depense":
+            recu = credit - (0 if sens == "deux" else debit)
+            m["recettes"] += recu
+            if regle.get("autre") == plan["au_dessus"] and regle["nom"] in sortes:
+                m[sortes[regle["nom"]]] += recu
+    sortie = [
+        Membre(
+            noms[k].removeprefix(e.get("prefixe", "")),
+            m["recettes"],
+            m["depenses"],
+            m["remboursement"],
+            {s: m[s] for s in e["transferts"]},
+        )
+        for k, m in sommes.items()
+    ]
+    return sorted(sortie, key=lambda m: m.nom)
 
 
 def ecarts_au_total(etage: str) -> dict[str, float]:

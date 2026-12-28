@@ -41,13 +41,30 @@ class Etat:
     sans_parent: tuple[str, ...] = ()
 
 
+MEME_NOM = "meme_nom"  # a member hangs from the member above that has its name; any other word names one member above
+
+
 def lien(de: str, vers: str) -> dict:
+    """How a level hangs from another: the kinds of money that come from it, and how a member finds its parent."""
     liens = fiche(vers).get("liens", {})
     if de not in liens:
         raise ValueError(f"packs/{vers}/etage.toml does not say it hangs from {de}")
-    if liens[de]["parent"] != "meme_nom":
-        raise ValueError(f"packs/{vers}/etage.toml: the only way known to find a member's parent is `meme_nom`")
-    return liens[de]
+    x = liens[de]
+    sortes = tuple(x["sortes"]) if "sortes" in x else (x["sorte"],)
+    if inconnues := set(sortes) - set(fiche(vers)["transferts"]):
+        raise ValueError(
+            f"packs/{vers}/etage.toml: a link names transfers the level does not have: {', '.join(sorted(inconnues))}"
+        )
+    return {"sortes": sortes, "parent": x["parent"]}
+
+
+def _parent(x: dict, m: Membre) -> str:
+    return m.nom if x["parent"] == MEME_NOM else x["parent"]
+
+
+def _verse(x: dict, m: Membre) -> float:
+    """What the level above hands a member, all the link's kinds together."""
+    return sum(m.recus[k] for k in x["sortes"])
 
 
 def est_chaine(chemin: Path) -> bool:
@@ -83,24 +100,31 @@ def lire_chaine(chemin: Path) -> Chaine:
     return Chaine(lire_essai(chemin, ignores={"descend", "repartit"}), descentes, tuple(sorted(repartit.items())))
 
 
-def descendre(haut: Etat, bas: list[Membre], sorte: str, parts: dict[str, float]) -> tuple[Etat, Etat]:
-    """Each member above takes its share of what it lost off what it hands its member below, never more than it hands."""
-    par_nom = {m.nom: m for m in bas}
-    apres_haut, garde, apres_bas, moins = [], dict(haut.garde), [], {}
+def descendre(haut: Etat, bas: list[Membre], x: dict, parts: dict[str, float]) -> tuple[Etat, Etat]:
+    """Each member above takes its share of what it lost off what it hands its members below, never more than it hands.
+
+    Among several members below, and among several kinds of money, it is taken in proportion to what each gets.
+    """
+    siens: dict[str, list[Membre]] = {}
+    for m in bas:
+        siens.setdefault(_parent(x, m), []).append(m)
+    apres_haut, garde, moins = [], dict(haut.garde), {}
     for m in haut.apres:
-        enfant = par_nom.get(m.nom)
-        retenu = min(parts[m.nom] * haut.recu_en_moins[m.nom], enfant.recus[sorte]) if enfant else 0.0
+        tout = sum(_verse(x, enfant) for enfant in siens.get(m.nom, []))
+        retenu = min(parts[m.nom] * haut.recu_en_moins[m.nom], tout)
         apres_haut.append(replace(m, depenses=m.depenses - retenu))
         garde[m.nom] -= retenu
-        if enfant:
-            moins[enfant.nom] = retenu
-    parents = {m.nom for m in haut.avant}
+        for enfant in siens.get(m.nom, []):
+            moins[enfant.nom] = retenu * _verse(x, enfant) / tout if tout else 0.0
+    apres_bas = []
     for m in bas:
-        retenu = moins.get(m.nom, 0.0)
-        apres_bas.append(replace(m, recettes=m.recettes - retenu, recus=m.recus | {sorte: m.recus[sorte] - retenu}))
-    bas_etat = Etat(bas, apres_bas, {m.nom: moins.get(m.nom, 0.0) for m in bas}, {m.nom: moins.get(m.nom, 0.0) for m in bas},
-                    tuple(m.nom for m in bas if m.nom not in parents))  # fmt: skip
-    return replace(haut, apres=apres_haut, garde=garde), bas_etat
+        retenu, verse = moins.get(m.nom, 0.0), _verse(x, m)
+        recus = m.recus | {k: m.recus[k] - (retenu * m.recus[k] / verse if verse else 0.0) for k in x["sortes"]}
+        apres_bas.append(replace(m, recettes=m.recettes - retenu, recus=recus))
+    porte = {m.nom: moins.get(m.nom, 0.0) for m in bas}
+    parents = {m.nom for m in haut.avant}
+    sans_parent = tuple(m.nom for m in bas if _parent(x, m) not in parents)
+    return replace(haut, apres=apres_haut, garde=garde), Etat(bas, apres_bas, porte, dict(porte), sans_parent)
 
 
 def lancer_chaine(chaine: Chaine) -> dict[str, Etat]:
@@ -110,27 +134,31 @@ def lancer_chaine(chaine: Chaine) -> dict[str, Etat]:
     etats = {chaine.essai.etage: Etat(avant, apres, perdu, dict(perdu))}
     repartit = dict(chaine.repartit)
     for d in chaine.descentes:
-        bas, sorte = membres(d.vers), lien(d.de, d.vers)["sorte"]
         if d.part is not None:
             parts = dict.fromkeys(etats[d.de].recu_en_moins, d.part)
         else:
-            parts = _en_proportion(chaine, d, repartit[d.de], {m.nom: m.recus[sorte] for m in bas})
-        etats[d.de], etats[d.vers] = descendre(etats[d.de], bas, sorte, parts)
+            parts = _en_proportion(chaine, d, repartit[d.de], list(etats[d.de].recu_en_moins))
+        etats[d.de], etats[d.vers] = descendre(etats[d.de], membres(d.vers), lien(d.de, d.vers), parts)
     return etats
 
 
-def _en_proportion(chaine: Chaine, d: Descente, part: float, verse_ici: dict[str, float]) -> dict[str, float]:
+def _en_proportion(chaine: Chaine, d: Descente, part: float, parents: list[str]) -> dict[str, float]:
     """For each member above, the share of its loss that goes to this level: what it hands here over what it hands every
     level below it that the chain names."""
-    verse_partout: dict[str, float] = {}
+    verse_ici, verse_partout = dict.fromkeys(parents, 0.0), dict.fromkeys(parents, 0.0)
     for autre in chaine.descentes:
         if autre.de == d.de:
-            sorte = lien(autre.de, autre.vers)["sorte"]
+            x = lien(autre.de, autre.vers)
             for m in membres(autre.vers):
-                verse_partout[m.nom] = verse_partout.get(m.nom, 0.0) + m.recus[sorte]
-    return {nom: part * verse_ici.get(nom, 0.0) / tout if tout else 0.0 for nom, tout in verse_partout.items()} | {
-        nom: 0.0 for nom in {m.nom for m in membres(d.de)} - set(verse_partout)
-    }
+                if (parent := _parent(x, m)) in verse_partout:
+                    verse_partout[parent] += _verse(x, m)
+                    if autre.vers == d.vers:
+                        verse_ici[parent] += _verse(x, m)
+    return {nom: part * verse_ici[nom] / tout if tout else 0.0 for nom, tout in verse_partout.items()}
+
+
+def _liste(noms: list[str]) -> str:
+    return ", ".join(noms) if len(noms) <= 8 else f"{len(noms)} membres, dont {', '.join(noms[:3])}"
 
 
 def controler_chaine(chaine: Chaine) -> list[Controle]:
@@ -151,13 +179,14 @@ def controler_chaine(chaine: Chaine) -> list[Controle]:
     lignes = []
     for d in chaine.descentes:
         e = etats[d.vers]
+        x = lien(d.de, d.vers)
         parents = {m.nom for m in etats[d.de].avant}
-        sans_enfant = sorted(parents - {m.nom for m in e.avant})
+        sans_enfant = sorted(parents - {_parent(x, m) for m in e.avant})
         garde = "" if d.part is None else ", qui gardent donc leur part"
         note = "; ".join(
             x for x in (
                 f"sans membre au-dessus : {', '.join(e.sans_parent)}" if e.sans_parent else "",
-                f"au-dessus sans membre ici{garde} : {', '.join(sans_enfant)}" if sans_enfant else "",
+                f"au-dessus sans membre ici{garde} : {_liste(sans_enfant)}" if sans_enfant else "",
             ) if x
         )  # fmt: skip
         relies = len(e.avant) - len(e.sans_parent)
