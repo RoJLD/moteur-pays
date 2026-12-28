@@ -37,7 +37,14 @@ TACHES = {
     "budget": ("packs.fr.budget_etat", "extraire"),
     "local": ("packs.fr.local", "extraire"),
     "etages": ("packs.fr.etages", "regions", "departements"),
-    "etages_us": ("packs.us.etages", "etats", "collectivites", "comtes", "villes", "districts_scolaires"),
+    "etages_us": ("packs.us.etages", "etats"),
+    "etages_fiches": (
+        "packs.etages_par_fiche",
+        *(
+            f"us/etages/{k}"
+            for k in ("collectivites", "comtes", "villes", "communes", "districts_scolaires", "districts_speciaux")
+        ),
+    ),
     "services": ("packs.fr.services",),
     "annuaire": ("packs.fr.annuaire", "extraire"),
     "flux": ("packs.flux_publics",),

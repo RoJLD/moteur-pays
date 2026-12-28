@@ -235,7 +235,44 @@ hands each (`[repartit]` in the scenario, in place of a share for each step). **
 The proportion mends Tennessee, where counties run the schools and are in the chain. It does not mend New England:
 Connecticut and Rhode Island have no counties, their schools belong to towns, and towns are not in the chain, so the
 whole share still lands on a few districts. A proportion is only as good as the list of levels it is taken over.
-Towns and cities are the levels to add next.
+
+So cities and townships were added, townships with one more file, `packs/us/etages/communes`, and a third scenario,
+its hypothesis committed first. No figure of cities or townships had been read; the two earlier chains were known.
+
+```
+python lancer.py etages scenarios/chaines/us-aide-sociale-descend-quatre-sortes.toml
+```
+
+Same cut, same 70 %, split over school districts, counties, cities and townships. **Every part held.**
+
+- Districts lose 3.8 to 4.5 % together and cities 0.8 to 2 %: 4.26 % and 1.15 %. Counties lose 1.98 %, townships 1.36 %.
+- No state's districts lose more than 12 %, Connecticut's and Rhode Island's under 10 %: the most is New Mexico at
+  10.9 %; Connecticut 4.2 %, Rhode Island 3.5 %, Massachusetts 4.5 %, Tennessee 5.9 %.
+- At least three of the five hardest hit among Arizona, New Mexico, Kentucky, Louisiana, Oklahoma, West Virginia and
+  Maine: four are, New Mexico, West Virginia, Kentucky and Oklahoma, with Arkansas.
+- No state takes off all it hands one kind of government: none does.
+- Districts of eight to ten states then spend more than their receipts: ten, against seven before.
+
+With every kind of general government in the list, the outliers go: what New England's towns and cities receive for
+their schools now takes its share. Special districts are still left out, and so is the District of Columbia, which
+has no state above it.
+
+## A level's file that says how to read its source
+
+The local governments of the United States no longer have a reader written for them. Their `etage.toml` names
+`packs/etages_par_fiche` as reader and says under `[lecture]` where the source is, whether it is of fixed width or CSV,
+alone or in a zip, where each field sits, which group of lines to keep and what unit amounts are in; `[formules]` lists
+the items that add up to receipts, spending and capital outlay; `[lecture.noms]` says where members' names come from.
+Moving the five levels to it changed no figure: every member is the same to the cent as with the reader it replaces.
+Special districts were then added with a file alone, `packs/us/etages/districts_speciaux`, and no line of code.
+
+```
+python -m packs.etages_par_fiche us/etages/districts_speciaux
+```
+
+What it does not do: the source must be a long table, one amount a line, by member and by item. The states' own
+table is a workbook laid out for reading, France's accounts take the rules of a chart of accounts, and the Union's
+members take figures from their engines: those three keep readers of their own.
 
 Four checks, written with the code before the first run. Three judge the calculation and pass: what is lost at the
 top is what all levels bear in the end, 71.7 billion dollars; with shares at zero nothing comes down; nobody receives

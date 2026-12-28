@@ -1,12 +1,12 @@
 {
   "codes": {
-    "titre": "Villes des États-Unis, par État : montants par code, 2022, en milliers de dollars",
+    "titre": "Villes des États-Unis, par État : montants par code, 2022",
+    "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2022/2022_Individual_Unit_File.zip",
     "source": "U.S. Census Bureau, Census of Governments, Survey of State and Local Government Finances, fichiers publics",
     "producteur": "U.S. Census Bureau",
     "licence": "Citer le U.S. Census Bureau comme source des données d'origine seulement, comme le demande le tableau",
-    "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2022/2022_Individual_Unit_File.zip",
     "extrait_le": "2026-12-28",
     "observations": 4268,
-    "sha256": "ca68ca0ffd50e975e05bd7fc8e91e02314bd12d31993dd70cb6b673d54e1e508"
+    "sha256": "e4187beec5a880f49f921e51c8ed947a52912c4a1b7cd46885b25ccf3e76eb95"
   }
 }

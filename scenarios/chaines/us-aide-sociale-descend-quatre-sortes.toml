@@ -1,0 +1,29 @@
+nom = "L'État fédéral verse 10 % de moins pour l'aide sociale, et chaque État répercute 70 % de sa perte sur ses districts scolaires, comtés, villes et communes, en proportion de ce qu'il leur verse"
+# Écrite le 28 décembre 2026 avant le premier essai à quatre sortes de collectivités. Les deux essais précédents étaient
+# connus en entier : ce n'est pas écrit à l'aveugle pour les districts et les comtés. Aucun chiffre des villes ni des
+# communes n'avait été lu, sauf le nombre d'États qui ont des villes.
+hypothese = "Avec les villes et les communes dans la chaîne, les districts scolaires perdent ensemble entre 3,8 et 4,5 % de leurs recettes et les villes entre 0,8 et 2 %. Aucun État ne voit ses districts perdre plus de 12 % ; ceux du Connecticut et du Rhode Island perdent moins de 10 %. Parmi les cinq États où les districts perdent le plus figurent au moins trois de cette liste : Arizona, Nouveau-Mexique, Kentucky, Louisiane, Oklahoma, Virginie-Occidentale, Maine. Aucun État ne retire à une sorte de collectivité tout ce qu'il lui verse. Les districts de huit à dix États dépensent alors en fonctionnement plus que leurs recettes."
+ecrite_le = 2026-12-28
+etage = "us/etages/etats"
+
+[baisse]
+aide_sociale = 10.0
+
+[repartit."us/etages/etats"]
+part = 70.0
+
+[[descend]]
+de = "us/etages/etats"
+vers = "us/etages/districts_scolaires"
+
+[[descend]]
+de = "us/etages/etats"
+vers = "us/etages/comtes"
+
+[[descend]]
+de = "us/etages/etats"
+vers = "us/etages/villes"
+
+[[descend]]
+de = "us/etages/etats"
+vers = "us/etages/communes"

@@ -153,10 +153,11 @@ def controler_chaine(chaine: Chaine) -> list[Controle]:
         e = etats[d.vers]
         parents = {m.nom for m in etats[d.de].avant}
         sans_enfant = sorted(parents - {m.nom for m in e.avant})
+        garde = "" if d.part is None else ", qui gardent donc leur part"
         note = "; ".join(
             x for x in (
                 f"sans membre au-dessus : {', '.join(e.sans_parent)}" if e.sans_parent else "",
-                f"au-dessus sans membre ici, qui gardent donc leur part : {', '.join(sans_enfant)}" if sans_enfant else "",
+                f"au-dessus sans membre ici{garde} : {', '.join(sans_enfant)}" if sans_enfant else "",
             ) if x
         )  # fmt: skip
         relies = len(e.avant) - len(e.sans_parent)

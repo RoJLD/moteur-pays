@@ -32,7 +32,13 @@ def fiche(etage: str) -> dict:
 
 def membres(etage: str) -> list[Membre]:
     """The level's own reader gives its members: the layer does not know where accounts come from."""
-    return import_module(fiche(etage)["lecteur"]).membres(Path(etage).name)
+    lecteur = import_module(fiche(etage)["lecteur"])
+    return lecteur.membres(cle_lecteur(lecteur, etage))
+
+
+def cle_lecteur(lecteur, etage: str) -> str:
+    """What a reader is given to find a level: its last folder, or its whole path when the reader serves any pack."""
+    return etage if getattr(lecteur, "CHEMIN_ENTIER", False) else Path(etage).name
 
 
 def lire_essai(chemin: Path, ignores: frozenset[str] | set[str] = frozenset()) -> Essai:
