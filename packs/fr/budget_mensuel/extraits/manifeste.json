@@ -1,0 +1,21 @@
+{
+  "totaux": {
+    "titre": "Budget de l'État : recettes, dépenses, comptes spéciaux et solde, cumul depuis janvier, M€",
+    "source": "Insee, Banque de données macroéconomiques, d'après la DGFiP",
+    "producteur": "DGFiP",
+    "licence": "Licence Ouverte 2.0 : https://www.insee.fr/fr/information/2008466",
+    "url": "https://api.insee.fr/series/BDM/V1/data/SERIES_BDM/001717257+001717256+001717258+001717255?startPeriod=2013-01",
+    "extrait_le": "2026-12-28",
+    "observations": 664,
+    "sha256": "ad7b7bca2defa1fc3d7933fb2fdee0fbd1fae0ca47848eb1387d460ee0b294fc"
+  },
+  "postes": {
+    "titre": "Budget de l'État par poste, cumul depuis janvier, en euros",
+    "source": "https://data.economie.gouv.fr/explore/dataset/situations-mensuelles-budgetaires-series-longues/",
+    "licence": "Licence Ouverte 2.0",
+    "producteur": "DGFiP",
+    "extrait_le": "2026-12-28",
+    "observations": 578,
+    "sha256": "bd817ceac2b30cc3b03def1649e9862764b67129d0180ad1e177a4e45f74d57f"
+  }
+}

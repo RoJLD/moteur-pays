@@ -30,6 +30,7 @@ PAUSE = 61.0  # seconds between two downloads from the OECD
 TACHES = {
     "fr": ("packs.fr.extraire",),
     "dette_insee": ("packs.fr.insee",),
+    "budget_mensuel": ("packs.fr.budget_mensuel",),
     "de": ("packs.de.extraire",),
     "it": ("packs.it.extraire",),
     "us": ("packs.us.extraire",),
@@ -154,7 +155,7 @@ def differences(avant: dict[Path, bytes]) -> list[str]:
 
 def mesurer() -> dict:
     """The headline results and the checks of every country, with the files as they are now."""
-    from modules.attentes.comptes import messages
+    from modules.attentes import messages
     from modules.dette_publique.controles import controler
     from modules.dette_publique.dynamique import Reglages, projeter
     from modules.dette_publique.scenarios import base, charger_pack

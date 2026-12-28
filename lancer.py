@@ -42,6 +42,7 @@ python lancer.py plans                       # every recovery plan under every s
 python lancer.py plans choc-de-taux          # the same in another world of hypotheses/mondes/
 python lancer.py evaluation      # what a reform promised and what was observed (see modules/evaluation/commande.py)
 python lancer.py attentes        # what we expected of the public accounts, frozen, and what came out (see modules/attentes/README.md)
+python lancer.py attentes figer  # freeze what we expect of the State's next monthly budget
 python lancer.py transparence    # interests, meetings and lobbying, on invented people (see modules/transparence/commande.py)
 python lancer.py regalien        # justice, police, rescue, defence, diplomacy, asylum (see modules/regalien/commande.py)
 python lancer.py etat            # what a State needs to run: staff, buildings, IT projects (see modules/etat/commande.py)
@@ -347,9 +348,13 @@ def main() -> int:
         return lancer_assistant(options)
     if demande == "plans" and len(options) <= 1:
         return afficher_plans(*(options or ["calme"]))
-    if demande == "attentes" and not options:
-        from modules.attentes.comptes import messages
+    if demande == "attentes" and options in ([], ["figer"]):
+        from modules.attentes import budget, messages
 
+        if options:
+            chemin = budget.figer_suivant()
+            print(f"Figé : {chemin.name}" if chemin else "Rien à figer : c'est déjà fait, ou le dernier détail manque.")
+            return 0
         print("\n".join(messages().values()))
         return 0
     if demande == "recul":

@@ -1,4 +1,4 @@
-# Asks every source again twice a month, and France's accounts every working day after Insee's morning releases. Opens a pull request when a figure moved. Never writes to main.
+# Asks every source again twice a month, and France's accounts and monthly budget every working day after the morning releases. Opens a pull request when a figure moved. Never writes to main.
 name: donnees
 
 on:
@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 240  # the OECD allows 60 downloads an hour, and there are about a hundred
     env:
       GH_TOKEN: ${{ github.token }}
-      SOURCES: ${{ github.event.schedule == '17 9 * * 1-5' && 'dette_insee' || '' }}  # empty: all of them
+      SOURCES: ${{ github.event.schedule == '17 9 * * 1-5' && 'dette_insee budget_mensuel' || '' }}  # empty: all of them
     steps:
       - uses: actions/checkout@v5
         with:
@@ -57,7 +57,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branche"
-          git add packs
+          python lancer.py attentes figer || echo "::warning::Le prochain budget mensuel n'a pas pu être figé."
+          git add packs attentes
           git commit -m "Refresh the data from its sources"
           git push origin "$branche"
           head -c 60000 sorties/rafraichissement.md > corps.md
