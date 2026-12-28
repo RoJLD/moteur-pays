@@ -1,7 +1,7 @@
 """The smallest country the world layer can link: today's debt projection, plus imports that follow activity.
 
-Sales abroad lift activity like any other demand, through the same multiplier as public spending. A rate set by a union
-only changes what new borrowing costs: its effect on activity is left out. Money a union borrows for the country is spent:
+Sales abroad lift activity like any other demand, through the same multiplier as public spending. A rate set by a union, or
+caught from another country, only changes what new borrowing costs: its effect on activity is left out. Money a union borrows for the country is spent:
 it lifts activity and leaves the country's own balance alone, until its part of the interest comes. What prices make
 the country buy abroad instead of at home is demand lost, through the same multiplier; consumer prices that leave their
 path are inflation, the year they move. No country is named here.
@@ -54,7 +54,8 @@ class PaysReduit:
         hausse = dict(
             zip(self.annees, ((1 + b) / (1 + a) - 1 for a, b in zip((0.0, *niveaux), niveaux, strict=False)), strict=True)
         )
-        activite, taux_an, solde_an, prix_an = [], [], [], []
+        longs = dict(zip(self.annees, recu.taux_long or zero, strict=True))
+        activite, taux_an, solde_an, prix_an, long_an = [], [], [], [], []
         for i, annee in enumerate(self.trajectoire.annees):
             solde = x.solde_an[i] if x.solde_an else 0.0
             commerce = self.ouverture * vendu.get(annee, 0.0) - self.importations * achete.get(annee, 0.0)
@@ -63,6 +64,7 @@ class PaysReduit:
             taux_an.append((x.taux_an[i] if x.taux_an else 0.0) + taux.get(annee, 0.0))
             solde_an.append(solde - paye.get(annee, 0.0))
             prix_an.append((x.prix_an[i] if x.prix_an else 0.0) + hausse.get(annee, 0.0))
+            long_an.append((x.taux_long_an[i] if x.taux_long_an else 0.0) + longs.get(annee, 0.0))
         avec = replace(
             x,
             multiplicateur=self.multiplicateur,
@@ -70,5 +72,6 @@ class PaysReduit:
             taux_an=tuple(taux_an),
             solde_an=tuple(solde_an),
             prix_an=tuple(prix_an) if recu.prix else x.prix_an,
+            taux_long_an=tuple(long_an) if recu.taux_long else x.taux_long_an,
         )
         return projeter(self.depart, self.trajectoire, avec)

@@ -1,8 +1,9 @@
 """The world layer: run every country, hand each one what the others send it, and start again until they agree.
 
 A country is anything that answers `repondre`. What it receives and returns is the whole interface between a country and
-the world. Four things are carried: trade, the interest rate that members of a currency union share, what a union
-borrows in its own name for its members, and what a currency that moves does to trade and to prices.
+the world. Five things are carried: trade, the interest rate that members of a currency union share, what a union
+borrows in its own name for its members, what a currency that moves does to trade and to prices, and the part of one
+country's rise in rates that lenders ask of the others on their long borrowing.
 Every series holds one value per year of the world's calendar. Trade and activity are fractions away from the country's
 own path (0.01 is 1 % more); rates are fractions added to the rate on new borrowing (0.01 is 1 point).
 
@@ -27,6 +28,7 @@ class Recu:
     # a fraction of the country's imports, and consumer prices away from their path.
     achats: tuple[float, ...] = ()
     prix: tuple[float, ...] = ()
+    taux_long: tuple[float, ...] = ()  # what another country's rates add to the country's long rate alone
 
 
 @dataclass(frozen=True)
@@ -82,6 +84,23 @@ class Emprunt:
 
 
 @dataclass(frozen=True)
+class Contagion:
+    """A country whose rates lenders watch: part of what its rates gain is asked of the others on their long borrowing.
+
+    The rise is the scenario's own, so nothing here depends on what the countries answer. Those who share the source's
+    currency are left out: their rates are not another country's.
+    """
+
+    source: str
+    hausse: tuple[float, ...]  # the source's rates each year, as a fraction added
+    part: float  # points of long rate elsewhere per point at the source
+    epargnes: tuple[str, ...] = ()  # the countries it does not reach
+
+    def recu(self, pays: str) -> tuple[float, ...]:
+        return tuple(0.0 if pays == self.source or pays in self.epargnes else self.part * x for x in self.hausse)
+
+
+@dataclass(frozen=True)
 class Monde:
     recus: dict[str, Recu]
     rendus: dict[str, Rendu]
@@ -99,6 +118,7 @@ def relier(
     unions: tuple[Union, ...] = (),
     emprunts: tuple[Emprunt, ...] = (),
     changes: Changes | None = None,
+    contagions: tuple[Contagion, ...] = (),
     tolerance: float = 1e-12,
     tours_max: int = 200,
 ) -> Monde:
@@ -122,7 +142,8 @@ def relier(
         {c: tuple(getattr(en_jeu, f)(c, matrice, i) for i in range(annees)) if en_jeu else zero for c in pays}
         for f in ("exportations", "importations", "prix")
     )
-    recus = {c: Recu(vendu[c], zero, recu[c], paye[c], achete[c], prix[c]) for c in pays}
+    longs = {c: tuple(sum(x) for x in zip(zero, *(k.recu(c) for k in contagions if liens), strict=True)) for c in pays}
+    recus = {c: Recu(vendu[c], zero, recu[c], paye[c], achete[c], prix[c], longs[c]) for c in pays}
     for tour in range(1, tours_max + 1):
         rendus = {c: p.repondre(recus[c]) for c, p in pays.items()}
         if not liens:
@@ -138,6 +159,7 @@ def relier(
                 paye[c],
                 achete[c],
                 prix[c],
+                longs[c],
             )
             for c in pays
         }

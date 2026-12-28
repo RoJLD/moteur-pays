@@ -430,10 +430,45 @@ With the low and high ends of both figures, French debt of 2035 is 3.8 to 5.6 po
 What holders gain or lose is a reading (`Creances.reevaluation`), as if each debt were all in its issuer's currency: it
 changes neither what holders spend nor any rate.
 
-**What is still missing of "prices, exchange rates and capital".** A currency moves because the scenario says so: no
-interest rate, no trade balance and no flow of capital moves it. A country's rate does not reach another's outside a
-union. Export prices in the seller's money, the terms of trade and energy priced in dollars are not there. Everything
-happens the year the currency moves, when the study finds most, not all, of the effect within a year.
+Export prices in the seller's money, the terms of trade and energy priced in dollars are not there. Everything happens
+the year the currency moves, when the study finds most, not all, of the effect within a year.
+
+### Rates that move a currency and reach the others
+
+```
+python lancer.py monde scenarios/monde/taux-americains-plus-1.toml  # American rates rise by one point
+```
+
+A scenario can raise a country's rates on new borrowing (`[choc.us.taux_an]`, in points), and two more channels carry
+the rise abroad.
+
+- `taux_change`: the country's currency gains 3.6 % per point its rates rise above the others', after a note of the
+  Federal Reserve (Curcuru, 2017) that measures it for the dollar against the euro around the Fed's announcements. It
+  is held here for as long as the gap in rates lasts, which the note does not say. The currency then acts on trade and
+  prices as above.
+- `contagion`: 0.40 point of the rise is asked of the other countries on their **long** borrowing, the assumption of a
+  Banque de France note (Siena and Szczerbowicz, 2018) for the American term premium and the euro area. Only the
+  United States are such a source (`sources` in `hypotheses/monde.toml`): no figure was read for any other country.
+  Japan and South Korea take the euro area's figure for want of their own.
+
+A member of a currency union cannot have such a shock: it has no rate of its own.
+
+For France, written before the code of the two links. **Every part held.**
+
+- French debt of 2035 is 1 to 2.5 points of GDP higher, and the long rates make more than nine tenths of it: 1.64
+  points. The long rates alone would add 1.83; the dearer dollar takes 0.19 back.
+- The dearer dollar lifts French exports by less than 0.1 % and French GDP by less than 0.05 %: 0.04 % and 0.03 %.
+- American debt of 2035 is 6 to 12 points higher: 9.63.
+- French debt rises more than Italian debt, German debt least of the three: 1.64, 1.62 and 1.15, so the first by a
+  hair.
+- South Korea gains most activity from the dearer dollar: 0.06 %.
+
+With the low and high ends of the figures, French debt of 2035 moves by -0.1 to +2.5 points: the low end is no
+contagion at all, and then only the dollar acts.
+
+**What is still missing of "prices, exchange rates and capital".** Only a rise written in the scenario moves a
+currency: a union's shared rate, trade balances and flows of capital do not. Rates still do nothing to activity, here
+or abroad, so the American rise costs the United States no growth. No one sells a debt that worries them.
 
 Left out: what holders of a debt do when it worries them, what a higher rate does to activity, and any reaction
 of the rest of the world. Trade shares are those of one year and do not move. The shared rate ignores inflation, so it is a

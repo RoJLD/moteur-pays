@@ -6,7 +6,7 @@ from dataclasses import replace
 from modules.dette_publique.controles import Controle, Ligne
 from modules.dette_publique.dynamique import projeter
 from modules.dette_publique.scenarios import charger_pack
-from modules.monde.essai import Essai, changes, construire, lancer
+from modules.monde.essai import Essai, calendrier, changes, construire, lancer
 from packs.monde import donnees
 
 TOLERANCE_COMMERCE = 1e-9  # share of the trade linked
@@ -23,7 +23,7 @@ def seuls(essai: Essai, multiplicateur: float) -> Controle:
     pays, _ = construire(essai, multiplicateur)
     lignes = []
     for code, p in pays.items():
-        choc = code in essai.chocs
+        choc = code in essai.chocs or code in essai.chocs_taux
         # Without a shock of its own, the country is compared with the baseline every other command prints.
         attendu = p.seul() if choc else projeter(p.depart, p.trajectoire)
         pire = max(abs(a.dette - b.dette) for a, b in zip(monde.rendus[code].detail, attendu, strict=True))
@@ -88,7 +88,7 @@ def effet(essai: Essai, multiplicateur: float) -> float:
     """GDP of the reference's country, in % away from its path, averaged over the reference's years."""
     r = essai.reference
     monde = lancer(essai, multiplicateur=multiplicateur)[0]
-    seul = lancer(replace(essai, chocs={}), liens=False, multiplicateur=multiplicateur)[0].rendus[r.pays].detail
+    seul = lancer(replace(essai, chocs={}, chocs_taux={}), liens=False, multiplicateur=multiplicateur)[0].rendus[r.pays].detail
     ecarts = [100 * (a.pib / b.pib - 1) for a, b in zip(monde.rendus[r.pays].detail, seul, strict=True) if a.annee in r.annees]
     return sum(ecarts) / len(ecarts)
 
@@ -109,19 +109,21 @@ def ordre_de_grandeur(essai: Essai, multiplicateur: float) -> Controle:
 def monnaies(essai: Essai, multiplicateur: float) -> Controle:
     """Currencies that move must leave alone what they have no hold on."""
     nom = "Une monnaie qui bouge ne touche que ce qui change de monnaie"
-    if not essai.cours:
+    annees = calendrier(essai)
+    en_jeu = changes(essai, annees)
+    if en_jeu is None or not en_jeu.cours:
         return Controle(nom, [Ligne("Monnaie qui bouge", "une au moins", "aucune dans le scénario", "absent")], "calcul")
-    annees = lancer(essai, multiplicateur=multiplicateur)[1]
-    sans = lancer(replace(essai, cours={}), multiplicateur=multiplicateur)[0]
+    sans = lancer(
+        replace(essai, cours={}, canaux=tuple(c for c in essai.canaux if c != "taux_change")), multiplicateur=multiplicateur
+    )[0]
     nul = replace(essai, hypotheses=essai.hypotheses | {"elasticite_commerce_change": 0.0, "repercussion_change_prix": 0.0})
     eteint = lancer(nul, multiplicateur=multiplicateur)[0]
     pire = max(
         abs(a.dette - b.dette) for c in essai.pays for a, b in zip(eteint.rendus[c].detail, sans.rendus[c].detail, strict=True)
     )
-    en_jeu = changes(essai, annees)
     # Alone in the world with those who share its currency, a country sees no price move.
     entre_soi = replace(en_jeu, ventes_au_reste={}, achats_au_reste={})
-    memes = {m: [c for c in essai.pays if en_jeu.monnaies[c] == m] for m in essai.cours}
+    memes = {m: [c for c in essai.pays if en_jeu.monnaies[c] == m] for m in en_jeu.cours}
     dedans = max(
         (abs(ecart) for m, pays in memes.items() for c in pays for i in range(len(annees))
          for part, ecart in entre_soi._ecarts(c, {p: 1.0 for p in pays if p != c}, {}, i)[:-1]),

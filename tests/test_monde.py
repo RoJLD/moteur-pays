@@ -365,3 +365,53 @@ def test_a_flow_between_two_currencies_moves_once_from_the_buyer_s_side():
     assert (x.exportations("a", m, 0), x.importations("b", m, 0)) == pytest.approx((-0.05, -0.05))
     assert (x.prix("a", m, 0), x.prix("b", m, 0)) == pytest.approx((-0.02, 0.02))
     assert x.du_reste(m, ("a", "b"), 0) == 0
+
+
+TAUX = DEFAUT.with_name("taux-americains-plus-1.toml")
+
+
+def test_american_rates_lift_the_dollar_and_part_of_the_rise_reaches_the_others_long_rates():
+    from modules.monde.essai import changes, contagions
+
+    essai = lire_essai(TAUX)
+    monde, annees, _ = lancer(essai)
+    i = annees.index(2027)
+    assert changes(essai, annees).cours == {"USD": (0.0, *[pytest.approx(0.036)] * 9)}
+    (source,) = contagions(essai, annees)
+    assert (source.source, source.recu("us")[i], source.recu("fr")[i]) == ("us", 0.0, pytest.approx(0.004))
+    assert all(monde.recus[c].taux_long[i] == pytest.approx(0.004) for c in essai.pays if c != "us")
+    assert abs(max(monde.ecarts, key=abs)) < 1e-9 * monde.commerce
+    sans = lancer(replace(essai, chocs_taux={}))[0]
+
+    def dette(resultat, c: str) -> float:
+        return 100 * (resultat.rendus[c].detail[-1].ratio - sans.rendus[c].detail[-1].ratio)
+
+    assert [dette(monde, c) for c in ("fr", "de", "it", "us")] == pytest.approx([1.64, 1.15, 1.62, 9.63], abs=0.01)
+    # The long rates make the rise; the dearer dollar takes a little back through trade.
+    assert dette(lancer(replace(essai, canaux=("commerce", "contagion")))[0], "fr") == pytest.approx(1.83, abs=0.01)
+    assert dette(lancer(replace(essai, canaux=("commerce", "changes", "taux_change")))[0], "fr") == pytest.approx(-0.19, abs=0.01)
+    activite = {c: monde.rendus[c].activite[i] for c in essai.pays}
+    assert activite["us"] < 0 < activite["fr"] < 0.0005 and max(activite, key=activite.get) == "kr"
+    assert "echec" not in {c.etat for c in controler(essai, CENTRAL)}
+
+
+def test_a_rate_caught_from_abroad_is_paid_on_long_borrowing_alone():
+    from modules.dette_publique.dynamique import Reglages
+
+    depart, t = base("fr")
+    long = projeter(depart, t, Reglages(taux_long_an=(0.01,) * len(t.annees)))
+    tout = projeter(depart, t, Reglages(taux_an=(0.01,) * len(t.annees)))
+    assert projeter(depart, t)[-1].dette < long[-1].dette < tout[-1].dette
+    assert long[0].taux_long == pytest.approx(tout[0].taux_long)
+
+
+def test_rate_shocks_are_refused_where_they_make_no_sense(tmp_path):
+    texte = TAUX.read_text(encoding="utf-8")
+    membre = tmp_path / "a.toml"
+    membre.write_text(texte.replace("[choc.us.taux_an]", "[choc.fr.taux_an]"), encoding="utf-8")
+    with pytest.raises(ValueError, match="share a currency"):
+        lire_essai(membre)
+    sans = tmp_path / "b.toml"
+    sans.write_text(texte.replace('"changes", "taux_change"', '"taux_change"'), encoding="utf-8")
+    with pytest.raises(ValueError, match="only with the channel `changes`"):
+        lire_essai(sans)

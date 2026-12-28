@@ -25,6 +25,7 @@ class Reglages:
     croissance_an: tuple[float, ...] = ()
     prix_an: tuple[float, ...] = ()  # inflation beyond the calibration's
     taux_an: tuple[float, ...] = ()
+    taux_long_an: tuple[float, ...] = ()  # added to the long rate alone: what is borrowed for more than a year
     emprunts_an: tuple[float, ...] = ()  # borrowed beyond the deficit; negative when cash reserves are spent
     reaction_taux: float = 0.0  # long rate added on new borrowing per unit of debt ratio above the starting year's
     part_indexee: float = 0.0  # share of the debt whose principal follows prices
@@ -103,7 +104,7 @@ def projeter(depart: Depart, t: Trajectoire, x: Reglages = SANS_CHANGEMENT) -> l
         # Revenue follows GDP while spending is set in euros: lost activity costs its share of revenue.
         effort = cumul + _an(x.solde_an, i)
         primaire = (primaires[i] + effort) * pib_reference - depart.recettes * (pib_reference - pib)
-        long, court = t.taux_long[i] + choc_taux + prime, t.taux_court[i] + choc_taux
+        long, court = t.taux_long[i] + choc_taux + prime + _an(x.taux_long_an, i), t.taux_court[i] + choc_taux
         fixe, par_euro = _interets(depart, dette, coupons, long, court)
         # The principal of indexed debt rises with prices, which national accounts count as interest.
         fixe += x.part_indexee * prix * dette

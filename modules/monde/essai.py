@@ -7,7 +7,7 @@ from pathlib import Path
 from modules.dette_publique.dynamique import Reglages
 from modules.dette_publique.parametres import ORIGINE
 from modules.dette_publique.scenarios import RACINE, base, charger_pack, multiplicateurs
-from modules.monde.boucle import Emprunt, Monde, Union, relier
+from modules.monde.boucle import Contagion, Emprunt, Monde, Union, relier
 from modules.monde.capitaux import Creances
 from modules.monde.changes import Changes
 from modules.monde.commerce import Matrice
@@ -34,6 +34,8 @@ CANAUX = {
     "commerce": "ce que chaque pays achète aux autres",
     "taux": "le taux d'intérêt commun d'une union monétaire",
     "changes": "ce qu'une monnaie qui bouge fait aux échanges et aux prix",
+    "taux_change": "la monnaie d'un pays dont les taux montent gagne sur les autres",
+    "contagion": "une part de la hausse des taux d'un pays passe aux taux longs des autres",
 }
 CAS = ("valeur", "bas", "haut")
 
@@ -64,6 +66,7 @@ class Essai:
     emprunts: dict[str, dict[int, float]] = field(default_factory=dict)  # emprunts[union][year], points of the union's GDP
     cas: str = "valeur"  # which end of each hypothesis's range
     cours: dict[str, dict[int, float]] = field(default_factory=dict)  # cours[currency][year], % away from its path
+    chocs_taux: dict[str, dict[int, float]] = field(default_factory=dict)  # chocs_taux[country][year], points of rate
 
 
 def hypotheses() -> dict:
@@ -84,11 +87,19 @@ def lire_essai(chemin: Path) -> Essai:
         raise ValueError(f"{chemin.name}: unknown channels: {', '.join(sorted(inconnus))}")
     if inconnus := set(x.get("unions", ())) - set(donnees.unions()):
         raise ValueError(f"{chemin.name}: unions missing from packs/monde/unions.toml: {', '.join(sorted(inconnus))}")
-    chocs = {}
+    chocs, chocs_taux = {}, {}
     for code, choc in x.get("choc", {}).items():
-        if set(choc) != {"solde_an"} or code not in x["pays"]:
-            raise ValueError(f"{chemin.name}: a shock is `[choc.<country>.solde_an]`, for a country of `pays`")
-        chocs[code] = {int(a): v for a, v in choc["solde_an"].items()}
+        if not choc or set(choc) - {"solde_an", "taux_an"} or code not in x["pays"]:
+            raise ValueError(f"{chemin.name}: a shock is `[choc.<country>.solde_an]` or `.taux_an`, for a country of `pays`")
+        for nom, ou in (("solde_an", chocs), ("taux_an", chocs_taux)):
+            if nom in choc:
+                ou[code] = {int(a): v for a, v in choc[nom].items()}
+    canaux = set(x.get("canaux", ()))
+    if "taux_change" in canaux and "changes" not in canaux:
+        raise ValueError(f"{chemin.name}: rates move a currency only with the channel `changes`")
+    partagees = [donnees.registre()[c]["monnaie"] for c in x["pays"]]
+    if seuls := [c for c in chocs_taux if partagees.count(donnees.registre()[c]["monnaie"]) > 1]:
+        raise ValueError(f"{chemin.name}: {', '.join(seuls)} share a currency and have no rate of their own to shock")
     emprunts = {}
     for union, e in x.get("emprunt", {}).items():
         if set(e) != {"montant_an"} or union not in x.get("unions", ()):
@@ -104,7 +115,7 @@ def lire_essai(chemin: Path) -> Essai:
     reference = Reference(r["pays"], tuple(r["annees"]), r["bas"], r["haut"], r["repere"], r["source"], r["url"]) if r else None
     return Essai(
         x["nom"], x["hypothese"], tuple(x["pays"]), x["annee_commerce"], chocs, reference, x.get("hypotheses", {}),
-        x.get("ajout"), tuple(x.get("canaux", ("commerce",))), tuple(x.get("unions", ())), emprunts, cours=cours,
+        x.get("ajout"), tuple(x.get("canaux", ("commerce",))), tuple(x.get("unions", ())), emprunts, cours=cours, chocs_taux=chocs_taux,
     )  # fmt: skip
 
 
@@ -129,10 +140,13 @@ def construire(essai: Essai, multiplicateur: float) -> tuple[dict[str, PaysRedui
     annees, pays = calendrier(essai), {}
     for code in essai.pays:
         depart, t = base(code)
-        choc = essai.chocs.get(code, {})
-        if hors := set(choc) - set(t.annees):
+        choc, taux = essai.chocs.get(code, {}), essai.chocs_taux.get(code, {})
+        if hors := (set(choc) | set(taux)) - set(t.annees):
             raise ValueError(f"{code}: no projection for {', '.join(map(str, sorted(hors)))}")
-        reglages = Reglages(solde_an=tuple(choc.get(a, 0.0) / 100 for a in t.annees)) if choc else Reglages()
+        reglages = Reglages(
+            solde_an=tuple(choc.get(a, 0.0) / 100 for a in t.annees) if choc else (),
+            taux_an=tuple(taux.get(a, 0.0) / 100 for a in t.annees) if taux else (),
+        )
         ouverture, achats = (donnees.ouverture(code, essai.annee_commerce, flux) for flux in ("P6", "P7"))
         pays[code] = PaysReduit(depart, t, reglages, multiplicateur, ouverture, elasticite(essai, code), annees, achats)
     return pays, annees
@@ -156,17 +170,46 @@ def changes(essai: Essai, annees: tuple[int, ...]) -> Changes | None:
         if hors := set(par_an) - set(annees):
             raise ValueError(f"{monnaie}: no projection for {', '.join(map(str, sorted(hors)))}")
     h = hypotheses()
+    monnaie_de = {c: donnees.registre()[c]["monnaie"] for c in essai.pays}
+    cours = {m: [par_an.get(a, 0.0) / 100 for a in annees] for m, par_an in essai.cours.items()}
+    if "taux_change" in essai.canaux:
+        # Points of rate and % of currency: the hundreds cancel out. Only the scenario's own rises count.
+        reaction = essai.hypotheses.get("reaction_change_taux", h["reaction_change_taux"][essai.cas])
+        for code, par_an in essai.chocs_taux.items():
+            serie = cours.setdefault(monnaie_de[code], [0.0] * len(annees))
+            for i, a in enumerate(annees):
+                serie[i] += reaction * par_an.get(a, 0.0) / 100
     elasticite_, repercussion = (
         essai.hypotheses.get(nom, h[nom][essai.cas]) for nom in ("elasticite_commerce_change", "repercussion_change_prix")
     )
     ventes, achats = donnees.reste_par_monnaie(list(essai.pays), essai.annee_commerce)
     return Changes(
-        {c: donnees.registre()[c]["monnaie"] for c in essai.pays},
-        {m: tuple(par_an.get(a, 0.0) / 100 for a in annees) for m, par_an in essai.cours.items()},
+        monnaie_de,
+        {m: tuple(serie) for m, serie in cours.items()},
         ventes,
         achats,
         elasticite_,
         repercussion,
+    )
+
+
+def contagions(essai: Essai, annees: tuple[int, ...]) -> tuple[Contagion, ...]:
+    """The countries whose rates the others catch, when the channel is on: those the hypothesis names, if the scenario
+    raises their rates. A country that shares the source's currency is spared."""
+    if "contagion" not in essai.canaux:
+        return ()
+    h = hypotheses()["contagion_taux_longs"]
+    part = essai.hypotheses.get("contagion_taux_longs", h[essai.cas])
+    monnaie = {c: donnees.registre()[c]["monnaie"] for c in essai.pays}
+    return tuple(
+        Contagion(
+            code,
+            tuple(par_an.get(a, 0.0) / 100 for a in annees),
+            part,
+            tuple(c for c in essai.pays if c != code and monnaie[c] == monnaie[code]),
+        )
+        for code, par_an in essai.chocs_taux.items()
+        if code in h["sources"]
     )
 
 
@@ -208,5 +251,8 @@ def lancer(essai: Essai, liens: bool = True, multiplicateur: float | None = None
     m = multiplicateurs()["central"]["valeur"] if multiplicateur is None else multiplicateur
     pays, annees = construire(essai, m)
     matrice = donnees.matrice(list(essai.pays), essai.annee_commerce)
-    monde = relier(pays, matrice, len(annees), liens, unions(essai), emprunts(essai, pays, annees), changes(essai, annees))
+    monde = relier(
+        pays, matrice, len(annees), liens, unions(essai), emprunts(essai, pays, annees), changes(essai, annees),
+        contagions(essai, annees),
+    )  # fmt: skip
     return monde, annees, matrice
