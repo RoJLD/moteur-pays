@@ -1,0 +1,17 @@
+nom = "L'État baisse de 10 % ses dotations aux groupements de communes, et chaque groupement en reprend la moitié sur la dotation de solidarité qu'il verse à ses communes"
+# Écrite le 28 décembre 2026, avant d'avoir lu un seul département. Étaient connus les totaux de la France entière : les
+# groupements versent 11,45 milliards d'attribution de compensation et 0,93 milliard de dotation de solidarité, les
+# communes disent en recevoir 11,67 et 0,96 ; l'État verse en tout 23,0 milliards aux groupements. La part de ce total qui
+# est en dotations n'avait pas été lue : elle est estimée de mémoire, entre 6 et 9 milliards.
+hypothese = "Les groupements perdent ensemble entre 0,6 et 0,9 milliard, et les communes en portent entre 0,2 et 0,35, soit moins de 0,5 % de leurs recettes de fonctionnement. Dans plus de trente départements la dotation de solidarité est trop petite pour reprendre la moitié de la perte, et les groupements gardent le reste. Aucun département ne voit ses communes, prises ensemble, passer en déficit de fonctionnement. Pour l'attribution de compensation, ce que versent les groupements et ce que disent recevoir les communes concordent à 1 % près dans plus de 70 départements, et l'écart est le plus grand autour de Paris, où une métropole classée à Paris verse à des communes d'autres départements."
+ecrite_le = 2026-12-28
+etage = "fr/etages/groupements"
+
+[baisse]
+dotations = 10.0
+
+# The share is the scenario's assumption: no source says what a grouping would do.
+[[descend]]
+de = "fr/etages/groupements"
+vers = "fr/etages/communes"
+part = 50.0

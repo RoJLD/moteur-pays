@@ -118,6 +118,30 @@ def _plus_long(code: str, regles: dict):
     return next((regles[code[:n]] for n in range(len(code), 0, -1) if code[:n] in regles), None)
 
 
+@cache
+def _soldes(etage: str) -> dict[str, dict[str, float]]:
+    """For each member, what each account received less what it paid, the entries that only move amounts inside taken off."""
+    sortie: dict[str, dict[str, float]] = {}
+    for x in dossier(etage).lire_table("balances"):
+        net = float(x["c"] or 0) - float(x["oc"] or 0) - float(x["d"] or 0) + float(x["od"] or 0)
+        sortie.setdefault(x["ident"], {})[x["compte"]] = net
+    return sortie
+
+
+def _solde(comptes: dict[str, float], prefixes: list[str], signe: int) -> float:
+    return signe * sum(v for k, v in comptes.items() if k.startswith(tuple(prefixes)))
+
+
+def miroir_voisins(etage: str, voisin: str) -> dict[str, dict[str, tuple[float, float]]]:
+    """By kind then by the code members of both levels share: what the other level says it pays, what this one says it gets."""
+    ici, la, sortie = _soldes(etage), _soldes(voisin), {}
+    for sorte, f in fiche_etage(etage)["voisins"][voisin].items():
+        sortie[sorte] = {
+            k: (_solde(la.get(k, {}), f["verse"], -1), _solde(ici.get(k, {}), f["recu"], 1)) for k in sorted({*ici, *la})
+        }
+    return sortie
+
+
 def membres_par_plan(etage: str) -> list[Membre]:
     """Members whose accounts follow a chart of accounts: the level's file names the chart's rules and how to read them.
 
@@ -132,6 +156,7 @@ def membres_par_plan(etage: str) -> list[Membre]:
     noms = {x["ident"]: x["nom"] for x in d.lire_table("membres")}
     sortes = {detail: sorte for sorte, details in e["transferts"].items() for detail in details}
     hors_dette = tuple(e["dette"]["hors_remboursement"])
+    voisins, comptes = e.get("voisins", {}), _soldes(etage)
     sommes: dict[str, dict] = {}
     for x in d.lire_table("balances"):
         m = sommes.setdefault(
@@ -162,6 +187,8 @@ def membres_par_plan(etage: str) -> list[Membre]:
             m["depenses"],
             m["remboursement"],
             {s: m[s] for s in e["transferts"]},
+            voisins={v: {s: _solde(comptes[k], f["recu"], 1) for s, f in x.items() if f["courant"]} for v, x in voisins.items()},
+            cle=k,
         )
         for k, m in sommes.items()
     ]

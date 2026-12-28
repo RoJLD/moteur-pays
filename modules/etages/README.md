@@ -315,8 +315,41 @@ Communes lose least because the State's money is a smaller part of what they liv
 against 43 % for groupings and 57 % for regions. The communes of department 092 lose 0.06 %, the groupings of
 department 075 lose most, 1.13 %.
 
-Not here: what communes and their groupings pay each other, which is large and would matter for a chain going from
-groupings down to communes; syndicates without taxes of their own; annex budgets.
+Not here: syndicates without taxes of their own; annex budgets. What communes and their groupings pay each other is read
+in the next part.
+
+### Between groupings and communes
+
+```
+python lancer.py etages scenarios/chaines/fr-groupements-communes.toml
+python lancer.py etages scenarios/chaines/fr-groupements-communes.toml controles
+```
+
+A level's file can name another level it trades money with, under `[voisins]`: the kinds of money, and the accounts on
+which each side writes it. A link can then carry that money, and a member finds its parent by the code both sources file
+it under (`parent = "meme_cle"`). In 2025 groupings paid communes 11.45 billion euros of compensation for the taxes they
+took over, 0.93 billion of solidarity grant and 0.12 billion of other current money.
+
+The State takes 10 % off its grants to groupings, and each takes back half of its loss on the solidarity grant alone: the
+compensation is owed, and a grouping lowers it by itself only when its own tax base falls. The French totals had been seen
+before writing, no department had. **Three parts of five held, one half held, one did not.**
+
+- Groupings lose 0.6 to 0.9 billion together: **no, 0.94**. Communes bear 0.2 to 0.35 billion of it, under 0.5 % of their
+  current receipts: yes, 0.34 billion and 0.33 %.
+- In more than thirty departments the solidarity grant is too small to take back half the loss: yes, 48 of 101, of which
+  13 pay none. Groupings keep 0.59 billion of the 0.94.
+- Nowhere do the communes of a department, added up, fall into deficit on current spending: they do not.
+- Both sides agree on the compensation within 1 % in more than 70 departments: **no, 57**. The widest gaps are around
+  Paris: yes.
+
+The mirror fails department by department and is left failing, but its large gaps are explained. The Greater Paris
+metropolis is filed under Paris and pays communes of the departments around it: 2.39 billion too much there, 2.33
+missing in 092, 093 and 094. The metropolis of Lyon is filed with the departments, not the groupings: its accounts show
+213 million of compensation and 32 of solidarity grant, which is what the communes of 069 get beyond what their
+groupings pay. With Lyon added, the two French totals of compensation agree within a million euros, 11 666 on each side.
+
+So a scenario on this link says nothing sound of the communes around Paris and Lyon. The files do not say either whether
+a grouping may lower its solidarity grant: some must pay one.
 
 ## A level's file that says how to read its source
 

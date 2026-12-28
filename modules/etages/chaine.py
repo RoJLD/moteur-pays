@@ -10,8 +10,9 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 
 from modules.dette_publique.controles import Controle, Ligne
+from modules.etages.controles import miroir_voisins
 from modules.etages.essai import CHAMPS, Essai, fiche, lancer, lire_essai, membres
-from modules.etages.etage import Membre
+from modules.etages.etage import Membre, retirer
 
 
 @dataclass(frozen=True)
@@ -42,6 +43,7 @@ class Etat:
 
 
 MEME_NOM = "meme_nom"  # a member hangs from the member above that has its name; any other word names one member above
+MEME_CLE = "meme_cle"  # or from the one its source files under the same code
 
 
 def lien(de: str, vers: str) -> dict:
@@ -51,20 +53,30 @@ def lien(de: str, vers: str) -> dict:
         raise ValueError(f"packs/{vers}/etage.toml does not say it hangs from {de}")
     x = liens[de]
     sortes = tuple(x["sortes"]) if "sortes" in x else (x["sorte"],)
-    if inconnues := set(sortes) - set(fiche(vers)["transferts"]):
+    # The money comes from the level's upper one, or from another it names under `[voisins]`.
+    voisin = de if de in fiche(vers).get("voisins", {}) else None
+    connues = {k for k, f in fiche(vers)["voisins"][de].items() if f["courant"]} if voisin else set(fiche(vers)["transferts"])
+    if inconnues := set(sortes) - connues:
         raise ValueError(
             f"packs/{vers}/etage.toml: a link names transfers the level does not have: {', '.join(sorted(inconnues))}"
         )
-    return {"sortes": sortes, "parent": x["parent"]}
+    return {"sortes": sortes, "parent": x["parent"], "voisin": voisin}
 
 
-def _parent(x: dict, m: Membre) -> str:
+def _parent(x: dict, m: Membre, haut: list[Membre]) -> str:
+    if x["parent"] == MEME_CLE:
+        return next((h.nom for h in haut if h.cle == m.cle), "")
     return m.nom if x["parent"] == MEME_NOM else x["parent"]
 
 
+def _recus(x: dict, m: Membre) -> dict[str, float]:
+    """What the level above hands a member, by the link's kinds."""
+    tout = m.voisins[x["voisin"]] if x["voisin"] else m.recus
+    return {k: tout[k] for k in x["sortes"]}
+
+
 def _verse(x: dict, m: Membre) -> float:
-    """What the level above hands a member, all the link's kinds together."""
-    return sum(m.recus[k] for k in x["sortes"])
+    return sum(_recus(x, m).values())
 
 
 def est_chaine(chemin: Path) -> bool:
@@ -107,7 +119,7 @@ def descendre(haut: Etat, bas: list[Membre], x: dict, parts: dict[str, float]) -
     """
     siens: dict[str, list[Membre]] = {}
     for m in bas:
-        siens.setdefault(_parent(x, m), []).append(m)
+        siens.setdefault(_parent(x, m, haut.avant), []).append(m)
     apres_haut, garde, moins = [], dict(haut.garde), {}
     for m in haut.apres:
         tout = sum(_verse(x, enfant) for enfant in siens.get(m.nom, []))
@@ -119,11 +131,10 @@ def descendre(haut: Etat, bas: list[Membre], x: dict, parts: dict[str, float]) -
     apres_bas = []
     for m in bas:
         retenu, verse = moins.get(m.nom, 0.0), _verse(x, m)
-        recus = m.recus | {k: m.recus[k] - (retenu * m.recus[k] / verse if verse else 0.0) for k in x["sortes"]}
-        apres_bas.append(replace(m, recettes=m.recettes - retenu, recus=recus))
+        apres_bas.append(retirer(m, x["voisin"], {k: retenu * r / verse if verse else 0.0 for k, r in _recus(x, m).items()}))
     porte = {m.nom: moins.get(m.nom, 0.0) for m in bas}
     parents = {m.nom for m in haut.avant}
-    sans_parent = tuple(m.nom for m in bas if _parent(x, m) not in parents)
+    sans_parent = tuple(m.nom for m in bas if _parent(x, m, haut.avant) not in parents)
     return replace(haut, apres=apres_haut, garde=garde), Etat(bas, apres_bas, porte, dict(porte), sans_parent)
 
 
@@ -148,9 +159,9 @@ def _en_proportion(chaine: Chaine, d: Descente, part: float, parents: list[str])
     verse_ici, verse_partout = dict.fromkeys(parents, 0.0), dict.fromkeys(parents, 0.0)
     for autre in chaine.descentes:
         if autre.de == d.de:
-            x = lien(autre.de, autre.vers)
+            x, haut = lien(autre.de, autre.vers), membres(autre.de)
             for m in membres(autre.vers):
-                if (parent := _parent(x, m)) in verse_partout:
+                if (parent := _parent(x, m, haut)) in verse_partout:
                     verse_partout[parent] += _verse(x, m)
                     if autre.vers == d.vers:
                         verse_ici[parent] += _verse(x, m)
@@ -174,14 +185,23 @@ def controler_chaine(chaine: Chaine) -> list[Controle]:
     seul = lancer(chaine.essai)[1] == rien[haut].apres
     arret = Ligne("Avec des parts à zéro", "rien ne descend, le haut est l'essai seul", "identique" if intacts and seul else "différent",
                   "ok" if intacts and seul else "echec")  # fmt: skip
-    bornes = all(b.recus[k] >= -1e-6 for e in etats.values() for b in e.apres for k in b.recus)
-    plancher = Ligne("Ce que chacun reçoit après", "jamais négatif", "tenu" if bornes else "négatif", "ok" if bornes else "echec")
+    # A member whose own accounts already show less than nothing keeps it: the check is on what the chain takes.
+    bornes = all(
+        apres[k] >= min(0.0, avant[k]) - 1e-6
+        for e in etats.values()
+        for a, b in zip(e.avant, e.apres, strict=True)
+        for avant, apres in ((a.recus, b.recus), *((a.voisins[v], b.voisins[v]) for v in b.voisins))
+        for k in apres
+    )
+    plancher = Ligne(
+        "Ce que chacun reçoit après", "jamais rendu négatif", "tenu" if bornes else "négatif", "ok" if bornes else "echec"
+    )
     lignes = []
     for d in chaine.descentes:
         e = etats[d.vers]
         x = lien(d.de, d.vers)
         parents = {m.nom for m in etats[d.de].avant}
-        sans_enfant = sorted(parents - {_parent(x, m) for m in e.avant})
+        sans_enfant = sorted(parents - {_parent(x, m, etats[d.de].avant) for m in e.avant})
         garde = "" if d.part is None else ", qui gardent donc leur part"
         note = "; ".join(
             x for x in (
@@ -197,4 +217,5 @@ def controler_chaine(chaine: Chaine) -> list[Controle]:
         Controle("Parts à zéro", [arret], "calcul"),
         Controle("Plancher", [plancher], "calcul"),
         Controle("Liens", lignes),
+        *(miroir_voisins(d.vers, d.de) for d in chaine.descentes if d.de in fiche(d.vers).get("voisins", {})),
     ]
