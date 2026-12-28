@@ -294,6 +294,8 @@ See their READMEs.
 
 `commune/` runs a municipality: council, budget, staff, civil registers and everyday services, tied together: see its README.
 
+`continuite/` keeps a municipality working when its machines no longer answer: see its README.
+
 ## Taxes and customs
 
 `fiscalite/` holds the tax account of a person or a firm, from the return to the appeal, the customs duties of an import, and the choice

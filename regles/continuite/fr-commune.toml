@@ -1,0 +1,103 @@
+nom = "Continuité d'une petite commune française"
+source = "Premiers gestes : cybermalveillance.gouv.fr, fiche « Que faire en cas de cyberattaque ». Copies hors ligne et essais de restauration : Anssi, « Sauvegarde des systèmes d'information, les fondamentaux », v1.1, R11, R12 et R22. Plainte sous 72 heures : code des assurances, article L. 12-10-1, et FAQ de la DG Trésor. Notification à la Cnil sous 72 heures : RGPD, article 33. Lus le 28/12/2026. Les durées d'interruption supportables, l'ordre des services et la façon de travailler sur papier sont un exemple : à fixer par la commune"
+
+fraicheur = { jours = 7 }  # a box older than this is to be made again
+essai = { mois = 6 }  # between two trials of starting again from it
+attente = "472"  # account for money paid that nothing justifies yet
+
+# Who to call. A public number is given here; the others are written in when the box is made.
+[appuis]
+informatique = { nom = "Prestataire ou service informatique" }
+police = { nom = "Police ou gendarmerie", telephone = "17" }
+cyber = { nom = "17Cyber et Cybermalveillance.gouv.fr", telephone = "17, ou 17cyber.gouv.fr depuis un appareil sain" }
+cnil = { nom = "Cnil, notification d'une violation de données", telephone = "cnil.fr, depuis un appareil sain" }
+dpo = { nom = "Délégué à la protection des données" }
+assurance = { nom = "Assureur" }
+prefecture = { nom = "Préfecture" }
+comptable = { nom = "Comptable public" }
+procureur = { nom = "Parquet du tribunal judiciaire, pour l'état civil" }
+
+# In this order. `heures` counts from the moment the attack is noticed.
+[[gestes]]
+code = "isoler"
+nom = "Débrancher du réseau les machines touchées et couper l'accès à Internet, sans les éteindre ni les effacer"
+heures = 1
+[[gestes]]
+code = "alerter"
+nom = "Prévenir le service informatique, le maire et la direction"
+heures = 1
+appui = "informatique"
+[[gestes]]
+code = "proteger"
+nom = "Débrancher les sauvegardes et le boîtier : ne rien y raccorder avant d'avoir une machine saine"
+heures = 1
+[[gestes]]
+code = "preuves"
+nom = "Garder les preuves : messages reçus, écrans photographiés, journaux de connexion. Ne pas payer de rançon"
+heures = 24
+[[gestes]]
+code = "aide"
+nom = "Demander de l'aide spécialisée"
+heures = 24
+appui = "cyber"
+[[gestes]]
+code = "plainte"
+nom = "Porter plainte, avant toute remise en état. Sans plainte dans ce délai, l'assurance ne rembourse pas"
+heures = 72
+appui = "police"
+[[gestes]]
+code = "cnil"
+nom = "Notifier la violation à la Cnil si des données personnelles ont été volées, modifiées ou perdues"
+heures = 72
+appui = "cnil"
+[[gestes]]
+code = "habitants"
+nom = "Dire aux habitants et aux agents ce qui marche, ce qui ne marche pas et où venir"
+heures = 24
+[[gestes]]
+code = "acces"
+nom = "Avant de reprendre : changer tous les mots de passe et réinstaller des machines saines"
+
+# `heures`: how long the service can stop. `papier`: how it goes on. `feuilles`: what the box prints for it. `genres`: slips it writes.
+[[services]]
+code = "etat_civil"
+nom = "État civil"
+heures = 4
+papier = "Dresser l'acte à la main sur les feuilles officielles du registre, en suivant la numérotation, en double si la commune y est tenue. Vérifier d'abord le dernier numéro sur le registre papier : il peut dépasser celui d'ici. Demander au parquet en cas de doute"
+feuilles = ["numeros", "formulaires"]
+genres = ["acte"]
+[[services]]
+code = "enfance"
+nom = "Cantine et accueil des enfants"
+heures = 4
+papier = "Accueillir tous les enfants. Cocher les présents sur la liste, une feuille par jour. Rien n'est facturé avant la reprise"
+feuilles = ["inscrits"]
+genres = ["presences", "inscription"]
+[[services]]
+code = "decisions"
+nom = "Arrêtés et décisions urgentes"
+heures = 24
+papier = "Rédiger sur papier, avec le numéro suivant. Afficher en mairie et porter l'acte à la préfecture"
+feuilles = ["numeros", "elus"]
+genres = ["decision"]
+[[services]]
+code = "accueil"
+nom = "Accueil et courrier"
+heures = 24
+papier = "Noter chaque courrier reçu, avec son jour d'arrivée : les délais de réponse courent"
+feuilles = ["taches"]
+genres = ["courrier"]
+[[services]]
+code = "paie"
+nom = "Paie des agents"
+heures = 120
+papier = "Demander au comptable public de verser à chacun le dernier net connu. L'écart est calculé à la reprise"
+feuilles = ["paie"]
+genres = ["paie"]
+[[services]]
+code = "factures"
+nom = "Factures et dépenses"
+heures = 240
+papier = "Garder les factures par date d'arrivée. N'engager que l'indispensable, dans la limite des crédits imprimés"
+feuilles = ["factures", "credits"]
+genres = ["facture"]
