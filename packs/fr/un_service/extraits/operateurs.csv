@@ -1,0 +1,179 @@
+nom,nombre,siren,subvention_etat,service_public,transferts,fiscalite,autres_subventions,autres_produits,perte,personnel,fonctionnement,intervention,benefice
+ACMOSS - Agence des Communications Mobiles Opérationnelles de Sécurité et de Secours,1,130030851,16171,16171,0,0,2959,26468,46509,8001,84106,0,0
+ADEME - Agence de l'environnement et de la maîtrise de l'énergie,1,385290309,1179212,958374,220838,0,407163,74394,0,104788,175907,1322880,57194
+AEFE - Agence pour l'enseignement français à l'étranger,1,180006082,488014,386899,101115,0,13652,692014,33810,904064,222311,101115,0
+AFITF - Agence de financement des infrastructures de transport de France,1,180092553,0,0,0,2951456,806000,0,0,70,1130,3756000,256
+AFPA - Agence nationale pour la formation professionnelle des adultes,1,824228142,180569,120569,60000,0,0,273795,180560,349134,285790,0,0
+AFR - Académie de France à Rome,1,180046187,4825,4825,0,0,0,5021,370,2963,7254,0,0
+AGRASC - Agence de gestion et de recouvrement des avoirs saisis et confisqués,1,130014442,12074,12074,0,9900,0,4213,2489,6400,10033,12243,0
+ANACT - Agence nationale pour l'amélioration des conditions de travail,1,180037012,17056,11072,5984,0,6347,4219,5583,20271,8377,4556,0
+ANAH - Agence nationale de l'habitat,1,180067027,1451138,0,1451138,700000,0,1252773,247630,25000,175854,3450687,0
+ANCOLS - Agence nationale de contrôle du logement social,1,130020464,0,0,0,17784,0,221,2187,14575,5617,0,0
+ANCT - Agence nationale de la cohésion des territoires,1,130026032,63646,63646,0,0,65214,16270,0,30143,64919,49712,356
+ANDRA - Agence nationale pour la gestion des déchets radioactifs,1,390199669,3077,3077,0,187074,153,178931,0,89987,268421,0,10827
+ANFr - Agence nationale des fréquences,1,180053027,38205,38205,0,0,420,2390,7683,24010,24688,0,0
+ANGDM - Agence nationale pour la garantie des droits des mineurs,1,180092538,206820,12031,194789,0,0,7620,2303,9060,3947,203736,0
+ANR - Agence nationale de la recherche,1,130002504,944474,39985,904489,0,100000,44709,75706,34460,32887,1097543,0
+ANS - Agence nationale du sport,1,130025281,13340,6625,6715,217226,138206,944,76419,7210,8149,430777,0
+ANSC - Agence nationale du numérique de la sécurité civile,1,130024417,10536,10536,0,0,0,13146,0,2404,17564,0,3715
+"ANSéS - Agence nationale de sécurité sanitaire, de l'alimentation, de l'environnement et du travail",1,130012024,114660,114660,0,27373,11100,13547,12086,112099,66668,0,0
+ANTAI - Agence nationale de traitement automatisé des infractions,1,130014541,108483,108483,0,0,13658,51400,0,7680,132018,1200,32643
+ANTS - Agence nationale des titres sécurisés,1,130003262,29500,0,29500,286733,1184,25832,0,12400,295326,4195,31327
+APIJ - Agence publique pour l'immobilier de la Justice,1,180092256,17404,17404,0,0,258,70,1578,14760,4550,0,0
+ARS - Agences régionales de santé,18,,610251,610251,0,0,185030,25060,6052,694114,131572,707,0
+ASC - Agence du service civique,1,130011844,434942,434942,0,0,54790,4938,10171,10528,23741,470572,0
+ASP - Agence de services et de paiement,1,130006372,205835,172210,33625,0,20469,129138,30814,174647,180609,31000,0
+Académie des technologies,1,130003320,1300,1300,0,0,250,25,488,709,1354,0,0
+Agences de l'eau,6,,0,0,0,2447690,0,150330,108203,132363,638789,1935070,0
+Associations de coordination technique agricole et des industries agroalimentaires,2,,5720,799,4921,0,481,1514,0,4677,3037,0,1
+Atout-France,1,340709211,22104,22104,0,0,6774,30570,1237,17674,9627,33384,0
+Autres opérateurs d'enseignement supérieur et de recherche,37,,956076,956076,0,2793,157475,500631,31789,909109,739657,0,0
+BPI - Bibliothèque publique d'information,1,180043093,12230,12230,0,0,423,294,1511,3121,11337,0,0
+BRGM - Bureau de recherches géologiques et minières,1,582056149,102332,91161,11171,0,0,96227,0,95444,102367,0,748
+BnF - Bibliothèque nationale de France,1,180046252,209056,209056,0,0,1135,64015,6080,167831,112455,0,0
+Business France,1,451930051,87378,87378,0,0,2212,529886,4245,114743,508978,0,0
+CAMPUS France,1,752195438,5068,5068,0,0,0,17969,2771,14650,11158,0,0
+CAPA - Cité de l'architecture et du patrimoine,1,478184906,18141,18141,0,0,115,7526,376,11413,14745,0,0
+CEA - Commissariat à l'énergie atomique et aux énergies alternatives,1,775685019,3289790,3087423,202367,0,0,3622198,256446,1796847,5371587,0,0
+CELRL - Conservatoire de l'espace littoral et des rivages lacustres,1,180005019,210,0,210,42238,676,11451,0,15427,30400,0,8747
+"CEREMA - Centre d'études et d'expertise sur les risques, l'environnement, la mobilité et l'aménagement",1,130018310,194272,183822,10450,0,0,89215,29014,213800,90701,8000,0
+CEREQ - Centre d'Etudes et de Recherches sur les Qualifications,1,180043036,8141,8141,0,0,28,629,1491,8543,1746,0,0
+CGLLS - Caisse de garantie du logement locatif social,1,180092272,0,0,0,568700,0,51589,0,3334,2950,614005,0
+CIRAD - Centre de coopération internationale en recherche agronomique pour le développement,1,331596270,138000,138000,0,0,0,114400,1900,151647,102653,0,0
+CMN - Centre des monuments nationaux,1,180046013,47866,47866,0,0,80,153483,6525,98021,109932,0,0
+CNAC - Centre national des arts du cirque,1,341372522,3401,3401,0,0,322,971,1,2711,1984,0,0
+CNAC-GP - Centre national d'art et de culture - Georges Pompidou,1,180046021,76022,76022,0,0,7036,52415,8424,70247,73650,0,0
+CNAP - Centre national des arts plastiques,1,180046054,9519,9519,0,0,50,2916,2488,1502,9876,3596,0
+CNAPS - Conseil national des activités privées de sécurité,1,130015712,17760,17760,0,0,284,60,1962,13290,6775,0,0
+CNC - Centre national du cinéma et de l'image animée,1,180046039,209,209,0,853927,3340,13553,5245,36022,93008,747244,0
+CND - Centre national de la danse,1,417822632,9802,9802,0,0,24,2213,465,6757,5748,0,0
+CNED - Centre national d'enseignement à distance,1,197529050,28276,28276,0,0,1439,65626,6468,61355,40443,10,0
+CNES - Centre national d'études spatiales,1,775665912,776655,776655,0,0,224991,847011,0,281400,1499090,0,68167
+CNL - Centre national du livre,1,180046047,22393,22393,0,0,0,950,5646,5038,4740,19212,0
+CNM - Centre national de la musique,1,882539786,20215,20215,0,76000,1620,3022,31421,10400,8404,113474,0
+CNPF - Centre national de la propriété forestière,1,180092355,20279,19559,720,11444,5133,2927,2792,29414,13161,0,0
+CNRS - Centre national de la recherche scientifique,1,180089013,3557652,2939418,618234,0,338411,184657,231216,3035638,1188265,88033,0
+CNSAD - Conservatoire national supérieur d'art dramatique,1,197534696,5052,5052,0,0,209,382,1055,3154,3340,204,0
+CNSMD Lyon - Conservatoire national supérieur de musique et de danse de Lyon,1,196931331,14952,14952,0,45,375,2505,360,13350,4888,0,0
+CNSMD Paris - Conservatoire national supérieur de musique et de danse de Paris,1,197534951,28041,28041,0,0,690,7384,665,24879,11901,0,0
+Chaillot – Théâtre national de la Danse,1,692039514,13574,13574,0,0,70,5752,692,11305,8783,0,0
+Cinémathèque française,1,775671464,0,0,0,0,24796,7257,0,16079,15489,0,485
+Communautés d'universités et d'établissements,3,,39856,39856,0,0,47818,28556,8359,39191,85397,0,0
+Comédie Française,1,302977145,31618,31618,0,0,82,16773,0,34309,14164,0,0
+ECPAD - Etablissement de communication et de production audiovisuelle de la défense,1,180092231,22854,22854,0,0,78,3806,1337,19223,8853,0,0
+ENAC - Ecole nationale de l'aviation civile,1,193112562,105716,105716,0,40,1626,44467,0,93942,57487,0,419
+ENAP - Ecole nationale de l'administration pénitentiaire,1,180092199,34900,34900,0,0,25,1919,2212,21447,17569,40,0
+ENIM - Etablissement national des invalides de la marine,1,180065021,930701,11338,919364,45000,362948,209878,10270,18657,10936,1529204,0
+ENM - Ecole nationale de la magistrature,1,193322393,47873,47873,0,0,1364,1070,0,31605,18266,213,223
+ENPC - Ecole nationale des Ponts et Chaussées,1,197535016,30532,30532,0,0,8228,18277,3262,44700,15600,0,0
+ENSAD - Ecole nationale supérieure des arts décoratifs,1,197534704,12137,12137,0,38,0,8492,0,11366,9291,0,10
+ENSBA - Ecole nationale supérieure des beaux-arts,1,197536675,9340,9340,0,110,60,3644,994,7444,6704,0,0
+ENSCI - Ecole nationale supérieure de création industrielle,1,331118760,5873,5873,0,61,20,10195,312,5952,10276,233,0
+ENSM - Ecole nationale supérieure maritime,1,130013097,22228,22128,100,70,99,5586,3965,20975,10272,700,0
+ENSMIS - Ecole nationale supérieure des métiers de l'image et du son,1,421506445,11209,11209,0,13,917,3336,464,9014,6925,0,0
+ENSPolice - Ecole nationale supérieure de la police,1,196901896,31671,31671,0,0,635,2196,0,22100,12030,0,372
+ENSTA - Ecole nationale supérieure de techniques avancées,1,197500036,40831,40831,0,74,12155,14649,2252,43440,26521,0,0
+ENTPE - Ecole nationale des travaux publics de l'Etat,1,130002884,24199,24199,0,0,4206,2818,0,19900,10347,0,976
+EPCMPP - Etablissement public de la Cité de la musique - Philharmonie de Paris,1,391718970,49577,49577,0,0,14616,63355,0,60888,65550,0,1111
+EPIDE - Etablissement pour l'insertion dans l'emploi,1,180092595,120972,106586,14386,0,18800,10341,0,61352,72535,16221,4
+EPMQB - Etablissement public du musée du quai Branly,1,180092140,44809,44809,0,0,30,20254,2620,20190,47524,0,0
+EPMSM - Etablissement public du Mont-Saint-Michel,1,884439035,899,899,0,0,455,22663,1475,1617,23875,0,0
+EPPD - Etablissement public du palais de la porte Dorée,1,130002728,10509,10509,0,0,694,3931,1148,5831,10451,0,0
+EPPGHV - Etablissement public du parc et de la grande halle de la Villette,1,391406956,24036,24036,0,0,307,29734,491,21362,33206,0,0
+EPRNDP - Etablissement public chargé de la conservation et de la restauration de la cathédrale Notre-Dame de Paris,1,200090777,8018,8018,0,0,0,3279,388,3200,8484,0,0
+EPSF - Etablissement public de sécurité ferroviaire,1,130001316,13412,13412,0,0,125,2635,573,12587,4158,0,0
+EPV - Etablissement public du musée et du domaine national de Versailles,1,180046260,35945,35945,0,0,0,124614,0,70256,80351,0,9952
+Ecole de l'air et de l'espace,1,130024540,28776,28776,0,0,0,2468,1181,26500,5900,25,0
+Ecole du Louvre,1,197546872,1969,1969,0,0,242,7652,30,4854,5040,0,0
+Ecole navale,1,150000966,36657,36657,0,0,1194,2015,732,32524,8026,48,0
+Ecoles d'architecture - Ecoles nationales supérieures d'architecture,21,,57255,57255,0,1023,7669,24996,5858,40628,56173,0,0
+Ecoles d'art en Région,7,,11893,11893,0,88,630,4419,2537,7487,12080,0,0
+Ecoles d'enseignement supérieur agricole et vétérinaire,10,,70464,70464,0,1345,36818,128352,872,84548,153304,0,0
+Ecoles et formations d'ingénieurs,33,,940178,940178,0,5252,219690,455532,54136,1115131,559657,0,0
+Ecoles nationales des sports,2,,12604,12604,0,30,731,14424,133,13230,14692,0,0
+Etablissement public du Marais poitevin,1,130015001,551,551,0,0,1196,151,437,629,1622,84,0
+Etablissement public du château de Fontainebleau,1,130006513,3323,3323,0,0,195,7535,231,788,10496,0,0
+FEI – France éducation international,1,180043069,1352,1352,0,0,300,41801,0,23927,16659,0,2867
+FNAP - Fonds national des aides à la pierre,1,130022551,0,0,0,275000,0,50000,77567,0,10,402557,0
+France Compétences,1,130024565,587285,587285,0,12084655,0,47000,0,10243,45050,12022446,641202
+France Travail,1,130005481,1438631,1133268,305363,0,5171090,449513,0,3886736,1030052,1972446,170000
+FranceAgriMer,1,130006364,415878,97827,318051,0,10225,11878,83492,79180,52308,389985,0
+G-ISP - Groupe des instituts du service public,1,101134013,52489,50315,2174,0,1804,1267,7525,50505,12580,0,0
+GEODERIS,1,185722949,6076,6076,0,0,0,20,0,0,6044,0,52
+GIP - BIO - Agence française pour le développement et la promotion de l'agriculture biologique,1,187512553,12327,2625,9702,0,1725,325,6854,1886,4945,14400,0
+GIP Les entreprises s’engagent,1,130030190,1338,1338,0,0,1828,2430,0,1298,4286,0,12
+GIP Plateforme de l’inclusion,1,130030133,1841,1841,0,0,3340,0,0,4020,1096,0,65
+Grande Chancellerie de la Légion d'Honneur,1,180000010,27613,27613,0,0,0,7996,85,25707,9225,764,0
+Groupe ENSAE-ENSAI - Groupe des écoles nationales d'économie et statistique,1,130014228,23533,22652,881,70,3971,8307,2952,25590,13243,0,0
+Groupe Mines Télécom,2,,279109,272707,6402,717,79839,178886,21186,343359,209972,6407,0
+Génopole,1,189100142,2600,2600,0,0,3802,8551,222,4956,10219,0,0
+IFCE - Institut français du cheval et de l'équitation,1,130010440,38535,36435,2100,0,289,20684,2365,41060,18714,2100,0
+IFPEN - IFP Energies Nouvelles,1,775729155,118218,118218,0,0,18900,140217,20233,157313,140255,0,0
+IFREMER - Institut français de recherche pour l'exploitation de la mer,1,330715368,192646,192646,0,0,80873,21770,6833,130311,171811,0,0
+IGN - Institut national de l'information géographique et forestière,1,180067019,110471,98365,12106,0,2702,73150,6147,114811,77659,0,0
+IHEDN - Institut des hautes études de Défense nationale,1,197546864,6481,6481,0,0,0,6169,0,5279,7020,42,308
+INAO - Institut national de l'origine et de la qualité,1,130002702,16640,16640,0,6400,0,750,2210,20350,5650,0,0
+INCa - Institut National du Cancer,1,187512777,107600,39600,68000,0,14308,1747,12731,14130,30954,91303,0
+INED - Institut national d'études démographiques,1,180037020,20091,20091,0,0,5124,2955,438,20360,8247,0,0
+INERIS - Institut national de l'environnement industriel et des risques,1,381984921,42074,42074,0,0,6936,33462,0,45760,36265,0,447
+INFOMA - Institut national de formation des personnels du ministère de l'agriculture,1,180092033,928,928,0,0,1,1015,648,322,2271,0,0
+INI - Institution nationale des Invalides,1,180007023,14197,14197,0,0,14409,12562,1303,28669,13802,0,0
+INP - Institut national du patrimoine,1,197512346,8525,8525,0,0,48,2601,769,6886,5058,0,0
+INPI - Institut national de la propriété industrielle,1,180080012,0,0,0,116490,4410,8400,22600,59100,92800,0,0
+"INRAE - Institut national pour la recherche en agriculture, alimentation et environnement",1,180070039,973163,971905,1258,0,91600,98000,44577,847716,359624,0,0
+INRAP - Institut national de recherches archéologiques préventives,1,180092264,93796,93796,0,0,253,90815,19237,127202,76898,0,0
+INRIA - Institut national de recherche en informatique et en automatique,1,180089047,261984,261984,0,0,47047,41138,27537,258928,118778,0,0
+"INSEP - Institut national du sport, de l'expertise et de la performance",1,130010804,24899,24899,0,0,0,21645,0,22199,24336,0,10
+INSERM - Institut national de la santé et de la recherche médicale,1,180036048,1039453,1039453,0,0,245769,89510,35708,704965,705476,0,0
+INSP - Institut national du service public,1,197534639,38819,38819,0,0,3200,5884,1769,35224,14448,0,0
+"INTEFP - Institut national du travail, de l'emploi et de la formation professionnelle",1,130000136,13950,13950,0,0,0,1247,35,8483,6749,0,0
+IPEV - Institut polaire français Paul-Emile Victor,1,180089369,16520,16520,0,0,2387,1749,1852,6283,16225,0,0
+IPP - Institut Polytechnique de Paris,1,130025620,7339,7339,0,175,0,27851,0,8711,26533,0,120
+IRB – Institut Robert Badinter,1,180089500,1230,786,444,0,285,106,10,872,315,444,0
+IRD - Institut de recherche pour le développement,1,180006025,227310,227310,0,0,72866,2006,8082,209368,100896,0,0
+ISAE - Institut supérieur de l'aéronautique et de l'espace,1,130004278,49181,45381,3801,85,2529,27674,761,48681,31549,0,0
+Institut Français,1,529715922,26812,24631,2181,0,0,2981,0,13744,15761,0,288
+LADOM - L'agence de l'Outre-mer pour la mobilité,1,130021959,61178,7590,53588,0,20664,0,1668,12320,5844,65346,0
+LNE - Laboratoire national de métrologie et d'essais,1,313320244,0,0,0,0,0,61094,15884,47123,29855,0,0
+MNS - Musée national du sport,1,130002645,3109,3109,0,0,0,1372,332,1417,3397,0,0
+"Manufactures nationales, Mobilier-Sèvres",1,130008857,51587,51587,0,0,66,6511,3456,43336,18284,0,0
+MuCEM - Musée des civilisations de l'Europe et de la Méditerranée,1,130017890,18368,18368,0,0,0,14459,1377,5615,28589,0,0
+Musée Guimet,1,180092454,4387,4387,0,0,82,7555,1373,3131,10266,0,0
+Musée Henner-Moreau,1,130023088,1008,1008,0,0,0,549,127,450,1234,0,0
+Musée Picasso,1,130012172,4632,4632,0,0,0,12723,411,4375,13391,0,0
+Musée d'Orsay et musée de l'Orangerie,1,180092447,35264,35264,0,0,445,59671,103,48525,46958,0,0
+Musée de l'air et de l'espace,1,180090052,11053,11053,0,0,202,6850,472,7000,11578,0,0
+Musée de l'armée,1,180090011,10100,10100,0,0,33,18457,1616,14719,15487,0,0
+Musée des arts décoratifs,1,788105245,14690,14690,0,0,778,25083,1830,23902,18480,0,0
+Musée du Louvre,1,180046237,87965,87965,0,0,14,231003,0,147428,133608,0,37946
+Musée national de la marine,1,180090029,11081,11081,0,0,0,11510,3611,8860,17341,0,0
+Météo-France,1,180060030,197883,197883,0,0,147898,133957,0,255730,223725,0,283
+ODEADOM - Office de développement de l'économie agricole d'Outre-mer,1,130006547,5006,5006,0,0,6920,84,543,3698,1936,6920,0
+OFB - Office français de la biodiversité,1,130025919,523876,115278,408598,11100,41000,8791,0,221030,90301,269818,3619
+OFDT - Observatoire Français des Drogues et des Tendances addictives,1,180036105,2707,2707,0,0,0,4589,331,2877,4750,0,0
+OFII - Office français de l'immigration et de l'intégration,1,180034027,252800,237551,15249,1200,43717,4306,13353,80919,222159,12298,0
+OFPRA - Office français de protection des réfugiés et apatrides,1,180006033,107606,107606,0,0,6334,1863,1368,71637,45534,0,0
+ONERA - Office national d'études et de recherches aérospatiales,1,775722879,115758,115758,0,0,0,198460,0,195041,118422,0,756
+ONF - Office national des forêts,1,662043116,251430,173452,77978,0,50496,703591,4483,486315,523685,0,0
+ONISEP - Office national d'information sur les enseignements et les professions,1,180043028,20890,20890,0,30,1971,6597,3505,24678,8314,0,0
+ONaCVG - Office nationale des combattants et victimes de guerre,1,180007015,59636,59636,0,0,145863,2584,3638,50700,25278,135743,0
+OPPIC - Opérateur du patrimoine et des projets immobiliers de la Culture,1,180092082,12372,12372,0,0,1142,47,1263,11424,3400,0,0
+Opéra comique,1,480179258,12711,12711,0,0,0,8768,342,13832,7989,0,0
+Opéra national de Paris,1,784396079,102800,102800,0,0,130,161936,0,175225,88634,0,1006
+Opérateurs de soutien à l'enseignement supérieur et à la recherche,12,,80967,80967,0,0,19227,729247,0,50510,765644,0,13288
+Ordre de la Libération - Conseil National des communes « Compagnons de la libération »,1,180000028,1689,1689,0,0,0,938,349,1107,1869,0,0
+Parcs nationaux,11,,79244,76812,2433,1005,6826,5515,11803,66349,35805,2239,0
+Pass Culture,1,853318459,169873,0,169873,0,94,4080,48325,15551,11051,195770,0
+Rmn-GP - Réunion des musées nationaux - Grand Palais,1,692041585,26406,26406,0,0,90,178761,0,70299,121493,12488,977
+Réseau Canopé,1,180043010,81494,81494,0,0,10981,19388,5174,88068,28969,0,0
+Réseau des œuvres universitaires et scolaires,27,,590279,590279,0,23929,12570,991197,38553,621081,1029811,5635,0
+SGP - Société des grands projets,1,525046017,0,0,0,984898,0,292543,173577,158698,1115592,176729,0
+SHOM - Service hydrographique et océanographique de la marine,1,130003981,46827,46827,0,0,6779,19464,1664,46550,28185,0,0
+SOLIDEO Alpes 2030,1,941636342,22028,15600,6428,0,23500,0,0,6545,30655,7691,637
+TNC - Théâtre national de la Colline,1,784804593,10146,10146,0,0,50,2820,350,8272,5094,0,0
+TNO - Théâtre national de l'Odéon,1,784276180,13241,13241,0,0,57,5273,452,12291,6732,0,0
+TNS - Théâtre national de Strasbourg,1,588502310,10452,10452,0,0,82,4035,601,9163,5953,54,0
+Universcience,1,519587851,101546,101546,0,0,158,48098,6964,73315,83451,0,0
+Universités et assimilés,71,,13069733,13069733,0,113172,2007718,2858051,489183,13962035,4575821,0,0
+VNF - Voies navigables de France,1,130017791,245427,243855,1571,0,2724,429864,0,268613,398461,0,10941
+X - Ecole polytechnique,1,199115684,109644,109644,0,132,34633,56177,0,128835,70155,0,1597

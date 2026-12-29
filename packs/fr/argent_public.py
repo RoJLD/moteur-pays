@@ -29,6 +29,8 @@ DOSSIER = Dossier(Path(__file__).parent / "argent_public")
 DEBUT = "2015"  # first year of the ledger
 CAISSES = {"S1311": "État et ses opérateurs", "S1313": "Collectivités locales", "S1314": "Sécurité sociale"}
 UNION = "S1315"
+# The family of services that a level of government opens in the last level of the map.
+SERVICES = {"S1311": ["service", "ministeres"], "S1313": ["service", "communes"], "S1314": ["service", "branches"]}
 JEU_TAXES = "OECD.CTP.TPS,DSD_REV_OECD@DF_REVFRA,2.2"
 JEU_AFFECTEES = "plf2024-v-and-m-t1-liste-des-taxes-affectees"
 TABLES = {
@@ -246,7 +248,7 @@ def _noeuds() -> dict[str, dict]:
         noeuds[c] = {"nom": nom, "colonne": 0, "parent": "fam_autres", "source": "taxes" if c == "rec_credits" else "comptes"}
     noeuds["emprunt"] = {"nom": "Emprunt (déficit)", "colonne": 0, "source": "comptes"}
     for c, nom in (CAISSES | {UNION: "Union européenne"}).items():
-        noeuds[c] = {"nom": nom, "colonne": 1, "source": "comptes"}
+        noeuds[c] = {"nom": nom, "colonne": 1, "source": "comptes", "ouvre": SERVICES.get(c)}
     for c, p in fonctions.items():
         noeuds[f"dep_{c}"] = {
             "nom": MISSIONS.get(c, p.nom), "nom_source": p.nom, "colonne": 2, "parent": f"dep_{p.parent}" if p.parent else None,

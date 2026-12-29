@@ -14,6 +14,9 @@ A level is a function that returns:
 `colonne` is 0 on the left, 1 in the middle, 2 on the right. A node that is the `parent` of others is only their group: flows
 go to the finest nodes. `ouvre` is [level, node or null]: what a click opens elsewhere. `affectation` is "affectee" when a tax is
 reserved for the nodes named in `pour`, else "commune". Amounts are always positive; a correction runs the other way.
+A level with `familles` holds many small ones, which `services.js` builds one at a time: see `packs/fr/un_service.py`. A node
+opens one of them by [level, "family:code"], and a family by [level, "family"].
+
 `statut` is "publie", "calcule" or "prorata". A `source` may name several, as in "a+b". `details` belongs to the level's own panels.
 """
 
@@ -21,13 +24,14 @@ import json
 from pathlib import Path
 
 from packs.fr.argent_public import affectees, niveau_public
+from packs.fr.un_service import niveau_service
 
 ICI = Path(__file__).parent
 STATUTS = {"publie", "calcule", "prorata"}
 CHAMPS_NOEUD = {
     "nom", "colonne", "parent", "source", "note", "ouvre", "affectation", "pour", "lecture", "nom_source",
 }  # fmt: skip
-NIVEAUX = {"public": niveau_public}  # in the order of the zoom
+NIVEAUX = {"public": niveau_public, "service": niveau_service}  # in the order of the zoom
 
 
 def erreurs(niveaux: dict[str, dict]) -> list[str]:
@@ -38,6 +42,9 @@ def erreurs(niveaux: dict[str, dict]) -> list[str]:
         def dire(texte, code=code):
             trouvees.append(f"{code} : {texte}")
 
+        if "familles" in x:
+            trouvees.extend(f"{code} : {t}" for t in _erreurs_familles(x))
+            continue
         noeuds, sources, lectures = x["noeuds"], x["sources"], x.get("lectures", {})
         for c, n in noeuds.items():
             if inconnus := set(n) - CHAMPS_NOEUD:
@@ -55,7 +62,7 @@ def erreurs(niveaux: dict[str, dict]) -> list[str]:
                 dire(f"{c}, une taxe affectée dit ce qu'elle finance, une autre non")
             if n.get("ouvre"):
                 niveau, noeud = n["ouvre"]
-                if niveau not in niveaux or (noeud and noeud not in niveaux[niveau]["noeuds"]):
+                if niveau not in niveaux or (noeud and not _existe(niveaux[niveau], noeud)):
                     dire(f"{c}, ouvre un nœud inconnu")
         groupes = {n.get("parent") for n in noeuds.values()}
         for annee, lignes in x["flux"].items():
@@ -72,10 +79,44 @@ def erreurs(niveaux: dict[str, dict]) -> list[str]:
     return trouvees
 
 
+def _existe(niveau: dict, noeud: str) -> bool:
+    if "familles" not in niveau:
+        return noeud in niveau["noeuds"]
+    famille, _, code = noeud.partition(":")
+    f = niveau["familles"].get(famille)
+    return f is not None and (not code or code == "ensemble" or any(m[0] == code for m in f["membres"]))
+
+
+def _erreurs_familles(x: dict) -> list[str]:
+    trouvees = []
+    connus = {f"{c}:{m[0]}" for c, f in x["familles"].items() for m in f["membres"]}
+    for c, f in x["familles"].items():
+        if f["source"] not in x["sources"]:
+            trouvees.append(f"{c}, source inconnue {f['source']}")
+        trouvees += [f"{c}, côté {li['cote']}" for li in f["lignes"] if li["cote"] not in ("entre", "sort")]
+        if len({m[0] for m in f["membres"]}) < len(f["membres"]):
+            trouvees.append(f"{c}, deux membres ont le même code")
+        for code, nom, _, _, lien, montants in f["membres"]:
+            if "|" in nom or "\n" in nom or len(montants) > len(f["lignes"]) or (lien and lien not in connus):
+                trouvees.append(f"{c}, membre refusé : {code} {nom}")
+    return trouvees
+
+
+def _serrer(niveau: dict) -> dict:
+    """The members of each family as one text, a member a line: a page with 37 000 of them is half as heavy."""
+
+    def ligne(m):
+        return "|".join([*map(str, m[:3]), str(m[3] or ""), m[4], *(str(v or "") for v in m[5])])
+
+    familles = {c: f | {"membres": "\n".join(ligne(m) for m in f["membres"])} for c, f in niveau["familles"].items()}
+    return niveau | {"familles": familles}
+
+
 def donnees() -> dict:
     niveaux = {code: lire() for code, lire in NIVEAUX.items()}
     if trouvees := erreurs(niveaux):
         raise ValueError("\n".join(trouvees[:20]))
+    niveaux = {c: _serrer(x) if "familles" in x else x for c, x in niveaux.items()}
     return {"niveaux": niveaux, "affectees": affectees()}
 
 
@@ -83,7 +124,8 @@ def construire() -> Path:
     # "<" is escaped so that no value can close the script element.
     json_sur = json.dumps(donnees(), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     page = (ICI / "gabarit_carte.html").read_text(encoding="utf-8")
-    page = page.replace("/*MOTEUR*/", (ICI / "carte.js").read_text(encoding="utf-8")).replace("/*DONNEES*/null", json_sur)
+    moteur = "\n".join((ICI / nom).read_text(encoding="utf-8") for nom in ("carte.js", "services.js"))
+    page = page.replace("/*MOTEUR*/", moteur).replace("/*DONNEES*/null", json_sur)
     sortie = ICI.parent / "sorties" / "carte.html"
     sortie.parent.mkdir(exist_ok=True)
     sortie.write_text(page, encoding="utf-8", newline="\n")

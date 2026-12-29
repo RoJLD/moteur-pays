@@ -4,8 +4,9 @@ import subprocess
 
 import pytest
 
-from ecran.carte import ICI, construire, donnees, erreurs
+from ecran.carte import ICI, NIVEAUX, construire, donnees, erreurs
 from packs.flux_publics import totaux_publies
+from packs.fr import un_service
 from packs.fr.argent_public import CAISSES, UNION, niveau_public, par_taxe, recettes
 
 
@@ -30,7 +31,7 @@ def test_the_page_is_complete():
 
 
 def test_every_level_follows_the_format():
-    niveaux = donnees()["niveaux"]
+    niveaux = {code: lire() for code, lire in NIVEAUX.items()}
     assert erreurs(niveaux) == []
     de, _, operation, montant, *fin = niveaux["public"]["flux"][2024][0]
     niveaux["public"]["flux"][2024][0] = [de, "nulle_part", operation, -montant, *fin]
@@ -87,3 +88,80 @@ def test_what_pays_for_a_mission_adds_up_to_it(public):
     )
     assert paye == pytest.approx(depense, rel=2e-3)
     assert perdu == pytest.approx(0, abs=0.01)  # in 2024, no reserved tax exceeds what is spent on its purpose
+
+
+@pytest.fixture(scope="module")
+def service():
+    return un_service.niveau_service()
+
+
+def _de(service, famille, code):
+    """One member's amounts by side and line name."""
+    f = service["familles"][famille]
+    m = next(x for x in f["membres"] if x[0] == code)
+    return {(li["cote"], li["nom"]): v for li, v in zip(f["lignes"], m[5], strict=False)}
+
+
+def test_a_commune_keeps_every_euro_of_its_published_totals(service):
+    x = next(x for x in un_service.DOSSIER.lire_table("communes") if x["code"] == "49007")
+    lus = _de(service, "communes", "49007")
+    hors = {
+        "Taxe d'aménagement",
+        "Remboursement de TVA sur l'investissement",
+        "Subventions d'investissement reçues",
+        "Nouveaux emprunts",
+    }
+    assert sum(v for (c, n), v in lus.items() if c == "entre" and n not in hors) == int(x["pfcaf"])
+    hors = {"Équipement et travaux", "Remboursement des emprunts"}
+    assert sum(v for (c, n), v in lus.items() if c == "sort" and n not in hors) == int(x["cfcaf"])
+
+
+def test_the_operators_accounts_balance(service):
+    """The source gives both sides separately, with the loss or the profit: they meet for every operator, rounding aside."""
+    f = service["familles"]["operateurs"]
+    for code, nom, _, _, _, montants in f["membres"]:
+        ecart = sum(v if li["cote"] == "entre" else -v for li, v in zip(f["lignes"], montants, strict=False))
+        assert abs(ecart) <= 5, (code, nom)
+
+
+def test_a_ministry_spends_the_same_by_programme_and_by_kind(service):
+    f = service["familles"]["ministeres"]
+    for _, nom, _, _, _, montants in f["membres"]:
+        t = {"nature": 0, "programme": 0, None: 0}
+        for li, v in zip(f["lignes"], montants, strict=False):
+            t[li.get("lecture")] += v
+        assert t["nature"] == pytest.approx(t[None], abs=20) and t["programme"] == pytest.approx(t[None], abs=20), nom
+
+
+def test_an_authority_is_read_like_the_whole_of_its_kind(service):
+    """The departments' share of VAT, one by one, against the accounts of all departments that another extract holds."""
+    f = service["familles"]["departements"]
+    i = next(i for i, li in enumerate(f["lignes"]) if li["nom"] == "Part de TVA reversée par l'État")
+    obtenu = sum(m[5][i] for m in f["membres"])
+    membres = un_service.etage("departements").lire_table("balances")
+    attendu = sum(float(x["c"]) - float(x["d"]) for x in membres if x["compte"].startswith("735"))
+    assert obtenu == pytest.approx(attendu / 1e3, rel=1e-4)
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs Node.js")
+def test_the_drawing_of_a_service_follows_the_format_and_balances(tmp_path):
+    niveaux = donnees()["niveaux"]
+    service = niveaux["service"]
+    code = "\n".join((ICI / nom).read_text(encoding="utf-8") for nom in ("carte.js", "services.js"))
+    code += f"""
+const S={json.dumps(service)},l=[];
+for(const[f,x]of Object.entries(S.familles)){{const m=membres(x);for(let i=0;i<m.length;i+=Math.ceil(m.length/25))l.push(niveauService(S,f,m[i].code))}}
+l.push(niveauService(S,'hopitaux','ensemble'));
+console.log(JSON.stringify([l,chercher(S,'angers').trouves[0].m.code,chercher(S,'saint etienne loire').total]))"""
+    script = tmp_path / "s.js"
+    script.write_text(code, encoding="utf-8")
+    lu = subprocess.run(["node", str(script)], capture_output=True, text=True, check=True).stdout
+    dessins, angers, _ = json.loads(lu)
+    assert angers == "49007" and len(dessins) > 100
+    for x in dessins:
+        annee = x["annees"][0]
+        x["flux"] = {annee: x["flux"][str(annee)]}
+        x["noeuds"] = {c: {k: v for k, v in n.items() if k != "ouvre"} for c, n in x["noeuds"].items()}
+        assert erreurs({"service": x}) == [], x["noeuds"]["service"]["nom"]
+        for lecture in x.get("lectures", {"": 0}):
+            assert _net(x, annee, "service", lecture, (0, 2)) == pytest.approx(0, abs=0.05), x["noeuds"]["service"]["nom"]
