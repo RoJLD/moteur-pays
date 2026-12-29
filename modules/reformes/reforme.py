@@ -10,6 +10,7 @@ from pathlib import Path
 from modules.circuit.calage import lire_comportements
 from modules.circuit.economie import lire_economie
 from modules.circuit.modele import Etat, simuler
+from modules.circuit.trimestre import comportements, simuler_trimestres
 from modules.dette_publique.scenarios import base
 from modules.dsge.lecture import reponse
 from modules.foyers.cout import Cout, chiffrer
@@ -99,15 +100,28 @@ def reformes(dossier: Path = RACINE / "reformes") -> dict[str, Reforme]:
     return {c.stem: lire_reforme(c) for c in sorted(dossier.glob("*.toml"))}
 
 
-def activite(r: Reforme) -> tuple[tuple[int, ...], list[Etat]]:
-    """The circuit's answer, year by year, over the years of the debt projection."""
-    annees = base(r.plan.pays)[1].annees
+def _series(r: Reforme, annees: tuple[int, ...]) -> dict[str, tuple[float, ...]]:
+    """{measure: points of GDP in force each year}."""
     series: dict[str, tuple[float, ...]] = {}
     for i, a in enumerate(annees):
         for p in r.montants(a):
             serie = series.setdefault(p.mesure, (0.0,) * len(annees))
             series[p.mesure] = (*serie[:i], serie[i] + p.montant, *serie[i + 1 :])
-    return annees, simuler(lire_economie(r.plan.pays), lire_comportements(r.reactions), series, len(annees))
+    return series
+
+
+def activite(r: Reforme) -> tuple[tuple[int, ...], list[Etat]]:
+    """The circuit's answer, year by year, over the years of the debt projection."""
+    annees = base(r.plan.pays)[1].annees
+    return annees, simuler(lire_economie(r.plan.pays), lire_comportements(r.reactions), _series(r, annees), len(annees))
+
+
+def activite_trimestrielle(r: Reforme, rythme: str = "central") -> tuple[int, list[Etat]]:
+    """(rank of the quarter when the reform starts, the quarterly circuit's answer over the same years)."""
+    annees = base(r.plan.pays)[1].annees
+    debut = max(0, min((m.debut for m in r.plan.mesures), default=annees[0]) - annees[0])
+    c = comportements(rythme, r.reactions)
+    return 4 * debut, simuler_trimestres(lire_economie(r.plan.pays), c, _series(r, annees), len(annees))
 
 
 def anticipee(r: Reforme) -> list[tuple[float, float]]:
