@@ -14,7 +14,9 @@ the debt gained outside the deficit, which the engine supposes to be zero. Franc
 Senate's report, so a gap there is not the engine's.
 
 The engine is judged on interest, given everything published, rates included. Tried on the past it misses by 0 to 12 bn EUR a
-year, most in 2021 to 2023: it does not know that part of the debt follows prices.
+year, most in 2021 to 2023: until 29 December 2026 it did not know that part of the debt follows prices. The expectation for 2026
+was frozen before that and keeps its 72.9 bn EUR of interest, where the engine now gives 80; the message says what prices
+explain.
 
 Margins are what eight past years out of ten did not exceed: 1.3 point of GDP for a debt supposed to rise by the deficit
 alone, and 0.2 for a deficit judged on three quarters, since three quarters of 2026 were out when it was frozen. Few years,

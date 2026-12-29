@@ -88,7 +88,7 @@ def _pays(code: str) -> dict:
             a: {i: {d: {e: md(v) for e, v in x.items()} for d, x in lignes.items()} for i, lignes in m.items()}
             for a, m in c.qui_a_qui.items()
         },
-        "calibrage": {k: v for k, v in calibrage.items() if k in SECTIONS},
+        "calibrage": {k: v for k, v in calibrage.items() if k in {*SECTIONS, "prix_indexation"}},
         "sources": [
             {"titre": f["titre"], "producteur": f["producteur"], "source": f["source"], "date": f["extrait_le"]}
             for m in manifestes

@@ -43,6 +43,7 @@ class Depart:
     part_refinancee: float  # share of the longer debt falling due within a year
     taux_court: float  # short rate of the last observed year
     recettes: float  # public revenue, share of GDP
+    indexation: float = 0.0  # part of `interets` that prices added to indexed debt: it does not come back by itself
 
 
 @dataclass(frozen=True)
@@ -56,6 +57,8 @@ class Trajectoire:
     deficit_vise: tuple[float | None, ...]
     # Borrowed beyond the deficit each year to hold assets, share of GDP: a surplus put in a pension fund repays no debt.
     placements: tuple[float, ...] = ()
+    # What prices add each year to indexed debt, as a share of the whole debt at the start of the year.
+    indexation: tuple[float, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -107,7 +110,7 @@ def projeter(depart: Depart, t: Trajectoire, x: Reglages = SANS_CHANGEMENT) -> l
         long, court = t.taux_long[i] + choc_taux + prime + _an(x.taux_long_an, i), t.taux_court[i] + choc_taux
         fixe, par_euro = _interets(depart, dette, coupons, long, court)
         # The principal of indexed debt rises with prices, which national accounts count as interest.
-        fixe += x.part_indexee * prix * dette
+        fixe += (_an(t.indexation, i) + x.part_indexee * prix) * dette
         place = (_placements(t, i) + _an(x.emprunts_an, i)) * pib_reference
         hausse = (fixe - primaire + place) / (1 - par_euro)  # new debt pays interest, and interest adds to new debt
         interets = fixe + par_euro * hausse
@@ -126,9 +129,9 @@ def _placements(t: Trajectoire, i: int) -> float:
 
 
 def _coupons_initiaux(d: Depart) -> float:
-    """Yearly interest carried by the closing long debt, once the short debt's interest is set apart."""
+    """Yearly interest carried by the closing long debt, once the short debt's interest and indexation are set apart."""
     moyenne = (d.dette + d.dette_precedente) / 2
-    return (d.interets - d.taux_court * d.part_courte * moyenne) / moyenne * d.dette
+    return (d.interets - d.indexation - d.taux_court * d.part_courte * moyenne) / moyenne * d.dette
 
 
 def _coupons_fin(d: Depart, dette: float, coupons: float, long: float, hausse: float) -> float:
@@ -151,6 +154,7 @@ def _soldes_primaires(depart: Depart, t: Trajectoire) -> list[float]:
             sortie.append(sortie[-1])
             continue
         fixe, par_euro = _interets(depart, dette, coupons, t.taux_long[i], t.taux_court[i])
+        fixe += _an(t.indexation, i) * dette
         hausse = (vise + _placements(t, i)) * pib
         sortie.append((fixe + par_euro * hausse) / pib - vise)
         coupons = _coupons_fin(depart, dette, coupons, t.taux_long[i], hausse)

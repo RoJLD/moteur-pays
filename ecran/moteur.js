@@ -7,11 +7,12 @@ function projeter(d, t, x = {}) {
   const ratioDepart = d.dette / d.pib;
   const coupons0 = () => {
     const moyenne = (d.dette + d.dette_precedente) / 2;
-    return ((d.interets - d.taux_court * d.part_courte * moyenne) / moyenne) * d.dette;
+    return ((d.interets - d.indexation - d.taux_court * d.part_courte * moyenne) / moyenne) * d.dette;
   };
   const couponsFin = (dette, coupons, long, hausse) =>
     coupons * (1 - d.part_refinancee) + long * (1 - d.part_courte) * (d.part_refinancee * dette + hausse);
   const placement = (i) => (t.placements && t.placements.length ? t.placements[i] : 0);
+  const indexation = (i) => (t.indexation && t.indexation.length ? t.indexation[i] : 0);
   const interets = (dette, coupons, long, court) => [
     court * d.part_courte * dette + (coupons + couponsFin(dette, coupons, long, 0)) / 2,
     (court * d.part_courte + long * (1 - d.part_courte)) / 2,
@@ -26,7 +27,7 @@ function projeter(d, t, x = {}) {
     if (vise === null) return primaires.push(primaires[i - 1]);
     const [fixe, parEuro] = interets(dette, coupons, t.taux_long[i], t.taux_court[i]);
     const hausse = (vise + placement(i)) * pib;
-    primaires.push((fixe + parEuro * hausse) / pib - vise);
+    primaires.push((fixe + indexation(i) * dette + parEuro * hausse) / pib - vise);
     coupons = couponsFin(dette, coupons, t.taux_long[i], hausse);
     dette += hausse;
   });
@@ -44,7 +45,7 @@ function projeter(d, t, x = {}) {
     const primaire = (primaires[i] + cumul + an(solde_an, i)) * reference - d.recettes * (reference - pib);
     const long = t.taux_long[i] + choc + prime;
     const [base, parEuro] = interets(dette, coupons, long, t.taux_court[i] + choc);
-    const fixe = base + part_indexee * prix * dette;
+    const fixe = base + (indexation(i) + part_indexee * prix) * dette;
     const hausse = (fixe - primaire + (placement(i) + an(emprunts_an, i)) * reference) / (1 - parEuro);
     const charge = fixe + parEuro * hausse;
     coupons = couponsFin(dette, coupons, long, hausse);

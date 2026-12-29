@@ -10,7 +10,7 @@ from packs import rafraichir
 from packs.fr import insee, pack
 
 FIGEE = comptes.lire(comptes.chemin(2026))
-PUBLIE = comptes.Publie(3_050_000, 3_650_000, 170_000, 77_000, 3_461_000, 2_992_000, 65_800, 0.041, 0.021, True)
+PUBLIE = comptes.Publie(3_050_000, 3_650_000, 170_000, 77_000, 3_461_000, 2_992_000, 65_800, 0.041, 0.021, (0.018, 0.04), True)
 
 
 def test_the_expectation_frozen_for_2026():
@@ -39,7 +39,7 @@ def exact() -> comptes.Publie:
     """What would come out if everything had happened as expected."""
     a, d, t = FIGEE.attendu, FIGEE.depart, FIGEE.trajectoire
     return comptes.Publie(
-        a.pib, a.dette, a.deficit, a.interets, d.dette, d.pib, d.interets, t.taux_long[0], t.taux_court[0], False
+        a.pib, a.dette, a.deficit, a.interets, d.dette, d.pib, d.interets, t.taux_long[0], t.taux_court[0], (0.0, 0.0), False
     )
 
 
