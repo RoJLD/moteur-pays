@@ -68,3 +68,38 @@ function remonter(L,buts,R=reserver(L)){
   for(const s of Object.keys(L.entrees))for(const c of Object.keys(L.entrees[s])){const x=suivre(L,[s],R,c),suivi=a(x.suivi),prorata=a(x.prorata);if(Math.abs(suivi)+Math.abs(prorata)>1e-6)l.push([s,c,suivi,prorata])}
   return l;
 }
+
+
+// The year asked for, with some taxes changed by so many percent. What the change brings or costs goes to the loan of each
+// middle node that gets the tax (`vers` is "emprunt") or to all its spending in proportion ("depenses"). Nobody reacts: that is
+// the simulator's part. A middle node that cannot borrow, the European Union here, always changes its spending.
+function changer(niveau,annee,taxes,vers){
+  const N=niveau.noeuds,ecarts={},flux=[];
+  for(const f of niveau.flux[annee]){
+    const[de,a,op,v,...fin]=f,p=taxes[de]??taxes[a];
+    if(!p||(N[de].colonne!==0&&N[a].colonne!==0)){flux.push(f);continue}
+    const x=v*p/100,c=N[de].colonne===0?a:de;
+    ecarts[c]=(ecarts[c]||0)+(c===a?x:-x);flux.push([de,a,op,v+x,...fin]);
+  }
+  for(const[c,x]of Object.entries(ecarts)){
+    if(vers==='emprunt'&&c!=='S1315'){
+      let solde=-x;
+      for(let i=flux.length;i--;){const f=flux[i];if(f[0]==='emprunt'&&f[1]===c)solde+=f[3];else if(f[0]===c&&f[1]==='excedent')solde-=f[3];else continue;flux.splice(i,1)}
+      if(Math.abs(solde)>1e-9)flux.push([...solde>0||!N.excedent?['emprunt',c]:[c,'excedent'],'emprunt',N.excedent?Math.abs(solde):solde,'calcule','comptes']);
+      continue;
+    }
+    const total={},sens=f=>f[0]===c&&N[f[1]].colonne===2&&f[1]!=='excedent',lec=f=>N[f[1]].lecture||'';
+    for(const f of flux)if(sens(f))total[lec(f)]=(total[lec(f)]||0)+f[3];
+    // A use counted under every reading, such as taxes never collected, stays as it is when others can move.
+    if(Object.keys(total).some(Boolean))delete total[''];
+    flux.forEach((f,i)=>{if(sens(f)&&total[lec(f)])flux[i]=[f[0],f[1],f[2],f[3]*(1+x/total[lec(f)]),'calcule',f[5]]});
+  }
+  return{niveau:{...niveau,flux:{...niveau.flux,[annee]:flux}},ecarts};
+}
+
+// Two years blended, for the drawing between them: `t` runs from 0 to 1.
+function entreDeux(niveau,a,b,t){
+  const m=new Map(),plus=(l,p)=>{for(const f of l){const k=f[0]+'|'+f[1]+'|'+f[2],x=m.get(k);if(x)x[3]+=f[3]*p;else m.set(k,[f[0],f[1],f[2],f[3]*p,f[4],f[5]])}};
+  plus(niveau.flux[a],1-t);plus(niveau.flux[b],t);
+  return{...niveau,flux:{[a]:[...m.values()]}};
+}
