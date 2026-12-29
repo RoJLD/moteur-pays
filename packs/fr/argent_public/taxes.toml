@@ -1,0 +1,498 @@
+# France's taxes, one by one: a plain name for each, and the few whose money can be followed to its use.
+#
+# The codes are those of the OECD's Revenue Statistics, without their "FRA_" prefix. The names are ours, shorter and clearer
+# than the source's, which the screen also gives.
+#
+# `pour` says that the law reserves the tax for one purpose, and gives the functions of government it feeds. The function is
+# our reading, not an official one.
+# A tax without `pour` goes into its receiver's common pot, even when the law names that receiver. Who is entitled to what
+# comes from the list of earmarked taxes, in `extraits/affectees.csv`, and from the laws that create them. Partly reserved
+# taxes, such as the sale of carbon allowances, count as common, and their note says so.
+
+[1110_L1]
+nom = "Impôt sur le revenu"
+
+[1110_L13]
+nom = "Prélèvement de solidarité sur les revenus du capital"
+
+[1110_L16]
+nom = "Autres impôts sur le revenu"
+
+[1110_L2]
+nom = "Retenue à la source sur des revenus non commerciaux"
+
+[1110_L3]
+nom = "Prélèvements sur les intérêts et dividendes"
+
+[1110_L4]
+nom = "CSG et CRDS"
+note = "Partagée entre les branches de la Sécurité sociale, l'assurance chômage et le remboursement de la dette sociale."
+
+[1110_L7]
+nom = "Taxe sur les métaux précieux"
+
+[1110_L8]
+nom = "Contribution différentielle sur les hauts revenus"
+
+[1210_L1]
+nom = "Impôt sur les sociétés"
+
+[1210_L10]
+nom = "Prélèvement exceptionnel sur les assurances"
+
+[1210_L11]
+nom = "Contribution sur la rente des producteurs d'électricité"
+
+[1210_L2]
+nom = "Contribution de 3 % sur les dividendes"
+
+[1210_L4]
+nom = "Précompte sur les bénéfices distribués"
+
+[1210_L6]
+nom = "Contribution sociale sur les bénéfices"
+
+[1210_L7]
+nom = "Contribution exceptionnelle des grandes entreprises"
+
+[1210_L8]
+nom = "Imposition forfaitaire annuelle des sociétés"
+
+[2100_L1]
+nom = "Cotisations des salariés"
+note = "À l'État : la retenue pour pension des fonctionnaires."
+
+[2200_L1]
+nom = "Cotisations des employeurs"
+
+[2300_L1]
+nom = "Cotisations des indépendants"
+
+[3000_L1]
+nom = "Taxe sur les salaires"
+
+[3000_L12]
+nom = "Versement mobilité"
+note = "Payé par les employeurs aux autorités qui organisent les transports de leur territoire."
+pour = ["GF0405"]
+
+[3000_L13]
+nom = "Contributions sur les indemnités de rupture et les retraites chapeau"
+
+[3000_L16]
+nom = "Autres impôts sur les salaires"
+
+[3000_L17]
+nom = "Contributions de solidarité pour l'autonomie"
+note = "Réservées aux personnes âgées et handicapées."
+pour = ["GF1001", "GF1002"]
+
+[3000_L19]
+nom = "Taxe exceptionnelle sur les hautes rémunérations"
+
+[3000_L2]
+nom = "Forfait social"
+
+[3000_L20]
+nom = "Contribution patronale sur les stock-options"
+
+[3000_L3]
+nom = "Taxe d'apprentissage"
+pour = ["GF09"]
+
+[3000_L4]
+nom = "Cotisation de garantie des salaires (AGS)"
+note = "Paie les salariés d'une entreprise en faillite."
+pour = ["GF1005"]
+
+[3000_L5]
+nom = "Contribution à la formation professionnelle et à l'apprentissage"
+note = "Versée surtout à France Compétences."
+pour = ["GF09"]
+
+[3000_L7]
+nom = "Contribution au logement (FNAL)"
+note = "Versée au Fonds national d'aide au logement."
+pour = ["GF1006"]
+
+[3000_L8]
+nom = "Participation des employeurs à l'effort de construction"
+note = "Versée à Action Logement."
+pour = ["GF0601"]
+
+[4110_L1]
+nom = "Taxe d'habitation"
+note = "Depuis 2023, seulement sur les résidences secondaires et les logements vacants."
+
+[4110_L10]
+nom = "Taxe de balayage"
+pour = ["GF0501"]
+
+[4110_L2]
+nom = "Taxe foncière sur le bâti, ménages"
+
+[4110_L6]
+nom = "Taxe d'enlèvement des ordures ménagères"
+note = "Les comptes nationaux la classent parmi les ventes de services, l'OCDE parmi les impôts."
+pour = ["GF0501"]
+
+[4110_L7]
+nom = "Autres impôts sur l'immobilier des ménages"
+
+[4110_L8]
+nom = "Taxe foncière sur le non bâti"
+
+[4110_L9]
+nom = "Taxe pour les chambres d'agriculture, ménages"
+pour = ["GF0402"]
+
+[4120_L11]
+nom = "Autres impôts sur l'immobilier des entreprises"
+
+[4120_L6]
+nom = "Taxe foncière sur le bâti, entreprises"
+
+[4120_L9]
+nom = "Taxe pour les chambres d'agriculture, entreprises"
+pour = ["GF0402"]
+
+[4210]
+nom = "Impôt sur la fortune immobilière"
+note = "Impôt de solidarité sur la fortune jusqu'en 2017. La source en donne le total sans le nommer."
+
+[4220_L1]
+nom = "Taxe sur les rachats d'actions"
+
+[4310_L1]
+nom = "Droits de succession"
+
+[4310_L2]
+nom = "Pénalités et recettes diverses sur les successions"
+
+[4310_L3]
+nom = "Prélèvement sur l'assurance-vie en cas de décès"
+
+[4320_L1]
+nom = "Droits de donation"
+
+[4400_L1]
+nom = "Droits sur les cessions de créances, rentes et offices"
+
+[4400_L14]
+nom = "Taxe sur les transactions financières"
+
+[4400_L15]
+nom = "Droits de mutation sur les ventes immobilières"
+note = "Les « frais de notaire », pour l'essentiel aux départements et aux communes."
+
+[4400_L16]
+nom = "Autres droits d'enregistrement"
+
+[4400_L2]
+nom = "Droits sur les ventes de fonds de commerce"
+
+[4400_L3]
+nom = "Droits sur les ventes de meubles"
+
+[4400_L4]
+nom = "Droits sur les immeubles, part de l'État"
+
+[4400_L5]
+nom = "Droits sur les actes des sociétés"
+
+[4400_L6]
+nom = "Pénalités et recettes diverses d'enregistrement"
+
+[4400_L8]
+nom = "Taxe de publicité foncière"
+
+[5111_L1]
+nom = "TVA"
+note = "Impôt de l'État à l'origine. Des parts sont versées à la Sécurité sociale et aux collectivités, surtout pour compenser des allègements et des impôts supprimés."
+
+[5113_L1]
+nom = "Contribution sociale de solidarité des sociétés (C3S)"
+
+[5113_L2]
+nom = "Cotisation sur la valeur ajoutée des entreprises (CVAE)"
+note = "Aux collectivités jusqu'en 2022, à l'État ensuite."
+
+[5113_L3]
+nom = "Taxe sur les services numériques"
+
+[5121_L1]
+nom = "Accise sur les carburants et les autres énergies fossiles"
+note = "L'ancienne TICPE. Une part va aux régions et aux départements, en échange de compétences transférées."
+
+[5121_L2]
+nom = "Droits sur les vins et les cidres"
+
+[5121_L22]
+nom = "Taxes sanitaires sur les viandes"
+
+[5121_L23]
+nom = "Taxe sur les céréales"
+
+[5121_L26]
+nom = "Taxe sur les farines"
+
+[5121_L27]
+nom = "Taxes sur les carburants outre-mer et redevances"
+note = "Le nom est le nôtre : la source écrit « Redevances incluses dans prix carburants »."
+
+[5121_L3]
+nom = "Droits sur les alcools"
+
+[5121_L41]
+nom = "Redevances des mines"
+
+[5121_L43]
+nom = "Accise sur l'électricité et le chauffage"
+
+[5121_L49]
+nom = "Taxes sur les médicaments et les dispositifs médicaux"
+pour = ["GF07"]
+
+[5121_L5]
+nom = "Droits sur la bière et les eaux minérales"
+
+[5121_L6]
+nom = "Autres droits indirects"
+
+[5121_L60]
+nom = "Taxe sur les huiles alimentaires"
+
+[5121_L62]
+nom = "Taxe sur l'eau pour l'équipement rural"
+pour = ["GF0603"]
+
+[5121_L68]
+nom = "Autres accises"
+
+[5121_L69]
+nom = "Redevances des agences de l'eau"
+note = "Payées avec la facture d'eau, par les ménages, les entreprises et les agriculteurs."
+pour = ["GF0502", "GF0503", "GF0504", "GF0603"]
+
+[5121_L7]
+nom = "Droits sur le tabac"
+
+[5121_L73]
+nom = "Taxe locale"
+note = "Nom de la source, sans autre détail."
+
+[5121_L75]
+nom = "Contribution pour l'électrification rurale (Facé)"
+pour = ["GF0403"]
+
+[5121_L76]
+nom = "Taxe sur les activités polluantes, part de l'Ademe"
+pour = ["GF05"]
+
+[5121_L77]
+nom = "Octroi de mer, production locale"
+
+[5121_L78]
+nom = "Taxe générale sur les activités polluantes"
+
+[5121_L8]
+nom = "Taxe sur les boissons sucrées et l'eau en bouteille"
+
+[5121_L80]
+nom = "Autre taxe sur les produits pétroliers"
+
+[5123_L3]
+nom = "Autres droits à l'importation"
+
+[5123_L4]
+nom = "Octroi de mer, importations"
+
+[5123_L5]
+nom = "Droits de douane perçus pour l'Union européenne"
+
+[5126_L1]
+nom = "Prélèvement sur les paris hippiques"
+
+[5126_L11]
+nom = "Taxes funéraires"
+
+[5126_L15]
+nom = "Taxe pour l'agence d'accueil des étrangers"
+
+[5126_L16]
+nom = "Taxe sur les voies navigables"
+pour = ["GF0405"]
+
+[5126_L17]
+nom = "Autres taxes sur les services"
+
+[5126_L18]
+nom = "Taxes sur les jeux et les spectacles"
+
+[5126_L2]
+nom = "Prélèvement sur les casinos"
+
+[5126_L21]
+nom = "Contributions aux fonds de garantie des assurances"
+
+[5126_L25]
+nom = "Contribution pour les calamités agricoles"
+pour = ["GF0402"]
+
+[5126_L26]
+nom = "Taxe sur les surfaces commerciales"
+
+[5126_L27]
+nom = "Taxes pour le cinéma (CNC)"
+note = "Sur les billets, les chaînes et les plateformes ; versées au Centre national du cinéma."
+pour = ["GF0802", "GF0803"]
+
+[5126_L38]
+nom = "Taxes sur la publicité"
+
+[5126_L39]
+nom = "Prélèvement sur la loterie"
+
+[5126_L40]
+nom = "Autres taxes sur des services"
+
+[5126_L42]
+nom = "Taxe de sûreté et de sécurité des aéroports"
+pour = ["GF0405"]
+
+[5126_L43]
+nom = "Taxe de risque systémique sur les banques"
+
+[5126_L44]
+nom = "Taxe de solidarité sur les complémentaires santé"
+pour = ["GF07"]
+
+[5126_L45]
+nom = "Prélèvement pour les risques naturels (fonds Barnier)"
+note = "Rejoint le budget général : le fonds est financé par des crédits."
+
+[5126_L46]
+nom = "Contributions des banques au fonds de résolution européen"
+
+[5126_L47]
+nom = "Taxe sur les opérateurs télécoms"
+
+[5126_L48]
+nom = "Contributions sur les loyers"
+
+[5126_L49]
+nom = "Taxe sur la musique en ligne"
+note = "Versée au Centre national de la musique."
+pour = ["GF0802"]
+
+[5126_L7]
+nom = "Taxe sur les conventions d'assurance"
+note = "Pour l'essentiel aux départements."
+
+[5126_L8]
+nom = "Droits sur les baux"
+
+[5128_L6]
+nom = "Autres taxes perçues pour l'Union européenne"
+
+[5128_L8]
+nom = "Cotisations sur le sucre"
+
+[5212_L1]
+nom = "Taxes sur les véhicules des sociétés"
+
+[5212_L2]
+nom = "Autres taxes sur les véhicules"
+
+[5213_L10]
+nom = "Autres taxes d'usage"
+
+[5213_L14]
+nom = "Contribution des entreprises à la préparation de médicaments"
+pour = ["GF07"]
+
+[5213_L15]
+nom = "Taxe sur les pylônes électriques"
+note = "Aux communes."
+
+[5213_L17]
+nom = "Taxe annuelle sur les bateaux"
+
+[5213_L19]
+nom = "Contribution à l'audiovisuel public"
+note = "La redevance télé, supprimée en 2022."
+pour = ["GF0803"]
+
+[5213_L5]
+nom = "Taxe sur les poids lourds et les autoroutes"
+note = "Le nom est le nôtre : la source écrit « Taxe spéciale usage des routes »."
+
+[5220_L10]
+nom = "Versement pour dépassement de densité"
+
+[5220_L11]
+nom = "Malus sur les véhicules"
+
+[5220_L2]
+nom = "Vente de quotas de carbone"
+note = "Une part a été réservée à la rénovation des logements par l'Anah."
+
+[5220_L8]
+nom = "Taxe d'aménagement"
+
+[5220_L9]
+nom = "Taxe sur les cartes grises"
+note = "Aux régions."
+
+[6100_L1]
+nom = "Redevances de propriété industrielle (INPI)"
+pour = ["GF0401"]
+
+[6100_L11]
+nom = "Taxes diverses sur les entreprises"
+
+[6100_L15]
+nom = "Autres impôts sur les entreprises"
+
+[6100_L17]
+nom = "Taxe pour les chambres de commerce, première part"
+pour = ["GF0401"]
+
+[6100_L18]
+nom = "Contribution au fonds national de l'emploi"
+
+[6100_L20]
+nom = "Cotisation foncière des entreprises (CFE)"
+
+[6100_L22]
+nom = "Imposition forfaitaire sur les entreprises de réseaux (Ifer)"
+
+[6100_L24]
+nom = "Taxe pour les chambres de commerce, seconde part"
+pour = ["GF0401"]
+
+[6100_L27]
+nom = "Taxe sur le résultat des entreprises ferroviaires"
+pour = ["GF0405"]
+
+[6100_L28]
+nom = "Contribution sur la publicité des laboratoires"
+pour = ["GF07"]
+
+[6100_L29]
+nom = "Remises des laboratoires pharmaceutiques"
+note = "Ce que les laboratoires rendent à l'assurance maladie sur le prix des médicaments."
+pour = ["GF07"]
+
+[6100_L30]
+nom = "Prélèvement sur les ventes d'énergie renouvelable à prix garanti"
+
+[6100_L32]
+nom = "Certificats d'économie d'énergie"
+
+[6100]
+nom = "Impôts sur les entreprises que la source ne nomme pas"
+note = "L'écart entre le total de la catégorie et les impôts qu'elle nomme."
+
+[6200_L5]
+nom = "Autres impôts"

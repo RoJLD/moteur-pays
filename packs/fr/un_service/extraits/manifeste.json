@@ -1,0 +1,39 @@
+{
+  "communes": {
+    "titre": "Comptes individuels des communes en 2025",
+    "source": "https://data.economie.gouv.fr/explore/dataset/comptes-individuels-des-communes-fichier-global-2025/",
+    "licence": "Licence Ouverte 2.0",
+    "producteur": "Ministère de l'économie et des finances",
+    "extrait_le": "2026-12-29",
+    "observations": 34860,
+    "sha256": "82762ad3863ca81349bbdac49a2a59184572a4ac1ea1dcb4d27190d1b93dc91b"
+  },
+  "groupements": {
+    "titre": "Balances comptables des groupements à fiscalité propre",
+    "source": "https://data.economie.gouv.fr/explore/dataset/balances-comptables-des-groupements-a-fiscalite-propre-depuis-2010/",
+    "licence": "Licence Ouverte 2.0",
+    "producteur": "Ministère de l'économie et des finances",
+    "extrait_le": "2026-12-29",
+    "observations": 1266,
+    "sha256": "2ae64f29b37f9c81b360093888617ec8da9ac5d36c3ca7380cb5b3bda3ea5434"
+  },
+  "operateurs": {
+    "titre": "Opérateurs de l'État : budgets initiaux pour 2026",
+    "source": "https://data.economie.gouv.fr/explore/dataset/plf-2027-operateurs-budgets-initiaux-compte-resultat/",
+    "licence": "Licence Ouverte 2.0",
+    "producteur": "Ministère de l'économie et des finances",
+    "extrait_le": "2026-12-29",
+    "observations": 178,
+    "sha256": "52bf116e33b2dd9de9f3d17dd8a193d929e7909a4d62ea8480400e46e93dc544"
+  },
+  "hopitaux": {
+    "titre": "Hospi Diag, données 2015",
+    "producteur": "Agence nationale d'appui à la performance (Anap)",
+    "source": "https://www.data.gouv.fr/datasets/hospi-diag",
+    "fichier": "https://static.data.gouv.fr/resources/hospi-diag/20170718-151239/hospidiag_opendata_2015.xlsx",
+    "licence": "Licence Ouverte",
+    "extrait_le": "2026-12-29",
+    "observations": 562,
+    "sha256": "9b9815776dbdc2fa0e4bbf971a495ba70c9fa39b2db2ebc4090fb279f283d306"
+  }
+}

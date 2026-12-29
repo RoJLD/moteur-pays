@@ -1,0 +1,230 @@
+# What the map says of one service: the lines of its account, in plain words, and how they are grouped on the drawing.
+#
+# A family's `lignes` read the columns of its extract. `cote` is "entre" or "sort"; `groupe` is one of the groups below.
+# `reste` marks a line that is computed: what the published lines leave of the published total. The names, the groups and the
+# notes are ours; the amounts are not.
+
+[groupes]
+impots = "Impôts et taxes"
+etat = "État"
+europe = "Union européenne"
+collectivites = "Autres collectivités"
+securite_sociale = "Sécurité sociale"
+ventes = "Ventes, loyers et redevances"
+emprunt = "Emprunt"
+autres_recettes = "Autres recettes"
+personnel = "Personnel"
+achats = "Achats et services"
+aides = "Aides aux personnes"
+administrations = "Versé à d'autres administrations"
+subventions = "Subventions et participations"
+travaux = "Équipement et travaux"
+dette = "Dette"
+autres_depenses = "Autres dépenses"
+
+# The accounts of departments, regions and groupings are read with `packs/fr/local/comptes.toml`: for each line, the first rule
+# that fits its operation and its other party gives the group.
+[[comptes.entre]]
+autre = ["etat"]
+groupe = "etat"
+[[comptes.entre]]
+autre = ["ue"]
+groupe = "europe"
+[[comptes.entre]]
+autre = ["securite_sociale", "cnsa"]
+groupe = "securite_sociale"
+[[comptes.entre]]
+autre = ["regions", "departements", "communes", "intercommunalites", "S1313"]
+groupe = "collectivites"
+[[comptes.entre]]
+operation = ["D2", "D29"]
+groupe = "impots"
+[[comptes.entre]]
+operation = ["P11", "NP"]
+groupe = "ventes"
+[[comptes.entre]]
+operation = ["F4"]
+autre = ["S12"]
+groupe = "emprunt"
+[[comptes.entre]]
+groupe = "autres_recettes"
+
+[[comptes.sort]]
+operation = ["D1"]
+groupe = "personnel"
+[[comptes.sort]]
+operation = ["P2"]
+groupe = "achats"
+[[comptes.sort]]
+operation = ["D62", "D632"]
+groupe = "aides"
+[[comptes.sort]]
+autre = ["etat", "regions", "departements", "communes", "intercommunalites", "S1313", "S13"]
+groupe = "administrations"
+[[comptes.sort]]
+operation = ["D41", "F4"]
+autre = ["S12"]
+groupe = "dette"
+[[comptes.sort]]
+operation = ["D41"]
+groupe = "dette"
+[[comptes.sort]]
+operation = ["D3", "D7", "D75", "D9"]
+groupe = "subventions"
+[[comptes.sort]]
+operation = ["P5", "NP", "F5"]
+groupe = "travaux"
+[[comptes.sort]]
+groupe = "autres_depenses"
+
+[noms_comptes]
+"Emprunts" = { entre = "Nouveaux emprunts", sort = "Remboursement des emprunts" }
+"Prêts accordés" = { entre = "Prêts remboursés", sort = "Prêts accordés" }
+
+[familles.ministeres]
+nom = "Ministères"
+prevu = true
+annee = 2025
+note = "Crédits demandés dans le projet de budget pour 2025 : c'est la seule publication qui donne à la fois le ministère, le programme et le type de dépense. Ce n'est pas la dépense exécutée."
+[familles.ministeres.natures]
+"Rémunérations" = "personnel"
+"Cotisations de l'employeur" = "personnel"
+"Prestations sociales et allocations diverses aux agents" = "personnel"
+"Fonctionnement" = "achats"
+"Transferts aux ménages" = "aides"
+"Subventions pour charges de service public" = "administrations"
+"Subventions pour charges d'investissement" = "administrations"
+"Transferts aux collectivités territoriales" = "administrations"
+"Dotations des pouvoirs publics" = "administrations"
+"Transferts aux entreprises" = "subventions"
+"Transferts aux autres collectivités" = "subventions"
+"Investissement corporel" = "travaux"
+"Investissement incorporel" = "travaux"
+"Intérêts de la dette négociable" = "dette"
+"Charges financières diverses" = "dette"
+
+[familles.operateurs]
+nom = "Opérateurs de l'État"
+prevu = true
+annee = 2026
+note = "Budget voté pour 2026, sans les investissements."
+lignes = [
+    { colonne = "subvention_etat", nom = "Autres subventions de l'État", cote = "entre", groupe = "etat", reste = ["service_public", "transferts"] },
+    { colonne = "service_public", nom = "Subvention pour charges de service public", cote = "entre", groupe = "etat", ouvre = "lien" },
+    { colonne = "transferts", nom = "Argent de l'État à redistribuer", cote = "entre", groupe = "etat" },
+    { colonne = "fiscalite", nom = "Taxes affectées", cote = "entre", groupe = "impots" },
+    { colonne = "autres_subventions", nom = "Autres subventions", cote = "entre", groupe = "autres_recettes" },
+    { colonne = "autres_produits", nom = "Ventes et autres produits", cote = "entre", groupe = "autres_recettes" },
+    { colonne = "perte", nom = "Déficit, pris sur les réserves", cote = "entre" },
+    { colonne = "personnel", nom = "Personnel", cote = "sort", groupe = "personnel" },
+    { colonne = "fonctionnement", nom = "Fonctionnement", cote = "sort", groupe = "achats", note = "Compte aussi l'usure des équipements, qui n'est pas de l'argent versé." },
+    { colonne = "intervention", nom = "Aides versées", cote = "sort", groupe = "subventions" },
+    { colonne = "benefice", nom = "Excédent, mis en réserve", cote = "sort" },
+]
+
+[familles.hopitaux]
+nom = "Hôpitaux"
+annee = 2015
+note = "Comptes de 2015 : ce sont les derniers publiés en données ouvertes, établissement par établissement."
+lignes = [
+    { colonne = "produits", nom = "Autres recettes", cote = "entre", groupe = "autres_recettes", reste = true, note = "Ce que les autres lignes laissent du total. Un montant que l'hôpital n'a pas publié s'y retrouve." },
+    { colonne = "activite", nom = "Soins payés à l'activité", cote = "entre", groupe = "securite_sociale", ouvre = ["service", "branches:branche_maladie"] },
+    { colonne = "missions", nom = "Missions d'intérêt général et aides", cote = "entre", groupe = "securite_sociale" },
+    { colonne = "dotation", nom = "Dotation pour la psychiatrie et les soins de suite", cote = "entre", groupe = "securite_sociale" },
+    { colonne = "charges", nom = "Autres activités et frais généraux", cote = "sort", reste = true },
+    { colonne = "charges_mco", nom = "Médecine, chirurgie et obstétrique", cote = "sort" },
+]
+
+# All public hospitals together: main budgets, by title. Read in the table itself, which exists only as a PDF.
+[familles.hopitaux.ensemble]
+nom = "Tous les hôpitaux publics"
+annee = 2024
+note = "Budgets principaux des 797 hôpitaux publics en 2024. Les charges comptent l'usure des équipements, qui n'est pas de l'argent versé."
+lignes = [
+    { nom = "Assurance maladie", cote = "entre", ouvre = ["service", "branches:branche_maladie"], montant = 78100000 },
+    { nom = "Patients, mutuelles et État", cote = "entre", montant = 6100000 },
+    { nom = "Autres recettes", cote = "entre", montant = 17400000 },
+    { nom = "Personnel", cote = "sort", montant = 63300000 },
+    { nom = "Médicaments et matériel médical", cote = "sort", montant = 22800000 },
+    { nom = "Hôtellerie et frais généraux", cote = "sort", montant = 10500000 },
+    { nom = "Usure des équipements, intérêts et provisions", cote = "sort", montant = 7700000 },
+]
+[familles.hopitaux.ensemble.source]
+titre = "Les établissements de santé en 2024, fiche 25 : la situation financière des hôpitaux publics, tableau 2"
+producteur = "Drees"
+url = "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-05/ES2026%20-%20Fiche%2025%20-%20La%20situation%20financie%CC%80re%20des%20ho%CC%82pitaux%20publics.pdf"
+extrait_le = "2026-12-29"
+
+[familles.communes]
+nom = "Communes"
+annee = 2025
+note = "Budget principal seulement : l'eau, les transports ou le centre d'action sociale ont souvent un budget à part."
+lignes = [
+    { colonne = "impo1", nom = "Impôts locaux", cote = "entre", groupe = "impots" },
+    { colonne = "impo2", nom = "Autres impôts et taxes", cote = "entre", groupe = "impots" },
+    { colonne = "tamen", nom = "Taxe d'aménagement", cote = "entre", groupe = "impots" },
+    { colonne = "fiscrev", nom = "Impôts reversés par l'intercommunalité", cote = "entre", groupe = "collectivites", envers = "Reversé à l'intercommunalité", ouvre = "lien" },
+    { colonne = "dgf", nom = "Dotation globale de fonctionnement", cote = "entre", groupe = "etat", ouvre = ["public", "S1311"] },
+    { colonne = "fctva", nom = "Remboursement de TVA sur l'investissement", cote = "entre", groupe = "etat" },
+    { colonne = "autdot", nom = "Autres dotations et participations", cote = "entre", groupe = "etat", note = "Surtout de l'État, mais aussi d'autres collectivités : la source ne les sépare pas." },
+    { colonne = "subr", nom = "Subventions d'investissement reçues", cote = "entre", groupe = "autres_recettes", note = "De l'État ou d'autres collectivités : la source ne les sépare pas." },
+    { colonne = "dpserdom", nom = "Cantine, crèches, loyers et autres services", cote = "entre", groupe = "ventes" },
+    { colonne = "emp", nom = "Nouveaux emprunts", cote = "entre", groupe = "emprunt" },
+    { colonne = "pfcaf", nom = "Autres recettes courantes", cote = "entre", groupe = "autres_recettes", reste = ["impo1", "impo2", "fiscrev", "dgf", "autdot", "dpserdom"] },
+    { colonne = "perso", nom = "Personnel", cote = "sort", groupe = "personnel" },
+    { colonne = "achat", nom = "Achats et services", cote = "sort", groupe = "achats" },
+    { colonne = "cont", nom = "Contributions obligatoires", cote = "sort", groupe = "administrations", note = "Par exemple pour les pompiers ou les syndicats de communes." },
+    { colonne = "subv", nom = "Subventions versées", cote = "sort", groupe = "subventions", note = "Aux associations, mais aussi au centre d'action sociale ou à la caisse des écoles." },
+    { colonne = "equip", nom = "Équipement et travaux", cote = "sort", groupe = "travaux" },
+    { colonne = "remb", nom = "Remboursement des emprunts", cote = "sort", groupe = "dette" },
+    { colonne = "fin", nom = "Intérêts et frais financiers", cote = "sort", groupe = "dette" },
+    { colonne = "cfcaf", nom = "Autres dépenses courantes", cote = "sort", groupe = "autres_depenses", reste = ["perso", "achat", "cont", "subv", "fin"] },
+]
+
+[familles.groupements]
+nom = "Intercommunalités"
+annee = 2025
+note = "Budget principal seulement : l'eau, les déchets ou les transports ont souvent un budget à part."
+
+[familles.departements]
+nom = "Départements"
+annee = 2025
+note = "Budget principal seulement."
+
+[familles.regions]
+nom = "Régions"
+annee = 2025
+note = "Budget principal seulement."
+
+[familles.branches]
+nom = "Sécurité sociale"
+prevu = true
+annee = 2026
+note = "Prévisions du projet de loi de financement de la Sécurité sociale pour 2026, régimes de base."
+[familles.branches.source]
+titre = "Projet de loi de financement de la Sécurité sociale pour 2026, annexe 3"
+producteur = "Direction de la sécurité sociale"
+url = "https://www.securite-sociale.fr/la-secu-en-detail/loi-de-financement/annee-en-cours"
+extrait_le = "2026-12-27"
+
+[absents]
+"Les hôpitaux après 2015" = "Les comptes de chaque hôpital existent, mais la dernière publication ouverte porte sur 2015. Pour 2024, la carte donne l'ensemble des hôpitaux publics."
+"Le nom des fournisseurs" = "Les comptes disent combien un service achète, pas à qui."
+"L'argent dépensé par chaque ministère" = "L'exécution du budget est publiée par programme, sans le détail par type de dépense pour chaque ministère."
+"Les budgets annexes des collectivités" = "L'eau, les transports, les déchets ou l'action sociale ont souvent leur propre budget : il n'est pas ajouté ici."
+"Corse, Martinique et Guyane" = "Ces collectivités uniques ont à la fois les tâches d'un département et d'une région : elles ne sont pas encore dans la carte."
+
+# The accounts write names without accents: these are the official ones. A name is found at the end of the accounts' own.
+[noms_hopitaux]
+130780521 = "Assistance publique - Hôpitaux de Marseille (AP-HM)"
+600100101 = "Assistance publique - Hôpitaux de Paris (AP-HP)"
+
+[noms_officiels]
+departements = ["Ain", "Aisne", "Allier", "Alpes-de-Haute-Provence", "Hautes-Alpes", "Alpes-Maritimes", "Ardèche", "Ardennes", "Ariège", "Aube", "Aude", "Aveyron", "Bouches-du-Rhône", "Calvados", "Cantal", "Charente", "Charente-Maritime", "Cher", "Corrèze", "Côte-d'Or", "Côtes-d'Armor", "Creuse", "Dordogne", "Doubs", "Drôme", "Eure", "Eure-et-Loir", "Finistère", "Corse-du-Sud", "Haute-Corse", "Gard", "Haute-Garonne", "Gers", "Gironde", "Hérault", "Ille-et-Vilaine", "Indre", "Indre-et-Loire", "Isère", "Jura", "Landes", "Loir-et-Cher", "Loire", "Haute-Loire", "Loire-Atlantique", "Loiret", "Lot", "Lot-et-Garonne", "Lozère", "Maine-et-Loire", "Manche", "Marne", "Haute-Marne", "Mayenne", "Meurthe-et-Moselle", "Meuse", "Morbihan", "Moselle", "Nièvre", "Nord", "Oise", "Orne", "Pas-de-Calais", "Puy-de-Dôme", "Pyrénées-Atlantiques", "Hautes-Pyrénées", "Pyrénées-Orientales", "Bas-Rhin", "Haut-Rhin", "Rhône", "Haute-Saône", "Saône-et-Loire", "Sarthe", "Savoie", "Haute-Savoie", "Paris", "Seine-Maritime", "Seine-et-Marne", "Yvelines", "Deux-Sèvres", "Somme", "Tarn", "Tarn-et-Garonne", "Var", "Vaucluse", "Vendée", "Vienne", "Haute-Vienne", "Vosges", "Yonne", "Territoire de Belfort", "Essonne", "Hauts-de-Seine", "Seine-Saint-Denis", "Val-de-Marne", "Val-d'Oise", "Guadeloupe", "Martinique", "Guyane", "La Réunion", "Mayotte"]
+regions = ["Île-de-France", "Centre-Val de Loire", "Bourgogne-Franche-Comté", "Normandie", "Hauts-de-France", "Grand Est", "Pays de la Loire", "Bretagne", "Nouvelle-Aquitaine", "Occitanie", "Auvergne-Rhône-Alpes", "Provence-Alpes-Côte d'Azur", "Corse", "Guadeloupe", "Martinique", "Guyane", "La Réunion", "Mayotte"]
+
+[noms_officiels.autres]
+"Collectivite Europeenne D'Alsace" = "Collectivité européenne d'Alsace"
+"Dep Territoire-Belfort" = "Territoire de Belfort"
+"Dep Reunion" = "La Réunion"
+"Reg Reunion" = "La Réunion"
