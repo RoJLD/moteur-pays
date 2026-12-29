@@ -50,6 +50,7 @@ python lancer.py achats          # purchases, contracts and grants, up to the pa
 python lancer.py modeles                     # the same shocks as the official models
 python lancer.py atlas
 python lancer.py carte           # the map of money flows, tax by tax
+python lancer.py exterieur        # the money that enters France and leaves it (see ecran/niveau_monde.py)
 
 The screen holds every country and every settings file. Add a country code (fr, de, it, us, jp, kr, br) to run a scenario or the checks on that country: python lancer.py controles us
 Add a settings file to change how debt is defined or a country's assumptions:
@@ -357,6 +358,11 @@ def main() -> int:
             print(f"Figé : {chemin.name}" if chemin else "Rien à figer : c'est déjà fait, ou le dernier détail manque.")
             return 0
         print("\n".join(messages().values()))
+        return 0
+    if demande == "exterieur" and not options:
+        from ecran.niveau_monde import construire as construire_monde
+
+        print(construire_monde())
         return 0
     if demande == "recul":
         if options:

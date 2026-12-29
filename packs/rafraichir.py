@@ -31,6 +31,7 @@ TACHES = {
     "fr": ("packs.fr.extraire",),
     "dette_insee": ("packs.fr.insee",),
     "budget_mensuel": ("packs.fr.budget_mensuel",),
+    "exterieur": ("packs.fr.exterieur",),
     "de": ("packs.de.extraire",),
     "it": ("packs.it.extraire",),
     "us": ("packs.us.extraire",),

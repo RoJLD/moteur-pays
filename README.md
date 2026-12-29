@@ -17,6 +17,7 @@ python lancer.py controles                        # the four checks
 python lancer.py recul                            # how far past debts strayed from their deficits, for every country
 python lancer.py atlas                            # build the atlas: institutions, and who pays what to whom, in sorties/atlas.html
 python lancer.py carte                            # build the map of money flows: each French tax, who receives it, what it pays for, in sorties/carte.html
+python lancer.py exterieur                        # all the money that enters France and leaves it, public and private, in sorties/monde.html
 python lancer.py ecran                            # build the screens in sorties/: index.html, every country; plans.html, recovery plans; simulateur.html, a reform for France
 python lancer.py pays                             # the same calculations for every country, side by side
 python lancer.py plans                            # recovery plans for France, under seven schools of thought

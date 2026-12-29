@@ -31,8 +31,11 @@ def test_the_page_is_complete():
     assert "/*DONNEES*/" not in page and "/*MOTEUR*/" not in page
 
 
+PAGES = ["gabarit.html", "gabarit_atlas.html", "gabarit_carte.html", "gabarit_monde.html", "plans.html", "simulateur.html"]
+
+
 @pytest.mark.skipif(not shutil.which("node"), reason="needs Node.js")
-@pytest.mark.parametrize("page", ["gabarit.html", "gabarit_atlas.html", "gabarit_carte.html", "plans.html", "simulateur.html"])
+@pytest.mark.parametrize("page", PAGES)
 def test_the_script_of_a_page_can_be_read(page, tmp_path):
     """One quote out of place leaves the whole page blank, and nothing else here would notice."""
     script = tmp_path / "page.js"

@@ -1,0 +1,82 @@
+{
+  "balance": {
+    "titre": "Balance des paiements de la France, trimestrielle, en millions d'euros",
+    "source": "BCE, ECB Data Portal, jeu BPS",
+    "producteur": "Banque de France",
+    "licence": "Réutilisation libre des statistiques du SEBC, source à citer et valeurs non modifiées : https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+    "url": "https://data-api.ecb.europa.eu/service/data/BPS/Q.N.FR.W1.S1.S1.T.C+D.CA+G+G1+G2+S+SA+SB+SC+SD+SE+SF+SG+SH+SI+SJ+SK+SL+SN+IN1+D1+D4O+IN2+KA._Z._Z._Z.EUR._T._X.N.ALL?startPeriod=2015&detail=dataonly&format=csvdata https://data-api.ecb.europa.eu/service/data/BPS/Q.N.FR.W1.S13.S1.T.C+D.IN2+D62+D74+D75._Z._Z._Z.EUR._T._X.N.ALL?startPeriod=2015&detail=dataonly&format=csvdata https://data-api.ecb.europa.eu/service/data/BPS/Q.N.FR.W1.S1W.S1.T.C+D.D752W._Z._Z._Z.EUR._T._X.N.ALL?startPeriod=2015&detail=dataonly&format=csvdata https://data-api.ecb.europa.eu/service/data/BPS/Q.N.FR.W1.S1.S1.T.C+D.D4P.D+P+O.F._Z.EUR._T._X.N.ALL?startPeriod=2015&detail=dataonly&format=csvdata https://data-api.ecb.europa.eu/service/data/BPS/Q.N.FR.W1.S121.S1.T.C.D4P.R.F._Z.EUR.X1._X.N.ALL?startPeriod=2015&detail=dataonly&format=csvdata https://data-api.ecb.europa.eu/service/data/BPS/Q.N.FR.W1.S13.S1.T.C+D.D4P._T.F._Z.EUR._T._X.N.ALL?startPeriod=2015&detail=dataonly&format=csvdata https://data-api.ecb.europa.eu/service/data/BPS/Q.N.FR.W1.S1.S1.T.A+L.FA.D+O.F._Z.EUR._T._X.N.ALL?startPeriod=2015&detail=dataonly&format=csvdata https://data-api.ecb.europa.eu/service/data/BPS/Q.N.FR.W1.S1.S1.T.A+L.FA.P.F5+F._Z.EUR._T.M.N.ALL?startPeriod=2015&detail=dataonly&format=csvdata https://data-api.ecb.europa.eu/service/data/BPS/Q.N.FR.W1.S1.S1.T.N.FA.F.F7.T.EUR._T.T.N.ALL?startPeriod=2015&detail=dataonly&format=csvdata https://data-api.ecb.europa.eu/service/data/BPS/Q.N.FR.W1.S121.S1.T.A.FA.R.F._Z.EUR.X1._X.N.ALL?startPeriod=2015&detail=dataonly&format=csvdata https://data-api.ecb.europa.eu/service/data/BPS/Q.N.FR.W1.S13.S1.T.L.FA.P.F3.L+S.EUR._T.M.N.ALL?startPeriod=2015&detail=dataonly&format=csvdata https://data-api.ecb.europa.eu/service/data/BPS/Q.N.FR.W1.S1.S1.T.N.EO._Z._Z._Z.EUR._T._X.N.ALL?startPeriod=2015&detail=dataonly&format=csvdata",
+    "extrait_le": "2026-12-29",
+    "observations": 3496,
+    "sha256": "8542deb39ad2170cd998d516a1faf61ea7e2e282d967ec587596b4aebff8e3b1"
+  },
+  "position": {
+    "titre": "Avoirs et dettes de la France envers l'étranger, fin d'année, en M€",
+    "source": "BCE, ECB Data Portal, jeu BPS",
+    "producteur": "Banque de France",
+    "licence": "Réutilisation libre des statistiques du SEBC, source à citer et valeurs non modifiées : https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+    "url": "https://data-api.ecb.europa.eu/service/data/BPS/Q.N.FR.W1.S1.S1.LE.A+L.FA.D+P+O.F._Z.EUR._T..N.ALL?startPeriod=2015&detail=dataonly&format=csvdata https://data-api.ecb.europa.eu/service/data/BPS/Q.N.FR.W1.S1.S1.LE.N.FA._T.F._Z.EUR._T._X.N.ALL?startPeriod=2015&detail=dataonly&format=csvdata https://data-api.ecb.europa.eu/service/data/BPS/Q.N.FR.W1.S1.S1.LE.N.FA.F.F7.T.EUR._T.T.N.ALL?startPeriod=2015&detail=dataonly&format=csvdata https://data-api.ecb.europa.eu/service/data/BPS/Q.N.FR.W1.S121.S1.LE.A.FA.R.F._Z.EUR.X1..N.ALL?startPeriod=2015&detail=dataonly&format=csvdata",
+    "extrait_le": "2026-12-29",
+    "observations": 99,
+    "sha256": "7ef415408ae76faaa7a8c6d468e30370a22f40de39095ba516d66143bed4de93"
+  },
+  "biens_produits": {
+    "titre": "Biens vendus et achetés par la France, par produit, en millions de dollars",
+    "source": "OCDE, commerce de marchandises équilibré (BIMTS), jeu DF_BIMTS_CPA_2_1",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_BIMTS@DF_BIMTS_CPA_2_1,1.1/FRA.W.X.C.._Z.A.USD_EXC.B?startPeriod=2015&dimensionAtObservation=AllDimensions https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_BIMTS@DF_BIMTS_CPA_2_1,1.1/W.FRA.X.C.._Z.A.USD_EXC.B?startPeriod=2015&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-29",
+    "observations": 1254,
+    "sha256": "a7e04629f91a113fd341d5a0f188df3506bcebdc32795e15adf133ceea0c7566"
+  },
+  "biens_partenaires": {
+    "titre": "Biens vendus et achetés par la France, par pays, en millions de dollars",
+    "source": "OCDE, commerce de marchandises équilibré (BIMTS), jeu DF_BIMTS_CPA_2_1",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_BIMTS@DF_BIMTS_CPA_2_1,1.1/FRA..X.C._T._Z.A.USD_EXC.B?startPeriod=2015&dimensionAtObservation=AllDimensions https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_BIMTS@DF_BIMTS_CPA_2_1,1.1/.FRA.X.C._T._Z.A.USD_EXC.B?startPeriod=2015&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-29",
+    "observations": 4401,
+    "sha256": "5628a4f02303d58f0a942c6b53e39ccc84017d3f74e78cdf891186bd1b6a2d36"
+  },
+  "services_partenaires": {
+    "titre": "Services vendus (C) et achetés (D) par la France, par pays, en millions d'euros",
+    "source": "OCDE, commerce de services, jeu DF_TIS",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_BOP@DF_TIS,1.0/FRA..S.C+D.T.A.EUR_EXC.N?startPeriod=2015&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-29",
+    "observations": 3876,
+    "sha256": "43c3563dfb763df556c9c3bae19e33651d96195800f533db492a1736cf4240b8"
+  },
+  "investissements": {
+    "titre": "Investissements directs détenus en France (DI) et par la France (DO), par pays, en millions d'euros",
+    "source": "OCDE, investissements directs, définition de référence 4, jeu DF_FDI_POS_CTRY",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.DAF.INV,DSD_FDI@DF_FDI_POS_CTRY,1.0/FRA.LE_FA_F.RC..NET_FDI.ALL.D.S1..._T.A.CTRY_IND?startPeriod=2015&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-29",
+    "observations": 6393,
+    "sha256": "340add2411854de599033dbe6aa82a07e133ff5077349e353bdf0145ec565797"
+  },
+  "creanciers": {
+    "titre": "Titres de dette des administrations publiques françaises détenus dans chaque pays, en dollars",
+    "source": "FMI, Enquête coordonnée sur les investissements de portefeuille (CPIS), lue sur DBnomics",
+    "producteur": "FMI",
+    "licence": "Réutilisation avec mention de la source : https://www.imf.org/en/about/copyright-and-terms",
+    "url": "https://api.db.nomics.world/v22/series/IMF/CPIS?observations=1&limit=1000&dimensions=%7B%22FREQ%22%3A%5B%22A%22%5D%2C%22INDICATOR%22%3A%5B%22I_A_D_T_T_BP6_USD%22%5D%2C%22REF_SECTOR%22%3A%5B%22T%22%5D%2C%22COUNTERPART_SECTOR%22%3A%5B%22GG%22%5D%2C%22COUNTERPART_AREA%22%3A%5B%22FR%22%5D%7D",
+    "extrait_le": "2026-12-29",
+    "observations": 193,
+    "sha256": "d92e08399b66e8d467fd4dd1e93ed3fcfc700d2dd779a3fd32b3658a808293a2"
+  },
+  "change": {
+    "titre": "Dollars pour un euro, moyenne de l'année",
+    "source": "BCE, ECB Data Portal, jeu EXR",
+    "producteur": "BCE",
+    "licence": "Réutilisation libre des statistiques du SEBC, source à citer et valeurs non modifiées : https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+    "url": "https://data-api.ecb.europa.eu/service/data/EXR/A.USD.EUR.SP00.A?startPeriod=2015&detail=dataonly&format=csvdata",
+    "extrait_le": "2026-12-29",
+    "observations": 11,
+    "sha256": "683b8323baf7975993d69aee208f21085c3f3d4cce72959880fb4033105fe9f4"
+  }
+}
