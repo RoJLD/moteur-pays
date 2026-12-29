@@ -1,0 +1,106 @@
+# Where each figure of the map of flows comes from, and how it stays up to date. Read by `packs/cartes.py`.
+#
+# [sources.<level>]: the source's code on the map = [task of `packs/rafraichir.py`, folder in packs/, extract].
+# A source copied by hand has no task: it needs a [[guet]] with `attendue`.
+[sources.monde]
+bdp = ["exterieur", "fr/exterieur", "balance"]
+biens = ["exterieur", "fr/exterieur", "biens_produits"]
+biens_pays = ["exterieur", "fr/exterieur", "biens_partenaires"]
+services_pays = ["exterieur", "fr/exterieur", "services_partenaires"]
+position = ["exterieur", "fr/exterieur", "position"]
+investissements = ["exterieur", "fr/exterieur", "investissements"]
+creanciers = ["exterieur", "fr/exterieur", "creanciers"]
+comptes = ["flux", "fr/flux", "administrations"]
+union = ["monde", "monde", "budget_union"]
+
+[sources.public]
+taxes = ["argent_public", "fr/argent_public", "recettes"]
+fonctions = ["argent_public", "fr/argent_public", "fonctions"]
+comptes = ["flux", "fr/flux", "administrations"]
+
+[sources.service]
+ministeres = ["budget", "fr/budget", "plf_2025_depenses"]
+operateurs = ["un_service", "fr/un_service", "operateurs"]
+communes = ["un_service", "fr/un_service", "communes"]
+groupements = ["un_service", "fr/un_service", "groupements"]
+hopitaux = ["un_service", "fr/un_service", "hopitaux"]
+departements = ["etages", "fr/etages/departements", "balances"]
+regions = ["etages", "fr/etages/regions", "balances"]
+
+# A source read again brings its new years by itself when it is one long series. These come one edition at a time, each with
+# its own name or its own columns: a new one is looked for at every refresh, reported, and adopted by hand.
+# `lue` is the edition in use. Then one way to look for a later one:
+#   motif       a dataset of data.economie.gouv.fr, by its code; the group is the year
+#   exercices   the years held by one dataset of that site
+#   ressources  the files of one dataset of data.gouv.fr, and `motif` for their names
+#   attendue    no site to ask: the date from which the next edition should be out
+[[guet]]
+niveau = "public"
+source = "affectees"
+nom = "Liste des taxes affectées, annexe au projet de loi de finances"
+lue = 2024
+motif = 'plf[_-]?(\d{4}|\d{2})[_-].*liste.*taxes[_-]affectees'
+
+[[guet]]
+niveau = "service"
+source = "ministeres"
+nom = "Projet de loi de finances, dépenses par destination et par nature"
+lue = 2025
+motif = 'plf[_-]?(\d{4}|\d{2})[_-]depenses.*destination.*'
+
+[[guet]]
+niveau = "service"
+source = "operateurs"
+nom = "Budgets des opérateurs, annexe au projet de loi de finances"
+lue = 2027
+motif = 'plf[_-]?(\d{4}|\d{2})[_-]operateurs-budgets-initiaux-compte-resultat'
+
+[[guet]]
+niveau = "service"
+source = "communes"
+nom = "Comptes individuels des communes"
+lue = 2025
+motif = 'comptes-individuels-des-communes-fichier-global-(?:\d{4}-)?(\d{4})'
+
+[[guet]]
+niveau = "service"
+source = "groupements"
+nom = "Balances comptables des groupements"
+lue = 2025
+exercices = "balances-comptables-des-groupements-a-fiscalite-propre-depuis-2010"
+
+[[guet]]
+niveau = "service"
+source = "departements"
+nom = "Balances comptables des départements"
+lue = 2025
+exercices = "balances-comptables-des-departements"
+
+[[guet]]
+niveau = "service"
+source = "regions"
+nom = "Balances comptables des régions"
+lue = 2025
+exercices = "balances-comptables-des-regions-"
+
+[[guet]]
+niveau = "service"
+source = "hopitaux"
+nom = "Hospi Diag, comptes de chaque hôpital"
+lue = 2015
+ressources = "hospi-diag"
+motif = '.*hospidiag_opendata_(\d{4})\.xlsx'
+
+[[guet]]
+niveau = "service"
+source = "hopitaux_ensemble"
+nom = "Les établissements de santé, panorama de la Drees"
+lue = 2024
+attendue = 2027-06-01
+
+[[guet]]
+niveau = "service"
+source = "branches"
+nom = "Projet de loi de financement de la Sécurité sociale, annexe 3"
+lue = 2026
+attendue = 2026-11-01  # the bill is tabled in October, its annexes follow

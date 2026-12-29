@@ -8,10 +8,8 @@ placement taken back shows as money going the other way.
 published total is shared out with the shares of another source.
 """
 
-import json
 from collections import defaultdict
 from functools import cache
-from pathlib import Path
 
 from modules.dette_publique.scenarios import charger_pack
 from packs import flux_publics
@@ -22,6 +20,7 @@ PUBLIC, PRIVE = "S13", "hors_S13"
 ANNEES = range(2015, 2026)
 Z = "_Z._Z._Z"
 SENS = {"C": "e", "D": "s"}  # what comes in, what goes out: the first letter of a node's code
+TOUT = "tout"  # the reading that shows placements; without them, what comes in and goes out does not balance
 SEUIL = 5e-4  # half a million euros: below, a flow is a rounding
 
 # Groups of goods, from the CPA codes of the trade table. What is in none of them is "other goods".
@@ -367,7 +366,9 @@ ABSENTS = (
 
 def _sources() -> dict[str, dict]:
     def fiche(dossier, nom: str) -> dict:
-        return {k: v for k, v in dossier.manifeste()[nom].items() if k in ("titre", "producteur", "source", "url", "extrait_le")}
+        x = dossier.manifeste()[nom]
+        # An extract made of several queries lists them all; the page links to the first.
+        return {k: x[k] for k in ("titre", "producteur", "source", "extrait_le")} | {"url": x["url"].split()[0]}
 
     noms = {"bdp": "balance", "biens": "biens_produits", "biens_pays": "biens_partenaires", "services_pays": "services_partenaires",
             "position": "position", "investissements": "investissements", "creanciers": "creanciers"}  # fmt: skip
@@ -381,10 +382,18 @@ def _sources() -> dict[str, dict]:
 def niveau_monde() -> dict:
     noeuds, flux = _noeuds(), {a: _flux(a) for a in ANNEES}
     _retraits(noeuds, flux)
+    for code, n in noeuds.items():
+        if n.get("parent", code)[2:] in ("placements", "inexplique", "retrait_inexplique"):
+            n["lecture"] = TOUT
     return {
         "titre": "La France et le monde",
         "unite": "Md€",
         "annees": list(ANNEES),
+        "lectures": {
+            TOUT: {"nom": "Avec placements", "annees": list(ANNEES)},
+            "courant": {"nom": "Sans placements", "annees": list(ANNEES)},
+        },
+        "suivi": False,
         "noeuds": noeuds,
         "flux": flux,
         "sources": _sources(),
@@ -399,13 +408,3 @@ def niveau_monde() -> dict:
             "union": union(),
         },
     }
-
-
-def construire() -> Path:
-    # "<" is escaped so that no value can close the script element.
-    json_sur = json.dumps(niveau_monde(), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    page = (Path(__file__).parent / "gabarit_monde.html").read_text(encoding="utf-8").replace("/*DONNEES*/null", json_sur)
-    sortie = Path(__file__).parents[1] / "sorties" / "monde.html"
-    sortie.parent.mkdir(exist_ok=True)
-    sortie.write_text(page, encoding="utf-8", newline="\n")
-    return sortie

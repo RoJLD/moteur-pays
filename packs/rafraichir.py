@@ -20,7 +20,7 @@ import traceback
 from collections import Counter
 from pathlib import Path
 
-from packs import ocde
+from packs import cartes, ocde
 from packs.calibrage import PAYS as PAYS_RECALES
 
 RACINE = Path(__file__).parents[1]
@@ -32,6 +32,7 @@ TACHES = {
     "dette_insee": ("packs.fr.insee",),
     "prix_fr": ("packs.fr.prix",),
     "budget_mensuel": ("packs.fr.budget_mensuel",),
+    "editions_cartes": ("packs.cartes",),
     "exterieur": ("packs.fr.exterieur",),
     "de": ("packs.de.extraire",),
     "it": ("packs.it.extraire",),
@@ -196,7 +197,11 @@ def _tout_mesurer() -> dict:
     from modules.attentes import messages
 
     sortie = {}
-    for nom, calcul in (("attentes", lambda: {"attentes": messages()}), ("moteur", mesurer)):
+    for nom, calcul in (
+        ("attentes", lambda: {"attentes": messages()}),
+        ("moteur", mesurer),
+        ("cartes", lambda: {"cartes": cartes.mesurer()}),
+    ):
         try:
             sortie |= calcul()
         except Exception as e:  # noqa: BLE001 said in the report
@@ -230,8 +235,9 @@ def rapport(donnees: list[str], avant: dict, apres: dict, echecs: dict[str, str]
     if echecs:
         t += ["## Ce qui n'a pas pu être rafraîchi", "", "Les données d'avant sont gardées.", ""]
         t += [f"- {nom} : {raison}" for nom, raison in echecs.items()] + [""]
+    carte = cartes.rapport(avant.get("cartes", {}), apres.get("cartes", {}))
     if not donnees:
-        return "\n".join([*t, "Aucun chiffre n'a changé dans les sources interrogées.", ""])
+        return "\n".join([*t, "Aucun chiffre n'a changé dans les sources interrogées.", "", *carte])
     # A publication we had an expectation for comes first: it is what the reader waits for.
     t += [m for nom, m in apres.get("attentes", {}).items() if m != avant.get("attentes", {}).get(nom)]
     if "erreur" in apres:
@@ -261,6 +267,7 @@ def rapport(donnees: list[str], avant: dict, apres: dict, echecs: dict[str, str]
         t += ["Les tolérances n'ont pas bougé.", ""]
         if apres["avertissements"]:
             t += ["## À reprendre à la main", ""] + [f"- {x}" for x in apres["avertissements"]] + [""]
+    t += carte
     t += ["## Données qui changent", "", *donnees, ""]
     if any("`fr/extraits/" in d for d in donnees):
         t += ["Les hypothèses de projection de la France viennent du Sénat et du Gouvernement : elles se relisent à la main.", ""]
@@ -299,7 +306,9 @@ def main(noms: list[str]) -> int:
         _restaurer(avant)
         echecs["hypothèses de projection"] = erreur
     donnees = differences(depart)
-    texte = rapport(donnees, resultats, _mesurer_a_part() if donnees else resultats, echecs)
+    apres = _mesurer_a_part() if donnees else resultats
+    texte = rapport(donnees, resultats, apres, echecs)
+    cartes.noter(cartes.comparer(resultats.get("cartes", {}), apres.get("cartes", {})))
     RAPPORT.parent.mkdir(exist_ok=True)
     RAPPORT.write_text(texte, encoding="utf-8", newline="\n")
     print(texte)

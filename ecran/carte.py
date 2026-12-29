@@ -17,16 +17,19 @@ reserved for the nodes named in `pour`, else "commune". Amounts are always posit
 A level with `familles` holds many small ones, which `services.js` builds one at a time: see `packs/fr/un_service.py`. A node
 opens one of them by [level, "family:code"], and a family by [level, "family"].
 
-`statut` is "publie", "calcule" or "prorata". A `source` may name several, as in "a+b". `details` belongs to the level's own panels.
+`statut` is "publie", "calcule" or "prorata". A `source` may name several, as in "a+b". `suivi` is false when a flow in and a flow out
+have no common pot between them: the page then follows none to the other side. `details` belongs to the level's own panels.
 """
 
 import json
 from pathlib import Path
 
+from ecran.niveau_monde import niveau_monde
 from modules.circuit.calage import lire_comportements
 from modules.circuit.economie import lire_economie
 from modules.circuit.modele import simuler
 from modules.dette_publique.scenarios import base
+from packs.cartes import pour_la_page
 from packs.fr.argent_public import affectees, niveau_public
 from packs.fr.un_service import niveau_service
 
@@ -35,7 +38,7 @@ STATUTS = {"publie", "calcule", "prorata"}
 CHAMPS_NOEUD = {
     "nom", "colonne", "parent", "source", "note", "ouvre", "affectation", "pour", "lecture", "nom_source",
 }  # fmt: skip
-NIVEAUX = {"public": niveau_public, "service": niveau_service}  # in the order of the zoom
+NIVEAUX = {"monde": niveau_monde, "public": niveau_public, "service": niveau_service}  # in the order of the zoom
 
 
 def erreurs(niveaux: dict[str, dict]) -> list[str]:
@@ -137,7 +140,7 @@ def donnees() -> dict:
     niveaux = {code: lire() for code, lire in NIVEAUX.items()}
     if trouvees := erreurs(niveaux):
         raise ValueError("\n".join(trouvees[:20]))
-    niveaux = {c: _serrer(x) if "familles" in x else x for c, x in niveaux.items()}
+    niveaux = {c: (_serrer(x) if "familles" in x else x) | {"fraicheur": pour_la_page(c)} for c, x in niveaux.items()}
     return {"niveaux": niveaux, "affectees": affectees(), "simulateur": simulateur()}
 
 
@@ -145,7 +148,7 @@ def construire() -> Path:
     # "<" is escaped so that no value can close the script element.
     json_sur = json.dumps(donnees(), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     page = (ICI / "gabarit_carte.html").read_text(encoding="utf-8")
-    moteur = "\n".join((ICI / nom).read_text(encoding="utf-8") for nom in ("carte.js", "services.js"))
+    moteur = "\n".join((ICI / nom).read_text(encoding="utf-8") for nom in ("carte.js", "services.js", "monde.js"))
     page = page.replace("/*MOTEUR*/", moteur).replace("/*DONNEES*/null", json_sur)
     sortie = ICI.parent / "sorties" / "carte.html"
     sortie.parent.mkdir(exist_ok=True)

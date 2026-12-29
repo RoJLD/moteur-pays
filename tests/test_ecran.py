@@ -31,7 +31,7 @@ def test_the_page_is_complete():
     assert "/*DONNEES*/" not in page and "/*MOTEUR*/" not in page
 
 
-PAGES = ["gabarit.html", "gabarit_atlas.html", "gabarit_carte.html", "gabarit_monde.html", "plans.html", "simulateur.html"]
+PAGES = ["gabarit.html", "gabarit_atlas.html", "gabarit_carte.html", "plans.html", "simulateur.html"]
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="needs Node.js")

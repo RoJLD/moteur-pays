@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Carte des flux de la France</title>
-<meta name="claude:search" content="Carte de l'argent public français : chaque impôt, la caisse qui le reçoit et ce qu'il finance, de 2015 à 2025. On touche une taxe pour suivre son argent, ou une dépense pour voir ce qui la paie. La carte distingue les taxes réservées à un usage des impôts versés dans un pot commun.">
+<meta name="claude:search" content="Carte des flux d'argent de la France, à trois niveaux : tout ce qui entre dans le pays et en sort, l'argent public, puis un service. Commerce, revenus, placements et dette détenue à l'étranger, puis chaque impôt, la caisse qui le reçoit et ce qu'il finance, de 2015 à 2025. On touche une taxe pour suivre son argent, ou une dépense pour voir ce qui la paie. La carte distingue les taxes réservées à un usage des impôts versés dans un pot commun.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#eef2f2);--mute:light-dark(#565d63,#a3afb1);--rule:light-dark(#d5d9da,#2c383b);--teal:light-dark(#0b5d63,#4fb3b9);--teal2:light-dark(#0b5d63,#0a474c);--wash:light-dark(#e9f1f1,#142124);--btn:light-dark(#fff,#18262a);--neutre:light-dark(#8d989b,#6c7a7d)}
@@ -26,12 +26,13 @@ svg{display:block;width:100%;overflow:visible}svg text{font:13px Inter,system-ui
 .filtres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}.filtres label{font-size:14px;font-weight:500}.filtres>*>*{display:block;width:100%;margin-top:4px}
 #liste{max-height:620px;overflow-y:auto;border-block:1px solid var(--rule)}#liste h4{margin:14px 0 4px;color:var(--mute);font-weight:500}
 #liste button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px}#liste button:hover{background:var(--wash)}#liste button[aria-pressed=true]{background:var(--teal2)}
-ul{margin:0;padding:0;list-style:none}li{padding:8px 0;border-top:1px solid var(--rule)}li small{display:block}
+ul{margin:0 auto;padding:0;list-style:none}li{padding:8px 0;border-top:1px solid var(--rule)}li small{display:block}
 .lien{border:0;background:none;padding:0;min-height:0;color:var(--teal);text-decoration:underline;text-underline-offset:3px;text-align:left}
 #bulle{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:8px 11px;border-radius:6px;max-width:280px;z-index:9;white-space:pre-line}
 .scroll{overflow-x:auto}.ecart{display:inline-block;width:70px;height:8px;margin-right:8px;vertical-align:middle;text-align:left}.ecart i{display:block;height:8px;background:var(--teal);border-radius:0 3px 3px 0}.ecart i.neg{background:var(--neutre)}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--rule)}th:first-child,td:first-child{text-align:left}summary{cursor:pointer;min-height:44px;padding-top:10px;font-weight:500}
 #s-service{margin-bottom:28px}#services{max-height:240px;overflow-y:auto}#services small{display:block;color:inherit;opacity:.8}#services button{text-align:left}.essai{border:1px solid var(--rule);border-radius:8px;padding:4px 18px 14px;margin:18px 0;background:var(--bg)}.essai input[type=range]{width:100%;height:44px;accent-color:var(--teal)}.essai input[type=number]{width:120px;font:inherit;color:var(--ink);background:var(--btn);border:1px solid var(--mute);border-radius:6px;min-height:44px;padding:8px 10px}.bandeau{border-left:4px solid var(--teal);padding:8px 16px;margin-bottom:20px}.legende{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:var(--mute);margin:14px 0}.legende span::before{content:"";display:inline-block;width:26px;height:11px;margin-right:8px;background:var(--cle);opacity:.55}.legende .pro::before{background:repeating-linear-gradient(135deg,var(--teal) 0 3px,transparent 3px 7px);opacity:.8}
 .barre i.pro{background:repeating-linear-gradient(135deg,var(--teal) 0 3px,transparent 3px 7px)}.annees{display:flex;align-items:flex-end;gap:3px;height:92px;margin:8px 0 2px}.annees i{flex:1;background:var(--neutre);border-radius:3px 3px 0 0;min-height:1px}.annees i.vu{background:var(--teal)}.axe{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.quatre{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 32px}td .r{display:block;height:8px;margin:4px 0 0 auto;background:var(--teal);border-radius:4px 0 0 4px}td .r.neg{background:var(--neutre)}@media(max-width:900px){.quatre{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .haut{max-height:560px;overflow:auto;border-block:1px solid var(--rule)}.haut th{position:sticky;top:0;background:var(--bg)}.haut td:nth-child(2),.haut th:nth-child(2){text-align:left}.wash .haut th{background:var(--wash)}
 @media(max-width:800px){.duo{grid-template-columns:minmax(0,1fr)}#liste{max-height:320px}}
 @media(max-width:560px){.ecart{display:none}.pair,.filtres{grid-template-columns:minmax(0,1fr)}}
@@ -43,11 +44,12 @@ ul{margin:0;padding:0;list-style:none}li{padding:8px 0;border-top:1px solid var(
 <p class="mute"><small id="n-services"></small></p><div class="boutons" id="services"></div></div>
 <div class="bandeau" id="bandeau" hidden></div>
 <h1 id="titre"></h1><p class="mute"><span id="chapeau"></span></p>
-<svg id="carte" role="img" aria-label="Diagramme des flux d'argent, des impôts aux dépenses"></svg>
+<svg id="carte" role="img" aria-label="Diagramme des flux d'argent, de ce qui entre à ce qui sort"></svg>
 <div class="legende" id="legende"></div>
 <p class="mute"><small id="n-carte"></small></p>
 </header>
 <section class="wash"><div id="fiche" aria-live="polite"></div></section>
+<div id="s-monde"></div>
 <section id="s-entre"><h2>Ce que les caisses se versent entre elles</h2><p><span>Cet argent ne sort pas des administrations : il est absent du diagramme, mais compté quand on suit un impôt.</span></p><div class="pair" id="entre"></div></section>
 <section class="wash"><h2>Tout l'inventaire</h2><p><span id="n-inventaire"></span></p>
 <div class="filtres"><label for="cherche">Chercher<input type="search" id="cherche" autocomplete="off"></label><label for="genre">Montrer<select id="genre"><option value="0">Ce qui entre</option><option value="2">Ce qui sort</option></select></label></div>
@@ -56,7 +58,8 @@ ul{margin:0;padding:0;list-style:none}li{padding:8px 0;border-top:1px solid var(
 <div class="filtres"><label for="cherche-a">Chercher une taxe ou un bénéficiaire<input type="search" id="cherche-a" autocomplete="off"></label></div>
 <div class="haut"><table id="affectees"></table></div></section>
 <section class="wash"><h2>Ce qui n'est pas publié</h2><div class="pair" id="absents"></div></section>
-<section><h2>Sources</h2><ul id="sources"></ul></section>
+<section><h2 id="t-fraicheur"></h2><div id="fraicheur"></div></section>
+<section class="wash"><h2>Sources</h2><ul id="sources"></ul></section>
 <div id="bulle" hidden></div>
 <script>
 /*MOTEUR*/
@@ -65,7 +68,7 @@ const D=/*DONNEES*/null;
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const n=(x,d=0)=>(x<0&&+x.toFixed(d)?'−':'')+Math.abs(x).toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const montant=x=>{let u=['Md€','M€','k€'],i=u.indexOf(V.unite),v=x;while(i&&Math.abs(v)>=1e3){v/=1e3;i--}while(i<2&&Math.abs(v)<1&&v){v*=1e3;i++}return n(v,v&&Math.abs(v)<10&&i<2?1:0)+' '+u[i]};const plat=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('fr');
-let code=Object.keys(D.niveaux)[0],famille='ministeres',membre='ministere_education',V,N,L,R,annee,voulue='',lecture='',choix='',ouverts=['',''];
+let code=Object.keys(D.niveaux)[0],famille='ministeres',membre='ministere_education',V,N,L,R,annee,voulue='',lecture='',quoi='tout',choix='',ouverts=['',''];
 const somme=o=>Object.values(o||{}).reduce((s,x)=>s+x,0),enfants=c=>Object.keys(N).filter(k=>N[k].parent===c);
 const lisible=c=>!N[c].lecture||N[c].lecture===lecture;
 // What a node weighs, its group's members added up: by middle node.
@@ -94,7 +97,7 @@ function carte(){
   // What the choice lights up: on each side, the share of every ribbon that belongs to it.
   let gauche=null,droite=null,trace=null;
   const groupe=c=>c[0]==='+'?new Set((c.slice(1)?enfants(c.slice(1)):[]).flatMap(f=>feuilles(N,f))):new Set(feuilles(N,c));
-  if(choix){const col=N[choix].colonne;if(col===0)trace=suivre(L,feuilles(N,choix),R);else if(col===2)trace=remonter(L,feuilles(N,choix).filter(lisible),R)}
+  if(choix&&V.suivi!==false){const col=N[choix].colonne;if(col===0)trace=suivre(L,feuilles(N,choix),R);else if(col===2)trace=remonter(L,feuilles(N,choix).filter(lisible),R)}
   const ruban=(x0,y0,x1,y1,ep,c,t,style)=>{const m=(x0+x1)/2;return`<path data-n="${esc(c)}" data-t="${esc(t)}" d="M${x0} ${y0}C${m} ${y0} ${m} ${y1} ${x1} ${y1}v${ep}C${m} ${y1+ep} ${m} ${y0+ep} ${x0} ${y0+ep}Z" ${style}/>`};
   const fond='fill="var(--neutre)" opacity=".2"',plein='fill="var(--teal)" opacity=".6"',hache='fill="url(#hache)" opacity=".85"',normal='fill="var(--teal)" opacity=".26"',col=choix&&N[choix].colonne;
   let o='<defs><pattern id="hache" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="7" fill="var(--teal)"/></pattern></defs>',dessus='';
@@ -103,7 +106,7 @@ function carte(){
     for(const x of l){
       let y=B[x[0]].y;const vus=choix?groupe(x[0]):null;
       // How much of each ribbon belongs to the choice.
-      const part=m=>{let a=0,b=0;if(choix&&sens===1&&col===0)for(const f of vus){a+=trace.suivi[m]?.[f]||0;b+=trace.prorata[m]?.[f]||0}if(choix&&sens===0&&col===2)for(const[f,c,x,y]of trace)if(c===m&&vus.has(f)){a+=x;b+=y}return[a,b]};
+      const part=m=>{let a=0,b=0;if(!trace)return[a,b];if(choix&&sens===1&&col===0)for(const f of vus){a+=trace.suivi[m]?.[f]||0;b+=trace.prorata[m]?.[f]||0}if(choix&&sens===0&&col===2)for(const[f,c,x,y]of trace)if(c===m&&vus.has(f)){a+=x;b+=y}return[a,b]};
       for(const m of M){
         const v=pos(x[1][m]||0),e=v*k;if(!e)continue;
         const t=`${nomDe(x)}\n${N[m].nom} ${sens?'verse':'reçoit'} ${montant(v)}`,bouts=ep=>sens?[X[1]+W[1],mil[m],X[2],y,ep]:[X[0]+W[0],y,X[1],mil[m],ep];
@@ -120,7 +123,7 @@ function carte(){
   for(const x of d)o+=`<rect data-n="${esc(x[0])}" x="${X[2]}" y="${S[x[0]].y}" width="8" height="${Math.max(1,S[x[0]].h)}" fill="var(--ink)"/>`+texte(x[0],X[2]+18,S[x[0]].y+S[x[0]].h/2,nomDe(x)+(x[0][0]!=='+'&&enfants(x[0]).length?'\u00a0+':''),montant(somme(x[1])),'start');
   for(const c of M)o+=`<rect data-n="${c}" data-t="${esc(N[c].nom+'\nReçoit '+montant(recu(c))+'\nVerse '+montant(verse(c)))}" x="${X[1]}" y="${C[c].y}" width="${W[1]}" height="${Math.max(2,C[c].h)}" fill="var(--teal2)"/><text data-n="${c}" x="${w/2}" y="${C[c].y-8}" text-anchor="middle" style="font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:4px">${esc((x=>x.length>(etroit?24:44)?x.slice(0,etroit?23:43).trimEnd()+'…':x)(etroit?N[c].nom.split(' et ')[0]:N[c].nom))}</text>`;
   svg.setAttribute('height',h);svg.innerHTML=o;
-  $('legende').innerHTML=!choix?'':col===1?`<span style="--cle:var(--teal)">Ce qui passe par ${esc(N[choix].nom)}</span>`:`<span style="--cle:var(--teal)">Montant publié ou réservé par la loi</span><span class="pro" >Répartition au prorata d'un pot commun</span>`;
+  $('legende').innerHTML=!choix?'':col===1||V.suivi===false?`<span style="--cle:var(--teal)">${col===1?'Ce qui passe par ':''}${esc(N[choix].nom)}</span>`:`<span style="--cle:var(--teal)">Montant publié ou réservé par la loi</span><span class="pro" >Répartition au prorata d'un pot commun</span>`;
   const fil=ouverts.filter(Boolean);$('n-carte').innerHTML=(fil.length?`Ouvert : ${fil.map(c=>esc(N[c].nom)).join(' ; ')}. <button type="button" class="lien" id="refermer">Tout refermer</button> `:'Touchez un nom suivi d\'un + pour l\'ouvrir. ')+(choix?`<button type="button" class="lien" id="effacer">Ne plus rien suivre</button>`:'');
 }
 
@@ -131,6 +134,7 @@ function serie(c){if(V.annees.length<2)return'';const l=V.annees.filter(a=>!N[c]
   return`<div class="annees" role="img" aria-label="Montant par année">${l.map(([a,v])=>`<i class="${a===annee?'vu':''}" style="height:${100*Math.max(0,v)/max}%" data-t="${a}\n${montant(v)}"></i>`).join('')}</div><div class="axe"><span>${l[0][0]}</span><span>${l.at(-1)[0]}</span></div>`}
 function fiche(){
   if(!choix&&V.service){choix='service';fiche();choix='';$('fiche').querySelector('h2').textContent="D'où vient l'argent, et où il va";return}
+  if(!choix&&V.suivi===false){$('fiche').innerHTML='<h2>Ouvrir un flux</h2><p><span>Touchez un nom pour voir ce qu\'il contient et son montant chaque année. Au milieu, touchez les administrations publiques pour passer à leurs impôts et à leurs dépenses.</span></p>';return}
   if(!choix){$('fiche').innerHTML='<h2>Suivre l\'argent</h2><p><span>Touchez une recette pour voir où va son argent, une dépense pour voir ce qui la paie, ou une caisse au milieu.</span></p>';return}
   const x=N[choix],col=x.colonne,src=(x.source||'').split('+').map(c=>V.sources[c]).filter(Boolean);
   let h=`<h2>${esc(x.nom)}</h2><p class="mute"><span>${chemin(choix).map(c=>`<button type="button" class="lien" data-n="${esc(c)}">${esc(N[c].nom)}</button> › `).join('')}${esc(x.note||'')}</span>${x.nom_source&&plat(x.nom_source)!==plat(x.nom)?`<small>Nom dans la source : « ${esc(x.nom_source)} »</small>`:''}</p>`;
@@ -140,9 +144,12 @@ function fiche(){
     h+=`<div class="pair"><div><h4>Reçoit ${montant(r.reduce((s,y)=>s+y[1],0))} en ${annee}</h4>${barres(court(r,12),max)}${dv?`<p class="mute"><small>Et ${montant(dv)} des autres caisses.</small></p>`:''}</div><div><h4>Verse ${montant(v.reduce((s,y)=>s+y[1],0))} en ${annee}</h4>${barres(court(v,12),max)}${vv?`<p class="mute"><small>Et ${montant(vv)} aux autres caisses.</small></p>`:''}</div></div>`;
   }else{
     const p=poids(choix),tot=somme(p),qui=Object.entries(p).filter(y=>Math.abs(y[1])>5e-4).sort((a,b)=>b[1]-a[1]).map(([c,v])=>[N[c].nom,v,c]);
-    const t=col===0?suivre(L,feuilles(N,choix),R):null;
+    const t=col===0&&V.suivi!==false?suivre(L,feuilles(N,choix),R):null;
     h+=`<div class="pair"><div><h4>${montant(tot)} en ${annee}${essaye()?' dans la simulation':''}</h4>${serie(choix)}<h4>${col?'Qui le paie':'Qui le reçoit'}</h4>${barres(qui,Math.max(...qui.map(y=>Math.abs(y[1])),1e-9))}${t&&code==='public'&&choix!=='emprunt'?outils(choix,t):''}</div><div>`;
-    if(col===0){
+    if(V.suivi===false){
+      const l=enfants(choix).filter(lisible).map(c=>[N[c].nom,somme(poids(c)),c]).filter(y=>y[1]>5e-4).sort((a,b)=>b[1]-a[1]);
+      if(l.length)h+=`<h4>Ce qu'il contient</h4>${barres(l,l[0][1])}`;
+    }else if(col===0){
       const su=parUsage(t.suivi),pr=parUsage(t.prorata),a=Object.entries(su).sort((x,y)=>y[1]-x[1]).map(([f,v])=>[N[f].nom,v,f]),b=regrouper(pr,true),max=Math.max(a[0]?.[1]||0,b[0]?.[1]||0,1e-9),reserve=feuilles(N,choix).some(f=>N[f].pour);
       if(lecture!=='mission'&&reserve&&V.lectures)h+=`<h4>Où va cet argent</h4><p><span>${x.pour?`La loi le réserve à : ${x.pour.map(f=>esc(N[f]?.nom||f)).join(', ')}.`:'Une partie est réservée par la loi à un usage précis.'} Pour le suivre, choisissez une année où les dépenses par mission sont publiées.</span></p>`;
       if(a.length)h+=`<h4>Réservé par la loi : ${montant(somme(su))}</h4>${barres(court(a),max)}<p class="mute"><small>La taxe est réservée par la loi ; la mission en face est notre lecture.</small></p>`;
@@ -182,6 +189,7 @@ function entete(){
   }else if(V.service){const s=V.service,e=g.reduce((t,c)=>t+(c==='solde'?0:somme(L.entrees[c])),0),un=(l,f)=>l.map(c=>[c,f(c)]).sort((a,b)=>b[1]-a[1])[0],p=un(g.filter(c=>c!=='solde'),c=>somme(L.entrees[c])),q=un(feuillesDe(2).filter(c=>c!=='solde'),c=>L.sorties.service?.[c]||0),d=dep-(L.sorties.service?.solde||0);
     $('titre').textContent=`${N.service.nom}\u00a0: ${montant(d)} ${s.prevu?'prévus':'dépensés'} en ${annee}`;
     $('chapeau').innerHTML=`${s.m.habitants?`Soit ${n(d*1e6/s.m.habitants)}\u00a0€ par habitant. `:''}${p?`Première ressource\u00a0: ${esc(N[p[0]].nom)}, ${montant(p[1])}${p[1]<e*.999?` sur ${montant(e)}`:''}. `:''}${q?`Première dépense\u00a0: ${esc(N[q[0]].nom)}, ${montant(q[1])}. `:''}${esc(s.note)}${s.m.lien?` Voir aussi\u00a0:  <button type="button" class="lien" data-niveau="service" data-noeud="${esc(s.m.lien)}">${esc(nomDuLien(s.m.lien))}</button>`:''}`;
+  }else if(code==='monde'){[$('titre').textContent,$('chapeau').textContent]=titreMonde(V,annee,{n});
   }else{$('titre').textContent=V.titre;$('chapeau').textContent=V.chapeau||''}
 }
 const nomDuLien=l=>{const[f,c]=l.split(':');return niveauService(D.niveaux.service,f,c)?.noeuds.service.nom||''};
@@ -217,12 +225,20 @@ function tout(){
   const lec=V.lectures;lecture=lec?[voulue,...Object.keys(lec)].find(c=>lec[c]?.annees.includes(annee)):'';
   if(choix&&(!N[choix]||!lisible(choix)))choix='';ouverts=ouverts.map(c=>c&&N[c]&&lisible(c)?c:'');
   let W=V;ecarts={};if(essaye()){const x=changer(V,annee,essai.taxes,essai.vers);W=x.niveau;ecarts=x.ecarts}
-  L=lireCarte(W,annee,lecture);R=reserver(L);bandeau();$('defiler').hidden=V.annees.length<2;$('o-annee').textContent=annee;$('annee').value=annee;boutons();entete();carte();fiche();entre();inventaire();
+  L=lireCarte(W,annee,lecture);R=reserver(L);bandeau();$('defiler').hidden=V.annees.length<2;$('o-annee').textContent=annee;$('annee').value=annee;boutons();entete();carte();fiche();monde();entre();inventaire();
+}
+const monde=()=>{$('s-monde').innerHTML=code==='monde'?panneauxMonde(V,annee,quoi,{n,esc}):''};
+const jour=x=>x.split('-').reverse().join('/');
+const jusqua=x=>{const[a,q]=x.split('-Q');return q?`jusqu'au ${q==='1'?'1er':q+'e'} trimestre ${a}`:`jusqu'à ${esc(a)}`};
+function fraicheur(){
+  const f=D.niveaux[code].fraicheur,[l]=f.lectures,aussi=f.lectures.slice(1).map(x=>jour(x.le)).join(', ');
+  $('t-fraicheur').textContent=l?`Ce qui a changé le ${jour(l.le)}`:'Aucun chiffre n\'a changé depuis la première lecture';
+  $('fraicheur').innerHTML=`<p><span>Les sources sont relues le 1er et le 15 du mois. ${l?'':`La première lecture date du ${jour(f.depuis)}.`}${aussi?`Changements précédents : ${aussi}.`:''}</span></p>`+(l?(l.nouvelles.length?`<p><b>Ajouté :</b> ${l.nouvelles.map(esc).join(', ')}.</p>`:'')+(l.revisions.length?`<div class="scroll"><table><thead><tr><th>Montant révisé</th><th>Année</th><th>Avant, Md€</th><th>Après, Md€</th></tr></thead><tbody>${l.revisions.map(([nom,a,v,w])=>`<tr><td>${esc(nom)}</td><td>${a}</td><td>${n(v,2)}</td><td>${n(w,2)}</td></tr>`).join('')}</tbody></table></div>`:'')+(l.autres?`<p class="mute">${n(l.autres)} autres montants ont bougé, d'un montant plus petit.</p>`:''):'');
 }
 function niveau(c,noeud=''){code=c;V=D.niveaux[c];
   if(V.familles){const[f,m]=noeud.split(':');if(V.familles[f]){famille=f;if(m)membre=m;else{$('famille').value=f;membre=chercher(V,'',f,1).trouves[0].m.code}}V=niveauService(V,famille,membre);noeud='';services()}
   $('s-service').hidden=!V.service;document.querySelector('.annee').hidden=V.annees.length<2;N=V.noeuds;choix=noeud;ouverts=['',''];const a=$('annee');a.min=V.annees[0];a.max=V.annees.at(-1);if(!V.annees.includes(annee))annee=V.lectures?Object.values(V.lectures)[0].annees.at(-1):V.annees.at(-1);
-  $('absents').innerHTML=V.absents.map(x=>`<p><b>${esc(x.nom)}.</b> ${esc(x.raison)}</p>`).join('');$('sources').innerHTML=Object.values(V.sources).map(x=>`<li><a class="lien" href="${esc(x.url)}">${esc(x.titre)}</a><small>${esc(x.producteur)}, extrait le ${esc(x.extrait_le)}</small></li>`).join('');$('s-affectees').hidden=c!=='public';tout()}
+  $('absents').innerHTML=V.absents.map(x=>`<p><b>${esc(x.nom)}.</b> ${esc(x.raison)}</p>`).join('');fraicheur();$('sources').innerHTML=Object.entries(V.sources).map(([k,x])=>`<li><a class="lien" href="${esc(x.url)}">${esc(x.titre)}</a><small>${esc(x.producteur)}, chiffres inchangés depuis le ${jour(x.extrait_le)}${D.niveaux[code].fraicheur.jusqua[k]?`, ${jusqua(D.niveaux[code].fraicheur.jusqua[k])}`:''}${D.niveaux[code].fraicheur.editions[k]?`. <b>${esc(D.niveaux[code].fraicheur.editions[k])}</b>`:''}</small></li>`).join('');$('s-affectees').hidden=c!=='public';tout()}
 // Year after year, the drawing slides from one to the next; without motion for those who asked for none.
 function arreter(){cancelAnimationFrame(minuterie);clearTimeout(minuterie);minuterie=0;$('defiler').setAttribute('aria-pressed','false');$('defiler').textContent='Faire défiler'}
 const anneesLues=()=>V.lectures?V.lectures[lecture].annees:V.annees;
@@ -239,11 +255,12 @@ function choisir(c){
   choix=c;tout();
 }
 document.addEventListener('click',ev=>{
-  const b=ev.target.closest('[data-n],[data-niveau],[data-lecture],#refermer,#effacer,#sans-essai,#defiler');if(!b)return;const jouait=minuterie;if(jouait){arreter();tout()}
+  const b=ev.target.closest('[data-n],[data-niveau],[data-lecture],[data-q],#refermer,#effacer,#sans-essai,#defiler');if(!b)return;const jouait=minuterie;if(jouait){arreter();tout()}
   if(b.id==='defiler'){if(!jouait){if(annee===anneesLues().at(-1))annee=anneesLues()[0];tout();$('defiler').setAttribute('aria-pressed','true');$('defiler').textContent='Arrêter';minuterie=setTimeout(defiler,300)}}
   else if(b.id==='sans-essai'){essai.taxes={};tout()}
   else if(b.id==='refermer'){ouverts=['',''];choix='';tout()}else if(b.id==='effacer'){choix='';tout()}
   else if(b.dataset.niveau){const haut=b.closest('section,h1,#chapeau');niveau(b.dataset.niveau,b.dataset.noeud);if(haut)scrollTo({top:0,behavior:'smooth'})}
+  else if(b.dataset.q){quoi=b.dataset.q;monde();$('s-monde').querySelector(`[data-q="${quoi}"]`).focus()}
   else if(b.dataset.lecture){if(!b.disabled){voulue=b.dataset.lecture;tout()}}
   else{const loin=!b.closest('svg');choisir(b.dataset.n);if(loin&&b.closest('table'))$('fiche').scrollIntoView({behavior:'smooth',block:'start'})}
 });
