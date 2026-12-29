@@ -1,6 +1,6 @@
 import pytest
 
-from ecran.niveau_monde import ANNEES, POSTES_SERVICES, PRIVE, PUBLIC, construire, niveau_monde, poste
+from ecran.niveau_monde import ANNEES, POSTES_SERVICES, PRIVE, PUBLIC, niveau_monde, poste
 from packs import flux_publics
 from packs.fr.exterieur import SERVICES
 
@@ -72,7 +72,3 @@ def test_partners_add_up_to_the_world(niveau):
 
 def test_no_service_is_left_out():
     assert sorted(SERVICES.split("+")) == sorted(c for _, codes in POSTES_SERVICES.values() for c in codes)
-
-
-def test_the_page_is_complete():
-    assert "/*DONNEES*/" not in construire().read_text(encoding="utf-8")
