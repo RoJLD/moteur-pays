@@ -32,7 +32,7 @@ def test_the_page_is_complete():
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="needs Node.js")
-@pytest.mark.parametrize("page", ["gabarit.html", "gabarit_atlas.html", "plans.html", "simulateur.html"])
+@pytest.mark.parametrize("page", ["gabarit.html", "gabarit_atlas.html", "plans.html", "simulateur.html", "gabarit_monde.html"])
 def test_the_script_of_a_page_can_be_read(page, tmp_path):
     """One quote out of place leaves the whole page blank, and nothing else here would notice."""
     script = tmp_path / "page.js"

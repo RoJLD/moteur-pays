@@ -30,6 +30,7 @@ accounts, with the reasons for the gap; `rapprochement.py` computes the gap.
 | `fr/services/` | services run in books of their own (water, waste, transport), spent 2025 | data.economie.gouv.fr |
 | `fr/social/` | social security by branch, spent 2025 and proposed 2026 | the two social security bills |
 | `fr/communes/angers/` | one city, spent 2025 | data.economie.gouv.fr |
+| `fr/exterieur/` | what France sells, buys, earns, pays, lends and borrows abroad, 2015 to 2025 | Banque de France at the ECB, OECD, IMF |
 | `fr/annuaire/` | directorates and independent authorities | api-lannuaire.service-public.fr |
 
 What to know before using them:
