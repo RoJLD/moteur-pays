@@ -23,6 +23,10 @@ opens one of them by [level, "family:code"], and a family by [level, "family"].
 import json
 from pathlib import Path
 
+from modules.circuit.calage import lire_comportements
+from modules.circuit.economie import lire_economie
+from modules.circuit.modele import simuler
+from modules.dette_publique.scenarios import base
 from packs.fr.argent_public import affectees, niveau_public
 from packs.fr.un_service import niveau_service
 
@@ -112,12 +116,29 @@ def _serrer(niveau: dict) -> dict:
     return niveau | {"familles": familles}
 
 
+# What the simulator says of a change, by family of taxes or by tax. A tax that is in no line is one it does not cover.
+MESURES = {
+    "taxe_5111_L1": "tva", "fam_revenu": "impot_menages", "fam_societes": "impot_societes",
+    "taxe_2100_L1": "impot_menages", "taxe_2200_L1": "cotisations_employeurs", "fam_salaires": "cotisations_employeurs",
+}  # fmt: skip
+
+
+def simulateur() -> dict:
+    """The circuit's answer, over five years, to one point of GDP less of each kind of tax: the circuit is linear."""
+    eco, c = lire_economie("fr"), lire_comportements()
+    activite = {}
+    for m in sorted(set(MESURES.values())):
+        etats = simuler(eco, c, {m: (1.0,)}, 5)
+        activite[m] = {x: [round(getattr(e, x), 5) for e in etats] for x in ("pib", "emploi", "solde_public")}
+    return {"mesures": MESURES, "activite": activite, "pib": base("fr")[0].pib / 1e3}
+
+
 def donnees() -> dict:
     niveaux = {code: lire() for code, lire in NIVEAUX.items()}
     if trouvees := erreurs(niveaux):
         raise ValueError("\n".join(trouvees[:20]))
     niveaux = {c: _serrer(x) if "familles" in x else x for c, x in niveaux.items()}
-    return {"niveaux": niveaux, "affectees": affectees()}
+    return {"niveaux": niveaux, "affectees": affectees(), "simulateur": simulateur()}
 
 
 def construire() -> Path:
