@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La France et le monde</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#eef2f2);--mute:light-dark(#565d63,#a3afb1);--rule:light-dark(#d5d9da,#2c383b);--teal:light-dark(#0b5d63,#4fb3b9);--teal2:light-dark(#0b5d63,#0a474c);--wash:light-dark(#e9f1f1,#142124);--btn:light-dark(#fff,#18262a);--neutre:light-dark(#8d989b,#6c7a7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(24px,3.4vw,48px) max(5vw,16px)}section>*,header>*{max-width:1240px;margin-inline:auto}
+.wash{background:var(--wash)}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.12;margin-block:0 12px;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,44px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:16px;font-weight:600;margin:0 0 8px}
+p{margin:0 auto 16px}p>span{display:block;max-width:70ch}.mute,small{color:var(--mute)}small{font-size:14px}
+.barreau{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;margin-bottom:22px}
+.boutons{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;color:var(--ink);background:var(--btn);border:1px solid var(--mute);border-radius:6px;min-height:44px;padding:8px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--teal2);border-color:var(--teal2);color:#fff}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.annee{display:flex;flex:1 1 280px;max-width:460px;align-items:center;gap:14px}.annee input{flex:1;height:44px;accent-color:var(--teal);cursor:pointer}.annee output{font:400 26px "Libre Caslon Text",Georgia,serif;font-variant-numeric:lining-nums}
+svg{display:block;width:100%;overflow:visible}svg text{font:13px Inter,system-ui,sans-serif;fill:var(--ink)}svg .m{fill:var(--mute)}svg [data-f]{cursor:pointer}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(20px,4vw,56px);align-items:start}
+.quatre{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px clamp(16px,3vw,40px)}
+.barre{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:6px 0;font-size:15px}.barre i{grid-column:1/-1;display:block;height:10px;background:var(--teal);border-radius:0 4px 4px 0;min-width:2px}.barre i.neg{background:var(--neutre)}.barre b{font-weight:500;font-variant-numeric:tabular-nums}
+#bulle{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:8px 11px;border-radius:6px;max-width:300px;z-index:9;white-space:pre-line}[hidden]{display:none!important}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--rule)}th:first-child,td:first-child{text-align:left}
+td .r{display:block;height:8px;margin:4px 0 0 auto;background:var(--teal);border-radius:4px 0 0 4px}td .r.neg{background:var(--neutre)}
+summary{cursor:pointer;min-height:44px;padding-top:10px;font-weight:500}a{color:var(--teal)}
+.legende{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin-bottom:10px}.legende i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--teal);margin-right:7px;vertical-align:-1px}.legende i.neg{background:var(--neutre)}
+@media(max-width:900px){.quatre{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.duo{grid-template-columns:minmax(0,1fr)}th,td{padding:8px 6px}}
+</style></head><body>
+<header>
+<div class="barreau"><div class="boutons" id="vue" role="group" aria-label="Flux montrés"><button type="button" data-v="tout">Tous les flux</button><button type="button" data-v="courant">Sans les placements</button></div>
+<div class="annee"><label for="annee">Année</label><input type="range" id="annee" step="1"><output id="o-annee"></output></div></div>
+<h1 id="titre"></h1>
+<p class="mute"><span id="chapeau"></span></p>
+<svg id="carte" role="group" aria-label="Diagramme de l'argent qui entre en France, à gauche, et de l'argent qui en sort, à droite"></svg>
+<p class="mute" style="margin-top:14px"><small id="n-carte"></small></p>
+<details><summary>Voir les chiffres en tableau</summary><div class="scroll"><table id="table"></table></div></details>
+</header>
+<section class="wash"><h2 id="t-soldes"></h2><p><span>Ce qui est entré moins ce qui est sorti, chaque année, en milliards d'euros. La même échelle pour les quatre.</span></p><div class="quatre" id="soldes"></div></section>
+<section><h2 id="t-pays"></h2><div class="barreau"><div class="boutons" id="quoi" role="group" aria-label="Échanges montrés"><button type="button" data-q="tout">Biens et services</button><button type="button" data-q="biens">Biens</button><button type="button" data-q="services">Services</button></div></div><p class="mute"><span id="n-pays"></span></p><div class="scroll"><table id="pays"></table></div></section>
+<section class="wash"><h2 id="t-dette"></h2><p><span id="n-dette"></span></p><div class="duo"><div><h3>Part de la dette publique détenue à l'étranger</h3><svg id="part" role="img"></svg></div><div><h3 id="t-creanciers"></h3><div id="creanciers"></div><p class="mute"><small id="n-creanciers"></small></p></div></div></section>
+<section><h2 id="t-union"></h2><p><span id="n-union"></span></p><div class="duo" id="union"></div></section>
+<section class="wash"><h2 id="t-position"></h2><p><span id="n-position"></span></p><div class="duo" id="position"></div></section>
+<section><h2 id="t-invest"></h2><p><span id="n-invest"></span></p><div class="duo" id="invest"></div></section>
+<section class="wash"><h2>Ce que les sources ne disent pas</h2><div class="duo" id="absents"></div></section>
+<section><h2>Sources</h2><ul id="sources"></ul></section>
+<div id="bulle" hidden></div>
+<script>
+const N=/*DONNEES*/null;
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const n=(x,d=0)=>(x<0&&+x.toFixed(d)?'−':'')+Math.abs(x).toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const md=x=>Math.abs(x)<1?n(x*1e3)+' M€':n(x,Math.abs(x)<10?1:0)+' Md€',signe=x=>(x>0?'+':'')+md(x);
+const X=N.details,milieu=c=>N.noeuds[c].colonne===1,somme=(l,f)=>l.reduce((s,x)=>s+f(x),0);
+const STATUT={publie:'publié',calcule:'calculé à partir de chiffres publiés',prorata:"total publié, réparti selon une autre source"};
+let annee=N.annees.at(-1),vue='tout',ouvert='',quoi='tout';
+const parent=c=>N.noeuds[c].parent||c,finance=c=>/_(placements|inexplique|retrait_inexplique)$/.test(parent(c));
+const jour=s=>{const[a,m,j]=s.split('-');return new Date(+a,m-1,+j).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})};
+const dernier=(o,a)=>Math.max(...Object.keys(o).map(Number).filter(x=>x<=a));
+
+// The picture. A family is one block; the open one is split into its parts, on both sides.
+function blocs(cote){
+  const m=new Map();
+  for(const[de,vers,,v,statut]of N.flux[annee]){const c=cote?vers:de,qui=cote?de:vers;if(milieu(c)||vue==='courant'&&finance(c))continue;
+    const p=parent(c),cle=p.slice(2)===ouvert?c:p,b=m.get(cle)||{cle,p,v:{},statuts:new Set()};b.v[qui]=(b.v[qui]||0)+v;b.statuts.add(statut);m.set(cle,b)}
+  const rang=['biens','services','revenus','transferts','placements'],r=b=>{const i=rang.indexOf(b.p.slice(2));return i<0?9:i};
+  return[...m.values()].map(b=>({...b,t:somme(Object.values(b.v),x=>x)})).sort((a,b)=>r(a)-r(b)||b.t-a.t);
+}
+function carte(){
+  const svg=$('carte'),w=svg.clientWidth,etroit=w<640,G=blocs(0),R=blocs(1),Q=['hors_S13','S13'];
+  const place=etroit?42:36,h=Math.max(etroit?560:540,Math.max(G.length,R.length)*place+260),lg=etroit?w*.33:270,XX=[lg,w/2-(etroit?11:16),w-lg],W=[8,etroit?22:32,8];
+  const passe=q=>Math.max(somme(G,b=>b.v[q]||0),somme(R,b=>b.v[q]||0)),T=Math.max(somme(G,b=>b.t),somme(R,b=>b.t),somme(Q,passe)),k=(h-20-Math.max(G.length,R.length)*place)/T;
+  const empile=l=>{const pas=(h-20-somme(l,x=>x[1]*k))/l.length;let y=10+pas/2;return Object.fromEntries(l.map(([c,v])=>{const r=[c,{y,h:v*k}];y+=v*k+pas;return r}))};
+  const M=empile(Q.map(q=>[q,passe(q)])),cotes=[[G,empile(G.map(b=>[b.cle,b.t]))],[R,empile(R.map(b=>[b.cle,b.t]))]];
+  let o='';
+  const ruban=(x0,y0,x1,y1,e,q,f,t)=>{const m=(x0+x1)/2;return`<path data-f="${f}" data-t="${esc(t)}" d="M${x0} ${y0}C${m} ${y0} ${m} ${y1} ${x1} ${y1}v${e}C${m} ${y1+e} ${m} ${y0+e} ${x0} ${y0+e}Z" fill="var(--teal)" opacity="${q==='S13'?.6:.24}"/>`};
+  const texte=(b,x,y,a)=>{const nom=N.noeuds[b.cle].nom,max=etroit?15:36,li=[''];for(const m of nom.split(' '))if((li.at(-1)+' '+m).trim().length>max&&li.at(-1))li.push(m);else li[li.length-1]=(li.at(-1)+' '+m).trim();if(li.length>2){li.length=2;li[1]=li[1].replace(/[,;:(]?$/,'…')}const y0=y-li.length*7.5+4;return li.map((s,i)=>`<text x="${x}" y="${y0+i*15}" text-anchor="${a}">${esc(s)}</text>`).join('')+`<text class="m" x="${x}" y="${y0+li.length*15}" text-anchor="${a}">${md(b.t)}</text>`};
+  cotes.forEach(([l,B],cote)=>{const mil=Object.fromEntries(Q.map(q=>[q,M[q].y]));for(const b of l){let y=B[b.cle].y;const f=b.p.slice(2),nd=N.noeuds[b.cle];
+    for(const q of Q){const e=(b.v[q]||0)*k;if(!e)continue;const t=`${nd.nom}\n${md(b.v[q])}, ${N.noeuds[q].nom.toLowerCase()}`;o+=cote?ruban(XX[1]+W[1],mil[q],XX[2],y,e,q,f,t):ruban(XX[0]+W[0],y,XX[1],mil[q],e,q,f,t);y+=e;mil[q]+=e}
+    const t=`${nd.nom}\n${md(b.t)}, ${[...b.statuts].map(s=>STATUT[s]).join(' ; ')}${nd.note?'\n'+nd.note:''}`,enfants=Object.values(N.noeuds).some(x=>x.parent===b.p),bas=B[b.cle];
+    o+=`<g data-f="${f}" data-t="${esc(t)}"${enfants?` tabindex="0" role="button" aria-expanded="${f===ouvert}" aria-label="${esc(nd.nom+', '+md(b.t)+(f===ouvert?', refermer':', détailler'))}"`:''}><rect x="${cote?XX[2]:0}" y="${bas.y+bas.h/2-20}" width="${lg+8}" height="40" fill="transparent"/><rect x="${cote?XX[2]:XX[0]}" y="${bas.y}" width="8" height="${Math.max(1,bas.h)}" fill="var(--ink)"/>${texte(b,cote?XX[2]+18:XX[0]-10,bas.y+bas.h/2,cote?'start':'end')}</g>`}});
+  for(const q of Q){const b=M[q],recu=somme(G,x=>x.v[q]||0),verse=somme(R,x=>x.v[q]||0);o+=`<rect data-t="${esc(`${N.noeuds[q].nom}\nReçoit ${md(recu)}, verse ${md(verse)}\n${N.noeuds[q].note||''}`)}" x="${XX[1]}" y="${b.y}" width="${W[1]}" height="${b.h}" fill="var(--teal2)"/>`;
+    const mots=etroit?(q==='S13'?['Administrations','publiques']:['Entreprises,','banques, ménages']):[N.noeuds[q].nom];o+=mots.map((s,i)=>`<text x="${w/2}" y="${b.y-8-(mots.length-1-i)*15}" text-anchor="middle" style="font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:4px">${s}</text>`).join('')}
+  svg.setAttribute('height',h);svg.innerHTML=o;
+  const lignes=cote=>N.flux[annee].filter(x=>!milieu(x[cote])&&!(vue==='courant'&&finance(x[cote]))).map(x=>[N.noeuds[x[cote]].nom,N.noeuds[x[1-cote]].nom,x[3],x[4]]);
+  $('table').innerHTML='<thead><tr><th>Flux</th><th>Acteur en France</th><th>Entrées, Md€</th><th>Sorties, Md€</th><th>Chiffre</th></tr></thead><tbody>'+[0,1].map(c=>lignes(c).map(([a,b,v,s])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td><td>${c?'':n(v,1)}</td><td>${c?n(v,1):''}</td><td>${{publie:'publié',calcule:'calculé',prorata:'réparti'}[s]}</td></tr>`).join('')).join('')+'</tbody>';
+}
+function entete(){
+  const s=X.soldes[annee],c=X.courant[annee];
+  $('titre').textContent=`En ${annee}, la France a reçu ${n(c[0])} milliards d'euros du monde et lui en a versé ${n(c[1])}`;
+  $('chapeau').textContent=`Ventes, achats, revenus et transferts, publics et privés : il ${s.courant<0?'manque':'reste'} ${md(Math.abs(s.courant))}. `+(vue==='tout'?"Les placements, montrés aussi, sont l'argent prêté ou investi d'un pays à l'autre. Une fois comptés, entrées et sorties s'égalent. ":'')+"Touchez un bloc pour le détailler.";
+  $('n-carte').textContent=`Source : ${N.sources.bdp.producteur}, balance des paiements, extraite le ${jour(N.sources.bdp.extrait_le)}. En plus soutenu, ce qui passe par les administrations publiques. Les biens par produit sont une répartition du total publié, selon le commerce par produit de l'OCDE.`;
+}
+const barres=(l,max)=>l.map(([a,v,neg])=>`<div class="barre"><span>${esc(a)}</span><b>${md(v)}</b><i class="${neg?'neg':''}" style="width:${100*Math.abs(v)/max}%"></i></div>`).join('');
+function soldes(){
+  const P=[['biens','Biens'],['services','Services'],['revenus','Salaires et revenus de placements'],['transferts','Transferts']],s=X.soldes[annee],max=Math.max(...N.annees.flatMap(a=>P.map(([k])=>Math.abs(X.soldes[a][k]))));
+  $('t-soldes').textContent=`Les biens ${s.biens<0?'coûtent':'rapportent'} ${md(Math.abs(s.biens))} net, les services et les revenus en rapportent ${md(s.services+s.revenus)}`;
+  $('soldes').innerHTML=P.map(([k,nom])=>{const L=220,H=170,z=k==='biens'||k==='transferts'?26:H-26,b=L/N.annees.length,e=(H-52)/max;
+    return`<div><h3>${nom}</h3><svg viewBox="0 0 ${L} ${H}" role="img" aria-label="${nom} : ${N.annees.map(a=>a+' '+signe(X.soldes[a][k])).join(', ')}">`+N.annees.map((a,i)=>{const v=X.soldes[a][k],hh=Math.max(1,Math.abs(v)*e);return`<rect data-t="${a}\n${signe(v)}" x="${i*b+1}" y="${v<0?z:z-hh}" width="${b-2}" height="${hh}" rx="2" fill="var(--${v<0?'neutre':'teal'})" opacity="${a===annee?1:.45}"/>`}).join('')+`<line x1="0" x2="${L}" y1="${z}" y2="${z}" stroke="var(--mute)"/><text class="m" x="0" y="${z===26?16:H-8}">2015</text><text class="m" x="${L}" y="${z===26?16:H-8}" text-anchor="end">2025</text></svg><b>${signe(s[k])}</b> <small>en ${annee}</small></div>`}).join('');
+}
+function pays(){
+  const an=quoi==='biens'?annee:Math.max(...Object.keys(X.partenaires).map(Number).filter(a=>a<=annee&&X.partenaires[a].some(x=>x[3]!==null))),L=X.partenaires[an].map(([nom,bv,ba,sv,sa])=>({nom,v:(quoi!=='services'?bv:0)+(quoi!=='biens'?sv||0:0),a:(quoi!=='services'?ba:0)+(quoi!=='biens'?sa||0:0)}));
+  const reste=L.pop(),tri=L.sort((x,y)=>y.v+y.a-x.v-x.a),haut=tri.slice(0,15),queue=tri.slice(15);haut.push({nom:'Tous les autres pays',v:reste.v+somme(queue,x=>x.v),a:reste.a+somme(queue,x=>x.a)});
+  const max=Math.max(...haut.flatMap(x=>[x.v,x.a])),mot={tout:'commerce',biens:'commerce de biens',services:'commerce de services'}[quoi],def=[...haut.slice(0,15)].sort((x,y)=>x.v-x.a-y.v+y.a)[0];
+  $('t-pays').textContent=`Premier partenaire pour le ${mot} : ${haut[0].nom}. Plus gros déficit : ${def.nom}`;
+  $('n-pays').textContent=`Année ${an}${an<annee?', la dernière où les services sont publiés par pays':''}. Commerce équilibré de l'OCDE, où une vente est comptée une seule fois : les totaux diffèrent un peu de ceux de la carte.`;
+  $('pays').innerHTML='<thead><tr><th>Pays</th><th>La France vend, Md€</th><th>La France achète, Md€</th><th>Solde, Md€</th></tr></thead><tbody>'+haut.map(x=>`<tr><td>${esc(x.nom)}</td><td>${n(x.v,1)}<span class="r" style="width:${100*x.v/max}%"></span></td><td>${n(x.a,1)}<span class="r neg" style="width:${100*x.a/max}%"></span></td><td>${x.v>x.a?'+':''}${n(x.v-x.a,1)}</td></tr>`).join('')+'</tbody>';
+  document.querySelectorAll('#quoi button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q===quoi));
+}
+function dette(){
+  const d=X.dette_publique,x=d[annee],part=a=>100*d[a].etranger/d[a].total,ap=Math.max(...Object.keys(d).map(Number).filter(a=>a<=annee&&d[a].pays.length)),p=d[ap].pays,connu=somme(p,y=>y[1]);
+  $('t-dette').textContent=`${n(part(annee))} % de la dette publique est détenue à l'étranger, qui a reçu ${md(x.interets_etranger)} d'intérêts en ${annee}`;
+  $('n-dette').textContent=`Soit ${md(x.etranger)} sur ${md(x.total)} de dette, et ${n(100*x.interets_etranger/x.interets)} % des ${md(x.interets)} d'intérêts publics.`;
+  const A=Object.keys(d).map(Number),L=460,H=210,px=a=>34+(a-A[0])*(L-60)/(A.at(-1)-A[0]),py=v=>H-24-(v/70)*(H-40);
+  $('part').setAttribute('viewBox',`0 0 ${L} ${H}`);$('part').setAttribute('aria-label',A.map(a=>`${a} : ${n(part(a),1)} %`).join(', '));
+  $('part').innerHTML=[0,20,40,60].map(v=>`<line x1="34" x2="${L-26}" y1="${py(v)}" y2="${py(v)}" stroke="var(--rule)"/><text class="m" x="26" y="${py(v)+4}" text-anchor="end">${v}</text>`).join('')+`<path d="M${A.map(a=>px(a)+' '+py(part(a))).join('L')}" fill="none" stroke="var(--teal)" stroke-width="2"/>`+A.map(a=>`<circle cx="${px(a)}" cy="${py(part(a))}" r="${a===annee?5:3}" fill="var(--teal)"/><rect data-t="${a}\n${n(part(a),1)} %, ${md(d[a].etranger)}" x="${px(a)-18}" y="0" width="36" height="${H-20}" fill="transparent"/>`).join('')+`<text x="${px(annee)}" y="${py(part(annee))-12}" text-anchor="middle" style="font-weight:600">${n(part(annee),1)} %</text><text class="m" x="${px(A[0])}" y="${H-4}">${A[0]}</text><text class="m" x="${px(A.at(-1))}" y="${H-4}" text-anchor="end">${A.at(-1)}</text>`;
+  $('t-creanciers').textContent=`Où sont les créanciers connus, fin ${ap}`;$('creanciers').innerHTML=barres(p.slice(0,8),p[0][1]);
+  $('n-creanciers').textContent=`Ces pays et ${n(p.length-Math.min(8,p.length))} autres font ${md(connu)} sur ${md(d[ap].etranger)} détenus à l'étranger. Le reste, ${md(d[ap].etranger-connu)}, n'est pas publié par pays : le Luxembourg, le Japon et le Royaume-Uni, par exemple, ne le disent pas, ni les banques centrales.`;
+}
+function union(){
+  const u=X.union[annee],paye=u.contribution+u.douane,recu=u.depenses+u.relance,max=Math.max(paye,recu);
+  $('t-union').textContent=`Union européenne : la France a versé ${md(paye)} et reçu ${md(recu)} en ${annee}`;
+  $('n-union').textContent="Ce compte ne mesure pas ce que rapporte le marché commun. Les droits de douane sont perçus en France pour l'Union, et une partie des dépenses de l'Union, comme son administration, n'est rattachée à aucun pays.";
+  $('union').innerHTML=`<div><h3>La France verse</h3>${barres([['Contribution au budget',u.contribution],["Droits de douane et taxes perçus pour l'Union",u.douane]],max)}</div><div><h3>L'Union dépense en France</h3>${barres([["Budget ordinaire, aides agricoles comprises",u.depenses],...(u.relance?[['Plan de relance',u.relance]]:[])],max)}</div>`;
+}
+function position(){
+  const p=X.position[annee],noms={D:'Filiales, usines, immobilier',P:'Actions et obligations',O:'Prêts, dépôts, crédits',R:'Réserves de la Banque de France'},l=o=>['D','P','O','R'].filter(k=>o[k]).map(k=>[noms[k],o[k]]),max=Math.max(...Object.values(p.avoirs),...Object.values(p.dettes));
+  $('t-position').textContent=`Fin ${annee}, la France ${p.net<0?`doit au monde ${md(-p.net)} de plus`:`possède ${md(p.net)} de plus`} qu'elle n'y possède`;
+  $('n-position').textContent=`Tout ce que l'État, les entreprises, les banques et les ménages possèdent à l'étranger, et tout ce que l'étranger possède en France. Produits dérivés à part, en net : ${md(p.derives)}.`;
+  $('position').innerHTML=`<div><h3>La France possède à l'étranger ${md(somme(l(p.avoirs),x=>x[1]))}</h3>${barres(l(p.avoirs),max)}</div><div><h3>L'étranger possède en France ${md(somme(l(p.dettes),x=>x[1]))}</h3>${barres(l(p.dettes),max)}</div>`;
+}
+function invest(){
+  const an=dernier(X.investissements,annee),x=X.investissements[an],max=Math.max(x.en_france[0][1],x.a_l_etranger[0][1]);
+  $('t-invest').textContent=`Entreprises : la France détient ${md(x.total.a_l_etranger)} à l'étranger, l'étranger ${md(x.total.en_france)} en France`;
+  $('n-invest').textContent=`Fin ${an}. En France, l'argent est rattaché au pays de l'investisseur final. À l'étranger, au premier pays où il arrive : les Pays-Bas ou le Luxembourg ne sont souvent qu'une étape.`;
+  $('invest').innerHTML=`<div><h3>Qui investit en France</h3>${barres(x.en_france.slice(0,8),max)}</div><div><h3>Où la France investit</h3>${barres(x.a_l_etranger.slice(0,8),max)}</div>`;
+}
+function tout(){$('annee').value=annee;$('o-annee').textContent=annee;document.querySelectorAll('#vue button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===vue));entete();carte();soldes();pays();dette();union();position();invest()}
+$('absents').innerHTML=N.absents.map(x=>`<div><h3>${esc(x.nom)}</h3><p>${esc(x.raison)}</p></div>`).join('');
+$('sources').innerHTML=Object.values(N.sources).map(s=>`<li>${esc(s.titre)}. <small>${esc(s.source)}, extrait le ${jour(s.extrait_le)}</small></li>`).join('');
+const r=$('annee');r.min=N.annees[0];r.max=N.annees.at(-1);r.addEventListener('input',()=>{annee=+r.value;tout()});
+$('vue').addEventListener('click',e=>{const b=e.target.closest('button');if(b){vue=b.dataset.v;if(vue==='courant'&&ouvert==='placements')ouvert='';tout()}});
+$('quoi').addEventListener('click',e=>{const b=e.target.closest('button');if(b){quoi=b.dataset.q;pays()}});
+const basculer=f=>{$('bulle').hidden=true;ouvert=ouvert===f?'':f;carte();$('carte').querySelector(`g[data-f="${f}"]`)?.focus({preventScroll:true})};
+$('carte').addEventListener('click',e=>{const f=e.target.closest('[data-f]')?.dataset.f;if(f&&!/inexplique/.test(f))basculer(f)});
+$('carte').addEventListener('keydown',e=>{const g=e.target.closest('g[data-f]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();basculer(g.dataset.f)}});
+const bulle=$('bulle');document.addEventListener('pointermove',e=>{const t=e.target.closest?.('[data-t]');if(!t){bulle.hidden=true;return}bulle.textContent=t.dataset.t;bulle.hidden=false;const q=bulle.getBoundingClientRect();bulle.style.left=Math.max(8,Math.min(e.clientX+14,innerWidth-q.width-8))+'px';bulle.style.top=Math.max(8,e.clientY-q.height-12)+'px'});
+document.addEventListener('scroll',()=>bulle.hidden=true,true);
+tout();let large=$('carte').clientWidth;new ResizeObserver(()=>{const w=$('carte').clientWidth;if(w!==large){large=w;carte()}}).observe($('carte'));
+}
+</script></body></html>
