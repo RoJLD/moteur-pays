@@ -70,6 +70,8 @@ FMI = {
     "GGXCNL_NGDP": "Solde public, % du PIB",
     "NGDP_RPCH": "Croissance en volume, %",
     "PCPIPCH": "Inflation, %",
+    "PPPGDP": "PIB en valeur, milliards de dollars internationaux",
+    "PPPEX": "Taux de conversion en parité de pouvoir d'achat, monnaie nationale par dollar international",
 }
 MOIS_FMI = {"April": "avril", "October": "octobre"}  # the outlook has two full editions a year
 # Columns that qualify an observation without identifying it.

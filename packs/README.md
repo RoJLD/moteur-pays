@@ -140,7 +140,7 @@ outside estimate ("calcul"). Tolerances have not moved since the first version.
 - **South Korea.** Rates, growth and balances alone would have brought the debt to 23 % of GDP in 2025; it was 53 %. Money
   was borrowed without paying for a deficit. The pension funds' surplus, invested, explains 17 points. The government's
   other claims, where its lending is probably filed since the OECD shows no loan by it, bring the total to 54 %. The two
-  may overlap, and single years still miss by up to 4.7 points. The 2031 projection stays 10 points under the IMF's.
+  may overlap, and single years still miss by up to 4.7 points. The 2031 projection stays 11 points under the IMF's.
 - **United States.** On the debt held by the public, the one the Congressional Budget Office counts, a rate rise adds 4.5
   points of GDP against its 4.2. On the whole public debt it adds 5.9: the first comparison mixed two debts. The 2025 deficit
   is 6.5 % of GDP at the OECD's accounts and 7.1 % at the IMF.
@@ -148,18 +148,30 @@ outside estimate ("calcul"). Tolerances have not moved since the first version.
   trillion yen in 2029 on ordinary government bonds, against 3.8 for the Ministry of Finance: 26 % too much, for 25 %
   allowed. The gap is 1.3 trillion in 2027 and 1.0 in 2029: the model is about a year early, not too sensitive. The
   ministry counts payments of the fiscal year and the model counts interest as it accrues, which may explain it but is not
-  proven. The 2031 debt is 9 points above the IMF's.
-- **Italy.** The 2031 debt is 1.8 points below the IMF's, for 1.5 allowed. The housing tax credits of 2020 to 2024 are still
+  proven. The 2031 debt is 8 points above the IMF's.
+- **Italy.** All checks pass since December 2026: the 2031 debt is 1.1 points below the IMF's, for 1.5 allowed. The housing tax credits of 2020 to 2024 are still
   being paid, which raises the debt in 2026 and 2027 without raising the deficit: `[placements]` in its calibration counts
-  them since December 2026, and the gap was 4.6 before. The IMF starts from a higher debt in 2025, worth 0.3 of what is
-  left. Its answer to the European Commission's adverse scenario is close: 12.3 points of GDP in 2036 against 13.5, and 6.8 against 6.9 for Germany.
+  them since December 2026, and the gap was 4.6 before. Growth after 2028, below, took it from 1.8 to 1.1. The IMF starts from a higher debt in 2025, worth 0.3 of what is
+  left. Its answer to the European Commission's adverse scenario is close: 12.6 points of GDP in 2036 against 13.5, and 6.7 against 6.9 for Germany.
 - **Brazil.** One point on the central bank's rate adds what the central bank says, about half a point of GDP in a year. The
-  2031 debt is 4 points below the IMF's. The replay ends 2.1 points under the published debt in 2023: net borrowing
+  2031 debt is 5 points below the IMF's. The replay ends 2.1 points under the published debt in 2023: net borrowing
   probably leaves out part of what inflation and the exchange rate add to indexed debt. The creditors' total misses the debt by up to 6.5 points
   of GDP (2019): one publication values securities at the market and the other at face value, which may not explain it all. The debt is
   the IMF's, 93 % of GDP in 2025; Brazil's own figure, 78.7 %, leaves out part of the securities its central bank holds.
 - **Pension surpluses.** Japan supports the reading made for South Korea without completing it: since 2016 the surplus of
   social security covers 7 of the 10 points borrowed beyond the deficit there, and 15 of 27 in South Korea.
+
+**Growth after the OECD's horizon** (2029 on, every country but France) was growth in volume plus consumer prices. GDP has its
+own prices, so that sum missed the growth published for 2011 to 2025 by 0.3 to 1.7 points a year on average. It is now the
+IMF's GDP in value, rebuilt from its two published factors, which misses it by less than 0.2. The same rule holds for the six
+countries, and does not please them all: the 2031 debt comes nearer the IMF's for Italy and Japan, moves away by 0.4 for Germany,
+0.7 for South Korea and 1.7 for Brazil, and stays put for the United States.
+
+**What is left is borrowing beyond the deficit.** With that growth, the IMF's own debt, deficit and GDP say how much it adds
+each year from 2026 to 2031 without a deficit, in points of GDP: nothing for Germany and Japan, 0.5 for Italy, 0.7 for the
+United States, 1.1 for Brazil, 3.3 for South Korea. We count nothing for the United States and Brazil, and 1.2 of invested
+pension surplus for Japan and South Korea. So the IMF does not share our reading of Japan's pension funds. Its amounts are not copied
+here: it does not say what they pay for, and a check that borrows its answer checks nothing.
 
 `python lancer.py recul` tries the assumption behind every projection, a debt that rises by its deficit alone, on every past
 year. Five years out, with growth and deficits known, it misses France's debt by 2.6 points of GDP on average, 2.4 for the

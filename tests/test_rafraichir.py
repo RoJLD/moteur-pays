@@ -84,7 +84,11 @@ def test_a_new_edition_moves_values_years_and_names():
         "IRL": dict.fromkeys(annees, 5.0),
         "IRS": dict.fromkeys(annees, 3.0),
     }
-    fmi = {"GGXCNL_NGDP": dict.fromkeys(range(2020, 2033), -6.04), "NGDP_RPCH": {2032: 1.0}, "PCPIPCH": {2032: 2.0}}
+    fmi = {
+        "GGXCNL_NGDP": dict.fromkeys(range(2020, 2033), -6.04),
+        "PPPGDP": {2029: 100.0, 2032: 200.0},
+        "PPPEX": {2029: 2.0, 2032: 1.03**3},
+    }
     nouveau = calibrage.recaler_calibrage(texte, ocde_, fmi, "122", "octobre 2027")
     assert (
         "[croissance_nominale]  # in %; the last year holds from then on\n2026 = 2.0\n2027 = 2.0\n2028 = 2.0\n2029 = 2.0\n2030 = 3.0\n"
@@ -92,7 +96,7 @@ def test_a_new_edition_moves_values_years_and_names():
     )
     assert "2032 = 6.0" in nouveau
     assert "2026 à 2029 : OCDE, Perspectives n° 122" in nouveau
-    assert "inflation de 2032 selon" in nouveau
+    assert "moyenne de 2030 à 2032 selon" in nouveau
     assert "octobre 2026" not in nouveau
     assert "derniere_annee = 2035" in nouveau
 

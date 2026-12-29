@@ -393,8 +393,8 @@ python lancer.py monde scenarios/monde/emprunt-commun.toml       # the same spen
 
 | Scenario, 1 point of GDP for two years in France, Germany and Italy | Debt in 2035, against the path without spending |
 |---|---|
-| Each borrows alone | France +1.10 point of GDP, Germany +1.13, Italy +1.22. Written before the run: more than 2 points for Italy. Italy does pay most, but the guess was too high |
-| The union borrows | own debt 0.5 point lower than without spending, plus 1.6 point of common debt; against borrowing alone, Italy −0.10, France −0.09, Germany +0.05. Written before the run: Italy gains, Germany loses, under 0.2 point each. It held |
+| Each borrows alone | France +1.10 point of GDP, Germany +1.12, Italy +1.24. Written before the run: more than 2 points for Italy. Italy does pay most, but the guess was too high |
+| The union borrows | own debt 0.5 point lower than without spending, plus 1.6 to 1.7 point of common debt; against borrowing alone, Italy −0.10, France −0.09, Germany +0.05. Written before the run: Italy gains, Germany loses, under 0.2 point each. It held |
 
 In both cases France and Germany stay above 3 % of deficit in each of the ten years, with or without the spending, and their
 debt rises; Italy's falls, by less than the point a year asked.
@@ -490,7 +490,7 @@ For France, written before the code of the two links. **Every part held.**
   points. The long rates alone would add 1.84; the dearer dollar takes 0.19 back.
 - The dearer dollar lifts French exports by less than 0.1 % and French GDP by less than 0.05 %: 0.04 % and 0.03 %.
 - American debt of 2035 is 6 to 12 points higher: 9.63.
-- French debt rises more than Italian debt, German debt least of the three: 1.66, 1.62 and 1.15, so the first by a
+- French debt rises more than Italian debt, German debt least of the three: 1.66, 1.64 and 1.13, so the first by a
   hair.
 - South Korea gains most activity from the dearer dollar: 0.06 %.
 

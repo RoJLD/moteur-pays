@@ -18,11 +18,23 @@ def _arrondi(x: float) -> str:
     return f"{round(x, 1) + 0.0:.1f}"  # + 0.0 turns -0.0 into 0.0
 
 
+def croissance_fmi(fmi: dict[str, dict[int, float]], depuis: int) -> float:
+    """Mean yearly growth of GDP in value the IMF expects from `depuis` to its last year, in %.
+
+    The DataMapper gives no GDP in national currency, but its two factors: GDP in international dollars and the currency's
+    conversion rate. Adding consumer prices to growth in volume would not do: GDP has its own prices, which in Italy rise
+    less. The mean over several years also drowns the rounding of the conversion rate, published to three decimals.
+    """
+    pib = {a: v * fmi["PPPEX"][a] for a, v in fmi["PPPGDP"].items() if a in fmi["PPPEX"]}
+    fin = max(pib)
+    return 100 * ((pib[fin] / pib[depuis]) ** (1 / (fin - depuis)) - 1)
+
+
 def attendu(ocde: dict[str, dict[int, float]], fmi: dict[str, dict[int, float]], debuts: dict[str, int]) -> dict:
     """Each section's values by year, in %. `debuts` gives the first year of each section, which nobody moves here."""
-    pib, fin, fin_fmi = ocde["GDP"], max(ocde["GDP"]), max(fmi["NGDP_RPCH"])
+    pib, fin = ocde["GDP"], max(ocde["GDP"])
     croissance = {a: 100 * (pib[a] / pib[a - 1] - 1) for a in pib if a - 1 in pib}
-    croissance[fin + 1] = fmi["NGDP_RPCH"][fin_fmi] + fmi["PCPIPCH"][fin_fmi]
+    croissance[fin + 1] = croissance_fmi(fmi, fin)
     series = {
         "deficit_vise": {a: -v for a, v in fmi["GGXCNL_NGDP"].items()},
         "croissance_nominale": croissance,
@@ -47,7 +59,7 @@ def recaler_calibrage(texte: str, ocde: dict, fmi: dict, edition_ocde: str, edit
             raise ValueError(f"[{nom}] is not a header followed by its years")
     debut, fin = min(valeurs["croissance_nominale"]), max(ocde["GDP"])
     texte = re.sub(r"\d{4} à \d{4} : OCDE", f"{debut} à {fin} : OCDE", texte)
-    texte = re.sub(r"inflation de \d{4} selon", f"inflation de {max(fmi['NGDP_RPCH'])} selon", texte)
+    texte = re.sub(r"moyenne de \d{4} à \d{4} selon", f"moyenne de {fin + 1} à {max(fmi['PPPGDP'])} selon", texte)
     texte = re.sub(r"Perspectives n° \d+", f"Perspectives n° {edition_ocde}", texte)
     return re.sub(rf"économie mondiale, {MOIS}", f"économie mondiale, {edition_fmi}", texte)
 
@@ -74,7 +86,7 @@ def recaler(code: str) -> dict[Path, str]:
     pack = charger_pack(code)
     p = getattr(pack, "OCDE", pack.PACK)
     ocde = {m: p._serie("perspectives", MEASURE=m) for m in ("GDP", "IRL", "IRS")}
-    fmi = {m: p._serie("fmi", MEASURE=m) for m in ("GGXCNL_NGDP", "GGXWDG_NGDP", "NGDP_RPCH", "PCPIPCH")}
+    fmi = {m: p._serie("fmi", MEASURE=m) for m in ("GGXCNL_NGDP", "GGXWDG_NGDP", "PPPGDP", "PPPEX")}
     titres = {nom: f["titre"] for nom, f in p.manifeste().items()}
     edition_ocde = re.search(r"n° (\d+)", titres["perspectives"])[1]
     edition_fmi = re.search(rf"économie mondiale, ({MOIS})", titres["fmi"])[1]

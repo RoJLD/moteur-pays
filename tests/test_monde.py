@@ -386,7 +386,7 @@ def test_american_rates_lift_the_dollar_and_part_of_the_rise_reaches_the_others_
     def dette(resultat, c: str) -> float:
         return 100 * (resultat.rendus[c].detail[-1].ratio - sans.rendus[c].detail[-1].ratio)
 
-    assert [dette(monde, c) for c in ("fr", "de", "it", "us")] == pytest.approx([1.66, 1.15, 1.62, 9.63], abs=0.01)
+    assert [dette(monde, c) for c in ("fr", "de", "it", "us")] == pytest.approx([1.66, 1.13, 1.64, 9.63], abs=0.01)
     # The long rates make the rise; the dearer dollar takes a little back through trade.
     assert dette(lancer(replace(essai, canaux=("commerce", "contagion")))[0], "fr") == pytest.approx(1.84, abs=0.01)
     assert dette(lancer(replace(essai, canaux=("commerce", "changes", "taux_change")))[0], "fr") == pytest.approx(-0.19, abs=0.01)
