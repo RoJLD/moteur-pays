@@ -45,10 +45,12 @@ def base(nom_pack: str, fin: int | None = None, p: Parametres = ORIGINE) -> tupl
         connus = {int(x): v / 100 for x, v in k[nom].items() if x.isdigit()}
         return tuple(connus[max((c for c in connus if c <= x), default=min(connus))] for x in annees)
 
+    indexee = k["prix_indexation"]["part_indexee"] / 100 if "prix_indexation" in k else 0.0
     vise = {int(x): v / 100 for x, v in k["deficit_vise"].items() if x.isdigit()}
     depart = Depart(
         a, c.apu[a].pib, c.apu[a].dette, c.apu[a].interets, c.apu[a - 1].dette,
         *pack.maturites(a, perimetre), k["taux_court"].get(str(a), pack.toml("calibrage.toml")["taux_court"][str(a)]) / 100, c.apu[a].recettes / c.apu[a].pib,
+        indexee * k["prix_indexation"][str(a)] / 100 * c.apu[a - 1].dette if indexee else 0.0,
     )  # fmt: skip
     trajectoire = Trajectoire(
         annees,
@@ -57,6 +59,7 @@ def base(nom_pack: str, fin: int | None = None, p: Parametres = ORIGINE) -> tupl
         serie("taux_court"),
         tuple(vise.get(x) for x in annees),
         serie("placements") if "placements" in k else (),
+        tuple(indexee * x for x in serie("prix_indexation")) if indexee else (),
     )
     return depart, trajectoire
 

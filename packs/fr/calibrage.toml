@@ -26,3 +26,11 @@ limite = "Le taux à dix ans vaut ici pour tout emprunt de plus d'un an. Il éta
 2026 = 2.2
 2027 = 3.0
 source = "2025 et 2026 : ordre de grandeur du taux au jour le jour (extrait taux_court). 2027 et après : hypothèse à trois mois du Gouvernement, même document du Sénat"
+
+[prix_indexation]  # yearly rise in prices that indexed debt follows, from October to October, in %; the last year holds from then on
+2025 = 1.8
+2026 = 4.0
+2027 = 1.7
+2028 = 1.8
+part_indexee = 9.1  # % of the public debt: see part_indexee in hypotheses/revue.toml
+source = "2025 et 2026 : prix en France et dans la zone euro (extrait prix/prix), selon la règle de l'Insee, https://www.insee.fr/fr/statistiques/documentation/annexe_ir_prov_apu--20260326.pdf. 2027 : écart entre la croissance en valeur de 2,7 % et la croissance en volume de 1 % du Gouvernement. Ensuite : prix à 1,8 %, comme pour la croissance nominale"

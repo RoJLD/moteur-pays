@@ -30,6 +30,7 @@ PAUSE = 61.0  # seconds between two downloads from the OECD
 TACHES = {
     "fr": ("packs.fr.extraire",),
     "dette_insee": ("packs.fr.insee",),
+    "prix_fr": ("packs.fr.prix",),
     "budget_mensuel": ("packs.fr.budget_mensuel",),
     "de": ("packs.de.extraire",),
     "it": ("packs.it.extraire",),

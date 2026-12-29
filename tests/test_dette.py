@@ -151,9 +151,9 @@ def test_baseline_hits_the_targeted_deficits():
 
 def test_steady_rate_gives_the_textbook_result():
     """At one rate for old and new debt alike, interest is that rate on the year's mean debt."""
-    d = replace(DEPART, dette_precedente=DEPART.dette, interets=0.03 * DEPART.dette, taux_court=0.03)
+    d = replace(DEPART, dette_precedente=DEPART.dette, interets=0.03 * DEPART.dette, taux_court=0.03, indexation=0.0)
     n = len(TRAJECTOIRE.annees)
-    t = replace(TRAJECTOIRE, taux_long=(0.03,) * n, taux_court=(0.03,) * n)
+    t = replace(TRAJECTOIRE, taux_long=(0.03,) * n, taux_court=(0.03,) * n, indexation=())
     dette = d.dette
     for a in projeter(d, t):
         assert a.interets == pytest.approx(0.03 * (dette + a.dette) / 2)
