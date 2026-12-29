@@ -57,7 +57,8 @@ ul{margin:0;padding:0;list-style:none}li{padding:8px 0;border-top:1px solid var(
 <div class="filtres"><label for="cherche-a">Chercher une taxe ou un bénéficiaire<input type="search" id="cherche-a" autocomplete="off"></label></div>
 <div class="haut"><table id="affectees"></table></div></section>
 <section class="wash"><h2>Ce qui n'est pas publié</h2><div class="pair" id="absents"></div></section>
-<section><h2>Sources</h2><ul id="sources"></ul></section>
+<section><h2 id="t-fraicheur"></h2><div id="fraicheur"></div></section>
+<section class="wash"><h2>Sources</h2><ul id="sources"></ul></section>
 <div id="bulle" hidden></div>
 <script>
 /*MOTEUR*/
@@ -203,10 +204,16 @@ function tout(){
   L=lireCarte(V,annee,lecture);R=reserver(L);$('o-annee').textContent=annee;$('annee').value=annee;boutons();entete();carte();fiche();monde();entre();inventaire();
 }
 const monde=()=>{$('s-monde').innerHTML=code==='monde'?panneauxMonde(V,annee,quoi,{n,esc}):''};
+const jour=x=>x.split('-').reverse().join('/');
+function fraicheur(){
+  const f=V.fraicheur,[l]=f.lectures,aussi=f.lectures.slice(1).map(x=>jour(x.le)).join(', ');
+  $('t-fraicheur').textContent=l?`Ce qui a changé le ${jour(l.le)}`:'Aucun chiffre n\'a changé depuis la première lecture';
+  $('fraicheur').innerHTML=`<p><span>Les sources sont relues le 1er et le 15 du mois. ${l?'':`La première lecture date du ${jour(f.depuis)}.`}${aussi?`Changements précédents : ${aussi}.`:''}</span></p>`+(l?(l.nouvelles.length?`<p><b>Ajouté :</b> ${l.nouvelles.map(esc).join(', ')}.</p>`:'')+(l.revisions.length?`<div class="scroll"><table><thead><tr><th>Montant révisé</th><th>Année</th><th>Avant, Md€</th><th>Après, Md€</th></tr></thead><tbody>${l.revisions.map(([nom,a,v,w])=>`<tr><td>${esc(nom)}</td><td>${a}</td><td>${n(v,2)}</td><td>${n(w,2)}</td></tr>`).join('')}</tbody></table></div>`:'')+(l.autres?`<p class="mute">${n(l.autres)} autres montants ont bougé, d'un montant plus petit.</p>`:''):'');
+}
 function niveau(c,noeud=''){code=c;V=D.niveaux[c];
   if(V.familles){const[f,m]=noeud.split(':');if(V.familles[f]){famille=f;if(m)membre=m;else{$('famille').value=f;membre=chercher(V,'',f,1).trouves[0].m.code}}V=niveauService(V,famille,membre);noeud='';services()}
   $('s-service').hidden=!V.service;document.querySelector('.annee').hidden=V.annees.length<2;N=V.noeuds;choix=noeud;ouverts=['',''];const a=$('annee');a.min=V.annees[0];a.max=V.annees.at(-1);if(!V.annees.includes(annee))annee=V.lectures?Object.values(V.lectures)[0].annees.at(-1):V.annees.at(-1);
-  $('absents').innerHTML=V.absents.map(x=>`<p><b>${esc(x.nom)}.</b> ${esc(x.raison)}</p>`).join('');$('sources').innerHTML=Object.values(V.sources).map(x=>`<li><a class="lien" href="${esc(x.url)}">${esc(x.titre)}</a><small>${esc(x.producteur)}, extrait le ${esc(x.extrait_le)}</small></li>`).join('');$('s-affectees').hidden=c!=='public';tout()}
+  $('absents').innerHTML=V.absents.map(x=>`<p><b>${esc(x.nom)}.</b> ${esc(x.raison)}</p>`).join('');fraicheur();$('sources').innerHTML=Object.entries(V.sources).map(([k,x])=>`<li><a class="lien" href="${esc(x.url)}">${esc(x.titre)}</a><small>${esc(x.producteur)}, chiffres inchangés depuis le ${jour(x.extrait_le)}${V.fraicheur.jusqua[k]?`, jusqu'à ${esc(V.fraicheur.jusqua[k])}`:''}${V.fraicheur.editions[k]?`. <b>${esc(V.fraicheur.editions[k])}</b>`:''}</small></li>`).join('');$('s-affectees').hidden=c!=='public';tout()}
 function choisir(c){
   if(c[0]==='+')return;const col=N[c].colonne;
   if(col!==1){const i=col?1:0;ouverts[1-i]='';if(enfants(c).length)ouverts[i]=c;else if(N[c].parent)ouverts[i]=N[c].parent;else ouverts[i]=''}

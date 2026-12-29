@@ -25,6 +25,7 @@ import json
 from pathlib import Path
 
 from ecran.niveau_monde import niveau_monde
+from packs.cartes import pour_la_page
 from packs.fr.argent_public import affectees, niveau_public
 from packs.fr.un_service import niveau_service
 
@@ -118,7 +119,7 @@ def donnees() -> dict:
     niveaux = {code: lire() for code, lire in NIVEAUX.items()}
     if trouvees := erreurs(niveaux):
         raise ValueError("\n".join(trouvees[:20]))
-    niveaux = {c: _serrer(x) if "familles" in x else x for c, x in niveaux.items()}
+    niveaux = {c: (_serrer(x) if "familles" in x else x) | {"fraicheur": pour_la_page(c)} for c, x in niveaux.items()}
     return {"niveaux": niveaux, "affectees": affectees()}
 
 

@@ -162,6 +162,7 @@ NOTES = {
     "S1314": "Régimes de base et complémentaires, assurance chômage, hôpitaux.",
     UNION: "Impôts perçus en France pour l'Union européenne.",
 }
+SANS_NOM = "Impôt apparu à la dernière lecture : son nom est celui de la source, et son usage n'est pas encore vérifié."
 ABSENTS = {
     "Qui, de l'État ou de ses opérateurs, reçoit chaque impôt": "Les comptes nationaux les réunissent. La liste des taxes "
     "affectées nomme les opérateurs, mais en prévision et pas dans les mêmes termes.",
@@ -184,13 +185,20 @@ def recettes() -> dict[tuple[int, str, str], float]:
 
 @cache
 def taxes() -> dict[str, dict]:
-    """Each tax with our name for it and the source's own, and the category it belongs to."""
+    """Each tax with our name for it and the source's own, and the category it belongs to. A tax that `taxes.toml` does not know
+    yet keeps the source's name, so that a new tax never stops the map; `sans_nom` lists them."""
     decrites, fiches = DOSSIER.toml("taxes.toml"), {}
     for x in DOSSIER.lire_table("recettes"):
         code = x["code"].removeprefix("FRA_")
+        if "_L" in code and code[0].isdigit():
+            decrites.setdefault(code, {"nom": x["nom"], "note": SANS_NOM})
         if code in decrites:
             fiches[code] = {**decrites[code], "categorie": x["categorie"].removeprefix("T_"), "nom_source": x["nom"]}
     return fiches
+
+
+def sans_nom() -> list[str]:
+    return [f"{code}, {t['nom_source']}" for code, t in taxes().items() if t.get("note") == SANS_NOM]
 
 
 @cache
@@ -201,8 +209,6 @@ def par_taxe() -> dict[tuple[int, str, str], float]:
     sortie = {}
     for (annee, secteur, code), montant in v.items():
         if "_L" in code and code[0].isdigit():
-            if code not in t:
-                raise ValueError(f"{code}: a tax that taxes.toml does not name")
             sortie[annee, secteur, code] = montant
             nommes[annee, secteur, t[code]["categorie"]] += montant
     for code in (c for c in t if "_L" not in c):
