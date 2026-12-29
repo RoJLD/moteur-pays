@@ -12,9 +12,9 @@ A level is a function that returns:
     absents                          [{nom, raison}], what is not published, shown as it is
 
 `colonne` is 0 on the left, 1 in the middle, 2 on the right. A node that is the `parent` of others is only their group: flows
-go to the finest nodes. `ouvre` is {niveau, noeud}: what a click opens elsewhere. `affectation` is "affectee" when a tax is
+go to the finest nodes. `ouvre` is [level, node or null]: what a click opens elsewhere. `affectation` is "affectee" when a tax is
 reserved for the nodes named in `pour`, else "commune". Amounts are always positive; a correction runs the other way.
-`statut` is "publie", "calcule" or "prorata".
+`statut` is "publie", "calcule" or "prorata". A `source` may name several, as in "a+b". `details` belongs to the level's own panels.
 """
 
 import json
@@ -47,14 +47,16 @@ def erreurs(niveaux: dict[str, dict]) -> list[str]:
             for lie in [n["parent"]] if n.get("parent") else []:
                 if lie not in noeuds or noeuds[lie]["colonne"] != n["colonne"]:
                     dire(f"{c}, groupe {lie} inconnu ou dans une autre colonne")
-            if n.get("source") and n["source"] not in sources:
+            if n.get("source") and not set(n["source"].split("+")) <= set(sources):
                 dire(f"{c}, source inconnue {n['source']}")
             if n.get("lecture") and n["lecture"] not in lectures:
                 dire(f"{c}, lecture inconnue {n['lecture']}")
             if (n.get("affectation") == "affectee") != bool(n.get("pour")):
                 dire(f"{c}, une taxe affectée dit ce qu'elle finance, une autre non")
-            if n.get("ouvre") and n["ouvre"]["noeud"] not in niveaux.get(n["ouvre"]["niveau"], {"noeuds": {}})["noeuds"]:
-                dire(f"{c}, ouvre un nœud inconnu")
+            if n.get("ouvre"):
+                niveau, noeud = n["ouvre"]
+                if niveau not in niveaux or (noeud and noeud not in niveaux[niveau]["noeuds"]):
+                    dire(f"{c}, ouvre un nœud inconnu")
         groupes = {n.get("parent") for n in noeuds.values()}
         for annee, lignes in x["flux"].items():
             if annee not in x["annees"]:
@@ -65,7 +67,7 @@ def erreurs(niveaux: dict[str, dict]) -> list[str]:
                         dire(f"{annee}, nœud inconnu {c}")
                     elif c in groupes:
                         dire(f"{annee}, {c} est un groupe : les flux vont à ses nœuds")
-                if montant <= 0 or statut not in STATUTS or source not in sources:
+                if montant <= 0 or statut not in STATUTS or not set(source.split("+")) <= set(sources):
                     dire(f"{annee}, flux refusé de {de} vers {vers} : {montant}, {statut}, {source}")
     return trouvees
 

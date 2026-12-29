@@ -125,9 +125,9 @@ function serie(c){const l=V.annees.filter(a=>!N[c].lecture||V.lectures[N[c].lect
   return`<div class="annees" role="img" aria-label="Montant par année">${l.map(([a,v])=>`<i class="${a===annee?'vu':''}" style="height:${100*Math.max(0,v)/max}%" data-t="${a}\n${montant(v)}"></i>`).join('')}</div><div class="axe"><span>${l[0][0]}</span><span>${l.at(-1)[0]}</span></div>`}
 function fiche(){
   if(!choix){$('fiche').innerHTML='<h2>Suivre l\'argent</h2><p><span>Touchez une recette pour voir où va son argent, une dépense pour voir ce qui la paie, ou une caisse au milieu.</span></p>';return}
-  const x=N[choix],col=x.colonne,src=V.sources[x.source];
+  const x=N[choix],col=x.colonne,src=(x.source||'').split('+').map(c=>V.sources[c]).filter(Boolean);
   let h=`<h2>${esc(x.nom)}</h2><p class="mute"><span>${chemin(choix).map(c=>`<button type="button" class="lien" data-n="${esc(c)}">${esc(N[c].nom)}</button> › `).join('')}${esc(x.note||'')}</span>${x.nom_source&&plat(x.nom_source)!==plat(x.nom)?`<small>Nom dans la source : « ${esc(x.nom_source)} »</small>`:''}</p>`;
-  if(x.ouvre&&D.niveaux[x.ouvre.niveau])h+=`<p><button type="button" data-niveau="${esc(x.ouvre.niveau)}" data-noeud="${esc(x.ouvre.noeud)}">Ouvrir : ${esc(D.niveaux[x.ouvre.niveau].titre)}</button></p>`;
+  if(x.ouvre&&D.niveaux[x.ouvre[0]])h+=`<p><button type="button" data-niveau="${esc(x.ouvre[0])}" data-noeud="${esc(x.ouvre[1]||'')}">Ouvrir : ${esc(D.niveaux[x.ouvre[0]].titre)}</button></p>`;
   if(col===1){
     const r=Object.entries(L.entrees).filter(([,o])=>o[choix]).map(([c,o])=>[N[c].nom,o[choix],c]).sort((a,b)=>b[1]-a[1]),v=regrouper(L.sorties[choix]||{}),max=Math.max(r[0]?.[1]||0,v[0]?.[1]||0,1e-9),dv=Object.values(L.entre).reduce((s,o)=>s+(o[choix]||0),0),vv=somme(L.entre[choix]);
     h+=`<div class="pair"><div><h4>Reçoit ${montant(r.reduce((s,y)=>s+y[1],0))} en ${annee}</h4>${barres(court(r,12),max)}${dv?`<p class="mute"><small>Et ${montant(dv)} des autres caisses.</small></p>`:''}</div><div><h4>Verse ${montant(v.reduce((s,y)=>s+y[1],0))} en ${annee}</h4>${barres(court(v,12),max)}${vv?`<p class="mute"><small>Et ${montant(vv)} aux autres caisses.</small></p>`:''}</div></div>`;
@@ -147,7 +147,7 @@ function fiche(){
     }
     h+='</div></div>';
   }
-  $('fiche').innerHTML=h+(src?`<p class="mute"><small>Source : ${esc(src.producteur)}, ${esc(src.titre)}</small></p>`:'');
+  $('fiche').innerHTML=h+(src.length?`<p class="mute"><small>Source : ${src.map(y=>esc(y.producteur+', '+y.titre)).join(' ; ')}</small></p>`:'');
 }
 function entre(){
   const m=new Map(),noms=V.operations||{};for(const[de,vers,op,v]of L.transferts){const k=`${N[de].nom} → ${N[vers].nom}${op==='D733'?' : impôts locaux et autres recettes fiscales':''}`;m.set(k,(m.get(k)||0)+v)}
