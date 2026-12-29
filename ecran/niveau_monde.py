@@ -390,8 +390,8 @@ def niveau_monde() -> dict:
         "unite": "Md€",
         "annees": list(ANNEES),
         "lectures": {
-            TOUT: {"nom": "Avec les placements", "annees": list(ANNEES)},
-            "courant": {"nom": "Sans les placements", "annees": list(ANNEES)},
+            TOUT: {"nom": "Avec placements", "annees": list(ANNEES)},
+            "courant": {"nom": "Sans placements", "annees": list(ANNEES)},
         },
         "suivi": False,
         "noeuds": noeuds,

@@ -26,11 +26,11 @@ svg{display:block;width:100%;overflow:visible}svg text{font:13px Inter,system-ui
 .filtres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}.filtres label{font-size:14px;font-weight:500}.filtres>*>*{display:block;width:100%;margin-top:4px}
 #liste{max-height:620px;overflow-y:auto;border-block:1px solid var(--rule)}#liste h4{margin:14px 0 4px;color:var(--mute);font-weight:500}
 #liste button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px}#liste button:hover{background:var(--wash)}#liste button[aria-pressed=true]{background:var(--teal2)}
-ul{margin:0;padding:0;list-style:none}li{padding:8px 0;border-top:1px solid var(--rule)}li small{display:block}
+ul{margin:0 auto;padding:0;list-style:none}li{padding:8px 0;border-top:1px solid var(--rule)}li small{display:block}
 .lien{border:0;background:none;padding:0;min-height:0;color:var(--teal);text-decoration:underline;text-underline-offset:3px;text-align:left}
 #bulle{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:8px 11px;border-radius:6px;max-width:280px;z-index:9;white-space:pre-line}
 .scroll{overflow-x:auto}.ecart{display:inline-block;width:70px;height:8px;margin-right:8px;vertical-align:middle;text-align:left}.ecart i{display:block;height:8px;background:var(--teal);border-radius:0 3px 3px 0}.ecart i.neg{background:var(--neutre)}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--rule)}th:first-child,td:first-child{text-align:left}summary{cursor:pointer;min-height:44px;padding-top:10px;font-weight:500}
-#s-service{margin-bottom:28px}#services{max-height:240px;overflow-y:auto}#services small{display:block;color:inherit;opacity:.8}#services button{text-align:left}.legende{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:var(--mute);margin:14px 0}.legende span::before{content:"";display:inline-block;width:26px;height:11px;margin-right:8px;background:var(--cle);opacity:.55}.legende .pro::before{background:repeating-linear-gradient(135deg,var(--teal) 0 3px,transparent 3px 7px);opacity:.8}
+#s-service{margin-bottom:28px}#services{max-height:240px;overflow-y:auto}#services small{display:block;color:inherit;opacity:.8}#services button{text-align:left}.essai{border:1px solid var(--rule);border-radius:8px;padding:4px 18px 14px;margin:18px 0;background:var(--bg)}.essai input[type=range]{width:100%;height:44px;accent-color:var(--teal)}.essai input[type=number]{width:120px;font:inherit;color:var(--ink);background:var(--btn);border:1px solid var(--mute);border-radius:6px;min-height:44px;padding:8px 10px}.bandeau{border-left:4px solid var(--teal);padding:8px 16px;margin-bottom:20px}.legende{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:var(--mute);margin:14px 0}.legende span::before{content:"";display:inline-block;width:26px;height:11px;margin-right:8px;background:var(--cle);opacity:.55}.legende .pro::before{background:repeating-linear-gradient(135deg,var(--teal) 0 3px,transparent 3px 7px);opacity:.8}
 .barre i.pro{background:repeating-linear-gradient(135deg,var(--teal) 0 3px,transparent 3px 7px)}.annees{display:flex;align-items:flex-end;gap:3px;height:92px;margin:8px 0 2px}.annees i{flex:1;background:var(--neutre);border-radius:3px 3px 0 0;min-height:1px}.annees i.vu{background:var(--teal)}.axe{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
 .quatre{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 32px}td .r{display:block;height:8px;margin:4px 0 0 auto;background:var(--teal);border-radius:4px 0 0 4px}td .r.neg{background:var(--neutre)}@media(max-width:900px){.quatre{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .haut{max-height:560px;overflow:auto;border-block:1px solid var(--rule)}.haut th{position:sticky;top:0;background:var(--bg)}.haut td:nth-child(2),.haut th:nth-child(2){text-align:left}.wash .haut th{background:var(--wash)}
@@ -39,11 +39,12 @@ ul{margin:0;padding:0;list-style:none}li{padding:8px 0;border-top:1px solid var(
 </style></head><body>
 <header>
 <div class="barreau"><div class="boutons" id="niveaux" role="group" aria-label="Niveau de la carte"></div><div class="boutons" id="lectures" role="group" aria-label="Lecture des dépenses"></div>
-<div class="annee"><label for="annee">Année</label><input type="range" id="annee" step="1"><output id="o-annee"></output></div></div>
+<div class="annee"><label for="annee">Année</label><input type="range" id="annee" step="1"><output id="o-annee"></output><button type="button" id="defiler" aria-pressed="false">Faire défiler</button></div></div>
 <div id="s-service" hidden><div class="filtres"><label for="cherche-s">Chercher un service<input type="search" id="cherche-s" autocomplete="off" placeholder="Une commune, un hôpital, un ministère…"></label><label for="famille">Parmi<select id="famille"></select></label></div>
 <p class="mute"><small id="n-services"></small></p><div class="boutons" id="services"></div></div>
+<div class="bandeau" id="bandeau" hidden></div>
 <h1 id="titre"></h1><p class="mute"><span id="chapeau"></span></p>
-<svg id="carte" role="img" aria-label="Diagramme des flux d'argent, des impôts aux dépenses"></svg>
+<svg id="carte" role="img" aria-label="Diagramme des flux d'argent, de ce qui entre à ce qui sort"></svg>
 <div class="legende" id="legende"></div>
 <p class="mute"><small id="n-carte"></small></p>
 </header>
@@ -84,6 +85,9 @@ function cote(col){
 }
 const nomDe=x=>x[0][0]==='+'?`${x[2]} autres`:N[x[0]].nom;
 
+// What the reader changes: taxes in percent, and who pays for it. The drawing reads the changed year, the yearly bars the real ones.
+let essai={taxes:{},vers:'emprunt'},ecarts={},somme100=100,minuterie=0;
+const essaye=()=>code==='public'&&Object.values(essai.taxes).some(Boolean);
 function carte(){
   const svg=$('carte'),w=svg.clientWidth,etroit=w<640,g=cote(0),d=cote(2),M=milieux(),lg=etroit?w*.32:Math.min(300,w*.26),X=[lg,w/2-(etroit?11:15),w-lg],W=[8,etroit?22:30,8],pos=x=>Math.max(0,x);
   const T=x=>Object.values(x[1]).reduce((s,v)=>s+pos(v),0),recu=c=>g.reduce((s,x)=>s+pos(x[1][c]||0),0),verse=c=>d.reduce((s,x)=>s+pos(x[1][c]||0),0);
@@ -140,12 +144,13 @@ function fiche(){
     h+=`<div class="pair"><div><h4>Reçoit ${montant(r.reduce((s,y)=>s+y[1],0))} en ${annee}</h4>${barres(court(r,12),max)}${dv?`<p class="mute"><small>Et ${montant(dv)} des autres caisses.</small></p>`:''}</div><div><h4>Verse ${montant(v.reduce((s,y)=>s+y[1],0))} en ${annee}</h4>${barres(court(v,12),max)}${vv?`<p class="mute"><small>Et ${montant(vv)} aux autres caisses.</small></p>`:''}</div></div>`;
   }else{
     const p=poids(choix),tot=somme(p),qui=Object.entries(p).filter(y=>Math.abs(y[1])>5e-4).sort((a,b)=>b[1]-a[1]).map(([c,v])=>[N[c].nom,v,c]);
-    h+=`<div class="pair"><div><h4>${montant(tot)} en ${annee}</h4>${serie(choix)}<h4>${col?'Qui le paie':'Qui le reçoit'}</h4>${barres(qui,Math.max(...qui.map(y=>Math.abs(y[1])),1e-9))}</div><div>`;
+    const t=col===0&&V.suivi!==false?suivre(L,feuilles(N,choix),R):null;
+    h+=`<div class="pair"><div><h4>${montant(tot)} en ${annee}${essaye()?' dans la simulation':''}</h4>${serie(choix)}<h4>${col?'Qui le paie':'Qui le reçoit'}</h4>${barres(qui,Math.max(...qui.map(y=>Math.abs(y[1])),1e-9))}${t&&code==='public'&&choix!=='emprunt'?outils(choix,t):''}</div><div>`;
     if(V.suivi===false){
       const l=enfants(choix).filter(lisible).map(c=>[N[c].nom,somme(poids(c)),c]).filter(y=>y[1]>5e-4).sort((a,b)=>b[1]-a[1]);
       if(l.length)h+=`<h4>Ce qu'il contient</h4>${barres(l,l[0][1])}`;
     }else if(col===0){
-      const t=suivre(L,feuilles(N,choix),R),su=parUsage(t.suivi),pr=parUsage(t.prorata),a=Object.entries(su).sort((x,y)=>y[1]-x[1]).map(([f,v])=>[N[f].nom,v,f]),b=regrouper(pr,true),max=Math.max(a[0]?.[1]||0,b[0]?.[1]||0,1e-9),reserve=feuilles(N,choix).some(f=>N[f].pour);
+      const su=parUsage(t.suivi),pr=parUsage(t.prorata),a=Object.entries(su).sort((x,y)=>y[1]-x[1]).map(([f,v])=>[N[f].nom,v,f]),b=regrouper(pr,true),max=Math.max(a[0]?.[1]||0,b[0]?.[1]||0,1e-9),reserve=feuilles(N,choix).some(f=>N[f].pour);
       if(lecture!=='mission'&&reserve&&V.lectures)h+=`<h4>Où va cet argent</h4><p><span>${x.pour?`La loi le réserve à : ${x.pour.map(f=>esc(N[f]?.nom||f)).join(', ')}.`:'Une partie est réservée par la loi à un usage précis.'} Pour le suivre, choisissez une année où les dépenses par mission sont publiées.</span></p>`;
       if(a.length)h+=`<h4>Réservé par la loi : ${montant(somme(su))}</h4>${barres(court(a),max)}<p class="mute"><small>La taxe est réservée par la loi ; la mission en face est notre lecture.</small></p>`;
       if(b.length)h+=`<h4>Pot commun, au prorata : ${montant(somme(pr))}</h4>${barres(court(b),max)}<p class="mute"><small>Aucun de ces euros n'est suivi : la caisse mélange ses recettes, emprunt compris, et la carte les répartit comme l'ensemble de ses dépenses.</small></p>`;
@@ -194,6 +199,24 @@ function services(){
   $('n-services').textContent=total?`${n(total)} service${total>1?'s':''}${total>trouves.length?`, les ${trouves.length} ${q?'plus proches':'plus gros'} d'abord`:''}.`:'Aucun service ne porte ce nom.';
   $('services').innerHTML=tete+trouves.map(({famille:g,m})=>`<button type="button" data-niveau="service" data-noeud="${esc(g+':'+m.code)}" aria-pressed="${g===famille&&m.code===membre}">${esc(m.nom)}<small>${esc(S.familles[g].nom)}${m.lieu?`, ${esc(m.lieu.replace(/ /g,', '))}`:''}</small></button>`).join('');
 }
+// The change under way, and what it moves: said beside the title, so that no changed figure passes for a published one.
+function bandeau(){
+  const z=$('bandeau');z.hidden=!essaye();if(z.hidden)return;
+  const net=somme(ecarts),A=lireCarte(V,annee,lecture),de=(x,c)=>N[c].colonne===2?Object.values(x.sorties).reduce((s,o)=>s+(o[c]||0),0):somme(x.entrees[c]);
+  const noms=Object.entries(essai.taxes).filter(x=>x[1]).map(([c,p])=>`${esc(N[c].nom)} ${p>0?'+':'−'}${n(Math.abs(p))}\u00a0%`),bouge=[...feuillesDe(0),...feuillesDe(2)].filter(c=>!essai.taxes[c]).map(c=>[c,de(L,c)-de(A,c)]).filter(x=>Math.abs(x[1])>5e-4).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
+  const s=D.simulateur,m={};for(const[c,p]of Object.entries(essai.taxes)){const l=s.mesures[c]||s.mesures[N[c].parent];const v=de(A,c)*p/100;m[l||'']=(m[l||'']||0)+v}
+  const couverts=Object.entries(m).filter(x=>x[0]),hors=m['']||0,effet=(k,i)=>couverts.reduce((t,[l,v])=>t-100*v/s.pib*s.activite[l][k][i],0),sg=(x,d)=>(+x.toFixed(d)>0?'+':'')+n(x,d);
+  z.innerHTML=`<p><b>Simulation, pas un chiffre publié.</b> ${noms.join(', ')}\u00a0: ${net>0?'les caisses reçoivent':'il manque'} ${montant(Math.abs(net))} ${net>0?'de plus':'aux caisses'} en ${annee}. <button type="button" class="lien" id="sans-essai">Revenir aux vrais chiffres</button></p>`
+    +`<div class="pair"><div><h4>Les flux qui bougent, si personne ne réagit</h4>${bouge.slice(0,6).map(([c,v])=>`<div class="barre"><span>${esc(N[c].nom)}</span><b>${v>0?'+':'−'}${montant(Math.abs(v))}</b></div>`).join('')}${bouge.length>6?`<p class="mute"><small>Et ${bouge.length-6} autres.</small></p>`:''}</div><div>${couverts.length?`<h4>Quand les gens et les entreprises réagissent</h4><table><thead><tr><th>Selon le simulateur</th><th>1<sup>re</sup> année</th><th>3<sup>e</sup></th><th>5<sup>e</sup></th></tr></thead><tbody><tr><td>Activité, %</td>${[0,2,4].map(i=>`<td>${sg(effet('pib',i),2)}</td>`).join('')}</tr><tr><td>Emploi, %</td>${[0,2,4].map(i=>`<td>${sg(effet('emploi',i),2)}</td>`).join('')}</tr><tr><td>Solde public, Md€</td>${[0,2,4].map(i=>`<td>${sg(effet('solde_public',i)*s.pib/100,1)}</td>`).join('')}</tr></tbody></table><p class="mute"><small>Effet des impôts changés, par rapport à une année sans changement${essai.vers==='depenses'?', sans compter celui des dépenses':''}. ${Math.abs(hors)>5e-4?`Le simulateur ne couvre pas ${montant(Math.abs(hors))} du changement. `:''}Ces effets viennent d'un modèle : ils sont incertains.</small></p>`:`<p class="mute"><small>Le simulateur ne couvre pas cet impôt : la carte ne dit pas comment les gens réagiraient.</small></p>`}</div></div>`;
+}
+// For a tax: what so many euros of it pay for, and what happens if it changes.
+function outils(c,t){
+  const o={};for(const x of[parUsage(t.suivi),parUsage(t.prorata)])for(const[f,v]of Object.entries(x)){const p=N[f].parent||f;o[p]=(o[p]||0)+v}
+  const tot=somme(L.entrees[c])||feuilles(N,c).reduce((s,f)=>s+somme(L.entrees[f]),0),l=Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[N[k].nom,v*somme100/tot]),max=l[0]?.[1]||1,e=x=>n(x,x<100?2:0)+'\u00a0€';
+  const pot=somme(parUsage(t.prorata))>somme(parUsage(t.suivi)),une=!enfants(c).length&&c.startsWith('taxe_'),p=essai.taxes[c]||0;
+  return(l.length&&tot>0?`<div class="essai"><h4><label for="cent">Suivre vos euros\u00a0: sur</label> <input type="number" id="cent" min="1" max="10000000" step="1" value="${somme100}"> € payés</h4>${l.slice(0,8).map(([a,v])=>`<div class="barre"><span>${esc(a)}</span><b>${e(v)}</b><i class="${pot?'pro':''}" style="width:${Math.max(0,Math.min(100,100*v/max))}%"></i></div>`).join('')}${l.length>8?`<div class="barre"><span>${l.length-8} autres</span><b>${e(l.slice(8).reduce((s,x)=>s+x[1],0))}</b></div>`:''}${pot?'<p class="mute"><small>Une répartition au prorata : une fois versés, vos euros se mélangent aux autres.</small></p>':''}</div>`:'')
+    +(une?`<div class="essai"><h4><label for="essai">Et si cet impôt changeait\u00a0: <output id="o-essai">${p>0?'+':p<0?'−':''}${n(Math.abs(p))}\u00a0%</output></label></h4><input type="range" id="essai" min="-50" max="50" step="5" value="${p}"><label for="vers">L'argent en plus ou en moins va <select id="vers"><option value="emprunt"${essai.vers==='emprunt'?' selected':''}>à l'emprunt</option><option value="depenses"${essai.vers==='depenses'?' selected':''}>à toutes les dépenses, en proportion</option></select></label></div>`:'');
+}
 function boutons(){
   const k=Object.entries(D.niveaux);$('niveaux').hidden=k.length<2;$('niveaux').innerHTML=k.map(([c,x])=>`<button type="button" data-niveau="${c}" aria-pressed="${c===code}">${esc(x.titre)}</button>`).join('');
   $('lectures').hidden=!V.lectures;$('lectures').innerHTML=Object.entries(V.lectures||{}).map(([c,x])=>`<button type="button" data-lecture="${c}" aria-pressed="${c===lecture}"${x.annees.includes(annee)?'':' disabled style="opacity:.55;cursor:default" title="Pas encore publié pour cette année"'}>${esc(x.nom)}</button>`).join('');
@@ -201,33 +224,49 @@ function boutons(){
 function tout(){
   const lec=V.lectures;lecture=lec?[voulue,...Object.keys(lec)].find(c=>lec[c]?.annees.includes(annee)):'';
   if(choix&&(!N[choix]||!lisible(choix)))choix='';ouverts=ouverts.map(c=>c&&N[c]&&lisible(c)?c:'');
-  L=lireCarte(V,annee,lecture);R=reserver(L);$('o-annee').textContent=annee;$('annee').value=annee;boutons();entete();carte();fiche();monde();entre();inventaire();
+  let W=V;ecarts={};if(essaye()){const x=changer(V,annee,essai.taxes,essai.vers);W=x.niveau;ecarts=x.ecarts}
+  L=lireCarte(W,annee,lecture);R=reserver(L);bandeau();$('defiler').hidden=V.annees.length<2;$('o-annee').textContent=annee;$('annee').value=annee;boutons();entete();carte();fiche();monde();entre();inventaire();
 }
 const monde=()=>{$('s-monde').innerHTML=code==='monde'?panneauxMonde(V,annee,quoi,{n,esc}):''};
 const jour=x=>x.split('-').reverse().join('/');
+const jusqua=x=>{const[a,q]=x.split('-Q');return q?`jusqu'au ${q==='1'?'1er':q+'e'} trimestre ${a}`:`jusqu'à ${esc(a)}`};
 function fraicheur(){
-  const f=V.fraicheur,[l]=f.lectures,aussi=f.lectures.slice(1).map(x=>jour(x.le)).join(', ');
+  const f=D.niveaux[code].fraicheur,[l]=f.lectures,aussi=f.lectures.slice(1).map(x=>jour(x.le)).join(', ');
   $('t-fraicheur').textContent=l?`Ce qui a changé le ${jour(l.le)}`:'Aucun chiffre n\'a changé depuis la première lecture';
   $('fraicheur').innerHTML=`<p><span>Les sources sont relues le 1er et le 15 du mois. ${l?'':`La première lecture date du ${jour(f.depuis)}.`}${aussi?`Changements précédents : ${aussi}.`:''}</span></p>`+(l?(l.nouvelles.length?`<p><b>Ajouté :</b> ${l.nouvelles.map(esc).join(', ')}.</p>`:'')+(l.revisions.length?`<div class="scroll"><table><thead><tr><th>Montant révisé</th><th>Année</th><th>Avant, Md€</th><th>Après, Md€</th></tr></thead><tbody>${l.revisions.map(([nom,a,v,w])=>`<tr><td>${esc(nom)}</td><td>${a}</td><td>${n(v,2)}</td><td>${n(w,2)}</td></tr>`).join('')}</tbody></table></div>`:'')+(l.autres?`<p class="mute">${n(l.autres)} autres montants ont bougé, d'un montant plus petit.</p>`:''):'');
 }
 function niveau(c,noeud=''){code=c;V=D.niveaux[c];
   if(V.familles){const[f,m]=noeud.split(':');if(V.familles[f]){famille=f;if(m)membre=m;else{$('famille').value=f;membre=chercher(V,'',f,1).trouves[0].m.code}}V=niveauService(V,famille,membre);noeud='';services()}
   $('s-service').hidden=!V.service;document.querySelector('.annee').hidden=V.annees.length<2;N=V.noeuds;choix=noeud;ouverts=['',''];const a=$('annee');a.min=V.annees[0];a.max=V.annees.at(-1);if(!V.annees.includes(annee))annee=V.lectures?Object.values(V.lectures)[0].annees.at(-1):V.annees.at(-1);
-  $('absents').innerHTML=V.absents.map(x=>`<p><b>${esc(x.nom)}.</b> ${esc(x.raison)}</p>`).join('');fraicheur();$('sources').innerHTML=Object.entries(V.sources).map(([k,x])=>`<li><a class="lien" href="${esc(x.url)}">${esc(x.titre)}</a><small>${esc(x.producteur)}, chiffres inchangés depuis le ${jour(x.extrait_le)}${V.fraicheur.jusqua[k]?`, jusqu'à ${esc(V.fraicheur.jusqua[k])}`:''}${V.fraicheur.editions[k]?`. <b>${esc(V.fraicheur.editions[k])}</b>`:''}</small></li>`).join('');$('s-affectees').hidden=c!=='public';tout()}
+  $('absents').innerHTML=V.absents.map(x=>`<p><b>${esc(x.nom)}.</b> ${esc(x.raison)}</p>`).join('');fraicheur();$('sources').innerHTML=Object.entries(V.sources).map(([k,x])=>`<li><a class="lien" href="${esc(x.url)}">${esc(x.titre)}</a><small>${esc(x.producteur)}, chiffres inchangés depuis le ${jour(x.extrait_le)}${D.niveaux[code].fraicheur.jusqua[k]?`, ${jusqua(D.niveaux[code].fraicheur.jusqua[k])}`:''}${D.niveaux[code].fraicheur.editions[k]?`. <b>${esc(D.niveaux[code].fraicheur.editions[k])}</b>`:''}</small></li>`).join('');$('s-affectees').hidden=c!=='public';tout()}
+// Year after year, the drawing slides from one to the next; without motion for those who asked for none.
+function arreter(){cancelAnimationFrame(minuterie);clearTimeout(minuterie);minuterie=0;$('defiler').setAttribute('aria-pressed','false');$('defiler').textContent='Faire défiler'}
+const anneesLues=()=>V.lectures?V.lectures[lecture].annees:V.annees;
+function defiler(){
+  const l=anneesLues(),b=l[l.indexOf(annee)+1];if(b===undefined){arreter();return}
+  const suite=()=>{annee=b;tout();minuterie=setTimeout(defiler,700)};
+  if(essaye()||matchMedia('(prefers-reduced-motion:reduce)').matches){suite();return}
+  const debut=performance.now(),a=annee,pas=h=>{const t=(h-debut)/600;if(t>=1){suite();return}L=lireCarte(entreDeux(V,a,b,Math.max(0,t)),a,lecture);R=reserver(L);carte();minuterie=requestAnimationFrame(pas)};
+  minuterie=requestAnimationFrame(pas);
+}
 function choisir(c){
   if(c[0]==='+')return;const col=N[c].colonne;
   if(col!==1){const i=col?1:0;ouverts[1-i]='';if(enfants(c).length)ouverts[i]=c;else if(N[c].parent)ouverts[i]=N[c].parent;else ouverts[i]=''}
   choix=c;tout();
 }
 document.addEventListener('click',ev=>{
-  const b=ev.target.closest('[data-n],[data-niveau],[data-lecture],[data-q],#refermer,#effacer');if(!b)return;
-  if(b.id==='refermer'){ouverts=['',''];choix='';tout()}else if(b.id==='effacer'){choix='';tout()}
+  const b=ev.target.closest('[data-n],[data-niveau],[data-lecture],[data-q],#refermer,#effacer,#sans-essai,#defiler');if(!b)return;const jouait=minuterie;if(jouait){arreter();tout()}
+  if(b.id==='defiler'){if(!jouait){if(annee===anneesLues().at(-1))annee=anneesLues()[0];tout();$('defiler').setAttribute('aria-pressed','true');$('defiler').textContent='Arrêter';minuterie=setTimeout(defiler,300)}}
+  else if(b.id==='sans-essai'){essai.taxes={};tout()}
+  else if(b.id==='refermer'){ouverts=['',''];choix='';tout()}else if(b.id==='effacer'){choix='';tout()}
   else if(b.dataset.niveau){const haut=b.closest('section,h1,#chapeau');niveau(b.dataset.niveau,b.dataset.noeud);if(haut)scrollTo({top:0,behavior:'smooth'})}
   else if(b.dataset.q){quoi=b.dataset.q;monde();$('s-monde').querySelector(`[data-q="${quoi}"]`).focus()}
   else if(b.dataset.lecture){if(!b.disabled){voulue=b.dataset.lecture;tout()}}
   else{const loin=!b.closest('svg');choisir(b.dataset.n);if(loin&&b.closest('table'))$('fiche').scrollIntoView({behavior:'smooth',block:'start'})}
 });
-$('annee').oninput=ev=>{annee=+ev.target.value;tout()};$('cherche').oninput=inventaire;$('genre').onchange=inventaire;$('cherche-a').oninput=affectees;$('cherche-s').oninput=services;$('famille').onchange=services;
+$('annee').oninput=ev=>{arreter();annee=+ev.target.value;tout()};$('cherche').oninput=inventaire;$('genre').onchange=inventaire;$('cherche-a').oninput=affectees;$('cherche-s').oninput=services;$('famille').onchange=services;
+document.addEventListener('input',ev=>{if(ev.target.id==='essai')$('o-essai').textContent=(+ev.target.value>0?'+':'')+n(+ev.target.value)+'\u00a0%'});
+document.addEventListener('change',ev=>{const i=ev.target.id;if(i==='essai')essai.taxes={...essai.taxes,[choix]:+ev.target.value};else if(i==='vers')essai.vers=ev.target.value;else if(i==='cent')somme100=Math.min(1e7,Math.max(1,+ev.target.value||100));else return;tout();$(i)?.focus()});
 document.addEventListener('pointermove',ev=>{const t=ev.target.closest?.('[data-t]'),b=$('bulle');b.hidden=!t;if(t){b.textContent=t.dataset.t;b.style.left=Math.min(ev.clientX+14,innerWidth-b.offsetWidth-8)+'px';b.style.top=Math.min(ev.clientY+14,innerHeight-b.offsetHeight-8)+'px'}});
 let large=innerWidth;addEventListener('resize',()=>{if(innerWidth!==large){large=innerWidth;carte()}});
 if(D.niveaux.service)$('famille').innerHTML='<option value="">Tous les services</option>'+Object.entries(D.niveaux.service.familles).map(([c,x])=>`<option value="${c}">${esc(x.nom)}</option>`).join('');

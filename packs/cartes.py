@@ -109,7 +109,7 @@ def a_relire(aujourdhui: date | None = None) -> dict[str, str]:
     """The editions found at the last refresh, and the sources copied by hand whose next edition should be out."""
     aujourdhui = aujourdhui or datetime.now(UTC).date()
     attendues = {
-        f"{g['niveau']}.{g['source']}": f"{g['nom']} : édition suivante attendue depuis le {g['attendue']:%d/%m/%Y}, "
+        f"{g['niveau']}.{g['source']}": f"{g['nom']} : l'édition suivante devrait être parue depuis le {g['attendue']:%d/%m/%Y}, "
         f"à relire à la main (la carte lit {g['lue']})"
         for g in guets()
         if "attendue" in g and g["attendue"] <= aujourdhui

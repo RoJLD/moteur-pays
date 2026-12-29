@@ -4,7 +4,7 @@ import subprocess
 
 import pytest
 
-from ecran.carte import ICI, NIVEAUX, construire, donnees, erreurs
+from ecran.carte import ICI, MESURES, NIVEAUX, construire, donnees, erreurs, simulateur
 from packs.flux_publics import totaux_publies
 from packs.fr import un_service
 from packs.fr.argent_public import CAISSES, UNION, niveau_public, par_taxe, recettes
@@ -165,3 +165,38 @@ console.log(JSON.stringify([l,chercher(S,'angers').trouves[0].m.code,chercher(S,
         assert erreurs({"service": x}) == [], x["noeuds"]["service"]["nom"]
         for lecture in x.get("lectures", {"": 0}):
             assert _net(x, annee, "service", lecture, (0, 2)) == pytest.approx(0, abs=0.05), x["noeuds"]["service"]["nom"]
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs Node.js")
+@pytest.mark.parametrize("vers", ["emprunt", "depenses"])
+def test_a_changed_tax_leaves_every_account_balanced(public, vers):
+    taxes = {"taxe_5111_L1": 50, "taxe_2200_L1": -20, "taxe_5123_L5": 10}
+    change = _js(public, f"console.log(JSON.stringify(changer(V,2024,{json.dumps(taxes)},'{vers}')))")
+    niveau = change["niveau"] | {"flux": {int(a): x for a, x in change["niveau"]["flux"].items()}}
+    assert erreurs({"public": niveau, "service": NIVEAUX["service"]()}) == []
+    for lecture in public["lectures"]:
+        for caisse in (*CAISSES, UNION):
+            assert _net(niveau, 2024, caisse, lecture, (0, 1, 2)) == pytest.approx(0, abs=0.01), (lecture, caisse)
+    tva = sum(x[3] for x in niveau["flux"][2024] if x[0] == "taxe_5111_L1")
+    assert tva == pytest.approx(1.5 * recettes()[2024, "S13", "5111_L1"] / 1e3, abs=0.01)
+    prevu = sum(p / 100 * x[3] for x in public["flux"][2024] for c, p in taxes.items() if x[0] == c)
+    assert sum(change["ecarts"].values()) == pytest.approx(prevu)
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs Node.js")
+def test_the_drawing_between_two_years_starts_and_ends_on_them(public):
+    ecarts = _js(
+        public,
+        "const s=x=>{const l=lireCarte(x,2023,'mission');return parUsage(l.entrees)},v=(a,b)=>Math.max(...Object.keys(b).map(k=>Math.abs((a[k]||0)-b[k])));"
+        "const f=lireCarte(V,2024,'mission');"
+        "console.log(JSON.stringify([v(s(entreDeux(V,2023,2024,0)),s(V)),v(s(entreDeux(V,2023,2024,1)),parUsage(f.entrees))]))",
+    )
+    assert ecarts == pytest.approx([0, 0], abs=1e-9)
+
+
+def test_the_simulator_knows_the_taxes_it_is_asked_about(public):
+    x = simulateur()
+    assert set(MESURES) <= set(public["noeuds"]) and set(MESURES.values()) == set(x["activite"])
+    tva = x["activite"]["tva"]
+    assert tva["pib"][0] > 0 > tva["solde_public"][0]  # a cut lifts activity and costs the public purse
+    assert len(tva["pib"]) == 5

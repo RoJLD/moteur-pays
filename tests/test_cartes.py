@@ -63,7 +63,7 @@ def test_a_later_edition_is_seen_and_a_lost_one_is_an_error(monkeypatch):
 
 def test_a_source_copied_by_hand_is_asked_for_when_its_time_comes():
     assert "service.branches" not in cartes.a_relire(date(2026, 10, 1))
-    assert "attendue depuis le 01/11/2026" in cartes.a_relire(date(2026, 11, 2))["service.branches"]
+    assert "devrait être parue depuis le 01/11/2026" in cartes.a_relire(date(2026, 11, 2))["service.branches"]
 
 
 def test_nothing_moves_when_nothing_moved(mesures):
