@@ -18,8 +18,8 @@ source = "FMI, Perspectives de l'économie mondiale, octobre 2026 (extrait fmi)"
 2026 = 7.2
 2027 = 6.6
 2028 = 6.1
-2029 = 5.5
-source = "2026 à 2028 : OCDE, Perspectives n° 120 (extrait perspectives). Ensuite : croissance en volume et inflation de 2031 selon le FMI (extrait fmi)"
+2029 = 6.2
+source = "2026 à 2028 : OCDE, Perspectives n° 120 (extrait perspectives). Ensuite : croissance du PIB en valeur, moyenne de 2029 à 2031 selon le FMI (extrait fmi)"
 
 [taux_long]  # on borrowing whose rate is fixed, in %; the last year holds from then on
 2026 = 14.1

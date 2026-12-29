@@ -61,7 +61,7 @@ def test_a_surplus_put_aside_repays_no_debt():
         ("jp", {"Somme des soldes des cinq secteurs", "Dette publique brute 2024", "Écart maximal au ratio publié, une année quelconque",
                 "Effet de 1,0 point de taux dès 2027, en 2029", "Dette 2031 au fil de l'eau"}),
         ("de", {"Somme des soldes financiers"}),
-        ("it", {"Dette 2031 au fil de l'eau"}),
+        ("it", set()),
         ("kr", {"Écart maximal au ratio publié, une année quelconque", "Dette 2031 au fil de l'eau"}),
         ("br", {"Dette publique par détenteur", "Écart maximal au ratio publié, une année quelconque", "Ratio de 2023",
                 "Dette 2031 au fil de l'eau"}),
@@ -70,7 +70,7 @@ def test_a_surplus_put_aside_repays_no_debt():
 def test_known_mismatches_are_the_only_ones(pays, echecs):
     controles = controler(pays)
     assert {x.objet for c in controles for x in c.lignes if x.etat == "echec"} == echecs
-    assert ("non validée" in mention(controles)) == (pays != "fr")
+    assert ("non validée" in mention(controles)) == (pays not in ("fr", "it"))
 
 
 def test_the_french_rate_shock_exceeds_the_senates_by_the_interest_on_interest():
@@ -119,7 +119,7 @@ def test_a_check_says_whether_it_judges_the_accounts_or_the_model(pays):
     assert origines["Les comptes s'équilibrent"] == origines["Les chiffres publiés sont retrouvés"] == "source"
     assert origines["Les ordres de grandeur extérieurs sont respectés"] == "calcul"
     assert origines["Le passé est rejoué"] == ("calcul" if charger_pack(pays).AJUSTEMENT_EXACT else "source")
-    assert ("Aucun écart" == bilan(controles)) == (pays == "fr")
+    assert ("Aucun écart" == bilan(controles)) == (pays in ("fr", "it"))
 
 
 @pytest.mark.parametrize("pays", ["de", "it", "us", "kr", "jp", "br"])
@@ -127,11 +127,12 @@ def test_the_calibration_matches_its_extracts(pays):
     pack_pays = charger_pack(pays)
     p, k = getattr(pack_pays, "OCDE", pack_pays.PACK), pack_pays.toml("calibrage.toml")
     ocde = {m: p._serie("perspectives", MEASURE=m) for m in ("GDP", "IRL", "IRS")}
-    fmi = {m: p._serie("fmi", MEASURE=m) for m in ("GGXCNL_NGDP", "NGDP_RPCH", "PCPIPCH")}
+    fmi = {m: p._serie("fmi", MEASURE=m) for m in ("GGXCNL_NGDP", "PPPGDP", "PPPEX")}
+    fin, debut_, fin_ = max(ocde["GDP"]), *(fmi["PPPGDP"][a] * fmi["PPPEX"][a] for a in (max(ocde["GDP"]), max(fmi["PPPGDP"])))
     attendu = {
         "deficit_vise": {a: -v for a, v in fmi["GGXCNL_NGDP"].items()},
         "croissance_nominale": {a: 100 * (ocde["GDP"][a] / ocde["GDP"][a - 1] - 1) for a in ocde["GDP"] if a - 1 in ocde["GDP"]}
-        | {max(ocde["GDP"]) + 1: fmi["NGDP_RPCH"][max(fmi["NGDP_RPCH"])] + fmi["PCPIPCH"][max(fmi["PCPIPCH"])]},
+        | {fin + 1: 100 * ((fin_ / debut_) ** (1 / (max(fmi["PPPGDP"]) - fin)) - 1)},
         "taux_long": ocde["IRL"],
         "taux_court": ocde["IRS"],
     }
@@ -143,6 +144,21 @@ def test_the_calibration_matches_its_extracts(pays):
         for a, v in k[nom].items():
             if a.isdigit():
                 assert v == pytest.approx(serie[int(a)], abs=0.0501), (nom, a)
+
+
+@pytest.mark.parametrize("pays", ["de", "it", "us", "kr", "jp", "br"])
+def test_the_imfs_gdp_in_value_grows_like_the_published_one(pays):
+    """The two factors of the IMF's GDP find the growth the OECD publishes; volume plus consumer prices misses it by more."""
+    pack_pays = charger_pack(pays)
+    p = getattr(pack_pays, "OCDE", pack_pays.PACK)
+    pib = p._serie("perspectives", MEASURE="GDP")
+    dollars, taux, volume, prix = (p._serie("fmi", MEASURE=m) for m in ("PPPGDP", "PPPEX", "NGDP_RPCH", "PCPIPCH"))
+    annees = range(2011, 2026)
+    publiee = [100 * (pib[a] / pib[a - 1] - 1) for a in annees]
+    rebatie = [100 * (dollars[a] * taux[a] / (dollars[a - 1] * taux[a - 1]) - 1) for a in annees]
+    ancienne = [volume[a] + prix[a] for a in annees]
+    ecart, ancien = (sum(abs(x - y) for x, y in zip(s, publiee, strict=True)) / len(publiee) for s in (rebatie, ancienne))
+    assert ecart < 0.2 < ancien
 
 
 def test_baseline_hits_the_targeted_deficits():

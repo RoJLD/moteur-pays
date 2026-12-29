@@ -80,13 +80,13 @@
     "sha256": "e450742d3e299f3e152258f22e3b6fe0cc30fe0555c81716f8c90efcfd5e32ab"
   },
   "fmi": {
-    "titre": "Perspectives de l'économie mondiale, octobre 2026 : Dette publique brute, % du PIB ; Solde public, % du PIB ; Croissance en volume, % ; Inflation, %",
+    "titre": "Perspectives de l'économie mondiale, octobre 2026 : Dette publique brute, % du PIB ; Solde public, % du PIB ; Croissance en volume, % ; Inflation, % ; PIB en valeur, milliards de dollars internationaux ; Taux de conversion en parité de pouvoir d'achat, monnaie nationale par dollar international",
     "source": "FMI, DataMapper",
     "producteur": "FMI",
     "licence": "Réutilisation avec mention de la source : https://www.imf.org/en/about/copyright-and-terms",
-    "url": "https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP|GGXCNL_NGDP|NGDP_RPCH|PCPIPCH/JPN",
-    "extrait_le": "2026-12-26",
-    "observations": 92,
-    "sha256": "124e7518ee2ab81433752ff6b6ee280852d67bc24aa8312e1ec7516ea5c4b120"
+    "url": "https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP|GGXCNL_NGDP|NGDP_RPCH|PCPIPCH|PPPGDP|PPPEX/JPN",
+    "extrait_le": "2026-12-29",
+    "observations": 138,
+    "sha256": "50193490fe1c2f6b7714a340af090bd820401dc69f0c2807627d757ddaa83f4d"
   }
 }
