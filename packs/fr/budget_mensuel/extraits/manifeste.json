@@ -6,8 +6,8 @@
     "licence": "Licence Ouverte 2.0 : https://www.insee.fr/fr/information/2008466",
     "url": "https://api.insee.fr/series/BDM/V1/data/SERIES_BDM/001717257+001717256+001717258+001717255?startPeriod=2013-01",
     "extrait_le": "2026-12-28",
-    "observations": 660,
-    "sha256": "cca46f4032b40660de379602082a575cfaddf183e633e84d96471acababf9fb8"
+    "observations": 664,
+    "sha256": "ad7b7bca2defa1fc3d7933fb2fdee0fbd1fae0ca47848eb1387d460ee0b294fc"
   },
   "postes": {
     "titre": "Budget de l'État par poste, cumul depuis janvier, en euros",
@@ -15,7 +15,7 @@
     "licence": "Licence Ouverte 2.0",
     "producteur": "DGFiP",
     "extrait_le": "2026-12-28",
-    "observations": 561,
-    "sha256": "db9146ddff77c4a3121325742d084ef1fe68b7603fffd1181b58d23ee1c3c4d9"
+    "observations": 578,
+    "sha256": "bd817ceac2b30cc3b03def1649e9862764b67129d0180ad1e177a4e45f74d57f"
   }
 }
