@@ -10,11 +10,13 @@ import pytest
 from ecran.construire import ICI, construire_simulateur
 from ecran.simulateur import donnees_simulateur, reforme_js
 from modules.circuit.lecture import dette
+from modules.circuit.trimestre import RYTHMES, reperes
 from modules.menages.effets import apres_reactions, au_depart, economie, perdants, resumer
 from modules.menages.population import construire
 from modules.reformes.reforme import (
     RACINE,
     activite,
+    activite_trimestrielle,
     anticipee,
     chiffree,
     lire_reforme,
@@ -101,6 +103,25 @@ def test_the_page_finds_the_same_activity_debt_and_households(donnees, tmp_path)
         assert js["naissances"]["dette"] == pytest.approx(points, abs=0.1)
         for nom, v in selon_les_ecoles(r).items():
             assert js["ecoles"][nom] == pytest.approx(v, abs=1e-9)
+
+
+@besoin_de_node
+def test_the_page_finds_the_same_quarters_and_landmarks(donnees, tmp_path):
+    (tmp_path / "essai.toml").write_text(ESSAIS, encoding="utf-8")
+    essais = [r for r in reformes().values() if r.plan.mesures] + [lire_reforme(tmp_path / "essai.toml")]
+    calcul = "R.map(m => { const t = parTrimestre(D, m); return {...t, reperes: reperesDe(t.series.pib)} })"
+    for r, js in zip(essais, node(calcul, D=donnees, R=[reforme_js(r)["mesures"] for r in essais]), strict=True):
+        for rythme in RYTHMES:
+            debut, etats = activite_trimestrielle(r, rythme)
+            assert js["debut"] == debut
+            for champ in ("pib", "emploi", "prix_consommation", "solde_public"):
+                lu = js["series"][champ + ("" if rythme == "central" else f"_{rythme}")]
+                assert lu == pytest.approx([getattr(e, champ) for e in etats], abs=1e-6)
+            if rythme == "central":
+                attendu = reperes([e.pib for e in etats])
+                assert (js["reperes"]["sommet"], js["reperes"]["moitie"], js["reperes"]["bascule"]) == (
+                    attendu.sommet, attendu.moitie, attendu.bascule,
+                )  # fmt: skip
 
 
 @besoin_de_node
