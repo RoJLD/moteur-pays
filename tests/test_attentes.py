@@ -120,6 +120,24 @@ def test_the_report_starts_with_a_publication_that_was_expected():
     assert "attendu" not in rafraichir.rapport(["- x"], avant, avant, {})
 
 
+def test_an_engine_that_stops_does_not_hide_a_publication(monkeypatch):
+    def panne():
+        raise FileNotFoundError("apu.csv")
+
+    monkeypatch.setattr(rafraichir, "mesurer", panne)
+    apres = rafraichir._tout_mesurer()
+    assert "comptes-2026" in apres["attentes"]
+    texte = rafraichir.rapport(["- x"], {"erreur": "x"}, apres, {})
+    assert texte.index(apres["attentes"]["comptes-2026"]) < texte.index("Le moteur ne tourne plus")
+    assert "apu.csv" in texte
+
+
+def test_every_country_can_be_measured():
+    m = rafraichir._tout_mesurer()
+    assert "erreur" not in m, m["erreur"]
+    assert {"resultats", "controles", "avertissements", "attentes"} <= m.keys()
+
+
 def test_a_margin_holds_eight_trials_out_of_ten():
     assert mesures.marge(range(-10, 1)) == 8
     assert DOSSIER.is_dir()

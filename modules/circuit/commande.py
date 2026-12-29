@@ -6,6 +6,9 @@ python lancer.py circuit tva=-0.5 prestations=0.5     # several at once; a negat
 python lancer.py circuit tva retour_au_travail=0.6    # change a reaction for this run
 python lancer.py circuit reactions                    # the reactions, their ranges and sources
 python lancer.py circuit controles
+python lancer.py circuit trimestres prestations       # one or several measures, quarter by quarter
+python lancer.py circuit trimestres controles
+python lancer.py circuit trimestres caler             # fit the quarterly speeds again
 python lancer.py circuit caler                        # fit the speeds again (about 10 seconds)
 """
 
@@ -15,6 +18,8 @@ from modules.circuit.controles import controler
 from modules.circuit.economie import lire_economie, pays_possibles
 from modules.circuit.lecture import dette, sensibilites
 from modules.circuit.modele import MESURES, SECTEURS, Comportements, nommer, simuler
+from modules.circuit.trimestre import caler as caler_trimestres
+from modules.circuit.trimestre import comportements, controler_trimestres, lire_vitesses, raconter, simuler_trimestres
 
 ANNEES = (1, 2, 5, 10)
 COLONNES = {
@@ -27,7 +32,7 @@ COLONNES = {
     "prix_consommation": "Prix",
     "solde_public": "Solde public",
 }
-VUES = ("reactions", "controles", "caler")
+VUES = ("reactions", "controles", "caler", "trimestres")
 
 
 def _signe(x: float, decimales: int = 2) -> str:
@@ -82,6 +87,24 @@ def afficher_reactions() -> None:
         print(f"{r.cle:24}{nombre(r.valeur, 2):>6}  ({plage}, {r.origine})  {r.nom}" + (f" [{r.source}]" if r.source else ""))
 
 
+def afficher_trimestres(code: str, changes: dict[str, float], mesures: dict[str, float]) -> None:
+    eco, series = lire_economie(code), {k: (v,) for k, v in (mesures or dict.fromkeys(MESURES, 1.0)).items()}
+    print("PIB, écart en %, chaque mesure étant prise le premier jour du trimestre 1. Entre parenthèses, ce que donnent")
+    print("des vitesses un tiers plus lentes ou plus rapides\n")
+    ensembles = [series] if mesures else [{k: v} for k, v in series.items()]
+    for ensemble in ensembles:
+        lent, central, rapide = (
+            [e.pib for e in simuler_trimestres(eco, comportements(r, changes), ensemble, 10)]
+            for r in ("lent", "central", "rapide")
+        )
+        print(", ".join(f"{nommer(k, v[0])} ({_signe(v[0])} point de PIB)" for k, v in ensemble.items()))
+        for i in (0, 1, 2, 3, 5, 7, 11, 15, 19):
+            bouts = sorted((lent[i], central[i], rapide[i]))
+            print(f"  trimestre {i + 1:<3}{_signe(central[i]):>7}   ({_signe(bouts[0])} à {_signe(bouts[-1])})")
+        print(f"  {raconter(central, 1)}\n")
+    print("« 3 T2 » : deuxième trimestre de la troisième année. Vitesses lues dans les équations de Mésange 2017.")
+
+
 def lancer_circuit(options: list[str]) -> int:
     pays = [o for o in options if o in pays_possibles()]
     code, mesures, changes, vues = pays[0] if pays else "fr", {}, {}, []
@@ -98,6 +121,8 @@ def lancer_circuit(options: list[str]) -> int:
                 f"Inconnu : {o}. Mesures : {', '.join(MESURES)}. Vues : {', '.join(VUES)}. Pays : {', '.join(pays_possibles())}"
             )
             return 2
+    if "trimestres" in vues:
+        return _lancer_trimestres(code, changes, mesures, [v for v in vues if v != "trimestres"])
     if vues == ["reactions"]:
         afficher_reactions()
     elif vues == ["caler"]:
@@ -116,4 +141,23 @@ def lancer_circuit(options: list[str]) -> int:
         afficher_mesures(code, lire_comportements(changes), mesures)
     else:
         afficher_tout(code, lire_comportements(changes))
+    return 0
+
+
+def _lancer_trimestres(code: str, changes: dict[str, float], mesures: dict[str, float], vues: list[str]) -> int:
+    if vues == ["controles"]:
+        from lancer import afficher_controles
+
+        controles = controler_trimestres(code)
+        afficher_controles(controles)
+        return 1 if any(x.etat == "echec" for x in controles) else 0
+    if vues == ["caler"]:
+        for k, v in caler_trimestres().items():
+            print(f"{k:24}{nombre(v, 2):>6}  (au dépôt : {nombre(lire_vitesses()[k].valeur, 2)})")
+        return 0
+    try:
+        afficher_trimestres(code, changes, mesures)
+    except ValueError as e:
+        print(e)
+        return 2
     return 0

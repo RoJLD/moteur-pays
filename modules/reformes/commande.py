@@ -11,6 +11,7 @@ from modules.branches.nombres import nombre
 from modules.circuit.economie import lire_economie
 from modules.circuit.lecture import dette
 from modules.circuit.modele import nommer
+from modules.circuit.trimestre import nommer_trimestre, raconter
 from modules.foyers.cout import afficher_cout
 from modules.menages.commande import afficher_effets, decrire
 from modules.menages.effets import apres_reactions, au_depart, perdants, pib, resumer
@@ -18,6 +19,7 @@ from modules.menages.population import construire
 from modules.reformes.reforme import (
     Reforme,
     activite,
+    activite_trimestrielle,
     anticipee,
     chiffree,
     lire_reforme,
@@ -76,6 +78,7 @@ def afficher_montants(r: Reforme) -> None:
             + "".join(f"{_signe(getattr(e, x), 2):>{len(n) + 4}}" for x, n in COLONNES.items())
             + f"{_signe(d, 2):>9}"
         )
+    afficher_trimestres(r, annees[0])
     afficher_effets(au_depart(pop, parts), apres_reactions(pop, eco, etats[-1], parts), len(annees))
     print(f"\nLe même plan lu par chaque école, en {annees[-1]} : PIB en %, dette en points")
     print(f"  {'Circuit ci-dessus':34}{_signe(etats[-1].pib):>7}{_signe(dette(r.plan.pays, etats)[-1][1]):>8}")
@@ -86,6 +89,23 @@ def afficher_montants(r: Reforme) -> None:
     print("Le DSGE suppose que chacun remboursera la dette et le sait : il ne dit donc rien de la dette elle-même")
     if r.plan.pays == "fr":
         afficher_naissances(r)
+
+
+def afficher_trimestres(r: Reforme, premiere: int) -> None:
+    print("\nQuand la réforme agit, trimestre par trimestre, chaque étape étant prise un 1er janvier\n")
+    try:
+        debut, etats = activite_trimestrielle(r)
+    except ValueError as e:
+        print(f"Pas de lecture par trimestre avec ces [reactions] : {e}")
+        return
+    print(f"{'':9}" + "".join(f"{n:>{len(n) + 4}}" for n in COLONNES.values()))
+    for i, e in enumerate(etats[debut : debut + 12], debut):
+        valeurs = "".join(f"{_signe(getattr(e, x), 2):>{len(n) + 4}}" for x, n in COLONNES.items())
+        print(f"{nommer_trimestre(premiere, i):9}{valeurs}")
+    print("Sur les cinq premières années")
+    for champ, nom in (("pib", "Activité"), ("emploi", "Emploi")):
+        print(f"{nom} : {raconter([getattr(e, champ) for e in etats[debut : debut + 20]], premiere + debut // 4)}")
+    print("Ce calcul démarre plus lentement que le calcul annuel ci-dessus : leurs moyennes diffèrent, surtout la première année")
 
 
 def afficher_naissances(r: Reforme) -> None:
