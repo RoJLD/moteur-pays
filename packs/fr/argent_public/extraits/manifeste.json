@@ -1,0 +1,30 @@
+{
+  "recettes": {
+    "titre": "Recettes fiscales de la France, impôt par impôt et par administration qui les reçoit, M€, annuel",
+    "source": "OCDE, Statistiques des recettes publiques, jeu DF_REVFRA",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_REV_OECD@DF_REVFRA,2.2/all?startPeriod=2015&dimensionAtObservation=AllDimensions&format=csvfilewithlabels",
+    "extrait_le": "2026-12-29",
+    "observations": 5178,
+    "sha256": "01eb215173860be79b6af5d2a671482ec265a8d4c94cfde3ee832a4661d0e9bd"
+  },
+  "fonctions": {
+    "titre": "Dépenses de chaque niveau d'administration par fonction, et ce qu'il verse aux autres pour chacune, annuel",
+    "source": "OCDE, jeu DF_TABLE11",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC10@DF_TABLE11,1.1/A.FRA.S13+S1311+S1313+S1314._Z+S1311+S1313+S1314.D.OTE+D4+D7+D9...XDC....?startPeriod=2015&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-29",
+    "observations": 4865,
+    "sha256": "bbcd90ec764aa66eb6a7fdc932ee4f0035c870bab3050586bd0721b860bdb064"
+  },
+  "affectees": {
+    "titre": "plf2024-v-and-m-t1-liste-des-taxes-affectees",
+    "source": "https://data.economie.gouv.fr/explore/dataset/plf2024-v-and-m-t1-liste-des-taxes-affectees/",
+    "licence": "Licence Ouverte 2.0",
+    "extrait_le": "2026-12-29",
+    "observations": 267,
+    "sha256": "0c939598b89eae149cec84ec63a2b0875c6fcf5c262d301e5f1c1cd241a92564"
+  }
+}

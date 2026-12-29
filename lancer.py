@@ -49,6 +49,7 @@ python lancer.py etat            # what a State needs to run: staff, buildings, 
 python lancer.py achats          # purchases, contracts and grants, up to the payment (see modules/achats/commande.py)
 python lancer.py modeles                     # the same shocks as the official models
 python lancer.py atlas
+python lancer.py carte           # the map of money flows, tax by tax
 
 The screen holds every country and every settings file. Add a country code (fr, de, it, us, jp, kr, br) to run a scenario or the checks on that country: python lancer.py controles us
 Add a settings file to change how debt is defined or a country's assumptions:
@@ -362,6 +363,11 @@ def main() -> int:
             print(__doc__)
             return 2
         afficher_recul()
+        return 0
+    if demande == "carte" and not options:
+        from ecran.carte import construire as construire_carte
+
+        print(construire_carte())
         return 0
     if demande == "modeles" and not options:
         return afficher_modeles()

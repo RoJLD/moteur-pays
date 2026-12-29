@@ -38,6 +38,7 @@ jobs:
         run: |
           python lancer.py ecran || echo "Les écrans ne se construisent pas avec ces données." >> sorties/rafraichissement.md
           python lancer.py atlas || echo "L'atlas ne se construit pas avec ces données." >> sorties/rafraichissement.md
+          python lancer.py carte || echo "La carte ne se construit pas avec ces données." >> sorties/rafraichissement.md
           echo "Les écrans à jour sont [joints à cette exécution]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)." >> sorties/rafraichissement.md
       - uses: actions/upload-artifact@v7
         if: steps.donnees.outputs.change == 'oui'

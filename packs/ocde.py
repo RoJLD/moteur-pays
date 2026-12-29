@@ -89,8 +89,9 @@ def _attendre_ocde() -> None:
     _derniere_demande = time.monotonic()
 
 
-def telecharger(url: str, accepte: str = "application/json") -> str:
-    demande = urllib.request.Request(url, headers={"Accept": accepte, "User-Agent": "python-urllib"})
+def telecharger(url: str, accepte: str = "application/json", langue: str = "en") -> str:
+    entetes = {"Accept": accepte, "Accept-Language": langue, "User-Agent": "python-urllib"}
+    demande = urllib.request.Request(url, headers=entetes)
     for essai in range(3):
         if url.startswith("https://sdmx.oecd.org/"):
             _attendre_ocde()

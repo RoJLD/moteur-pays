@@ -17,6 +17,8 @@ the code. Each `extraits/manifeste.json` gives the source, licence, address, dat
 | Tesouro Nacional, Banco Central do Brasil | `packs/br/*.toml` | a few figures quoted, each with its address |
 | Eurostat, read on DBnomics, which republishes it unchanged | `packs/de/branches/extraits/symetrique.csv` | reuse with source quoted: https://ec.europa.eu/eurostat/help/copyright-notice |
 | BEA and US Treasury | `packs/us/extraits/` | public domain |
+| OECD (Revenue Statistics: each French tax and who receives it; spending of each level of government by function) | `packs/fr/argent_public/extraits/recettes.csv`, `fonctions.csv`; the names in `taxes.toml` are ours | CC BY 4.0, source to cite: https://www.oecd.org/en/about/terms-conditions.html |
+| French budget department (earmarked taxes, 2024 bill) | `packs/fr/argent_public/extraits/affectees.csv` | Licence Ouverte 2.0 |
 | French ministries, public directory | `packs/fr/budget/`, `local/`, `dotations/`, `etages/`, `communes/`, `services/`, `annuaire/` | Licence Ouverte 2.0 |
 | Interior ministry (DGCL), criteria and amounts of the grants to communes, read at the observatory of local finance (data.ofgl.fr); Insee, list of merged communes | `packs/fr/dotations/formule/` | no licence stated for the first: public information of the State, reused with its source and date; Licence Ouverte 2.0 for Insee |
 | Interior ministry (DGCL), technical notes of 2025, read on the site of the prefecture of the Loire | `regles/dotations/` | rates retyped, address in the file |
