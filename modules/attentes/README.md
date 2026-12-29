@@ -38,5 +38,6 @@ missing. Once both are out, the workflow freezes the next month: `python lancer.
 
 For the next year, once its calibration is ready: `comptes.figer(2027, {cause: author}, "when it comes out")`.
 
-`.github/workflows/donnees.yml` reads both sources every working day. When a figure meets its expectation, the pull request it opens
+`.github/workflows/donnees.yml` reads both sources every working day, three times because GitHub may drop a scheduled run. Started
+from another branch than main, it is a rehearsal: its pull request goes to that branch. When a figure meets its expectation, the pull request it opens
 starts with the comparison.
