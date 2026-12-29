@@ -11,8 +11,11 @@ from ecran.analyses import mondes_js, niveaux_js, territoires_js
 from modules.circuit.calage import lire_comportements
 from modules.circuit.economie import lire_economie
 from modules.circuit.modele import MESURES, simuler
+from modules.circuit.trimestre import MULTIPLICATEURS, RYTHMES, comportements, ecarts_publies, multiplicateur, simuler_trimestres
 from modules.dette_publique.scenarios import base, charger_pack
 from modules.dsge.lecture import reponse
+from modules.dsge.modele import lire_choix
+from modules.dsge.modele import simuler as simuler_dsge
 from modules.foyers.cout import NOMS, SEUIL
 from modules.foyers.cout import pib as pib_des_regles
 from modules.foyers.echantillon import AGE_RSA, hypotheses, lire_echantillon
@@ -28,6 +31,7 @@ from modules.regles.legislation import Legislation
 from packs.menages import QUINTILES, TYPES
 
 SUIVIS = ("pib", "emploi", "prix_consommation", "solde_public", "pib_valeur")
+SUIVIS_TRIMESTRE = SUIVIS[:4]
 # Shown first on the page; every other figure of the law can be added.
 VEDETTES = (
     "rsa_base", "prime_bonification", "prime_part", "af_deux", "aspa_seul", "aspa_couple",
@@ -59,6 +63,19 @@ def noyaux(pays: str) -> dict:
         activite[m] |= {"pib_dsge": [_court(x) for x in pib_], "emploi_dsge": [_court(x) for x in heures]}
     services = [_court(e.services) for e in au_depart(pop, [Part("fonctionnement", 1.0)])]
     return {"activite": activite, "depart": depart, "apres": apres, "services": services}
+
+
+def noyaux_trimestriels(pays: str) -> dict:
+    """The same answers to one point of each measure, quarter by quarter, with speeds a third slower and faster beside."""
+    eco, n, sortie = lire_economie(pays), len(base(pays)[1].annees), {}
+    for m in MESURES:
+        un = {m: (1.0,)}
+        etats = {r: simuler_trimestres(eco, comportements(r), un, n) for r in RYTHMES}
+        noms = {r: "" if r == "central" else f"_{r}" for r in RYTHMES}
+        sortie[m] = {x + noms[r]: [_court(getattr(e, x)) for e in etats[r]] for x in SUIVIS_TRIMESTRE for r in RYTHMES}
+        anticipe = simuler_dsge(pays, lire_choix(), un, n, par_trimestre=True)
+        sortie[m] |= {f"{x}_dsge": [_court(getattr(e, x)) for e in anticipe] for x in ("pib", "emploi")}
+    return sortie
 
 
 def naissances(pays: str) -> dict:
@@ -181,6 +198,11 @@ def donnees_simulateur(pays: str = "fr") -> dict:
         "parts": CLES,
         "ecoles": [asdict(e) for e in ecoles().values()],
         "noyaux": noyaux(pays),
+        "trimestres": noyaux_trimestriels(pays),
+        "valeur_trimestres": {
+            "ecarts": ecarts_publies(pays),
+            "multiplicateurs": [(n, publie, multiplicateur(pays, n)) for n, publie in MULTIPLICATEURS],
+        },
         "naissances": naissances(pays),
         "groupes": [[g.quintile, g.type, g.menages, g.unites, _court(g.revenu)] for g in pop.groupes],
         "annee_menages": pop.annee,

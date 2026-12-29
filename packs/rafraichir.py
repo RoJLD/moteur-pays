@@ -156,7 +156,6 @@ def differences(avant: dict[Path, bytes]) -> list[str]:
 
 def mesurer() -> dict:
     """The headline results and the checks of every country, with the files as they are now."""
-    from modules.attentes import messages
     from modules.dette_publique.controles import controler
     from modules.dette_publique.dynamique import Reglages, projeter
     from modules.dette_publique.scenarios import base, charger_pack
@@ -178,7 +177,7 @@ def mesurer() -> dict:
         for c in controler(code):
             for x in c.lignes:
                 controles[f"{pack.NOM} : {x.objet}"] = [x.etat, x.attendu, x.obtenu]
-        recente = max(x["annee"] for x in pack.lire("apu"))
+        recente = max(pack.charger(pack.PERIMETRES[0]).apu)
         if recente > depart.annee:
             avertissements.append(
                 f"{pack.NOM} : la source publie les comptes de {recente}, la projection part encore de {depart.annee}"
@@ -186,7 +185,21 @@ def mesurer() -> dict:
     for p in plans().values():
         for code, ratio in dette(p).par_ecole.items():
             resultats[f"France, plan « {p.nom} », école {ecoles()[code].nom}, dette 2035"] = ratio
-    return {"resultats": resultats, "controles": controles, "avertissements": avertissements, "attentes": messages()}
+    return {"resultats": resultats, "controles": controles, "avertissements": avertissements}
+
+
+def _tout_mesurer() -> dict:
+    """The expectations first and on their own: an engine that stops must not hide a publication we were waiting for."""
+    from modules.attentes import messages
+
+    sortie = {}
+    for nom, calcul in (("attentes", lambda: {"attentes": messages()}), ("moteur", mesurer)):
+        try:
+            sortie |= calcul()
+        except Exception as e:  # noqa: BLE001 said in the report
+            traceback.print_exc()
+            sortie["erreur"] = f"{nom} : {type(e).__name__}, {e}"
+    return sortie
 
 
 def _mesurer_a_part() -> dict:
@@ -216,16 +229,14 @@ def rapport(donnees: list[str], avant: dict, apres: dict, echecs: dict[str, str]
         t += [f"- {nom} : {raison}" for nom, raison in echecs.items()] + [""]
     if not donnees:
         return "\n".join([*t, "Aucun chiffre n'a changé dans les sources interrogées.", ""])
+    # A publication we had an expectation for comes first: it is what the reader waits for.
+    t += [m for nom, m in apres.get("attentes", {}).items() if m != avant.get("attentes", {}).get(nom)]
     if "erreur" in apres:
         t += ["## Le moteur ne tourne plus avec ces données", "", f"`{apres['erreur']}`", ""]
     else:
         if "erreur" in avant:
             t += [f"Le moteur ne tournait pas avec les données d'avant (`{avant['erreur']}`) : tout apparaît comme nouveau.", ""]
             avant = {"resultats": {}, "controles": {}}
-        # A publication we had an expectation for comes first: it is what the reader waits for.
-        for nom, message in apres.get("attentes", {}).items():
-            if message != avant.get("attentes", {}).get(nom):
-                t += [message]
         t += ["## Résultats qui changent", ""]
         x, y = avant["resultats"], apres["resultats"]
         change = [n for n in {**x, **y} if _pourcent(x.get(n)) != _pourcent(y.get(n))]
@@ -295,7 +306,7 @@ def main(noms: list[str]) -> int:
 if __name__ == "__main__":
     if sys.argv[1:] == ["--mesurer"]:
         with contextlib.redirect_stdout(sys.stderr):
-            mesures = mesurer()
+            mesures = _tout_mesurer()
         print(json.dumps(mesures, ensure_ascii=False))
     else:
         sys.exit(main(sys.argv[1:]))

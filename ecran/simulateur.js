@@ -12,6 +12,25 @@ function marchesDe(D, mesures) {
   return sortie;
 }
 
+// The same reform quarter by quarter, each step taken on 1 January: `debut` is the rank of its first quarter.
+function parTrimestre(D, mesures) {
+  const marches = marchesDe(D, mesures).filter((m) => m.an < D.trajectoire.annees.length), n = 4 * D.trajectoire.annees.length;
+  const champs = Object.keys(Object.values(D.trimestres)[0]), series = Object.fromEntries(champs.map((x) => [x, Array(n).fill(0)]));
+  for (const m of marches)
+    for (const x of champs) for (let t = 4 * m.an; t < n; t++) series[x][t] += m.montant * D.trimestres[m.mesure][x][t - 4 * m.an];
+  return { debut: 4 * Math.min(...marches.map((m) => m.an)), series };
+}
+// The quarters where an effect is largest, reaches half of that, and changes sign: modules/circuit/trimestre.reperes.
+function reperesDe(serie) {
+  const haut = Math.max(...serie.map(Math.abs)), vu = (x) => Math.abs(x) >= 0.005, trouver = (test) => { const i = serie.findIndex(test); return i < 0 ? null : i; };
+  if (!(haut >= 0.005)) return { sommet: null, moitie: null, bascule: null };
+  const sommet = trouver((x) => Math.abs(x) === haut), debut = trouver(vu);
+  return {
+    sommet, moitie: trouver((x) => x * serie[sommet] > 0 && Math.abs(x) >= haut / 2),
+    bascule: trouver((x, i) => i > debut && x * serie[debut] < 0 && vu(x)),
+  };
+}
+
 function partager(D, part) {
   const q = Object.keys(D.quintiles), t = Object.keys(D.types), x = D.groupes.map((g) => g[3] * part[q.indexOf(g[0]) * t.length + t.indexOf(g[1])]);
   const total = x.reduce((a, b) => a + b, 0);

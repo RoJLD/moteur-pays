@@ -56,6 +56,9 @@ class Comportements:
     vitesse_prix: float
     vitesse_tva: float  # share of a VAT change found in prices the first year; the rest follows costs
     vitesse_commerce: float
+    # Only the quarterly circuit sets these two: within a year, homes and firms do not move at the same pace.
+    vitesse_logement: float | None = None  # homes follow vitesse_investissement when it is left out
+    part_accelerateur: float = 1.0  # share of the accelerator's orders still waiting that is spent in the period
 
 
 @dataclass(frozen=True)
@@ -120,6 +123,7 @@ class Etat:
     prix_tva: float = 0.0  # part of a VAT change already in prices
     competitivite: float = 0.0  # export prices, as buyers abroad have come to feel them
     substitution_importations: float = 0.0
+    commandes: float = 0.0  # investment that past growth called for and that is not spent yet, in %
     pib_valeur: float = 0.0
     soldes: dict[str, float] = field(default_factory=lambda: dict.fromkeys(SECTEURS, 0.0))
     patrimoine: dict[str, float] = field(default_factory=lambda: dict.fromkeys(SECTEURS, 0.0))
@@ -161,9 +165,10 @@ def annee_suivante(eco: Economie, c: Comportements, avant: Etat, m: dict[str, fl
         reel = revenu / eco.revenu_menages - prix_uses["menages"]
         consommation = _vers(avant.consommation, c.revenu_consommation * reel, c.vitesse_consommation)
         consommation -= c.chomage_consommation * (chomage - avant.chomage)
-        logement = _vers(avant.logement, reel, c.vitesse_investissement)
+        logement = _vers(avant.logement, reel, c.vitesse_investissement if c.vitesse_logement is None else c.vitesse_logement)
         cible = c.activite_investissement * e.pib - c.cout_investissement * capital
-        investissement = _vers(avant.investissement, cible, c.vitesse_investissement) + c.accelerateur * (e.pib - avant.pib)
+        commandes = avant.commandes + c.accelerateur * (e.pib - avant.pib)
+        investissement = _vers(avant.investissement, cible, c.vitesse_investissement) + c.part_accelerateur * commandes
         competitivite = _vers(avant.competitivite, prix_uses["exportations"], c.vitesse_commerce)
         substitution = _vers(avant.substitution_importations, c.prix_importations * prix, c.vitesse_commerce)
         e2 = replace(
@@ -180,6 +185,7 @@ def annee_suivante(eco: Economie, c: Comportements, avant: Etat, m: dict[str, fl
             prix_tva=tva,
             competitivite=competitivite,
             substitution_importations=substitution,
+            commandes=(1 - c.part_accelerateur) * commandes,
             flux=flux,
         )
         volumes = _volumes(eco, m, e2)

@@ -62,7 +62,14 @@ tr.fort td{font-weight:600}
 <p><span>Écart avec la même année sans réforme. Un euro reçu est dépensé, gagné par un autre, puis taxé : c'est ce circuit que les courbes suivent. La ligne pointillée vient d'un modèle DSGE, où ménages et entreprises prévoient la suite et savent que la dette sera remboursée. La bande grise va de la plus basse à la plus haute des sept écoles économiques, qui lisent le même plan dans des études publiées.</span></p>
 <div class="legende"><span><i class="point a"></i>La réforme, lue par le circuit</span><span><i class="tiret"></i>La même, si chacun anticipe (DSGE)</span><span><i style="display:inline-block;width:20px;height:11px;margin-right:7px;background:var(--rule)"></i>Les sept écoles</span></div>
 <div class="courbes" id="courbes"></div>
-<details style="margin-top:26px"><summary>Les mêmes résultats en chiffres</summary><div class="scroll"><table id="t-annees"></table></div></details></section>
+<details style="margin-top:26px"><summary>Les mêmes résultats en chiffres</summary><div class="scroll"><table id="t-annees"></table></div></details>
+<h3 id="t-trimestres" style="font-size:20px;margin-top:38px"></h3>
+<p><span>Les cinq premières années, trimestre par trimestre, quand chaque étape est prise un 1<sup>er</sup> janvier. La bande grise, et les petites dates du tableau, montrent ce que donnent des réactions un tiers plus lentes ou plus rapides.</span></p>
+<div class="legende"><span><i class="point a"></i>La réforme, lue par le circuit</span><span><i class="tiret"></i>La même, si chacun anticipe (DSGE)</span><span><i style="display:inline-block;width:20px;height:11px;margin-right:7px;background:var(--rule)"></i>Réactions plus lentes ou plus rapides</span></div>
+<div class="courbes" id="trimestres"></div>
+<div class="scroll" style="margin-top:22px"><table id="t-reperes" style="white-space:nowrap"></table></div>
+<details style="margin-top:22px"><summary>Les trimestres en chiffres</summary><div class="scroll"><table id="t-trimestriel"></table></div></details>
+<h3 style="margin-top:26px">Ce que vaut ce résultat</h3><ul id="limites-trimestres" class="limites"><li>Les vitesses viennent des équations trimestrielles de Mésange, le modèle de l’Insee et du Trésor. <span id="n-ecarts"></span></li><li id="n-multiplicateurs"></li><li>Ce calcul démarre plus lentement que les courbes annuelles plus haut : les deux ne donnent pas la même moyenne, surtout la première année. Une date de changement de sens est fragile : elle peut varier de plusieurs années.</li><li>Un chantier ou une embauche compte dès qu’il est payé. Le temps de voter, de préparer et de recruter n’est pas compté.</li></ul></section>
 <section class="wash" id="s-menages"><h2 id="t-menages">Qui gagne, qui perd</h2>
 <p><span>Pouvoir d'achat, en % du revenu disponible. Ce sont des moyennes de groupes estimés à partir de totaux publiés : dans chacun, des ménages gagnent et d'autres perdent.</span></p>
 <div class="boutons" id="quand" role="group" aria-label="Moment"></div>
@@ -135,7 +142,7 @@ function tracer(svg,{xs,series,bande,reperes,lire,zero,annees}){
   const pas=pasDe(b-a),y0=Math.floor(a/pas+1e-9)*pas,y1=Math.ceil(b/pas-1e-9)*pas,g=52,X=x=>g+(x-xs[0])/(xs.at(-1)-xs[0])*(w-g-12),Y=v=>h-24-(v-y0)/(y1-y0)*(h-36);
   let o='';for(let i=0;i<=Math.round((y1-y0)/pas);i++){const v=y0+i*pas,nul=Math.abs(v)<pas/9;o+=`<line x1="${g}" x2="${w-12}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--${nul&&zero?'mute':'rule'})"/><text x="${g-8}" y="${Y(v)+4}" text-anchor="end">${grad(nul?0:v,pas)}</text>`}
   if(bande)o+=`<path d="${xs.map((x,i)=>(i?'L':'M')+X(x)+' '+Y(bande[i][1])).join('')}${xs.map((x,i)=>'L'+X(x)+' '+Y(bande[i][0])).reverse().join('')}Z" fill="var(--rule)" opacity=".75"/>`;
-  reperes.forEach((x,i)=>o+=`<text x="${X(x)}" y="${h-4}" text-anchor="${i===reperes.length-1?'end':i?'middle':'start'}">${annees?x:n(x)}</text>`);
+  reperes.forEach((x,i)=>o+=`<text x="${X(x)}" y="${h-4}" text-anchor="${i===reperes.length-1&&X(x)>w-40?'end':i?'middle':'start'}">${annees?x:n(x)}</text>`);
   series.forEach(s=>o+=`<path d="${xs.map((x,i)=>(i?'L':'M')+X(x).toFixed(1)+' '+Y(s.y[i]).toFixed(1)).join('')}" fill="none" stroke="var(--${s.couleur})" stroke-width="${s.tiret?2:2.5}" stroke-linejoin="round" ${s.tiret?'stroke-dasharray="5 4"':''}/>`);
   svg.innerHTML=o+`<line class="v" y1="12" y2="${h-24}" stroke="var(--ink)" visibility="hidden"/>`;svg.dataset.x='';
   svg.onpointermove=e=>{const r=svg.getBoundingClientRect(),v=xs[0]+(e.clientX-r.left-g)/(w-g-12)*(xs.at(-1)-xs[0]);let i=0;xs.forEach((x,j)=>{if(Math.abs(x-v)<Math.abs(xs[i]-v))i=j});const l=svg.querySelector('.v');l.setAttribute('x1',X(xs[i]));l.setAttribute('x2',X(xs[i]));l.setAttribute('visibility','visible');dire(e,lire(i))};
@@ -150,6 +157,18 @@ function barres(id,lignes,{d,u,max,bouton}){
 
 const COURBES=[['pib','Activité (PIB)','%',0],['dette','Dette publique','points de PIB',1],['emploi','Emploi','%'],['solde_public','Solde public, avant intérêts','points de PIB']];
 // The cost of the changed rules takes a third of a second: it is computed once per change, a moment after the last keystroke.
+const TRIMESTRES=[['pib','Activité (PIB)','%'],['emploi','Emploi','%'],['prix_consommation','Prix à la consommation','%'],['solde_public','Solde public, avant intérêts','points de PIB par an']];
+const nomT=i=>`${i%4+1}${i%4?'e':'er'} trimestre ${A[0]+Math.floor(i/4)}`,courtT=i=>`T${i%4+1} ${A[0]+Math.floor(i/4)}`;
+function trimestres(ms){
+  const{debut:d,series:S}=parTrimestre(D,ms),l=Array.from({length:Math.min(20,S.pib.length-d)},(_,i)=>d+i),xs=l.map(i=>A[0]+i/4),bouts=(k,i)=>{const v=[S[k][i],S[k+'_lent'][i],S[k+'_rapide'][i]];return[Math.min(...v),Math.max(...v)]};
+  TRIMESTRES.forEach(([k,,u])=>{const a=S[k+'_dsge'];tracer($('q-'+k),{xs,zero:true,annees:true,bande:l.map(i=>bouts(k,i)),reperes:xs.filter(x=>x%1===0),series:[{y:l.map(i=>S[k][i]),couleur:'a'},...(a?[{y:l.map(i=>a[i]),couleur:'mute',tiret:1}]:[])],lire:j=>{const i=l[j],b=bouts(k,i);return`${nomT(i)}, ${u}\nCircuit : ${signe(S[k][i],2)}\nSelon la vitesse : de ${signe(b[0],2)} à ${signe(b[1],2)}`+(a?`\nDSGE : ${signe(a[i],2)}`:'')}})});
+  const fin=l.at(-1),FT=A[0]+Math.floor(fin/4),lu=k=>{const r=reperesDe(S[k].slice(d,fin+1));for(const c in r)if(r[c]!==null)r[c]+=d;return r},P=lu('pib'),H=['','_lent','_rapide'].map(x=>lu('pib'+x).moitie).filter(x=>x!==null),M=[Math.min(...H),Math.max(...H)];
+  $('t-trimestres').textContent=P.sommet===null?'Quand la réforme agit : aucun effet mesurable sur l’activité':`Quand la réforme agit : sur l’activité, la moitié de l’effet ${P.sommet===fin?'de fin '+FT:'le plus fort'} est là ${M[1]-M[0]>1?`entre le ${nomT(M[0])} et le ${nomT(M[1])}`:'au '+nomT(P.moitie)}`;
+  const cellule=(k,c)=>{const r=[k,k+'_lent',k+'_rapide'].map(x=>lu(x)[c]),dire=i=>i===null?'non':c==='sommet'&&i===fin?`grandit encore fin ${FT}`:courtT(i),v=[...new Set(r)];if(r[0]===null&&v.length===1)return c==='bascule'&&lu(k).sommet!==null?'non':'–';
+    const o=v.filter(i=>i!==null).sort((x,y)=>x-y);return dire(r[0])+(v.length>1?`<br><small>${v.includes(null)?`${dire(o[0])} ou pas avant ${FT+1}`:c==='sommet'&&o.at(-1)===fin?`${dire(o[0])} ou pas avant fin ${FT}`:`${dire(o[0])} à ${dire(o.at(-1))}`}</small>`:'')};
+  $('t-reperes').innerHTML='<thead><tr><th class="name"></th><th>Premier trimestre</th><th>La moitié de l’effet</th><th>Effet le plus fort</th><th>Change de sens</th></tr></thead><tbody>'+TRIMESTRES.map(([k,nom])=>`<tr><td class="name">${nom}</td><td>${signe(S[k][d],2)}</td>${['moitie','sommet','bascule'].map(c=>`<td>${cellule(k,c)}</td>`).join('')}</tr>`).join('')+'</tbody>';
+  $('t-trimestriel').innerHTML='<thead><tr><th class="name">Trimestre</th><th>PIB, %</th><th>PIB, DSGE, %</th><th>Emploi, %</th><th>Prix, %</th><th>Solde public, points</th></tr></thead><tbody>'+l.map(i=>`<tr><td class="name">${courtT(i)}</td>${['pib','pib_dsge','emploi','prix_consommation','solde_public'].map(k=>`<td>${signe(S[k][i],2)}</td>`).join('')}</tr>`).join('')+'</tbody>';
+}
 let COUT={cle:'',mesures:[]},attente;
 const cleRegles=()=>Object.keys(E.regles.parametres).length+Object.keys(E.regles.baremes).length?JSON.stringify(E.regles):'';
 function couter(){const cle=cleRegles();if(cle!==COUT.cle)COUT=cle?{cle,...chiffrerRegles(D,E.regles)}:{cle,mesures:[]};}
@@ -171,7 +190,7 @@ function pays(){
   const regles=Object.keys(E.regles.parametres).length+Object.keys(E.regles.baremes).length;
   $('titre').textContent=ms.length?`Cette réforme ${cout} et ${de} en ${FIN}`:regles?'Cette réforme change des règles sans coût mesurable':'Décrivez une réforme, lisez ce qu’elle change';
   $('hypothese').textContent=E.hypothese?'Hypothèse écrite avant le calcul : '+E.hypothese:'';
-  presse('choix',E.code);presse('quand',E.quand);menages(q);generations(ms);pauvrete();territoires(ms);futurs(ms);
+  presse('choix',E.code);presse('quand',E.quand);if(ms.length)trimestres(ms);menages(q);generations(ms);pauvrete();territoires(ms);futurs(ms);
 }
 function pauvrete(){
   const N=D.niveaux,g=COUT.gains;$('r-pauvrete').hidden=!g;$('l-ailleurs').hidden=true;
@@ -288,6 +307,9 @@ $('copier').onclick=async()=>{const b=$('copier');try{await navigator.clipboard.
 $('un-point').textContent=n(PT)+' Md€';$('jour').textContent=new Date(D.jour).toLocaleDateString('fr-FR',{month:'long',year:'numeric',timeZone:'UTC'});
 $('sources').innerHTML=[...Object.values(LOI.parametres),...Object.values(LOI.baremes)].map(p=>`<li>${esc(p.nom)} : <small>${esc(p.source)}, <a href="${esc(p.lien)}">lu ici</a></small></li>`).join('');
 $('courbes').innerHTML=COURBES.map(([k,nom,u])=>`<div><h3>${nom}, ${u}</h3><svg id="c-${k}" height="210" role="img" aria-label="${nom}, écart avec la situation sans réforme, ${u}"></svg></div>`).join('');
+$('trimestres').innerHTML=TRIMESTRES.map(([k,nom,u])=>`<div><h3>${nom}, ${u}</h3><svg id="q-${k}" height="210" role="img" aria-label="${nom} par trimestre, écart avec la situation sans réforme, ${u}"></svg></div>`).join('');
+{const V=D.valeur_trimestres,e=V.ecarts,m=V.multiplicateurs;$('n-ecarts').textContent=`Face à quatre réformes calculées par Mésange en entier, ${e.pib[1]} écarts d’activité sur ${e.pib[0]} et ${e.solde_public[1]} écarts de solde public sur ${e.solde_public[0]} restent sous 0,3 point. L’effet des services publics est trop fort.`;
+$('n-multiplicateurs').textContent=`Pour un euro de dépense publique, il trouve ${n(m[0][2],1)} € d’activité le premier trimestre ; une étude de l’Insee sur les données françaises de 1980 à 2010 trouve ${n(m[0][1],1)} €. Sur cinq ans, il trouve ${n(m[1][2],1)} € et l’étude ${n(m[1][1],1)} € : l’effet dure trop longtemps ici.`}
 const debut=d=>{if(d?.regles)E={...E,...d};tout();let l=innerWidth;new ResizeObserver(()=>{if(innerWidth!==l){l=innerWidth;pays();detail()}}).observe(document.body)};
 window.claude?.hot?.ready?window.claude.hot.ready(debut):debut(window.claude?.hot?.data);
 }

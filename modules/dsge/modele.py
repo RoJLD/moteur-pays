@@ -325,8 +325,8 @@ def _annee(e: Economie, trimestres: list[list[float]], tva: float, impot: float)
     )
 
 
-def simuler(code: str, c: Choix, mesures: dict[str, tuple[float, ...]], annees: int) -> list[Annee]:
-    """`mesures`: points of GDP a year after year, positive when they cost the public purse; the last one lasts for ever.
+def simuler(code: str, c: Choix, mesures: dict[str, tuple[float, ...]], annees: int, par_trimestre: bool = False) -> list[Annee]:
+    """One entry a year, or a quarter when `par_trimestre`. `mesures`: points of GDP a year after year, positive when they cost the public purse; the last one lasts for ever.
 
     Everybody learns the whole programme on the first day.
     """
@@ -338,7 +338,9 @@ def simuler(code: str, c: Choix, mesures: dict[str, tuple[float, ...]], annees: 
     e = lire_economie(code)
     x = resoudre_modele(code, c).trajectoire(chocs, 4 * annees)
     part = e.salaires_bruts / (e.salaires_bruts + e.autres_revenus) / ((1 - e.taux_menages) * e.salaires_bruts)
-    return [_annee(e, x[4 * a : 4 * a + 4], valeur("tva", a), part * valeur("impot_menages", a)) for a in range(annees)]
+    pas = 1 if par_trimestre else 4
+    lire = lambda i: _annee(e, x[i : i + pas], valeur("tva", i // 4), part * valeur("impot_menages", i // 4))
+    return [lire(i) for i in range(0, 4 * annees, pas)]
 
 
 def a_long_terme(code: str, c: Choix, mesures: dict[str, float]) -> Annee:

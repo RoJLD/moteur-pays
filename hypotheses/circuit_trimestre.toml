@@ -1,0 +1,87 @@
+# How fast households, firms and foreign trade react from one quarter to the next, for modules/circuit/trimestre.py.
+# How far they go in the end is not here: it stays in circuit.toml, so that both circuits share the same long run.
+#
+# `publie` is what each equation of Mésange gives alone after a permanent change of 1 % (or 1 point): the quarter of the
+# change, the average of the first year, of the second, of the fifth, then the long run. `valeur` is fitted on these rows
+# (origine "étude") and never on the whole-model results of circuit_variantes.toml, which stay a test.
+# `python lancer.py circuit trimestres caler` fits them again.
+# Every row: Insee and DG Trésor, « Le modèle macroéconométrique Mésange : réestimation et nouveautés », document de
+# travail G2017/04, 2017, tables of elasticities of part 3, https://www.insee.fr/fr/statistiques/2848300
+
+[vitesse_consommation]
+nom = "Part de l'écart de consommation comblée en un trimestre"
+valeur = 0.22
+origine = "étude"
+publie = [[0.11, 0.46, 0.85, 0.98, 1.00]]
+lecture = "Consommation des ménages, revenu réel +1 %"
+
+[vitesse_logement]
+nom = "Part de l'écart de logement neuf comblée en un trimestre"
+valeur = 0.22
+origine = "étude"
+publie = [[0.08, 0.33, 1.00, 1.06, 1.00]]
+lecture = "Investissement des ménages, revenu réel +1 %"
+
+[vitesse_emploi]
+nom = "Part de l'écart d'emploi comblée en un trimestre"
+valeur = 0.23
+origine = "étude"
+publie = [
+    [0.15, 0.40, 0.88, 1.01, 1.00], [0.17, 0.42, 0.92, 1.03, 1.00],
+    [0.09, 0.18, 0.33, 0.34, 0.33], [0.06, 0.18, 0.51, 0.71, 0.68],
+]
+lecture = "Emploi qualifié puis non qualifié : valeur ajoutée +1 %, puis coût du travail +1 % (signe retourné)"
+
+[vitesse_salaires]
+nom = "Part de l'écart de salaire comblée en un trimestre"
+valeur = 0.23
+origine = "étude"
+publie = [
+    [0.14, 0.59, 1.08, 1.05, 1.00], [0.16, 0.70, 1.11, 1.02, 1.00],
+    [0.26, 0.45, 0.77, 0.99, 1.00], [0.29, 0.47, 0.77, 0.97, 1.00],
+    [0.43, 0.61, 1.09, 1.83, 1.98], [0.35, 0.43, 0.80, 1.40, 1.49],
+]
+lecture = "Salaire qualifié puis non qualifié : prix +1 %, productivité +1 %, chômage +1 point (signe retourné)"
+
+[vitesse_prix]
+nom = "Part de l'écart de prix comblée en un trimestre"
+valeur = 0.14
+origine = "étude"
+publie = [[0.03, 0.07, 0.13, 0.16, 0.20]]
+lecture = "Prix de production marchands, salaires +1 %"
+
+[vitesse_commerce]
+nom = "Part de l'effet des prix sur le commerce extérieur visible en un trimestre"
+valeur = 0.12
+origine = "étude"
+publie = [[0.05, 0.27, 0.47, 0.66, 0.73], [0.00, 0.06, 0.20, 0.32, 0.35]]
+lecture = "Exportations, compétitivité-prix +1 % ; importations, prix d'importation +1 % (signe retourné)"
+
+# The three figures of firms' investment are fitted together, on its answer to activity: it overshoots, then comes back.
+[accelerateur]
+nom = "Investissement appelé par une activité plus haute de 1 %, étalé sur plusieurs trimestres (%)"
+valeur = 2.4
+origine = "étude"
+publie = [[1.19, 1.79, 2.00, 1.36, 1.00]]
+lecture = "Investissement des entreprises, valeur ajoutée +1 %"
+
+[part_accelerateur]
+nom = "Part de cet investissement en attente qui est dépensée en un trimestre"
+valeur = 0.45
+origine = "étude"
+publie = [[1.19, 1.79, 2.00, 1.36, 1.00]]
+lecture = "Investissement des entreprises, valeur ajoutée +1 %"
+
+[vitesse_investissement]
+nom = "Part de l'écart d'investissement des entreprises comblée en un trimestre"
+valeur = 0.09
+origine = "étude"
+publie = [[1.19, 1.79, 2.00, 1.36, 1.00]]
+lecture = "Investissement des entreprises, valeur ajoutée +1 %"
+
+[vitesse_tva]
+nom = "Part d'une hausse de TVA passée dans les prix en un trimestre"
+valeur = 0.55
+origine = "choix"
+publie = []
+lecture = "Le rythme qui donne en moyenne 0,8 la première année, comme vitesse_tva de circuit.toml ; Mésange passe tout le premier jour"

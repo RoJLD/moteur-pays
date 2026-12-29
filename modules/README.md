@@ -76,6 +76,29 @@ The two variants left out of the fit do not pass. Public services raise GDP by 1
 A VAT cut follows Mésange for two years, then pays for itself by year ten, which Mésange does not find: it leaves a loss of 0.4
 point. The circuit is therefore too kind to tax cuts, where `dette_publique` alone is too harsh. Jobs are not compared.
 
+### Quarter by quarter
+
+```
+python lancer.py circuit trimestres prestations       # one or several measures, quarter by quarter
+python lancer.py circuit trimestres controles
+python lancer.py circuit trimestres caler             # fit the quarterly speeds again
+```
+
+`circuit/trimestre.py` says when a reform acts. It keeps the equations and the long run of the annual circuit, and takes its speeds
+from the tables Mésange 2017 gives for each of its quarterly equations, one by one: `hypotheses/circuit_trimestre.toml`. Only the
+speed of VAT is a choice. `reforme` and the simulator show the first years, and what speeds a third slower or faster would give.
+
+It never saw what the whole of Mésange finds, so that comparison is a test: 13 GDP figures of 18 and 16 public balances of 18 come
+within 0.3 point; the annual circuit, fitted on ten of each 18, gets 14 and 16. Four of the five misses on GDP are public services,
+too strong here as in the annual circuit. A euro of public spending brings 1.07 euro of GDP in the first quarter, against 1.1 in
+Cléaud, Lemoine and Pionnier (Insee, 2013, French data from 1980 to 2010); over twenty quarters 1.46 against 0.5: the effect lasts
+too long.
+
+It starts more slowly than the annual circuit, so its yearly averages differ, by up to a quarter of a point of GDP the first year
+for 1 point of measure. The date when an effect changes sign is fragile: for `reformes/tva-contre-prime.toml`, activity falls below
+its path in 2031 for one and in 2034 for the other. Each step is taken on 1 January, and money counts once it is paid: the time to
+vote, prepare and hire is left out. Debt stays yearly.
+
 Left out: central bank, interest rates that answer to debt, effect of wealth on spending, skills, public jobs apart from private
 ones, and what public investment adds to productivity.
 
