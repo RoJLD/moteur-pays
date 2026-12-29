@@ -1,0 +1,12 @@
+{
+  "prix": {
+    "titre": "Indice des prix à la consommation harmonisé, France et zone euro, mensuel, 2025 = 100",
+    "source": "BCE, ECB Data Portal, jeu HICP",
+    "producteur": "Eurostat et Insee",
+    "licence": "Réutilisation libre des statistiques du SEBC, source à citer et valeurs non modifiées : https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+    "url": "https://data-api.ecb.europa.eu/service/data/HICP/M.FR+U2.N.000000.4D0.INX?startPeriod=2014-01&detail=dataonly&format=csvdata",
+    "extrait_le": "2026-12-29",
+    "observations": 310,
+    "sha256": "82c206003d97fbb2a2043519ee4248793a3397491a217db390b427fbfaa201a4"
+  }
+}

@@ -17,7 +17,7 @@ from modules.attentes.mesures import DOSSIER, ecrire_nouveau, marge, nombre, ver
 from modules.dette_publique.dynamique import Depart, Trajectoire, projeter
 from modules.dette_publique.recul import hors_deficit
 from modules.dette_publique.scenarios import base
-from packs.fr import insee, pack
+from packs.fr import insee, pack, prix
 
 HORIZON = 2030
 
@@ -63,6 +63,7 @@ class Publie:
     interets_avant: float
     taux_long: float
     taux_court: float
+    prix: tuple[float, float]  # what indexed debt follows: the year before, then the year; the same figure twice if unknown
     provisoire: bool  # quarterly accounts: the annual ones are not out yet
 
     @property
@@ -101,7 +102,7 @@ def texte(annee: int, jour: date, auteurs: dict[str, str], publication: str) -> 
     projection, n = projeter(depart, t), HORIZON - annee + 1
     a, fin = projection[0], next(x for x in projection if x.annee == HORIZON)
     m_dette, m_deficit = marges()
-    champs = ("croissance", "taux_long", "taux_court", "deficit_vise")
+    champs = ("croissance", "taux_long", "taux_court", "deficit_vise", "indexation")
     lignes = [
         "# Frozen before the publication and never changed since: see modules/attentes/README.md.",
         "",
@@ -136,7 +137,9 @@ def lire(source: Path | str) -> Attente:
     x = tomllib.loads(source if isinstance(source, str) else source.read_text(encoding="utf-8"))
     t, annees = x["trajectoire"], tuple(range(x["annee"], HORIZON + 1))
     vise = tuple(t["deficit_vise"]) + (None,) * (len(annees) - len(t["deficit_vise"]))
-    trajectoire = Trajectoire(annees, tuple(t["croissance"]), tuple(t["taux_long"]), tuple(t["taux_court"]), vise)
+    trajectoire = Trajectoire(
+        annees, tuple(t["croissance"]), tuple(t["taux_long"]), tuple(t["taux_court"]), vise, (), tuple(t.get("indexation", ()))
+    )
     return Attente(
         x["annee"], x["fige_le"], Attendu(**x["attendu"]), Depart(**x["depart"]), trajectoire,
         x["marges"]["dette"], x["marges"]["deficit"], x["auteurs"], x["publication"],
@@ -168,6 +171,15 @@ def _taux(nom: str, annee: int) -> float:
     return mean(x["valeur"] for x in pack.lire(nom) if x["annee"] == annee and x["valeur"] is not None) / 100
 
 
+def _prix(annee: int) -> tuple[float, float]:
+    avant, apres = prix.hausse(annee - 1), prix.hausse(annee)
+    return (0.0, 0.0) if None in (avant, apres) else (avant, apres)
+
+
+def _part_indexee() -> float:
+    return pack.toml("calibrage.toml")["prix_indexation"]["part_indexee"] / 100
+
+
 def publie(annee: int) -> Publie | None:
     """None until the debt at the end of the year and the year's balance and interest are all out."""
     fin, avant = (insee.dette_trimestrielle().get(f"{a}-Q4") for a in (annee, annee - 1))
@@ -182,7 +194,7 @@ def publie(annee: int) -> Publie | None:
     return Publie(
         an["pib"] if complet else 100 * fin / part,  # Insee gives the ratio first: GDP is read from it, within 0.05 %
         fin, -solde, interets, avant, precedent["pib"], precedent["interets"],
-        _taux("taux", annee), _taux("taux_court", annee), not complet,
+        _taux("taux", annee), _taux("taux_court", annee), _prix(annee), not complet,
     )  # fmt: skip
 
 
@@ -205,22 +217,33 @@ def causes(x: Attente, p: Publie) -> dict[str, float]:
 
 
 def causes_interets(x: Attente, p: Publie) -> dict[str, float]:
-    """The gap on interest, in M EUR: what was borrowed, the rates, and the engine's own error."""
+    """The gap on interest, in M EUR: what was borrowed, the rates, the prices indexed debt follows, the engine's own error.
+
+    An expectation frozen before the engine followed prices supposed, without saying it, that they would add as much as the
+    year before.
+    """
     depart = replace(
         x.depart, pib=p.pib_avant, dette=p.dette_avant, interets=p.interets_avant,
     )  # fmt: skip
 
-    def interets(long: float, court: float) -> float:
+    part, (avant, apres) = _part_indexee(), p.prix
+
+    def interets(long: float, court: float, prix_publies: bool = False) -> float:
+        d, indexation = depart, x.trajectoire.indexation[:1]
+        if prix_publies:
+            d, indexation = replace(depart, indexation=part * avant * depart.dette_precedente), (part * apres,)
         t = Trajectoire(
-            (x.annee,), (p.pib / p.pib_avant - 1,), (long,), (court,), (p.deficit / p.pib,), (p.hors_deficit / p.pib,)
+            (x.annee,), (p.pib / p.pib_avant - 1,), (long,), (court,), (p.deficit / p.pib,), (p.hors_deficit / p.pib,), indexation
         )
-        return projeter(depart, t)[0].interets
+        return projeter(d, t)[0].interets
 
     attendus = interets(x.trajectoire.taux_long[0], x.trajectoire.taux_court[0])
-    calcules = interets(p.taux_long, p.taux_court)
+    aux_taux = interets(p.taux_long, p.taux_court)
+    calcules = interets(p.taux_long, p.taux_court, prix_publies=True)
     return {
         "montants": attendus - x.attendu.interets,
-        "taux": calcules - attendus,
+        "taux": aux_taux - attendus,
+        "prix": calcules - aux_taux,
         "calcul": p.interets - calcules,
     }
 
@@ -232,15 +255,21 @@ def suite(x: Attente, p: Publie) -> tuple[float, float]:
     a, taux = x.attendu, x.trajectoire.taux_court[0]
     reste = Trajectoire(*(serie[1:] for serie in astuple(x.trajectoire)))
 
-    def horizon(pib: float, dette: float, interets: float, avant: float, court: float) -> float:
+    # What prices added this year does not come back by itself. An expectation that did not follow them only has to forget
+    # what they added beyond the year before.
+    suivis = x.trajectoire.indexation
+    ajout = _part_indexee() * (p.prix[1] - (0.0 if suivis else p.prix[0]))
+
+    def horizon(pib: float, dette: float, interets: float, avant: float, court: float, ajout: float) -> float:
         depart = replace(
-            x.depart, annee=x.annee, pib=pib, dette=dette, interets=interets, dette_precedente=avant, taux_court=court
-        )
+            x.depart, annee=x.annee, pib=pib, dette=dette, interets=interets, dette_precedente=avant, taux_court=court,
+            indexation=ajout * avant,
+        )  # fmt: skip
         return 100 * projeter(depart, reste)[-1].ratio
 
     # Both start again from the published year, so that starting again does not count as a change.
-    change = horizon(p.pib, p.dette, p.interets, p.dette_avant, p.taux_court)
-    change -= horizon(a.pib, a.dette, a.interets, x.depart.dette, taux)
+    change = horizon(p.pib, p.dette, p.interets, p.dette_avant, p.taux_court, ajout)
+    change -= horizon(a.pib, a.dette, a.interets, x.depart.dette, taux, suivis[0] if suivis else 0.0)
     return a.dette_horizon, a.dette_horizon + change
 
 
@@ -287,7 +316,7 @@ def message(x: Attente, p: Publie | None) -> str:
         ),
         "",
         (f"**D'où vient l'écart sur les intérêts**, en Md€ : montants empruntés {nombre(ci['montants'] / 1e3, signe=True)}, "
-        f"taux {nombre(ci['taux'] / 1e3, signe=True)}, erreur propre au moteur {nombre(ci['calcul'] / 1e3, signe=True)}."),
+        f"taux {nombre(ci['taux'] / 1e3, signe=True)}, prix qui relèvent la dette indexée {nombre(ci['prix'] / 1e3, signe=True)}, erreur propre au moteur {nombre(ci['calcul'] / 1e3, signe=True)}."),
         "",
         (f"**Ce que cela change pour {HORIZON}** : {nombre(avant)} % du PIB attendus, {nombre(apres)} % en repartant du chiffre publié, "
         "sans toucher aux autres hypothèses."),
