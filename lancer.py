@@ -63,7 +63,7 @@ from pathlib import Path
 from modules.dette_publique.controles import bilan, controler, mention
 from modules.dette_publique.dynamique import Reglages, projeter
 from modules.dette_publique.parametres import ORIGINE, PERIMETRES, Parametres, lire_parametres
-from modules.dette_publique.scenarios import RACINE, au_taux_du_marche, base, charger_pack, lancer, multiplicateurs
+from modules.dette_publique.scenarios import RACINE, au_taux_du_marche, base, charger_pack, depots, lancer, multiplicateurs
 
 PAYS = sorted(p.parent.name for p in (RACINE / "packs").glob("*/pack.py"))
 SIGNES = {"ok": "passe", "echec": "ÉCHOUE", "absent": "à venir", "partiel": "incomplet"}
@@ -147,16 +147,19 @@ def afficher_recul() -> None:
 
     print("Erreur moyenne sur la dette, en points de PIB, si l'on avait connu la croissance et les déficits à l'avance.")
     print("Une vraie prévision se trompe davantage : elle ignore aussi ces deux-là.\n")
-    print(f"{'':14}{'Déficit seul':>24}{'Avec le rythme récent':>26}")
-    print(f"{'':14}{'3 ans':>14}{'5 ans':>10}{'3 ans':>16}{'5 ans':>10}{'essais à 5 ans':>17}")
+    print(f"{'':14}{'Déficit seul':>24}{'Avec le rythme récent':>26}{'Dépôts gardés':>26}")
+    print(f"{'':14}{'3 ans':>14}{'5 ans':>10}{'3 ans':>16}{'5 ans':>10}{'3 ans':>16}{'5 ans':>10}{'essais à 5 ans':>17}")
     for code in PAYS:
         pack = charger_pack(code)
         apu = pack.charger(pack.PERIMETRES[0]).apu
-        trois, cinq = recul(apu, 3), recul(apu, 5)
-        valeurs = [e[k].ecart_moyen for k in ("deficit_seul", "rythme_recent") for e in (trois, cinq)]
-        a, b, c, d = (f"{v:.1f}".replace(".", ",") for v in valeurs)
-        print(f"{pack.NOM:14}{a:>14}{b:>10}{c:>16}{d:>10}{cinq['deficit_seul'].essais:>17}")
+        trois, cinq = (recul(apu, h, depots(code)) for h in (3, 5))
+        valeurs = [e[k].ecart_moyen for k in ("deficit_seul", "rythme_recent", "depots_gardes") for e in (trois, cinq)]
+        a, b, c, d, e, f = (f"{v:.1f}".replace(".", ",") for v in valeurs)
+        print(f"{pack.NOM:14}{a:>14}{b:>10}{c:>16}{d:>10}{e:>16}{f:>10}{cinq['deficit_seul'].essais:>17}")
     print("\nRythme récent : ce que la dette a pris en plus du déficit, en moyenne sur les cinq années d'avant.")
+    print(
+        "Dépôts gardés : l'argent en caisse garde son poids dans l'économie, donc l'État emprunte pour le faire grandir avec elle."
+    )
     print("Les essais se chevauchent et sont peu nombreux : c'est un ordre de grandeur.")
 
 

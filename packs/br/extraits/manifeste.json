@@ -48,5 +48,15 @@
     "extrait_le": "2026-12-26",
     "observations": 252,
     "sha256": "0651507a234dc42b134ea2abf4d872344820444ccf01449cf7cc1f77240fe0dd"
+  },
+  "depots": {
+    "titre": "Monnaie et dépôts que possèdent les administrations, encours, annuel",
+    "source": "FMI, statistiques de finances publiques, jeu GFSIBS, repris par DBnomics le 2025-08-31",
+    "producteur": "FMI",
+    "licence": "Réutilisation avec mention de la source : https://www.imf.org/en/about/copyright-and-terms",
+    "url": "https://api.db.nomics.world/v22/series/IMF/GFSIBS?observations=1&limit=1000&dimensions=%7B%22REF_AREA%22%3A%20%5B%22BR%22%5D%2C%20%22UNIT_MEASURE%22%3A%20%5B%22XDC%22%5D%2C%20%22REF_SECTOR%22%3A%20%5B%22S13%22%5D%2C%20%22GFS_STO%22%3A%20%5B%22G62%22%5D%2C%20%22INSTRUMENT_AND_ASSETS_CLASSIFICATION%22%3A%20%5B%22F2%22%5D%2C%20%22COUNTERPART_AREA%22%3A%20%5B%22W0_S1%22%5D%7D",
+    "extrait_le": "2026-12-30",
+    "observations": 14,
+    "sha256": "8c6b582812ce965e465b3046f724316d5778d3dce58f5119e23305bbd490bfbf"
   }
 }

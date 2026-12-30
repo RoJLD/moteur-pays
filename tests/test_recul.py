@@ -65,3 +65,19 @@ def test_the_command_names_every_country(capsys, monkeypatch):
     assert all(charger_pack(p).NOM in texte for p in PAYS)
     monkeypatch.setattr("sys.argv", ["lancer.py", "recul", "de"])
     assert main() == 2
+
+
+def test_deposits_kept_at_their_weight_are_borrowed_for():
+    """A country that borrows to hold 20 % of its GDP in cash is found again by that assumption alone."""
+    from modules.dette_publique.scenarios import pour_garder
+
+    apu = pays(pour_garder(0.2, 0.03))
+    r = recul(apu, 5, dict.fromkeys(apu, 0.2))
+    assert r["depots_gardes"].ecart_moyen == pytest.approx(0, abs=1e-9) != r["deficit_seul"].ecart_moyen
+
+
+def test_brazils_cash_explains_most_of_what_its_deficit_does_not():
+    from modules.dette_publique.scenarios import depots
+
+    r = recul(charger_pack("br").charger().apu, 5, depots("br"))
+    assert r["depots_gardes"].ecart_moyen < r["deficit_seul"].ecart_moyen / 2

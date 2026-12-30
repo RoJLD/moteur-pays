@@ -80,6 +80,17 @@ def rafraichir_fmi(dossier, iso3: str, iso2: str) -> None:
                     "COUNTERPART_AREA": ("W0_S1", "W1_S1", "W2_S1"),
                 },
             ),
+            "depots": statistiques(
+                "GFSIBS",
+                "Monnaie et dépôts que possèdent les administrations, encours, annuel",
+                iso2,
+                {
+                    "REF_SECTOR": ("S13",),
+                    "GFS_STO": ("G62",),
+                    "INSTRUMENT_AND_ASSETS_CLASSIFICATION": ("F2",),
+                    "COUNTERPART_AREA": ("W0_S1",),
+                },
+            ),
         },
     )
 
@@ -113,6 +124,11 @@ class PackFMI(PackOCDE):
             for a, v in self._serie("endettement", **filtre).items():
                 total[a] = total.get(a, 0.0) + v * 1e3
         return total
+
+    def depots(self) -> dict[int, float]:
+        """What the government holds in cash and deposits, share of GDP."""
+        pib = self._pib()
+        return {a: v * 1e3 / pib[a] for a, v in self._serie("depots", GFS_STO="G62").items() if a in pib}
 
     def dette_trimestrielle(self) -> dict[str, float]:
         """The Fiscal Monitor is yearly: only the last quarter of each year is known."""

@@ -5,8 +5,9 @@ import pytest
 
 from modules.dette_publique.controles import bilan, controler, mention, sur_perimetre
 from modules.dette_publique.dynamique import Reglages, projeter, ratio_suivant
+from modules.dette_publique.parametres import Parametres
 from modules.dette_publique.rejeu import rejouer
-from modules.dette_publique.scenarios import RACINE, au_taux_du_marche, base, charger_pack, lancer, lire_reglages
+from modules.dette_publique.scenarios import RACINE, au_taux_du_marche, base, charger_pack, depots, lancer, lire_reglages
 from packs.fr import pack
 
 PAYS = ("fr", "de", "it", "us", "jp", "kr", "br")
@@ -220,3 +221,14 @@ def test_the_baseline_is_also_told_at_the_markets_rate():
     assert [a.deficit for a in marche[:2]] == pytest.approx([a.deficit for a in reference[:2]])
     assert (marche[-1].ratio > reference[-1].ratio) == (m.taux > t.taux_long[-1])
     assert au_taux_du_marche("it") is None
+
+
+def test_a_cash_cushion_adds_what_keeps_its_weight():
+    _, t = base("br")
+    connus = depots("br")
+    part = connus[max(connus)]
+    assert t.placements == pytest.approx([part * g / (1 + g) for g in t.croissance])
+    moitie = Parametres(sections={"br": {"placements": {"depots_gardes": 50, "source": "a"}}})
+    assert base("br", p=moitie)[1].placements == pytest.approx([x / 2 for x in t.placements])
+    ecrit = Parametres(sections={"br": {"placements": {"depots_gardes": 100, "2026": 1.0, "source": "a"}}})
+    assert base("br", p=ecrit)[1].placements == pytest.approx([x + 0.01 for x in t.placements])
