@@ -1,0 +1,24 @@
+# The government's own plan, read on publishers' pages. Bn KRW. Replace the three tables each year, when the next plan is out.
+# One plan at a time: figures of two plans must not be subtracted from each other.
+
+[dette]  # of the central and local governments (D1), end of year
+2025 = 1304500.0
+2026 = 1413800.0
+2027 = 1519800.0
+2028 = 1600300.0
+2029 = 1659100.0
+2030 = 1734100.0
+source = "2025 : comptes de l'État, https://www.newsis.com/view/NISX20260406_0003578503. Ensuite : plan budgétaire 2026-2030 de septembre 2026, repris par https://www.cfe.org/20261102_29704"
+
+[deficit_hors_social]
+2026 = 107800.0
+2027 = 3100.0
+2028 = 48000.0
+2029 = 83400.0
+2030 = 100800.0
+source = "Même plan, même page"
+
+[excedent_social]  # pensions and three other funds: total balance less the balance without them
+2026 = 55100.0
+2027 = 63000.0
+source = "Même plan, même page, par différence : −52,7 et −107,8 en 2026, +59,9 et −3,1 en 2027, en milliers de milliards. Gardé au montant de 2027 ensuite, faute de chiffre publié"

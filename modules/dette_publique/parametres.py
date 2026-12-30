@@ -54,6 +54,6 @@ def lire_parametres(chemin: Path, codes: list[str]) -> Parametres:
         for section, valeurs in sections.items():
             if section not in SECTIONS:
                 raise ValueError(f"{chemin.name}: unknown section {code}.{section}")
-            if "source" not in valeurs or not any(a.isdigit() or a == "depots_gardes" for a in valeurs):
+            if "source" not in valeurs or not any(a.isdigit() or a.endswith("_gardes") for a in valeurs):
                 raise ValueError(f"{chemin.name}: {code}.{section} needs a `source` and at least one year")
     return Parametres(nom, raison, perimetre, fiche)

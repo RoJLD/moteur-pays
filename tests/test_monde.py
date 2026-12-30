@@ -386,7 +386,7 @@ def test_american_rates_lift_the_dollar_and_part_of_the_rise_reaches_the_others_
     def dette(resultat, c: str) -> float:
         return 100 * (resultat.rendus[c].detail[-1].ratio - sans.rendus[c].detail[-1].ratio)
 
-    assert [dette(monde, c) for c in ("fr", "de", "it", "us")] == pytest.approx([1.66, 1.13, 1.64, 9.63], abs=0.01)
+    assert [dette(monde, c) for c in ("fr", "de", "it", "us")] == pytest.approx([1.66, 1.13, 1.64, 9.81], abs=0.01)
     # The long rates make the rise; the dearer dollar takes a little back through trade.
     assert dette(lancer(replace(essai, canaux=("commerce", "contagion")))[0], "fr") == pytest.approx(1.84, abs=0.01)
     assert dette(lancer(replace(essai, canaux=("commerce", "changes", "taux_change")))[0], "fr") == pytest.approx(-0.19, abs=0.01)
@@ -440,7 +440,7 @@ def test_rates_brake_activity_at_home_and_abroad_by_the_published_profile():
     assert france[-1] == pytest.approx(-0.075, abs=0.001)
     assert 100 * monde.rendus["us"].activite[-1] == pytest.approx(-0.507, abs=0.001)
     dette = {c: 100 * (monde.rendus[c].detail[-1].ratio - sans.rendus[c].detail[-1].ratio) for c in ("fr", "us")}
-    assert dette == pytest.approx({"fr": 2.24, "us": 11.24}, abs=0.01)
+    assert dette == pytest.approx({"fr": 2.24, "us": 11.43}, abs=0.01)
     assert abs(max(monde.ecarts, key=abs)) < 1e-9 * monde.commerce
     assert "echec" not in {c.etat for c in controler(essai, CENTRAL)}
 

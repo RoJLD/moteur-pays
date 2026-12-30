@@ -33,3 +33,8 @@ source = "OCDE, Perspectives n° 120, taux à dix ans (extrait perspectives)"
 2027 = 4.4
 2028 = 3.9
 source = "OCDE, Perspectives n° 120, taux à trois mois (extrait perspectives)"
+
+[placements]  # borrowed beyond the deficit
+prets_gardes = 100  # in % of what the government has lent, to students or home buyers for instance: 100 keeps its weight in the economy, 0 lends nothing more
+source = "Prêts des administrations (extrait stocks). Leur poids dans le PIB est supposé constant, ce qui rapproche des années passées (python lancer.py recul). Les dépôts ne sont pas comptés en plus : ils en éloignent"
+limite = "L'État pourrait vendre ou réduire ses prêts. La dette de 2031 reste tout près de la limite tolérée face au FMI"

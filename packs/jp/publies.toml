@@ -17,7 +17,7 @@ source = "FMI, octobre 2026 : https://www.imf.org/external/datamapper/GGXCNL_NGD
 [dette_attendue]
 annee = 2031
 ratio = 188.9
-note = "Le déficit visé est celui du FMI, la croissance et les taux sont ceux de l'OCDE"
+note = "Le déficit visé est celui du FMI, la croissance et les taux sont ceux de l'OCDE. L'écart vient de l'excédent des retraites : il est placé ici, comme par le passé, alors que le FMI ne prévoit plus rien de tel"
 source = "FMI, octobre 2026 : https://www.imf.org/external/datamapper/GGXWDG_NGDP"
 
 [choc]  # what interest costs more, bn JPY

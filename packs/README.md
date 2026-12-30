@@ -141,10 +141,10 @@ outside estimate ("calcul"). Tolerances have not moved since the first version.
 - **South Korea.** Rates, growth and balances alone would have brought the debt to 23 % of GDP in 2025; it was 53 %. Money
   was borrowed without paying for a deficit. The pension funds' surplus, invested, explains 17 points. The government's
   other claims, where its lending is probably filed since the OECD shows no loan by it, bring the total to 54 %. The two
-  may overlap, and single years still miss by up to 4.7 points. The 2031 projection stays 8 points under the IMF's.
+  may overlap, and single years still miss by up to 4.7 points. The 2031 projection stays 6.6 points under the IMF's.
 - **United States.** On the debt held by the public, the one the Congressional Budget Office counts, a rate rise adds 4.5
   points of GDP against its 4.2. On the whole public debt it adds 5.9: the first comparison mixed two debts. The 2025 deficit
-  is 6.5 % of GDP at the OECD's accounts and 7.1 % at the IMF.
+  is 6.5 % of GDP at the OECD's accounts and 7.1 % at the IMF. The 2031 debt is 1.5 points under the IMF's, just outside what is allowed.
 - **Japan.** The first projected year, 2025, comes within 1.5 points of the debt since published. A rate rise costs 4.8
   trillion yen in 2029 on ordinary government bonds, against 3.8 for the Ministry of Finance: 26 % too much, for 25 %
   allowed. The gap is 1.3 trillion in 2027 and 1.0 in 2029: the model is about a year early, not too sensitive. The
@@ -173,31 +173,45 @@ each year from 2026 to 2031 without a deficit, in points of GDP: nothing for Ger
 United States, 1.1 for Brazil, 3.3 for South Korea. Its amounts are not copied here: a check that borrows its answer checks
 nothing. A cause of our own is looked for instead, and tried on the past first.
 
-**Cash is one.** Brazil's governments held 26 % of GDP in deposits in 2023. They earn interest, which lowers the deficit but
-stays on the account: the debt does not fall by as much. `depots_gardes` in `[placements]` says what share of that cushion
-keeps its weight as the economy grows, 100 % or any other figure; the amount is read in the extracts. It is used where three
-conditions hold: it brings past debts nearer three years out, five years out, and does not miss a year already published.
+**Cash and loans are two.** Brazil's governments held 26 % of GDP in deposits in 2023. They earn interest, which lowers the
+deficit but stays on the account: the debt does not fall by as much. American governments have lent 10 % of GDP, to students
+for instance, and lending is not a deficit either. In `[placements]`, `depots_gardes` and `prets_gardes` say what share of
+each keeps its weight as the economy grows, 100 % or any other figure; the amounts are read in the extracts. Each is used
+where it brings past debts nearer than without it, three years out and five, on top of what is already used, and does not
+miss a year already published.
 
-| Error on past debts, 3 and 5 years out | Before | With the cushion | Used? |
-|---|---|---|---|
-| Brazil | 3.9 and 6.4 | 2.2 and 2.0 | yes |
-| South Korea, pension surplus counted | 4.0 and 6.7 | 3.4 and 4.6 | yes |
-| Japan, pension surplus counted | 2.9 and 4.4 | 2.7 and 3.3 | no: 2025 would come out 2.4 points too high, for 1.5 allowed |
-| Germany | 2.2 and 3.2 | 2.3 and 2.3 | no: worse at three years |
-| France, Italy, United States | 1.9 to 2.9, 2.4 to 4.0 | 2.0 to 3.1, 2.3 to 4.4 | no: worse at three years |
+| Error on past debts, 3 and 5 years out | Before | Deposits | Loans | Both | Used |
+|---|---|---|---|---|---|
+| Brazil | 3.9 and 6.4 | 2.2 and 2.0 | 3.0 and 4.5 | 2.6 and 3.2 | deposits |
+| United States | 2.6 and 3.4 | 2.6 and 3.0 | 2.3 and 2.4 | 2.3 and 2.6 | loans |
+| South Korea, pension surplus counted | 4.1 and 6.5 | 3.5 and 4.4 | it lends nothing | | deposits |
+| Japan, pension surplus counted | 2.9 and 4.5 | 2.7 and 3.4 | | | none: 2025 would come out too high |
+| Germany | 2.2 and 3.2 | 2.3 and 2.3 | 2.3 and 2.5 | 2.6 and 2.4 | none: worse at three years |
+| Italy | 2.9 and 4.0 | 3.1 and 4.5 | 3.2 and 4.7 | 3.4 and 5.1 | none: worse |
+| France | 1.9 and 2.6 | 2.0 and 2.3 | 1.9 and 2.3 | 2.4 and 2.2 | none: loans gain 0.04 point at three years, too little to tell |
 
-Brazil's debt now rises above the IMF's instead of staying below: the same in 2026, 3 points more in 2031. The IMF expects
-the State to draw on its cushion to borrow less, and we have no reason of our own to assume so. For the United States
-its [2026 report](https://www.imf.org/-/media/files/publications/cr/2026/english/1usaea2026001.pdf) names the cause: 0.6 point
-of GDP a year of interest earned and kept instead of lowering the debt. Added to past years, that amount makes the error
-larger, three and five years out, so it is not used here and the gap of 3.7 points stays.
+These errors take the balances that the projection continues, the IMF's for every country but France. An earlier version took
+the OECD's, whose American deficit was up to a point of GDP larger until 2021, and wrongly concluded that nothing should be
+added for the United States. Loans bring its 2031 debt to 143.5 % of GDP, against 145.0 at the IMF: 1.53 points away for
+1.5 allowed, so the check still fails. Deposits on top would make it pass, and are left out because they do worse on the past.
+
+`python lancer.py ecarts` splits what separates each 2031 debt from the IMF's between the starting point, growth, the deficit
+and the rest. In the four countries that fail, nearly all of it is the rest:
+
+- **United States**, 1.5 points under. The IMF's [2026 report](https://www.imf.org/-/media/files/publications/cr/2026/english/1usaea2026001.pdf)
+  adds 0.6 point of GDP a year of interest earned and not used to lower the debt; the loans above add 0.3 to 0.6.
+- **South Korea**, 6.6 under, 7.7 before. The government's own plan now gives 2026 to 2030 (`plan_budgetaire.toml`): its debt
+  rises by more than its deficit, by 4.6 % of GDP in 2027 alone, when a new fund stores the taxes of the chip boom. The plan
+  borrows little beyond its deficit from 2029, where the IMF keeps 3 % a year; it gives no reason that we found.
+- **Japan**, 8.4 over. The IMF's [2026 report](https://www.imf.org/-/media/files/publications/cr/2026/english/1jpnea2026001.pdf)
+  sets to zero what is borrowed beyond the deficit. We keep the pension surplus, invested and not used to repay: without
+  it, past debts would have been missed by 4.1 and 7.2 points instead of 2.9 and 4.5.
+- **Brazil**, 3.0 over. The IMF expects the State to use the interest on its deposits to borrow less. On the past, the
+  opposite holds, as the table shows.
 
 `python lancer.py recul` tries the assumption behind every projection, a debt that rises by its deficit alone, on every past
-year. Five years out, with growth and deficits known, it misses France's debt by 2.6 points of GDP on average, 2.4 for the
-United States, 3.2 for Germany, 4.0 for Italy. Adding the recent pace of borrowing beyond the deficit does worse in those
-four and better in the other three: in Brazil 2.8 against 6.4, in South Korea 3.1 against 16.1, or 6.7 with the pension
-surplus its projection counts. That pace is not used: it says nothing of its cause, and would bring the 2031
-debt to 49 % of GDP in South Korea, near the IMF's 50, and 115 % in Brazil, 10 points above it.
+year. Adding the recent pace of borrowing beyond the deficit does worse in France, Germany, Italy and the United States, and
+better in the other three. That pace is not used: it says nothing of its cause.
 
 ## Spending, taxes, population and living conditions
 

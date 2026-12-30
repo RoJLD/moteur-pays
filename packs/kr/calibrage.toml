@@ -35,7 +35,8 @@ source = "OCDE, Perspectives n° 120, taux à dix ans (extrait perspectives)"
 source = "OCDE, Perspectives n° 120, taux à trois mois (extrait perspectives)"
 
 [placements]  # borrowed beyond the deficit, in % of GDP; the last year holds from then on
-depots_gardes = 100  # in % of the cash and deposits the government holds: 100 keeps their weight in the economy, 0 borrows nothing for them
+plan = true  # the years covered by plan_budgetaire.toml take what the government's own figures imply, and nothing of the rest
 2026 = 1.2
-source = "Excédent de la sécurité sociale en 2025, supposé constant (extrait apu). Il est placé par les fonds de retraite et ne rembourse pas la dette. S'y ajoute de quoi garder aux dépôts de l'État leur poids dans le PIB (extrait stocks), ce qui rapproche des années passées (python lancer.py recul)"
-limite = "Cet excédent baisse depuis 2012 avec le vieillissement, et il n'explique pas toute la hausse passée de la dette"
+depots_gardes = 100  # in % of the cash and deposits the government holds: 100 keeps their weight in the economy, 0 borrows nothing for them
+source = "2026 à 2030 : ce que le plan du gouvernement coréen emprunte en plus de son déficit (plan_budgetaire.toml), surtout pour remplir un fonds de réserve en 2027 et placer l'excédent des retraites. Ensuite : excédent de la sécurité sociale en 2025, supposé constant (extrait apu), et de quoi garder aux dépôts de l'État leur poids dans le PIB (extrait stocks)"
+limite = "Le plan prévoit de puiser dans ce fonds dès 2029. L'excédent des retraites baisse depuis 2012 avec le vieillissement"

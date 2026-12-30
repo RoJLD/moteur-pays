@@ -7,7 +7,16 @@ from modules.dette_publique.controles import bilan, controler, mention, sur_peri
 from modules.dette_publique.dynamique import Reglages, projeter, ratio_suivant
 from modules.dette_publique.parametres import Parametres
 from modules.dette_publique.rejeu import rejouer
-from modules.dette_publique.scenarios import RACINE, au_taux_du_marche, base, charger_pack, depots, lancer, lire_reglages
+from modules.dette_publique.scenarios import (
+    RACINE,
+    au_taux_du_marche,
+    avoirs,
+    base,
+    charger_pack,
+    emprunts_du_plan,
+    lancer,
+    lire_reglages,
+)
 from packs.fr import pack
 
 PAYS = ("fr", "de", "it", "us", "jp", "kr", "br")
@@ -225,10 +234,33 @@ def test_the_baseline_is_also_told_at_the_markets_rate():
 
 def test_a_cash_cushion_adds_what_keeps_its_weight():
     _, t = base("br")
-    connus = depots("br")
+    connus = avoirs("br", "F2")
     part = connus[max(connus)]
     assert t.placements == pytest.approx([part * g / (1 + g) for g in t.croissance])
     moitie = Parametres(sections={"br": {"placements": {"depots_gardes": 50, "source": "a"}}})
     assert base("br", p=moitie)[1].placements == pytest.approx([x / 2 for x in t.placements])
     ecrit = Parametres(sections={"br": {"placements": {"depots_gardes": 100, "2026": 1.0, "source": "a"}}})
     assert base("br", p=ecrit)[1].placements == pytest.approx([x + 0.01 for x in t.placements])
+
+
+def test_a_plan_gives_what_it_borrows_beyond_its_deficit():
+    """100 more of debt for a deficit of 60 and a surplus of 20 elsewhere: 40 were borrowed for something else, and 20 invested."""
+    plan = {
+        "dette": {"2025": 1000, "2026": 1100, "2027": 1150},
+        "deficit_hors_social": {"2026": 60, "2027": 50},
+        "excedent_social": {"2026": 20},
+    }
+    assert emprunts_du_plan(plan) == {2026: 60e3, 2027: 20e3}
+
+
+def test_koreas_plan_replaces_the_rest_while_it_lasts():
+    depart, t = base("kr")
+    prevus = emprunts_du_plan(charger_pack("kr").toml("plan_budgetaire.toml"))
+    pib = {a.annee: a.pib for a in projeter(depart, t)}
+    for a, x in zip(t.annees, t.placements, strict=True):
+        if a in prevus:
+            assert x == pytest.approx(prevus[a] / pib[a])
+    regles = charger_pack("kr").toml("calibrage.toml")["placements"]
+    sans = base("kr", p=Parametres(sections={"kr": {"placements": {**regles, "plan": False}}}))[1]
+    assert sans.placements[len(prevus) :] == t.placements[len(prevus) :]
+    assert sans.placements[1] < t.placements[1]

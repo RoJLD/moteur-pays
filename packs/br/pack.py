@@ -14,5 +14,5 @@ SOUS_SECTEURS = {"S1311": "État fédéral", "S1312": "États fédérés", "S131
 
 PACK = PackFMI(Path(__file__).parent, SOUS_SECTEURS)
 DOSSIER, lire, toml, manifeste = PACK.dossier, PACK.lire, PACK.toml, PACK.manifeste
-maturites, dette_trimestrielle, depots = PACK.maturites, PACK.dette_trimestrielle, PACK.depots
+maturites, dette_trimestrielle, avoirs = PACK.maturites, PACK.dette_trimestrielle, PACK.avoirs
 charger = cache(PACK.charger)
