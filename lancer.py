@@ -63,10 +63,14 @@ from pathlib import Path
 from modules.dette_publique.controles import bilan, controler, mention
 from modules.dette_publique.dynamique import Reglages, projeter
 from modules.dette_publique.parametres import ORIGINE, PERIMETRES, Parametres, lire_parametres
-from modules.dette_publique.scenarios import RACINE, base, charger_pack, lancer, multiplicateurs
+from modules.dette_publique.scenarios import RACINE, au_taux_du_marche, base, charger_pack, lancer, multiplicateurs
 
 PAYS = sorted(p.parent.name for p in (RACINE / "packs").glob("*/pack.py"))
 SIGNES = {"ok": "passe", "echec": "ÉCHOUE", "absent": "à venir", "partiel": "incomplet"}
+
+
+def _pourcent(x: float, unite: str = "%", signe: bool = False) -> str:
+    return f"{100 * x:{'+' if signe else ''}.1f} {unite}".replace(".", ",")
 
 
 def afficher_scenario(chemin: Path, pays: str, p: Parametres) -> None:
@@ -89,6 +93,13 @@ def afficher_scenario(chemin: Path, pays: str, p: Parametres) -> None:
     print("Année  " + "  ".join(f"{c:>12}" for c in colonnes))
     for i, a in enumerate(r.reference):
         print(f"{a.annee}   " + "  ".join(f"{100 * t[i].ratio:>{max(12, len(c))}.0f}" for c, t in colonnes.items()))
+    if m := au_taux_du_marche(pays, p=p):
+        fin, au_marche = r.reference[-1], projeter(base(pays, p=p)[0], m.trajectoire)[-1]
+        suppose = base(pays, p=p)[1].taux_long[-1]
+        print(
+            f"\nFil de l'eau au taux du marché de {m.mois[5:]}/{m.mois[:4]}, {_pourcent(m.taux)} au lieu de {_pourcent(suppose)} "
+            f"dès {m.des} : {100 * au_marche.ratio:.0f} % en {fin.annee}, soit {_pourcent(au_marche.ratio - fin.ratio, 'pt', signe=True)}"
+        )
 
 
 def afficher_controles(controles) -> None:
