@@ -8,6 +8,8 @@
 # A tax without `pour` goes into its receiver's common pot, even when the law names that receiver. Who is entitled to what
 # comes from the list of earmarked taxes, in `extraits/affectees.csv`, and from the laws that create them. Partly reserved
 # taxes, such as the sale of carbon allowances, count as common, and their note says so.
+#
+# `inconnu` marks what a category leaves once its named taxes are taken out, when nothing says which tax it is.
 
 [1110_L1]
 nom = "Impôt sur le revenu"
@@ -492,6 +494,7 @@ nom = "Certificats d'économie d'énergie"
 
 [6100]
 nom = "Impôts sur les entreprises que la source ne nomme pas"
+inconnu = true
 note = "L'écart entre le total de la catégorie et les impôts qu'elle nomme."
 
 [6200_L5]

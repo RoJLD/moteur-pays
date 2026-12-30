@@ -1,11 +1,11 @@
 """One public service at a time: who funds this ministry, hospital or commune, and what it spends on.
 
-`python -m packs.fr.un_service` downloads the extracts into `packs/fr/un_service/extraits/`.
+`python -m packs.fr.un_service` downloads the extracts into `packs/fr/un_service/extraits/`; with names after it, only those.
 `niveau_service()` gives the last level of the map: families of services, each with the lines its accounts share and one row of
-amounts for each member. There are some 38 000 members, so the page builds the drawing of the one that is asked for
+amounts for each member. There are some 55 000 members, so the page builds the drawing of the one that is asked for
 (`ecran/services.js`), instead of holding a drawing for each.
 
-A family is {nom, annee, note, source, lignes, membres}. A line is {nom, cote, groupe, note, ouvre, lecture}: `cote` says whether
+A family is {nom, annee, note, source, lignes, membres}. A line is {nom, cote, groupe, note, ouvre, lecture, statut}: `cote` says whether
 the money comes in or goes out. A member is [code, name, place, inhabitants, link, amounts], in thousands of euros, in the
 order of the lines. A negative amount is money that runs the other way, and the page draws it on the other side. What comes in and
 what goes out are never forced to agree: the page shows the difference as money put aside or taken from what was left.
@@ -15,18 +15,19 @@ import csv
 import io
 import json
 import re
+import sys
 import unicodedata
 import xml.etree.ElementTree as ET
 import zipfile
 from collections import defaultdict
-from functools import cache
+from functools import cache, partial
 from pathlib import Path
 
 from packs.commun import Dossier
 from packs.etages_par_fiche import _plus_long
 from packs.fr.budget_etat import CATEGORIES, _nombre, ministere
 from packs.fr.budget_etat import DOSSIER as BUDGET
-from packs.fr.donnees_publiques import exporter, fiche, telecharger
+from packs.fr.donnees_publiques import SITE, exporter, fiche, lire_csv, telecharger
 from packs.fr.un_a_un import COMMUNES, GROUPEMENTS, SOMMES, _insee
 from packs.fr.un_a_un import dossier as etage
 
@@ -165,15 +166,93 @@ def _extraire_hopitaux() -> dict:
     return DOSSIER.figer_table("hopitaux", ("finess", "nom", "statut", "sites", *HOPITAUX), sorted(lignes), notice)
 
 
-def extraire() -> None:
-    DOSSIER.ecrire_manifeste(
-        {
-            "communes": _extraire_communes(),
-            "groupements": _extraire_groupements(),
-            "operateurs": _extraire_operateurs(),
-            "hopitaux": _extraire_hopitaux(),
-        }
+def _decimal(x: str) -> float:
+    """ "1 034 420,42", or nothing."""
+    propre = "".join(x.split()).replace(",", ".")
+    return float(propre) if propre else 0.0
+
+
+def _extraire_ministeres() -> dict:
+    """What the State spent: one row for each programme and each category, or each title when the file gives no category."""
+    f = _fiche()["familles"]["ministeres"]
+    e, annee, sommes = f["execution"], f["annee"], defaultdict(float)
+    jeu = e["jeu"].format(annee=annee)
+    for p in e["pieces"]:
+        url = f"{SITE}/api/explore/v2.1/catalog/datasets/{jeu}/attachments/{p['piece'].format(annee=annee)}"
+        octets = telecharger(url)
+        try:
+            lignes = lire_csv(octets)
+        except UnicodeDecodeError:
+            lignes = lire_csv(octets, "cp1252")
+        for x in lignes:
+            # "Navigation aérienne - 612" or "612- Navigation aérienne"; a row without a number is a subtotal.
+            m = re.fullmatch(r"(?:(\d{3}) *- *(.+)|(.+?) *- *(\d{3}))", " ".join(x[p["programme"]].split()))
+            if not m or not (montant := _decimal(x[p["montant"]])):
+                continue
+            titre = re.match(r"Titre (\d)", x[p["titre"]])
+            if not titre and not x[p["titre"]].startswith("Autres titres"):
+                continue  # how the budget is balanced, not a spending
+            b = p["budget"]
+            budget = b if isinstance(b, str) else b[x[b["colonne"]]]
+            cle = budget, m[1] or m[4], m[2] or m[3], " ".join(x.get(p.get("mission"), "").split())
+            sommes[*cle, titre[1] if titre else "", x.get(p.get("categorie"), "")] += montant
+    table = [(*k, f"{v:.2f}") for k, v in sorted(sommes.items())]
+    notice = fiche(jeu) | {"titre": e["titre"].format(annee=annee), "producteur": FINANCES}
+    return DOSSIER.figer_table(
+        "ministeres", ("budget", "programme", "nom", "mission", "titre", "categorie", "montant"), table, notice
     )
+
+
+def _extraire_ofgl(famille: str) -> dict:
+    """The accounts of a family of local bodies, one row a body, in thousands of euros: its lines, then its published totals."""
+    o, f = _fiche()["ofgl"], _fiche()["familles"][famille]
+    colonnes = {x["agregat"]: x["colonne"] for x in o["lignes"]} | {v: f"total_{k}" for k, v in o["totaux"].items()}
+    agregats, corps = ",".join(f'"{a}"' for a in colonnes), {}
+    lus: dict[str, str] = {}  # the dataset that gave each body
+    for j in f["jeux"]:
+        champs = list(dict.fromkeys(["siren", j["code"], j["nom"], *([j["lieu"]] if "lieu" in j else []), "agregat"]))
+        ou = [o["ou"].format(annee=f["annee"]), f"agregat in ({agregats})", *([j["ou"]] if "ou" in j else [])]
+        cles = ",".join(champs)
+        demande = {"select": f"{cles},sum(montant) as total", "group_by": cles, "where": " and ".join(ou)}
+        for x in exporter(j["jeu"], o["site"], **demande):
+            if lus.setdefault(x["siren"], j["jeu"]) != j["jeu"]:
+                continue
+            # A body may be written under two names, or have several budgets: the first name met is kept.
+            lieu = " ".join(re.findall(r"\w+", x.get(j.get("lieu"), "")))
+            cle = " ".join(j.get("lien", [])), x[j["code"]]
+            qui = corps.setdefault(cle, ([" ".join(x[j["nom"]].split()), lieu], defaultdict(float)))
+            qui[1][colonnes[x["agregat"]]] += float(x["total"] or 0)
+    table = [
+        (lien, code, *qui, *(_milliers(m[c], 1e-3) or "" for c in colonnes.values()))
+        for (lien, code), (qui, m) in sorted(corps.items())
+        if any(m.values())
+    ]
+    rang = 4  # the columns nobody fills are left out
+    gardes = [i for i in range(rang + len(colonnes)) if i < rang or any(x[i] for x in table)]
+    champs = ("lien", "code", "nom", "lieu", *colonnes.values())
+    table = [tuple(x[i] for i in gardes) for x in table]
+    notice = fiche(f["jeux"][0]["jeu"], o["site"]) | {
+        "titre": f["source"].format(annee=f["annee"]),
+        "producteur": o["producteur"],
+    }
+    return DOSSIER.figer_table(famille, [champs[i] for i in gardes], table, notice)
+
+
+def _familles_ofgl() -> list[str]:
+    return [c for c, x in _fiche()["familles"].items() if "jeux" in x]
+
+
+def extraire(*noms: str) -> None:
+    taches = {
+        "communes": _extraire_communes,
+        "groupements": _extraire_groupements,
+        "operateurs": _extraire_operateurs,
+        "hopitaux": _extraire_hopitaux,
+        "ministeres": _extraire_ministeres,
+        **{c: partial(_extraire_ofgl, c) for c in _familles_ofgl()},
+    }
+    faites = {n: taches[n]() for n in noms or taches}
+    DOSSIER.ecrire_manifeste((DOSSIER.manifeste() if noms else {}) | faites)
 
 
 # The level
@@ -191,7 +270,15 @@ def _source(titre: str, x: dict, producteur: str = FINANCES) -> dict:
 def _lignes_simples(famille: str) -> tuple[list[dict], list[dict]]:
     """A family's lines as the page reads them, and as its file writes them."""
     ecrites = _fiche()["familles"][famille]["lignes"]
-    return [{k: v for k, v in x.items() if k not in ("colonne", "reste")} for x in ecrites], ecrites
+    return _lues(ecrites), ecrites
+
+
+def _lues(ecrites: list[dict]) -> list[dict]:
+    calcules = [{"statut": "calcule"} if x.get("reste") else {} for x in ecrites]
+    return [
+        c | {k: v for k, v in x.items() if k not in ("colonne", "reste", "agregat")}
+        for c, x in zip(calcules, ecrites, strict=True)
+    ]
 
 
 def _montants(x: dict[str, str], ecrites: list[dict], unite: float = 1.0) -> list[int]:
@@ -281,19 +368,65 @@ def _noms_ministeres() -> dict[str, str]:
     return {k: x["nom"] for k, x in acteurs.items() if k.startswith("ministere_") or k == "premier_ministre"}
 
 
+def _prevu() -> tuple[dict[str, str], dict[str, str], dict[tuple[str, str], dict[str, float]]]:
+    """What the budget act says of each programme: its ministry, its mission, and for each title the share of each category.
+    The title "" stands for all of them but staff, as the files that only tell staff apart do."""
+    ministeres, missions, prevus = {}, {}, defaultdict(lambda: defaultdict(float))
+    par_mission = defaultdict(lambda: defaultdict(float))
+    for x in BUDGET.lire_table(_fiche()["familles"]["ministeres"]["execution"]["prevision"]):
+        p, categorie, v = x["programme"], x["categorie"], _nombre(x["credit_de_paiement"])
+        ministeres[p], missions[p] = ministere(x["ministere"], p), " ".join(x["libelle_mission"].split())
+        par_mission[missions[p]][ministeres[p]] += v
+        for titre in {categorie[0], "" if categorie[0] != "2" else "2"}:
+            prevus[p, titre][categorie] += v
+    # A programme created during the year goes to the ministry that runs most of its mission.
+    chefs = {m: max(v, key=v.get) for m, v in par_mission.items()}
+    chefs |= _fiche()["familles"]["ministeres"]["execution"]["missions"]
+    parts = {
+        k: {c: x / t for c, x in v.items()} for k, v in prevus.items() if (t := sum(v.values())) > 0 and min(v.values()) >= 0
+    }
+    return ministeres | {f"mission {m}": c for m, c in chefs.items()}, missions, parts
+
+
+def _types(x: dict[str, str], parts: dict[tuple[str, str], dict[str, float]]) -> list[tuple[str, str, str, float]]:
+    """The types of a row of the State's accounts: [name, group, status, share]."""
+    f = _fiche()["familles"]["ministeres"]
+    e = f["execution"]
+
+    def nommer(categorie: str) -> tuple[str, str]:
+        nature = CATEGORIES[categorie][0]
+        return f["noms"].get(nature, nature), f["natures"].get(nature, "autres_depenses")
+
+    if x["categorie"]:
+        return [(*nommer(x["categorie"]), "publie", 1.0)]
+    if x["budget"] in e["categories"]:
+        nom, groupe = nommer(e["categories"][x["budget"]])
+        return [(e["repris"]["calcule"].format(nature=nom), groupe, "calcule", 1.0)]
+    prevues = {c: p for c, p in parts.get((x["programme"], x["titre"]), {}).items() if p}
+    if not prevues:
+        t = e["titres"][x["titre"]]
+        return [(t["nom"], t["groupe"], t.get("statut", "publie"), 1.0)]
+    statut = "calcule" if len(prevues) == 1 else "estime"
+    noms = ((nommer(c), p) for c, p in prevues.items())
+    return [(e["repris"][statut].format(nature=nom), groupe, statut, p) for (nom, groupe), p in noms]
+
+
 def _ministeres() -> tuple[list[dict], list[list]]:
-    natures, noms = _fiche()["familles"]["ministeres"]["natures"], _noms_ministeres()
+    noms, (ministeres, missions, parts) = _noms_ministeres(), _prevu()
     sommes: dict[str, dict[tuple, float]] = defaultdict(lambda: defaultdict(float))
-    for x in BUDGET.lire_table("plf_2025_depenses"):
-        m, v = sommes[ministere(x["ministere"], x["programme"])], _nombre(x["credit_de_paiement"]) / 1e3
-        nature = CATEGORIES[x["categorie"]][0]
-        m["entre", x["typebudget"], "", ""] += v
-        m["sort", nature, natures.get(nature, "autres_depenses"), "nature"] += v
-        m["sort", " ".join(x["libelle_programme"].split()), " ".join(x["libelle_mission"].split()), "programme"] += v
-    cles = sorted({k for m in sommes.values() for k in m}, key=lambda k: (k[0], k[3], k[2], k[1]))
+    for x in DOSSIER.lire_table("ministeres"):
+        p, v = x["programme"], float(x["montant"]) / 1e3
+        mission = x["mission"] or missions[p]
+        m = sommes[ministeres.get(p) or ministeres[f"mission {mission}"]]
+        m["entre", x["budget"], "", "", "publie"] += v
+        m["sort", x["nom"], mission, "programme", "publie"] += v
+        for nom, groupe, statut, part in _types(x, parts):
+            m["sort", nom, groupe, "nature", statut] += v * part
+    cles = sorted({k for m in sommes.values() for k in m}, key=lambda k: (k[0], k[3], k[2], k[1], k[4]))
     lignes = [
-        {"nom": BUDGETS.get(nom, nom), "cote": cote, "groupe": groupe, "lecture": lecture, "ouvre": ["public", "S1311"] if cote == "entre" else None}
-        for cote, nom, groupe, lecture in cles
+        {"nom": BUDGETS.get(nom, nom), "cote": cote, "groupe": groupe, "lecture": lecture, "statut": statut,
+         "ouvre": ["public", "S1311"] if cote == "entre" else None}
+        for cote, nom, groupe, lecture, statut in cles
     ]  # fmt: skip
     membres = [
         _membre(c, noms[c], [round(m.get(k, 0)) for k in cles]) for c, m in sorted(sommes.items(), key=lambda y: noms[y[0]])
@@ -342,6 +475,30 @@ def _branches() -> tuple[list[dict], list[list]]:
     return lignes, [_membre(c, noms[c], [round(m.get(k, 0)) for k in cles]) for c, m in sommes.items()]
 
 
+def _ofgl(famille: str, codes: dict[str, set[str]]) -> tuple[list[dict], list[list]]:
+    """A family of local bodies. `codes` holds the members of the families read before, for the links to them."""
+    o, f = _fiche()["ofgl"], _fiche()["familles"][famille]
+    table = DOSSIER.lire_table(famille)
+    ecrites = [x for x in o["lignes"] if table[0].get(x["colonne"]) is not None]
+    presentes = {x["colonne"] for x in ecrites}
+    ecrites = [x | {"reste": [c for c in x.get("reste", []) if c in presentes]} for x in ecrites]
+    membres, petits = [], []
+    # An authority may be known here by the first digits of the code it has in its own family.
+    longs = {(lien, c[:9]): f"{lien}:{c}" for liens in {x["lien"] for x in table} for lien in liens.split() for c in codes[lien]}
+    for x in table:
+        montants = _montants(x, ecrites)
+        if float(x["total_sort"] or 0) < o["seuil"]:
+            petits.append(montants)
+            continue
+        lien = next((longs[k] for d in x["lien"].split() if (k := (d, x["code"])) in longs), "")
+        code = lien.partition(":")[2] or x["code"]
+        membres.append(_membre(code, x["nom"] + f.get("suffixe", ""), montants, x["lieu"], lien=lien))
+    if petits:
+        ensemble = [sum(v) for v in zip(*petits, strict=True)]
+        membres.append(_membre("petits", o["petits"].format(n=f"{len(petits):,}".replace(",", " ")), ensemble))
+    return _lues(ecrites), membres
+
+
 LECTEURS = {
     "ministeres": _ministeres, "operateurs": _operateurs, "hopitaux": _hopitaux, "communes": _communes,
     "groupements": _groupements, "departements": lambda: _collectivites("departements"),
@@ -350,9 +507,11 @@ LECTEURS = {
 
 
 def _sources() -> dict[str, dict]:
-    ici, budget = DOSSIER.manifeste(), BUDGET.manifeste()
-    sources = {k: _source("", ici[k]) for k in ("operateurs", "hopitaux", "communes", "groupements")}
-    sources["ministeres"] = _source("Projet de loi de finances pour 2025 : dépenses par destination", budget["plf_2025_depenses"])
+    sources = {k: _source("", x) for k, x in DOSSIER.manifeste().items()}
+    prevision = _fiche()["familles"]["ministeres"]["execution"]["prevision"]
+    sources["prevision"] = _source(
+        "Projet de loi de finances pour 2025 : dépenses par destination", BUDGET.manifeste()[prevision]
+    )
     for k, nom in (("departements", "départements"), ("regions", "régions")):
         sources[k] = _source(f"Balances comptables des {nom} en 2025", etage(k).manifeste()["balances"])
     return sources
@@ -361,11 +520,16 @@ def _sources() -> dict[str, dict]:
 def niveau_service() -> dict:
     f, sources, familles = _fiche(), _sources(), {}
     sources["branches"] = f["familles"]["branches"]["source"]
-    for code, lire in LECTEURS.items():
-        x = f["familles"][code]
-        lignes, membres = lire()
-        lignes = [{k: v for k, v in li.items() if v} for li in lignes]
-        familles[code] = {k: x[k] for k in ("nom", "annee", "note", "prevu") if k in x} | {
+    lus = {c: lire() for c, lire in LECTEURS.items()}
+    codes = {c: {m[0] for m in membres} for c, (_, membres) in lus.items()}
+    for c in _familles_ofgl():
+        lus[c] = _ofgl(c, codes)
+        codes[c] = {m[0] for m in lus[c][1]}
+    for code, x in f["familles"].items():  # in the order of the file
+        lignes, membres = lus[code]
+        defaut = {"statut": "prevu"} if x.get("prevu") else {}
+        lignes = [{k: v for k, v in (defaut | li).items() if v and (k, v) != ("statut", "publie")} for li in lignes]
+        familles[code] = {k: x[k] for k in ("nom", "annee", "note", "prevu", "annexe") if k in x} | {
             "source": code,
             "lignes": lignes,
             "membres": membres,
@@ -388,5 +552,5 @@ def niveau_service() -> dict:
 
 
 if __name__ == "__main__":
-    extraire()
+    extraire(*sys.argv[1:])
     print({c: len(x["membres"]) for c, x in niveau_service()["familles"].items()})

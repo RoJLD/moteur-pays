@@ -19,11 +19,18 @@ fonctions = ["argent_public", "fr/argent_public", "fonctions"]
 comptes = ["flux", "fr/flux", "administrations"]
 
 [sources.service]
-ministeres = ["budget", "fr/budget", "plf_2025_depenses"]
+ministeres = ["un_service", "fr/un_service", "ministeres"]
+prevision = ["budget", "fr/budget", "plf_2025_depenses"]
 operateurs = ["un_service", "fr/un_service", "operateurs"]
 communes = ["un_service", "fr/un_service", "communes"]
 groupements = ["un_service", "fr/un_service", "groupements"]
 hopitaux = ["un_service", "fr/un_service", "hopitaux"]
+annexes = ["un_service", "fr/un_service", "annexes"]
+uniques = ["un_service", "fr/un_service", "uniques"]
+syndicats = ["un_service", "fr/un_service", "syndicats"]
+etablissements = ["un_service", "fr/un_service", "etablissements"]
+action_sociale = ["un_service", "fr/un_service", "action_sociale"]
+pompiers = ["un_service", "fr/un_service", "pompiers"]
 departements = ["etages", "fr/etages/departements", "balances"]
 regions = ["etages", "fr/etages/regions", "balances"]
 
@@ -31,7 +38,7 @@ regions = ["etages", "fr/etages/regions", "balances"]
 # its own name or its own columns: a new one is looked for at every refresh, reported, and adopted by hand.
 # `lue` is the edition in use. Then one way to look for a later one:
 #   motif       a dataset of data.economie.gouv.fr, by its code; the group is the year
-#   exercices   the years held by one dataset of that site
+#   exercices   the years held by one dataset of that site, or of the one named by `site`
 #   ressources  the files of one dataset of data.gouv.fr, and `motif` for their names
 #   attendue    no site to ask: the date from which the next edition should be out
 [[guet]]
@@ -44,9 +51,9 @@ motif = 'plf[_-]?(\d{4}|\d{2})[_-].*liste.*taxes[_-]affectees'
 [[guet]]
 niveau = "service"
 source = "ministeres"
-nom = "Projet de loi de finances, dépenses par destination et par nature"
+nom = "Dépenses de l'État constatées, projet de loi relatif aux résultats de la gestion"
 lue = 2025
-motif = 'plf[_-]?(\d{4}|\d{2})[_-]depenses.*destination.*'
+motif = '(?:.*-)?plrg-(\d{4})'
 
 [[guet]]
 niveau = "service"
@@ -104,3 +111,51 @@ source = "branches"
 nom = "Projet de loi de financement de la Sécurité sociale, annexe 3"
 lue = 2026
 attendue = 2026-11-01  # the bill is tabled in October, its annexes follow
+
+[[guet]]
+niveau = "service"
+source = "annexes"
+nom = "Comptes des communes et de leurs budgets annexes"
+lue = 2025
+site = "https://data.ofgl.fr"
+exercices = "ofgl-base-communes"
+
+[[guet]]
+niveau = "service"
+source = "uniques"
+nom = "Comptes des régions et des collectivités uniques"
+lue = 2025
+site = "https://data.ofgl.fr"
+exercices = "ofgl-base-regions"
+
+[[guet]]
+niveau = "service"
+source = "syndicats"
+nom = "Comptes des syndicats"
+lue = 2025
+site = "https://data.ofgl.fr"
+exercices = "ofgl-base-syndicats"
+
+[[guet]]
+niveau = "service"
+source = "etablissements"
+nom = "Comptes des établissements publics locaux"
+lue = 2025
+site = "https://data.ofgl.fr"
+exercices = "ofgl-base-epl"
+
+[[guet]]
+niveau = "service"
+source = "action_sociale"
+nom = "Comptes des centres d'action sociale"
+lue = 2025
+site = "https://data.ofgl.fr"
+exercices = "ofgl-base-ccas-cias"
+
+[[guet]]
+niveau = "service"
+source = "pompiers"
+nom = "Comptes des services d'incendie et de secours"
+lue = 2025
+site = "https://data.ofgl.fr"
+exercices = "ofgl-base-sdis"

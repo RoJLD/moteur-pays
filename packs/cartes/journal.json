@@ -1,4 +1,28 @@
 {
   "depuis": "2026-12-29",
-  "lectures": []
+  "lectures": [],
+  "mesures": [
+    {
+      "le": "2026-12-30",
+      "niveaux": {
+        "monde": {
+          "publie": 0.479516,
+          "calcule": 0.219682,
+          "estime": 0.297464,
+          "inconnu": 0.003338
+        },
+        "public": {
+          "publie": 0.940555,
+          "calcule": 0.059268,
+          "inconnu": 0.000176
+        },
+        "service": {
+          "publie": 0.554699,
+          "prevu": 0.37941,
+          "calcule": 0.048979,
+          "estime": 0.016912
+        }
+      }
+    }
+  ]
 }

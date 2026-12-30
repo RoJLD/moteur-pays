@@ -57,6 +57,7 @@ ul{margin:0 auto;padding:0;list-style:none}li{padding:8px 0;border-top:1px solid
 <section id="s-affectees"><h2>Qui touche une taxe à soi</h2><p><span>La liste des taxes affectées du projet de budget pour 2024, bénéficiaire par bénéficiaire. Ce sont des prévisions, dans d'autres termes que la carte : ne les additionnez pas avec elle.</span></p>
 <div class="filtres"><label for="cherche-a">Chercher une taxe ou un bénéficiaire<input type="search" id="cherche-a" autocomplete="off"></label></div>
 <div class="haut"><table id="affectees"></table></div></section>
+<section id="s-mesure"></section>
 <section class="wash"><h2>Ce qui n'est pas publié</h2><div class="pair" id="absents"></div></section>
 <section><h2 id="t-fraicheur"></h2><div id="fraicheur"></div></section>
 <section class="wash"><h2>Sources</h2><ul id="sources"></ul></section>
@@ -188,7 +189,7 @@ function entete(){
     $('chapeau').textContent=`En ${annee}, ce sont : ${t.slice(0,3).map(x=>N[x[0]].nom.replace(/^./,m=>/^(TVA|CSG)/.test(N[x[0]].nom)?m:m.toLowerCase())).join(', ')}. À gauche, chaque recette\u00a0; au milieu, qui la reçoit\u00a0; à droite, ce qu'elle paie. ${e?`L'emprunt couvre ${n(e)} milliards.`:''}`;
   }else if(V.service){const s=V.service,e=g.reduce((t,c)=>t+(c==='solde'?0:somme(L.entrees[c])),0),un=(l,f)=>l.map(c=>[c,f(c)]).sort((a,b)=>b[1]-a[1])[0],p=un(g.filter(c=>c!=='solde'),c=>somme(L.entrees[c])),q=un(feuillesDe(2).filter(c=>c!=='solde'),c=>L.sorties.service?.[c]||0),d=dep-(L.sorties.service?.solde||0);
     $('titre').textContent=`${N.service.nom}\u00a0: ${montant(d)} ${s.prevu?'prévus':'dépensés'} en ${annee}`;
-    $('chapeau').innerHTML=`${s.m.habitants?`Soit ${n(d*1e6/s.m.habitants)}\u00a0€ par habitant. `:''}${p?`Première ressource\u00a0: ${esc(N[p[0]].nom)}, ${montant(p[1])}${p[1]<e*.999?` sur ${montant(e)}`:''}. `:''}${q?`Première dépense\u00a0: ${esc(N[q[0]].nom)}, ${montant(q[1])}. `:''}${esc(s.note)}${s.m.lien?` Voir aussi\u00a0:  <button type="button" class="lien" data-niveau="service" data-noeud="${esc(s.m.lien)}">${esc(nomDuLien(s.m.lien))}</button>`:''}`;
+    $('chapeau').innerHTML=`${s.m.habitants?`Soit ${n(d*1e6/s.m.habitants)}\u00a0€ par habitant. `:''}${p?`Première ressource\u00a0: ${esc(N[p[0]].nom)}, ${montant(p[1])}${p[1]<e*.999?` sur ${montant(e)}`:''}. `:''}${q?`Première dépense\u00a0: ${esc(N[q[0]].nom)}, ${montant(q[1])}. `:''}${esc(s.note)}${s.liens.length?` Voir aussi\u00a0: ${s.liens.map(l=>`<button type="button" class="lien" data-niveau="service" data-noeud="${esc(l)}">${esc(nomDuLien(l))}</button>`).join(', ')}.`:''}`;
   }else if(code==='monde'){[$('titre').textContent,$('chapeau').textContent]=titreMonde(V,annee,{n});
   }else{$('titre').textContent=V.titre;$('chapeau').textContent=V.chapeau||''}
 }
@@ -225,7 +226,7 @@ function tout(){
   const lec=V.lectures;lecture=lec?[voulue,...Object.keys(lec)].find(c=>lec[c]?.annees.includes(annee)):'';
   if(choix&&(!N[choix]||!lisible(choix)))choix='';ouverts=ouverts.map(c=>c&&N[c]&&lisible(c)?c:'');
   let W=V;ecarts={};if(essaye()){const x=changer(V,annee,essai.taxes,essai.vers);W=x.niveau;ecarts=x.ecarts}
-  L=lireCarte(W,annee,lecture);R=reserver(L);bandeau();$('defiler').hidden=V.annees.length<2;$('o-annee').textContent=annee;$('annee').value=annee;boutons();entete();carte();fiche();monde();entre();inventaire();
+  L=lireCarte(W,annee,lecture);R=reserver(L);bandeau();$('defiler').hidden=V.annees.length<2;$('o-annee').textContent=annee;$('annee').value=annee;boutons();entete();carte();fiche();monde();entre();inventaire();$('s-mesure').innerHTML=panneauMesure(D,V,L,code,annee,lecture,{n,esc,montant,barres,jour});
 }
 const monde=()=>{$('s-monde').innerHTML=code==='monde'?panneauxMonde(V,annee,quoi,{n,esc}):''};
 const jour=x=>x.split('-').reverse().join('/');

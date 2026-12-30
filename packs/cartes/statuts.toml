@@ -1,0 +1,26 @@
+# How far each amount of the map can be trusted, from the surest to what nobody publishes. The page shows them in this order.
+#
+# A flow carries one of these codes. `a_reduire` marks what better sources should replace: the page lists the largest of these
+# flows. Exactly one code is `inconnu`: its share is what the map follows from one reading to the next.
+
+[publie]
+nom = "Publié"
+sens = "Le montant est celui de la source."
+
+[prevu]
+nom = "Prévu"
+sens = "Le montant vient d'un budget voté ou proposé : la dépense réelle n'est pas encore publiée."
+
+[calcule]
+nom = "Calculé"
+sens = "Une somme ou une différence de montants publiés, sans hypothèse."
+
+[estime]
+nom = "Estimé"
+sens = "Un total publié, réparti avec les proportions d'une autre source."
+a_reduire = true
+
+[inconnu]
+nom = "Inconnu"
+sens = "Le montant existe, mais aucune source ne dit d'où il vient ou à quoi il sert."
+a_reduire = true

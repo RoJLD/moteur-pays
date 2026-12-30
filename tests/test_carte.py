@@ -5,6 +5,7 @@ import subprocess
 import pytest
 
 from ecran.carte import ICI, MESURES, NIVEAUX, construire, donnees, erreurs, simulateur
+from packs.cartes import par_statut, parts, statuts
 from packs.flux_publics import totaux_publies
 from packs.fr import un_service
 from packs.fr.argent_public import CAISSES, UNION, niveau_public, par_taxe, recettes
@@ -131,6 +132,49 @@ def test_a_ministry_spends_the_same_by_programme_and_by_kind(service):
         for li, v in zip(f["lignes"], montants, strict=False):
             t[li.get("lecture")] += v
         assert t["nature"] == pytest.approx(t[None], abs=20) and t["programme"] == pytest.approx(t[None], abs=20), nom
+
+
+def test_the_state_spends_what_its_accounts_say(service):
+    """Every programme finds its ministry, and the general budget is the total published with the year's accounts."""
+    f = service["familles"]["ministeres"]
+    recu = {li["nom"]: sum(m[5][i] for m in f["membres"]) for i, li in enumerate(f["lignes"]) if li["cote"] == "entre"}
+    assert recu["Budget général de l'État"] == pytest.approx(578.04e6, abs=1e4)
+    lus = un_service.DOSSIER.lire_table("ministeres")
+    assert sum(recu.values()) == pytest.approx(sum(float(x["montant"]) for x in lus) / 1e3, abs=100)
+    # Only what the source gives by title may be worked out: nothing published by category is.
+    detail = sum(float(x["montant"]) for x in lus if x["categorie"]) / 1e3
+    par = par_statut(f)
+    assert par["publie"] >= detail + sum(recu.values()) and set(par) <= set(statuts())
+
+
+@pytest.mark.parametrize("famille", un_service._familles_ofgl())
+def test_local_bodies_keep_every_euro_of_the_published_totals(service, famille):
+    """The lines, chosen by us, add up to the totals the observatory publishes apart; small bodies are pooled, not lost."""
+    f, table = service["familles"][famille], un_service.DOSSIER.lire_table(famille)
+    for cote in ("entre", "sort"):
+        publie = sum(float(x[f"total_{cote}"] or 0) for x in table)
+        lu = sum(m[5][i] for m in f["membres"] for i, li in enumerate(f["lignes"]) if li["cote"] == cote and i < len(m[5]))
+        assert lu == pytest.approx(publie, rel=2e-4), cote
+
+
+def test_a_body_that_two_datasets_give_is_counted_once(service):
+    lyon = [m for m in service["familles"]["annexes"]["membres"] if m[1].startswith("Métropole de Lyon")]
+    assert [m[4] for m in lyon] == ["groupements:200046977"]
+
+
+def test_each_amount_says_how_far_to_trust_it(public):
+    for x in (NIVEAUX["monde"](), public, un_service.niveau_service()):
+        p = parts(x)
+        assert set(p) <= set(statuts()) and sum(p.values()) == pytest.approx(1, abs=1e-4)
+    inconnus = {c for lignes in public["flux"].values() for x in lignes if x[4] == "inconnu" for c in x[:2]} - set(CAISSES)
+    assert inconnus == {"dep_revision", "taxe_6100"}
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs Node.js")
+def test_the_page_measures_what_is_unknown_like_the_journal(public):
+    mesure = (ICI / "mesure.js").read_text(encoding="utf-8")
+    t = _js(public, mesure + "console.log(JSON.stringify(parStatut(V,2025,'nature')))")
+    assert {s: v / sum(t.values()) for s, v in t.items()} == pytest.approx(parts(public), abs=1e-5)
 
 
 def test_an_authority_is_read_like_the_whole_of_its_kind(service):

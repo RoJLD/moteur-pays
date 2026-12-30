@@ -31,7 +31,7 @@ def test_a_later_edition_is_seen_and_a_lost_one_is_an_error(monkeypatch):
     def catalogue(*retires, ajoute=()):
         noms = {
             "plf2024-v-and-m-t1-liste-des-taxes-affectees",
-            "plf25-depenses-2025-selon-destination",
+            "projet-de-loi-relatif-aux-resultats-de-la-gestion-et-portant-approbation-des-comptes-de-lannee-plrg-2025",
             "plf-2027-operateurs-budgets-initiaux-compte-resultat",
             "comptes-individuels-des-communes-fichier-global-2023-2024",
             "comptes-individuels-des-communes-fichier-global-2025",
@@ -51,12 +51,12 @@ def test_a_later_edition_is_seen_and_a_lost_one_is_an_error(monkeypatch):
     monkeypatch.setattr(cartes, "lire_ocde", lambda *_: '<structure:Dataflow id="T" version="1.0">')
     catalogue()
     assert cartes.chercher() == {}
-    catalogue(ajoute=["plf28-depenses-2028-selon-destination"])
+    catalogue(ajoute=["plrg-2028"])
     monkeypatch.setattr(cartes, "lire_ocde", lambda *_: '<structure:Dataflow id="T" version="1.1">')
     trouvees = cartes.chercher()
     assert "l'édition 2028 est parue, la carte lit 2025" in trouvees["service.ministeres"]
     assert "la version 1.1 est parue" in trouvees["public.taxes"]
-    catalogue("plf25-depenses-2025-selon-destination")
+    catalogue("projet-de-loi-relatif-aux-resultats-de-la-gestion-et-portant-approbation-des-comptes-de-lannee-plrg-2025")
     with pytest.raises(RuntimeError, match="n'est plus là"):
         cartes.chercher()
 
@@ -124,3 +124,23 @@ tomls = cartes.Dossier.toml
 def _sans_une_taxe(taxes):
     code = next(c for c, t in taxes.items() if "_L" in c and "pour" not in t)
     return {c: t for c, t in taxes.items() if c != code}
+
+
+def test_the_journal_keeps_how_much_is_unknown(monkeypatch, mesures):
+    """One measure for each day that changed something, and nothing written when nothing moved."""
+    ecrits, journal = (
+        [],
+        {"depuis": "2026-01-01", "lectures": [], "mesures": [{"le": "2026-01-01", "niveaux": {"monde": {"inconnu": 0.5}}}]},
+    )
+    monkeypatch.setattr(cartes, "_lire", lambda _: journal)
+    monkeypatch.setattr(cartes, "_ecrire", lambda _, x: ecrits.append(x))
+    cartes.noter({}, mesures)
+    assert [len(x["mesures"]) for x in ecrits] == [2] and ecrits[0]["mesures"][1]["niveaux"]["monde"]["inconnu"] < 0.5
+    journal = ecrits[0]
+    cartes.noter({}, mesures)
+    assert len(ecrits) == 1
+
+
+def test_the_report_says_how_the_unknown_moved(mesures):
+    avant = {"monde": mesures["monde"] | {"parts": {"inconnu": 0.5}}}
+    assert "| 50,00 % |" in "\n".join(cartes.rapport(avant, {"monde": mesures["monde"]}))

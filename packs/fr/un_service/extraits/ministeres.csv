@@ -1,0 +1,907 @@
+budget,programme,nom,mission,titre,categorie,montant
+BA,612,Navigation aérienne,,3,,461933066.17
+BA,612,Navigation aérienne,,5,,183697988.18
+BA,612,Navigation aérienne,,6,,36000.00
+BA,613,Soutien aux prestations de l'aviation civile,,2,,1389051311.53
+BA,613,Soutien aux prestations de l'aviation civile,,3,,190749448.58
+BA,613,Soutien aux prestations de l'aviation civile,,4,,14934343.03
+BA,613,Soutien aux prestations de l'aviation civile,,5,,11099441.71
+BA,613,Soutien aux prestations de l'aviation civile,,6,,65955.20
+BA,614,"Transports aériens, surveillance et certification",,3,,41054129.26
+BA,614,"Transports aériens, surveillance et certification",,5,,4525813.86
+BA,614,"Transports aériens, surveillance et certification",,6,,3331768.40
+BA,623,Edition et diffusion,,3,,31659567.21
+BA,623,Edition et diffusion,,5,,9860857.59
+BA,623,Edition et diffusion,,6,,19000.00
+BA,624,Pilotage et ressources humaines,,2,,63056546.37
+BA,624,Pilotage et ressources humaines,,3,,32344951.41
+BA,624,Pilotage et ressources humaines,,5,,4333327.29
+BA,624,Pilotage et ressources humaines,,6,,4.77
+BG,101,Accès au droit et à la justice,Justice,3,31,11464798.82
+BG,101,Accès au droit et à la justice,Justice,6,61,703734012.08
+BG,101,Accès au droit et à la justice,Justice,6,63,207098.83
+BG,101,Accès au droit et à la justice,Justice,6,64,69304089.13
+BG,102,Accès et retour à l'emploi,"Travail, emploi et administration des ministères sociaux",3,31,1205120.86
+BG,102,Accès et retour à l'emploi,"Travail, emploi et administration des ministères sociaux",3,32,1332485795.05
+BG,102,Accès et retour à l'emploi,"Travail, emploi et administration des ministères sociaux",5,53,20581781.48
+BG,102,Accès et retour à l'emploi,"Travail, emploi et administration des ministères sociaux",6,61,2726934552.46
+BG,102,Accès et retour à l'emploi,"Travail, emploi et administration des ministères sociaux",6,62,829190000.30
+BG,102,Accès et retour à l'emploi,"Travail, emploi et administration des ministères sociaux",6,63,115127360.52
+BG,102,Accès et retour à l'emploi,"Travail, emploi et administration des ministères sociaux",6,64,1624400878.89
+BG,102,Accès et retour à l'emploi,"Travail, emploi et administration des ministères sociaux",7,72,2626777.00
+BG,103,Accompagnement des mutations économiques et développement de l'emploi,"Travail, emploi et administration des ministères sociaux",3,31,20928629.72
+BG,103,Accompagnement des mutations économiques et développement de l'emploi,"Travail, emploi et administration des ministères sociaux",3,32,1211142724.16
+BG,103,Accompagnement des mutations économiques et développement de l'emploi,"Travail, emploi et administration des ministères sociaux",5,51,-20000.00
+BG,103,Accompagnement des mutations économiques et développement de l'emploi,"Travail, emploi et administration des ministères sociaux",5,52,8348.82
+BG,103,Accompagnement des mutations économiques et développement de l'emploi,"Travail, emploi et administration des ministères sociaux",5,53,2247000.00
+BG,103,Accompagnement des mutations économiques et développement de l'emploi,"Travail, emploi et administration des ministères sociaux",6,61,1144824784.29
+BG,103,Accompagnement des mutations économiques et développement de l'emploi,"Travail, emploi et administration des ministères sociaux",6,62,8307574387.95
+BG,103,Accompagnement des mutations économiques et développement de l'emploi,"Travail, emploi et administration des ministères sociaux",6,63,806771351.08
+BG,103,Accompagnement des mutations économiques et développement de l'emploi,"Travail, emploi et administration des ministères sociaux",6,64,258731023.63
+BG,104,Intégration et accès à la nationalité française,"Immigration, asile et intégration",3,31,55570306.96
+BG,104,Intégration et accès à la nationalité française,"Immigration, asile et intégration",3,32,213869407.00
+BG,104,Intégration et accès à la nationalité française,"Immigration, asile et intégration",5,51,17745.84
+BG,104,Intégration et accès à la nationalité française,"Immigration, asile et intégration",5,52,731982.47
+BG,104,Intégration et accès à la nationalité française,"Immigration, asile et intégration",5,53,8951445.00
+BG,104,Intégration et accès à la nationalité française,"Immigration, asile et intégration",6,61,16130341.77
+BG,104,Intégration et accès à la nationalité française,"Immigration, asile et intégration",6,62,1386893.10
+BG,104,Intégration et accès à la nationalité française,"Immigration, asile et intégration",6,63,10210389.08
+BG,104,Intégration et accès à la nationalité française,"Immigration, asile et intégration",6,64,39194763.80
+BG,105,Action de la France en Europe et dans le monde,Action extérieure de l'État,2,21,1034420988.42
+BG,105,Action de la France en Europe et dans le monde,Action extérieure de l'État,2,22,273944813.74
+BG,105,Action de la France en Europe et dans le monde,Action extérieure de l'État,2,23,15508717.16
+BG,105,Action de la France en Europe et dans le monde,Action extérieure de l'État,3,31,444556424.95
+BG,105,Action de la France en Europe et dans le monde,Action extérieure de l'État,3,32,79199.20
+BG,105,Action de la France en Europe et dans le monde,Action extérieure de l'État,5,51,74521480.58
+BG,105,Action de la France en Europe et dans le monde,Action extérieure de l'État,5,52,3430348.50
+BG,105,Action de la France en Europe et dans le monde,Action extérieure de l'État,6,61,3995795.55
+BG,105,Action de la France en Europe et dans le monde,Action extérieure de l'État,6,62,17838045.66
+BG,105,Action de la France en Europe et dans le monde,Action extérieure de l'État,6,64,745030933.76
+BG,105,Action de la France en Europe et dans le monde,Action extérieure de l'État,7,71,552415.22
+BG,107,Administration pénitentiaire,Justice,2,21,1932343853.75
+BG,107,Administration pénitentiaire,Justice,2,22,1328262210.28
+BG,107,Administration pénitentiaire,Justice,2,23,25258891.69
+BG,107,Administration pénitentiaire,Justice,3,31,1344004507.30
+BG,107,Administration pénitentiaire,Justice,3,32,31029990.00
+BG,107,Administration pénitentiaire,Justice,5,51,501287647.35
+BG,107,Administration pénitentiaire,Justice,5,52,4932466.53
+BG,107,Administration pénitentiaire,Justice,6,61,6684840.42
+BG,107,Administration pénitentiaire,Justice,6,62,1095521.81
+BG,107,Administration pénitentiaire,Justice,6,64,8521860.56
+BG,109,Aide à l'accès au logement,Cohésion des territoires,6,61,16646487033.00
+BG,109,Aide à l'accès au logement,Cohésion des territoires,6,64,9159902.65
+BG,110,Aide économique et financière au développement,Aide publique au développement,3,31,12451374.70
+BG,110,Aide économique et financière au développement,Aide publique au développement,6,62,8200000.00
+BG,110,Aide économique et financière au développement,Aide publique au développement,6,63,1868385.31
+BG,110,Aide économique et financière au développement,Aide publique au développement,6,64,822246982.20
+BG,110,Aide économique et financière au développement,Aide publique au développement,7,73,608947646.84
+BG,111,Amélioration de la qualité de l'emploi et des relations du travail,"Travail, emploi et administration des ministères sociaux",3,31,5418388.81
+BG,111,Amélioration de la qualité de l'emploi et des relations du travail,"Travail, emploi et administration des ministères sociaux",3,32,24119115.32
+BG,111,Amélioration de la qualité de l'emploi et des relations du travail,"Travail, emploi et administration des ministères sociaux",6,61,412625.61
+BG,111,Amélioration de la qualité de l'emploi et des relations du travail,"Travail, emploi et administration des ministères sociaux",6,62,1633414.10
+BG,111,Amélioration de la qualité de l'emploi et des relations du travail,"Travail, emploi et administration des ministères sociaux",6,64,47796375.72
+BG,112,Impulsion et coordination de la politique d'aménagement du territoire,Cohésion des territoires,2,21,3232847.03
+BG,112,Impulsion et coordination de la politique d'aménagement du territoire,Cohésion des territoires,2,22,1489749.70
+BG,112,Impulsion et coordination de la politique d'aménagement du territoire,Cohésion des territoires,2,23,16153.75
+BG,112,Impulsion et coordination de la politique d'aménagement du territoire,Cohésion des territoires,3,31,2310029.86
+BG,112,Impulsion et coordination de la politique d'aménagement du territoire,Cohésion des territoires,3,32,65806442.00
+BG,112,Impulsion et coordination de la politique d'aménagement du territoire,Cohésion des territoires,5,51,15030.07
+BG,112,Impulsion et coordination de la politique d'aménagement du territoire,Cohésion des territoires,5,53,2935000.00
+BG,112,Impulsion et coordination de la politique d'aménagement du territoire,Cohésion des territoires,6,61,27681.83
+BG,112,Impulsion et coordination de la politique d'aménagement du territoire,Cohésion des territoires,6,62,19268455.97
+BG,112,Impulsion et coordination de la politique d'aménagement du territoire,Cohésion des territoires,6,63,227227350.24
+BG,112,Impulsion et coordination de la politique d'aménagement du territoire,Cohésion des territoires,6,64,65009546.29
+BG,112,Impulsion et coordination de la politique d'aménagement du territoire,Cohésion des territoires,7,72,150000.00
+BG,113,"Paysages, eau et biodiversité","Écologie, développement et mobilité durables",3,31,31100150.33
+BG,113,"Paysages, eau et biodiversité","Écologie, développement et mobilité durables",3,32,125610390.10
+BG,113,"Paysages, eau et biodiversité","Écologie, développement et mobilité durables",5,51,1445510.61
+BG,113,"Paysages, eau et biodiversité","Écologie, développement et mobilité durables",5,52,18241.20
+BG,113,"Paysages, eau et biodiversité","Écologie, développement et mobilité durables",5,53,6973211.48
+BG,113,"Paysages, eau et biodiversité","Écologie, développement et mobilité durables",6,61,8528.20
+BG,113,"Paysages, eau et biodiversité","Écologie, développement et mobilité durables",6,62,23824760.84
+BG,113,"Paysages, eau et biodiversité","Écologie, développement et mobilité durables",6,63,48057521.77
+BG,113,"Paysages, eau et biodiversité","Écologie, développement et mobilité durables",6,64,120364271.49
+BG,113,"Paysages, eau et biodiversité","Écologie, développement et mobilité durables",7,72,700192.69
+BG,114,Appels en garantie de l'État (crédits évaluatifs),Engagements financiers de l'État,3,31,71250775.00
+BG,114,Appels en garantie de l'État (crédits évaluatifs),Engagements financiers de l'État,6,65,1273015415.95
+BG,117,Charge de la dette et trésorerie de l'État (crédits évaluatifs),Engagements financiers de l'État,4,43,50895612715.86
+BG,119,Concours financiers aux collectivités territoriales et à leurs groupements,Relations avec les collectivités territoriales,3,31,31078.90
+BG,119,Concours financiers aux collectivités territoriales et à leurs groupements,Relations avec les collectivités territoriales,6,61,43538.26
+BG,119,Concours financiers aux collectivités territoriales et à leurs groupements,Relations avec les collectivités territoriales,6,62,8559269.22
+BG,119,Concours financiers aux collectivités territoriales et à leurs groupements,Relations avec les collectivités territoriales,6,63,3589565818.50
+BG,119,Concours financiers aux collectivités territoriales et à leurs groupements,Relations avec les collectivités territoriales,6,64,8889700.02
+BG,122,Concours spécifiques et administration,Relations avec les collectivités territoriales,3,31,3873654.93
+BG,122,Concours spécifiques et administration,Relations avec les collectivités territoriales,3,32,15000.00
+BG,122,Concours spécifiques et administration,Relations avec les collectivités territoriales,5,52,3879679.17
+BG,122,Concours spécifiques et administration,Relations avec les collectivités territoriales,6,63,308400788.20
+BG,122,Concours spécifiques et administration,Relations avec les collectivités territoriales,6,64,6931790.75
+BG,123,Conditions de vie Outre-Mer,Outre-Mer,3,31,23357838.65
+BG,123,Conditions de vie Outre-Mer,Outre-Mer,3,32,153068.35
+BG,123,Conditions de vie Outre-Mer,Outre-Mer,5,51,2439065.61
+BG,123,Conditions de vie Outre-Mer,Outre-Mer,5,53,1050354.40
+BG,123,Conditions de vie Outre-Mer,Outre-Mer,6,61,81003487.34
+BG,123,Conditions de vie Outre-Mer,Outre-Mer,6,62,201081279.66
+BG,123,Conditions de vie Outre-Mer,Outre-Mer,6,63,543181225.50
+BG,123,Conditions de vie Outre-Mer,Outre-Mer,6,64,25915364.85
+BG,126,"Conseil économique, social et environnemental",Conseil et contrôle de l'État,2,21,27682797.00
+BG,126,"Conseil économique, social et environnemental",Conseil et contrôle de l'État,3,31,6377231.00
+BG,129,Coordination du travail gouvernemental,Direction de l'action du Gouvernement,2,21,198268434.16
+BG,129,Coordination du travail gouvernemental,Direction de l'action du Gouvernement,2,22,87086849.71
+BG,129,Coordination du travail gouvernemental,Direction de l'action du Gouvernement,2,23,6053048.83
+BG,129,Coordination du travail gouvernemental,Direction de l'action du Gouvernement,3,31,485238880.98
+BG,129,Coordination du travail gouvernemental,Direction de l'action du Gouvernement,3,32,76054572.00
+BG,129,Coordination du travail gouvernemental,Direction de l'action du Gouvernement,5,51,13944787.47
+BG,129,Coordination du travail gouvernemental,Direction de l'action du Gouvernement,5,52,1618900.83
+BG,129,Coordination du travail gouvernemental,Direction de l'action du Gouvernement,5,53,190000.00
+BG,129,Coordination du travail gouvernemental,Direction de l'action du Gouvernement,6,61,11776344.41
+BG,129,Coordination du travail gouvernemental,Direction de l'action du Gouvernement,6,62,125697.80
+BG,129,Coordination du travail gouvernemental,Direction de l'action du Gouvernement,6,63,3560762.85
+BG,129,Coordination du travail gouvernemental,Direction de l'action du Gouvernement,6,64,49616506.44
+BG,129,Coordination du travail gouvernemental,Direction de l'action du Gouvernement,7,72,2792292.00
+BG,131,Création,Culture,3,31,4059440.37
+BG,131,Création,Culture,3,32,325670108.00
+BG,131,Création,Culture,5,51,30835649.17
+BG,131,Création,Culture,5,53,39396172.00
+BG,131,Création,Culture,6,61,935500.00
+BG,131,Création,Culture,6,62,186071941.98
+BG,131,Création,Culture,6,63,53334345.33
+BG,131,Création,Culture,6,64,342554306.79
+BG,131,Création,Culture,7,73,614250.00
+BG,134,Développement des entreprises et régulations,Économie,2,21,264437960.62
+BG,134,Développement des entreprises et régulations,Économie,2,22,145529825.98
+BG,134,Développement des entreprises et régulations,Économie,2,23,4471045.91
+BG,134,Développement des entreprises et régulations,Économie,3,31,116977379.29
+BG,134,Développement des entreprises et régulations,Économie,3,32,146049684.10
+BG,134,Développement des entreprises et régulations,Économie,5,51,702339.10
+BG,134,Développement des entreprises et régulations,Économie,5,52,1090480.25
+BG,134,Développement des entreprises et régulations,Économie,6,61,162.08
+BG,134,Développement des entreprises et régulations,Économie,6,62,1687029996.46
+BG,134,Développement des entreprises et régulations,Économie,6,63,8468138.08
+BG,134,Développement des entreprises et régulations,Économie,6,64,21470004.55
+BG,134,Développement des entreprises et régulations,Économie,7,71,15600.90
+BG,135,"Urbanisme, territoires et amélioration de l'habitat",Cohésion des territoires,3,31,112754082.52
+BG,135,"Urbanisme, territoires et amélioration de l'habitat",Cohésion des territoires,3,32,146070986.41
+BG,135,"Urbanisme, territoires et amélioration de l'habitat",Cohésion des territoires,5,51,70746.23
+BG,135,"Urbanisme, territoires et amélioration de l'habitat",Cohésion des territoires,5,52,5884648.54
+BG,135,"Urbanisme, territoires et amélioration de l'habitat",Cohésion des territoires,5,53,36799999.75
+BG,135,"Urbanisme, territoires et amélioration de l'habitat",Cohésion des territoires,6,61,1822905859.52
+BG,135,"Urbanisme, territoires et amélioration de l'habitat",Cohésion des territoires,6,62,441201165.19
+BG,135,"Urbanisme, territoires et amélioration de l'habitat",Cohésion des territoires,6,63,230546980.28
+BG,135,"Urbanisme, territoires et amélioration de l'habitat",Cohésion des territoires,6,64,45521194.83
+BG,135,"Urbanisme, territoires et amélioration de l'habitat",Cohésion des territoires,7,72,3000000.00
+BG,137,Égalité entre les femmes et les hommes,"Solidarité, insertion et égalité des chances",3,31,1859932.13
+BG,137,Égalité entre les femmes et les hommes,"Solidarité, insertion et égalité des chances",3,32,8000.00
+BG,137,Égalité entre les femmes et les hommes,"Solidarité, insertion et égalité des chances",6,61,31383501.40
+BG,137,Égalité entre les femmes et les hommes,"Solidarité, insertion et égalité des chances",6,62,202346.80
+BG,137,Égalité entre les femmes et les hommes,"Solidarité, insertion et égalité des chances",6,63,666148.00
+BG,137,Égalité entre les femmes et les hommes,"Solidarité, insertion et égalité des chances",6,64,66240251.24
+BG,138,Emploi Outre-Mer,Outre-Mer,2,21,126870809.63
+BG,138,Emploi Outre-Mer,Outre-Mer,2,22,71880891.38
+BG,138,Emploi Outre-Mer,Outre-Mer,2,23,2576104.71
+BG,138,Emploi Outre-Mer,Outre-Mer,3,31,87149225.00
+BG,138,Emploi Outre-Mer,Outre-Mer,3,32,10045351.00
+BG,138,Emploi Outre-Mer,Outre-Mer,5,51,31864780.13
+BG,138,Emploi Outre-Mer,Outre-Mer,5,52,225970.41
+BG,138,Emploi Outre-Mer,Outre-Mer,6,61,12591225.34
+BG,138,Emploi Outre-Mer,Outre-Mer,6,62,1812295623.95
+BG,138,Emploi Outre-Mer,Outre-Mer,6,63,1839966.66
+BG,138,Emploi Outre-Mer,Outre-Mer,6,64,5640666.58
+BG,139,Enseignement privé du premier et du second degrés,Enseignement scolaire,2,21,5788557689.77
+BG,139,Enseignement privé du premier et du second degrés,Enseignement scolaire,2,22,2065140323.26
+BG,139,Enseignement privé du premier et du second degrés,Enseignement scolaire,2,23,67833356.98
+BG,139,Enseignement privé du premier et du second degrés,Enseignement scolaire,3,31,4259058.98
+BG,139,Enseignement privé du premier et du second degrés,Enseignement scolaire,3,32,391200.00
+BG,139,Enseignement privé du premier et du second degrés,Enseignement scolaire,6,61,132862192.10
+BG,139,Enseignement privé du premier et du second degrés,Enseignement scolaire,6,62,30493.00
+BG,139,Enseignement privé du premier et du second degrés,Enseignement scolaire,6,63,148410.23
+BG,139,Enseignement privé du premier et du second degrés,Enseignement scolaire,6,64,752959936.51
+BG,140,Enseignement scolaire public du premier degré,Enseignement scolaire,2,21,15174323254.89
+BG,140,Enseignement scolaire public du premier degré,Enseignement scolaire,2,22,11966871166.15
+BG,140,Enseignement scolaire public du premier degré,Enseignement scolaire,2,23,136212306.54
+BG,140,Enseignement scolaire public du premier degré,Enseignement scolaire,3,31,39800869.60
+BG,140,Enseignement scolaire public du premier degré,Enseignement scolaire,3,32,-64571.60
+BG,140,Enseignement scolaire public du premier degré,Enseignement scolaire,6,62,13645.00
+BG,140,Enseignement scolaire public du premier degré,Enseignement scolaire,6,63,30649806.90
+BG,140,Enseignement scolaire public du premier degré,Enseignement scolaire,6,64,10414804.28
+BG,140,Enseignement scolaire public du premier degré,Enseignement scolaire,7,71,261540.06
+BG,140,Enseignement scolaire public du premier degré,Enseignement scolaire,7,72,25000.00
+BG,141,Enseignement scolaire public du second degré,Enseignement scolaire,2,21,22325905667.35
+BG,141,Enseignement scolaire public du second degré,Enseignement scolaire,2,22,16041780631.21
+BG,141,Enseignement scolaire public du second degré,Enseignement scolaire,2,23,233879224.75
+BG,141,Enseignement scolaire public du second degré,Enseignement scolaire,3,31,60815061.75
+BG,141,Enseignement scolaire public du second degré,Enseignement scolaire,3,32,451900.00
+BG,141,Enseignement scolaire public du second degré,Enseignement scolaire,6,61,208008000.00
+BG,141,Enseignement scolaire public du second degré,Enseignement scolaire,6,62,223183.50
+BG,141,Enseignement scolaire public du second degré,Enseignement scolaire,6,63,90812220.14
+BG,141,Enseignement scolaire public du second degré,Enseignement scolaire,6,64,12297468.90
+BG,142,Enseignement supérieur et recherche agricoles,Recherche et enseignement supérieur,2,21,153213032.26
+BG,142,Enseignement supérieur et recherche agricoles,Recherche et enseignement supérieur,2,22,106697265.78
+BG,142,Enseignement supérieur et recherche agricoles,Recherche et enseignement supérieur,2,23,1772944.68
+BG,142,Enseignement supérieur et recherche agricoles,Recherche et enseignement supérieur,3,31,685226.33
+BG,142,Enseignement supérieur et recherche agricoles,Recherche et enseignement supérieur,3,32,72650694.00
+BG,142,Enseignement supérieur et recherche agricoles,Recherche et enseignement supérieur,5,53,12677476.00
+BG,142,Enseignement supérieur et recherche agricoles,Recherche et enseignement supérieur,6,61,30039945.00
+BG,142,Enseignement supérieur et recherche agricoles,Recherche et enseignement supérieur,6,64,34918154.00
+BG,142,Enseignement supérieur et recherche agricoles,Recherche et enseignement supérieur,7,72,1499191.80
+BG,143,Enseignement technique agricole,Enseignement scolaire,2,21,702428466.05
+BG,143,Enseignement technique agricole,Enseignement scolaire,2,22,405772617.03
+BG,143,Enseignement technique agricole,Enseignement scolaire,2,23,8500871.91
+BG,143,Enseignement technique agricole,Enseignement scolaire,3,31,13887888.51
+BG,143,Enseignement technique agricole,Enseignement scolaire,5,52,124032.18
+BG,143,Enseignement technique agricole,Enseignement scolaire,6,61,71619368.65
+BG,143,Enseignement technique agricole,Enseignement scolaire,6,63,53368203.47
+BG,143,Enseignement technique agricole,Enseignement scolaire,6,64,431981777.45
+BG,143,Enseignement technique agricole,Enseignement scolaire,7,72,614216.00
+BG,144,Environnement et prospective de la politique de défense,Défense,3,31,1246155583.26
+BG,144,Environnement et prospective de la politique de défense,Défense,3,32,319758149.00
+BG,144,Environnement et prospective de la politique de défense,Défense,4,43,168179.85
+BG,144,Environnement et prospective de la politique de défense,Défense,5,51,247587066.09
+BG,144,Environnement et prospective de la politique de défense,Défense,5,52,18482374.37
+BG,144,Environnement et prospective de la politique de défense,Défense,5,53,37881084.00
+BG,144,Environnement et prospective de la politique de défense,Défense,6,62,35922475.64
+BG,144,Environnement et prospective de la politique de défense,Défense,6,64,163011119.09
+BG,144,Environnement et prospective de la politique de défense,Défense,7,72,5204720.00
+BG,145,Épargne,Engagements financiers de l'État,3,31,964734.05
+BG,145,Épargne,Engagements financiers de l'État,6,61,74000000.00
+BG,146,Équipement des forces,Défense,3,31,4598239385.07
+BG,146,Équipement des forces,Défense,5,51,10101606648.01
+BG,146,Équipement des forces,Défense,5,52,4519262055.18
+BG,146,Équipement des forces,Défense,6,61,23973.03
+BG,146,Équipement des forces,Défense,6,62,30879446.23
+BG,146,Équipement des forces,Défense,6,64,33138122.90
+BG,147,Politique de la ville,Cohésion des territoires,2,21,1129235.89
+BG,147,Politique de la ville,Cohésion des territoires,2,22,72427.67
+BG,147,Politique de la ville,Cohésion des territoires,2,23,1849.21
+BG,147,Politique de la ville,Cohésion des territoires,3,31,2112614.04
+BG,147,Politique de la ville,Cohésion des territoires,3,32,34909685.00
+BG,147,Politique de la ville,Cohésion des territoires,6,61,4612365.00
+BG,147,Politique de la ville,Cohésion des territoires,6,62,100998926.00
+BG,147,Politique de la ville,Cohésion des territoires,6,63,196277337.88
+BG,147,Politique de la ville,Cohésion des territoires,6,64,215089231.33
+BG,148,Fonction publique,Transformation et fonction publiques,2,21,153058.73
+BG,148,Fonction publique,Transformation et fonction publiques,2,22,1938.57
+BG,148,Fonction publique,Transformation et fonction publiques,3,31,134822576.56
+BG,148,Fonction publique,Transformation et fonction publiques,3,32,56389368.00
+BG,148,Fonction publique,Transformation et fonction publiques,5,51,3448361.25
+BG,148,Fonction publique,Transformation et fonction publiques,5,52,359602.71
+BG,148,Fonction publique,Transformation et fonction publiques,6,61,26194896.79
+BG,148,Fonction publique,Transformation et fonction publiques,6,63,2243071.86
+BG,148,Fonction publique,Transformation et fonction publiques,6,64,25574400.69
+BG,149,"Compétitivité et durabilité de l'agriculture, de l'agroalimentaire et de la forêt","Agriculture, alimentation, forêt et affaires rurales",3,31,85090969.29
+BG,149,"Compétitivité et durabilité de l'agriculture, de l'agroalimentaire et de la forêt","Agriculture, alimentation, forêt et affaires rurales",3,32,475870042.64
+BG,149,"Compétitivité et durabilité de l'agriculture, de l'agroalimentaire et de la forêt","Agriculture, alimentation, forêt et affaires rurales",5,51,4941179.61
+BG,149,"Compétitivité et durabilité de l'agriculture, de l'agroalimentaire et de la forêt","Agriculture, alimentation, forêt et affaires rurales",5,52,205916.24
+BG,149,"Compétitivité et durabilité de l'agriculture, de l'agroalimentaire et de la forêt","Agriculture, alimentation, forêt et affaires rurales",5,53,54126910.00
+BG,149,"Compétitivité et durabilité de l'agriculture, de l'agroalimentaire et de la forêt","Agriculture, alimentation, forêt et affaires rurales",6,61,4975434.80
+BG,149,"Compétitivité et durabilité de l'agriculture, de l'agroalimentaire et de la forêt","Agriculture, alimentation, forêt et affaires rurales",6,62,1105728106.27
+BG,149,"Compétitivité et durabilité de l'agriculture, de l'agroalimentaire et de la forêt","Agriculture, alimentation, forêt et affaires rurales",6,63,115133721.34
+BG,149,"Compétitivité et durabilité de l'agriculture, de l'agroalimentaire et de la forêt","Agriculture, alimentation, forêt et affaires rurales",6,64,57641027.22
+BG,149,"Compétitivité et durabilité de l'agriculture, de l'agroalimentaire et de la forêt","Agriculture, alimentation, forêt et affaires rurales",7,71,213723656.00
+BG,149,"Compétitivité et durabilité de l'agriculture, de l'agroalimentaire et de la forêt","Agriculture, alimentation, forêt et affaires rurales",7,72,215810.49
+BG,149,"Compétitivité et durabilité de l'agriculture, de l'agroalimentaire et de la forêt","Agriculture, alimentation, forêt et affaires rurales",7,73,25900000.00
+BG,150,Formations supérieures et recherche universitaire,Recherche et enseignement supérieur,2,21,253347124.96
+BG,150,Formations supérieures et recherche universitaire,Recherche et enseignement supérieur,2,22,173083913.84
+BG,150,Formations supérieures et recherche universitaire,Recherche et enseignement supérieur,2,23,4722853.10
+BG,150,Formations supérieures et recherche universitaire,Recherche et enseignement supérieur,3,31,20328239.67
+BG,150,Formations supérieures et recherche universitaire,Recherche et enseignement supérieur,3,32,14489424466.55
+BG,150,Formations supérieures et recherche universitaire,Recherche et enseignement supérieur,5,51,30362908.11
+BG,150,Formations supérieures et recherche universitaire,Recherche et enseignement supérieur,5,53,115354762.26
+BG,150,Formations supérieures et recherche universitaire,Recherche et enseignement supérieur,6,61,344424.00
+BG,150,Formations supérieures et recherche universitaire,Recherche et enseignement supérieur,6,62,3607665.00
+BG,150,Formations supérieures et recherche universitaire,Recherche et enseignement supérieur,6,63,7592286.58
+BG,150,Formations supérieures et recherche universitaire,Recherche et enseignement supérieur,6,64,153303614.46
+BG,150,Formations supérieures et recherche universitaire,Recherche et enseignement supérieur,7,72,62929716.20
+BG,151,Français à l'étranger et affaires consulaires,Action extérieure de l'État,3,31,14664547.71
+BG,151,Français à l'étranger et affaires consulaires,Action extérieure de l'État,5,51,55815.15
+BG,151,Français à l'étranger et affaires consulaires,Action extérieure de l'État,5,52,3159688.59
+BG,151,Français à l'étranger et affaires consulaires,Action extérieure de l'État,6,61,116960280.73
+BG,151,Français à l'étranger et affaires consulaires,Action extérieure de l'État,6,63,556503.00
+BG,151,Français à l'étranger et affaires consulaires,Action extérieure de l'État,6,64,4106477.25
+BG,152,Gendarmerie nationale,Sécurités,2,21,4593553315.64
+BG,152,Gendarmerie nationale,Sécurités,2,22,4544296183.10
+BG,152,Gendarmerie nationale,Sécurités,2,23,25314145.99
+BG,152,Gendarmerie nationale,Sécurités,3,31,1777967433.83
+BG,152,Gendarmerie nationale,Sécurités,3,32,47000.00
+BG,152,Gendarmerie nationale,Sécurités,5,51,299515819.16
+BG,152,Gendarmerie nationale,Sécurités,5,52,22003145.55
+BG,152,Gendarmerie nationale,Sécurités,6,62,734329.21
+BG,152,Gendarmerie nationale,Sécurités,6,63,6226890.59
+BG,152,Gendarmerie nationale,Sécurités,6,64,1941885.50
+BG,155,Soutien des ministères sociaux,"Travail, emploi et administration des ministères sociaux",2,21,653380537.77
+BG,155,Soutien des ministères sociaux,"Travail, emploi et administration des ministères sociaux",2,22,379173400.41
+BG,155,Soutien des ministères sociaux,"Travail, emploi et administration des ministères sociaux",2,23,12920587.60
+BG,155,Soutien des ministères sociaux,"Travail, emploi et administration des ministères sociaux",3,31,237391307.34
+BG,155,Soutien des ministères sociaux,"Travail, emploi et administration des ministères sociaux",3,32,611520599.10
+BG,155,Soutien des ministères sociaux,"Travail, emploi et administration des ministères sociaux",5,51,64271587.61
+BG,155,Soutien des ministères sociaux,"Travail, emploi et administration des ministères sociaux",6,61,39158.41
+BG,155,Soutien des ministères sociaux,"Travail, emploi et administration des ministères sociaux",6,63,5000.00
+BG,155,Soutien des ministères sociaux,"Travail, emploi et administration des ministères sociaux",6,64,9088646.79
+BG,156,Gestion fiscale et financière de l'État et du secteur public local,Gestion des finances publiques,2,21,4087076030.77
+BG,156,Gestion fiscale et financière de l'État et du secteur public local,Gestion des finances publiques,2,22,2669009107.84
+BG,156,Gestion fiscale et financière de l'État et du secteur public local,Gestion des finances publiques,2,23,55814543.73
+BG,156,Gestion fiscale et financière de l'État et du secteur public local,Gestion des finances publiques,3,31,1051104448.82
+BG,156,Gestion fiscale et financière de l'État et du secteur public local,Gestion des finances publiques,5,51,75845641.89
+BG,156,Gestion fiscale et financière de l'État et du secteur public local,Gestion des finances publiques,5,52,61975138.77
+BG,156,Gestion fiscale et financière de l'État et du secteur public local,Gestion des finances publiques,6,61,30.00
+BG,156,Gestion fiscale et financière de l'État et du secteur public local,Gestion des finances publiques,6,63,10000.00
+BG,156,Gestion fiscale et financière de l'État et du secteur public local,Gestion des finances publiques,6,64,489902.58
+BG,157,Handicap et dépendance,"Solidarité, insertion et égalité des chances",3,31,5412046.59
+BG,157,Handicap et dépendance,"Solidarité, insertion et égalité des chances",3,32,1515012.00
+BG,157,Handicap et dépendance,"Solidarité, insertion et égalité des chances",6,61,16100288268.00
+BG,157,Handicap et dépendance,"Solidarité, insertion et égalité des chances",6,62,51010.00
+BG,157,Handicap et dépendance,"Solidarité, insertion et égalité des chances",6,63,60000.00
+BG,157,Handicap et dépendance,"Solidarité, insertion et égalité des chances",6,64,76471858.18
+BG,158,Indemnisation des victimes des persécutions antisémites et des actes de barbarie pendant la seconde guerre mondiale,"Anciens combattants, mémoire et liens avec la Nation",2,21,1075440.44
+BG,158,Indemnisation des victimes des persécutions antisémites et des actes de barbarie pendant la seconde guerre mondiale,"Anciens combattants, mémoire et liens avec la Nation",2,22,453128.89
+BG,158,Indemnisation des victimes des persécutions antisémites et des actes de barbarie pendant la seconde guerre mondiale,"Anciens combattants, mémoire et liens avec la Nation",2,23,10912.88
+BG,158,Indemnisation des victimes des persécutions antisémites et des actes de barbarie pendant la seconde guerre mondiale,"Anciens combattants, mémoire et liens avec la Nation",3,31,445086.11
+BG,158,Indemnisation des victimes des persécutions antisémites et des actes de barbarie pendant la seconde guerre mondiale,"Anciens combattants, mémoire et liens avec la Nation",6,61,67727472.00
+BG,158,Indemnisation des victimes des persécutions antisémites et des actes de barbarie pendant la seconde guerre mondiale,"Anciens combattants, mémoire et liens avec la Nation",6,64,600.00
+BG,159,"Expertise, information géographique et météorologie","Écologie, développement et mobilité durables",3,31,9324171.55
+BG,159,"Expertise, information géographique et météorologie","Écologie, développement et mobilité durables",3,32,493400784.00
+BG,159,"Expertise, information géographique et météorologie","Écologie, développement et mobilité durables",5,51,422652.80
+BG,159,"Expertise, information géographique et météorologie","Écologie, développement et mobilité durables",5,52,1117769.51
+BG,159,"Expertise, information géographique et météorologie","Écologie, développement et mobilité durables",6,62,746767.44
+BG,159,"Expertise, information géographique et météorologie","Écologie, développement et mobilité durables",6,63,36236.54
+BG,159,"Expertise, information géographique et météorologie","Écologie, développement et mobilité durables",6,64,7636214.09
+BG,161,Sécurité civile,Sécurités,2,21,137112909.22
+BG,161,Sécurité civile,Sécurités,2,22,92948526.72
+BG,161,Sécurité civile,Sécurités,2,23,684102.62
+BG,161,Sécurité civile,Sécurités,3,31,363707406.10
+BG,161,Sécurité civile,Sécurités,3,32,10140383.08
+BG,161,Sécurité civile,Sécurités,5,51,136336226.96
+BG,161,Sécurité civile,Sécurités,5,52,11515246.24
+BG,161,Sécurité civile,Sécurités,5,53,2668545.00
+BG,161,Sécurité civile,Sécurités,6,61,34783151.51
+BG,161,Sécurité civile,Sécurités,6,62,53932.03
+BG,161,Sécurité civile,Sécurités,6,63,112382638.55
+BG,161,Sécurité civile,Sécurités,6,64,65192431.69
+BG,162,Interventions territoriales de l'État,Cohésion des territoires,3,31,6430395.70
+BG,162,Interventions territoriales de l'État,Cohésion des territoires,3,32,368500.00
+BG,162,Interventions territoriales de l'État,Cohésion des territoires,5,51,30895090.39
+BG,162,Interventions territoriales de l'État,Cohésion des territoires,6,62,9441890.59
+BG,162,Interventions territoriales de l'État,Cohésion des territoires,6,63,72658191.26
+BG,162,Interventions territoriales de l'État,Cohésion des territoires,6,64,10751499.34
+BG,163,Jeunesse et vie associative,"Sport, jeunesse et vie associative",2,21,5297427.75
+BG,163,Jeunesse et vie associative,"Sport, jeunesse et vie associative",2,22,749154.95
+BG,163,Jeunesse et vie associative,"Sport, jeunesse et vie associative",2,23,91537.72
+BG,163,Jeunesse et vie associative,"Sport, jeunesse et vie associative",3,31,60225423.08
+BG,163,Jeunesse et vie associative,"Sport, jeunesse et vie associative",3,32,544576337.00
+BG,163,Jeunesse et vie associative,"Sport, jeunesse et vie associative",6,62,1974867.00
+BG,163,Jeunesse et vie associative,"Sport, jeunesse et vie associative",6,63,15024108.32
+BG,163,Jeunesse et vie associative,"Sport, jeunesse et vie associative",6,64,205775440.42
+BG,164,Cour des comptes et autres juridictions financières,Conseil et contrôle de l'État,2,21,150626269.25
+BG,164,Cour des comptes et autres juridictions financières,Conseil et contrôle de l'État,2,22,78821941.11
+BG,164,Cour des comptes et autres juridictions financières,Conseil et contrôle de l'État,2,23,1463341.28
+BG,164,Cour des comptes et autres juridictions financières,Conseil et contrôle de l'État,3,31,28562525.43
+BG,164,Cour des comptes et autres juridictions financières,Conseil et contrôle de l'État,5,51,42215.97
+BG,164,Cour des comptes et autres juridictions financières,Conseil et contrôle de l'État,6,61,7000.00
+BG,164,Cour des comptes et autres juridictions financières,Conseil et contrôle de l'État,6,64,56489.20
+BG,165,Conseil d'État et autres juridictions administratives,Conseil et contrôle de l'État,2,21,282440027.19
+BG,165,Conseil d'État et autres juridictions administratives,Conseil et contrôle de l'État,2,22,153712982.50
+BG,165,Conseil d'État et autres juridictions administratives,Conseil et contrôle de l'État,2,23,3748866.62
+BG,165,Conseil d'État et autres juridictions administratives,Conseil et contrôle de l'État,3,31,74051491.89
+BG,165,Conseil d'État et autres juridictions administratives,Conseil et contrôle de l'État,5,51,53476831.97
+BG,165,Conseil d'État et autres juridictions administratives,Conseil et contrôle de l'État,5,52,3179982.55
+BG,166,Justice judiciaire,Justice,2,21,1915634026.48
+BG,166,Justice judiciaire,Justice,2,22,1108985363.71
+BG,166,Justice judiciaire,Justice,2,23,24446322.14
+BG,166,Justice judiciaire,Justice,3,31,1203153610.48
+BG,166,Justice judiciaire,Justice,3,32,45180992.25
+BG,166,Justice judiciaire,Justice,5,51,178236669.63
+BG,166,Justice judiciaire,Justice,5,52,1529941.71
+BG,166,Justice judiciaire,Justice,6,61,-397.19
+BG,166,Justice judiciaire,Justice,6,64,106912965.92
+BG,169,"Reconnaissance et réparation en faveur du monde combattant, mémoire et liens avec la Nation","Anciens combattants, mémoire et liens avec la Nation",3,31,58220782.09
+BG,169,"Reconnaissance et réparation en faveur du monde combattant, mémoire et liens avec la Nation","Anciens combattants, mémoire et liens avec la Nation",3,32,84669535.00
+BG,169,"Reconnaissance et réparation en faveur du monde combattant, mémoire et liens avec la Nation","Anciens combattants, mémoire et liens avec la Nation",5,51,658260.56
+BG,169,"Reconnaissance et réparation en faveur du monde combattant, mémoire et liens avec la Nation","Anciens combattants, mémoire et liens avec la Nation",6,61,1611539138.01
+BG,169,"Reconnaissance et réparation en faveur du monde combattant, mémoire et liens avec la Nation","Anciens combattants, mémoire et liens avec la Nation",6,63,959001.20
+BG,169,"Reconnaissance et réparation en faveur du monde combattant, mémoire et liens avec la Nation","Anciens combattants, mémoire et liens avec la Nation",6,64,12070786.10
+BG,169,"Reconnaissance et réparation en faveur du monde combattant, mémoire et liens avec la Nation","Anciens combattants, mémoire et liens avec la Nation",7,72,12290000.00
+BG,172,Recherches scientifiques et technologiques pluridisciplinaires,Recherche et enseignement supérieur,3,31,28010059.63
+BG,172,Recherches scientifiques et technologiques pluridisciplinaires,Recherche et enseignement supérieur,3,32,6022479928.00
+BG,172,Recherches scientifiques et technologiques pluridisciplinaires,Recherche et enseignement supérieur,5,51,1245760.00
+BG,172,Recherches scientifiques et technologiques pluridisciplinaires,Recherche et enseignement supérieur,5,53,105517428.85
+BG,172,Recherches scientifiques et technologiques pluridisciplinaires,Recherche et enseignement supérieur,6,61,936000.00
+BG,172,Recherches scientifiques et technologiques pluridisciplinaires,Recherche et enseignement supérieur,6,62,65396477.85
+BG,172,Recherches scientifiques et technologiques pluridisciplinaires,Recherche et enseignement supérieur,6,63,1083624.72
+BG,172,Recherches scientifiques et technologiques pluridisciplinaires,Recherche et enseignement supérieur,6,64,1673475626.89
+BG,172,Recherches scientifiques et technologiques pluridisciplinaires,Recherche et enseignement supérieur,7,72,3779238.53
+BG,174,"Énergie, climat et après-mines","Écologie, développement et mobilité durables",3,31,182435149.10
+BG,174,"Énergie, climat et après-mines","Écologie, développement et mobilité durables",3,32,15326050.00
+BG,174,"Énergie, climat et après-mines","Écologie, développement et mobilité durables",5,51,57228.01
+BG,174,"Énergie, climat et après-mines","Écologie, développement et mobilité durables",5,52,843086.04
+BG,174,"Énergie, climat et après-mines","Écologie, développement et mobilité durables",6,61,1108602536.31
+BG,174,"Énergie, climat et après-mines","Écologie, développement et mobilité durables",6,62,70927932.23
+BG,174,"Énergie, climat et après-mines","Écologie, développement et mobilité durables",6,63,4422887.61
+BG,174,"Énergie, climat et après-mines","Écologie, développement et mobilité durables",6,64,39018447.13
+BG,174,"Énergie, climat et après-mines","Écologie, développement et mobilité durables",7,72,1289900.00
+BG,175,Patrimoines,Culture,3,31,89723395.54
+BG,175,Patrimoines,Culture,3,32,515295560.00
+BG,175,Patrimoines,Culture,5,51,123880245.37
+BG,175,Patrimoines,Culture,5,52,944910.02
+BG,175,Patrimoines,Culture,5,53,265873747.00
+BG,175,Patrimoines,Culture,6,61,18817594.77
+BG,175,Patrimoines,Culture,6,62,56520984.60
+BG,175,Patrimoines,Culture,6,63,161880283.93
+BG,175,Patrimoines,Culture,6,64,43522337.11
+BG,176,Police nationale,Sécurités,2,21,6886689543.13
+BG,176,Police nationale,Sécurités,2,22,4747475688.00
+BG,176,Police nationale,Sécurités,2,23,69688526.47
+BG,176,Police nationale,Sécurités,3,31,1350465709.43
+BG,176,Police nationale,Sécurités,3,32,30548075.38
+BG,176,Police nationale,Sécurités,5,51,328282066.51
+BG,176,Police nationale,Sécurités,5,52,25095202.22
+BG,176,Police nationale,Sécurités,5,53,2300000.00
+BG,176,Police nationale,Sécurités,6,62,476026.06
+BG,176,Police nationale,Sécurités,6,63,29000000.01
+BG,176,Police nationale,Sécurités,6,64,10932549.59
+BG,176,Police nationale,Sécurités,7,71,754.05
+BG,176,Police nationale,Sécurités,7,72,8800000.00
+BG,177,"Hébergement, parcours vers le logement et insertion des personnes vulnérables",Cohésion des territoires,3,31,58635189.78
+BG,177,"Hébergement, parcours vers le logement et insertion des personnes vulnérables",Cohésion des territoires,5,52,3114140.52
+BG,177,"Hébergement, parcours vers le logement et insertion des personnes vulnérables",Cohésion des territoires,6,61,1780058.16
+BG,177,"Hébergement, parcours vers le logement et insertion des personnes vulnérables",Cohésion des territoires,6,62,43918709.20
+BG,177,"Hébergement, parcours vers le logement et insertion des personnes vulnérables",Cohésion des territoires,6,63,70347072.16
+BG,177,"Hébergement, parcours vers le logement et insertion des personnes vulnérables",Cohésion des territoires,6,64,2954522185.60
+BG,178,Préparation et emploi des forces,Défense,3,31,13474629175.49
+BG,178,Préparation et emploi des forces,Défense,3,32,71203491.71
+BG,178,Préparation et emploi des forces,Défense,4,43,803.89
+BG,178,Préparation et emploi des forces,Défense,5,51,1405126896.04
+BG,178,Préparation et emploi des forces,Défense,5,52,69764283.04
+BG,178,Préparation et emploi des forces,Défense,5,53,1725170.00
+BG,178,Préparation et emploi des forces,Défense,6,61,40899.67
+BG,178,Préparation et emploi des forces,Défense,6,62,1101209.83
+BG,178,Préparation et emploi des forces,Défense,6,63,252.27
+BG,178,Préparation et emploi des forces,Défense,6,64,548808408.11
+BG,180,Presse et médias,"Médias, livre et industries culturelles",3,31,23535331.52
+BG,180,Presse et médias,"Médias, livre et industries culturelles",6,62,286537912.00
+BG,180,Presse et médias,"Médias, livre et industries culturelles",6,63,15700.00
+BG,180,Presse et médias,"Médias, livre et industries culturelles",6,64,40491564.00
+BG,181,Prévention des risques,"Écologie, développement et mobilité durables",3,31,68548467.74
+BG,181,Prévention des risques,"Écologie, développement et mobilité durables",3,32,930659231.80
+BG,181,Prévention des risques,"Écologie, développement et mobilité durables",5,51,9134922.73
+BG,181,Prévention des risques,"Écologie, développement et mobilité durables",5,52,4691762.79
+BG,181,Prévention des risques,"Écologie, développement et mobilité durables",5,53,1820200.00
+BG,181,Prévention des risques,"Écologie, développement et mobilité durables",6,61,14435770.86
+BG,181,Prévention des risques,"Écologie, développement et mobilité durables",6,62,20891293.82
+BG,181,Prévention des risques,"Écologie, développement et mobilité durables",6,63,183097240.99
+BG,181,Prévention des risques,"Écologie, développement et mobilité durables",6,64,18014279.61
+BG,182,Protection judiciaire de la jeunesse,Justice,2,21,415036223.41
+BG,182,Protection judiciaire de la jeunesse,Justice,2,22,255431992.71
+BG,182,Protection judiciaire de la jeunesse,Justice,2,23,10553142.30
+BG,182,Protection judiciaire de la jeunesse,Justice,3,31,106383883.61
+BG,182,Protection judiciaire de la jeunesse,Justice,5,51,22349406.61
+BG,182,Protection judiciaire de la jeunesse,Justice,6,61,6793230.62
+BG,182,Protection judiciaire de la jeunesse,Justice,6,63,414500.00
+BG,182,Protection judiciaire de la jeunesse,Justice,6,64,290041771.89
+BG,183,Protection maladie,Santé,6,61,1216300000.00
+BG,185,Diplomatie culturelle et d'influence,Action extérieure de l'État,3,31,49305267.24
+BG,185,Diplomatie culturelle et d'influence,Action extérieure de l'État,3,32,439794318.00
+BG,185,Diplomatie culturelle et d'influence,Action extérieure de l'État,5,52,1054561.00
+BG,185,Diplomatie culturelle et d'influence,Action extérieure de l'État,6,61,67997673.54
+BG,185,Diplomatie culturelle et d'influence,Action extérieure de l'État,6,62,10024263.57
+BG,185,Diplomatie culturelle et d'influence,Action extérieure de l'État,6,63,77797.66
+BG,185,Diplomatie culturelle et d'influence,Action extérieure de l'État,6,64,56331482.29
+BG,190,"Recherche dans les domaines de l'énergie, du développement et de la mobilité durables",Recherche et enseignement supérieur,3,31,252720.00
+BG,190,"Recherche dans les domaines de l'énergie, du développement et de la mobilité durables",Recherche et enseignement supérieur,3,32,1515441236.00
+BG,190,"Recherche dans les domaines de l'énergie, du développement et de la mobilité durables",Recherche et enseignement supérieur,6,62,81779733.33
+BG,190,"Recherche dans les domaines de l'énergie, du développement et de la mobilité durables",Recherche et enseignement supérieur,6,64,1286035.19
+BG,190,"Recherche dans les domaines de l'énergie, du développement et de la mobilité durables",Recherche et enseignement supérieur,7,71,1201831.35
+BG,190,"Recherche dans les domaines de l'énergie, du développement et de la mobilité durables",Recherche et enseignement supérieur,7,72,14007269.00
+BG,191,Recherche duale (civile et militaire),Recherche et enseignement supérieur,3,32,120471372.00
+BG,191,Recherche duale (civile et militaire),Recherche et enseignement supérieur,5,53,12184720.00
+BG,192,Recherche et enseignement supérieur en matière économique et industrielle,Recherche et enseignement supérieur,3,32,326366582.96
+BG,192,Recherche et enseignement supérieur en matière économique et industrielle,Recherche et enseignement supérieur,5,53,5447991.00
+BG,192,Recherche et enseignement supérieur en matière économique et industrielle,Recherche et enseignement supérieur,6,61,8093224.00
+BG,192,Recherche et enseignement supérieur en matière économique et industrielle,Recherche et enseignement supérieur,6,62,25594998.77
+BG,192,Recherche et enseignement supérieur en matière économique et industrielle,Recherche et enseignement supérieur,6,64,2733826.57
+BG,193,Recherche spatiale,Recherche et enseignement supérieur,3,32,612084349.75
+BG,193,Recherche spatiale,Recherche et enseignement supérieur,5,53,68873318.12
+BG,193,Recherche spatiale,Recherche et enseignement supérieur,6,64,954748983.13
+BG,195,"Régimes de retraite des mines, de la SEITA et divers",Régimes sociaux et de retraite,6,61,12819.06
+BG,195,"Régimes de retraite des mines, de la SEITA et divers",Régimes sociaux et de retraite,6,64,1091341870.40
+BG,197,Régimes de retraite et de sécurité sociale des marins,Régimes sociaux et de retraite,3,32,12861259.00
+BG,197,Régimes de retraite et de sécurité sociale des marins,Régimes sociaux et de retraite,6,64,786219127.00
+BG,198,Régimes sociaux et de retraite des transports terrestres,Régimes sociaux et de retraite,6,64,4180328179.00
+BG,200,Remboursements et dégrèvements d'impôts d'État (crédits évaluatifs),Remboursements et dégrèvements,3,31,4432982745.84
+BG,200,Remboursements et dégrèvements d'impôts d'État (crédits évaluatifs),Remboursements et dégrèvements,6,61,27035928135.07
+BG,200,Remboursements et dégrèvements d'impôts d'État (crédits évaluatifs),Remboursements et dégrèvements,6,62,104720703773.80
+BG,200,Remboursements et dégrèvements d'impôts d'État (crédits évaluatifs),Remboursements et dégrèvements,6,64,654733292.86
+BG,201,Remboursements et dégrèvements d'impôts locaux (crédits évaluatifs),Remboursements et dégrèvements,3,31,21322436.08
+BG,201,Remboursements et dégrèvements d'impôts locaux (crédits évaluatifs),Remboursements et dégrèvements,6,62,1701278.87
+BG,201,Remboursements et dégrèvements d'impôts locaux (crédits évaluatifs),Remboursements et dégrèvements,6,63,4496850868.53
+BG,203,Infrastructures et services de transports,"Écologie, développement et mobilité durables",3,31,570664517.36
+BG,203,Infrastructures et services de transports,"Écologie, développement et mobilité durables",3,32,268090488.00
+BG,203,Infrastructures et services de transports,"Écologie, développement et mobilité durables",4,43,110.20
+BG,203,Infrastructures et services de transports,"Écologie, développement et mobilité durables",5,51,886863310.50
+BG,203,Infrastructures et services de transports,"Écologie, développement et mobilité durables",5,52,10267641.17
+BG,203,Infrastructures et services de transports,"Écologie, développement et mobilité durables",6,61,1614499.37
+BG,203,Infrastructures et services de transports,"Écologie, développement et mobilité durables",6,62,5948300545.14
+BG,203,Infrastructures et services de transports,"Écologie, développement et mobilité durables",6,63,369508613.33
+BG,203,Infrastructures et services de transports,"Écologie, développement et mobilité durables",6,64,229396799.34
+BG,204,"Prévention, sécurité sanitaire et offre de soins",Santé,2,21,1300000.00
+BG,204,"Prévention, sécurité sanitaire et offre de soins",Santé,3,31,67373098.04
+BG,204,"Prévention, sécurité sanitaire et offre de soins",Santé,3,32,57563561.82
+BG,204,"Prévention, sécurité sanitaire et offre de soins",Santé,6,61,38381844.00
+BG,204,"Prévention, sécurité sanitaire et offre de soins",Santé,6,62,3475850.49
+BG,204,"Prévention, sécurité sanitaire et offre de soins",Santé,6,63,40000.00
+BG,204,"Prévention, sécurité sanitaire et offre de soins",Santé,6,64,99158753.84
+BG,205,"Affaires maritimes, pêche et aquaculture","Écologie, développement et mobilité durables",3,31,64885576.21
+BG,205,"Affaires maritimes, pêche et aquaculture","Écologie, développement et mobilité durables",3,32,30276312.09
+BG,205,"Affaires maritimes, pêche et aquaculture","Écologie, développement et mobilité durables",5,51,22602494.50
+BG,205,"Affaires maritimes, pêche et aquaculture","Écologie, développement et mobilité durables",5,52,244428.88
+BG,205,"Affaires maritimes, pêche et aquaculture","Écologie, développement et mobilité durables",5,53,1286031.00
+BG,205,"Affaires maritimes, pêche et aquaculture","Écologie, développement et mobilité durables",6,61,1157054.58
+BG,205,"Affaires maritimes, pêche et aquaculture","Écologie, développement et mobilité durables",6,62,37593661.67
+BG,205,"Affaires maritimes, pêche et aquaculture","Écologie, développement et mobilité durables",6,63,7349682.86
+BG,205,"Affaires maritimes, pêche et aquaculture","Écologie, développement et mobilité durables",6,64,115586751.06
+BG,206,Sécurité et qualité sanitaires de l'alimentation,"Agriculture, alimentation, forêt et affaires rurales",2,21,237213409.72
+BG,206,Sécurité et qualité sanitaires de l'alimentation,"Agriculture, alimentation, forêt et affaires rurales",2,22,135283764.16
+BG,206,Sécurité et qualité sanitaires de l'alimentation,"Agriculture, alimentation, forêt et affaires rurales",2,23,3597778.62
+BG,206,Sécurité et qualité sanitaires de l'alimentation,"Agriculture, alimentation, forêt et affaires rurales",3,31,218318274.34
+BG,206,Sécurité et qualité sanitaires de l'alimentation,"Agriculture, alimentation, forêt et affaires rurales",3,32,76878059.00
+BG,206,Sécurité et qualité sanitaires de l'alimentation,"Agriculture, alimentation, forêt et affaires rurales",5,51,321920.23
+BG,206,Sécurité et qualité sanitaires de l'alimentation,"Agriculture, alimentation, forêt et affaires rurales",5,52,2483654.59
+BG,206,Sécurité et qualité sanitaires de l'alimentation,"Agriculture, alimentation, forêt et affaires rurales",5,53,2000000.00
+BG,206,Sécurité et qualité sanitaires de l'alimentation,"Agriculture, alimentation, forêt et affaires rurales",6,61,156810.71
+BG,206,Sécurité et qualité sanitaires de l'alimentation,"Agriculture, alimentation, forêt et affaires rurales",6,62,89121230.76
+BG,206,Sécurité et qualité sanitaires de l'alimentation,"Agriculture, alimentation, forêt et affaires rurales",6,63,17084232.22
+BG,206,Sécurité et qualité sanitaires de l'alimentation,"Agriculture, alimentation, forêt et affaires rurales",6,64,65659978.96
+BG,207,Sécurité et éducation routières,Sécurités,3,31,46603362.31
+BG,207,Sécurité et éducation routières,Sécurités,3,32,117050.00
+BG,207,Sécurité et éducation routières,Sécurités,5,51,1312161.59
+BG,207,Sécurité et éducation routières,Sécurités,5,52,3260896.17
+BG,207,Sécurité et éducation routières,Sécurités,6,61,2704026.75
+BG,207,Sécurité et éducation routières,Sécurités,6,62,133103.87
+BG,207,Sécurité et éducation routières,Sécurités,6,63,824520.18
+BG,207,Sécurité et éducation routières,Sécurités,6,64,5179631.20
+BG,209,Solidarité à l'égard des pays en développement,Aide publique au développement,3,31,24815976.65
+BG,209,Solidarité à l'égard des pays en développement,Aide publique au développement,5,51,14819.19
+BG,209,Solidarité à l'égard des pays en développement,Aide publique au développement,6,61,6586487.21
+BG,209,Solidarité à l'égard des pays en développement,Aide publique au développement,6,62,181305696.74
+BG,209,Solidarité à l'égard des pays en développement,Aide publique au développement,6,63,5784628.41
+BG,209,Solidarité à l'égard des pays en développement,Aide publique au développement,6,64,1647761231.69
+BG,212,Soutien de la politique de la défense,Défense,2,21,12183473677.31
+BG,212,Soutien de la politique de la défense,Défense,2,22,11018054738.02
+BG,212,Soutien de la politique de la défense,Défense,2,23,299059784.87
+BG,212,Soutien de la politique de la défense,Défense,3,31,1068770324.76
+BG,212,Soutien de la politique de la défense,Défense,3,32,129779875.00
+BG,212,Soutien de la politique de la défense,Défense,5,51,418116967.77
+BG,212,Soutien de la politique de la défense,Défense,5,52,40598554.66
+BG,212,Soutien de la politique de la défense,Défense,5,53,1282700.00
+BG,212,Soutien de la politique de la défense,Défense,6,61,1532904.31
+BG,212,Soutien de la politique de la défense,Défense,6,62,4074643.97
+BG,212,Soutien de la politique de la défense,Défense,6,63,2750283.04
+BG,212,Soutien de la politique de la défense,Défense,6,64,11455290.43
+BG,212,Soutien de la politique de la défense,Défense,7,72,15066034.00
+BG,214,Soutien de la politique de l'éducation nationale,Enseignement scolaire,2,21,1321711239.07
+BG,214,Soutien de la politique de l'éducation nationale,Enseignement scolaire,2,22,770006955.61
+BG,214,Soutien de la politique de l'éducation nationale,Enseignement scolaire,2,23,53708979.71
+BG,214,Soutien de la politique de l'éducation nationale,Enseignement scolaire,3,31,501468437.90
+BG,214,Soutien de la politique de l'éducation nationale,Enseignement scolaire,3,32,143773916.87
+BG,214,Soutien de la politique de l'éducation nationale,Enseignement scolaire,5,51,111847927.56
+BG,214,Soutien de la politique de l'éducation nationale,Enseignement scolaire,5,52,28315146.22
+BG,214,Soutien de la politique de l'éducation nationale,Enseignement scolaire,5,53,1280333.00
+BG,214,Soutien de la politique de l'éducation nationale,Enseignement scolaire,6,61,6514805.78
+BG,214,Soutien de la politique de l'éducation nationale,Enseignement scolaire,6,62,1264057.29
+BG,214,Soutien de la politique de l'éducation nationale,Enseignement scolaire,6,63,14421801.64
+BG,214,Soutien de la politique de l'éducation nationale,Enseignement scolaire,6,64,9457046.53
+BG,215,Conduite et pilotage des politiques de l'agriculture,"Agriculture, alimentation, forêt et affaires rurales",2,21,348970281.84
+BG,215,Conduite et pilotage des politiques de l'agriculture,"Agriculture, alimentation, forêt et affaires rurales",2,22,197709272.25
+BG,215,Conduite et pilotage des politiques de l'agriculture,"Agriculture, alimentation, forêt et affaires rurales",2,23,7914330.93
+BG,215,Conduite et pilotage des politiques de l'agriculture,"Agriculture, alimentation, forêt et affaires rurales",3,31,71015392.02
+BG,215,Conduite et pilotage des politiques de l'agriculture,"Agriculture, alimentation, forêt et affaires rurales",3,32,929106.00
+BG,215,Conduite et pilotage des politiques de l'agriculture,"Agriculture, alimentation, forêt et affaires rurales",5,51,3964176.48
+BG,215,Conduite et pilotage des politiques de l'agriculture,"Agriculture, alimentation, forêt et affaires rurales",5,52,2642577.21
+BG,215,Conduite et pilotage des politiques de l'agriculture,"Agriculture, alimentation, forêt et affaires rurales",6,61,1560259.99
+BG,215,Conduite et pilotage des politiques de l'agriculture,"Agriculture, alimentation, forêt et affaires rurales",6,62,65243.15
+BG,215,Conduite et pilotage des politiques de l'agriculture,"Agriculture, alimentation, forêt et affaires rurales",6,63,650793.39
+BG,215,Conduite et pilotage des politiques de l'agriculture,"Agriculture, alimentation, forêt et affaires rurales",6,64,1250627.34
+BG,216,Conduite et pilotage des politiques de l'intérieur,Administration générale et territoriale de l'État,2,21,508510568.72
+BG,216,Conduite et pilotage des politiques de l'intérieur,Administration générale et territoriale de l'État,2,22,337048634.86
+BG,216,Conduite et pilotage des politiques de l'intérieur,Administration générale et territoriale de l'État,2,23,15031947.64
+BG,216,Conduite et pilotage des politiques de l'intérieur,Administration générale et territoriale de l'État,3,31,551714547.88
+BG,216,Conduite et pilotage des politiques de l'intérieur,Administration générale et territoriale de l'État,3,32,36023261.92
+BG,216,Conduite et pilotage des politiques de l'intérieur,Administration générale et territoriale de l'État,5,51,415294641.08
+BG,216,Conduite et pilotage des politiques de l'intérieur,Administration générale et territoriale de l'État,5,52,46613679.37
+BG,216,Conduite et pilotage des politiques de l'intérieur,Administration générale et territoriale de l'État,5,53,43001279.00
+BG,216,Conduite et pilotage des politiques de l'intérieur,Administration générale et territoriale de l'État,6,61,101075.00
+BG,216,Conduite et pilotage des politiques de l'intérieur,Administration générale et territoriale de l'État,6,62,376592.00
+BG,216,Conduite et pilotage des politiques de l'intérieur,Administration générale et territoriale de l'État,6,63,35142405.70
+BG,216,Conduite et pilotage des politiques de l'intérieur,Administration générale et territoriale de l'État,6,64,37470921.65
+BG,216,Conduite et pilotage des politiques de l'intérieur,Administration générale et territoriale de l'État,6,65,277.56
+BG,217,"Conduite et pilotage des politiques de l'écologie, du développement et de la mobilité durables","Écologie, développement et mobilité durables",2,21,1669168164.07
+BG,217,"Conduite et pilotage des politiques de l'écologie, du développement et de la mobilité durables","Écologie, développement et mobilité durables",2,22,1173517263.28
+BG,217,"Conduite et pilotage des politiques de l'écologie, du développement et de la mobilité durables","Écologie, développement et mobilité durables",2,23,29365764.52
+BG,217,"Conduite et pilotage des politiques de l'écologie, du développement et de la mobilité durables","Écologie, développement et mobilité durables",3,31,166244224.34
+BG,217,"Conduite et pilotage des politiques de l'écologie, du développement et de la mobilité durables","Écologie, développement et mobilité durables",3,32,54719113.00
+BG,217,"Conduite et pilotage des politiques de l'écologie, du développement et de la mobilité durables","Écologie, développement et mobilité durables",5,51,14959947.69
+BG,217,"Conduite et pilotage des politiques de l'écologie, du développement et de la mobilité durables","Écologie, développement et mobilité durables",5,52,1068735.80
+BG,217,"Conduite et pilotage des politiques de l'écologie, du développement et de la mobilité durables","Écologie, développement et mobilité durables",5,53,3395608.00
+BG,217,"Conduite et pilotage des politiques de l'écologie, du développement et de la mobilité durables","Écologie, développement et mobilité durables",6,61,286234.00
+BG,217,"Conduite et pilotage des politiques de l'écologie, du développement et de la mobilité durables","Écologie, développement et mobilité durables",6,62,-947162.00
+BG,217,"Conduite et pilotage des politiques de l'écologie, du développement et de la mobilité durables","Écologie, développement et mobilité durables",6,64,8026730.89
+BG,218,Conduite et pilotage des politiques économiques et financières,Gestion des finances publiques,2,21,315403134.70
+BG,218,Conduite et pilotage des politiques économiques et financières,Gestion des finances publiques,2,22,203468244.06
+BG,218,Conduite et pilotage des politiques économiques et financières,Gestion des finances publiques,2,23,11600550.75
+BG,218,Conduite et pilotage des politiques économiques et financières,Gestion des finances publiques,3,31,409380628.62
+BG,218,Conduite et pilotage des politiques économiques et financières,Gestion des finances publiques,5,51,7453296.94
+BG,218,Conduite et pilotage des politiques économiques et financières,Gestion des finances publiques,5,52,15808527.14
+BG,218,Conduite et pilotage des politiques économiques et financières,Gestion des finances publiques,6,61,570865.24
+BG,218,Conduite et pilotage des politiques économiques et financières,Gestion des finances publiques,6,64,499001.31
+BG,218,Conduite et pilotage des politiques économiques et financières,Gestion des finances publiques,7,71,739025.00
+BG,219,Sport,"Sport, jeunesse et vie associative",2,21,78978331.03
+BG,219,Sport,"Sport, jeunesse et vie associative",2,22,50306947.24
+BG,219,Sport,"Sport, jeunesse et vie associative",2,23,571215.40
+BG,219,Sport,"Sport, jeunesse et vie associative",3,31,22212399.35
+BG,219,Sport,"Sport, jeunesse et vie associative",3,32,55595676.24
+BG,219,Sport,"Sport, jeunesse et vie associative",5,51,2689141.88
+BG,219,Sport,"Sport, jeunesse et vie associative",5,53,3589675.00
+BG,219,Sport,"Sport, jeunesse et vie associative",6,61,2442897.43
+BG,219,Sport,"Sport, jeunesse et vie associative",6,62,1332211.46
+BG,219,Sport,"Sport, jeunesse et vie associative",6,63,74654612.02
+BG,219,Sport,"Sport, jeunesse et vie associative",6,64,228090145.24
+BG,220,Statistiques et études économiques,Économie,2,21,246469569.42
+BG,220,Statistiques et études économiques,Économie,2,22,143629960.16
+BG,220,Statistiques et études économiques,Économie,2,23,3674934.33
+BG,220,Statistiques et études économiques,Économie,3,31,45366110.83
+BG,220,Statistiques et études économiques,Économie,5,51,2491248.75
+BG,220,Statistiques et études économiques,Économie,5,52,1011174.93
+BG,220,Statistiques et études économiques,Économie,6,63,23237271.50
+BG,220,Statistiques et études économiques,Économie,6,64,286000.00
+BG,220,Statistiques et études économiques,Économie,7,71,5200.00
+BG,224,Soutien aux politiques du ministère de la culture,Culture,2,21,455782987.40
+BG,224,Soutien aux politiques du ministère de la culture,Culture,2,22,282305222.05
+BG,224,Soutien aux politiques du ministère de la culture,Culture,2,23,8719105.71
+BG,224,Soutien aux politiques du ministère de la culture,Culture,3,31,74820128.19
+BG,224,Soutien aux politiques du ministère de la culture,Culture,3,32,12692801.00
+BG,224,Soutien aux politiques du ministère de la culture,Culture,5,51,3083759.40
+BG,224,Soutien aux politiques du ministère de la culture,Culture,5,53,758596.00
+BG,224,Soutien aux politiques du ministère de la culture,Culture,6,61,42400.00
+BG,224,Soutien aux politiques du ministère de la culture,Culture,6,62,3985654.98
+BG,224,Soutien aux politiques du ministère de la culture,Culture,6,63,433684.17
+BG,224,Soutien aux politiques du ministère de la culture,Culture,6,64,9032587.38
+BG,230,Vie de l'élève,Enseignement scolaire,2,21,3674251190.66
+BG,230,Vie de l'élève,Enseignement scolaire,2,22,1700308209.02
+BG,230,Vie de l'élève,Enseignement scolaire,2,23,44842659.77
+BG,230,Vie de l'élève,Enseignement scolaire,3,31,58206897.10
+BG,230,Vie de l'élève,Enseignement scolaire,3,32,904000.00
+BG,230,Vie de l'élève,Enseignement scolaire,5,51,6600.00
+BG,230,Vie de l'élève,Enseignement scolaire,6,61,788368366.03
+BG,230,Vie de l'élève,Enseignement scolaire,6,62,72402135.00
+BG,230,Vie de l'élève,Enseignement scolaire,6,63,1523324516.71
+BG,230,Vie de l'élève,Enseignement scolaire,6,64,86356948.41
+BG,231,Vie étudiante,Recherche et enseignement supérieur,3,31,3171402.34
+BG,231,Vie étudiante,Recherche et enseignement supérieur,3,32,588824460.00
+BG,231,Vie étudiante,Recherche et enseignement supérieur,5,51,148402.85
+BG,231,Vie étudiante,Recherche et enseignement supérieur,5,53,93987171.23
+BG,231,Vie étudiante,Recherche et enseignement supérieur,6,61,2492851127.45
+BG,231,Vie étudiante,Recherche et enseignement supérieur,6,62,4020484.00
+BG,231,Vie étudiante,Recherche et enseignement supérieur,6,63,839191.20
+BG,231,Vie étudiante,Recherche et enseignement supérieur,6,64,19588478.15
+BG,231,Vie étudiante,Recherche et enseignement supérieur,7,72,2359999.34
+BG,232,Vie politique,Administration générale et territoriale de l'État,2,21,5023197.57
+BG,232,Vie politique,Administration générale et territoriale de l'État,2,22,1543121.30
+BG,232,Vie politique,Administration générale et territoriale de l'État,2,23,141346.99
+BG,232,Vie politique,Administration générale et territoriale de l'État,3,31,34098168.53
+BG,232,Vie politique,Administration générale et territoriale de l'État,5,51,7722.76
+BG,232,Vie politique,Administration générale et territoriale de l'État,5,52,3055975.35
+BG,232,Vie politique,Administration générale et territoriale de l'État,6,63,362413.42
+BG,232,Vie politique,Administration générale et territoriale de l'État,6,64,64807133.74
+BG,235,Sûreté nucléaire et radioprotection,"Écologie, développement et mobilité durables",2,21,143289674.27
+BG,235,Sûreté nucléaire et radioprotection,"Écologie, développement et mobilité durables",2,22,64844568.28
+BG,235,Sûreté nucléaire et radioprotection,"Écologie, développement et mobilité durables",2,23,6078431.83
+BG,235,Sûreté nucléaire et radioprotection,"Écologie, développement et mobilité durables",3,31,122904750.84
+BG,235,Sûreté nucléaire et radioprotection,"Écologie, développement et mobilité durables",5,51,17090610.26
+BG,235,Sûreté nucléaire et radioprotection,"Écologie, développement et mobilité durables",5,52,243724.36
+BG,235,Sûreté nucléaire et radioprotection,"Écologie, développement et mobilité durables",6,63,369725.00
+BG,235,Sûreté nucléaire et radioprotection,"Écologie, développement et mobilité durables",6,64,1118275.00
+BG,235,Sûreté nucléaire et radioprotection,"Écologie, développement et mobilité durables",7,71,1487.95
+BG,302,Facilitation et sécurisation des échanges,Gestion des finances publiques,2,21,824140583.18
+BG,302,Facilitation et sécurisation des échanges,Gestion des finances publiques,2,22,511148193.27
+BG,302,Facilitation et sécurisation des échanges,Gestion des finances publiques,2,23,8330530.40
+BG,302,Facilitation et sécurisation des échanges,Gestion des finances publiques,3,31,248902197.99
+BG,302,Facilitation et sécurisation des échanges,Gestion des finances publiques,5,51,45342843.01
+BG,302,Facilitation et sécurisation des échanges,Gestion des finances publiques,5,52,20844153.19
+BG,302,Facilitation et sécurisation des échanges,Gestion des finances publiques,6,61,3036093.02
+BG,302,Facilitation et sécurisation des échanges,Gestion des finances publiques,6,62,42586182.22
+BG,302,Facilitation et sécurisation des échanges,Gestion des finances publiques,6,64,24511102.08
+BG,303,Immigration et asile,"Immigration, asile et intégration",3,31,214782152.11
+BG,303,Immigration et asile,"Immigration, asile et intégration",3,32,110152885.00
+BG,303,Immigration et asile,"Immigration, asile et intégration",5,51,33011979.35
+BG,303,Immigration et asile,"Immigration, asile et intégration",5,52,18475755.03
+BG,303,Immigration et asile,"Immigration, asile et intégration",5,53,5302785.00
+BG,303,Immigration et asile,"Immigration, asile et intégration",6,61,314770099.68
+BG,303,Immigration et asile,"Immigration, asile et intégration",6,62,126157867.27
+BG,303,Immigration et asile,"Immigration, asile et intégration",6,63,2825136.28
+BG,303,Immigration et asile,"Immigration, asile et intégration",6,64,886601650.83
+BG,304,Inclusion sociale et protection des personnes,"Solidarité, insertion et égalité des chances",2,21,2159677.63
+BG,304,Inclusion sociale et protection des personnes,"Solidarité, insertion et égalité des chances",3,31,12944846.89
+BG,304,Inclusion sociale et protection des personnes,"Solidarité, insertion et égalité des chances",3,32,19790598.54
+BG,304,Inclusion sociale et protection des personnes,"Solidarité, insertion et égalité des chances",6,61,12855378817.99
+BG,304,Inclusion sociale et protection des personnes,"Solidarité, insertion et égalité des chances",6,62,114289690.16
+BG,304,Inclusion sociale et protection des personnes,"Solidarité, insertion et égalité des chances",6,63,526670571.40
+BG,304,Inclusion sociale et protection des personnes,"Solidarité, insertion et égalité des chances",6,64,1041476583.85
+BG,305,Stratégies économiques,Économie,2,21,107342870.99
+BG,305,Stratégies économiques,Économie,2,22,34676762.30
+BG,305,Stratégies économiques,Économie,2,23,1248097.63
+BG,305,Stratégies économiques,Économie,3,31,278692710.01
+BG,305,Stratégies économiques,Économie,5,51,183822.28
+BG,305,Stratégies économiques,Économie,6,62,269259162.04
+BG,305,Stratégies économiques,Économie,6,63,4000.00
+BG,305,Stratégies économiques,Économie,6,64,22146482.57
+BG,308,Protection des droits et libertés,Direction de l'action du Gouvernement,2,21,45511609.11
+BG,308,Protection des droits et libertés,Direction de l'action du Gouvernement,2,22,18929628.85
+BG,308,Protection des droits et libertés,Direction de l'action du Gouvernement,2,23,801961.67
+BG,308,Protection des droits et libertés,Direction de l'action du Gouvernement,3,31,20531447.04
+BG,308,Protection des droits et libertés,Direction de l'action du Gouvernement,5,51,92273.24
+BG,308,Protection des droits et libertés,Direction de l'action du Gouvernement,5,52,70130.00
+BG,308,Protection des droits et libertés,Direction de l'action du Gouvernement,6,61,500.00
+BG,308,Protection des droits et libertés,Direction de l'action du Gouvernement,6,64,49212155.04
+BG,308,Protection des droits et libertés,Direction de l'action du Gouvernement,7,71,2250.00
+BG,310,Conduite et pilotage de la politique de la justice,Justice,2,21,162336824.19
+BG,310,Conduite et pilotage de la politique de la justice,Justice,2,22,77959124.95
+BG,310,Conduite et pilotage de la politique de la justice,Justice,2,23,4870648.67
+BG,310,Conduite et pilotage de la politique de la justice,Justice,3,31,401964060.66
+BG,310,Conduite et pilotage de la politique de la justice,Justice,3,32,29493112.00
+BG,310,Conduite et pilotage de la politique de la justice,Justice,5,51,3545318.79
+BG,310,Conduite et pilotage de la politique de la justice,Justice,5,52,30000607.46
+BG,310,Conduite et pilotage de la politique de la justice,Justice,5,53,467776.00
+BG,310,Conduite et pilotage de la politique de la justice,Justice,6,61,2339.07
+BG,310,Conduite et pilotage de la politique de la justice,Justice,6,62,365279.48
+BG,310,Conduite et pilotage de la politique de la justice,Justice,6,64,3873995.82
+BG,310,Conduite et pilotage de la politique de la justice,Justice,7,72,401625.00
+BG,334,Livre et industries culturelles,"Médias, livre et industries culturelles",3,31,12052569.94
+BG,334,Livre et industries culturelles,"Médias, livre et industries culturelles",3,32,269724838.13
+BG,334,Livre et industries culturelles,"Médias, livre et industries culturelles",5,51,771174.79
+BG,334,Livre et industries culturelles,"Médias, livre et industries culturelles",5,53,35757588.00
+BG,334,Livre et industries culturelles,"Médias, livre et industries culturelles",6,62,5709792.00
+BG,334,Livre et industries culturelles,"Médias, livre et industries culturelles",6,63,1478364.00
+BG,334,Livre et industries culturelles,"Médias, livre et industries culturelles",6,64,17413134.65
+BG,335,Conseil supérieur de la magistrature,Justice,2,21,2596525.14
+BG,335,Conseil supérieur de la magistrature,Justice,2,22,814948.70
+BG,335,Conseil supérieur de la magistrature,Justice,2,23,20092.75
+BG,335,Conseil supérieur de la magistrature,Justice,3,31,2327563.98
+BG,335,Conseil supérieur de la magistrature,Justice,5,52,22812.00
+BG,343,Plan France Très haut débit,Économie,3,31,2533839.91
+BG,343,Plan France Très haut débit,Économie,3,32,3000000.00
+BG,343,Plan France Très haut débit,Économie,6,61,1000000.00
+BG,343,Plan France Très haut débit,Économie,6,63,201178886.35
+BG,344,Fonds de soutien relatif aux prêts et contrats financiers structurés à risque,Engagements financiers de l'État,3,31,38405.45
+BG,344,Fonds de soutien relatif aux prêts et contrats financiers structurés à risque,Engagements financiers de l'État,6,63,177678345.00
+BG,345,Service public de l'énergie,"Écologie, développement et mobilité durables",3,31,849485.23
+BG,345,Service public de l'énergie,"Écologie, développement et mobilité durables",3,32,177391425.00
+BG,345,Service public de l'énergie,"Écologie, développement et mobilité durables",6,62,9536850674.11
+BG,348,Performance et résilience des bâtiments de l'État et de ses opérateurs,Transformation et fonction publiques,3,31,27990825.28
+BG,348,Performance et résilience des bâtiments de l'État et de ses opérateurs,Transformation et fonction publiques,3,32,1994206.48
+BG,348,Performance et résilience des bâtiments de l'État et de ses opérateurs,Transformation et fonction publiques,5,51,134579078.37
+BG,348,Performance et résilience des bâtiments de l'État et de ses opérateurs,Transformation et fonction publiques,5,52,672377.16
+BG,348,Performance et résilience des bâtiments de l'État et de ses opérateurs,Transformation et fonction publiques,5,53,62217008.31
+BG,348,Performance et résilience des bâtiments de l'État et de ses opérateurs,Transformation et fonction publiques,6,64,1080901.00
+BG,348,Performance et résilience des bâtiments de l'État et de ses opérateurs,Transformation et fonction publiques,7,72,10738147.79
+BG,349,Transformation publique,Transformation et fonction publiques,3,31,36643093.35
+BG,349,Transformation publique,Transformation et fonction publiques,3,32,3010000.00
+BG,349,Transformation publique,Transformation et fonction publiques,5,51,1334224.55
+BG,349,Transformation publique,Transformation et fonction publiques,5,52,9137782.76
+BG,349,Transformation publique,Transformation et fonction publiques,6,63,88720.00
+BG,349,Transformation publique,Transformation et fonction publiques,6,64,3054896.66
+BG,350,Jeux olympiques et paralympiques 2024,"Sport, jeunesse et vie associative",3,31,94760.50
+BG,350,Jeux olympiques et paralympiques 2024,"Sport, jeunesse et vie associative",3,32,2542754.00
+BG,350,Jeux olympiques et paralympiques 2024,"Sport, jeunesse et vie associative",5,51,3750000.00
+BG,350,Jeux olympiques et paralympiques 2024,"Sport, jeunesse et vie associative",6,62,3469511.53
+BG,350,Jeux olympiques et paralympiques 2024,"Sport, jeunesse et vie associative",6,63,-5637429.00
+BG,350,Jeux olympiques et paralympiques 2024,"Sport, jeunesse et vie associative",6,64,-16405325.00
+BG,354,Administration territoriale de l'État,Administration générale et territoriale de l'État,1,10,3.81
+BG,354,Administration territoriale de l'État,Administration générale et territoriale de l'État,2,21,1267451155.16
+BG,354,Administration territoriale de l'État,Administration générale et territoriale de l'État,2,22,761450408.67
+BG,354,Administration territoriale de l'État,Administration générale et territoriale de l'État,2,23,23735022.69
+BG,354,Administration territoriale de l'État,Administration générale et territoriale de l'État,3,31,502757350.03
+BG,354,Administration territoriale de l'État,Administration générale et territoriale de l'État,3,32,13515.04
+BG,354,Administration territoriale de l'État,Administration générale et territoriale de l'État,5,51,52933716.95
+BG,354,Administration territoriale de l'État,Administration générale et territoriale de l'État,5,52,1572903.07
+BG,354,Administration territoriale de l'État,Administration générale et territoriale de l'État,5,53,3000000.00
+BG,354,Administration territoriale de l'État,Administration générale et territoriale de l'État,6,63,296355.20
+BG,354,Administration territoriale de l'État,Administration générale et territoriale de l'État,6,64,29534294.98
+BG,355,Charge de la dette de SNCF Réseau reprise par l'État (crédits évaluatifs),Engagements financiers de l'État,4,43,687275916.23
+BG,361,Transmission des savoirs et démocratisation de la culture,Culture,3,31,3684105.63
+BG,361,Transmission des savoirs et démocratisation de la culture,Culture,3,32,266980344.00
+BG,361,Transmission des savoirs et démocratisation de la culture,Culture,5,51,113899.45
+BG,361,Transmission des savoirs et démocratisation de la culture,Culture,5,52,33898.66
+BG,361,Transmission des savoirs et démocratisation de la culture,Culture,5,53,35440959.00
+BG,361,Transmission des savoirs et démocratisation de la culture,Culture,6,61,44062761.00
+BG,361,Transmission des savoirs et démocratisation de la culture,Culture,6,62,202451775.45
+BG,361,Transmission des savoirs et démocratisation de la culture,Culture,6,63,61994951.30
+BG,361,Transmission des savoirs et démocratisation de la culture,Culture,6,64,135396897.54
+BG,361,Transmission des savoirs et démocratisation de la culture,Culture,7,72,5800000.00
+BG,362,Écologie,Plan de relance,3,31,15205819.01
+BG,362,Écologie,Plan de relance,5,51,87320979.18
+BG,362,Écologie,Plan de relance,5,52,8330.84
+BG,362,Écologie,Plan de relance,6,62,478107626.77
+BG,362,Écologie,Plan de relance,6,63,227094603.39
+BG,362,Écologie,Plan de relance,6,64,364631244.41
+BG,362,Écologie,Plan de relance,7,72,42707648.81
+BG,363,Compétitivité,Plan de relance,3,31,45321289.73
+BG,363,Compétitivité,Plan de relance,5,51,12697804.03
+BG,363,Compétitivité,Plan de relance,5,52,7212376.30
+BG,363,Compétitivité,Plan de relance,6,61,207535.76
+BG,363,Compétitivité,Plan de relance,6,62,156799335.07
+BG,363,Compétitivité,Plan de relance,6,63,5137156.57
+BG,363,Compétitivité,Plan de relance,6,64,43912343.45
+BG,365,Renforcement des fonds propres de l'Agence française de développement,Aide publique au développement,3,31,145000000.00
+BG,368,Conduite et pilotage de la transformation et de la fonction publiques,Transformation et fonction publiques,2,21,34823024.79
+BG,368,Conduite et pilotage de la transformation et de la fonction publiques,Transformation et fonction publiques,2,22,15494275.66
+BG,368,Conduite et pilotage de la transformation et de la fonction publiques,Transformation et fonction publiques,2,23,655637.97
+BG,379,Reversement à la Sécurité sociale des recettes de la Facilité pour la relance et la résilience (FRR) européenne au titre du volet «Ségur investissement» du plan national de relance et de résilience (PNRR),Santé,6,62,-173500000.00
+BG,379,Reversement à la Sécurité sociale des recettes de la Facilité pour la relance et la résilience (FRR) européenne au titre du volet «Ségur investissement» du plan national de relance et de résilience (PNRR),Santé,6,64,227500000.00
+BG,380,Fonds d'accélération de la transition écologique dans les territoires,"Écologie, développement et mobilité durables",3,31,3712500.54
+BG,380,Fonds d'accélération de la transition écologique dans les territoires,"Écologie, développement et mobilité durables",3,32,3675472.89
+BG,380,Fonds d'accélération de la transition écologique dans les territoires,"Écologie, développement et mobilité durables",5,51,1281000.00
+BG,380,Fonds d'accélération de la transition écologique dans les territoires,"Écologie, développement et mobilité durables",6,61,238173.49
+BG,380,Fonds d'accélération de la transition écologique dans les territoires,"Écologie, développement et mobilité durables",6,62,104827494.79
+BG,380,Fonds d'accélération de la transition écologique dans les territoires,"Écologie, développement et mobilité durables",6,63,652982122.42
+BG,380,Fonds d'accélération de la transition écologique dans les territoires,"Écologie, développement et mobilité durables",6,64,42473082.87
+BG,381,Allègements du coût du travail en agriculture (TODE-AG),"Agriculture, alimentation, forêt et affaires rurales",6,62,422985964.00
+BG,384,Fonds de solidarité pour le développement,Aide publique au développement,6,62,70000000.00
+BG,384,Fonds de solidarité pour le développement,Aide publique au développement,6,64,668000000.00
+BG,385,Jeux olympiques et paralympiques d'hiver 2030,"Sport, jeunesse et vie associative",3,32,1830417.00
+BG,385,Jeux olympiques et paralympiques d'hiver 2030,"Sport, jeunesse et vie associative",5,51,5045807.00
+BG,385,Jeux olympiques et paralympiques d'hiver 2030,"Sport, jeunesse et vie associative",6,62,258759.00
+BG,385,Jeux olympiques et paralympiques d'hiver 2030,"Sport, jeunesse et vie associative",6,63,1164417.00
+BG,385,Jeux olympiques et paralympiques d'hiver 2030,"Sport, jeunesse et vie associative",6,64,600000.00
+BG,421,Soutien des progrès de l'enseignement et de la recherche,Investir pour la France de 2030,6,64,156250253.00
+BG,422,Valorisation de la recherche,Investir pour la France de 2030,3,31,190000000.00
+BG,422,Valorisation de la recherche,Investir pour la France de 2030,6,62,622151.00
+BG,422,Valorisation de la recherche,Investir pour la France de 2030,6,64,4869977.00
+BG,423,Accélération de la modernisation des entreprises,Investir pour la France de 2030,3,31,100000000.00
+BG,423,Accélération de la modernisation des entreprises,Investir pour la France de 2030,6,62,-45417025.00
+BG,423,Accélération de la modernisation des entreprises,Investir pour la France de 2030,6,64,4600000.00
+BG,423,Accélération de la modernisation des entreprises,Investir pour la France de 2030,7,71,-22999541.00
+BG,424,Financement des investissements stratégiques,Investir pour la France de 2030,3,31,385261927.20
+BG,424,Financement des investissements stratégiques,Investir pour la France de 2030,5,51,8392070.55
+BG,424,Financement des investissements stratégiques,Investir pour la France de 2030,5,52,8746752.08
+BG,424,Financement des investissements stratégiques,Investir pour la France de 2030,6,62,1654757946.19
+BG,424,Financement des investissements stratégiques,Investir pour la France de 2030,6,63,4315529.28
+BG,424,Financement des investissements stratégiques,Investir pour la France de 2030,6,64,33442681.12
+BG,425,Financement structurel des écosystèmes d'innovation,Investir pour la France de 2030,6,62,520409225.00
+BG,425,Financement structurel des écosystèmes d'innovation,Investir pour la France de 2030,6,64,298400000.00
+BG,501,Présidence de la République,Pouvoirs publics,1,10,122563852.00
+BG,511,Assemblée nationale,Pouvoirs publics,1,10,607647569.00
+BG,521,Sénat,Pouvoirs publics,1,10,353470900.00
+BG,531,Conseil constitutionnel,Pouvoirs publics,1,10,17930000.00
+BG,533,Cour de justice de la République,Pouvoirs publics,1,10,984000.00
+BG,541,La Chaîne parlementaire,Pouvoirs publics,1,10,35245822.00
+CAS,723,Opérations immobilières et entretien des bâtiments de l'État,Gestion du patrimoine immobilier de l'État,,,267595026.06
+CAS,731,Opérations en capital intéressant les participations financières de l'État,Participations financières de l'État,,,3395825863.53
+CAS,732,Désendettement de l'État et d'établissements publics de l'État,Participations financières de l'État,,,3004185.00
+CAS,741,Pensions civiles et militaires de retraite et allocations temporaires d'invalidité,Pensions,,,2235782.64
+CAS,741,Pensions civiles et militaires de retraite et allocations temporaires d'invalidité,Pensions,2,,65969605399.09
+CAS,742,Ouvriers des établissements industriels de l'État,Pensions,,,6576712.83
+CAS,742,Ouvriers des établissements industriels de l'État,Pensions,2,,2097430503.98
+CAS,743,Pensions militaires d'invalidité et des victimes de guerre et autres pensions,Pensions,,,1243835803.53
+CAS,743,Pensions militaires d'invalidité et des victimes de guerre et autres pensions,Pensions,2,,17612964.63
+CAS,751,Structures et dispositifs de sécurité routière,Contrôle de la circulation et du stationnement routiers,,,330642668.92
+CAS,753,Contrôle et modernisation de la politique de la circulation et du stationnement routiers,Contrôle de la circulation et du stationnement routiers,,,26180665.00
+CAS,754,"Contribution à l'équipement des collectivités territoriales pour l'amélioration des transports en commun, de la sécurité et de la circulation routières",Contrôle de la circulation et du stationnement routiers,,,778345457.89
+CAS,755,Désendettement de l'État,Contrôle de la circulation et du stationnement routiers,,,728774385.00
+CAS,775,Développement et transfert en agriculture,Développement agricole et rural,,,65884756.82
+CAS,776,Recherche appliquée et innovation en agriculture,Développement agricole et rural,,,72810652.02
+CAS,793,Électrification rurale,Financement des aides aux collectivités pour l'électrification rurale,,,366314231.53
+CAS,794,"Opérations de maîtrise de la demande d'électricité, de production d'électricité par des énergies renouvelables ou de production de proximité dans les zones non interconnectées",Financement des aides aux collectivités pour l'électrification rurale,,,8249898.95
+CCF,821,"Avances à l'Agence de services et de paiement, au titre du préfinancement des aides communautaires de la politique agricole commune",Prêts et avances à divers services de l'État ou organismes gérant des services publics,,,6809630000.00
+CCF,823,Avances à des organismes distincts de l'État et gérant des services publics,Prêts et avances à divers services de l'État ou organismes gérant des services publics,,,59100000.00
+CCF,830,Prêts à FranceAgriMer au titre des préfinancements de fonds européens,Prêts et avances à divers services de l'État ou organismes gérant des services publics,,,40000000.00
+CCF,833,"Avances sur le montant des impositions revenant aux régions, départements, communes, établissements et divers organismes","Avances aux collectivités territoriales et aux collectivités régies par les articles 73, 74 et 76 de la Constitution",,,129938149243.58
+CCF,834,Avances remboursables de droits de mutation à titre onéreux destinées à soutenir les départements et d’autres collectivités affectés par les conséquences économiques de l’épidémie de la Covid-19,"Avances aux collectivités territoriales et aux collectivités régies par les articles 73, 74 et 76 de la Constitution",,,-103288.00
+CCF,841,France Télévisions,Avances à l'audiovisuel public,,,2505827000.00
+CCF,842,ARTE France,Avances à l'audiovisuel public,,,297905328.00
+CCF,843,Radio France,Avances à l'audiovisuel public,,,652133908.00
+CCF,844,France Médias Monde,Avances à l'audiovisuel public,,,313818794.00
+CCF,845,Institut national de l'audiovisuel,Avances à l'audiovisuel public,,,104961144.00
+CCF,847,TV5 Monde,Avances à l'audiovisuel public,,,84934339.00
+CCF,851,Prêts du Trésor à des États étrangers en vue de faciliter la vente de biens et de services concourant au développement du commerce extérieur de la France,Prêts à des États étrangers,,,445246560.27
+CCF,852,Prêts à des États étrangers pour consolidation de dettes envers la France,Prêts à des États étrangers,,,288932042.80
+CCF,853,Prêts à l'Agence française de développement en vue de favoriser le développement économique et social dans des États étrangers,Prêts à des États étrangers,,,145000000.00
+CCF,862,Prêts pour le développement économique et social,Prêts et avances à des particuliers ou à des organismes privés,,,159650000.00
+CCF,869,Prêts à la société concessionnaire de la liaison express entre Paris et l'aéroport Paris-Charles de Gaulle,Prêts et avances à des particuliers ou à des organismes privés,,,200802915.94

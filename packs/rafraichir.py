@@ -308,7 +308,7 @@ def main(noms: list[str]) -> int:
     donnees = differences(depart)
     apres = _mesurer_a_part() if donnees else resultats
     texte = rapport(donnees, resultats, apres, echecs)
-    cartes.noter(cartes.comparer(resultats.get("cartes", {}), apres.get("cartes", {})))
+    cartes.noter(cartes.comparer(resultats.get("cartes", {}), apres.get("cartes", {})), apres.get("cartes"))
     RAPPORT.parent.mkdir(exist_ok=True)
     RAPPORT.write_text(texte, encoding="utf-8", newline="\n")
     print(texte)

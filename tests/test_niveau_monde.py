@@ -4,7 +4,7 @@ from ecran.niveau_monde import ANNEES, POSTES_SERVICES, PRIVE, PUBLIC, niveau_mo
 from packs import flux_publics
 from packs.fr.exterieur import SERVICES
 
-STATUTS = {"publie", "calcule", "prorata"}
+STATUTS = {"publie", "calcule", "estime", "inconnu"}
 
 
 @pytest.fixture(scope="module")
