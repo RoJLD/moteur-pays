@@ -29,10 +29,11 @@ def hors_deficit(apu: dict[int, AnneeAPU]) -> dict[int, float]:
     return {a: (x.dette - apu[a - 1].dette + x.solde) / x.pib for a, x in apu.items() if a - 1 in apu}
 
 
-def _prolonger(apu: dict[int, AnneeAPU], depart: int, horizon: int, ajout: float) -> float:
+def _prolonger(apu: dict[int, AnneeAPU], depart: int, horizon: int, ajout: float, depots: float = 0.0) -> float:
     ratio = apu[depart].dette / apu[depart].pib
     for a in range(depart + 1, depart + horizon + 1):
-        ratio = ratio * apu[a - 1].pib / apu[a].pib - apu[a].solde / apu[a].pib + ajout
+        recul_pib = apu[a - 1].pib / apu[a].pib
+        ratio = ratio * recul_pib - apu[a].solde / apu[a].pib + ajout + depots * (1 - recul_pib)
     return ratio
 
 
@@ -41,21 +42,28 @@ def _erreur(ecarts: Iterable[float]) -> Erreur:
     return Erreur(mean(map(abs, points)), mean(points), len(points))
 
 
-def recul(apu: dict[int, AnneeAPU], horizon: int) -> dict[str, Erreur]:
-    """The error under each assumption: the deficit alone, or the pace of the years just before added to it."""
+def recul(apu: dict[int, AnneeAPU], horizon: int, depots: dict[int, float] | None = None) -> dict[str, Erreur]:
+    """The error under each assumption: the deficit alone, or the pace of the years just before added to it.
+
+    With `depots`, the government's cash and deposits as a share of GDP, a third one: it borrows what keeps that share where
+    it stood at the start.
+    """
     passe = hors_deficit(apu)
     departs = [a for a in sorted(apu) if a + horizon in apu and sum(x <= a for x in passe) >= RECUL_MINIMAL]
     if not departs:
         raise ValueError("not enough years to look back")
 
-    def ecart(depart: int, ajout: float) -> float:
+    def ecart(depart: int, ajout: float, garde: float = 0.0) -> float:
         fin = apu[depart + horizon]
-        return _prolonger(apu, depart, horizon, ajout) - fin.dette / fin.pib
+        return _prolonger(apu, depart, horizon, ajout, garde) - fin.dette / fin.pib
 
     def rythme(depart: int) -> float:
         return mean([passe[a] for a in sorted(passe) if a <= depart][-RECENTES:])
 
-    return {
+    essais = {
         "deficit_seul": _erreur(ecart(a, 0.0) for a in departs),
         "rythme_recent": _erreur(ecart(a, rythme(a)) for a in departs),
     }
+    if depots is not None:
+        essais["depots_gardes"] = _erreur(ecart(a, 0.0, depots[a]) for a in departs)
+    return essais

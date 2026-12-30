@@ -39,6 +39,20 @@ def charger_pack(nom: str) -> ModuleType:
     return import_module(f"packs.{nom}.pack")
 
 
+def depots(nom_pack: str) -> dict[int, float]:
+    """What the government holds in cash and deposits each year, share of GDP."""
+    pack = charger_pack(nom_pack)
+    if hasattr(pack, "depots"):  # a pack without sector accounts reads it elsewhere
+        return pack.depots()
+    c = pack.charger()
+    return {a: x["S13"]["F2"][0] / c.apu[a].pib for a, x in c.stocks.items() if a in c.apu}
+
+
+def pour_garder(part: float, croissance: float) -> float:
+    """What must be added in a year, share of GDP, for a holding to stay `part` of a GDP that grows."""
+    return part * croissance / (1 + croissance)
+
+
 def base(nom_pack: str, fin: int | None = None, p: Parametres = ORIGINE) -> tuple[Depart, Trajectoire]:
     """The pack's starting point and calibration; `fin` extends the projection, its last values held.
 
@@ -55,6 +69,17 @@ def base(nom_pack: str, fin: int | None = None, p: Parametres = ORIGINE) -> tupl
         connus = {int(x): v / 100 for x, v in k[nom].items() if x.isdigit()}
         return tuple(connus[max((c for c in connus if c <= x), default=min(connus))] for x in annees)
 
+    def placements() -> tuple[float, ...]:
+        """Amounts written year by year, plus what keeps the cash cushion's weight in the economy (`depots_gardes`, in %)."""
+        s = k.get("placements", {})
+        ecrits = serie("placements") if any(x.isdigit() for x in s) else ()
+        if not s.get("depots_gardes"):
+            return ecrits
+        connus = depots(nom_pack)
+        part = s["depots_gardes"] / 100 * connus[max(connus)]
+        coussin = (pour_garder(part, g) for g in serie("croissance_nominale"))
+        return tuple(x + y for x, y in zip(ecrits or (0.0,) * len(annees), coussin, strict=True))
+
     indexee = k["prix_indexation"]["part_indexee"] / 100 if "prix_indexation" in k else 0.0
     vise = {int(x): v / 100 for x, v in k["deficit_vise"].items() if x.isdigit()}
     depart = Depart(
@@ -68,7 +93,7 @@ def base(nom_pack: str, fin: int | None = None, p: Parametres = ORIGINE) -> tupl
         serie("taux_long"),
         serie("taux_court"),
         tuple(vise.get(x) for x in annees),
-        serie("placements") if "placements" in k else (),
+        placements(),
         tuple(indexee * x for x in serie("prix_indexation")) if indexee else (),
     )
     return depart, trajectoire

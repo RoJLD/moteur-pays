@@ -35,6 +35,7 @@ source = "OCDE, Perspectives n° 120, taux à dix ans (extrait perspectives)"
 source = "OCDE, Perspectives n° 120, taux à trois mois (extrait perspectives)"
 
 [placements]  # borrowed beyond the deficit, in % of GDP; the last year holds from then on
+depots_gardes = 100  # in % of the cash and deposits the government holds: 100 keeps their weight in the economy, 0 borrows nothing for them
 2026 = 1.2
-source = "Excédent de la sécurité sociale en 2025, supposé constant (extrait apu). Il est placé par les fonds de retraite et ne rembourse pas la dette"
+source = "Excédent de la sécurité sociale en 2025, supposé constant (extrait apu). Il est placé par les fonds de retraite et ne rembourse pas la dette. S'y ajoute de quoi garder aux dépôts de l'État leur poids dans le PIB (extrait stocks), ce qui rapproche des années passées (python lancer.py recul)"
 limite = "Cet excédent baisse depuis 2012 avec le vieillissement, et il n'explique pas toute la hausse passée de la dette"

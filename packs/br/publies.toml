@@ -32,7 +32,7 @@ source = "Trésor brésilien : https://cdn.tesouro.gov.br/sistemas-internos/apex
 [dette_attendue]
 annee = 2031
 ratio = 105.3
-note = "Le déficit visé est celui du FMI ; la croissance et le taux court sont ceux de l'OCDE"
+note = "Le déficit visé est celui du FMI ; la croissance et le taux court sont ceux de l'OCDE. L'écart vient surtout des dépôts de l'État : ils gardent ici leur poids dans l'économie, alors que le FMI prévoit qu'il y puise"
 source = "FMI, octobre 2026 : https://www.imf.org/external/datamapper/GGXWDG_NGDP"
 
 [choc]

@@ -34,3 +34,8 @@ limite = "L'OCDE ne prévoit pas de taux long pour le Brésil. Garder l'écart d
 2027 = 11.1
 2028 = 9.9
 source = "OCDE, Perspectives n° 120, taux à trois mois (extrait perspectives)"
+
+[placements]  # borrowed beyond the deficit
+depots_gardes = 100  # in % of the cash and deposits the government holds: 100 keeps their weight in the economy, 0 borrows nothing for them
+source = "Dépôts des administrations selon le FMI (extrait depots). Leur poids dans le PIB est supposé constant : essayée sur les années passées, cette hypothèse divise l'erreur à cinq ans par trois (python lancer.py recul)"
+limite = "L'encours est le dernier publié, avec deux à trois ans de retard. Le FMI prévoit au contraire que l'État puise dans cette réserve pour emprunter moins, https://www.imf.org/-/media/files/publications/cr/2026/english/1braea2026001.pdf"
