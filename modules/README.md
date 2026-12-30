@@ -107,7 +107,7 @@ euro of GDP in the first quarter and 1.32 over twenty. In French data from 1980 
 find 1.1, then 0.5, with a 68 % interval of about -0.4 to 1.5: how long the effect lasts is not known.
 
 It starts a little more slowly than the annual circuit: their yearly averages differ by up to 0.23 point of GDP for 1 point of
-measure. Averaging the quarters instead of keeping an annual circuit was tried: GDP is then as good, but prices drift further from
+measure. Averaging the quarters instead of keeping an annual circuit was tried: GDP is then no closer, and prices drift further from
 Mésange after five years, 2.5 % against 0.4 ten years after a CSG cut. So the quarters are shown for the first five years only.
 The date when an effect changes sign is fragile: for `reformes/tva-contre-prime.toml`, activity falls below its path in 2035 for
 one and at the end of 2032 for the other, by less than 0.01 % at first, and each correction of the circuit moved that date by years.
