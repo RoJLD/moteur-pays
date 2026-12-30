@@ -54,6 +54,7 @@ class Comportements:
     vitesse_investissement: float
     vitesse_emploi: float
     vitesse_salaires: float
+    vitesse_indexation: float  # share of the gap between consumer and producer prices that wages stop following
     vitesse_prix: float
     vitesse_tva: float  # share of a VAT change found in prices the first year; the rest follows costs
     vitesse_commerce: float
@@ -121,6 +122,7 @@ class Etat:
     salaires: float = 0.0
     prix: float = 0.0  # of what is made in the country
     prix_consommation: float = 0.0
+    indexation: float = 0.0  # gap between consumer and producer prices that wages still follow
     prix_tva: float = 0.0  # part of a VAT change already in prices
     competitivite: float = 0.0  # export prices, as buyers abroad have come to feel them
     substitution_importations: float = 0.0
@@ -153,7 +155,11 @@ def annee_suivante(eco: Economie, c: Comportements, avant: Etat, m: dict[str, fl
     for _ in range(ESSAIS):
         chomage = -c.retour_au_travail * e.emploi
         productivite = e.pib - e.emploi
-        salaires = _vers(avant.salaires, e.prix_consommation + productivite - c.chomage_salaires * chomage, c.vitesse_salaires)
+        # A rise in consumer prices alone, VAT for one, lifts wages at first; in the end they follow what firms sell.
+        nouvel_ecart = (e.prix_consommation - e.prix) - (avant.prix_consommation - avant.prix)
+        indexation = (1 - c.vitesse_indexation) * (avant.indexation + nouvel_ecart)
+        cible = e.prix + indexation + productivite - c.chomage_salaires * chomage
+        salaires = _vers(avant.salaires, cible, c.vitesse_salaires)
         cout = salaires + cotisations
         prix = _vers(avant.prix, cout - c.productivite_prix * productivite, c.vitesse_prix)
         prix_uses = {u: (1 - eco.importe[u]) * prix for u in eco.uses}  # import prices do not move
@@ -183,6 +189,7 @@ def annee_suivante(eco: Economie, c: Comportements, avant: Etat, m: dict[str, fl
             salaires=salaires,
             prix=prix,
             prix_consommation=prix_uses["menages"],
+            indexation=indexation,
             prix_tva=tva,
             competitivite=competitivite,
             substitution_importations=substitution,

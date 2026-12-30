@@ -48,10 +48,10 @@ source = "Mésange 2017 : 0,33 pour le travail qualifié, 0,68 pour le peu quali
 
 [chomage_salaires]
 nom = "Salaire réel perdu quand le chômage est plus haut d'un point, à long terme (%)"
-valeur = 1.0
-plage = [0.47, 1.49]
+valeur = 1.8
+plage = [1.49, 1.98]
 origine = "étude"
-source = "Mésange 2017 : 0,47 pour le travail peu qualifié, 1,49 pour le qualifié ; valeur au milieu"
+source = "Mésange 2017, partie 3 : 1,49 pour le travail peu qualifié, 1,98 pour le qualifié, 1,8 en moyenne pondérée"
 
 [prix_exportations]
 nom = "Exportations perdues quand leur prix monte de 1 % (%)"
@@ -82,13 +82,13 @@ origine = "calée"
 
 [retour_au_travail]
 nom = "Part des emplois créés qui fait baisser le chômage"
-valeur = 0.91
+valeur = 0.67
 plage = [0.5, 1.0]
 origine = "calée"
 
 [vitesse_consommation]
 nom = "Part de l'écart de consommation comblée en un an"
-valeur = 0.77
+valeur = 0.81
 plage = [0.1, 1.0]
 origine = "calée"
 
@@ -100,19 +100,26 @@ origine = "calée"
 
 [vitesse_emploi]
 nom = "Part de l'écart d'emploi comblée en un an"
-valeur = 0.48
+valeur = 0.58
 plage = [0.1, 1.0]
 origine = "calée"
 
 [vitesse_salaires]
 nom = "Part de l'écart de salaire comblée en un an"
-valeur = 0.54
+valeur = 0.38
 plage = [0.05, 1.0]
 origine = "calée"
 
+[vitesse_indexation]
+nom = "Part de l'écart entre prix à la consommation et prix de production que les salaires cessent de suivre en un an"
+valeur = 0.4
+plage = [0.0, 1.0]
+origine = "étude"
+source = "Mésange 2017, partie 3 : les salaires y suivent d'abord les prix à la consommation, puis seulement les prix de valeur ajoutée, sans la TVA. Rythme tiré des deux équations de salaire, voir circuit_trimestre.toml ; 0 : ils suivraient toujours les prix à la consommation"
+
 [vitesse_prix]
 nom = "Part de l'écart de prix comblée en un an"
-valeur = 0.36
+valeur = 0.34
 plage = [0.05, 1.0]
 origine = "calée"
 
@@ -124,6 +131,6 @@ origine = "choix"
 
 [vitesse_commerce]
 nom = "Part de l'effet des prix sur le commerce extérieur visible en un an"
-valeur = 0.69
+valeur = 0.81
 plage = [0.1, 1.0]
 origine = "calée"

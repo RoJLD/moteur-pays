@@ -58,6 +58,15 @@ publie = [
 ]
 lecture = "Salaire qualifié puis non qualifié : prix +1 %, productivité +1 %, chômage +1 point (signe retourné)"
 
+# `equations`: pull of the long run in each wage equation, then its two coefficients on past wages, which speed it up.
+[vitesses.vitesse_indexation]
+nom = "Part de l'écart entre prix à la consommation et prix de production que les salaires cessent de suivre en un trimestre"
+valeur = 0.12
+origine = "étude"
+publie = []
+equations = [[0.05, 0.34, 0.21], [0.08, 0.24, 0.15]]
+lecture = "Équations de salaire, travail qualifié puis non qualifié : rappel vers les prix de valeur ajoutée, divisé par 1 moins l'inertie ; moyenne des deux"
+
 [vitesses.vitesse_prix]
 nom = "Part de l'écart de prix comblée en un trimestre"
 valeur = 0.14
