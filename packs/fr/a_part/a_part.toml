@@ -1,0 +1,167 @@
+# What the map shows beside its flows: amounts that must not be added to them, or that say how far to trust them.
+#
+# [panneaux.<code>]: one table under a level. `niveau` and `source` place it, `titre`, `texte` and `note` are its words, where
+# {names} are the totals that `ecran/panneaux.py` computes for it. `colonnes` are its headers. The amounts come from `extraits/`,
+# but for `fraude`, whose few figures are copied from the reports named here.
+
+[panneaux.niches]
+niveau = "public"
+source = "niches"
+annee = 2025
+jeu = "projet-de-loi-relatif-aux-resultats-de-la-gestion-et-portant-approbation-des-comptes-de-lannee-plrg-{annee}"
+piece = "listdepfisc_plrn_{annee}csv"
+titre_source = "Dépenses fiscales, projet de loi relatif aux résultats de la gestion de {annee}"
+titre = "Les niches fiscales de {annee} coûtent environ {total}"
+texte = "Une niche fiscale est un impôt que l'État renonce à prendre : cet argent n'entre jamais, il est donc absent du diagramme. Sur {n} niches, {chiffrees} ont un montant. {sans} n'en ont pas, parce que personne n'a pu le calculer ou le donner."
+note = "Chaque montant est une estimation de l'administration, faite niche par niche. Leur somme n'est qu'un ordre de grandeur : supprimer une niche change le coût des autres et la conduite de ceux qui en profitent."
+colonnes = ["Niche fiscale", "{annee}", "{avant}", "Impôt", "Mission de l'État"]
+resume = "Par impôt"
+chercher = "Chercher une niche, un impôt ou une mission"
+sans_mission = "Sans mission"
+[panneaux.niches.champs]
+numero = "Numero_de_depense_fiscale"
+nom = "Libelle_de_la_depense_fiscale"
+impot = "Impot"
+mission = "Mission_principale"
+avant = "Montant_N-1_definitif_(millions)"
+montant = "Montant_N_actualise_(millions)"
+# What the source writes instead of an amount. `sans_montant` counts it among those nobody could give.
+[panneaux.niches.signes]
+"ε" = { nom = "Moins de 0,5 M€" }
+"nc" = { nom = "Non chiffré", sans_montant = true }
+"N/A" = { nom = "Non renseigné", sans_montant = true }
+"-" = { nom = "Aucun effet" }
+# The tax of the map that a niche lowers, by the name the source gives it.
+[panneaux.niches.impots]
+"Impôt sur le revenu" = "taxe_1110_L1"
+"Impôt sur les sociétés" = "taxe_1210_L1"
+"Taxe sur la valeur ajoutée" = "taxe_5111_L1"
+"Accise sur les énergies" = "taxe_5121_L1"
+"Taxe d'habitation" = "taxe_4110_L1"
+"Cotisation foncière des entreprises" = "taxe_6100_L20"
+"Cotisation sur la valeur ajoutée des entreprises" = "taxe_5113_L2"
+
+[panneaux.associations]
+niveau = "public"
+source = "associations"
+annee = 2023
+jeu = "plf25-donnees-de-l-annexe-jaune-effort-financier-de-l-etat-en-faveur-des-associations"
+titre_source = "Subventions de l'État aux associations en {annee}, annexe au projet de loi de finances pour 2025"
+seuil = 23000  # euros a year: above, the law asks for an agreement between the State and the association
+titre = "En {annee}, l'État a versé {total} aux associations et fondations"
+texte = "Voici les {n} qui ont reçu au moins {seuil}, soit {part} de cet argent. {petites} autres ont reçu moins. Ces montants sont déjà compris dans les dépenses de l'État : ne les ajoutez pas au diagramme."
+note = "La liste est celle de l'annexe officielle : elle compte aussi quelques organismes d'un autre genre, comme l'Association internationale de développement, qui dépend de la Banque mondiale. Les communes, départements et régions versent aussi des subventions, qui ne sont pas dans cette liste. {sans_numero} vont à des bénéficiaires sans numéro d'identification : le même peut alors apparaître sous plusieurs noms."
+colonnes = ["Bénéficiaire", "{annee}", "Programme de l'État"]
+resume = "Par programme"
+chercher = "Chercher une association ou un programme"
+autres_programmes = "{programme}, et {n} autre{s}"
+sans_nom = "Programme {code}"
+
+[panneaux.fraude]
+niveau = "public"
+source = "fraude_sociale+fraude_tva+controle_fiscal"
+titre = "Ce que coûte la fraude, on ne le sait que par morceaux"
+texte = "Aucune publication ne chiffre toute la fraude fiscale. Voici les estimations officielles qui existent, puis ce que les contrôles ont trouvé et fait payer. Aucune ne se place dans le diagramme."
+note = "Ces lignes ne s'additionnent pas : elles n'ont ni la même année, ni le même contenu, et certaines mêlent la fraude et les erreurs."
+colonnes = ["Ce qui est mesuré", "Nature", "Période", "Montant"]
+[panneaux.fraude.natures]
+estime = "Estimation"
+constate = "Constaté"
+# `montant` is one figure, or the two ends of a range, in billions of euros.
+[[panneaux.fraude.lignes]]
+nom = "Fraude sociale : cotisations non payées, prestations, professionnels de santé"
+nature = "estime"
+periode = "Évaluation de janvier 2026"
+montant = 14
+source = "fraude_sociale"
+[[panneaux.fraude.lignes]]
+nom = "Cotisations non payées des micro-entrepreneurs, en plus de la ligne précédente"
+nature = "estime"
+periode = "Évaluation de janvier 2026"
+montant = [1.4, 1.8]
+source = "fraude_sociale"
+[[panneaux.fraude.lignes]]
+nom = "TVA non déclarée, par erreur ou par fraude, sans les entreprises qui ne déclarent rien"
+nature = "estime"
+periode = "Étude de septembre 2024"
+montant = [6, 10]
+source = "fraude_tva"
+[[panneaux.fraude.lignes]]
+nom = "Impôts et pénalités réclamés après un contrôle fiscal"
+nature = "constate"
+periode = "2025"
+montant = 17.1
+source = "controle_fiscal"
+[[panneaux.fraude.lignes]]
+nom = "Encaissé par l'État après un contrôle fiscal"
+nature = "constate"
+periode = "2025"
+montant = 11.4
+source = "controle_fiscal"
+[[panneaux.fraude.lignes]]
+nom = "Fraude sociale détectée (« plus de 2 milliards »)"
+nature = "constate"
+periode = "2024"
+montant = 2
+source = "fraude_sociale"
+[[panneaux.fraude.lignes]]
+nom = "Fraude sociale récupérée"
+nature = "constate"
+periode = "2024"
+montant = 0.68
+source = "fraude_sociale"
+
+[panneaux.ecarts]
+niveau = "monde"
+source = "bdp+reste_du_monde"
+titre = "Deux sources officielles, deux montants : les écarts de {annee}"
+texte = "La Banque de France et l'Insee mesurent les mêmes échanges chacun à leur façon. L'explication est déduite des chiffres eux-mêmes, année par année : elle dit à quoi l'écart ressemble, sans en prouver la cause."
+note = "La carte retient la Banque de France. Un écart est positif quand elle donne plus que l'Insee."
+colonnes = ["Échange", "Banque de France", "Insee", "Écart", "À quoi il ressemble"]
+# How a gap is read, in this order. All the amounts are in billions of euros.
+[panneaux.ecarts.regles]
+accord = 0.1  # below this, the two sources agree
+accord_part = 0.001  # or below this share of the amount
+compense = 0.6  # two opposite gaps at least this close in size are one amount put in two places
+recul = 4  # other years looked at, the earlier ones first, to tell a revision or a lasting difference
+[panneaux.ecarts.textes]
+accord = "Les deux sources s'accordent."
+compense = "S'annule à {part} avec l'écart inverse sur « {autre} » : le même argent semble rangé à deux endroits. Resteraient {reste}."
+revision = "Les deux sources s'accordaient les {recul} années d'avant : l'une semble révisée avant l'autre."
+durable = "Du même côté les {recul} années les plus proches : une différence de méthode, plutôt qu'une erreur."
+inexplique = "Inexpliqué : il change de sens ou de taille selon les années."
+[panneaux.ecarts.table]
+titre = "Échanges de la France avec le reste du monde dans les comptes nationaux, annuel"
+jeu = "OECD.SDD.NAD,DSD_NASEC10@DF_TABLE14,1.1"
+cle = "A.{{pays}}.S2.S1.C+D.{operations}...XDC...."
+debut = "2015"
+# One exchange: `bdp` lists the items of the balance of payments it adds up, by sector, side and item; `comptes` the side and the
+# operation of the national accounts, seen from abroad; `avec` the line whose gap may be the other half of this one.
+[panneaux.ecarts.lignes]
+biens_vendus = { nom = "Biens vendus", bdp = ["S1.C.G"], comptes = ["D", "P61"], avec = "services_vendus" }
+services_vendus = { nom = "Services vendus", bdp = ["S1.C.S"], comptes = ["D", "P62"], avec = "biens_vendus" }
+exportations = { nom = "Biens et services vendus", bdp = ["S1.C.G", "S1.C.S"], comptes = ["D", "P6"] }
+biens_achetes = { nom = "Biens achetés", bdp = ["S1.D.G"], comptes = ["C", "P71"], avec = "services_achetes" }
+services_achetes = { nom = "Services achetés", bdp = ["S1.D.S"], comptes = ["C", "P72"], avec = "biens_achetes" }
+importations = { nom = "Biens et services achetés", bdp = ["S1.D.G", "S1.D.S"], comptes = ["C", "P7"] }
+salaires_recus = { nom = "Salaires reçus de l'étranger", bdp = ["S1.C.D1"], comptes = ["D", "D1"] }
+salaires_verses = { nom = "Salaires versés à l'étranger", bdp = ["S1.D.D1"], comptes = ["C", "D1"] }
+cooperation_versee = { nom = "Coopération internationale versée", bdp = ["S13.D.D74"], comptes = ["C", "D74"] }
+cooperation_recue = { nom = "Coopération internationale reçue", bdp = ["S13.C.D74"], comptes = ["D", "D74"] }
+
+# Sources copied by hand. A new edition is asked for by a [[guet]] of `packs/cartes/sources.toml`.
+[sources.fraude_sociale]
+titre = "Note annuelle de suivi et d'évaluation des fraudes sociales, janvier 2026"
+producteur = "Haut Conseil du financement de la protection sociale"
+url = "https://www.strategie-plan.gouv.fr/files/files/Publications/2026/2026-01-13%20-%20HCFiPS%20-%20note%20annuelle%20fraude%20sociale/HCFIPS%20-%20Synth%C3%A8se%20Fraude%20sociale%202025%20-%20Version%20finalis%C3%A9e_0.pdf"
+extrait_le = "2026-12-30"
+[sources.fraude_tva]
+titre = "Le manque à gagner de TVA en France, septembre 2024"
+producteur = "Direction générale des finances publiques"
+url = "https://www.impots.gouv.fr/dgfip-analyses-le-manque-gagner-de-tva-en-france"
+extrait_le = "2026-12-30"
+[sources.controle_fiscal]
+titre = "Bilan 2025 du contrôle fiscal, avril 2026"
+producteur = "Ministère de l'Économie et des Finances"
+url = "https://www.economie.gouv.fr/node/3240064"
+extrait_le = "2026-12-30"

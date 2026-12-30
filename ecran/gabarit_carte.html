@@ -57,6 +57,7 @@ ul{margin:0 auto;padding:0;list-style:none}li{padding:8px 0;border-top:1px solid
 <section id="s-affectees"><h2>Qui touche une taxe à soi</h2><p><span>La liste des taxes affectées du projet de budget pour 2024, bénéficiaire par bénéficiaire. Ce sont des prévisions, dans d'autres termes que la carte : ne les additionnez pas avec elle.</span></p>
 <div class="filtres"><label for="cherche-a">Chercher une taxe ou un bénéficiaire<input type="search" id="cherche-a" autocomplete="off"></label></div>
 <div class="haut"><table id="affectees"></table></div></section>
+<div id="s-panneaux"></div>
 <section id="s-mesure"></section>
 <section class="wash"><h2>Ce qui n'est pas publié</h2><div class="pair" id="absents"></div></section>
 <section><h2 id="t-fraicheur"></h2><div id="fraicheur"></div></section>
@@ -194,7 +195,7 @@ function entete(){
   }else if(V.entetes)[$('titre').textContent,$('chapeau').textContent]=V.entetes[annee];
   else{$('titre').textContent=V.titre;$('chapeau').textContent=''}
 }
-const nomDuLien=l=>{const[f,c]=l.split(':');return niveauService(D.niveaux.service,f,c)?.noeuds.service.nom||''};
+const nomDuLien=l=>{const[f,c]=l.split(':');const nom=niveauService(D.niveaux.service,f,c)?.noeuds.service.nom||'';return nom&&nom===N.service?.nom?`${nom} (${D.niveaux.service.familles[f].nom})`:nom};
 function services(){
   const S=D.niveaux.service,q=$('cherche-s').value,f=$('famille').value,{total,trouves}=chercher(S,q,f,q?24:9);
   const tete=(!q&&(!f||f==='hopitaux'))?`<button type="button" data-niveau="service" data-noeud="hopitaux:ensemble">${esc(S.familles.hopitaux.ensemble.nom)}<small>${S.familles.hopitaux.ensemble.annee}</small></button>`:'';
@@ -227,8 +228,12 @@ function tout(){
   const lec=V.lectures;lecture=lec?[voulue,...Object.keys(lec)].find(c=>lec[c]?.annees.includes(annee)):'';
   if(choix&&(!N[choix]||!lisible(choix)))choix='';ouverts=ouverts.map(c=>c&&N[c]&&lisible(c)?c:'');
   let W=V;ecarts={};if(essaye()){const x=changer(V,annee,essai.taxes,essai.vers);W=x.niveau;ecarts=x.ecarts}
-  L=lireCarte(W,annee,lecture);R=reserver(L);bandeau();$('defiler').hidden=V.annees.length<2;$('o-annee').textContent=annee;$('annee').value=annee;boutons();entete();carte();fiche();monde();entre();inventaire();$('s-mesure').innerHTML=panneauMesure(D,V,L,code,annee,lecture,{n,esc,montant,barres,jour});
+  L=lireCarte(W,annee,lecture);R=reserver(L);bandeau();$('defiler').hidden=V.annees.length<2;$('o-annee').textContent=annee;$('annee').value=annee;boutons();entete();carte();fiche();monde();panneauxVus();entre();inventaire();$('s-mesure').innerHTML=panneauMesure(D,V,L,code,annee,lecture,{n,esc,montant,barres,jour});
 }
+const outilsP={n,esc,montant,plat,barres};
+// Kept while only a choice changes, so that a search under way is not lost.
+let dessine='';
+const panneauxVus=()=>{const k=code+annee;if(k===dessine)return;dessine=k;$('s-panneaux').innerHTML=panneaux(V,annee,outilsP)};
 const monde=()=>{$('s-monde').innerHTML=code==='monde'?panneauxMonde(V,annee,quoi,{n,esc}):''};
 const jour=x=>x.split('-').reverse().join('/');
 const jusqua=x=>{const[a,q]=x.split('-Q');return q?`jusqu'au ${q==='1'?'1er':q+'e'} trimestre ${a}`:`jusqu'à ${esc(a)}`};
@@ -268,6 +273,7 @@ document.addEventListener('click',ev=>{
 });
 $('annee').oninput=ev=>{arreter();annee=+ev.target.value;tout()};$('cherche').oninput=inventaire;$('genre').onchange=inventaire;$('cherche-a').oninput=affectees;$('cherche-s').oninput=services;$('famille').onchange=services;
 document.addEventListener('input',ev=>{if(ev.target.id==='essai')$('o-essai').textContent=(+ev.target.value>0?'+':'')+n(+ev.target.value)+'\u00a0%'});
+document.addEventListener('input',ev=>{const c=ev.target.dataset.panneau;if(c)$('t-'+c).innerHTML=tableauPanneau(V.panneaux[c],annee,ev.target.value,outilsP)});
 document.addEventListener('change',ev=>{const i=ev.target.id;if(i==='essai')essai.taxes={...essai.taxes,[choix]:+ev.target.value};else if(i==='vers')essai.vers=ev.target.value;else if(i==='cent')somme100=Math.min(1e7,Math.max(1,+ev.target.value||100));else return;tout();$(i)?.focus()});
 document.addEventListener('pointermove',ev=>{const t=ev.target.closest?.('[data-t]'),b=$('bulle');b.hidden=!t;if(t){b.textContent=t.dataset.t;b.style.left=Math.min(ev.clientX+14,innerWidth-b.offsetWidth-8)+'px';b.style.top=Math.min(ev.clientY+14,innerHeight-b.offsetHeight-8)+'px'}});
 let large=innerWidth;addEventListener('resize',()=>{if(innerWidth!==large){large=innerWidth;carte()}});

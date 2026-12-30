@@ -12,6 +12,7 @@ investissements = ["exterieur", "fr/exterieur", "investissements"]
 creanciers = ["exterieur", "fr/exterieur", "creanciers"]
 comptes = ["flux", "fr/flux", "administrations"]
 union = ["monde", "monde", "budget_union"]
+reste_du_monde = ["a_part", "fr/a_part", "reste_du_monde"]
 
 [sources.economie]
 secteurs = ["economie", "fr/economie", "secteurs"]
@@ -20,6 +21,8 @@ consommation = ["economie", "fr/economie", "consommation"]
 [sources.public]
 taxes = ["argent_public", "fr/argent_public", "recettes"]
 fonctions = ["argent_public", "fr/argent_public", "fonctions"]
+niches = ["a_part", "fr/a_part", "niches"]
+associations = ["a_part", "fr/a_part", "associations"]
 comptes = ["flux", "fr/flux", "administrations"]
 
 [sources.service]
@@ -163,3 +166,45 @@ nom = "Comptes des services d'incendie et de secours"
 lue = 2025
 site = "https://data.ofgl.fr"
 exercices = "ofgl-base-sdis"
+
+[[guet]]
+niveau = "public"
+source = "niches"
+nom = "Dépenses fiscales, projet de loi relatif aux résultats de la gestion"
+lue = 2025
+motif = '(?:.*-)?plrg-(\d{4})'
+
+[[guet]]
+niveau = "public"
+source = "associations"
+nom = "Subventions de l'État aux associations, annexe au projet de loi de finances"
+lue = 2025
+motif = 'plf[_-]?(\d{4}|\d{2})[_-]donnees-de-l-annexe-jaune.*associations'
+
+[[guet]]
+niveau = "public"
+source = "fraude_sociale"
+nom = "Note annuelle du Haut Conseil sur les fraudes sociales"
+lue = 2026
+attendue = 2027-02-01
+
+[[guet]]
+niveau = "public"
+source = "fraude_tva"
+nom = "Manque à gagner de TVA, étude de la DGFiP"
+lue = 2024
+attendue = 2027-09-01
+
+[[guet]]
+niveau = "public"
+source = "controle_fiscal"
+nom = "Bilan annuel du contrôle fiscal"
+lue = 2025
+attendue = 2027-05-01
+
+[[guet]]
+niveau = "service"
+source = "securite_sociale"
+nom = "Comptes de la Sécurité sociale, projet de loi qui les approuve"
+lue = 2025
+attendue = 2027-07-01

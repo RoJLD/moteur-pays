@@ -358,8 +358,22 @@ note = "Services départementaux d'incendie et de secours (Sdis). Paris et Marse
 source = "Comptes des services départementaux d'incendie et de secours en {annee}"
 jeux = [{ jeu = "ofgl-base-sdis", code = "siren", nom = "nom_dep", lieu = "code_dep" }]
 
+[familles.securite_sociale]
+nom = "Sécurité sociale, dépenses réelles"
+annee = 2025
+note = "Comptes de 2025 des régimes de base et du Fonds de solidarité vieillesse, tels que présentés au Parlement. Les branches se versent de l'argent entre elles : leurs totaux ne s'additionnent pas."
+fichier = "branches_2025.csv"
+operations = { OTR = "Recettes de l'année", OTE = "Dépenses de l'année" }
+detail = "branches"
+[familles.securite_sociale.source]
+titre = "Comptes de la Sécurité sociale de 2025, rapport du Sénat sur le projet de loi qui les approuve"
+producteur = "Sénat, commission des affaires sociales"
+url = "https://www.senat.fr/rap/a25-747/a25-747_mono.html"
+extrait_le = "2026-12-30"
+
 [familles.branches]
-nom = "Sécurité sociale"
+nom = "Sécurité sociale, budget détaillé"
+fichier = "branches_2026.csv"
 prevu = true
 annee = 2026
 note = "Prévisions du projet de loi de financement de la Sécurité sociale pour 2026, régimes de base."
@@ -371,6 +385,8 @@ extrait_le = "2026-12-27"
 
 [absents]
 "Les hôpitaux après 2015" = "Les comptes de chaque hôpital existent, mais la dernière publication ouverte porte sur 2015. Pour 2024, la carte donne l'ensemble des hôpitaux publics."
+"Le détail des comptes de 2025 de la Sécurité sociale" = "Le total de chaque branche est constaté. Sa répartition entre cotisations, impôts, prestations et gestion est ici celle du budget de 2026."
+"L'assurance chômage et les retraites complémentaires" = "Leurs comptes ne sont pas encore dans cette liste. Ils sont compris dans la Sécurité sociale au niveau de l'argent public."
 "Le nom des fournisseurs" = "Les comptes disent combien un service achète, pas à qui."
 "Le type de dépense des comptes spéciaux de l'État" = "Pour les pensions, les prêts et les avances, la dépense constatée est publiée par programme, sans son type. Il est repris du budget prévu."
 "Qui a versé quoi à qui" = "Un syndicat ou un centre d'action sociale vit en partie de l'argent des communes. Cet argent est compté chez celui qui le verse et chez celui qui le reçoit : les familles ne s'additionnent pas."
