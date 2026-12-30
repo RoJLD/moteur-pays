@@ -462,10 +462,10 @@ def _hopitaux() -> tuple[list[dict], list[list]]:
 
 
 def _branches(famille: str) -> tuple[list[dict], list[list]]:
-    """The branches of social security: a file names its lines itself, or its operations are named in `operations`."""
+    """The branches of social security, or another scheme named in `noms`: a file names its lines itself, or its operations are named in `operations`."""
     cadre = _fiche()["familles"][famille]
     d = Dossier(Path(__file__).parent / "social")
-    noms = {k: x["nom"] for k, x in d.toml("branches.toml")["acteurs"].items()}
+    noms = cadre.get("noms") or {k: x["nom"] for k, x in d.toml("branches.toml")["acteurs"].items()}
     with open(d.racine / cadre["fichier"], encoding="utf-8") as f:
         ecrites = list(csv.DictReader(f))
     sommes = defaultdict(lambda: defaultdict(float))
@@ -475,7 +475,8 @@ def _branches(famille: str) -> tuple[list[dict], list[list]]:
             "sort" if sort else "entre", x["detail"] or cadre["operations"][x["operation"]]
         ] += float(x["montant"]) * 1e3
     cles = sorted({k for m in sommes.values() for k in m})
-    lignes = [{"nom": nom, "cote": cote} for cote, nom in cles]
+    calcules = {nom: {"statut": "calcule"} for nom in cadre.get("calcules", [])}
+    lignes = [{"nom": nom, "cote": cote} | calcules.get(nom, {}) for cote, nom in cles]
     lien = cadre.get("detail")  # a family that says more of the same members
     return lignes, [
         _membre(c, noms[c], [round(m.get(k, 0)) for k in cles], lien=f"{lien}:{c}" if lien else "") for c, m in sommes.items()
@@ -510,7 +511,7 @@ LECTEURS = {
     "ministeres": _ministeres, "operateurs": _operateurs, "hopitaux": _hopitaux, "communes": _communes,
     "groupements": _groupements, "departements": lambda: _collectivites("departements"),
     "regions": lambda: _collectivites("regions"), "branches": lambda: _branches("branches"),
-    "securite_sociale": lambda: _branches("securite_sociale"),
+    **{c: partial(_branches, c) for c in ("securite_sociale", "chomage", "retraites_complementaires")},
 }  # fmt: skip
 
 

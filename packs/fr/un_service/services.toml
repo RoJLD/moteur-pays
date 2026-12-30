@@ -371,6 +371,31 @@ producteur = "Sénat, commission des affaires sociales"
 url = "https://www.senat.fr/rap/a25-747/a25-747_mono.html"
 extrait_le = "2026-12-30"
 
+[familles.chomage]
+nom = "Assurance chômage"
+annee = 2025
+note = "Comptes de l'Unédic, qui verse les allocations et finance une partie de France Travail."
+fichier = "chomage_2025.csv"
+noms = { unedic = "Unédic, assurance chômage" }
+[familles.chomage.source]
+titre = "Rapport financier de l'Unédic 2025, compte de résultat"
+producteur = "Unédic"
+url = "https://www.unedic.org/qui-sommes-nous/rapports/rapport-financier-de-lunedic-2025"
+extrait_le = "2026-12-30"
+
+[familles.retraites_complementaires]
+nom = "Retraites complémentaires"
+annee = 2025
+note = "Agirc-Arrco, le régime des salariés du privé. Les montants sont arrondis à 100 millions d'euros par la source."
+fichier = "retraites_complementaires_2025.csv"
+calcules = ["Gestion, action sociale et autres dépenses"]  # total spending less the pensions
+noms = { agirc_arrco = "Agirc-Arrco, retraite complémentaire" }
+[familles.retraites_complementaires.source]
+titre = "Résultats 2025, conférence de presse du 31 mars 2026"
+producteur = "Agirc-Arrco"
+url = "https://www.agirc-arrco.fr/storage/20260331_Presentation_Conference-de-presse.pdf"
+extrait_le = "2026-12-30"
+
 [familles.branches]
 nom = "Sécurité sociale, budget détaillé"
 fichier = "branches_2026.csv"
@@ -386,7 +411,7 @@ extrait_le = "2026-12-27"
 [absents]
 "Les hôpitaux après 2015" = "Les comptes de chaque hôpital existent, mais la dernière publication ouverte porte sur 2015. Pour 2024, la carte donne l'ensemble des hôpitaux publics."
 "Le détail des comptes de 2025 de la Sécurité sociale" = "Le total de chaque branche est constaté. Sa répartition entre cotisations, impôts, prestations et gestion est ici celle du budget de 2026."
-"L'assurance chômage et les retraites complémentaires" = "Leurs comptes ne sont pas encore dans cette liste. Ils sont compris dans la Sécurité sociale au niveau de l'argent public."
+"Les autres retraites complémentaires" = "Celles des agents publics, des indépendants et des professions libérales ne sont pas encore dans cette liste. Elles sont comprises dans la Sécurité sociale au niveau de l'argent public."
 "Le nom des fournisseurs" = "Les comptes disent combien un service achète, pas à qui."
 "Le type de dépense des comptes spéciaux de l'État" = "Pour les pensions, les prêts et les avances, la dépense constatée est publiée par programme, sans son type. Il est repris du budget prévu."
 "Qui a versé quoi à qui" = "Un syndicat ou un centre d'action sociale vit en partie de l'argent des communes. Cet argent est compté chez celui qui le verse et chez celui qui le reçoit : les familles ne s'additionnent pas."
