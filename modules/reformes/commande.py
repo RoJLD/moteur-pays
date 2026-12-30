@@ -108,7 +108,7 @@ def afficher_trimestres(r: Reforme, premiere: int) -> None:
         print(
             f"{nom} : {raconter([getattr(e, champ) for e in etats[debut : debut + PAR_AN * montrees]], premiere + debut // PAR_AN)}"
         )
-    print("Ce calcul démarre plus lentement que le calcul annuel ci-dessus : leurs moyennes diffèrent, surtout la première année")
+    print("Ce calcul démarre un peu plus lentement que le calcul annuel ci-dessus : leurs moyennes diffèrent un peu")
 
 
 def afficher_naissances(r: Reforme) -> None:
