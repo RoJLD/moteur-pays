@@ -82,15 +82,16 @@ origine = "calée"
 
 [retour_au_travail]
 nom = "Part des emplois créés qui fait baisser le chômage"
-valeur = 0.67
+valeur = 0.7
 plage = [0.5, 1.0]
 origine = "calée"
 
 [vitesse_consommation]
 nom = "Part de l'écart de consommation comblée en un an"
-valeur = 0.81
-plage = [0.1, 1.0]
-origine = "calée"
+valeur = 0.53
+plage = [0.46, 0.61]
+origine = "étude"
+source = "Mésange 2017, partie 3 : 0,46 du chemin en moyenne la première année, 0,85 la deuxième, 0,98 la cinquième, voir vitesse_consommation dans circuit_trimestre.toml. Bornes : la première année seule, la deuxième seule. Réglée jusqu'au 30 décembre 2026, elle valait 0,81 et une baisse de CSG agissait deux fois trop fort la première année"
 
 [vitesse_investissement]
 nom = "Part de l'écart d'investissement comblée en un an"
@@ -100,13 +101,13 @@ origine = "calée"
 
 [vitesse_emploi]
 nom = "Part de l'écart d'emploi comblée en un an"
-valeur = 0.58
+valeur = 0.72
 plage = [0.1, 1.0]
 origine = "calée"
 
 [vitesse_salaires]
 nom = "Part de l'écart de salaire comblée en un an"
-valeur = 0.38
+valeur = 0.39
 plage = [0.05, 1.0]
 origine = "calée"
 
@@ -131,6 +132,6 @@ origine = "choix"
 
 [vitesse_commerce]
 nom = "Part de l'effet des prix sur le commerce extérieur visible en un an"
-valeur = 0.81
+valeur = 0.77
 plage = [0.1, 1.0]
 origine = "calée"

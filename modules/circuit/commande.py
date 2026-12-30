@@ -57,8 +57,7 @@ def afficher_tout(code: str, c: Comportements) -> None:
         etats = simuler(eco, c, {mesure: (1.0,)}, max(ANNEES))
         valeurs = [getattr(etats[a - 1], x) for x in ("pib", "solde_public") for a in ANNEES]
         print(f"{nom:42}" + "".join(f"{_signe(v):>8}" for v in valeurs))
-    print("\nFace à Mésange, une baisse de TVA rapporte trop au bout de dix ans :")
-    print("voir « circuit controles »")
+    print("\nFace à Mésange : voir « circuit controles »")
 
 
 def afficher_mesures(code: str, c: Comportements, mesures: dict[str, float]) -> None:

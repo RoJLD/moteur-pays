@@ -2,7 +2,7 @@
 
 import pytest
 
-from modules.circuit.calage import lire_comportements
+from modules.circuit.calage import lire_comportements, lire_variantes, rejouer
 from modules.circuit.commande import lancer_circuit
 from modules.circuit.economie import lire_economie
 from modules.circuit.modele import MESURES, simuler
@@ -89,8 +89,24 @@ def test_what_the_controls_find_is_what_the_page_says():
     fermeture, mesange, donnees = controler_trimestres("fr")
     assert fermeture.etat == donnees.etat == "ok" and mesange.etat == "echec"
     e = ecarts_publies("fr")
-    assert (e["pib"][:2], e["solde_public"][:2]) == ((23, 22), (23, 23))
+    assert (e["pib"][:2], e["solde_public"][:2]) == ((23, 21), (23, 23))
     assert (multiplicateur("fr", 1), multiplicateur("fr", 20)) == pytest.approx((1.01, 1.32), abs=0.02)
+
+
+def test_yearly_consumption_follows_the_published_lag():
+    """Fitted, it was 0.81 and a cut of household taxes acted twice too strongly the first year."""
+    _, *publie, _ = lire_vitesses()["vitesse_consommation"].publie[0]
+
+    def ecart(x):
+        return sum((1 - (1 - x) ** an - p) ** 2 for an, p in zip((1, 2, 5), publie, strict=True))
+
+    assert lire_comportements().vitesse_consommation == min((i / 100 for i in range(1, 101)), key=ecart)
+
+
+@pytest.mark.parametrize("cle", ["csg_2017", "depense_publique_2026"])
+def test_the_first_year_is_not_too_strong(cle):
+    v = next(v for v in lire_variantes() if v.cle == cle)
+    assert rejouer(ECO, lire_comportements(), v)["pib"][0] == pytest.approx(v.publie["pib"][0], abs=0.15)
 
 
 def test_a_yearly_speed_is_refused():
