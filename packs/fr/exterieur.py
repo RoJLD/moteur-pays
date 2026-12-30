@@ -171,9 +171,32 @@ def change() -> dict:
     return DOSSIER.figer("change", [(x["KEY"], x["TIME_PERIOD"], x["OBS_VALUE"]) for x in _lignes(url, "*/*")], fiche)
 
 
+def titres_publics() -> dict:
+    """Securities issued by government: all of them (W0) and those held abroad (W1), at market value, every quarter."""
+    url = f"{API_BCE}/QSA/Q.N.FR.W0+W1.S13.S1.N.L.LE.F3.T._Z.XDC._T.S.V.N._T?startPeriod={DEBUT}&detail=dataonly&format=csvdata"
+    fiche = {
+        "titre": "Titres de dette des administrations publiques, et part détenue à l'étranger, fin de trimestre, en M€",
+        "source": "BCE, ECB Data Portal, jeu QSA",
+        "producteur": "Banque de France",
+        "licence": LICENCE_BCE,
+        "url": url,
+    }
+    return DOSSIER.figer("titres_publics", [(x["KEY"], x["TIME_PERIOD"], x["OBS_VALUE"]) for x in _lignes(url, "*/*")], fiche)
+
+
 TABLES = {
     f.__name__: f
-    for f in (balance, position, biens_produits, biens_partenaires, services_partenaires, investissements, creanciers, change)
+    for f in (
+        balance,
+        position,
+        biens_produits,
+        biens_partenaires,
+        services_partenaires,
+        investissements,
+        creanciers,
+        change,
+        titres_publics,
+    )
 }
 
 if __name__ == "__main__":

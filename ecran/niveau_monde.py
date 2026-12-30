@@ -309,6 +309,15 @@ def dette_publique() -> dict[int, dict]:
     }
 
 
+def titres_publics() -> list[list]:
+    """[quarter, share held abroad in %, billions held abroad, billions in all], for the securities of the public debt."""
+    v: dict[str, dict[str, float]] = defaultdict(dict)
+    for x in DOSSIER.lire("titres_publics"):
+        v[x["periode"]][x["cle"].split(".")[4]] = x["valeur"] / 1e3
+    lus = sorted((t, x) for t, x in v.items() if len(x) == 2)
+    return [[t, round(100 * x["W1"] / x["W0"], 2), round(x["W1"], 1), round(x["W0"], 1)] for t, x in lus]
+
+
 def investissements() -> dict[int, dict]:
     """Who controls the companies held in France, and where France holds some, in billions of euros."""
     noms = _pays() | {"FRA": ("France, en passant par l'étranger", "FR")}
@@ -375,7 +384,7 @@ def _sources() -> dict[str, dict]:
         return {k: x[k] for k in ("titre", "producteur", "source", "extrait_le")} | {"url": x["url"].split()[0]}
 
     noms = {"bdp": "balance", "biens": "biens_produits", "biens_pays": "biens_partenaires", "services_pays": "services_partenaires",
-            "position": "position", "investissements": "investissements", "creanciers": "creanciers"}  # fmt: skip
+            "position": "position", "investissements": "investissements", "creanciers": "creanciers", "titres": "titres_publics"}  # fmt: skip
     return {
         **{code: fiche(DOSSIER, nom) for code, nom in noms.items()},
         "comptes": fiche(flux_publics.dossier("fr"), "administrations"),
@@ -409,6 +418,7 @@ def niveau_monde() -> dict:
             "partenaires": partenaires(),
             "position": position(),
             "dette_publique": dette_publique(),
+            "titres_publics": titres_publics(),
             "investissements": investissements(),
             "union": union(),
         },

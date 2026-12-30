@@ -1,0 +1,12 @@
+{
+  "tableau": {
+    "titre": "Tableau entrées-sorties symétrique de 2024, 38 branches",
+    "source": "https://www.insee.fr/fr/statistiques/8988861",
+    "producteur": "Insee",
+    "licence": "Licence Ouverte 2.0 : https://www.insee.fr/fr/information/2008466",
+    "fichier": "https://www.insee.fr/fr/statistiques/fichier/8988861/TES_symetrique_A38_2024SD_fr.xlsx",
+    "extrait_le": "2026-12-30",
+    "observations": 2516,
+    "sha256": "b27273f8de6ebb60c95ece95a52478ce47e419aceabd7021955e67d3462dec1d"
+  }
+}

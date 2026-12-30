@@ -1,0 +1,58 @@
+# Who sells to whom, one branch of activity at a time: the words of the level, and how Insee's symmetric table is read.
+#
+# In that table a row is a product, named after the branch that makes it, and a column is who buys it: a branch, or a final use.
+# One sheet holds what is made in France, the other what is imported. A branch also makes a few products of other branches: its
+# own output is published too, and the difference is one line of its account.
+
+titre = "Une branche"
+annee = 2024
+defaut = "activites:FZ"
+nom = "Branches d'activité"
+note = "Prix hors TVA et hors marges : la marge d'un magasin est comptée comme une vente du commerce, pas du fabricant. Une branche s'achète aussi à elle-même. Les branches ne s'additionnent pas : ce que l'une vend, l'autre l'achète."
+titre_source = "Tableau entrées-sorties symétrique de {annee}, 38 branches"
+page = "https://www.insee.fr/fr/statistiques/8988861"
+fichier = "https://www.insee.fr/fr/statistiques/fichier/8988861/TES_symetrique_A38_{annee}SD_fr.xlsx"
+
+[mots]
+chercher = "Chercher une branche"
+exemple = "Construction, santé, commerce…"
+parmi = "Parmi"
+tous = "Toutes les branches"
+un = "branche"
+plusieurs = "branches"
+plus_gros = "plus grosses"
+aucun = "Aucune branche ne porte ce nom."
+verbe = "produits"
+ressource = "Premier client"
+depense = "Premier poste"
+familles = "Toutes les branches réunies"
+familles_note = "Ce qu'une branche vend, une autre l'achète : le même argent y est compté deux fois."
+
+[groupes]
+clients = "Vendu à des branches"
+france = "Acheté en France"
+etranger = "Acheté à l'étranger"
+
+# The sheets, by the start of their name.
+[feuilles]
+france = "TES de production domestique"
+etranger = "TES des importations"
+
+# The final buyers: how the header of their column starts, and our name for them.
+[clients]
+menages = { colonne = "Ménages", nom = "Ménages", ouvre = ["economie", "S14"] }
+administrations = { colonne = "APU", nom = "Services publics rendus aux habitants", note = "Ce que les administrations produisent ou achètent pour la population, comme l'école ou les soins.", ouvre = ["public", ""] }
+associations = { colonne = "ISBLSM", nom = "Associations" }
+investissement = { colonne = "Formation brute de capital fixe", nom = "Investissement des entreprises, des ménages et de l'État" }
+valeurs = { colonne = "Acq. moins cessions d'objets de valeur", nom = "Objets de valeur" }
+stocks = { colonne = "Variation de stocks", nom = "Mis en stock", envers = "Pris sur les stocks" }
+exportations = { colonne = "Exportations", nom = "Vendu à l'étranger", ouvre = ["monde", ""] }
+
+[lignes]
+hors_specialite = { nom = "Produits d'autres branches", envers = "Produits fabriqués par d'autres branches", note = "Une branche fabrique aussi quelques produits d'une autre, et l'inverse. Calculé : sa production moins les ventes des produits qui portent son nom." }
+reste = { nom = "Salaires, impôts et bénéfices", envers = "Perte", note = "Ce qui reste de la production une fois les achats payés. Calculé. La taxe non récupérable sur les achats y est comprise." }
+
+[absents]
+"Le nom des entreprises" = "Le tableau dit ce qu'une branche achète à une autre, pas quelle entreprise achète à laquelle."
+"Le partage entre salaires, impôts et bénéfices" = "Il est publié dans un autre découpage de la production, qui ne se raccorde pas exactement à celui-ci."
+"Le pays des achats à l'étranger" = "Ce tableau ne distingue pas les pays."

@@ -78,5 +78,15 @@
     "extrait_le": "2026-12-29",
     "observations": 11,
     "sha256": "683b8323baf7975993d69aee208f21085c3f3d4cce72959880fb4033105fe9f4"
+  },
+  "titres_publics": {
+    "titre": "Titres de dette des administrations publiques, et part détenue à l'étranger, fin de trimestre, en M€",
+    "source": "BCE, ECB Data Portal, jeu QSA",
+    "producteur": "Banque de France",
+    "licence": "Réutilisation libre des statistiques du SEBC, source à citer et valeurs non modifiées : https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+    "url": "https://data-api.ecb.europa.eu/service/data/QSA/Q.N.FR.W0+W1.S13.S1.N.L.LE.F3.T._Z.XDC._T.S.V.N._T?startPeriod=2015&detail=dataonly&format=csvdata",
+    "extrait_le": "2026-12-30",
+    "observations": 92,
+    "sha256": "b9220521b7507abbe5725653dd2a7cb5a129da13fac52fb07a8e220e10ac26e2"
   }
 }

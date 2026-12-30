@@ -49,7 +49,7 @@ aides = { nom = "Subventions d'exploitation", operations = ["D39"], groupe = "tr
 aides_investissement = { nom = "Aides à l'investissement et autres transferts en capital", operations = ["D9"], groupe = "transferts" }
 
 [sorties]
-achats = { nom = "Achats des entreprises pour produire", operations = ["P2"], note = "Tout ce que l'activité consomme : matières, énergie, sous-traitance, loyers, services. Achats à l'étranger compris." }
+achats = { nom = "Achats des entreprises pour produire", operations = ["P2"], ouvre = ["branche", ""], note = "Tout ce que l'activité consomme : matières, énergie, sous-traitance, loyers, services. Achats à l'étranger compris." }
 salaires_verses = { nom = "Salaires et cotisations des employeurs", operations = ["D1"] }
 impots_production = { nom = "Impôts sur la production", operations = ["D29"], groupe = "prelevements", ouvre = ["public", ""] }
 impots_revenu = { nom = "Impôts sur le revenu, les bénéfices et le patrimoine", operations = ["D5"], groupe = "prelevements", ouvre = ["public", ""] }
@@ -153,7 +153,7 @@ CP139 = "Autres services"
 
 [absents]
 "Qui paie qui" = "Les comptes disent ce que chaque secteur verse et reçoit, opération par opération. Les paiements d'un secteur à un autre ne sont pas publiés."
-"Le détail des achats entre entreprises" = "L'Insee les répartit par branche et par produit, mais dans un autre découpage que les secteurs, et une année plus tard."
+"Le détail des achats entre entreprises, dans ce dessin" = "L'Insee les répartit par branche d'activité, pas par secteur : ils ont leur propre niveau, « Une branche », une année plus tôt."
 "L'économie cachée" = "Une estimation de l'activité non déclarée est déjà comprise dans ces montants. Elle n'est pas donnée à part."
 "Chaque entreprise" = "Les comptes déposés par les sociétés ne disent pas à qui elles achètent ni à qui elles vendent."
 

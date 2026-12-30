@@ -15,7 +15,8 @@ A level is a function that returns:
 go to the finest nodes. `ouvre` is [level, node or null]: what a click opens elsewhere. `affectation` is "affectee" when a tax is
 reserved for the nodes named in `pour`, else "commune". Amounts are always positive; a correction runs the other way.
 A level with `familles` holds many small ones, which `services.js` builds one at a time: see `packs/fr/un_service.py`. A node
-opens one of them by [level, "family:code"], and a family by [level, "family"].
+opens one of them by [level, "family:code"], a family by [level, "family"], and the one named by `defaut` by [level, ""].
+Its `mots` are the words the page puts around them.
 
 `statut` is one of the codes of `packs/cartes/statuts.toml`. A `source` may name several, as in "a+b". `suivi` is false when a flow in and a flow out
 have no common pot between them: the page then follows none to the other side. `invite` is what the page says before a node is
@@ -36,6 +37,7 @@ from modules.dette_publique.scenarios import base
 from packs.cartes import par_statut, pour_la_page, statuts
 from packs.fr.argent_public import affectees, niveau_public
 from packs.fr.economie import niveau_economie
+from packs.fr.entre_branches import niveau_branche
 from packs.fr.un_service import niveau_service
 
 ICI = Path(__file__).parent
@@ -44,7 +46,10 @@ CHAMPS_NOEUD = {
     "nom", "colonne", "parent", "source", "note", "ouvre", "affectation", "pour", "lecture", "nom_source",
 }  # fmt: skip
 # In the order of the zoom.
-LUS = {"monde": niveau_monde, "economie": niveau_economie, "public": niveau_public, "service": niveau_service}
+LUS = {
+    "monde": niveau_monde, "economie": niveau_economie, "branche": niveau_branche, "public": niveau_public,
+    "service": niveau_service,
+}  # fmt: skip
 
 
 def _lire(code: str) -> dict:
@@ -63,7 +68,7 @@ def erreurs(niveaux: dict[str, dict]) -> list[str]:
             trouvees.append(f"{code} : {texte}")
 
         if "familles" in x:
-            trouvees.extend(f"{code} : {t}" for t in _erreurs_familles(x))
+            trouvees.extend(f"{code} : {t}" for t in _erreurs_familles(x, niveaux))
             continue
         noeuds, sources, lectures = x["noeuds"], x["sources"], x.get("lectures", {})
         for c, n in noeuds.items():
@@ -115,10 +120,15 @@ def _existe(niveau: dict, noeud: str) -> bool:
     return f is not None and (not code or code == "ensemble" or any(m[0] == code for m in f["membres"]))
 
 
-def _erreurs_familles(x: dict) -> list[str]:
+def _erreurs_familles(x: dict, niveaux: dict[str, dict]) -> list[str]:
     trouvees = []
     connus = {f"{c}:{m[0]}" for c, f in x["familles"].items() for m in f["membres"]}
+    if x["defaut"] not in connus:
+        trouvees.append(f"membre par défaut inconnu {x['defaut']}")
     for c, f in x["familles"].items():
+        for niveau, noeud in (li["ouvre"] for li in f["lignes"] if isinstance(li.get("ouvre"), list)):
+            if niveau not in niveaux or (noeud and not _existe(niveaux[niveau], noeud)):
+                trouvees.append(f"{c}, ouvre un nœud inconnu {niveau} {noeud}")
         if f["source"] not in x["sources"]:
             trouvees.append(f"{c}, source inconnue {f['source']}")
         trouvees += [f"{c}, côté {li['cote']}" for li in f["lignes"] if li["cote"] not in ("entre", "sort")]

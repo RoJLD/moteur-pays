@@ -36,6 +36,7 @@ TACHES = {
     "exterieur": ("packs.fr.exterieur",),
     "economie": ("packs.fr.economie",),
     "a_part": ("packs.fr.a_part",),
+    "entre_branches": ("packs.fr.entre_branches",),
     "de": ("packs.de.extraire",),
     "it": ("packs.it.extraire",),
     "us": ("packs.us.extraire",),
