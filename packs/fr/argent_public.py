@@ -30,7 +30,7 @@ DEBUT = "2015"  # first year of the ledger
 CAISSES = {"S1311": "État et ses opérateurs", "S1313": "Collectivités locales", "S1314": "Sécurité sociale"}
 UNION = "S1315"
 # The family of services that a level of government opens in the last level of the map.
-SERVICES = {"S1311": ["service", "ministeres"], "S1313": ["service", "communes"], "S1314": ["service", "branches"]}
+SERVICES = {"S1311": ["service", "ministeres"], "S1313": ["service", "communes"], "S1314": ["service", "securite_sociale"]}
 JEU_TAXES = "OECD.CTP.TPS,DSD_REV_OECD@DF_REVFRA,2.2"
 JEU_AFFECTEES = "plf2024-v-and-m-t1-liste-des-taxes-affectees"
 TABLES = {

@@ -33,6 +33,7 @@ def test_a_later_edition_is_seen_and_a_lost_one_is_an_error(monkeypatch):
             "plf2024-v-and-m-t1-liste-des-taxes-affectees",
             "projet-de-loi-relatif-aux-resultats-de-la-gestion-et-portant-approbation-des-comptes-de-lannee-plrg-2025",
             "plf-2027-operateurs-budgets-initiaux-compte-resultat",
+            "plf25-donnees-de-l-annexe-jaune-effort-financier-de-l-etat-en-faveur-des-associations",
             "comptes-individuels-des-communes-fichier-global-2023-2024",
             "comptes-individuels-des-communes-fichier-global-2025",
         }

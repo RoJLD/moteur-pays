@@ -461,18 +461,25 @@ def _hopitaux() -> tuple[list[dict], list[list]]:
     return lignes, membres
 
 
-def _branches() -> tuple[list[dict], list[list]]:
+def _branches(famille: str) -> tuple[list[dict], list[list]]:
+    """The branches of social security: a file names its lines itself, or its operations are named in `operations`."""
+    cadre = _fiche()["familles"][famille]
     d = Dossier(Path(__file__).parent / "social")
     noms = {k: x["nom"] for k, x in d.toml("branches.toml")["acteurs"].items()}
-    with open(d.racine / "branches_2026.csv", encoding="utf-8") as f:
+    with open(d.racine / cadre["fichier"], encoding="utf-8") as f:
         ecrites = list(csv.DictReader(f))
     sommes = defaultdict(lambda: defaultdict(float))
     for x in ecrites:
-        sort = x["de"].startswith("branche_")
-        sommes[x["de"] if sort else x["vers"]]["sort" if sort else "entre", x["detail"]] += float(x["montant"]) * 1e3
+        sort = x["de"] in noms
+        sommes[x["de"] if sort else x["vers"]][
+            "sort" if sort else "entre", x["detail"] or cadre["operations"][x["operation"]]
+        ] += float(x["montant"]) * 1e3
     cles = sorted({k for m in sommes.values() for k in m})
     lignes = [{"nom": nom, "cote": cote} for cote, nom in cles]
-    return lignes, [_membre(c, noms[c], [round(m.get(k, 0)) for k in cles]) for c, m in sommes.items()]
+    lien = cadre.get("detail")  # a family that says more of the same members
+    return lignes, [
+        _membre(c, noms[c], [round(m.get(k, 0)) for k in cles], lien=f"{lien}:{c}" if lien else "") for c, m in sommes.items()
+    ]
 
 
 def _ofgl(famille: str, codes: dict[str, set[str]]) -> tuple[list[dict], list[list]]:
@@ -502,7 +509,8 @@ def _ofgl(famille: str, codes: dict[str, set[str]]) -> tuple[list[dict], list[li
 LECTEURS = {
     "ministeres": _ministeres, "operateurs": _operateurs, "hopitaux": _hopitaux, "communes": _communes,
     "groupements": _groupements, "departements": lambda: _collectivites("departements"),
-    "regions": lambda: _collectivites("regions"), "branches": _branches,
+    "regions": lambda: _collectivites("regions"), "branches": lambda: _branches("branches"),
+    "securite_sociale": lambda: _branches("securite_sociale"),
 }  # fmt: skip
 
 
@@ -519,7 +527,7 @@ def _sources() -> dict[str, dict]:
 
 def niveau_service() -> dict:
     f, sources, familles = _fiche(), _sources(), {}
-    sources["branches"] = f["familles"]["branches"]["source"]
+    sources |= {c: x["source"] for c, x in f["familles"].items() if isinstance(x.get("source"), dict)}
     lus = {c: lire() for c, lire in LECTEURS.items()}
     codes = {c: {m[0] for m in membres} for c, (_, membres) in lus.items()}
     for c in _familles_ofgl():

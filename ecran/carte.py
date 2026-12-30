@@ -19,13 +19,16 @@ opens one of them by [level, "family:code"], and a family by [level, "family"].
 
 `statut` is one of the codes of `packs/cartes/statuts.toml`. A `source` may name several, as in "a+b". `suivi` is false when a flow in and a flow out
 have no common pot between them: the page then follows none to the other side. `invite` is what the page says before a node is
-chosen, and `entetes` gives each year its title and the text under it. `details` belongs to the level's own panels.
+chosen, and `entetes` gives each year its title and the text under it. `details` belongs to the level's own panels, `panneaux` to
+the tables under it: see `ecran/panneaux.py`.
 """
 
 import json
+from functools import partial
 from pathlib import Path
 
 from ecran.niveau_monde import niveau_monde
+from ecran.panneaux import avec_panneaux
 from modules.circuit.calage import lire_comportements
 from modules.circuit.economie import lire_economie
 from modules.circuit.modele import simuler
@@ -41,7 +44,14 @@ CHAMPS_NOEUD = {
     "nom", "colonne", "parent", "source", "note", "ouvre", "affectation", "pour", "lecture", "nom_source",
 }  # fmt: skip
 # In the order of the zoom.
-NIVEAUX = {"monde": niveau_monde, "economie": niveau_economie, "public": niveau_public, "service": niveau_service}
+LUS = {"monde": niveau_monde, "economie": niveau_economie, "public": niveau_public, "service": niveau_service}
+
+
+def _lire(code: str) -> dict:
+    return avec_panneaux(code, LUS[code]())
+
+
+NIVEAUX = {code: partial(_lire, code) for code in LUS}
 
 
 def erreurs(niveaux: dict[str, dict]) -> list[str]:
@@ -86,6 +96,14 @@ def erreurs(niveaux: dict[str, dict]) -> list[str]:
                         dire(f"{annee}, {c} est un groupe : les flux vont à ses nœuds")
                 if montant <= 0 or statut not in STATUTS or not set(source.split("+")) <= set(sources):
                     dire(f"{annee}, flux refusé de {de} vers {vers} : {montant}, {statut}, {source}")
+        for c, p in x.get("panneaux", {}).items():
+            if not set(p["source"].split("+")) <= set(sources):
+                dire(f"tableau {c}, source inconnue {p['source']}")
+            for ligne in (li for y in p.get("par_annee", {"": p}).values() for li in y["lignes"]):
+                if len(ligne) != len(p["colonnes"]):
+                    dire(f"tableau {c}, ligne de {len(ligne)} cases : {ligne[0]}")
+                if inconnus := {v["n"] for v in ligne if isinstance(v, dict)} - set(noeuds):
+                    dire(f"tableau {c}, nœud inconnu {', '.join(sorted(inconnus))}")
     return trouvees
 
 
@@ -155,7 +173,9 @@ def construire() -> Path:
     # "<" is escaped so that no value can close the script element.
     json_sur = json.dumps(donnees(), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     page = (ICI / "gabarit_carte.html").read_text(encoding="utf-8")
-    moteur = "\n".join((ICI / nom).read_text(encoding="utf-8") for nom in ("carte.js", "services.js", "monde.js", "mesure.js"))
+    moteur = "\n".join(
+        (ICI / nom).read_text(encoding="utf-8") for nom in ("carte.js", "services.js", "monde.js", "mesure.js", "panneaux.js")
+    )
     page = page.replace("/*MOTEUR*/", moteur).replace("/*DONNEES*/null", json_sur)
     sortie = ICI.parent / "sorties" / "carte.html"
     sortie.parent.mkdir(exist_ok=True)

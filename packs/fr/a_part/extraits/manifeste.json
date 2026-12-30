@@ -1,0 +1,30 @@
+{
+  "niches": {
+    "titre": "Dépenses fiscales, projet de loi relatif aux résultats de la gestion de 2025",
+    "source": "https://data.economie.gouv.fr/explore/dataset/projet-de-loi-relatif-aux-resultats-de-la-gestion-et-portant-approbation-des-comptes-de-lannee-plrg-2025/",
+    "licence": "Licence Ouverte 2.0",
+    "producteur": "Ministère de l'Économie et des Finances",
+    "extrait_le": "2026-12-30",
+    "observations": 465,
+    "sha256": "7a4094590b4b771290850e0e93e1e8783f6a9af23013804f79a6169c6923a570"
+  },
+  "associations": {
+    "titre": "Subventions de l'État aux associations en 2023, annexe au projet de loi de finances pour 2025",
+    "source": "https://data.economie.gouv.fr/explore/dataset/plf25-donnees-de-l-annexe-jaune-effort-financier-de-l-etat-en-faveur-des-associations/",
+    "licence": "Licence Ouverte 2.0",
+    "producteur": "Ministère de l'Économie et des Finances",
+    "extrait_le": "2026-12-30",
+    "observations": 45007,
+    "sha256": "46d73e7c0ebb3d971a99caa4c4fbad7b09b922e1b51c301ccd7ba62a65b4636e"
+  },
+  "reste_du_monde": {
+    "titre": "Échanges de la France avec le reste du monde dans les comptes nationaux, annuel",
+    "source": "OCDE, jeu DF_TABLE14",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC10@DF_TABLE14,1.1/A.FRA.S2.S1.C+D.D1+D74+P6+P61+P62+P7+P71+P72...XDC....?startPeriod=2015&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-30",
+    "observations": 110,
+    "sha256": "0f6ef0f16bf0468022f0db1edfa9b22148fefa7885a53c1d6f10a47d5a3c9209"
+  }
+}
