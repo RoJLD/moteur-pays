@@ -6,38 +6,51 @@
 # `soldes` is the public balance the same study finds after a shock that costs 1 point: the model is compared with it.
 # `emissions` is the fall in greenhouse gases (%) that the same study finds, for a carbon tax only.
 # `lecture` says what was done to the published figure when it was not taken as is.
+# `melange` holds a shock spread over several measures: `parts` its weights, `effet` and `solde` what the study finds. The effect of
+# the measure named in `deduit` is what is left once the others are taken out, read in the studies named in `avec`, so that a school
+# that spends one point with the same weights finds the published effect again.
 
 [mesange_2026]
 titre = "DG Trésor, document de travail 2026/1, modèle Mésange"
 url = "https://www.tresor.economie.gouv.fr/Articles/5b5cdeb3-3940-4a81-85f5-354a265c18fd/files/407979ec-b663-4f49-a5cc-34ab7920cd3b"
 annees = [1, 2, 5, 10, 30]
-lecture = "Pour le fonctionnement, le document étudie une dépense publique de toute nature : 46 % de prestations en espèces, 25 % de paie, 21 % d'achats et de prestations en nature, 8 % d'investissement. Une dépense de fonctionnement seule agirait plus fort et plus vite"
+lecture = "Le document étudie une dépense publique de toute nature : 8 % d'investissement, 46 % de prestations en espèces, le reste en paie, achats et prestations en nature. L'effet du fonctionnement en est déduit, en retirant ceux de l'investissement (Mésange 2017) et des prestations (Mésange, dans les simulations du COR). La déduction double à peu près les arrondis"
 [mesange_2026.effets]
-fonctionnement = [0.76, 1.01, 0.88, 0.54, 0.27]
 tva = [0.30, 0.65, 0.81, 0.78, 0.71]
 taxe_carbone = [0.38, 0.65, 0.76, 0.75, 0.63]
 [mesange_2026.soldes]
-fonctionnement = [-0.53, -0.34, -0.53, -0.68, -0.79]
 tva = [-0.80, -0.37, -0.37, -0.44, -0.46]
 taxe_carbone = [-0.77, -0.32, -0.30, -0.32, -0.37]
 [mesange_2026.emissions]
 taxe_carbone = [9.53, 10.9, 11.9, 11.8, 11.3]
+[mesange_2026.melange]
+nom = "Dépense publique de toute nature"
+effet = [0.76, 1.01, 0.88, 0.54, 0.27]
+solde = [-0.53, -0.34, -0.53, -0.68, -0.79]
+deduit = "fonctionnement"
+parts = { fonctionnement = 0.46, investissement = 0.08, prestations = 0.46 }
+avec = { investissement = "mesange_2017", prestations = "cor_tresor" }
 
 [threeme_2026]
 titre = "DG Trésor, document de travail 2026/1, modèle ThreeME de l'Ademe et de l'OFCE"
 url = "https://www.tresor.economie.gouv.fr/Articles/5b5cdeb3-3940-4a81-85f5-354a265c18fd/files/407979ec-b663-4f49-a5cc-34ab7920cd3b"
 annees = [1, 2, 5, 10, 30]
-lecture = "Pour le fonctionnement, le document étudie 45 % de consommation publique et 55 % de prestations en espèces. Une dépense de fonctionnement seule agirait plus fort et plus vite"
+lecture = "Le document étudie 45 % de consommation publique et 55 % de prestations en espèces. L'effet du fonctionnement en est déduit, en retirant celui des prestations selon l'OFCE, tiré d'un autre modèle que le COR ne nomme pas : c'est une approximation. La déduction double à peu près les arrondis"
 [threeme_2026.effets]
-fonctionnement = [0.68, 0.79, 0.90, 0.80, 0.46]
 tva = [0.46, 0.63, 1.08, 1.36, 1.38]
 taxe_carbone = [0.51, 0.63, 0.87, 1.03, 1.00]
 [threeme_2026.soldes]
-fonctionnement = [-0.72, -0.57, -0.49, -0.53, -0.69]
 tva = [-0.89, -0.68, -0.40, -0.33, -0.29]
 taxe_carbone = [-1.01, -0.79, -0.52, -0.44, -0.39]
 [threeme_2026.emissions]
 taxe_carbone = [2.49, 4.37, 6.32, 6.82, 6.95]
+[threeme_2026.melange]
+nom = "Dépense publique de toute nature"
+effet = [0.68, 0.79, 0.90, 0.80, 0.46]
+solde = [-0.72, -0.57, -0.49, -0.53, -0.69]
+deduit = "fonctionnement"
+parts = { fonctionnement = 0.45, prestations = 0.55 }
+avec = { prestations = "cor_ofce" }
 
 [threeme_hybride]
 titre = "DG Trésor, document de travail 2026/1, modèle ThreeME hybride, qui décrit logements, véhicules et énergies"

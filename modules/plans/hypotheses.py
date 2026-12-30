@@ -74,8 +74,27 @@ def revue() -> dict:
     return _toml(DOSSIER / "revue.toml")
 
 
+def deduire(etude: str) -> Profil:
+    """What a study says of one kind of spending, once the others it mixed in are taken out."""
+    e = etudes()[etude]
+    m, annees = e["melange"], tuple(e["annees"])
+    parts, cherche = m["parts"], m["deduit"]
+    if set(parts) != {cherche, *m["avec"]} or abs(sum(parts.values()) - 1) > 1e-9:
+        raise ValueError(f"{etude}: the mix must add up to 1 and name a study for each measure but « {cherche} »")
+    autres = {k: profil(source, k) for k, source in m["avec"].items()}
+    restes = [x - sum(parts[k] * p.a(n) for k, p in autres.items()) for n, x in zip(annees, m["effet"], strict=True)]
+    return Profil(etude, annees, tuple(round(x / parts[cherche], 2) for x in restes))
+
+
+def mesures_de(etude: str) -> set[str]:
+    e = etudes()[etude]
+    return set(e.get("effets", {})) | ({e["melange"]["deduit"]} if "melange" in e else set())
+
+
 def profil(etude: str, levier: str) -> Profil:
     e = etudes()[etude]
+    if levier not in e["effets"] and levier in mesures_de(etude):
+        return deduire(etude)
     if levier not in e["effets"]:
         raise ValueError(f"{etude} says nothing about « {levier} »")
     valeurs = e["effets"][levier]
@@ -94,7 +113,7 @@ def emissions_evitees(etude: str) -> Profil:
 
 def profils(levier: str) -> list[Profil]:
     """Every study that measures one lever."""
-    return [profil(nom, levier) for nom, e in etudes().items() if levier in e.get("effets", {})]
+    return [profil(nom, levier) for nom in etudes() if levier in mesures_de(nom)]
 
 
 def age(etude: str) -> Age:

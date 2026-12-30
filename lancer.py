@@ -187,13 +187,12 @@ def afficher_plans(code_monde: str) -> int:
 
 def afficher_modeles() -> int:
     """The balance after a shock that costs 1 point of GDP: this engine beside the official models."""
-    from modules.plans.hypotheses import leviers
     from modules.plans.lecture import comparer_aux_modeles
 
     print("Solde public hors intérêts après une mesure permanente qui coûte 1 point de PIB.")
     print("L'effet sur le PIB vient de l'étude ; seul le solde met le moteur à l'épreuve.")
     for c in comparer_aux_modeles():
-        print(f"\n{leviers()[c.choc]['nom']}. {c.etude}. Écart maximal : {c.ecart:.2f} point")
+        print(f"\n{c.nom}. {c.etude}. Écart maximal : {c.ecart:.2f} point")
         print("  Année    " + "".join(f"{a:7}" for a in c.annees))
         print("  Publié   " + "".join(f"{x:7.2f}" for x in c.publie))
         print("  Obtenu   " + "".join(f"{x:7.2f}" for x in c.obtenu))

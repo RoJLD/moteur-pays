@@ -4,7 +4,7 @@ from dataclasses import dataclass, replace
 
 from modules.dette_publique.dynamique import Annee
 from modules.dette_publique.scenarios import base
-from modules.plans.hypotheses import Ecole, Profil, ecoles, etudes, profils, revue
+from modules.plans.hypotheses import Ecole, ecoles, etudes, leviers, profils, revue
 from modules.plans.plan import CALME, Monde, Plan, simuler
 
 
@@ -62,7 +62,7 @@ def poids(plan: Plan, ecole: Ecole, annee: int = 2035, monde: Monde = CALME) -> 
 class Comparaison:
     """One published shock: the model is given the GDP path of the study, and must find its public balance."""
 
-    choc: str
+    nom: str
     etude: str
     annees: tuple[int, ...]
     publie: tuple[float, ...]
@@ -80,9 +80,11 @@ def comparer_aux_modeles(pays: str = "fr") -> list[Comparaison]:
     """
     recettes = base(pays)[0].recettes
     sortie = []
-    for nom, e in etudes().items():
-        for levier, publie in e.get("soldes", {}).items():
-            p = Profil(nom, tuple(e["annees"]), tuple(e["effets"][levier]))
-            obtenu = tuple(-1 + recettes * p.a(n) for n in p.annees)
-            sortie.append(Comparaison(levier, e["titre"], p.annees, tuple(publie), obtenu))
+    for e in etudes().values():
+        chocs = [(leviers()[k]["nom"], e["effets"][k], publie) for k, publie in e.get("soldes", {}).items()]
+        if m := e.get("melange"):
+            chocs.insert(0, (m["nom"], m["effet"], m["solde"]))
+        for choc, effet, publie in chocs:
+            obtenu = tuple(-1 + recettes * x for x in effet)
+            sortie.append(Comparaison(choc, e["titre"], tuple(e["annees"]), tuple(publie), obtenu))
     return sortie

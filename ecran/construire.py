@@ -168,7 +168,7 @@ def donnees_plans(pays: str = "fr") -> dict:
         "prix_tonne": prix_de_la_tonne(pays),
         "annee_branches": annee_des_branches(pays),
         "ecoles": [ecole_js(e) for e in ecoles().values()],
-        "etudes": {k: {"titre": e["titre"], "url": e["url"], "lecture": e.get("lecture", "")} for k, e in etudes().items() if k != "age"},
+        "etudes": {k: {"titre": e["titre"], "url": e["url"], "lecture": e.get("lecture", ""), "deduit": e.get("melange", {}).get("deduit")} for k, e in etudes().items() if k != "age"},
         "profils": {k: [asdict(p) for p in profils(k)] for k in leviers() if k != "age"},
         "revue": revue(),
         "mondes": [monde_js(m, t.annees) for m in mondes().values()],

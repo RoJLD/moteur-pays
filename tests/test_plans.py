@@ -9,7 +9,7 @@ from ecran.construire import ICI
 from modules.dette_publique.dynamique import Reglages, projeter
 from modules.dette_publique.scenarios import base
 from modules.plans.branches import filieres, lire, poids_des_usages, prix_de_la_tonne
-from modules.plans.hypotheses import ecoles, etudes, interpoler, leviers, profil, profils, revue
+from modules.plans.hypotheses import ecoles, etudes, interpoler, leviers, mesures_de, profil, profils, revue
 from modules.plans.lecture import comparer_aux_modeles, dette, poids
 from modules.plans.plan import (
     CALME,
@@ -36,7 +36,7 @@ def test_every_value_has_a_study_and_every_measure_several():
     for nom, e in etudes().items():
         if nom != "age":
             assert e["url"].startswith("https://") and e["titre"]
-            assert all(profil(nom, levier) for levier in e["effets"])
+            assert all(profil(nom, levier) for levier in mesures_de(nom))
     assert all(len(profils(levier)) >= 3 for levier in leviers() if levier != "age")
     assert all(v["source"] for v in revue()["reaction_taux"]["valeurs"].values())
 
@@ -94,7 +94,23 @@ def test_a_measure_reaches_gdp_by_its_age():
     """One point at once in 2028: GDP loses what the study says one, two and five years later."""
     _, activite = effets(Plan("un", "x", (Mesure("fonctionnement", 1.0, 2028),)), MESANGE, DEPART, T.annees)
     assert activite[T.annees.index(2027)] == 0
-    assert [100 * activite[T.annees.index(a)] for a in (2028, 2029, 2032)] == pytest.approx([-0.76, -1.01, -0.88])
+    assert [100 * activite[T.annees.index(a)] for a in (2028, 2029, 2032)] == pytest.approx([-1.07, -1.15, -0.93])
+
+
+@pytest.mark.parametrize("code", E)
+def test_a_school_that_spends_like_its_study_finds_the_published_effect(code):
+    e = E[code]
+    m = etudes()[e.leviers["fonctionnement"].etude].get("melange")
+    if m is None:
+        return
+    assert all(e.leviers[k].etude == etude for k, etude in m["avec"].items())
+    trouve = [sum(part * e.leviers[k].a(n) for k, part in m["parts"].items()) for n in e.leviers["fonctionnement"].annees]
+    assert trouve == pytest.approx(m["effet"], abs=0.005)
+
+
+def test_public_services_act_more_at_first_than_the_mix_that_holds_benefits():
+    for etude in ("mesange_2026", "threeme_2026"):
+        assert profil(etude, "fonctionnement").valeurs[0] > etudes()[etude]["melange"]["effet"][0]
 
 
 def test_a_temporary_measure_leaves_no_balance_behind():
@@ -174,10 +190,10 @@ def test_what_weighs_most_comes_first():
 
 def test_the_gap_with_official_models_is_known():
     """Not a tolerance: the gaps found on 2026-12-26. If they move, the model or the data moved."""
-    ecarts = {(c.choc, c.etude.split("modèle ")[-1][:7]): round(c.ecart, 1) for c in comparer_aux_modeles()}
-    assert ecarts[("fonctionnement", "Mésange")] == 0.1 and ecarts[("fonctionnement", "ThreeME")] == 0.1
-    assert [ecarts[("taxe_carbone", m)] for m in ("Mésange", "ThreeME")] == [0.3, 0.3]
-    assert ecarts[("tva", "Mésange")] == 0.3 and ecarts[("tva", "ThreeME")] == 0.1
+    ecarts = {(c.nom, c.etude.split("modèle ")[-1][:7]): round(c.ecart, 1) for c in comparer_aux_modeles()}
+    assert [ecarts[("Dépense publique de toute nature", m)] for m in ("Mésange", "ThreeME")] == [0.1, 0.1]
+    assert [ecarts[("Taxe carbone", m)] for m in ("Mésange", "ThreeME")] == [0.3, 0.3]
+    assert ecarts[("TVA", "Mésange")] == 0.3 and ecarts[("TVA", "ThreeME")] == 0.1
 
 
 def test_a_plan_file_must_be_complete(tmp_path):
