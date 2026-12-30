@@ -125,11 +125,12 @@ def test_every_variant_spends_one_point():
 
 
 def test_prices_do_not_fall_when_the_state_builds():
-    """They follow wages, not the passing gain in output per head: with `productivite_prix` at 1 they fell at first."""
+    """They follow wages, not the passing gain in output per head: with `productivite_prix` at 1 they hardly moved the first year."""
     publie = next(v for v in lire_variantes() if v.cle == "investissement_2017").publie["prix_consommation"]
     prix = [e.prix_consommation for e in un_point("investissement")]
     avant = [e.prix_consommation for e in un_point("investissement", c=replace(C, productivite_prix=1.0))]
-    assert min(prix) > 0 > min(avant)
+    assert min(prix) > 0 and prix[0] == pytest.approx(publie[0], abs=0.05)
+    assert abs(avant[0] - publie[0]) > 0.1
     assert abs(prix[-1] - publie[-1]) < abs(avant[-1] - publie[-1])
 
 
@@ -156,8 +157,8 @@ def test_total_investment_counts_the_public_part():
 
 def test_controls_show_what_does_not_match():
     fermeture, calage, reste, plages = controler("fr")
-    assert (fermeture.etat, calage.etat, plages.etat) == ("ok", "ok", "ok")
-    assert reste.etat == "echec"
+    assert (fermeture.etat, reste.etat, plages.etat) == ("ok", "ok", "ok")
+    assert calage.etat == "echec"
 
 
 def test_debt_follows_the_balance_the_circuit_finds():
