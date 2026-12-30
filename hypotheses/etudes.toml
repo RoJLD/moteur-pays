@@ -11,6 +11,7 @@
 titre = "DG Trésor, document de travail 2026/1, modèle Mésange"
 url = "https://www.tresor.economie.gouv.fr/Articles/5b5cdeb3-3940-4a81-85f5-354a265c18fd/files/407979ec-b663-4f49-a5cc-34ab7920cd3b"
 annees = [1, 2, 5, 10, 30]
+lecture = "Pour le fonctionnement, le document étudie une dépense publique de toute nature : 46 % de prestations en espèces, 25 % de paie, 21 % d'achats et de prestations en nature, 8 % d'investissement. Une dépense de fonctionnement seule agirait plus fort et plus vite"
 [mesange_2026.effets]
 fonctionnement = [0.76, 1.01, 0.88, 0.54, 0.27]
 tva = [0.30, 0.65, 0.81, 0.78, 0.71]
@@ -26,6 +27,7 @@ taxe_carbone = [9.53, 10.9, 11.9, 11.8, 11.3]
 titre = "DG Trésor, document de travail 2026/1, modèle ThreeME de l'Ademe et de l'OFCE"
 url = "https://www.tresor.economie.gouv.fr/Articles/5b5cdeb3-3940-4a81-85f5-354a265c18fd/files/407979ec-b663-4f49-a5cc-34ab7920cd3b"
 annees = [1, 2, 5, 10, 30]
+lecture = "Pour le fonctionnement, le document étudie 45 % de consommation publique et 55 % de prestations en espèces. Une dépense de fonctionnement seule agirait plus fort et plus vite"
 [threeme_2026.effets]
 fonctionnement = [0.68, 0.79, 0.90, 0.80, 0.46]
 tva = [0.46, 0.63, 1.08, 1.36, 1.38]

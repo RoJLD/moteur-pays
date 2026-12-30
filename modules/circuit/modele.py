@@ -46,6 +46,7 @@ class Comportements:
     chomage_salaires: float  # real wage lost, in %, per point of unemployment
     prix_exportations: float
     prix_importations: float
+    productivite_prix: float  # share of a passing gain in productivity that firms give back in their prices
     prix_etranger: float  # share of export prices set by foreign competitors
     retour_au_travail: float  # share of new jobs that lowers unemployment, the rest being people who were not looking
     # Share of the way covered in a year
@@ -154,7 +155,7 @@ def annee_suivante(eco: Economie, c: Comportements, avant: Etat, m: dict[str, fl
         productivite = e.pib - e.emploi
         salaires = _vers(avant.salaires, e.prix_consommation + productivite - c.chomage_salaires * chomage, c.vitesse_salaires)
         cout = salaires + cotisations
-        prix = _vers(avant.prix, cout - productivite, c.vitesse_prix)
+        prix = _vers(avant.prix, cout - c.productivite_prix * productivite, c.vitesse_prix)
         prix_uses = {u: (1 - eco.importe[u]) * prix for u in eco.uses}  # import prices do not move
         prix_uses["menages"] += tva
         prix_uses["exportations"] *= 1 - c.prix_etranger
