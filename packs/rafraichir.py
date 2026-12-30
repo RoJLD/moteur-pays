@@ -34,6 +34,7 @@ TACHES = {
     "budget_mensuel": ("packs.fr.budget_mensuel",),
     "editions_cartes": ("packs.cartes",),
     "exterieur": ("packs.fr.exterieur",),
+    "economie": ("packs.fr.economie",),
     "de": ("packs.de.extraire",),
     "it": ("packs.it.extraire",),
     "us": ("packs.us.extraire",),
