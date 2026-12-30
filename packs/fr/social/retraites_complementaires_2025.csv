@@ -1,0 +1,5 @@
+annee,de,vers,operation,montant,detail
+2025,S1N,agirc_arrco,D61,103300,Cotisations et autres ressources
+2025,S1N,agirc_arrco,D4,1100,Résultat des placements
+2025,agirc_arrco,S1M,D62,100900,Pensions
+2025,agirc_arrco,S1N,OTE,2100,"Gestion, action sociale et autres dépenses"

@@ -208,3 +208,17 @@ source = "securite_sociale"
 nom = "Comptes de la Sécurité sociale, projet de loi qui les approuve"
 lue = 2025
 attendue = 2027-07-01
+
+[[guet]]
+niveau = "service"
+source = "chomage"
+nom = "Rapport financier de l'Unédic"
+lue = 2025
+attendue = 2027-08-01
+
+[[guet]]
+niveau = "service"
+source = "retraites_complementaires"
+nom = "Résultats de l'Agirc-Arrco"
+lue = 2025
+attendue = 2027-05-01

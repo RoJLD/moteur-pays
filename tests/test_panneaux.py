@@ -107,3 +107,14 @@ def test_social_security_as_executed_leads_to_its_planned_detail():
     maladie = next(m for m in reelle["membres"] if m[0] == "branche_maladie")
     assert maladie[4] == "branches:branche_maladie"
     assert maladie[5] == [246_700_000, 262_600_000]
+
+
+# The result each body publishes for 2025, in thousands of euros, and how finely its amounts are rounded.
+@pytest.mark.parametrize(
+    ("famille", "resultat", "arrondi"), [("chomage", -22_600, 200), ("retraites_complementaires", 1_400_000, 1)]
+)
+def test_other_social_schemes_meet_the_result_they_publish(famille, resultat, arrondi):
+    f = NIVEAUX["service"]()["familles"][famille]
+    (membre,) = f["membres"]
+    solde = sum(m if li["cote"] == "entre" else -m for li, m in zip(f["lignes"], membre[5], strict=True))
+    assert solde == pytest.approx(resultat, abs=arrondi)
