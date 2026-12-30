@@ -21,6 +21,16 @@ class Resultat:
     par_multiplicateur: dict[str, list[Annee]]
 
 
+@dataclass(frozen=True)
+class Marche:
+    """The path with nothing changed, had the State kept borrowing at the latest rate seen on the market."""
+
+    mois: str  # of that rate, "2026-11"
+    taux: float
+    des: int  # first year it replaces the assumption
+    trajectoire: Trajectoire
+
+
 def multiplicateurs() -> dict:
     return tomllib.loads((RACINE / "hypotheses" / "multiplicateurs.toml").read_text(encoding="utf-8"))
 
@@ -62,6 +72,23 @@ def base(nom_pack: str, fin: int | None = None, p: Parametres = ORIGINE) -> tupl
         tuple(indexee * x for x in serie("prix_indexation")) if indexee else (),
     )
     return depart, trajectoire
+
+
+def au_taux_du_marche(nom_pack: str, fin: int | None = None, p: Parametres = ORIGINE) -> Marche | None:
+    """The baseline at the latest monthly ten-year rate, for a pack whose long rate is an assumption (`marche_des`).
+
+    Targeted deficits are met all the same: only the years after them carry the dearer borrowing. The rate comes from the
+    extract, so that each refresh moves it and the reference stays.
+    """
+    pack = charger_pack(nom_pack)
+    des = p.calibrage(nom_pack, pack)["taux_long"].get("marche_des")
+    if des is None:
+        return None
+    dernier = max((x for x in pack.lire("taux") if x["valeur"] is not None), key=lambda x: x["periode"])
+    taux = dernier["valeur"] / 100
+    t = base(nom_pack, fin, p)[1]
+    longs = tuple(taux if a >= des else x for a, x in zip(t.annees, t.taux_long, strict=True))
+    return Marche(dernier["periode"], taux, des, replace(t, taux_long=longs))
 
 
 def lire_reglages(choc: dict) -> Reglages:

@@ -5,7 +5,9 @@ Pieces that plug into the base: a macroeconomic model, taxes and benefits, publi
 `dette_publique/` projects the public debt. Short debt follows the short rate at once; longer debt keeps its old coupons
 until it falls due, so a rate rise bites slowly. The primary balance is constant after the last targeted deficit. An effort
 costs activity through one multiplier, and that loss is permanent, which is the unfavourable case. `placements` is what a country borrows
-beyond its deficit to hold assets; it is zero unless its calibration says otherwise. Not modelled:
+beyond its deficit to hold assets; it is zero unless its calibration says otherwise. France's long rate is the Government's
+assumption, 4.3 % from 2027; the debt at the latest rate seen on the market (`marche_des`, read in the extract at each
+refresh) is told beside it and never replaces it: 143 % of GDP in 2035 instead of 141 at November 2026's 4.8 %. Not modelled:
 what `plans/` adds below.
 
 `plans/` reads a recovery plan under one school of thought. Each measure acts on GDP by its age, as a study measured it, and

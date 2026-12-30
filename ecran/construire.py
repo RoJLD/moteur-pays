@@ -9,7 +9,7 @@ from ecran.simulateur import donnees_simulateur
 from modules.dette_publique.controles import TOLERANCE_REJEU, bilan, controler, mention
 from modules.dette_publique.parametres import PERIMETRES, SECTIONS, Parametres, lire_parametres
 from modules.dette_publique.rejeu import rejouer
-from modules.dette_publique.scenarios import RACINE, base, charger_pack, lancer, multiplicateurs
+from modules.dette_publique.scenarios import RACINE, au_taux_du_marche, base, charger_pack, lancer, multiplicateurs
 from modules.plans.branches import annee_des_branches, filieres, poids_des_usages, prix_de_la_tonne
 from modules.plans.hypotheses import Ecole, ecoles, etudes, leviers, profils, revue
 from modules.plans.lecture import comparer_aux_modeles
@@ -71,6 +71,7 @@ def _pays(code: str) -> dict:
             {"nom": x.nom, "etat": x.etat, "origine": x.origine, "lignes": [asdict(y) for y in x.lignes]} for x in controles
         ],
         "trajectoire": asdict(base(code)[1]),
+        "marche": asdict(marche) if (marche := au_taux_du_marche(code)) else None,
         "definitions": {p: _definition(code, pack, p) for p in pack.PERIMETRES},
         "pib": {a: md(x.pib) for a, x in c.apu.items()},
         "flux": {

@@ -6,7 +6,7 @@ import pytest
 from modules.dette_publique.controles import bilan, controler, mention, sur_perimetre
 from modules.dette_publique.dynamique import Reglages, projeter, ratio_suivant
 from modules.dette_publique.rejeu import rejouer
-from modules.dette_publique.scenarios import RACINE, base, charger_pack, lancer, lire_reglages
+from modules.dette_publique.scenarios import RACINE, au_taux_du_marche, base, charger_pack, lancer, lire_reglages
 from packs.fr import pack
 
 PAYS = ("fr", "de", "it", "us", "jp", "kr", "br")
@@ -206,3 +206,17 @@ def test_a_scenario_without_a_hypothesis_is_refused(tmp_path):
     f.write_text('nom = "x"\npack = "fr"\n')
     with pytest.raises(ValueError, match="hypothesis"):
         lancer(f)
+
+
+def test_the_baseline_is_also_told_at_the_markets_rate():
+    """The reference keeps the Government's rate; the other path takes the extract's last month, and meets the same targets."""
+    depart, t = base("fr")
+    m = au_taux_du_marche("fr")
+    dernier = max(charger_pack("fr").lire("taux"), key=lambda x: x["periode"])
+    assert (m.mois, 100 * m.taux) == (dernier["periode"], pytest.approx(dernier["valeur"]))
+    assert replace(m.trajectoire, taux_long=t.taux_long) == t
+    assert m.trajectoire.taux_long == (t.taux_long[0], *[m.taux] * (len(t.annees) - 1))
+    reference, marche = projeter(depart, t), projeter(depart, m.trajectoire)
+    assert [a.deficit for a in marche[:2]] == pytest.approx([a.deficit for a in reference[:2]])
+    assert (marche[-1].ratio > reference[-1].ratio) == (m.taux > t.taux_long[-1])
+    assert au_taux_du_marche("it") is None

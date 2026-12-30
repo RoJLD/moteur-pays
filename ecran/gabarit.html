@@ -46,7 +46,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--teal);curso
 <div class="boutons" id="scenarios" role="group" aria-label="Scénarios"></div>
 <div class="duo">
 <div><svg id="courbe" height="380" role="img" aria-label="Dette publique en pourcentage du PIB, observée puis projetée"></svg>
-<div class="chiffres" id="chiffres" aria-live="polite"></div></div>
+<div class="chiffres" id="chiffres" aria-live="polite"></div><p id="marche" class="mute"></p></div>
 <div>
 <div class="reglage"><label for="taux"><span>Taux des nouveaux emprunts</span><output id="o-taux"></output></label><input type="range" id="taux" min="-2" max="3" step="0.25" value="0"><small id="n-taux"></small></div>
 <div class="reglage"><label for="croissance"><span>Croissance, prix compris</span><output id="o-croissance"></output></label><input type="range" id="croissance" min="-2" max="2" step="0.25" value="0"><small id="n-croissance"></small></div>
@@ -92,7 +92,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 const n=(x,d=0)=>(x<0&&+x.toFixed(d)?'−':'')+Math.abs(x).toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const signe=(x,d=0)=>(+x.toFixed(d)>0?'+':'')+n(x,d);
 const S=Object.keys(D.secteurs),M=D.multiplicateurs,chocs=['taux','croissance','effort'];
-let instrument='tous',code='fr',definition,P,V,L,FIN,OBS,REF,origine,comparaison=0;
+let instrument='tous',code='fr',definition,P,V,L,FIN,OBS,REF,MARCHE,origine,comparaison=0;
 // P: the country. V: what depends on how its debt is counted. OBS: last year the projection starts from.
 const montant=(x,d=P.echelle>1e3?1:0)=>n(x,d)+' '+P.unite;
 const presse=(id,b)=>document.querySelectorAll('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));
@@ -119,6 +119,7 @@ function courbes(svg,{x0,x1,y0,y1,pas,ans,series,bande,note,points,lire}){
   svg.onpointermove=e=>{const r=svg.getBoundingClientRect(),a=Math.max(x0,Math.min(x1,Math.round(x0+(e.clientX-r.left-g)/(w-g-dr)*(x1-x0)))),v=svg.querySelector('.v');v.setAttribute('x1',X(a));v.setAttribute('x2',X(a));v.setAttribute('visibility','visible');dire(e,lire(a))};
   svg.onpointerleave=()=>{svg.querySelector('.v')?.setAttribute('visibility','hidden');bulle.hidden=true};
 }
+const mois=m=>new Date(m+'-15').toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
 const lus=()=>Object.fromEntries(chocs.map(c=>[c,+$(c).value]));
 const calcul=(v,m,d=V.depart,t=L)=>projeter(d,t,{debut:2027,taux:v.taux/100,croissance:v.croissance/100,debut_effort:2028,effort:v.effort/100,annees:6,multiplicateur:m});
 const echelle=(vs,marge=0)=>{const a=Math.min(...vs),b=Math.max(...vs)+marge,pas=b-a>90?50:b-a>35?20:10;return{pas,y0:Math.max(0,Math.floor(a/pas)*pas),y1:Math.ceil(b/pas)*pas}};
@@ -133,14 +134,18 @@ function dette(){
   const moi=calcul(v,M[k].valeur,V.depart,T),tous=M.map(m=>calcul(v,m.valeur,V.depart,T));
   const avant=passe(V.ratios,OBS),recents=Object.entries(V.ratios).filter(([a])=>a>OBS).map(([a,r])=>[+a,100*r]),pts=t=>[avant.at(-1),...t.map(x=>[x.annee,100*x.ratio])];
   const series=[{p:avant,c:'var(--ink)',l:2.5},{p:pts(REF),c:modifie?'var(--mute)':'var(--teal)',l:modifie?2:3,nom:"Fil de l'eau",t:modifie}];
+  // The market's rate is only told beside the untouched baseline: any setting moved makes another comparison.
+  const marche=modifie?null:MARCHE,aussi=marche?`Au taux de ${mois(P.marche.mois)}`:'';
+  if(marche)series.push({p:pts(marche),c:'var(--ink)',l:1.5,t:1,nom:'Au taux actuel'});
   if(modifie)series.push({p:pts(moi),c:'var(--teal)',l:3,nom:'Vos choix'});
-  courbes($('courbe'),{x0:2010,x1:FIN,...echelle([...avant,...pts(REF),...tous.flatMap(pts)].map(p=>p[1]),8),ans:graduations(),series,note:{a:OBS},points:recents,
+  courbes($('courbe'),{x0:2010,x1:FIN,...echelle([...avant,...pts(REF),...(marche?pts(marche):[]),...tous.flatMap(pts)].map(p=>p[1]),8),ans:graduations(),series,note:{a:OBS},points:recents,
     bande:v.effort?[pts(tous[0]),pts(tous.at(-1))]:null,
-    lire:a=>{if(a<=OBS)return`${a}\nDette : ${V.ratios[a]?n(100*V.ratios[a],1)+' % du PIB':'non publiée'}`;const i=a-OBS-1;return`${a}\nFil de l'eau : ${n(100*REF[i].ratio)} % du PIB`+(V.ratios[a]?`\nPubliée depuis : ${n(100*V.ratios[a])} %`:'')+(modifie?`\nVos choix : ${n(100*moi[i].ratio)} %`:'')+(v.effort?`\nSelon l'effet sur l'activité : ${n(100*tous[0][i].ratio)} à ${n(100*tous.at(-1)[i].ratio)} %`:'')}});
+    lire:a=>{if(a<=OBS)return`${a}\nDette : ${V.ratios[a]?n(100*V.ratios[a],1)+' % du PIB':'non publiée'}`;const i=a-OBS-1;return`${a}\nFil de l'eau : ${n(100*REF[i].ratio)} % du PIB`+(V.ratios[a]?`\nPubliée depuis : ${n(100*V.ratios[a])} %`:'')+(marche?`\n${aussi} : ${n(100*marche[i].ratio)} %`:'')+(modifie?`\nVos choix : ${n(100*moi[i].ratio)} %`:'')+(v.effort?`\nSelon l'effet sur l'activité : ${n(100*tous[0][i].ratio)} à ${n(100*tous.at(-1)[i].ratio)} %`:'')}});
   const f=moi.at(-1),r=REF.at(-1);
   const U=P.echelle,arrondi=x=>{const p=10**(Math.floor(Math.log10(Math.abs(x)||1))-1);return Math.round(x/p)*p},gros=x=>{const y=arrondi(x/U);return n(y,Math.abs(y)<10&&U>1e3?1:0)+' '+P.unite};
   $('chiffres').innerHTML=[['Dette en '+FIN,n(100*f.ratio)+' %','du PIB',signe(100*(f.ratio-r.ratio))+' pts'],['Intérêts en '+FIN,gros(f.interets),`contre ${gros(V.depart.interets)} en ${OBS}`,signe((f.interets-r.interets)/U,U>1e3?1:0)+' '+P.unite],['Déficit en '+FIN,n(100*f.deficit,1)+' %','du PIB',signe(100*(f.deficit-r.deficit),1)+' pt']]
     .map(([t,b,u,e])=>`<div>${t}<b>${b}</b><small>${modifie?e+" par rapport au fil de l'eau":u}</small></div>`).join('');
+  $('marche').textContent=marche?`${aussi}, ${n(100*P.marche.taux,1)} % au lieu de ${n(100*L.taux_long.at(-1),1)} % dès ${P.marche.des}, la dette irait vers ${n(100*marche.at(-1).ratio)} % en ${FIN}, et les intérêts vers ${gros(marche.at(-1).interets)} au lieu de ${gros(r.interets)}.`:'';
   $('titre').textContent=`${P.nom} : `+(modifie?`avec ces réglages, la dette irait vers ${n(100*f.ratio)} % du PIB en ${FIN}`:`sans nouvel effort, la dette irait vers ${n(100*r.ratio)} % du PIB en ${FIN}`);
   const stable=L.annees[L.croissance.findIndex((_,i)=>L.croissance.slice(i).every(x=>x===L.croissance.at(-1)))];
   $('o-taux').textContent=n(100*L.taux_long.at(-1)+v.taux,2)+' %';$('n-taux').textContent=`Emprunts de plus d'un an, à partir de 2027. Fil de l'eau : ${n(100*L.taux_long.at(-1),1)} %. Le taux moyen payé suit lentement : ${n(100*f.taux_moyen,1)} % en ${FIN}.`;
@@ -223,7 +228,7 @@ function fiche(){
   $('sources').innerHTML=P.sources.map(s=>`<div class="controle">${esc(s.titre)}<br><small>${esc(s.producteur===s.source.split(',')[0]?s.source:s.producteur+'. '+s.source)}, extrait le ${s.date.split('-').reverse().join('/')}</small></div>`).join('');
 }
 function choisirDefinition(d){
-  definition=d;V=P.definitions[d];OBS=V.depart.annee;REF=projeter(V.depart,L);
+  definition=d;V=P.definitions[d];OBS=V.depart.annee;REF=projeter(V.depart,L);MARCHE=P.marche&&projeter(V.depart,P.marche.trajectoire);
   const seule=Object.keys(P.definitions).length===1;
   $('n-definition').textContent=`Dette comptée : ${D.definitions[d]}.`+(seule?" C'est la seule définition publiée jusqu'à la dernière année pour ce pays.":'');
   annee();dette();rejeu();fiche();
