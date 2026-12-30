@@ -26,6 +26,7 @@ function chercher(service,mots,famille='',max=30){
 // The other accounts to read with a member's own: the one it names, and its annex budgets, which name it.
 const liens=(service,famille,m)=>[...m.lien?[m.lien]:[],...Object.entries(service.familles).filter(([c,x])=>x.annexe&&c!==famille&&membres(x).some(y=>y.lien===famille+':'+m.code)).map(([c])=>c+':'+m.code)];
 
+// A `net` family gives as its size what comes in less what runs the other way: for a branch, its published output.
 // The level of one service, in millions of euros: its receipts, itself in the middle, its uses, and what makes both sides meet.
 function niveauService(service,famille,code){
   const f=service.familles[famille],tous=code==='ensemble'&&f.ensemble,m=tous?{code,nom:tous.nom,montants:tous.lignes.map(x=>x.montant),lien:''}:membres(f).find(x=>x.code===code),de=tous||f;
@@ -49,5 +50,5 @@ function niveauService(service,famille,code){
   if(Math.abs(reste)>=1)ajouter('solde',reste>0
     ?{nom:'Non dépensé dans l\'année',colonne:2,note:'La différence entre ce qui entre et ce qui sort dans ces comptes : calculée, pas publiée.'}
     :{nom:'Pris sur l\'argent d\'avance',colonne:0,note:'La différence entre ce qui sort et ce qui entre dans ces comptes : calculée, pas publiée.'},reste<0,Math.abs(reste),'calcule');
-  return{titre:service.titre,unite:'M€',annees:[annee],...lire.length?{lectures}:{},noeuds,flux:{[annee]:flux},sources:{[de.source]:service.sources[de.source]},absents:service.absents,service:{famille,code,m,liens:liens(service,famille,m),note:de.note,prevu:!!de.prevu}};
+  return{titre:service.titre,unite:'M€',annees:[annee],...lire.length?{lectures}:{},noeuds,flux:{[annee]:flux},sources:{[de.source]:service.sources[de.source]},absents:service.absents,service:{famille,code,m,liens:liens(service,famille,m),note:de.note,prevu:!!de.prevu,...de.net?{total:de.lignes.reduce((s,x,i)=>s+(x.cote==='entre'?m.montants[i]||0:0),0)/1e3}:{}}};
 }

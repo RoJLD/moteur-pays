@@ -1,0 +1,6 @@
+annee,de,vers,operation,montant,detail
+2025,S1N,rafp,D61,2228,Cotisations
+2025,S1N,rafp,D4,1485,Résultat des placements
+2025,rafp,S1M,D62,509,"Pensions, en rente ou en une fois"
+2025,rafp,S1N,P2,32,Frais de fonctionnement
+2025,rafp,S1N,OTE,3172,Mis de côté pour les retraites futures

@@ -72,3 +72,13 @@ def test_partners_add_up_to_the_world(niveau):
 
 def test_no_service_is_left_out():
     assert sorted(SERVICES.split("+")) == sorted(c for _, codes in POSTES_SERVICES.values() for c in codes)
+
+
+def test_the_quarterly_share_held_abroad_is_close_to_the_yearly_one():
+    """Two measures of the same thing: securities at market price every quarter, the whole debt at face value once a year."""
+    from ecran.niveau_monde import dette_publique, titres_publics
+
+    trimestres = {t: part for t, part, *_ in titres_publics()}
+    assert len(trimestres) >= 46
+    for annee, x in dette_publique().items():
+        assert trimestres[f"{annee}-Q4"] == pytest.approx(100 * x["etranger"] / x["total"], abs=6), annee

@@ -111,7 +111,8 @@ def test_social_security_as_executed_leads_to_its_planned_detail():
 
 # The result each body publishes for 2025, in thousands of euros, and how finely its amounts are rounded.
 @pytest.mark.parametrize(
-    ("famille", "resultat", "arrondi"), [("chomage", -22_600, 200), ("retraites_complementaires", 1_400_000, 1)]
+    ("famille", "resultat", "arrondi"),
+    [("chomage", -22_600, 200), ("retraites_complementaires", 1_400_000, 1), ("ircantec", 1_100_000, 100_000), ("rafp", 0, 1)],
 )
 def test_other_social_schemes_meet_the_result_they_publish(famille, resultat, arrondi):
     f = NIVEAUX["service"]()["familles"][famille]

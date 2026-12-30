@@ -7,6 +7,24 @@
 # Every line has a `statut`, one of `packs/cartes/statuts.toml`. It is worked out when it is not written: "calcule" for a
 # `reste`, "prevu" for the lines of a family whose accounts are a budget, "publie" otherwise.
 
+defaut = "ministeres:ministere_education"  # what the level shows first
+
+# The words the page uses around the services.
+[mots]
+chercher = "Chercher un service"
+exemple = "Une commune, un hôpital, un ministère…"
+parmi = "Parmi"
+tous = "Tous les services"
+un = "service"
+plusieurs = "services"
+plus_gros = "plus gros"
+aucun = "Aucun service ne porte ce nom."
+verbe = "dépensés"
+ressource = "Première ressource"
+depense = "Première dépense"
+familles = "Toutes les familles de services"
+familles_note = "Les familles ne s'additionnent pas : l'argent que l'une verse à l'autre est compté dans les deux."
+
 [groupes]
 impots = "Impôts et taxes"
 etat = "État"
@@ -384,7 +402,7 @@ url = "https://www.unedic.org/qui-sommes-nous/rapports/rapport-financier-de-lune
 extrait_le = "2026-12-30"
 
 [familles.retraites_complementaires]
-nom = "Retraites complémentaires"
+nom = "Retraites complémentaires, salariés du privé"
 annee = 2025
 note = "Agirc-Arrco, le régime des salariés du privé. Les montants sont arrondis à 100 millions d'euros par la source."
 fichier = "retraites_complementaires_2025.csv"
@@ -394,6 +412,33 @@ noms = { agirc_arrco = "Agirc-Arrco, retraite complémentaire" }
 titre = "Résultats 2025, conférence de presse du 31 mars 2026"
 producteur = "Agirc-Arrco"
 url = "https://www.agirc-arrco.fr/storage/20260331_Presentation_Conference-de-presse.pdf"
+extrait_le = "2026-12-30"
+
+[familles.ircantec]
+nom = "Retraites complémentaires, contractuels publics"
+annee = 2025
+note = "Ircantec, pour les agents publics qui ne sont pas fonctionnaires et les élus locaux. Les frais de gestion ne sont pas donnés par la source : ils viennent en moins de ce qui reste."
+fichier = "ircantec_2025.csv"
+# The technical result, plus the charges, less the contributions; and the charges less the pensions.
+calcules = ["Autres ressources", "Autres dépenses"]
+noms = { ircantec = "Ircantec, retraite des contractuels publics" }
+[familles.ircantec.source]
+titre = "Résultats 2025, 25 juin 2026"
+producteur = "Ircantec"
+url = "https://www.ircantec.retraites.fr/nous-connaitre/actualite/resultats-2025-lircantec-un-regime-solide-et-performant"
+extrait_le = "2026-12-30"
+
+[familles.rafp]
+nom = "Retraites complémentaires, fonctionnaires"
+annee = 2025
+note = "Retraite additionnelle de la fonction publique. Le régime met presque tout de côté : la loi l'oblige à garder de quoi payer toutes les pensions promises."
+fichier = "rafp_2025.csv"
+calcules = ["Mis de côté pour les retraites futures"]  # the two provisions of the accounts
+noms = { rafp = "RAFP, retraite additionnelle des fonctionnaires" }
+[familles.rafp.source]
+titre = "Rapport annuel 2025, compte de résultat"
+producteur = "Retraite additionnelle de la fonction publique"
+url = "https://media.rafp.fr/s3fs-public/2026-06/RAFP-RA2025-V6_0.pdf"
 extrait_le = "2026-12-30"
 
 [familles.branches]
@@ -411,7 +456,7 @@ extrait_le = "2026-12-27"
 [absents]
 "Les hôpitaux après 2015" = "Les comptes de chaque hôpital existent, mais la dernière publication ouverte porte sur 2015. Pour 2024, la carte donne l'ensemble des hôpitaux publics."
 "Le détail des comptes de 2025 de la Sécurité sociale" = "Le total de chaque branche est constaté. Sa répartition entre cotisations, impôts, prestations et gestion est ici celle du budget de 2026."
-"Les autres retraites complémentaires" = "Celles des agents publics, des indépendants et des professions libérales ne sont pas encore dans cette liste. Elles sont comprises dans la Sécurité sociale au niveau de l'argent public."
+"Les autres retraites complémentaires" = "Pour les indépendants, seules les pensions versées sont publiées, 2,6 milliards d'euros en 2025. Les professions libérales ont une dizaine de caisses, chacune avec ses comptes. Elles sont comprises dans la Sécurité sociale au niveau de l'argent public."
 "Le nom des fournisseurs" = "Les comptes disent combien un service achète, pas à qui. Les marchés publics nomment les entreprises, mais leurs montants sont surtout des plafonds, et un achat groupé y est compté en entier pour chaque commune qui y participe. Les additionner par entreprise donnerait des chiffres faux."
 "Le type de dépense des comptes spéciaux de l'État" = "Pour les pensions, les prêts et les avances, la dépense constatée est publiée par programme, sans son type. Il est repris du budget prévu."
 "Qui a versé quoi à qui" = "Un syndicat ou un centre d'action sociale vit en partie de l'argent des communes. Cet argent est compté chez celui qui le verse et chez celui qui le reçoit : les familles ne s'additionnent pas."

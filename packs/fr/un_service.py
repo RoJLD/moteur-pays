@@ -510,8 +510,7 @@ def _ofgl(famille: str, codes: dict[str, set[str]]) -> tuple[list[dict], list[li
 LECTEURS = {
     "ministeres": _ministeres, "operateurs": _operateurs, "hopitaux": _hopitaux, "communes": _communes,
     "groupements": _groupements, "departements": lambda: _collectivites("departements"),
-    "regions": lambda: _collectivites("regions"), "branches": lambda: _branches("branches"),
-    **{c: partial(_branches, c) for c in ("securite_sociale", "chomage", "retraites_complementaires")},
+    "regions": lambda: _collectivites("regions"), 
 }  # fmt: skip
 
 
@@ -529,7 +528,9 @@ def _sources() -> dict[str, dict]:
 def niveau_service() -> dict:
     f, sources, familles = _fiche(), _sources(), {}
     sources |= {c: x["source"] for c, x in f["familles"].items() if isinstance(x.get("source"), dict)}
-    lus = {c: lire() for c, lire in LECTEURS.items()}
+    # A family copied from a report names its file; the others have a reader of their own.
+    ecrites = {c: partial(_branches, c) for c, x in f["familles"].items() if "fichier" in x}
+    lus = {c: lire() for c, lire in (LECTEURS | ecrites).items()}
     codes = {c: {m[0] for m in membres} for c, (_, membres) in lus.items()}
     for c in _familles_ofgl():
         lus[c] = _ofgl(c, codes)
@@ -552,6 +553,8 @@ def niveau_service() -> dict:
     familles["hopitaux"]["ensemble"] = {k: tous[k] for k in ("nom", "annee", "note", "lignes")} | {"source": "hopitaux_ensemble"}
     return {
         "titre": "Un service",
+        "defaut": f["defaut"],
+        "mots": f["mots"],
         "familles": familles,
         "groupes": f["groupes"],
         "lectures": {"nature": {"nom": "Par type de dépense"}, "programme": {"nom": "Par programme"}},

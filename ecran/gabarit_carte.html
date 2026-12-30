@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Carte des flux de la France</title>
-<meta name="claude:search" content="Carte des flux d'argent de la France, à quatre niveaux : tout ce qui entre dans le pays et en sort, l'économie privée, l'argent public, puis un service. Commerce, revenus, placements et dette détenue à l'étranger, puis chaque impôt, la caisse qui le reçoit et ce qu'il finance, de 2015 à 2025. On touche une taxe pour suivre son argent, ou une dépense pour voir ce qui la paie. La carte distingue les taxes réservées à un usage des impôts versés dans un pot commun.">
+<meta name="claude:search" content="Carte des flux d'argent de la France, à cinq niveaux : tout ce qui entre dans le pays et en sort, l'économie privée, une branche d'activité, l'argent public, puis un service. Commerce, revenus, placements et dette détenue à l'étranger, puis chaque impôt, la caisse qui le reçoit et ce qu'il finance, de 2015 à 2025. On touche une taxe pour suivre son argent, ou une dépense pour voir ce qui la paie. La carte distingue les taxes réservées à un usage des impôts versés dans un pot commun.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#eef2f2);--mute:light-dark(#565d63,#a3afb1);--rule:light-dark(#d5d9da,#2c383b);--teal:light-dark(#0b5d63,#4fb3b9);--teal2:light-dark(#0b5d63,#0a474c);--wash:light-dark(#e9f1f1,#142124);--btn:light-dark(#fff,#18262a);--neutre:light-dark(#8d989b,#6c7a7d)}
@@ -40,7 +40,7 @@ ul{margin:0 auto;padding:0;list-style:none}li{padding:8px 0;border-top:1px solid
 <header>
 <div class="barreau"><div class="boutons" id="niveaux" role="group" aria-label="Niveau de la carte"></div><div class="boutons" id="lectures" role="group" aria-label="Lecture des dépenses"></div>
 <div class="annee"><label for="annee">Année</label><input type="range" id="annee" step="1"><output id="o-annee"></output><button type="button" id="defiler" aria-pressed="false">Faire défiler</button></div></div>
-<div id="s-service" hidden><div class="filtres"><label for="cherche-s">Chercher un service<input type="search" id="cherche-s" autocomplete="off" placeholder="Une commune, un hôpital, un ministère…"></label><label for="famille">Parmi<select id="famille"></select></label></div>
+<div id="s-service" hidden><div class="filtres"><label for="cherche-s"><span id="l-cherche-s"></span><input type="search" id="cherche-s" autocomplete="off"></label><label for="famille"><span id="l-famille"></span><select id="famille"></select></label></div>
 <p class="mute"><small id="n-services"></small></p><div class="boutons" id="services"></div></div>
 <div class="bandeau" id="bandeau" hidden></div>
 <h1 id="titre"></h1><p class="mute"><span id="chapeau"></span></p>
@@ -70,7 +70,7 @@ const D=/*DONNEES*/null;
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const n=(x,d=0)=>(x<0&&+x.toFixed(d)?'−':'')+Math.abs(x).toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const montant=x=>{let u=['Md€','M€','k€'],i=u.indexOf(V.unite),v=x;while(i&&Math.abs(v)>=1e3){v/=1e3;i--}while(i<2&&Math.abs(v)<1&&v){v*=1e3;i++}return n(v,v&&Math.abs(v)<10&&i<2?1:0)+' '+u[i]};const plat=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('fr');
-let code=Object.keys(D.niveaux)[0],famille='ministeres',membre='ministere_education',V,N,L,R,annee,voulue='',lecture='',quoi='tout',choix='',ouverts=['',''];
+let code=Object.keys(D.niveaux)[0],famille='',membre='',V,N,L,R,annee,voulue='',lecture='',quoi='tout',choix='',ouverts=['',''];
 const somme=o=>Object.values(o||{}).reduce((s,x)=>s+x,0),enfants=c=>Object.keys(N).filter(k=>N[k].parent===c);
 const lisible=c=>!N[c].lecture||N[c].lecture===lecture;
 // What a node weighs, its group's members added up: by middle node.
@@ -188,19 +188,19 @@ function entete(){
   if(code==='public'){const t=g.filter(c=>c.startsWith('taxe_')).map(c=>[c,somme(L.entrees[c])]).sort((a,b)=>b[1]-a[1]),imp=t.reduce((s,x)=>s+x[1],0),trois=t.slice(0,3).reduce((s,x)=>s+x[1],0);
     $('titre').textContent=`Trois prélèvements sur ${t.filter(x=>x[1]>5e-4).length} rapportent ${n(100*trois/imp)}\u00a0% des ${n(imp)} milliards`;
     $('chapeau').textContent=`En ${annee}, ce sont : ${t.slice(0,3).map(x=>N[x[0]].nom.replace(/^./,m=>/^(TVA|CSG)/.test(N[x[0]].nom)?m:m.toLowerCase())).join(', ')}. À gauche, chaque recette\u00a0; au milieu, qui la reçoit\u00a0; à droite, ce qu'elle paie. ${e?`L'emprunt couvre ${n(e)} milliards.`:''}`;
-  }else if(V.service){const s=V.service,e=g.reduce((t,c)=>t+(c==='solde'?0:somme(L.entrees[c])),0),un=(l,f)=>l.map(c=>[c,f(c)]).sort((a,b)=>b[1]-a[1])[0],p=un(g.filter(c=>c!=='solde'),c=>somme(L.entrees[c])),q=un(feuillesDe(2).filter(c=>c!=='solde'),c=>L.sorties.service?.[c]||0),d=dep-(L.sorties.service?.solde||0);
-    $('titre').textContent=`${N.service.nom}\u00a0: ${montant(d)} ${s.prevu?'prévus':'dépensés'} en ${annee}`;
-    $('chapeau').innerHTML=`${s.m.habitants?`Soit ${n(d*1e6/s.m.habitants)}\u00a0€ par habitant. `:''}${p?`Première ressource\u00a0: ${esc(N[p[0]].nom)}, ${montant(p[1])}${p[1]<e*.999?` sur ${montant(e)}`:''}. `:''}${q?`Première dépense\u00a0: ${esc(N[q[0]].nom)}, ${montant(q[1])}. `:''}${esc(s.note)}${s.liens.length?` Voir aussi\u00a0: ${s.liens.map(l=>`<button type="button" class="lien" data-niveau="service" data-noeud="${esc(l)}">${esc(nomDuLien(l))}</button>`).join(', ')}.`:''}`;
+  }else if(V.service){const s=V.service,e=s.total??g.reduce((t,c)=>t+(c==='solde'?0:somme(L.entrees[c])),0),un=(l,f)=>l.map(c=>[c,f(c)]).sort((a,b)=>b[1]-a[1])[0],p=un(g.filter(c=>c!=='solde'),c=>somme(L.entrees[c])),q=un(feuillesDe(2).filter(c=>c!=='solde'),c=>L.sorties.service?.[c]||0),d=s.total??dep-(L.sorties.service?.solde||0);
+    $('titre').textContent=`${N.service.nom}\u00a0: ${montant(d)} ${s.prevu?'prévus':D.niveaux[code].mots.verbe} en ${annee}`;
+    $('chapeau').innerHTML=`${s.m.habitants?`Soit ${n(d*1e6/s.m.habitants)}\u00a0€ par habitant. `:''}${p?`${D.niveaux[code].mots.ressource}\u00a0: ${esc(N[p[0]].nom)}, ${montant(p[1])}${p[1]<e*.999?` sur ${montant(e)}`:''}. `:''}${q?`${D.niveaux[code].mots.depense}\u00a0: ${esc(N[q[0]].nom)}, ${montant(q[1])}. `:''}${esc(s.note)}${s.liens.length?` Voir aussi\u00a0: ${s.liens.map(l=>`<button type="button" class="lien" data-niveau="${code}" data-noeud="${esc(l)}">${esc(nomDuLien(l))}</button>`).join(', ')}.`:''}`;
   }else if(code==='monde'){[$('titre').textContent,$('chapeau').textContent]=titreMonde(V,annee,{n});
   }else if(V.entetes)[$('titre').textContent,$('chapeau').textContent]=V.entetes[annee];
   else{$('titre').textContent=V.titre;$('chapeau').textContent=''}
 }
-const nomDuLien=l=>{const[f,c]=l.split(':');const nom=niveauService(D.niveaux.service,f,c)?.noeuds.service.nom||'';return nom&&nom===N.service?.nom?`${nom} (${D.niveaux.service.familles[f].nom})`:nom};
+const nomDuLien=l=>{const[f,c]=l.split(':');const nom=niveauService(D.niveaux[code],f,c)?.noeuds.service.nom||'';return nom&&nom===N.service?.nom?`${nom} (${D.niveaux[code].familles[f].nom})`:nom};
 function services(){
-  const S=D.niveaux.service,q=$('cherche-s').value,f=$('famille').value,{total,trouves}=chercher(S,q,f,q?24:9);
-  const tete=(!q&&(!f||f==='hopitaux'))?`<button type="button" data-niveau="service" data-noeud="hopitaux:ensemble">${esc(S.familles.hopitaux.ensemble.nom)}<small>${S.familles.hopitaux.ensemble.annee}</small></button>`:'';
-  $('n-services').textContent=total?`${n(total)} service${total>1?'s':''}${total>trouves.length?`, les ${trouves.length} ${q?'plus proches':'plus gros'} d'abord`:''}.`:'Aucun service ne porte ce nom.';
-  $('services').innerHTML=tete+trouves.map(({famille:g,m})=>`<button type="button" data-niveau="service" data-noeud="${esc(g+':'+m.code)}" aria-pressed="${g===famille&&m.code===membre}">${esc(m.nom)}<small>${esc(S.familles[g].nom)}${m.lieu?`, ${esc(m.lieu.replace(/ /g,', '))}`:''}</small></button>`).join('');
+  const S=D.niveaux[code],W=S.mots,q=$('cherche-s').value,f=$('famille').value,{total,trouves}=chercher(S,q,f,q?24:9);
+  const tete=(S.familles.hopitaux&&!q&&(!f||f==='hopitaux'))?`<button type="button" data-niveau="service" data-noeud="hopitaux:ensemble">${esc(S.familles.hopitaux.ensemble.nom)}<small>${S.familles.hopitaux.ensemble.annee}</small></button>`:'';
+  $('n-services').textContent=total?`${n(total)} ${total>1?W.plusieurs:W.un}${total>trouves.length?`, les ${trouves.length} ${q?'plus proches':W.plus_gros} d'abord`:''}.`:W.aucun;
+  $('services').innerHTML=tete+trouves.map(({famille:g,m})=>`<button type="button" data-niveau="${code}" data-noeud="${esc(g+':'+m.code)}" aria-pressed="${g===famille&&m.code===membre}">${esc(m.nom)}${Object.keys(S.familles).length>1?`<small>${esc(S.familles[g].nom)}${m.lieu?`, ${esc(m.lieu.replace(/ /g,', '))}`:''}</small>`:''}</button>`).join('');
 }
 // The change under way, and what it moves: said beside the title, so that no changed figure passes for a published one.
 function bandeau(){
@@ -242,8 +242,13 @@ function fraicheur(){
   $('t-fraicheur').textContent=l?`Ce qui a changé le ${jour(l.le)}`:'Aucun chiffre n\'a changé depuis la première lecture';
   $('fraicheur').innerHTML=`<p><span>Les sources sont relues le 1er et le 15 du mois. ${l?'':`La première lecture date du ${jour(f.depuis)}.`}${aussi?`Changements précédents : ${aussi}.`:''}</span></p>`+(l?(l.nouvelles.length?`<p><b>Ajouté :</b> ${l.nouvelles.map(esc).join(', ')}.</p>`:'')+(l.revisions.length?`<div class="scroll"><table><thead><tr><th>Montant révisé</th><th>Année</th><th>Avant, Md€</th><th>Après, Md€</th></tr></thead><tbody>${l.revisions.map(([nom,a,v,w])=>`<tr><td>${esc(nom)}</td><td>${a}</td><td>${n(v,2)}</td><td>${n(w,2)}</td></tr>`).join('')}</tbody></table></div>`:'')+(l.autres?`<p class="mute">${n(l.autres)} autres montants ont bougé, d'un montant plus petit.</p>`:''):'');
 }
-function niveau(c,noeud=''){code=c;V=D.niveaux[c];
-  if(V.familles){const[f,m]=noeud.split(':');if(V.familles[f]){famille=f;if(m)membre=m;else{$('famille').value=f;membre=chercher(V,'',f,1).trouves[0].m.code}}V=niveauService(V,famille,membre);noeud='';services()}
+// The fields that look for a member, in the words of its level.
+function champs(){
+  const S=D.niveaux[code],f=Object.entries(S.familles);$('l-cherche-s').textContent=S.mots.chercher;$('l-famille').textContent=S.mots.parmi;$('cherche-s').placeholder=S.mots.exemple;$('cherche-s').value='';
+  $('famille').innerHTML=`<option value="">${esc(S.mots.tous)}</option>`+f.map(([c,x])=>`<option value="${c}">${esc(x.nom)}</option>`).join('');$('famille').parentElement.hidden=f.length<2;
+}
+function niveau(c,noeud=''){const change=code!==c;code=c;V=D.niveaux[c];
+  if(V.familles){if(change||!V.familles[famille]){champs();[famille,membre]=V.defaut.split(':')}const[f,m]=noeud.split(':');if(V.familles[f]){famille=f;if(m)membre=m;else{$('famille').value=f;membre=chercher(V,'',f,1).trouves[0].m.code}}V.defaut=famille+':'+membre;V=niveauService(V,famille,membre);noeud='';services()}
   $('s-service').hidden=!V.service;document.querySelector('.annee').hidden=V.annees.length<2;N=V.noeuds;choix=noeud;ouverts=['',''];const a=$('annee');a.min=V.annees[0];a.max=V.annees.at(-1);if(!V.annees.includes(annee))annee=V.lectures?Object.values(V.lectures)[0].annees.at(-1):V.annees.at(-1);
   $('absents').innerHTML=V.absents.map(x=>`<p><b>${esc(x.nom)}.</b> ${esc(x.raison)}</p>`).join('');fraicheur();$('sources').innerHTML=Object.entries(V.sources).map(([k,x])=>`<li><a class="lien" href="${esc(x.url)}">${esc(x.titre)}</a><small>${esc(x.producteur)}, chiffres inchangés depuis le ${jour(x.extrait_le)}${D.niveaux[code].fraicheur.jusqua[k]?`, ${jusqua(D.niveaux[code].fraicheur.jusqua[k])}`:''}${D.niveaux[code].fraicheur.editions[k]?`. <b>${esc(D.niveaux[code].fraicheur.editions[k])}</b>`:''}</small></li>`).join('');$('s-affectees').hidden=c!=='public';tout()}
 // Year after year, the drawing slides from one to the next; without motion for those who asked for none.
@@ -277,7 +282,6 @@ document.addEventListener('input',ev=>{const c=ev.target.dataset.panneau;if(c)$(
 document.addEventListener('change',ev=>{const i=ev.target.id;if(i==='essai')essai.taxes={...essai.taxes,[choix]:+ev.target.value};else if(i==='vers')essai.vers=ev.target.value;else if(i==='cent')somme100=Math.min(1e7,Math.max(1,+ev.target.value||100));else return;tout();$(i)?.focus()});
 document.addEventListener('pointermove',ev=>{const t=ev.target.closest?.('[data-t]'),b=$('bulle');b.hidden=!t;if(t){b.textContent=t.dataset.t;b.style.left=Math.min(ev.clientX+14,innerWidth-b.offsetWidth-8)+'px';b.style.top=Math.min(ev.clientY+14,innerHeight-b.offsetHeight-8)+'px'}});
 let large=innerWidth;addEventListener('resize',()=>{if(innerWidth!==large){large=innerWidth;carte()}});
-if(D.niveaux.service)$('famille').innerHTML='<option value="">Tous les services</option>'+Object.entries(D.niveaux.service.familles).map(([c,x])=>`<option value="${c}">${esc(x.nom)}</option>`).join('');
 affectees();niveau(code);
 }
 </script></body></html>

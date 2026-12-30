@@ -10,6 +10,7 @@ services_pays = ["exterieur", "fr/exterieur", "services_partenaires"]
 position = ["exterieur", "fr/exterieur", "position"]
 investissements = ["exterieur", "fr/exterieur", "investissements"]
 creanciers = ["exterieur", "fr/exterieur", "creanciers"]
+titres = ["exterieur", "fr/exterieur", "titres_publics"]
 comptes = ["flux", "fr/flux", "administrations"]
 union = ["monde", "monde", "budget_union"]
 reste_du_monde = ["a_part", "fr/a_part", "reste_du_monde"]
@@ -17,6 +18,9 @@ reste_du_monde = ["a_part", "fr/a_part", "reste_du_monde"]
 [sources.economie]
 secteurs = ["economie", "fr/economie", "secteurs"]
 consommation = ["economie", "fr/economie", "consommation"]
+
+[sources.branche]
+tableau = ["entre_branches", "fr/entre_branches", "tableau"]
 
 [sources.public]
 taxes = ["argent_public", "fr/argent_public", "recettes"]
@@ -222,3 +226,24 @@ source = "retraites_complementaires"
 nom = "Résultats de l'Agirc-Arrco"
 lue = 2025
 attendue = 2027-05-01
+
+[[guet]]
+niveau = "branche"
+source = "tableau"
+nom = "Tableau entrées-sorties symétrique de l'Insee"
+lue = 2024
+attendue = 2027-06-15  # with the annual accounts, at the end of May
+
+[[guet]]
+niveau = "service"
+source = "ircantec"
+nom = "Résultats de l'Ircantec"
+lue = 2025
+attendue = 2027-07-15
+
+[[guet]]
+niveau = "service"
+source = "rafp"
+nom = "Rapport annuel de la retraite additionnelle de la fonction publique"
+lue = 2025
+attendue = 2027-07-15
