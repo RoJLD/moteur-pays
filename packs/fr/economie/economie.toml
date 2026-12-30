@@ -1,0 +1,162 @@
+# The private economy on the map: who is drawn, and what each receives and pays.
+#
+# The amounts are those of the national accounts by sector. They say what each sector pays and what each receives, operation
+# by operation, never who paid whom: the drawing therefore keeps the two sides apart. The names, groups and notes are ours.
+#
+# A `poste` is one place on the drawing. `operations` are the codes of the accounts it adds up; with several, the amount is
+# "calcule". `secteurs` keeps it to some sectors. `groupe` is one of the groups, `ouvre` the level a click leads to.
+
+titre = "L'économie privée"
+debut = "2015"  # first year asked for
+invite = "Touchez un nom pour voir ce qu'il contient et son montant chaque année. Au milieu, les ménages, les entreprises, les banques et les associations : la source dit ce que chacun reçoit et verse, pas qui paie qui."
+# The heading: {annee}, and the total of any `poste` in billions of euros.
+entete = "En {annee}, les ménages ont consommé pour {conso} milliards d'euros, et les employeurs privés ont versé {salaires_verses} milliards de salaires et de cotisations"
+chapeau = "À gauche, ce que chacun reçoit ; à droite, ce qu'il paie. Un même paiement apparaît des deux côtés quand il va d'un acteur privé à un autre. Une partie n'est pas de l'argent versé : les notes le disent, par exemple pour le loyer que les propriétaires se paieraient à eux-mêmes."
+
+[secteurs]
+S14 = { nom = "Ménages", note = "Personnes, et entrepreneurs individuels." }
+S11 = { nom = "Entreprises", note = "Toutes les sociétés hors banques et assurances, entreprises publiques comprises." }
+S12 = { nom = "Banques et assurances", note = "Banque de France, fonds et mutuelles compris." }
+S15 = { nom = "Associations", note = "Associations, syndicats, partis, fondations et cultes au service des ménages." }
+
+[groupes.entrees]
+production = "Ventes et production"
+placements = "Revenus de placements"
+transferts = "Assurances, dons et aides"
+
+[groupes.sorties]
+placements = "Intérêts, dividendes et loyers versés"
+prelevements = "Impôts et cotisations"
+transferts = "Assurances, dons et prestations"
+investissements = "Investissements"
+conso = "Consommation des ménages"
+
+[entrees]
+ventes = { nom = "Ventes", operations = ["P11"], groupe = "production" }
+production_propre = { nom = "Production gardée pour soi", operations = ["P12"], groupe = "production", note = "Surtout le loyer que les propriétaires se paieraient à eux-mêmes. Une écriture comptable : aucun argent n'entre." }
+services_gratuits = { nom = "Services rendus gratuitement", operations = ["P13"], groupe = "production", note = "Comptés à leur coût, sans être vendus." }
+salaires = { nom = "Salaires et cotisations des employeurs", operations = ["D1"], note = "Les cotisations des employeurs passent par les ménages dans les comptes nationaux : on les retrouve à droite, versées avec les cotisations." }
+prestations = { nom = "Retraites, chômage, allocations et remboursements en argent", operations = ["D62"], ouvre = ["public", ""] }
+interets = { nom = "Intérêts", operations = ["D41"], groupe = "placements" }
+dividendes = { nom = "Dividendes", operations = ["D42"], groupe = "placements" }
+autres_placements = { nom = "Assurance-vie, fonds et loyers de terrains", operations = ["D43", "D44", "D45"], groupe = "placements", note = "Surtout des revenus laissés sur les contrats d'assurance-vie et dans les fonds : ils appartiennent aux épargnants sans leur être versés." }
+cotisations = { nom = "Cotisations reçues", operations = ["D61"], note = "Par les assurances, les mutuelles et les employeurs qui gèrent eux-mêmes un régime." }
+primes = { nom = "Primes d'assurance", operations = ["D71"], groupe = "transferts" }
+indemnites = { nom = "Indemnités d'assurance", operations = ["D72"], groupe = "transferts" }
+dons = { nom = "Dons, amendes et transferts divers", operations = ["D75"], groupe = "transferts" }
+droits_retraite = { nom = "Droits à pension accumulés", operations = ["D8"], groupe = "transferts", note = "Une écriture comptable : ces droits seront versés à la retraite." }
+aides = { nom = "Subventions d'exploitation", operations = ["D39"], groupe = "transferts" }
+aides_investissement = { nom = "Aides à l'investissement et autres transferts en capital", operations = ["D9"], groupe = "transferts" }
+
+[sorties]
+achats = { nom = "Achats des entreprises pour produire", operations = ["P2"], note = "Tout ce que l'activité consomme : matières, énergie, sous-traitance, loyers, services. Achats à l'étranger compris." }
+salaires_verses = { nom = "Salaires et cotisations des employeurs", operations = ["D1"] }
+impots_production = { nom = "Impôts sur la production", operations = ["D29"], groupe = "prelevements", ouvre = ["public", ""] }
+impots_revenu = { nom = "Impôts sur le revenu, les bénéfices et le patrimoine", operations = ["D5"], groupe = "prelevements", ouvre = ["public", ""] }
+cotisations_versees = { nom = "Cotisations sociales", operations = ["D61"], groupe = "prelevements", ouvre = ["public", ""], note = "Celles des salariés, des indépendants et des employeurs, dont une partie va à des assurances et à des mutuelles." }
+interets_verses = { nom = "Intérêts", operations = ["D41"], groupe = "placements" }
+dividendes_verses = { nom = "Dividendes", operations = ["D42"], groupe = "placements" }
+autres_placements_verses = { nom = "Assurance-vie, fonds et loyers de terrains", operations = ["D43", "D44", "D45"], groupe = "placements", note = "Surtout des revenus laissés sur les contrats d'assurance-vie et dans les fonds : ils appartiennent aux épargnants sans leur être versés." }
+prestations_versees = { nom = "Prestations des assurances et des employeurs", operations = ["D62"], groupe = "transferts" }
+primes_versees = { nom = "Primes d'assurance", operations = ["D71"], groupe = "transferts" }
+indemnites_versees = { nom = "Indemnités d'assurance", operations = ["D72"], groupe = "transferts" }
+dons_verses = { nom = "Dons, amendes et transferts divers", operations = ["D75"], groupe = "transferts" }
+droits_retraite_verses = { nom = "Droits à pension accumulés", operations = ["D8"], groupe = "transferts", note = "Une écriture comptable : ces droits seront versés à la retraite." }
+transferts_capital = { nom = "Droits de succession et autres transferts en capital", operations = ["D9"], groupe = "transferts" }
+conso = { nom = "Consommation des ménages", operations = ["P3"], secteurs = ["S14"], detail = true }
+conso_associations = { nom = "Services gratuits aux ménages", operations = ["P3"], secteurs = ["S15"], note = "Ce que les associations produisent sans le vendre, compté à son coût." }
+travaux = { nom = "Logements, bâtiments, machines, logiciels et stocks", operations = ["P5"], groupe = "investissements" }
+terrains = { nom = "Terrains et brevets, achats moins ventes", operations = ["NP"], groupe = "investissements" }
+
+# What makes the two sides meet, as published: a sector that receives more than it pays lends, the others borrow.
+[solde]
+operation = "B9"
+entree = { code = "emprunt", nom = "Emprunt ou réserves", note = "Ce que les recettes ne couvrent pas." }
+sortie = { code = "epargne", nom = "Argent placé ou dettes remboursées", note = "Ce que les dépenses laissent. L'achat d'un logement est déjà compté dans les investissements." }
+
+# What households buy, by purpose. The table counts what is bought in France: two lines lead from it to what residents buy.
+[consommation]
+tolerance = 0.005  # billions of euros: a smaller gap between the two tables is their rounding
+total = "P31DC"
+plus = { P33 = "Achats des résidents à l'étranger" }
+moins = { P34 = "Achats des touristes étrangers en France" }
+note_moins = "Compris dans les achats ci-contre, et à retirer pour s'en tenir aux ménages qui vivent en France."
+sans_nom = "Autres achats ({code})"
+[consommation.notes]
+CP042 = "Le loyer que les propriétaires se paieraient à eux-mêmes. Une écriture comptable, sans argent versé."
+CP024 = "Une estimation de l'Insee."
+[consommation.familles]
+CP01 = "Alimentation"
+CP02 = "Alcool, tabac et stupéfiants"
+CP03 = "Vêtements et chaussures"
+CP04 = "Logement et énergie"
+CP05 = "Équipement de la maison"
+CP06 = "Santé"
+CP07 = "Transports"
+CP08 = "Téléphone, internet et informatique"
+CP09 = "Loisirs et culture"
+CP10 = "Enseignement"
+CP11 = "Restaurants et hôtels"
+CP12 = "Assurances et banque"
+CP13 = "Soins personnels et services divers"
+[consommation.postes]
+CP011 = "Nourriture"
+CP012 = "Boissons sans alcool"
+CP021 = "Boissons alcoolisées"
+CP023 = "Tabac"
+CP024 = "Stupéfiants"
+CP031 = "Vêtements"
+CP032 = "Chaussures"
+CP041 = "Loyers payés"
+CP042 = "Loyers que les propriétaires ne se paient pas"
+CP043 = "Entretien et réparation du logement"
+CP044 = "Eau, déchets et charges"
+CP045 = "Électricité, gaz et autres énergies"
+CP051 = "Meubles et tapis"
+CP052 = "Linge de maison"
+CP053 = "Appareils ménagers"
+CP054 = "Vaisselle et ustensiles"
+CP055 = "Outillage et jardin"
+CP056 = "Produits et services d'entretien"
+CP061 = "Médicaments et produits de santé"
+CP062 = "Soins hors de l'hôpital"
+CP063 = "Soins à l'hôpital"
+CP064 = "Autres services de santé"
+CP071 = "Achat de véhicules"
+CP072 = "Carburant, entretien et péages"
+CP073 = "Train, avion et transports en commun"
+CP074 = "Livraison et déménagement"
+CP081 = "Téléphones et ordinateurs"
+CP082 = "Logiciels"
+CP083 = "Abonnements de téléphone et d'internet"
+CP091 = "Gros équipements de loisir"
+CP092 = "Jeux, jouets et articles de sport"
+CP093 = "Jardin et animaux"
+CP094 = "Sport, jeux d'argent et sorties"
+CP095 = "Instruments et œuvres d'art"
+CP096 = "Cinéma, spectacles et musées"
+CP097 = "Livres, presse et papeterie"
+CP098 = "Voyages organisés"
+CP101 = "Petite enfance et école primaire"
+CP102 = "Collège et lycée"
+CP103 = "Après le bac, hors enseignement supérieur"
+CP104 = "Enseignement supérieur"
+CP105 = "Cours et formations"
+CP111 = "Restaurants, cafés et cantines"
+CP112 = "Hôtels et locations de vacances"
+CP121 = "Assurances"
+CP122 = "Services bancaires"
+CP131 = "Coiffure, hygiène et beauté"
+CP132 = "Bijoux, bagages et effets personnels"
+CP133 = "Garde d'enfants et aide à domicile"
+CP139 = "Autres services"
+
+[absents]
+"Qui paie qui" = "Les comptes disent ce que chaque secteur verse et reçoit, opération par opération. Les paiements d'un secteur à un autre ne sont pas publiés."
+"Le détail des achats entre entreprises" = "L'Insee les répartit par branche et par produit, mais dans un autre découpage que les secteurs, et une année plus tard."
+"L'économie cachée" = "Une estimation de l'activité non déclarée est déjà comprise dans ces montants. Elle n'est pas donnée à part."
+"Chaque entreprise" = "Les comptes déposés par les sociétés ne disent pas à qui elles achètent ni à qui elles vendent."
+
+[tables]
+secteurs = { titre = "Ce que chaque secteur reçoit et verse, opération par opération, annuel", jeu = "OECD.SDD.NAD,DSD_NASEC10@DF_TABLE14,1.1", cle = "A.{{pays}}.{secteurs}.S1.C+D.{operations}...XDC...." }
+consommation = { titre = "Consommation des ménages par usage, annuel", jeu = "OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE5A_T500,2.0", cle = "A.{{pays}}...{transactions}....XDC.V.." }

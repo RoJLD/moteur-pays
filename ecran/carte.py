@@ -18,7 +18,8 @@ A level with `familles` holds many small ones, which `services.js` builds one at
 opens one of them by [level, "family:code"], and a family by [level, "family"].
 
 `statut` is one of the codes of `packs/cartes/statuts.toml`. A `source` may name several, as in "a+b". `suivi` is false when a flow in and a flow out
-have no common pot between them: the page then follows none to the other side. `details` belongs to the level's own panels.
+have no common pot between them: the page then follows none to the other side. `invite` is what the page says before a node is
+chosen, and `entetes` gives each year its title and the text under it. `details` belongs to the level's own panels.
 """
 
 import json
@@ -31,6 +32,7 @@ from modules.circuit.modele import simuler
 from modules.dette_publique.scenarios import base
 from packs.cartes import par_statut, pour_la_page, statuts
 from packs.fr.argent_public import affectees, niveau_public
+from packs.fr.economie import niveau_economie
 from packs.fr.un_service import niveau_service
 
 ICI = Path(__file__).parent
@@ -38,7 +40,8 @@ STATUTS = set(statuts())
 CHAMPS_NOEUD = {
     "nom", "colonne", "parent", "source", "note", "ouvre", "affectation", "pour", "lecture", "nom_source",
 }  # fmt: skip
-NIVEAUX = {"monde": niveau_monde, "public": niveau_public, "service": niveau_service}  # in the order of the zoom
+# In the order of the zoom.
+NIVEAUX = {"monde": niveau_monde, "economie": niveau_economie, "public": niveau_public, "service": niveau_service}
 
 
 def erreurs(niveaux: dict[str, dict]) -> list[str]:

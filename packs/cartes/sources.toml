@@ -13,6 +13,10 @@ creanciers = ["exterieur", "fr/exterieur", "creanciers"]
 comptes = ["flux", "fr/flux", "administrations"]
 union = ["monde", "monde", "budget_union"]
 
+[sources.economie]
+secteurs = ["economie", "fr/economie", "secteurs"]
+consommation = ["economie", "fr/economie", "consommation"]
+
 [sources.public]
 taxes = ["argent_public", "fr/argent_public", "recettes"]
 fonctions = ["argent_public", "fr/argent_public", "fonctions"]

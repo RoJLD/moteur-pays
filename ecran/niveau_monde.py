@@ -165,7 +165,7 @@ def _noeuds() -> dict[str, dict]:
     noeuds: dict[str, dict] = {
         PUBLIC: {"nom": "Administrations publiques", "colonne": 1, "ouvre": ["public", None], "note":
                  "État, collectivités et Sécurité sociale. Leurs achats à l'étranger ne sont pas publiés à part."},
-        PRIVE: {"nom": "Entreprises, banques et ménages", "colonne": 1, "note":
+        PRIVE: {"nom": "Entreprises, banques et ménages", "colonne": 1, "ouvre": ["economie", None], "note":
                 "Tout ce que la source n'attribue pas aux administrations publiques, Banque de France comprise."},
     }  # fmt: skip
 
@@ -354,6 +354,10 @@ def soldes() -> dict[int, dict]:
     return {a: {k: round(_courant("C", i, a) - _courant("D", i, a), 2) for k, i in postes.items()} for a in ANNEES}
 
 
+INVITE = (
+    "Touchez un nom pour voir ce qu'il contient et son montant chaque année. Au milieu, les administrations publiques ouvrent sur "
+    "leurs impôts et leurs dépenses, et le reste sur l'économie privée."
+)
 ABSENTS = (
     ("Qui achète et vend", "La source ne dit pas quelle part des biens et services est achetée par l'État, une entreprise ou un ménage."),
     ("Le détail des obligations", ("Le nom des créanciers de la dette publique n'est pas publié. On ne connaît que leur pays, et "
@@ -394,6 +398,7 @@ def niveau_monde() -> dict:
             "courant": {"nom": "Sans placements", "annees": list(ANNEES)},
         },
         "suivi": False,
+        "invite": INVITE,
         "noeuds": noeuds,
         "flux": flux,
         "sources": _sources(),

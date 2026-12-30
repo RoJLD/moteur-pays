@@ -11,6 +11,10 @@
           "estime": 0.297464,
           "inconnu": 0.003338
         },
+        "economie": {
+          "publie": 0.984528,
+          "calcule": 0.015472
+        },
         "public": {
           "publie": 0.940555,
           "calcule": 0.059268,
