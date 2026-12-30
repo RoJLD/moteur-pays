@@ -40,6 +40,11 @@ def test_the_speed_of_vat_is_the_yearly_choice_told_by_quarter():
     assert moyennes([1 - (1 - v) ** (t + 1) for t in range(4)])[0] == pytest.approx(lire_comportements().vitesse_tva, abs=0.02)
 
 
+def test_wages_forget_consumer_prices_at_the_same_pace_in_both_circuits():
+    par_an = 1 - (1 - lire_vitesses()["vitesse_indexation"].valeur) ** 4
+    assert lire_comportements().vitesse_indexation == pytest.approx(par_an, abs=0.01)
+
+
 @pytest.mark.parametrize("mesure", MESURES)
 def test_every_quarter_what_one_pays_another_receives(mesure):
     for e in simuler_trimestres(ECO, comportements(), {mesure: (1.0,)}, 5):
@@ -84,8 +89,8 @@ def test_what_the_controls_find_is_what_the_page_says():
     fermeture, mesange, donnees = controler_trimestres("fr")
     assert fermeture.etat == donnees.etat == "ok" and mesange.etat == "echec"
     e = ecarts_publies("fr")
-    assert (e["pib"][:2], e["solde_public"][:2]) == ((23, 21), (23, 22))
-    assert (multiplicateur("fr", 1), multiplicateur("fr", 20)) == pytest.approx((1.02, 1.28), abs=0.02)
+    assert (e["pib"][:2], e["solde_public"][:2]) == ((23, 22), (23, 23))
+    assert (multiplicateur("fr", 1), multiplicateur("fr", 20)) == pytest.approx((1.01, 1.32), abs=0.02)
 
 
 def test_a_yearly_speed_is_refused():

@@ -133,6 +133,21 @@ def test_prices_do_not_fall_when_the_state_builds():
     assert abs(prix[-1] - publie[-1]) < abs(avant[-1] - publie[-1])
 
 
+def test_a_vat_cut_no_longer_pays_for_itself():
+    """Wages follow VAT at first only. When they followed it for ever, labour costs stayed down and the cut was free in ten years."""
+    publie = next(v for v in lire_variantes() if v.cle == "tva_2026").publie
+    ici, avant = un_point("tva")[-1], un_point("tva", c=replace(C, vitesse_indexation=0.0))[-1]
+    assert ici.pib == pytest.approx(publie["pib"][-1], abs=0.3) and ici.solde_public == pytest.approx(
+        publie["solde_public"][-1], abs=0.3
+    )
+    assert avant.pib > ici.pib + 0.2 and avant.solde_public > ici.solde_public + 0.2
+
+
+def test_wages_follow_what_firms_sell_in_the_end():
+    fin = un_point("tva", 300)[-1]
+    assert fin.salaires - fin.prix == pytest.approx(0, abs=0.05) and fin.indexation == pytest.approx(0, abs=1e-6)
+
+
 def test_total_investment_counts_the_public_part():
     v = next(v for v in lire_variantes() if v.cle == "investissement_2017")
     assert rejouer(ECO, C, v)["investissement_total"][0] > 4

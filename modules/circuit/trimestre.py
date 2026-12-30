@@ -30,6 +30,7 @@ class Vitesse:
     origine: str
     publie: tuple[tuple[float, ...], ...]
     lecture: str
+    equations: tuple[tuple[float, ...], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -63,7 +64,8 @@ def lire_multiplicateurs() -> Multiplicateurs:
 @cache
 def lire_vitesses() -> dict[str, Vitesse]:
     brut = _fichier()["vitesses"]
-    return {k: Vitesse(k, **{**v, "publie": tuple(tuple(x) for x in v["publie"])}) for k, v in brut.items()}
+    listes = ("publie", "equations")
+    return {k: Vitesse(k, **{c: tuple(tuple(x) for x in y) if c in listes else y for c, y in v.items()}) for k, v in brut.items()}
 
 
 def comportements(
@@ -154,6 +156,8 @@ def _ecart(trouve: list[float], publie: tuple[float, ...]) -> float:
 def caler() -> dict[str, float]:
     vitesses, sortie = lire_vitesses(), {}
     for k, v in vitesses.items():
+        if v.equations:
+            sortie[k] = round(sum(rappel / (1 - sum(inertie)) for rappel, *inertie in v.equations) / len(v.equations), 2)
         if v.publie and k not in ENSEMBLE:
             sortie[k] = min((i / 100 for i in range(1, 101)), key=lambda x: sum(_ecart(rattrapage(x), p) for p in v.publie))
     essais = ((a / 20, p / 20, x / 100) for a in range(10, 61) for p in range(1, 21) for x in range(1, 31))

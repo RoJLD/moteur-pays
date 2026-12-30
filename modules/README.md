@@ -65,7 +65,7 @@ python lancer.py circuit                              # seven measures, 1 point 
 python lancer.py circuit cotisations_employeurs       # year by year, debt included, and who pays whom
 python lancer.py circuit tva=-0.5 prestations=0.5     # several at once; a negative amount brings money in
 python lancer.py circuit tva retour_au_travail=0.6    # another reaction for this run
-python lancer.py circuit reactions                    # the 19 reactions, their ranges and sources
+python lancer.py circuit reactions                    # the 20 reactions, their ranges and sources
 python lancer.py circuit controles
 ```
 
@@ -74,11 +74,19 @@ long-run reactions are read in Mésange 2017; nine others, mostly speeds, are fi
 up at the edge of their range. So agreement with these two variants (GDP and public balance, within 0.3 point over ten years)
 proves little.
 
-Of the three variants left out of the fit, a point of public spending passes: 1.03 % of GDP the first year against 0.76 in Mésange
-2026, 0.71 against 0.54 in the tenth. It is spread as Mésange spreads it, 46 % of it cash benefits; until 2026-12-30 it was wrongly
+Of the three variants left out of the fit, a point of public spending passes from the second year on: 1.07 % of GDP the first year against 0.76 in Mésange
+2026, 0.68 against 0.54 in the tenth. It is spread as Mésange spreads it, 46 % of it cash benefits; until 2026-12-30 it was wrongly
 compared with public services alone, which act more and which no published figure checks here. A cut of the CSG, a tax on household
-income, passes except in the first year, where it acts too fast: 0.79 against 0.41. A VAT cut does not pass: it follows Mésange for five years, then pays for itself
-by year ten, which Mésange does not find: it leaves a loss of 0.4 point. The circuit is therefore too kind to tax cuts, where `dette_publique` alone is too harsh. Jobs are not compared.
+income, passes except in the first year, where it acts too fast: 0.84 against 0.41. A VAT cut
+passes for ten years: 0.64 % of GDP in the tenth against 0.78, and a public loss of 0.39 point against 0.44. Jobs are not compared.
+
+Wages follow consumer prices at first, then only the prices firms receive, VAT left out, as in the wage equations of Mésange:
+`vitesse_indexation`. At 0, wages followed VAT for ever: a cut held labour costs down and paid for itself in ten years, which Mésange
+does not find. The pull of unemployment on wages was also misread until 2026-12-30: 1.8 % per point, not 1.
+
+After ten years the effect of a VAT cut fades here, to 0.33 % of GDP after twenty and 0.18 after thirty, while Mésange keeps 0.7. There,
+VAT also weighs on what firms invest, and the cost of capital on prices. Tried here, that channel mends VAT but takes lower employer
+contributions further from Mésange, so it is left out.
 
 ### Quarter by quarter
 
@@ -92,14 +100,14 @@ python lancer.py circuit trimestres caler             # fit the quarterly speeds
 from the tables Mésange 2017 gives for each of its quarterly equations, one by one: `hypotheses/circuit_trimestre.toml`. Only the
 speed of VAT is a choice. `reforme` and the simulator show the first years, and what speeds a third slower or faster would give.
 
-It never saw what the whole of Mésange finds, so that comparison is a test: 21 GDP figures of 23 and 22 public balances of 23 come
-within 0.3 point; the annual circuit, fitted on ten of each 23, gets 21 and 22. A euro of public purchases and works brings 1.02
-euro of GDP in the first quarter and 1.28 over twenty. In French data from 1980 to 2010, Cléaud, Lemoine and Pionnier (Insee, 2013)
+It never saw what the whole of Mésange finds, so that comparison is a test: 22 GDP figures of 23 and all 23 public balances come
+within 0.3 point; the annual circuit, fitted on ten of each 23, gets 21 and 23. A euro of public purchases and works brings 1.01
+euro of GDP in the first quarter and 1.32 over twenty. In French data from 1980 to 2010, Cléaud, Lemoine and Pionnier (Insee, 2013)
 find 1.1, then 0.5, with a 68 % interval of about -0.4 to 1.5: how long the effect lasts is not known.
 
-It starts more slowly than the annual circuit, so its yearly averages differ, by up to 0.37 point of GDP the first year
+It starts more slowly than the annual circuit, so its yearly averages differ, by up to 0.43 point of GDP the first year
 for 1 point of measure (benefits, household taxes), where it is the closer of the two to Mésange. The date when an effect changes sign is fragile: for `reformes/tva-contre-prime.toml`, activity falls below
-its path in 2031 for one and in 2032 for the other, and it was 2034 before the prices were corrected. Each step is taken on 1 January, and money counts once it is paid: the time to
+its path in 2034 for one and at the end of 2032 for the other, by about 0.01 %, and each correction of the circuit moved that date by years. Each step is taken on 1 January, and money counts once it is paid: the time to
 vote, prepare and hire is left out. Debt stays yearly.
 
 Prices follow wages, not the passing gain in output per head that a boom brings, as in Mésange, where they follow wages corrected
