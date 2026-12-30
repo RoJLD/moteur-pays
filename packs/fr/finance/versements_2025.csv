@@ -1,0 +1,6 @@
+annee,de,vers,operation,montant,detail
+2025,caisse_des_depots,etat,D4,1300,Part du résultat
+2025,caisse_des_depots,etat,D51O,823,Contribution représentative de l'impôt sur les sociétés
+2025,caisse_des_depots,etat,D4,1215,Prélèvement sur le fonds d'épargne
+2025,banque_de_france,etat,D51O,1500,Impôt sur les bénéfices
+2025,banque_de_france,etat,D4,700,"Le reste des 2,2 milliards versés"

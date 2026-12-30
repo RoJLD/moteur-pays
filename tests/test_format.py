@@ -55,11 +55,12 @@ def test_an_unreadable_pack_is_refused(tmp_path, texte, attendu):
 def test_a_described_country_ties_its_institutions_to_its_accounts(code):
     pack = lire_pack(ICI / code)
     jeu = pack.jeux["comptes_nationaux"]
-    niveaux = {a.secteur for a in pack.institutions.acteurs.values()} - {None, "RDM"}
-    assert niveaux == {x.de for x in jeu.ecritures if x.de.startswith("S131")}
+    niveaux = {a.secteur for a in pack.institutions.acteurs.values()} - {None}
+    assert {x for x in niveaux if x.startswith("S131")} == {x.de for x in jeu.ecritures if x.de.startswith("S131")}
     assert not [x for x in pack.institutions.lacunes() if "sans source" in x]
     sans_secteur = {a.nature for c, a in pack.institutions.acteurs.items() if pack.institutions.secteur_de(c) is None}
-    assert sans_secteur <= {"operateur", "conseil"}  # the place of these bodies in the accounts is not published by name
+    # The place of these bodies in the accounts is not published by name, or is split between sectors.
+    assert sans_secteur <= {"operateur", "conseil", "institution_financiere"}
 
 
 def test_who_handled_jobseekers_in_france_depends_on_the_day():

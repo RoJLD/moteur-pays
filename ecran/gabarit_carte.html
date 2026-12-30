@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Carte des flux de la France</title>
-<meta name="claude:search" content="Carte des flux d'argent de la France, à cinq niveaux : tout ce qui entre dans le pays et en sort, l'économie privée, une branche d'activité, l'argent public, puis un service. Commerce, revenus, placements et dette détenue à l'étranger, puis chaque impôt, la caisse qui le reçoit et ce qu'il finance, de 2015 à 2025. On touche une taxe pour suivre son argent, ou une dépense pour voir ce qui la paie. La carte distingue les taxes réservées à un usage des impôts versés dans un pot commun.">
+<meta name="claude:search" content="Carte des flux d'argent de la France, à six niveaux : tout ce qui entre dans le pays et en sort, l'économie privée, une branche d'activité, la finance et ce que l'État possède, l'argent public, puis un service. Commerce, revenus, placements et dette détenue à l'étranger, puis chaque impôt, la caisse qui le reçoit et ce qu'il finance, de 2015 à 2025. On touche une taxe pour suivre son argent, ou une dépense pour voir ce qui la paie. La carte distingue les taxes réservées à un usage des impôts versés dans un pot commun.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#eef2f2);--mute:light-dark(#565d63,#a3afb1);--rule:light-dark(#d5d9da,#2c383b);--teal:light-dark(#0b5d63,#4fb3b9);--teal2:light-dark(#0b5d63,#0a474c);--wash:light-dark(#e9f1f1,#142124);--btn:light-dark(#fff,#18262a);--neutre:light-dark(#8d989b,#6c7a7d)}
@@ -70,6 +70,8 @@ const D=/*DONNEES*/null;
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const n=(x,d=0)=>(x<0&&+x.toFixed(d)?'−':'')+Math.abs(x).toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const montant=x=>{let u=['Md€','M€','k€'],i=u.indexOf(V.unite),v=x;while(i&&Math.abs(v)>=1e3){v/=1e3;i--}while(i<2&&Math.abs(v)<1&&v){v*=1e3;i++}return n(v,v&&Math.abs(v)<10&&i<2?1:0)+' '+u[i]};const plat=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('fr');
+// The words said of a flow. A level that shows what is owed and owned brings its own.
+const VERBES={recoit:'reçoit',verse:'verse',gauche:'Qui le reçoit',droite:'Qui le paie',recu_par:'Reçu par',paye_par:'Payé par',ouvrir:'Ouvrir un flux',contient:'Ce qui passe par',entre:'Ce qui entre',sort:'Ce qui sort'},dit=k=>V.verbes?.[k]||VERBES[k],Dit=k=>dit(k).replace(/^./,m=>m.toUpperCase());
 let code=Object.keys(D.niveaux)[0],famille='',membre='',V,N,L,R,annee,voulue='',lecture='',quoi='tout',choix='',ouverts=['',''];
 const somme=o=>Object.values(o||{}).reduce((s,x)=>s+x,0),enfants=c=>Object.keys(N).filter(k=>N[k].parent===c);
 const lisible=c=>!N[c].lecture||N[c].lecture===lecture;
@@ -111,7 +113,7 @@ function carte(){
       const part=m=>{let a=0,b=0;if(!trace)return[a,b];if(choix&&sens===1&&col===0)for(const f of vus){a+=trace.suivi[m]?.[f]||0;b+=trace.prorata[m]?.[f]||0}if(choix&&sens===0&&col===2)for(const[f,c,x,y]of trace)if(c===m&&vus.has(f)){a+=x;b+=y}return[a,b]};
       for(const m of M){
         const v=pos(x[1][m]||0),e=v*k;if(!e)continue;
-        const t=`${nomDe(x)}\n${N[m].nom} ${sens?'verse':'reçoit'} ${montant(v)}`,bouts=ep=>sens?[X[1]+W[1],mil[m],X[2],y,ep]:[X[0]+W[0],y,X[1],mil[m],ep];
+        const t=`${nomDe(x)}\n${N[m].nom} ${dit(sens?'verse':'recoit')} ${montant(v)}`,bouts=ep=>sens?[X[1]+W[1],mil[m],X[2],y,ep]:[X[0]+W[0],y,X[1],mil[m],ep];
         const sien=choix&&(col===1?m===choix:[...vus].some(f=>dansGroupe(N,f,choix)));
         o+=ruban(...bouts(e),x[0],t,!choix?normal:sien?plein:fond);
         if(choix&&!sien){const[suivi,prorata]=part(m),a=Math.min(e,pos(suivi)*k),b=Math.min(e-a,pos(prorata)*k);if(a>.15)dessus+=ruban(...bouts(a),x[0],t,plein);if(b>.15){const[x0,y0,x1,y1]=bouts(b);dessus+=ruban(x0,y0+a,x1,y1+a,b,x[0],`${nomDe(x)}\n${montant(prorata)} au prorata`,hache)}}
@@ -123,9 +125,9 @@ function carte(){
   const texte=(c,x,y,s,v,a)=>{const max=etroit?15:Math.floor(lg/8.2),li=[''];for(const m of s.split(' ')){if((li.at(-1)+' '+m).trim().length>max&&li.at(-1))li.push(m);else li[li.length-1]=(li.at(-1)+' '+m).trim()}if(li.length>2){li.length=2;li[1]=li[1].slice(0,max-1)+'…'}const y0=y-li.length*7.5+4,gras=c===choix?' style="font-weight:600"':'';return`<g data-n="${esc(c)}" data-t="${esc(s)}">`+li.map((q,i)=>`<text x="${x}" y="${y0+i*15}" text-anchor="${a}"${gras}>${esc(q)}</text>`).join('')+`<text class="m" x="${x}" y="${y0+li.length*15}" text-anchor="${a}">${v}</text></g>`};
   for(const x of g)o+=`<rect data-n="${esc(x[0])}" x="${X[0]}" y="${G[x[0]].y}" width="8" height="${Math.max(1,G[x[0]].h)}" fill="var(--ink)"/>`+texte(x[0],X[0]-10,G[x[0]].y+G[x[0]].h/2,nomDe(x)+(x[0][0]!=='+'&&enfants(x[0]).length?'\u00a0+':''),montant(somme(x[1])),'end');
   for(const x of d)o+=`<rect data-n="${esc(x[0])}" x="${X[2]}" y="${S[x[0]].y}" width="8" height="${Math.max(1,S[x[0]].h)}" fill="var(--ink)"/>`+texte(x[0],X[2]+18,S[x[0]].y+S[x[0]].h/2,nomDe(x)+(x[0][0]!=='+'&&enfants(x[0]).length?'\u00a0+':''),montant(somme(x[1])),'start');
-  for(const c of M)o+=`<rect data-n="${c}" data-t="${esc(N[c].nom+'\nReçoit '+montant(recu(c))+'\nVerse '+montant(verse(c)))}" x="${X[1]}" y="${C[c].y}" width="${W[1]}" height="${Math.max(2,C[c].h)}" fill="var(--teal2)"/><text data-n="${c}" x="${w/2}" y="${C[c].y-8}" text-anchor="middle" style="font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:4px">${esc((x=>x.length>(etroit?24:44)?x.slice(0,etroit?23:43).trimEnd()+'…':x)(etroit?N[c].nom.split(' et ')[0]:N[c].nom))}</text>`;
+  for(const c of M)o+=`<rect data-n="${c}" data-t="${esc(N[c].nom+'\n'+Dit('recoit')+' '+montant(recu(c))+'\n'+Dit('verse')+' '+montant(verse(c)))}" x="${X[1]}" y="${C[c].y}" width="${W[1]}" height="${Math.max(2,C[c].h)}" fill="var(--teal2)"/><text data-n="${c}" x="${w/2}" y="${C[c].y-8}" text-anchor="middle" style="font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:4px">${esc((x=>x.length>(etroit?24:44)?x.slice(0,etroit?23:43).trimEnd()+'…':x)(etroit?N[c].nom.split(' et ')[0]:N[c].nom))}</text>`;
   svg.setAttribute('height',h);svg.innerHTML=o;
-  $('legende').innerHTML=!choix?'':col===1||V.suivi===false?`<span style="--cle:var(--teal)">${col===1?'Ce qui passe par ':''}${esc(N[choix].nom)}</span>`:`<span style="--cle:var(--teal)">Montant publié ou réservé par la loi</span><span class="pro" >Répartition au prorata d'un pot commun</span>`;
+  $('legende').innerHTML=!choix?'':col===1||V.suivi===false?`<span style="--cle:var(--teal)">${col===1?dit('contient')+' ':''}${esc(N[choix].nom)}</span>`:`<span style="--cle:var(--teal)">Montant publié ou réservé par la loi</span><span class="pro" >Répartition au prorata d'un pot commun</span>`;
   const fil=ouverts.filter(Boolean);$('n-carte').innerHTML=(fil.length?`Ouvert : ${fil.map(c=>esc(N[c].nom)).join(' ; ')}. <button type="button" class="lien" id="refermer">Tout refermer</button> `:'Touchez un nom suivi d\'un + pour l\'ouvrir. ')+(choix?`<button type="button" class="lien" id="effacer">Ne plus rien suivre</button>`:'');
 }
 
@@ -136,18 +138,18 @@ function serie(c){if(V.annees.length<2)return'';const l=V.annees.filter(a=>!N[c]
   return`<div class="annees" role="img" aria-label="Montant par année">${l.map(([a,v])=>`<i class="${a===annee?'vu':''}" style="height:${100*Math.max(0,v)/max}%" data-t="${a}\n${montant(v)}"></i>`).join('')}</div><div class="axe"><span>${l[0][0]}</span><span>${l.at(-1)[0]}</span></div>`}
 function fiche(){
   if(!choix&&V.service){choix='service';fiche();choix='';$('fiche').querySelector('h2').textContent="D'où vient l'argent, et où il va";return}
-  if(!choix&&V.suivi===false){$('fiche').innerHTML='<h2>Ouvrir un flux</h2><p><span>'+esc(V.invite)+'</span></p>';return}
+  if(!choix&&V.suivi===false){$('fiche').innerHTML='<h2>'+esc(dit('ouvrir'))+'</h2><p><span>'+esc(V.invite)+'</span></p>';return}
   if(!choix){$('fiche').innerHTML='<h2>Suivre l\'argent</h2><p><span>Touchez une recette pour voir où va son argent, une dépense pour voir ce qui la paie, ou une caisse au milieu.</span></p>';return}
   const x=N[choix],col=x.colonne,src=(x.source||'').split('+').map(c=>V.sources[c]).filter(Boolean);
   let h=`<h2>${esc(x.nom)}</h2><p class="mute"><span>${chemin(choix).map(c=>`<button type="button" class="lien" data-n="${esc(c)}">${esc(N[c].nom)}</button> › `).join('')}${esc(x.note||'')}</span>${x.nom_source&&plat(x.nom_source)!==plat(x.nom)?`<small>Nom dans la source : « ${esc(x.nom_source)} »</small>`:''}</p>`;
   if(x.ouvre&&D.niveaux[x.ouvre[0]])h+=`<p><button type="button" data-niveau="${esc(x.ouvre[0])}" data-noeud="${esc(x.ouvre[1]||'')}">Ouvrir : ${esc(D.niveaux[x.ouvre[0]].titre)}</button></p>`;
   if(col===1){
     const r=Object.entries(L.entrees).filter(([,o])=>o[choix]).map(([c,o])=>[N[c].nom,o[choix],c]).sort((a,b)=>b[1]-a[1]),v=regrouper(L.sorties[choix]||{}),max=Math.max(r[0]?.[1]||0,v[0]?.[1]||0,1e-9),dv=Object.values(L.entre).reduce((s,o)=>s+(o[choix]||0),0),vv=somme(L.entre[choix]);
-    h+=`<div class="pair"><div><h4>Reçoit ${montant(r.reduce((s,y)=>s+y[1],0))} en ${annee}</h4>${barres(court(r,12),max)}${dv?`<p class="mute"><small>Et ${montant(dv)} des autres caisses.</small></p>`:''}</div><div><h4>Verse ${montant(v.reduce((s,y)=>s+y[1],0))} en ${annee}</h4>${barres(court(v,12),max)}${vv?`<p class="mute"><small>Et ${montant(vv)} aux autres caisses.</small></p>`:''}</div></div>`;
+    h+=`<div class="pair"><div><h4>${Dit('recoit')} ${montant(r.reduce((s,y)=>s+y[1],0))} en ${annee}</h4>${barres(court(r,12),max)}${dv?`<p class="mute"><small>Et ${montant(dv)} des autres caisses.</small></p>`:''}</div><div><h4>${Dit('verse')} ${montant(v.reduce((s,y)=>s+y[1],0))} en ${annee}</h4>${barres(court(v,12),max)}${vv?`<p class="mute"><small>Et ${montant(vv)} aux autres caisses.</small></p>`:''}</div></div>`;
   }else{
     const p=poids(choix),tot=somme(p),qui=Object.entries(p).filter(y=>Math.abs(y[1])>5e-4).sort((a,b)=>b[1]-a[1]).map(([c,v])=>[N[c].nom,v,c]);
     const t=col===0&&V.suivi!==false?suivre(L,feuilles(N,choix),R):null;
-    h+=`<div class="pair"><div><h4>${montant(tot)} en ${annee}${essaye()?' dans la simulation':''}</h4>${serie(choix)}<h4>${col?'Qui le paie':'Qui le reçoit'}</h4>${barres(qui,Math.max(...qui.map(y=>Math.abs(y[1])),1e-9))}${t&&code==='public'&&choix!=='emprunt'?outils(choix,t):''}</div><div>`;
+    h+=`<div class="pair"><div><h4>${montant(tot)} en ${annee}${essaye()?' dans la simulation':''}</h4>${serie(choix)}<h4>${dit(col?'droite':'gauche')}</h4>${barres(qui,Math.max(...qui.map(y=>Math.abs(y[1])),1e-9))}${t&&code==='public'&&choix!=='emprunt'?outils(choix,t):''}</div><div>`;
     if(V.suivi===false){
       const l=enfants(choix).filter(lisible).map(c=>[N[c].nom,somme(poids(c)),c]).filter(y=>y[1]>5e-4).sort((a,b)=>b[1]-a[1]);
       if(l.length)h+=`<h4>Ce qu'il contient</h4>${barres(l,l[0][1])}`;
@@ -171,12 +173,13 @@ function entre(){
   const l=[...m].sort((a,b)=>b[1]-a[1]);$('s-entre').hidden=!l.length;$('entre').innerHTML=barres(l.map(([a,v])=>[a,v]),l[0]?.[1]||1);
 }
 function inventaire(){
+  const o=$('genre').options;o[0].textContent=dit('entre');o[1].textContent=dit('sort');
   const col=+$('genre').value,q=plat($('cherche').value.trim()),avant=V.annees[V.annees.indexOf(annee)-1],P=avant&&(!V.lectures||V.lectures[lecture].annees.includes(avant))?lireCarte(V,avant,lecture):null;
   const de=(x,c)=>col?Object.values(x.sorties).reduce((s,o)=>s+(o[c]||0),0):somme(x.entrees[c]);
   const tous=feuillesDe(col).map(c=>[c,de(L,c),P?de(P,c):null]).filter(x=>Math.abs(x[1])>5e-4||Math.abs(x[2])>5e-4).sort((a,b)=>b[1]-a[1]),l=tous.filter(x=>!q||plat([x[0],...chemin(x[0])].map(c=>N[c].nom).join(' ')+(N[x[0]].nom_source||'')).includes(q));
   const taxe=c=>c.startsWith('taxe_');
   $('n-inventaire').textContent=`${tous.length} ligne${tous.length>1?'s':''} en ${annee}, ${montant(tous.reduce((s,x)=>s+x[1],0))} en tout${$('s-entre').hidden?'':', sans ce que les caisses se versent entre elles'}.`+(col||!tous.some(x=>taxe(x[0]))?'':` ${tous.filter(x=>taxe(x[0])&&x[1]>5e-4).length} sont des impôts ou des cotisations, dont ${tous.filter(x=>N[x[0]].pour&&x[1]>5e-4).length} réservés par la loi à un usage que la carte suit.`);
-  $('inventaire').innerHTML=`<thead><tr><th>Nom</th><th>${col?'Payé par':'Reçu par'}</th><th>${V.unite}</th><th>${P?'Sur un an':''}</th></tr></thead><tbody>`+l.map(([c,v,a])=>`<tr><td><button type="button" class="lien" data-n="${esc(c)}">${esc(N[c].nom)}</button>${N[c].pour?' <small>réservée</small>':''}</td><td>${Object.entries(poids(c)).filter(x=>Math.abs(x[1])>5e-4).sort((x,y)=>y[1]-x[1]).map(x=>esc(N[x[0]].nom)).join(', ')}</td><td>${n(v,3)}</td><td>${a>5e-4&&v>5e-4?(v>=a?'+':'')+n(100*(v/a-1),1)+' %':P?(v>5e-4?'nouvelle':'disparue'):''}</td></tr>`).join('')+'</tbody>';
+  $('inventaire').innerHTML=`<thead><tr><th>Nom</th><th>${dit(col?'paye_par':'recu_par')}</th><th>${V.unite}</th><th>${P?'Sur un an':''}</th></tr></thead><tbody>`+l.map(([c,v,a])=>`<tr><td><button type="button" class="lien" data-n="${esc(c)}">${esc(N[c].nom)}</button>${N[c].pour?' <small>réservée</small>':''}</td><td>${Object.entries(poids(c)).filter(x=>Math.abs(x[1])>5e-4).sort((x,y)=>y[1]-x[1]).map(x=>esc(N[x[0]].nom)).join(', ')}</td><td>${n(v,3)}</td><td>${a>5e-4&&v>5e-4?(v>=a?'+':'')+n(100*(v/a-1),1)+' %':P?(v>5e-4?'nouvelle':'disparue'):''}</td></tr>`).join('')+'</tbody>';
 }
 const feuillesDe=col=>{const g=new Set(Object.values(N).map(x=>x.parent));return Object.keys(N).filter(c=>N[c].colonne===col&&!g.has(c)&&lisible(c))};
 function affectees(){

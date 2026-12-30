@@ -19,6 +19,15 @@ reste_du_monde = ["a_part", "fr/a_part", "reste_du_monde"]
 secteurs = ["economie", "fr/economie", "secteurs"]
 consommation = ["economie", "fr/economie", "consommation"]
 
+[sources.finance]
+avoirs = ["finance", "fr/finance", "avoirs"]
+operations = ["finance", "fr/finance", "operations"]
+qui_a_qui = ["finance", "fr/finance", "qui_a_qui"]
+reels = ["finance", "fr/finance", "reels"]
+etages = ["finance", "fr/finance", "etages"]
+dette = ["fr", "fr", "dette"]
+ajustement = ["fr", "fr", "ajustement"]
+
 [sources.branche]
 tableau = ["entre_branches", "fr/entre_branches", "tableau"]
 
