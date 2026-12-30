@@ -3,6 +3,9 @@
 # A family's `lignes` read the columns of its extract. `cote` is "entre" or "sort"; `groupe` is one of the groups below.
 # `reste` marks a line that is computed: what the published lines leave of the published total. The names, the groups and the
 # notes are ours; the amounts are not.
+#
+# Every line has a `statut`, one of `packs/cartes/statuts.toml`. It is worked out when it is not written: "calcule" for a
+# `reste`, "prevu" for the lines of a family whose accounts are a budget, "publie" otherwise.
 
 [groupes]
 impots = "Impôts et taxes"
@@ -83,9 +86,65 @@ groupe = "autres_depenses"
 
 [familles.ministeres]
 nom = "Ministères"
-prevu = true
 annee = 2025
-note = "Crédits demandés dans le projet de budget pour 2025 : c'est la seule publication qui donne à la fois le ministère, le programme et le type de dépense. Ce n'est pas la dépense exécutée."
+note = "Dépenses constatées en 2025, dans l'organisation des ministères d'aujourd'hui. Hors budget général, la source ne donne pas le type de chaque dépense : il est déduit, ou repris du projet de budget, et marqué comme tel."
+# What was spent, programme by programme, from the bill that closes the year's accounts. {annee} is the family's year. Each
+# piece is a file of the dataset: `budget` is a code, or the column that holds it with the code for each value; the other
+# names are columns. A piece that gives no category is read by title, and `prevision`, an extract of `packs/fr/budget`, says
+# which categories the budget act planned for that programme under that title, in what proportions, and which ministry it is.
+[familles.ministeres.execution]
+jeu = "projet-de-loi-relatif-aux-resultats-de-la-gestion-et-portant-approbation-des-comptes-de-lannee-plrg-{annee}"
+titre = "Dépenses de l'État constatées en {annee}, projet de loi relatif aux résultats de la gestion"
+prevision = "plf_2025_depenses"
+[[familles.ministeres.execution.pieces]]
+piece = "annexe1_etat_titre_cat_{annee}csv"
+budget = "BG"
+mission = "Mission"
+programme = "Programme"
+titre = "Titre"
+categorie = "Categorie"
+montant = "Depenses"
+[[familles.ministeres.execution.pieces]]
+piece = "annexe2_etat_cp_{annee}csv"
+budget = { colonne = "Categorie", "Comptes d’affectation spéciale" = "CAS", "Comptes de concours financiers" = "CCF" }
+mission = "Mission"
+programme = "Programme"
+titre = "Titre"
+montant = "Depenses_constatees"
+[[familles.ministeres.execution.pieces]]
+piece = "bacea_dev_cpn_{annee}csv"
+budget = "BA"
+programme = "Programme"
+titre = "Libelle"
+montant = "Depenses_nettes"
+[[familles.ministeres.execution.pieces]]
+piece = "bapoia_synt_cp_{annee}csv"
+budget = "BA"
+programme = "Programme"
+titre = "Libelle"
+montant = "Depenses_nettes"
+# The only category a kind of budget may hold: by law, those accounts only lend and advance money.
+[familles.ministeres.execution.categories]
+CCF = "71"
+# The ministry of a mission created since that budget act.
+[familles.ministeres.execution.missions]
+"Avances à l'audiovisuel public" = "ministere_culture"
+# A type of spending that is worked out is a line of its own. `calcule` when only one type is possible, `estime` when the
+# amount is shared out between several.
+[familles.ministeres.execution.repris]
+calcule = "{nature} (type déduit)"
+estime = "{nature} (réparti comme dans le budget prévu)"
+# What to call a title when the budget act plans nothing under it: "" is a file's "other titles".
+[familles.ministeres.execution.titres]
+2 = { nom = "Personnel, sans plus de détail", groupe = "personnel" }
+3 = { nom = "Fonctionnement, sans plus de détail", groupe = "achats" }
+4 = { nom = "Charges de la dette", groupe = "dette" }
+5 = { nom = "Investissement, sans plus de détail", groupe = "travaux" }
+6 = { nom = "Aides et transferts, sans plus de détail", groupe = "subventions" }
+7 = { nom = "Prêts et participations, sans plus de détail", groupe = "autres_depenses" }
+"" = { nom = "Dépenses dont le type n'est pas publié", groupe = "autres_depenses", statut = "inconnu" }
+[familles.ministeres.noms]
+"Charges financières diverses" = "Intérêts de la dette et charges financières"
 [familles.ministeres.natures]
 "Rémunérations" = "personnel"
 "Cotisations de l'employeur" = "personnel"
@@ -158,7 +217,7 @@ extrait_le = "2026-12-29"
 [familles.communes]
 nom = "Communes"
 annee = 2025
-note = "Budget principal seulement : l'eau, les transports ou le centre d'action sociale ont souvent un budget à part."
+note = "Budget principal seulement : l'eau, les transports ou le centre d'action sociale ont souvent un budget à part, à chercher parmi les autres familles."
 lignes = [
     { colonne = "impo1", nom = "Impôts locaux", cote = "entre", groupe = "impots" },
     { colonne = "impo2", nom = "Autres impôts et taxes", cote = "entre", groupe = "impots" },
@@ -184,7 +243,7 @@ lignes = [
 [familles.groupements]
 nom = "Intercommunalités"
 annee = 2025
-note = "Budget principal seulement : l'eau, les déchets ou les transports ont souvent un budget à part."
+note = "Budget principal seulement : l'eau, les déchets ou les transports ont souvent un budget à part, à chercher parmi les budgets annexes."
 
 [familles.departements]
 nom = "Départements"
@@ -195,6 +254,109 @@ note = "Budget principal seulement."
 nom = "Régions"
 annee = 2025
 note = "Budget principal seulement."
+
+# The accounts of local bodies, as the observatory of local finances publishes them: one row for each body and each
+# aggregate, in euros. `agregat` is the source's own name, spelling included. Like above, `reste` takes out of an aggregate the
+# lines that detail it. A line that a family never fills is left out. `totaux` are kept beside the lines, for the tests.
+[ofgl]
+site = "https://data.ofgl.fr"
+producteur = "Observatoire des finances et de la gestion publique locales"
+ou = "year(exer)={annee}"
+seuil = 100  # thousands of euros: the bodies that spend less are added up in one member, so that no euro is lost
+petits = "Les {n} plus petits, ensemble"
+totaux = { entre = "Recettes totales", sort = "Dépenses totales" }
+lignes = [
+    { colonne = "impots", agregat = "Impôts et taxes", nom = "Autres impôts et taxes", cote = "entre", groupe = "impots", reste = ["mobilite", "ordures", "tva", "ticpe", "tsca", "mutations", "cartes_grises"] },
+    { colonne = "mobilite", agregat = "Versement transport", nom = "Versement mobilité, payé par les employeurs", cote = "entre", groupe = "impots" },
+    { colonne = "ordures", agregat = "Taxe d'enlévement des ordures ménagères", nom = "Taxe d'enlèvement des ordures ménagères", cote = "entre", groupe = "impots" },
+    { colonne = "tva", agregat = "TVA", nom = "Part de TVA reversée par l'État", cote = "entre", groupe = "impots" },
+    { colonne = "ticpe", agregat = "TICPE", nom = "Taxe sur les carburants", cote = "entre", groupe = "impots" },
+    { colonne = "tsca", agregat = "TSCA", nom = "Taxe sur les assurances", cote = "entre", groupe = "impots" },
+    { colonne = "mutations", agregat = "DMTO après péreq.", nom = "Droits sur les ventes de logements", cote = "entre", groupe = "impots" },
+    { colonne = "cartes_grises", agregat = "Cartes grises", nom = "Cartes grises", cote = "entre", groupe = "impots" },
+    { colonne = "dgf", agregat = "Dotation globale de fonctionnement", nom = "Dotation globale de fonctionnement", cote = "entre", groupe = "etat", ouvre = ["public", "S1311"] },
+    { colonne = "etat", agregat = "Concours de l'Etat", nom = "Autres versements de l'État", cote = "entre", groupe = "etat", reste = ["dgf"] },
+    { colonne = "fctva", agregat = "FCTVA", nom = "Remboursement de TVA sur l'investissement", cote = "entre", groupe = "etat" },
+    { colonne = "de_communes", agregat = "Participations des communes", nom = "Versé par les communes", cote = "entre", groupe = "collectivites" },
+    { colonne = "de_groupements", agregat = "Participations des groupements à fiscalité propre", nom = "Versé par les intercommunalités", cote = "entre", groupe = "collectivites" },
+    { colonne = "de_departements", agregat = "Participations des départements", nom = "Versé par les départements", cote = "entre", groupe = "collectivites" },
+    { colonne = "de_regions", agregat = "Participations des régions", nom = "Versé par les régions", cote = "entre", groupe = "collectivites" },
+    { colonne = "participations", agregat = "Subventions reçues et participations", nom = "Autres subventions et participations reçues", cote = "entre", groupe = "autres_recettes", reste = ["de_communes", "de_groupements", "de_departements", "de_regions"], note = "Surtout d'autres administrations : la source ne dit pas lesquelles." },
+    { colonne = "ventes", agregat = "Ventes de biens et services", nom = "Services et ventes, payés par les usagers", cote = "entre", groupe = "ventes" },
+    { colonne = "courantes", agregat = "Autres recettes de fonctionnement", nom = "Autres recettes courantes", cote = "entre", groupe = "autres_recettes" },
+    { colonne = "sub_investissement", agregat = "Autres dotations et subventions", nom = "Subventions d'investissement reçues", cote = "entre", groupe = "autres_recettes" },
+    { colonne = "cessions", agregat = "Autres recettes d'investissement", nom = "Autres recettes d'investissement", cote = "entre", groupe = "autres_recettes" },
+    { colonne = "emprunts", agregat = "Emprunts hors GAD", nom = "Nouveaux emprunts", cote = "entre", groupe = "emprunt" },
+    { colonne = "personnel", agregat = "Frais de personnel", nom = "Personnel", cote = "sort", groupe = "personnel" },
+    { colonne = "achats", agregat = "Achats et charges externes", nom = "Achats et services", cote = "sort", groupe = "achats" },
+    { colonne = "rsa", agregat = "Allocations RSA", nom = "Revenu de solidarité active (RSA)", cote = "sort", groupe = "aides" },
+    { colonne = "apa", agregat = "Allocations APA", nom = "Aide aux personnes âgées dépendantes (APA)", cote = "sort", groupe = "aides" },
+    { colonne = "pch", agregat = "Allocations PCH", nom = "Aide aux personnes handicapées (PCH)", cote = "sort", groupe = "aides" },
+    { colonne = "hebergement", agregat = "Frais d'hébergement", nom = "Frais d'hébergement", cote = "sort", groupe = "aides" },
+    { colonne = "pompiers", agregat = "Contributions aux SDIS", nom = "Contribution aux pompiers", cote = "sort", groupe = "administrations" },
+    { colonne = "prive", agregat = "Subventions aux personnes de droit privé", nom = "Subventions aux associations et aux entreprises", cote = "sort", groupe = "subventions" },
+    { colonne = "intervention", agregat = "Dépenses d'intervention", nom = "Autres aides et participations versées", cote = "sort", groupe = "subventions", reste = ["rsa", "apa", "pch", "hebergement", "pompiers", "prive"] },
+    { colonne = "autres_courantes", agregat = "Autres dépenses de fonctionnement", nom = "Autres dépenses courantes", cote = "sort", groupe = "autres_depenses" },
+    { colonne = "equipement", agregat = "Dépenses d'équipement", nom = "Équipement et travaux", cote = "sort", groupe = "travaux" },
+    { colonne = "sub_equipement", agregat = "Subventions d'équipement versées", nom = "Subventions d'équipement versées", cote = "sort", groupe = "subventions" },
+    { colonne = "autres_investissements", agregat = "Autres dépenses d'investissement", nom = "Autres dépenses d'investissement", cote = "sort", groupe = "autres_depenses" },
+    { colonne = "interets", agregat = "Charges financières", nom = "Intérêts et frais financiers", cote = "sort", groupe = "dette" },
+    { colonne = "remboursements", agregat = "Remboursements d'emprunts hors GAD", nom = "Remboursement des emprunts", cote = "sort", groupe = "dette" },
+]
+
+# A family of the observatory names its datasets: `ou` narrows one down, `code`, `nom` and `lieu` are its columns. `lien` is the
+# families where the same code may be found, whose code the member then takes. A body that a dataset has already given, by its
+# number `siren`, is not read again in the next one: the city of Lyon and its department are one. `suffixe` tells the member from it.
+[familles.uniques]
+nom = "Corse, Martinique, Guyane"
+annee = 2025
+note = "Collectivités uniques, qui ont à la fois les tâches d'un département et celles d'une région. Budget principal seulement."
+source = "Comptes des régions et des collectivités uniques en {annee}"
+jeux = [
+    { jeu = "ofgl-base-regions", ou = 'type_de_budget="Budget principal" and reg_is_ctu="Oui"', code = "siren", nom = "reg_name" },
+]
+
+[familles.annexes]
+nom = "Budgets annexes des collectivités"
+annee = 2025
+note = "Tous les budgets annexes d'une même collectivité, ensemble : eau, assainissement, déchets, transports, lotissements. Ce que le budget principal et eux se versent est compté des deux côtés."
+suffixe = " (budgets annexes)"
+annexe = true
+source = "Comptes des collectivités et de leurs budgets annexes en {annee}"
+jeux = [
+    { jeu = "ofgl-base-communes", ou = 'type_de_budget="Budget annexe"', code = "com_code", nom = "com_name", lieu = "dep_code", lien = ["communes"] },
+    { jeu = "ofgl-base-gfp", ou = 'type_de_budget="Budget annexe"', code = "siren", nom = "epci_name", lieu = "dep_code", lien = ["groupements"] },
+    { jeu = "ofgl-base-departements", ou = 'type_de_budget="Budget annexe"', code = "siren", nom = "dep_name", lieu = "dep_code", lien = ["departements"] },
+    { jeu = "ofgl-base-regions", ou = 'type_de_budget="Budget annexe"', code = "siren", nom = "reg_name", lien = ["regions", "uniques"] },
+]
+
+[familles.syndicats]
+nom = "Syndicats de collectivités"
+annee = 2025
+note = "Créés par des communes, des intercommunalités ou des départements pour gérer ensemble l'eau, l'énergie, les déchets ou les transports. Tous leurs budgets, ensemble."
+source = "Comptes des syndicats en {annee}"
+jeux = [{ jeu = "ofgl-base-syndicats", code = "siren", nom = "synd_name", lieu = "dep_current_code" }]
+
+[familles.etablissements]
+nom = "Établissements et régies locaux"
+annee = 2025
+note = "Organismes locaux qui ont leur propre budget, par exemple pour les transports, l'eau ou l'aménagement."
+source = "Comptes des établissements publics locaux en {annee}"
+jeux = [{ jeu = "ofgl-base-epl", code = "siren", nom = "nom_epl", lieu = "dep_code" }]
+
+[familles.action_sociale]
+nom = "Centres d'action sociale"
+annee = 2025
+note = "Centres communaux et intercommunaux d'action sociale (CCAS et CIAS), avec leurs maisons de retraite et leurs services d'aide à domicile."
+source = "Comptes des centres d'action sociale en {annee}"
+jeux = [{ jeu = "ofgl-base-ccas-cias", code = "siren", nom = "nom_ccas", lieu = "code_dep" }]
+
+[familles.pompiers]
+nom = "Pompiers"
+annee = 2025
+note = "Services départementaux d'incendie et de secours (Sdis). Paris et Marseille ont des pompiers militaires, qui n'ont pas de budget séparé ici."
+source = "Comptes des services départementaux d'incendie et de secours en {annee}"
+jeux = [{ jeu = "ofgl-base-sdis", code = "siren", nom = "nom_dep", lieu = "code_dep" }]
 
 [familles.branches]
 nom = "Sécurité sociale"
@@ -210,9 +372,8 @@ extrait_le = "2026-12-27"
 [absents]
 "Les hôpitaux après 2015" = "Les comptes de chaque hôpital existent, mais la dernière publication ouverte porte sur 2015. Pour 2024, la carte donne l'ensemble des hôpitaux publics."
 "Le nom des fournisseurs" = "Les comptes disent combien un service achète, pas à qui."
-"L'argent dépensé par chaque ministère" = "L'exécution du budget est publiée par programme, sans le détail par type de dépense pour chaque ministère."
-"Les budgets annexes des collectivités" = "L'eau, les transports, les déchets ou l'action sociale ont souvent leur propre budget : il n'est pas ajouté ici."
-"Corse, Martinique et Guyane" = "Ces collectivités uniques ont à la fois les tâches d'un département et d'une région : elles ne sont pas encore dans la carte."
+"Le type de dépense des comptes spéciaux de l'État" = "Pour les pensions, les prêts et les avances, la dépense constatée est publiée par programme, sans son type. Il est repris du budget prévu."
+"Qui a versé quoi à qui" = "Un syndicat ou un centre d'action sociale vit en partie de l'argent des communes. Cet argent est compté chez celui qui le verse et chez celui qui le reçoit : les familles ne s'additionnent pas."
 
 # The accounts write names without accents: these are the official ones. A name is found at the end of the accounts' own.
 [noms_hopitaux]

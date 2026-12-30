@@ -34,6 +34,10 @@ def sources() -> dict[str, dict[str, list[str]]]:
     return DOSSIER.toml("sources.toml")["sources"]
 
 
+def statuts() -> dict[str, dict]:
+    return DOSSIER.toml("statuts.toml")
+
+
 def _fiche(dossier: str, extrait: str) -> dict:
     return Dossier(RACINE / dossier).manifeste()[extrait]
 
@@ -57,7 +61,8 @@ def _publiee(guet: dict, catalogue: list[str]) -> int | None:
         return _derniere(guet["motif"], [x["url"] for x in fichiers])
     if "exercices" in guet:
         question = urllib.parse.urlencode({"select": "exer", "group_by": "exer", "order_by": "exer desc", "limit": 1})
-        reponse = lire(f"{SITE}/api/explore/v2.1/catalog/datasets/{guet['exercices']}/records?{question}")
+        site = guet.get("site", SITE)
+        reponse = lire(f"{site}/api/explore/v2.1/catalog/datasets/{guet['exercices']}/records?{question}")
         return int(json.loads(reponse)["results"][0]["exer"][:4])
     return _derniere(guet["motif"], catalogue)
 
@@ -141,6 +146,35 @@ def _montants(niveau: dict) -> dict[str, float]:
     return dict(m)
 
 
+def parts(niveau: dict) -> dict[str, float]:
+    """The share of each status in what comes in and what goes out, over the last year of the level. A service level adds up
+    its families, each in its own year. Of several readings of the same money, only the first is counted."""
+    m: dict[str, float] = defaultdict(float)
+    if "familles" in niveau:
+        for f in niveau["familles"].values():
+            for statut, v in par_statut(f).items():
+                m[statut] += v
+    else:
+        noeuds, annee = niveau["noeuds"], niveau["annees"][-1]
+        lectures = [""] + [c for c, x in niveau.get("lectures", {}).items() if annee in x["annees"]][:1]
+        for de, vers, _, montant, statut, _ in niveau["flux"][annee]:
+            bouts = noeuds[de], noeuds[vers]
+            if {x["colonne"] for x in bouts} != {1} and all(x.get("lecture", "") in lectures for x in bouts):
+                m[statut] += montant
+    total = sum(m.values())
+    return {s: round(m[s] / total, 6) for s in statuts() if m[s]}
+
+
+def par_statut(famille: dict) -> dict[str, float]:
+    """What the members of a family receive and spend, by status, in thousands of euros."""
+    premiere = next((x["lecture"] for x in famille["lignes"] if x.get("lecture")), "")
+    m: dict[str, float] = defaultdict(float)
+    for i, x in enumerate(famille["lignes"]):
+        if x.get("lecture", premiere) == premiere:
+            m[x.get("statut", "publie")] += sum(abs(y[5][i]) for y in famille["membres"] if i < len(y[5]))
+    return {s: m[s] for s in statuts() if m[s]}
+
+
 def mesurer() -> dict[str, dict]:
     """The map as the files make it now, level by level. A level that cannot be built says why and leaves the others alone."""
     from ecran.carte import NIVEAUX
@@ -154,6 +188,7 @@ def mesurer() -> dict[str, dict]:
                 "titre": niveau["titre"],
                 "a_nommer": sans_nom() if code == "public" else [],
                 "montants": {k: round(v, 4) for k, v in _montants(niveau).items()},
+                "parts": parts(niveau),
             }
         except Exception as e:  # noqa: BLE001 said in the report
             sortie[code] = {"titre": code, "erreur": f"{type(e).__name__}, {e}"}
@@ -189,16 +224,25 @@ def comparer(avant: dict[str, dict], apres: dict[str, dict]) -> dict[str, dict]:
     return sortie
 
 
-def noter(changements: dict[str, dict]) -> None:
-    """Keep this reading in the journal, the latest first."""
+def noter(changements: dict[str, dict], mesures: dict[str, dict] | None = None) -> None:
+    """Keep this reading in the journal, the latest first, and how sure the map is of its amounts, the latest last."""
+    journal, jour = _lire("journal.json"), datetime.now(UTC).date().isoformat()
+    nouveau = dict(journal)
     if changements:
-        journal = _lire("journal.json")
-        lecture = {"le": datetime.now(UTC).date().isoformat(), "niveaux": changements}
-        _ecrire("journal.json", journal | {"lectures": [lecture, *journal["lectures"]][:LECTURES]})
+        nouveau["lectures"] = [{"le": jour, "niveaux": changements}, *journal["lectures"]][:LECTURES]
+    vues, sures = journal.get("mesures", []), {c: x["parts"] for c, x in (mesures or {}).items() if "parts" in x}
+    if sures and (not vues or vues[-1]["niveaux"] != sures):  # one measure a day at most
+        nouveau["mesures"] = [x for x in vues if x["le"] != jour] + [{"le": jour, "niveaux": sures}]
+    if nouveau != journal:
+        _ecrire("journal.json", nouveau)
 
 
 def _milliards(x: float) -> str:
     return f"{x:,.2f}".replace(",", " ").replace(".", ",")
+
+
+def _part(mesure: dict) -> str:
+    return f"{100 * mesure['parts'].get('inconnu', 0.0):.2f} %".replace(".", ",") if "parts" in mesure else "?"
 
 
 def rapport(avant: dict[str, dict], apres: dict[str, dict]) -> list[str]:
@@ -218,6 +262,13 @@ def rapport(avant: dict[str, dict], apres: dict[str, dict]) -> list[str]:
                 t += [f"| {nom} | {a} | {_milliards(v)} | {_milliards(w)} |" for nom, a, v, w in x["revisions"]] + [""]
             if x["autres"]:
                 t += [f"{x['autres']} autres montants bougent moins.", ""]
+    if parts_vues := [
+        f"| {x['titre']} | {_part(avant.get(c, {}))} | {_part(x)} |"
+        for c, x in apres.items()
+        if "parts" in x and x["parts"] != avant.get(c, {}).get("parts")
+    ]:
+        t += ["## Part de l'argent dont on ignore l'origine ou l'usage", "", "| Niveau | Avant | Après |", "|---|---:|---:|"]
+        t += [*parts_vues, ""]
     if neuves := [f"- {n}" for x in apres.values() for n in x.get("a_nommer", [])]:
         t += ["## Impôts nouveaux à nommer dans `packs/fr/argent_public/taxes.toml`", "", *neuves, ""]
     if editions := a_relire():
@@ -243,11 +294,13 @@ def pour_la_page(niveau: str) -> dict:
     return {
         "depuis": journal["depuis"],
         "lectures": [{"le": x["le"], **x["niveaux"][niveau]} for x in journal["lectures"] if niveau in x["niveaux"]],
+        "mesures": [[x["le"], x["niveaux"][niveau]] for x in journal.get("mesures", []) if niveau in x["niveaux"]],
         "editions": {k.partition(".")[2]: v for k, v in editions.items() if k.startswith(f"{niveau}.")},
         "jusqua": {k: v for k, v in jusqua.items() if v},
     }
 
 
 if __name__ == "__main__":
+    noter({}, mesurer())
     _ecrire("editions.json", trouvees := chercher())
     print("\n".join(trouvees.values()) or "Aucune édition plus récente.")

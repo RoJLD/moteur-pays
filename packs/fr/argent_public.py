@@ -295,7 +295,8 @@ def _flux(annee: int) -> list[list]:
 
     for (a, secteur, code), montant in par_taxe().items():
         if a == annee:
-            ajouter(f"taxe_{code}", secteur, "impot", montant, "calcule" if "_L" not in code else "publie", "taxes")
+            statut = "inconnu" if taxes()[code].get("inconnu") else "calcule" if "_L" not in code else "publie"
+            ajouter(f"taxe_{code}", secteur, "impot", montant, statut, "taxes")
             if secteur == UNION:
                 ajouter(UNION, "dep_union", "impot", montant, "publie", "taxes")
     for (de, vers, operation), montant in entre.items():
@@ -325,7 +326,7 @@ def _flux(annee: int) -> list[list]:
             for f, montant in missions.items():
                 if len(f) == 6:
                     ajouter(s, f"dep_{f}", "depense", montant, "calcule", "fonctions")
-            ajouter(s, "dep_revision", "depense", depenses - sum(x for f, x in missions.items() if len(f) == 6), "calcule")
+            ajouter(s, "dep_revision", "depense", depenses - sum(x for f, x in missions.items() if len(f) == 6), "inconnu")
         total = totaux_publies("fr")
         manque = total[annee, s, "D"] - total[annee, s, "C"]
         ajouter("emprunt", s, "emprunt", max(manque, 0.0), "calcule")

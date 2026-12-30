@@ -17,7 +17,7 @@ reserved for the nodes named in `pour`, else "commune". Amounts are always posit
 A level with `familles` holds many small ones, which `services.js` builds one at a time: see `packs/fr/un_service.py`. A node
 opens one of them by [level, "family:code"], and a family by [level, "family"].
 
-`statut` is "publie", "calcule" or "prorata". A `source` may name several, as in "a+b". `suivi` is false when a flow in and a flow out
+`statut` is one of the codes of `packs/cartes/statuts.toml`. A `source` may name several, as in "a+b". `suivi` is false when a flow in and a flow out
 have no common pot between them: the page then follows none to the other side. `details` belongs to the level's own panels.
 """
 
@@ -29,12 +29,12 @@ from modules.circuit.calage import lire_comportements
 from modules.circuit.economie import lire_economie
 from modules.circuit.modele import simuler
 from modules.dette_publique.scenarios import base
-from packs.cartes import pour_la_page
+from packs.cartes import par_statut, pour_la_page, statuts
 from packs.fr.argent_public import affectees, niveau_public
 from packs.fr.un_service import niveau_service
 
 ICI = Path(__file__).parent
-STATUTS = {"publie", "calcule", "prorata"}
+STATUTS = set(statuts())
 CHAMPS_NOEUD = {
     "nom", "colonne", "parent", "source", "note", "ouvre", "affectation", "pour", "lecture", "nom_source",
 }  # fmt: skip
@@ -101,6 +101,7 @@ def _erreurs_familles(x: dict) -> list[str]:
         if f["source"] not in x["sources"]:
             trouvees.append(f"{c}, source inconnue {f['source']}")
         trouvees += [f"{c}, côté {li['cote']}" for li in f["lignes"] if li["cote"] not in ("entre", "sort")]
+        trouvees += [f"{c}, statut {li['statut']}" for li in f["lignes"] if li.get("statut", "publie") not in STATUTS]
         if len({m[0] for m in f["membres"]}) < len(f["membres"]):
             trouvees.append(f"{c}, deux membres ont le même code")
         for code, nom, _, _, lien, montants in f["membres"]:
@@ -110,12 +111,15 @@ def _erreurs_familles(x: dict) -> list[str]:
 
 
 def _serrer(niveau: dict) -> dict:
-    """The members of each family as one text, a member a line: a page with 37 000 of them is half as heavy."""
+    """The members of each family as one text, a member a line: a page with 55 000 of them is half as heavy."""
 
     def ligne(m):
         return "|".join([*map(str, m[:3]), str(m[3] or ""), m[4], *(str(v or "") for v in m[5])])
 
-    familles = {c: f | {"membres": "\n".join(ligne(m) for m in f["membres"])} for c, f in niveau["familles"].items()}
+    familles = {
+        c: f | {"parts": par_statut(f), "membres": "\n".join(ligne(m) for m in f["membres"])}
+        for c, f in niveau["familles"].items()
+    }
     return niveau | {"familles": familles}
 
 
@@ -141,14 +145,14 @@ def donnees() -> dict:
     if trouvees := erreurs(niveaux):
         raise ValueError("\n".join(trouvees[:20]))
     niveaux = {c: (_serrer(x) if "familles" in x else x) | {"fraicheur": pour_la_page(c)} for c, x in niveaux.items()}
-    return {"niveaux": niveaux, "affectees": affectees(), "simulateur": simulateur()}
+    return {"niveaux": niveaux, "statuts": statuts(), "affectees": affectees(), "simulateur": simulateur()}
 
 
 def construire() -> Path:
     # "<" is escaped so that no value can close the script element.
     json_sur = json.dumps(donnees(), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     page = (ICI / "gabarit_carte.html").read_text(encoding="utf-8")
-    moteur = "\n".join((ICI / nom).read_text(encoding="utf-8") for nom in ("carte.js", "services.js", "monde.js"))
+    moteur = "\n".join((ICI / nom).read_text(encoding="utf-8") for nom in ("carte.js", "services.js", "monde.js", "mesure.js"))
     page = page.replace("/*MOTEUR*/", moteur).replace("/*DONNEES*/null", json_sur)
     sortie = ICI.parent / "sorties" / "carte.html"
     sortie.parent.mkdir(exist_ok=True)

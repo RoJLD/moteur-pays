@@ -16,7 +16,7 @@ python lancer.py scenarios/hausse-des-taux.toml   # run a scenario from its para
 python lancer.py controles                        # the four checks
 python lancer.py recul                            # how far past debts strayed from their deficits, for every country
 python lancer.py atlas                            # build the atlas: institutions, and who pays what to whom, in sorties/atlas.html
-python lancer.py carte                            # build the map of money flows: all that enters France and leaves it, then each French tax, who receives it, what it pays for, then one service at a time, and what changes if a tax changes, in sorties/carte.html
+python lancer.py carte                            # build the map of money flows: all that enters France and leaves it, then each French tax, who receives it, what it pays for, then one service at a time (ministries as spent in 2025, hospitals, every local authority and its satellites), how much of it is published, estimated or unknown, and what changes if a tax changes, in sorties/carte.html
 python lancer.py ecran                            # build the screens in sorties/: index.html, every country; plans.html, recovery plans; simulateur.html, a reform for France
 python lancer.py pays                             # the same calculations for every country, side by side
 python lancer.py plans                            # recovery plans for France, under seven schools of thought

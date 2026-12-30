@@ -35,5 +35,68 @@
     "extrait_le": "2026-12-29",
     "observations": 562,
     "sha256": "9b9815776dbdc2fa0e4bbf971a495ba70c9fa39b2db2ebc4090fb279f283d306"
+  },
+  "ministeres": {
+    "titre": "Dépenses de l'État constatées en 2025, projet de loi relatif aux résultats de la gestion",
+    "source": "https://data.economie.gouv.fr/explore/dataset/projet-de-loi-relatif-aux-resultats-de-la-gestion-et-portant-approbation-des-comptes-de-lannee-plrg-2025/",
+    "licence": "Licence Ouverte 2.0",
+    "producteur": "Ministère de l'économie et des finances",
+    "extrait_le": "2026-12-30",
+    "observations": 906,
+    "sha256": "39eb21ea3d16bf9b7e7e7cffe0bafcd376b876f3d6936e5a9b06642b536f9f63"
+  },
+  "annexes": {
+    "titre": "Comptes des collectivités et de leurs budgets annexes en 2025",
+    "source": "https://data.ofgl.fr/explore/dataset/ofgl-base-communes/",
+    "licence": "Licence Ouverte 2.0",
+    "producteur": "Observatoire des finances et de la gestion publique locales",
+    "extrait_le": "2026-12-30",
+    "observations": 14495,
+    "sha256": "a2e5da20f2e333af86b8e46f1904fd841bd42718cad076e851770c8428755d39"
+  },
+  "uniques": {
+    "titre": "Comptes des régions et des collectivités uniques en 2025",
+    "source": "https://data.ofgl.fr/explore/dataset/ofgl-base-regions/",
+    "licence": "Licence Ouverte 2.0",
+    "producteur": "Observatoire des finances et de la gestion publique locales",
+    "extrait_le": "2026-12-30",
+    "observations": 3,
+    "sha256": "dbd575309c7b18db59dc64b05a33916ebca2ff5e4215b339ed45540ed3f41b03"
+  },
+  "syndicats": {
+    "titre": "Comptes des syndicats en 2025",
+    "source": "https://data.ofgl.fr/explore/dataset/ofgl-base-syndicats/",
+    "licence": "Licence Ouverte 2.0",
+    "producteur": "Observatoire des finances et de la gestion publique locales",
+    "extrait_le": "2026-12-30",
+    "observations": 8414,
+    "sha256": "347ef0a717c573071e2e981b593ce92e892aee615e50a8681fdc88acde46791a"
+  },
+  "etablissements": {
+    "titre": "Comptes des établissements publics locaux en 2025",
+    "source": "https://data.ofgl.fr/explore/dataset/ofgl-base-epl/",
+    "licence": "Licence Ouverte 2.0",
+    "producteur": "Observatoire des finances et de la gestion publique locales",
+    "extrait_le": "2026-12-30",
+    "observations": 1190,
+    "sha256": "1855c2c5b49bc97d39bbe1e6801386cfac046f7776cad164b738c006c08592b5"
+  },
+  "action_sociale": {
+    "titre": "Comptes des centres d'action sociale en 2025",
+    "source": "https://data.ofgl.fr/explore/dataset/ofgl-base-ccas-cias/",
+    "licence": "Licence Ouverte 2.0",
+    "producteur": "Observatoire des finances et de la gestion publique locales",
+    "extrait_le": "2026-12-30",
+    "observations": 11046,
+    "sha256": "237c2f43771cc632e28c8197c3bc9af388baf88e6dbc5ce14d61f8c82e3cd7ad"
+  },
+  "pompiers": {
+    "titre": "Comptes des services départementaux d'incendie et de secours en 2025",
+    "source": "https://data.ofgl.fr/explore/dataset/ofgl-base-sdis/",
+    "licence": "Licence Ouverte 2.0",
+    "producteur": "Observatoire des finances et de la gestion publique locales",
+    "extrait_le": "2026-12-30",
+    "observations": 97,
+    "sha256": "4295dfcda66a07e2a5b60e65dc4e39e7f10a3bfed23d025884f4a9a07c27c63b"
   }
 }

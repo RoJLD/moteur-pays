@@ -4,8 +4,8 @@
 published), and `details` for the panels only this level has. Amounts are in billions of euros and always positive: a
 placement taken back shows as money going the other way.
 
-`statut` says how far to trust a flow: "publie" as published, "calcule" from published figures only, "prorata" when a
-published total is shared out with the shares of another source.
+`statut` says how far to trust a flow: "publie" as published, "calcule" from published figures only, "estime" when a
+published total is shared out with the shares of another source, "inconnu" when no source explains it.
 """
 
 from collections import defaultdict
@@ -113,7 +113,7 @@ def _flux(annee: int) -> list[list]:
 
     for s in "CD":
         for groupe, part in _parts_produits()[s, annee].items():
-            ecrire(s, groupe, PRIVE, "P6" if s == "C" else "P7", part * _courant(s, "G1", annee), "prorata", "bdp+biens")
+            ecrire(s, groupe, PRIVE, "P6" if s == "C" else "P7", part * _courant(s, "G1", annee), "estime", "bdp+biens")
         if s == "C":
             ecrire(s, "negoce", PRIVE, "P6", _courant(s, "G2", annee))
         for groupe, (_, codes) in POSTES_SERVICES.items():
@@ -157,7 +157,7 @@ def _flux(annee: int) -> list[list]:
         ecrire(s, "placements_prets", PRIVE, "F4", poste(f"S1.S1.T.{cote}.FA.O.F._Z", annee))
     ecrire("D", "derives", PRIVE, "F7", poste("S1.S1.T.N.FA.F.F7.T", annee))
     ecrire("D", "reserves", PRIVE, "F2", poste("S121.S1.T.A.FA.R.F._Z", annee))
-    ecrire("C", "inexplique", PRIVE, "ERREUR", poste(f"S1.S1.T.N.EO.{Z}", annee))
+    ecrire("C", "inexplique", PRIVE, "ERREUR", poste(f"S1.S1.T.N.EO.{Z}", annee), "inconnu")
     return lignes
 
 
