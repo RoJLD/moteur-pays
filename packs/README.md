@@ -187,8 +187,10 @@ conditions hold: it brings past debts nearer three years out, five years out, an
 | France, Italy, United States | 1.9 to 2.9, 2.4 to 4.0 | 2.0 to 3.1, 2.3 to 4.4 | no: worse at three years |
 
 Brazil's debt now rises above the IMF's instead of staying below: the same in 2026, 3 points more in 2031. The IMF expects
-the State to draw on its cushion to borrow less, and we have no reason of our own to assume so. For the United States no
-cause has been found yet.
+the State to draw on its cushion to borrow less, and we have no reason of our own to assume so. For the United States
+its [2026 report](https://www.imf.org/-/media/files/publications/cr/2026/english/1usaea2026001.pdf) names the cause: 0.6 point
+of GDP a year of interest earned and kept instead of lowering the debt. Added to past years, that amount makes the error
+larger, three and five years out, so it is not used here and the gap of 3.7 points stays.
 
 `python lancer.py recul` tries the assumption behind every projection, a debt that rises by its deficit alone, on every past
 year. Five years out, with growth and deficits known, it misses France's debt by 2.6 points of GDP on average, 2.4 for the
