@@ -15,16 +15,20 @@
           "publie": 0.984528,
           "calcule": 0.015472
         },
+        "branche": {
+          "publie": 0.742665,
+          "calcule": 0.257335
+        },
         "public": {
           "publie": 0.940555,
           "calcule": 0.059268,
           "inconnu": 0.000176
         },
         "service": {
-          "publie": 0.554699,
-          "prevu": 0.37941,
-          "calcule": 0.048979,
-          "estime": 0.016912
+          "publie": 0.683691,
+          "prevu": 0.268633,
+          "calcule": 0.035702,
+          "estime": 0.011974
         }
       }
     }
