@@ -412,7 +412,7 @@ extrait_le = "2026-12-27"
 "Les hôpitaux après 2015" = "Les comptes de chaque hôpital existent, mais la dernière publication ouverte porte sur 2015. Pour 2024, la carte donne l'ensemble des hôpitaux publics."
 "Le détail des comptes de 2025 de la Sécurité sociale" = "Le total de chaque branche est constaté. Sa répartition entre cotisations, impôts, prestations et gestion est ici celle du budget de 2026."
 "Les autres retraites complémentaires" = "Celles des agents publics, des indépendants et des professions libérales ne sont pas encore dans cette liste. Elles sont comprises dans la Sécurité sociale au niveau de l'argent public."
-"Le nom des fournisseurs" = "Les comptes disent combien un service achète, pas à qui."
+"Le nom des fournisseurs" = "Les comptes disent combien un service achète, pas à qui. Les marchés publics nomment les entreprises, mais leurs montants sont surtout des plafonds, et un achat groupé y est compté en entier pour chaque commune qui y participe. Les additionner par entreprise donnerait des chiffres faux."
 "Le type de dépense des comptes spéciaux de l'État" = "Pour les pensions, les prêts et les avances, la dépense constatée est publiée par programme, sans son type. Il est repris du budget prévu."
 "Qui a versé quoi à qui" = "Un syndicat ou un centre d'action sociale vit en partie de l'argent des communes. Cet argent est compté chez celui qui le verse et chez celui qui le reçoit : les familles ne s'additionnent pas."
 
