@@ -80,14 +80,14 @@ def rafraichir_fmi(dossier, iso3: str, iso2: str) -> None:
                     "COUNTERPART_AREA": ("W0_S1", "W1_S1", "W2_S1"),
                 },
             ),
-            "depots": statistiques(
+            "avoirs": statistiques(
                 "GFSIBS",
-                "Monnaie et dépôts que possèdent les administrations, encours, annuel",
+                "Dépôts et prêts que possèdent les administrations, encours, annuel",
                 iso2,
                 {
                     "REF_SECTOR": ("S13",),
                     "GFS_STO": ("G62",),
-                    "INSTRUMENT_AND_ASSETS_CLASSIFICATION": ("F2",),
+                    "INSTRUMENT_AND_ASSETS_CLASSIFICATION": ("F2", "F4"),
                     "COUNTERPART_AREA": ("W0_S1",),
                 },
             ),
@@ -125,10 +125,10 @@ class PackFMI(PackOCDE):
                 total[a] = total.get(a, 0.0) + v * 1e3
         return total
 
-    def depots(self) -> dict[int, float]:
-        """What the government holds in cash and deposits, share of GDP."""
-        pib = self._pib()
-        return {a: v * 1e3 / pib[a] for a, v in self._serie("depots", GFS_STO="G62").items() if a in pib}
+    def avoirs(self, instrument: str) -> dict[int, float]:
+        """What the government holds in deposits (F2) or has lent (F4), share of GDP."""
+        pib, encours = self._pib(), self._serie("avoirs", INSTRUMENT_AND_ASSETS_CLASSIFICATION=instrument)
+        return {a: v * 1e3 / pib[a] for a, v in encours.items() if a in pib}
 
     def dette_trimestrielle(self) -> dict[str, float]:
         """The Fiscal Monitor is yearly: only the last quarter of each year is known."""

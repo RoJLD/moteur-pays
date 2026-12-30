@@ -496,7 +496,7 @@ For France, written before the code of the two links. **Every part held.**
 - French debt of 2035 is 1 to 2.5 points of GDP higher, and the long rates make more than nine tenths of it: 1.66
   points. The long rates alone would add 1.84; the dearer dollar takes 0.19 back.
 - The dearer dollar lifts French exports by less than 0.1 % and French GDP by less than 0.05 %: 0.04 % and 0.03 %.
-- American debt of 2035 is 6 to 12 points higher: 9.63.
+- American debt of 2035 is 6 to 12 points higher: 9.81, counting what its government lends since December 2026.
 - French debt rises more than Italian debt, German debt least of the three: 1.66, 1.64 and 1.13, so the first by a
   hair.
 - South Korea gains most activity from the dearer dollar: 0.06 %.
@@ -527,7 +527,7 @@ The same American rise, written before the brake's code. **Five parts of seven h
   0.59.** The brake does not only take 0.075 % off: it also cancels the 0.03 % the dollar gave.
 - American GDP of 2035 is 0.35 to 0.50 % lower: **no, 0.51 %.** The dearer dollar's own 0.14 % was left out of the
   written range.
-- American debt is 10.3 to 11.5 points higher: 11.24.
+- American debt is 10.3 to 11.5 points higher: 11.43.
 - In what France loses in 2035, its own long rates count more than its partners' lower purchases: 0.076 % against
   about 0.03 %, the dollar giving 0.03 % back.
 

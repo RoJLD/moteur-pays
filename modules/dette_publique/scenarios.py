@@ -8,8 +8,10 @@ from types import ModuleType
 
 from modules.dette_publique.dynamique import Annee, Depart, Reglages, Trajectoire, projeter
 from modules.dette_publique.parametres import ORIGINE, Parametres
+from socle.comptes import AnneeAPU
 
 RACINE = Path(__file__).parents[2]
+AVOIRS = {"depots_gardes": "F2", "prets_gardes": "F4"}  # settings of [placements], and the instrument each one keeps
 
 
 @dataclass(frozen=True)
@@ -39,13 +41,76 @@ def charger_pack(nom: str) -> ModuleType:
     return import_module(f"packs.{nom}.pack")
 
 
-def depots(nom_pack: str) -> dict[int, float]:
-    """What the government holds in cash and deposits each year, share of GDP."""
+def avoirs(nom_pack: str, instrument: str) -> dict[int, float]:
+    """What the government holds in deposits (F2) or has lent (F4) each year, share of GDP."""
     pack = charger_pack(nom_pack)
-    if hasattr(pack, "depots"):  # a pack without sector accounts reads it elsewhere
-        return pack.depots()
+    if hasattr(pack, "avoirs"):  # a pack without sector accounts reads it elsewhere
+        return pack.avoirs(instrument)
     c = pack.charger()
-    return {a: x["S13"]["F2"][0] / c.apu[a].pib for a, x in c.stocks.items() if a in c.apu}
+    return {a: x["S13"][instrument][0] / c.apu[a].pib for a, x in c.stocks.items() if a in c.apu}
+
+
+@dataclass(frozen=True)
+class CheminFMI:
+    """The IMF's own figures for a country, past and projected, by year and as shares of GDP."""
+
+    dette: dict[int, float]
+    deficit: dict[int, float]
+    croissance: dict[int, float]
+
+    def hors_deficit(self) -> dict[int, float]:
+        """What its debt gains that neither its deficit nor its growth explains."""
+        d, g = self.dette, self.croissance
+        return {a: d[a] - d[a - 1] / (1 + g[a]) - self.deficit[a] for a in d if a - 1 in d and a in g and a in self.deficit}
+
+
+def chemin_fmi(nom_pack: str) -> CheminFMI | None:
+    """None for a pack that does not take its deficits from the IMF."""
+    pack = charger_pack(nom_pack)
+    p = getattr(pack, "OCDE", pack.PACK)
+    if "fmi" not in p.manifeste():
+        return None
+    dette, solde, dollars, taux = (p._serie("fmi", MEASURE=m) for m in ("GGXWDG_NGDP", "GGXCNL_NGDP", "PPPGDP", "PPPEX"))
+    pib = {a: v * taux[a] for a, v in dollars.items() if a in taux}
+    return CheminFMI(
+        {a: v / 100 for a, v in dette.items()},
+        {a: -v / 100 for a, v in solde.items()},
+        {a: v / pib[a - 1] - 1 for a, v in pib.items() if a - 1 in pib},
+    )
+
+
+def pour_essai(parts: dict[str, dict[int, float]]) -> dict[str, dict[int, float]]:
+    """Each holding alone, then all of them at once."""
+    communs = set.intersection(*(set(x) for x in parts.values()))
+    return parts | {"les_deux": {a: sum(x[a] for x in parts.values()) for a in communs}}
+
+
+def passe(nom_pack: str) -> dict[int, AnneeAPU]:
+    """Past accounts with the balances the projection's deficits continue: the IMF's, but for France.
+
+    They differ in the United States, where the OECD's deficit was up to a point of GDP larger until 2021. Tried on the
+    OECD's, an assumption that serves the IMF's deficits would be judged on others.
+    """
+    pack = charger_pack(nom_pack)
+    apu, fmi = pack.charger(pack.PERIMETRES[0]).apu, chemin_fmi(nom_pack)
+    if fmi is None:
+        return apu
+    return {a: replace(x, solde=-fmi.deficit[a] * x.pib) if a in fmi.deficit else x for a, x in apu.items()}
+
+
+def emprunts_du_plan(plan: dict) -> dict[int, float]:
+    """What a government plans to borrow beyond its deficit each year, in millions, from the three lines it publishes.
+
+    Its debt rises by the deficit without social security, `deficit_hors_social`, by whatever else it borrows for. The
+    surplus of social security lowers the total deficit but repays no debt: it is invested. So what is borrowed beyond the
+    total deficit is the rise of the debt, less the first deficit, plus that surplus, kept at its last amount.
+    """
+
+    def annuel(nom: str) -> dict[int, float]:
+        return {int(a): v * 1e3 for a, v in plan[nom].items() if a.isdigit()}
+
+    dette, deficit, social = annuel("dette"), annuel("deficit_hors_social"), annuel("excedent_social")
+    return {a: dette[a] - dette[a - 1] - deficit[a] + social[max(x for x in social if x <= a)] for a in deficit if a - 1 in dette}
 
 
 def pour_garder(part: float, croissance: float) -> float:
@@ -70,15 +135,25 @@ def base(nom_pack: str, fin: int | None = None, p: Parametres = ORIGINE) -> tupl
         return tuple(connus[max((c for c in connus if c <= x), default=min(connus))] for x in annees)
 
     def placements() -> tuple[float, ...]:
-        """Amounts written year by year, plus what keeps the cash cushion's weight in the economy (`depots_gardes`, in %)."""
-        s = k.get("placements", {})
-        ecrits = serie("placements") if any(x.isdigit() for x in s) else ()
-        if not s.get("depots_gardes"):
-            return ecrits
-        connus = depots(nom_pack)
-        part = s["depots_gardes"] / 100 * connus[max(connus)]
-        coussin = (pour_garder(part, g) for g in serie("croissance_nominale"))
-        return tuple(x + y for x, y in zip(ecrits or (0.0,) * len(annees), coussin, strict=True))
+        """Amounts written year by year, plus what keeps the weight of deposits and loans in the economy (`..._gardes`, in %).
+
+        With `plan`, the years a government's own plan covers take what it says and nothing else.
+        """
+        x = k.get("placements", {})
+        croissance = serie("croissance_nominale")
+        total = list(serie("placements")) if any(c.isdigit() for c in x) else [0.0] * len(annees)
+        for cle, instrument in AVOIRS.items():
+            if x.get(cle):
+                connus = avoirs(nom_pack, instrument)
+                part = x[cle] / 100 * connus[max(connus)]
+                total = [y + pour_garder(part, g) for y, g in zip(total, croissance, strict=True)]
+        if x.get("plan"):
+            prevus, pib = emprunts_du_plan(pack.toml("plan_budgetaire.toml")), c.apu[a].pib
+            for i, annee in enumerate(annees):
+                pib *= 1 + croissance[i]
+                if annee in prevus:
+                    total[i] = prevus[annee] / pib
+        return tuple(total) if x else ()
 
     indexee = k["prix_indexation"]["part_indexee"] / 100 if "prix_indexation" in k else 0.0
     vise = {int(x): v / 100 for x, v in k["deficit_vise"].items() if x.isdigit()}

@@ -2,7 +2,7 @@ import pytest
 
 from lancer import PAYS, main
 from modules.dette_publique.recul import hors_deficit, recul
-from modules.dette_publique.scenarios import charger_pack
+from modules.dette_publique.scenarios import AVOIRS, avoirs, charger_pack, passe, pour_essai
 from socle.comptes import AnneeAPU
 
 
@@ -72,12 +72,19 @@ def test_deposits_kept_at_their_weight_are_borrowed_for():
     from modules.dette_publique.scenarios import pour_garder
 
     apu = pays(pour_garder(0.2, 0.03))
-    r = recul(apu, 5, dict.fromkeys(apu, 0.2))
+    r = recul(apu, 5, {"depots_gardes": dict.fromkeys(apu, 0.2)})
     assert r["depots_gardes"].ecart_moyen == pytest.approx(0, abs=1e-9) != r["deficit_seul"].ecart_moyen
 
 
 def test_brazils_cash_explains_most_of_what_its_deficit_does_not():
-    from modules.dette_publique.scenarios import depots
-
-    r = recul(charger_pack("br").charger().apu, 5, depots("br"))
+    r = recul(passe("br"), 5, {"depots_gardes": avoirs("br", "F2")})
     assert r["depots_gardes"].ecart_moyen < r["deficit_seul"].ecart_moyen / 2
+
+
+def test_american_loans_are_judged_on_the_deficits_the_projection_uses():
+    """The setting of the United States: loans bring past debts nearer, three years out and five, and deposits on top do not."""
+    parts = pour_essai({cle: avoirs("us", i) for cle, i in AVOIRS.items()})
+    for horizon in (3, 5):
+        r = {c: e.ecart_moyen for c, e in recul(passe("us"), horizon, parts).items()}
+        assert r["prets_gardes"] < min(r["deficit_seul"], r["les_deux"])
+    assert passe("fr") == charger_pack("fr").charger().apu

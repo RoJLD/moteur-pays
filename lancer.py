@@ -63,7 +63,7 @@ from pathlib import Path
 from modules.dette_publique.controles import bilan, controler, mention
 from modules.dette_publique.dynamique import Reglages, projeter
 from modules.dette_publique.parametres import ORIGINE, PERIMETRES, Parametres, lire_parametres
-from modules.dette_publique.scenarios import RACINE, au_taux_du_marche, base, charger_pack, depots, lancer, multiplicateurs
+from modules.dette_publique.scenarios import RACINE, au_taux_du_marche, base, charger_pack, lancer, multiplicateurs
 
 PAYS = sorted(p.parent.name for p in (RACINE / "packs").glob("*/pack.py"))
 SIGNES = {"ok": "passe", "echec": "ÉCHOUE", "absent": "à venir", "partiel": "incomplet"}
@@ -144,23 +144,40 @@ def afficher_pays(p: Parametres) -> None:
 def afficher_recul() -> None:
     """How far the debt strays from its deficits, tried on every past year."""
     from modules.dette_publique.recul import recul
+    from modules.dette_publique.scenarios import AVOIRS, avoirs, passe, pour_essai
 
+    colonnes = {
+        "deficit_seul": "Déficit seul", "rythme_recent": "Rythme récent", "depots_gardes": "Dépôts gardés",
+        "prets_gardes": "Prêts gardés", "les_deux": "Les deux",
+    }  # fmt: skip
     print("Erreur moyenne sur la dette, en points de PIB, si l'on avait connu la croissance et les déficits à l'avance.")
     print("Une vraie prévision se trompe davantage : elle ignore aussi ces deux-là.\n")
-    print(f"{'':14}{'Déficit seul':>24}{'Avec le rythme récent':>26}{'Dépôts gardés':>26}")
-    print(f"{'':14}{'3 ans':>14}{'5 ans':>10}{'3 ans':>16}{'5 ans':>10}{'3 ans':>16}{'5 ans':>10}{'essais à 5 ans':>17}")
+    print(f"{'':14}" + "".join(f"{x:>16}" for x in colonnes.values()))
+    print(f"{'':14}" + f"{'3 ans':>9}{'5 ans':>7}" * len(colonnes) + f"{'essais à 5 ans':>17}")
     for code in PAYS:
-        pack = charger_pack(code)
-        apu = pack.charger(pack.PERIMETRES[0]).apu
-        trois, cinq = (recul(apu, h, depots(code)) for h in (3, 5))
-        valeurs = [e[k].ecart_moyen for k in ("deficit_seul", "rythme_recent", "depots_gardes") for e in (trois, cinq)]
-        a, b, c, d, e, f = (f"{v:.1f}".replace(".", ",") for v in valeurs)
-        print(f"{pack.NOM:14}{a:>14}{b:>10}{c:>16}{d:>10}{e:>16}{f:>10}{cinq['deficit_seul'].essais:>17}")
+        apu, parts = passe(code), pour_essai({cle: avoirs(code, i) for cle, i in AVOIRS.items()})
+        trois, cinq = (recul(apu, h, parts) for h in (3, 5))
+        valeurs = "".join(f"{trois[c].ecart_moyen:9.1f}{cinq[c].ecart_moyen:7.1f}" for c in colonnes).replace(".", ",")
+        print(f"{charger_pack(code).NOM:14}{valeurs}{cinq['deficit_seul'].essais:>17}")
     print("\nRythme récent : ce que la dette a pris en plus du déficit, en moyenne sur les cinq années d'avant.")
     print(
-        "Dépôts gardés : l'argent en caisse garde son poids dans l'économie, donc l'État emprunte pour le faire grandir avec elle."
+        "Dépôts et prêts gardés : ils gardent leur poids dans l'économie, donc l'État emprunte pour les faire grandir avec elle."
     )
     print("Les essais se chevauchent et sont peu nombreux : c'est un ordre de grandeur.")
+
+
+def afficher_ecarts() -> None:
+    """What separates each country's debt from the IMF's, cause by cause."""
+    from modules.dette_publique.ecarts import ecart_au_fmi
+
+    print("Dette publique au bout des prévisions du FMI, en % du PIB, et ce qui l'éloigne de la nôtre, en points.\n")
+    print(f"{'':14}{'Année':>7}{'Ici':>8}{'FMI':>8}{'Départ':>9}{'Croissance':>12}{'Déficit':>9}{'Hors déficit':>14}")
+    for code in PAYS:
+        if e := ecart_au_fmi(code):
+            causes = f"{e.depart:+9.1f}{e.croissance:+12.1f}{e.deficit:+9.1f}{e.hors_deficit:+14.1f}"
+            print(f"{charger_pack(code).NOM:14}{e.annee:>7}" + f"{e.ici:8.1f}{e.fmi:8.1f}{causes}".replace(".", ","))
+    print("\nUne cause au-dessus de zéro met notre dette au-dessus de celle du FMI. Leur somme est l'écart.")
+    print("Hors déficit : ce que l'État emprunte pour placer, prêter ou garder en caisse. La France suit d'autres hypothèses.")
 
 
 def afficher_plans(code_monde: str) -> int:
@@ -371,11 +388,11 @@ def main() -> int:
             return 0
         print("\n".join(messages().values()))
         return 0
-    if demande == "recul":
+    if demande in ("recul", "ecarts"):
         if options:
             print(__doc__)
             return 2
-        afficher_recul()
+        afficher_recul() if demande == "recul" else afficher_ecarts()
         return 0
     if demande == "carte" and not options:
         from ecran.carte import construire as construire_carte
