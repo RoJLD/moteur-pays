@@ -8,10 +8,19 @@ import ast
 from dataclasses import asdict
 
 from ecran.analyses import mondes_js, niveaux_js, territoires_js
-from modules.circuit.calage import lire_comportements
+from modules.circuit.calage import TOLERANCE, lire_comportements, lire_variantes
 from modules.circuit.economie import lire_economie
 from modules.circuit.modele import MESURES, simuler
-from modules.circuit.trimestre import MULTIPLICATEURS, RYTHMES, comportements, ecarts_publies, multiplicateur, simuler_trimestres
+from modules.circuit.trimestre import (
+    PAR_AN,
+    RYTHMES,
+    comportements,
+    ecarts_publies,
+    lire_multiplicateurs,
+    lire_reglages,
+    multiplicateur,
+    simuler_trimestres,
+)
 from modules.dette_publique.scenarios import base, charger_pack
 from modules.dsge.lecture import reponse
 from modules.dsge.modele import lire_choix
@@ -76,6 +85,24 @@ def noyaux_trimestriels(pays: str) -> dict:
         anticipe = simuler_dsge(pays, lire_choix(), un, n, par_trimestre=True)
         sortie[m] |= {f"{x}_dsge": [_court(getattr(e, x)) for e in anticipe] for x in ("pib", "emploi")}
     return sortie
+
+
+def valeur_trimestres(pays: str) -> dict:
+    """How the page draws the quarters, and what they are worth beside published figures."""
+    k, r = lire_multiplicateurs(), lire_reglages()
+    return {
+        "montres": PAR_AN * r["annees_montrees"],
+        "annees": r["annees_montrees"],
+        "marge": r["marge"],
+        "tolerance": TOLERANCE,
+        "variantes": len(lire_variantes()),
+        "ecarts": ecarts_publies(pays),
+        "source": k.source,
+        "multiplicateurs": [
+            {"trimestres": n, "central": c, "bas": b, "haut": h, "trouve": _court(multiplicateur(pays, n))}
+            for n, c, b, h in zip(k.trimestres, k.central, k.bas, k.haut, strict=True)
+        ],
+    }
 
 
 def naissances(pays: str) -> dict:
@@ -199,10 +226,7 @@ def donnees_simulateur(pays: str = "fr") -> dict:
         "ecoles": [asdict(e) for e in ecoles().values()],
         "noyaux": noyaux(pays),
         "trimestres": noyaux_trimestriels(pays),
-        "valeur_trimestres": {
-            "ecarts": ecarts_publies(pays),
-            "multiplicateurs": [(n, publie, multiplicateur(pays, n)) for n, publie in MULTIPLICATEURS],
-        },
+        "valeur_trimestres": valeur_trimestres(pays),
         "naissances": naissances(pays),
         "groupes": [[g.quintile, g.type, g.menages, g.unites, _court(g.revenu)] for g in pop.groupes],
         "annee_menages": pop.annee,

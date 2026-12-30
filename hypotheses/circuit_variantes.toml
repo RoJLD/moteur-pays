@@ -30,10 +30,29 @@ importations = [0.36, 0.76, 0.78, 0.72, 0.98]
 prix_consommation = [-0.45, -0.83, -1.03, -1.38, -1.98]
 solde_public = [-0.71, -0.38, -0.22, -0.23, -0.11]
 
-[fonctionnement_2026]
-titre = "Fonctionnement des services publics, Mésange 2026"
+# Money left to households, never seen by the fit: adding it there moves the speeds and meets no more figures.
+[csg_2017]
+titre = "CSG, Mésange 2017"
+url = "https://www.insee.fr/fr/statistiques/2848300"
+mesure = "impot_menages"
+usage = "contrôle"
+annees = [1, 2, 3, 5, 10]
+pib = [0.41, 0.84, 0.90, 0.81, 0.80]
+consommation = [0.81, 1.67, 1.94, 2.09, 2.10]
+investissement_total = [0.62, 1.61, 1.69, 1.23, 1.05]
+exportations = [0.04, 0.00, -0.10, -0.22, -0.19]
+importations = [0.70, 1.43, 1.46, 1.31, 1.25]
+prix_consommation = [0.05, 0.24, 0.40, 0.50, 0.42]
+solde_public = [-0.81, -0.50, -0.43, -0.52, -0.54]
+
+# Not the running of public services alone: Mésange spreads this point over every kind of spending, half of it cash benefits.
+[depense_publique_2026]
+titre = "Dépense publique de toute nature, Mésange 2026"
 url = "https://www.tresor.economie.gouv.fr/Articles/5b5cdeb3-3940-4a81-85f5-354a265c18fd/files/407979ec-b663-4f49-a5cc-34ab7920cd3b"
-mesure = "fonctionnement"
+# Published: investment 8 %, public pay 25 %, benefits in kind 9 %, purchases 12 %, cash benefits 46 %. Mésange 2017 gives half of
+# the pay to new jobs, half to higher wages. Our reading: new jobs, benefits in kind and purchases are `fonctionnement`;
+# higher wages reach households as cash benefits do.
+mesures = { investissement = 0.08, fonctionnement = 0.335, prestations = 0.585 }
 usage = "contrôle"
 annees = [1, 2, 5, 10]
 pib = [0.76, 1.01, 0.88, 0.54]

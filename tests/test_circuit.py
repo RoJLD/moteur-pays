@@ -119,6 +119,20 @@ def test_no_single_step_improves_the_fitted_speeds():
                     assert ecart(ECO, replace(C, **{r.cle: x}), calage) > ici - 1e-3
 
 
+def test_every_variant_spends_one_point():
+    for v in lire_variantes():
+        assert sum(v.mesures.values()) == pytest.approx(1) and set(v.mesures) <= set(MESURES)
+
+
+def test_prices_do_not_fall_when_the_state_builds():
+    """They follow wages, not the passing gain in output per head: with `productivite_prix` at 1 they fell at first."""
+    publie = next(v for v in lire_variantes() if v.cle == "investissement_2017").publie["prix_consommation"]
+    prix = [e.prix_consommation for e in un_point("investissement")]
+    avant = [e.prix_consommation for e in un_point("investissement", c=replace(C, productivite_prix=1.0))]
+    assert min(prix) > 0 > min(avant)
+    assert abs(prix[-1] - publie[-1]) < abs(avant[-1] - publie[-1])
+
+
 def test_total_investment_counts_the_public_part():
     v = next(v for v in lire_variantes() if v.cle == "investissement_2017")
     assert rejouer(ECO, C, v)["investissement_total"][0] > 4

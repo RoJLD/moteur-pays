@@ -10,7 +10,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from functools import cache
 
-from modules.circuit.calage import HYPOTHESES, TOLERANCE, lire_comportements, lire_resultat, lire_variantes, rejouer
+from modules.circuit.calage import HYPOTHESES, TOLERANCE, Variante, lire_comportements, lire_resultat, lire_variantes, rejouer
 from modules.circuit.economie import lire_economie
 from modules.circuit.modele import Comportements, Economie, Etat, simuler
 from modules.dette_publique.controles import Controle, Ligne
@@ -18,12 +18,8 @@ from modules.dette_publique.controles import Controle, Ligne
 PAR_AN = 4
 HORIZONS = (0, 1, 2, 5)  # columns of `publie`: the quarter of the change, then the average of these years
 ENSEMBLE = ("accelerateur", "part_accelerateur", "vitesse_investissement")
-MARGE = 1 / 3  # a choice: every speed a third slower, then a third faster
 NEGLIGEABLE = 0.005  # %, below which an effect is called none
-RYTHMES = {"central": 1.0, "lent": 1 - MARGE, "rapide": 1 + MARGE}
-# Government spending raised for good: what GDP gains for each euro spent, in the first quarter, then over twenty.
-MULTIPLICATEURS = ((1, 1.1), (20, 0.5))
-SOURCE_MULTIPLICATEURS = "Cléaud, Lemoine et Pionnier, Insee G2013/15, 1980 à 2010"
+RYTHMES = {"central": 0, "lent": -1, "rapide": 1}  # how many times `marge` is added to every speed
 
 
 @dataclass(frozen=True)
@@ -36,19 +32,50 @@ class Vitesse:
     lecture: str
 
 
+@dataclass(frozen=True)
+class Multiplicateurs:
+    """GDP gained for each euro of public spending over so many quarters, as measured in the data without a whole model."""
+
+    source: str
+    url: str
+    lecture: str
+    mesures: dict[str, float]
+    trimestres: tuple[int, ...]
+    central: tuple[float, ...]
+    bas: tuple[float, ...]
+    haut: tuple[float, ...]
+
+
+@cache
+def _fichier() -> dict:
+    return tomllib.loads((HYPOTHESES / "circuit_trimestre.toml").read_text(encoding="utf-8"))
+
+
+def lire_reglages() -> dict[str, float]:
+    return _fichier()["reglages"]
+
+
+@cache
+def lire_multiplicateurs() -> Multiplicateurs:
+    return Multiplicateurs(**{k: tuple(v) if isinstance(v, list) else v for k, v in _fichier()["multiplicateurs"].items()})
+
+
 @cache
 def lire_vitesses() -> dict[str, Vitesse]:
-    brut = tomllib.loads((HYPOTHESES / "circuit_trimestre.toml").read_text(encoding="utf-8"))
+    brut = _fichier()["vitesses"]
     return {k: Vitesse(k, **{**v, "publie": tuple(tuple(x) for x in v["publie"])}) for k, v in brut.items()}
 
 
-def comportements(rythme: str = "central", changes: dict[str, float] | None = None) -> Comportements:
-    """`changes`: long-run reactions of circuit.toml only; its yearly speeds mean nothing here."""
-    vitesses = {k: v.valeur for k, v in lire_vitesses().items()}
+def comportements(
+    rythme: str = "central", changes: dict[str, float] | None = None, vitesses: dict[str, float] | None = None
+) -> Comportements:
+    """`changes`: long-run reactions of circuit.toml only; its yearly speeds mean nothing here. `vitesses`: quarterly ones."""
+    vitesses = {k: v.valeur for k, v in lire_vitesses().items()} | (vitesses or {})
     if annuelles := set(changes or {}) & set(vitesses):
         raise ValueError(f"yearly speeds, not used quarter by quarter: {', '.join(sorted(annuelles))}")
+    pas = 1 + RYTHMES[rythme] * lire_reglages()["marge"]
     # The accelerator is a size, not a speed: it keeps its value at every pace.
-    vitesses = {k: v if k == "accelerateur" else min(1.0, v * RYTHMES[rythme]) for k, v in vitesses.items()}
+    vitesses = {k: v if k == "accelerateur" else min(1.0, v * pas) for k, v in vitesses.items()}
     return replace(lire_comportements(changes), **vitesses)
 
 
@@ -137,12 +164,16 @@ def caler() -> dict[str, float]:
 # What it is worth
 
 
+def _variante(eco: Economie, v: Variante) -> list[Etat]:
+    return simuler_trimestres(eco, comportements(), {m: (x,) for m, x in v.mesures.items()}, max(v.annees))
+
+
 def ecarts_publies(code: str) -> dict[str, tuple[int, int, float, int, float]]:
     """{result: (figures, met by quarters, mean gap by quarters, met by the annual circuit, its mean gap)}, over every variant."""
     eco, lignes = lire_economie(code), {}
     for v in lire_variantes():
-        public = 1.0 if v.mesure == "investissement" else 0.0
-        etats = simuler_trimestres(eco, comportements(), {v.mesure: (1.0,)}, max(v.annees))
+        public = v.mesures.get("investissement", 0.0)
+        etats = _variante(eco, v)
         annuel = rejouer(eco, lire_comportements(), v)
         for r in ("pib", "solde_public"):
             par_an = moyennes([lire_resultat(eco, e, r, public) for e in etats])
@@ -162,8 +193,9 @@ def ecarts_publies(code: str) -> dict[str, tuple[int, int, float, int, float]]:
 
 
 def multiplicateur(code: str, trimestres: int) -> float:
-    """What GDP gains over these quarters for each euro spent on public services."""
-    etats = simuler_trimestres(lire_economie(code), comportements(), {"fonctionnement": (1.0,)}, -(-trimestres // PAR_AN))
+    """What GDP gains over these quarters for each euro spent, on the mix of spending the study covers."""
+    mesures = {m: (x,) for m, x in lire_multiplicateurs().mesures.items()}
+    etats = simuler_trimestres(lire_economie(code), comportements(), mesures, -(-trimestres // PAR_AN))
     return sum(e.pib for e in etats[:trimestres]) / trimestres
 
 
@@ -174,7 +206,7 @@ def _texte(x: float) -> str:
 def controler_trimestres(code: str) -> list[Controle]:
     eco, variantes, soldes = lire_economie(code), [], []
     for v in lire_variantes():
-        etats = simuler_trimestres(eco, comportements(), {v.mesure: (1.0,)}, max(v.annees))
+        etats = _variante(eco, v)
         soldes.append(max(abs(sum(e.soldes.values())) for e in etats))
         for r, nom in (("pib", "PIB"), ("solde_public", "solde public")):
             par_an = moyennes([getattr(e, r) for e in etats])
@@ -183,15 +215,14 @@ def controler_trimestres(code: str) -> list[Controle]:
                 attendu = f"{_texte(p)} à {_texte(TOLERANCE)} près"
                 variantes.append(Ligne(f"{v.titre}, {nom}, année {a}", attendu, _texte(par_an[a - 1]), etat))
     comptes = [Ligne("Chaque trimestre", "soldes de somme nulle", _texte(max(soldes)), "ok" if max(soldes) < 1e-6 else "echec")]
-    lignes = []
-    for n, p in MULTIPLICATEURS:
+    lignes, k = [], lire_multiplicateurs()
+    for n, p, bas, haut in zip(k.trimestres, k.central, k.bas, k.haut, strict=True):
         x = multiplicateur(code, n)
         nom = "PIB gagné par euro de dépense publique, " + ("premier trimestre" if n == 1 else f"{n} trimestres cumulés")
-        lignes.append(
-            Ligne(nom, f"{_texte(p)} à {_texte(TOLERANCE)} près", _texte(x), "ok" if abs(x - p) <= TOLERANCE else "echec")
-        )
+        attendu = f"entre {_texte(bas)} et {_texte(haut)}, {_texte(p)} au centre"
+        lignes.append(Ligne(nom, attendu, _texte(x), "ok" if bas <= x <= haut else "echec"))
     return [
         Controle("Ce que l'un paie, un autre le reçoit", comptes, origine="calcul"),
         Controle("Moyennes annuelles face à Mésange, laissées de côté pendant le réglage", variantes, origine="calcul"),
-        Controle(f"Face à des données françaises, sans modèle d'ensemble ({SOURCE_MULTIPLICATEURS})", lignes, origine="calcul"),
+        Controle(f"Face à des données françaises, sans modèle d'ensemble ({k.source})", lignes, origine="calcul"),
     ]

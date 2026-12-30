@@ -11,7 +11,7 @@ from modules.branches.nombres import nombre
 from modules.circuit.economie import lire_economie
 from modules.circuit.lecture import dette
 from modules.circuit.modele import nommer
-from modules.circuit.trimestre import nommer_trimestre, raconter
+from modules.circuit.trimestre import PAR_AN, lire_reglages, nommer_trimestre, raconter
 from modules.foyers.cout import afficher_cout
 from modules.menages.commande import afficher_effets, decrire
 from modules.menages.effets import apres_reactions, au_depart, perdants, pib, resumer
@@ -102,9 +102,12 @@ def afficher_trimestres(r: Reforme, premiere: int) -> None:
     for i, e in enumerate(etats[debut : debut + 12], debut):
         valeurs = "".join(f"{_signe(getattr(e, x), 2):>{len(n) + 4}}" for x, n in COLONNES.items())
         print(f"{nommer_trimestre(premiere, i):9}{valeurs}")
-    print("Sur les cinq premières années")
+    montrees = lire_reglages()["annees_montrees"]
+    print(f"Sur les {montrees} premières années")
     for champ, nom in (("pib", "Activité"), ("emploi", "Emploi")):
-        print(f"{nom} : {raconter([getattr(e, champ) for e in etats[debut : debut + 20]], premiere + debut // 4)}")
+        print(
+            f"{nom} : {raconter([getattr(e, champ) for e in etats[debut : debut + PAR_AN * montrees]], premiere + debut // PAR_AN)}"
+        )
     print("Ce calcul démarre plus lentement que le calcul annuel ci-dessus : leurs moyennes diffèrent, surtout la première année")
 
 

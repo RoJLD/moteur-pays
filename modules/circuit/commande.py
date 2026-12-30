@@ -7,6 +7,7 @@ python lancer.py circuit tva retour_au_travail=0.6    # change a reaction for th
 python lancer.py circuit reactions                    # the reactions, their ranges and sources
 python lancer.py circuit controles
 python lancer.py circuit trimestres prestations       # one or several measures, quarter by quarter
+python lancer.py circuit trimestres tva vitesse_emploi=0.4  # another quarterly speed for this run
 python lancer.py circuit trimestres controles
 python lancer.py circuit trimestres caler             # fit the quarterly speeds again
 python lancer.py circuit caler                        # fit the speeds again (about 10 seconds)
@@ -19,7 +20,14 @@ from modules.circuit.economie import lire_economie, pays_possibles
 from modules.circuit.lecture import dette, sensibilites
 from modules.circuit.modele import MESURES, SECTEURS, Comportements, nommer, simuler
 from modules.circuit.trimestre import caler as caler_trimestres
-from modules.circuit.trimestre import comportements, controler_trimestres, lire_vitesses, raconter, simuler_trimestres
+from modules.circuit.trimestre import (
+    comportements,
+    controler_trimestres,
+    lire_reglages,
+    lire_vitesses,
+    raconter,
+    simuler_trimestres,
+)
 
 ANNEES = (1, 2, 5, 10)
 COLONNES = {
@@ -49,7 +57,7 @@ def afficher_tout(code: str, c: Comportements) -> None:
         etats = simuler(eco, c, {mesure: (1.0,)}, max(ANNEES))
         valeurs = [getattr(etats[a - 1], x) for x in ("pib", "solde_public") for a in ANNEES]
         print(f"{nom:42}" + "".join(f"{_signe(v):>8}" for v in valeurs))
-    print("\nFace à Mésange, l'activité est trop forte pour les services publics, et les baisses d'impôt rapportent trop :")
+    print("\nFace à Mésange, une baisse de TVA rapporte trop au bout de dix ans :")
     print("voir « circuit controles »")
 
 
@@ -89,12 +97,16 @@ def afficher_reactions() -> None:
 
 def afficher_trimestres(code: str, changes: dict[str, float], mesures: dict[str, float]) -> None:
     eco, series = lire_economie(code), {k: (v,) for k, v in (mesures or dict.fromkeys(MESURES, 1.0)).items()}
+    # Within a year, a speed typed in is a quarterly one.
+    vitesses = {k: v for k, v in changes.items() if k in lire_vitesses()}
+    changes = {k: v for k, v in changes.items() if k not in vitesses}
+    marge = nombre(100 * lire_reglages()["marge"])
     print("PIB, écart en %, chaque mesure étant prise le premier jour du trimestre 1. Entre parenthèses, ce que donnent")
-    print("des vitesses un tiers plus lentes ou plus rapides\n")
+    print(f"des vitesses plus lentes ou plus rapides de {marge} %\n")
     ensembles = [series] if mesures else [{k: v} for k, v in series.items()]
     for ensemble in ensembles:
         lent, central, rapide = (
-            [e.pib for e in simuler_trimestres(eco, comportements(r, changes), ensemble, 10)]
+            [e.pib for e in simuler_trimestres(eco, comportements(r, changes, vitesses), ensemble, 10)]
             for r in ("lent", "central", "rapide")
         )
         print(", ".join(f"{nommer(k, v[0])} ({_signe(v[0])} point de PIB)" for k, v in ensemble.items()))
@@ -112,7 +124,7 @@ def lancer_circuit(options: list[str]) -> int:
         nom, _, valeur = o.partition("=")
         if nom in MESURES:
             mesures[nom] = float(valeur.replace(",", ".")) if valeur else 1.0
-        elif nom in lire_reactions() and valeur:
+        elif nom in {*lire_reactions(), *lire_vitesses()} and valeur:
             changes[nom] = float(valeur.replace(",", "."))
         elif o in VUES:
             vues.append(o)

@@ -1,8 +1,8 @@
 # How households, firms and foreign trade react in modules/circuit. `valeur` is used, `plage` is what published work allows.
 # `origine`: "étude" when the value is read in a study, "calée" when it is fitted by `python lancer.py circuit caler`
 # on the two variants of Mésange 2017 listed in circuit_variantes.toml, "choix" when nothing published was found.
-# A fitted value has no study behind it, and its range is ours. Four of them end up at the edge of their range
-# (accelerateur, prix_etranger, retour_au_travail, vitesse_investissement): the circuit is simpler than Mésange and the fit
+# A fitted value has no study behind it, and its range is ours. Three of them end up at the edge of their range
+# (accelerateur, prix_etranger, vitesse_investissement): the circuit is simpler than Mésange and the fit
 # makes up for it there. They are the first ones to doubt.
 
 [revenu_consommation]
@@ -67,6 +67,13 @@ plage = [0.2, 0.8]
 origine = "étude"
 source = "Mésange 2017 ; borne haute choisie"
 
+[productivite_prix]
+nom = "Part d'un gain de productivité passager que les entreprises rendent dans leurs prix"
+valeur = 0.0
+plage = [0.0, 1.0]
+origine = "étude"
+source = "Mésange 2017, partie 3 : les prix de production y suivent les salaires corrigés de l'efficience tendancielle du travail, que la conjoncture ne change pas ; 1 : ils suivraient la productivité du moment"
+
 [prix_etranger]
 nom = "Part du prix des exportations fixée par les concurrents étrangers"
 valeur = 0.0
@@ -75,13 +82,13 @@ origine = "calée"
 
 [retour_au_travail]
 nom = "Part des emplois créés qui fait baisser le chômage"
-valeur = 1.0
+valeur = 0.91
 plage = [0.5, 1.0]
 origine = "calée"
 
 [vitesse_consommation]
 nom = "Part de l'écart de consommation comblée en un an"
-valeur = 0.61
+valeur = 0.77
 plage = [0.1, 1.0]
 origine = "calée"
 
@@ -93,19 +100,19 @@ origine = "calée"
 
 [vitesse_emploi]
 nom = "Part de l'écart d'emploi comblée en un an"
-valeur = 0.54
+valeur = 0.48
 plage = [0.1, 1.0]
 origine = "calée"
 
 [vitesse_salaires]
 nom = "Part de l'écart de salaire comblée en un an"
-valeur = 0.76
+valeur = 0.54
 plage = [0.05, 1.0]
 origine = "calée"
 
 [vitesse_prix]
 nom = "Part de l'écart de prix comblée en un an"
-valeur = 0.43
+valeur = 0.36
 plage = [0.05, 1.0]
 origine = "calée"
 
@@ -117,6 +124,6 @@ origine = "choix"
 
 [vitesse_commerce]
 nom = "Part de l'effet des prix sur le commerce extérieur visible en un an"
-valeur = 0.72
+valeur = 0.69
 plage = [0.1, 1.0]
 origine = "calée"

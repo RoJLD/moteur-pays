@@ -8,21 +8,36 @@
 # Every row: Insee and DG Trésor, « Le modèle macroéconométrique Mésange : réestimation et nouveautés », document de
 # travail G2017/04, 2017, tables of elasticities of part 3, https://www.insee.fr/fr/statistiques/2848300
 
-[vitesse_consommation]
+[reglages]
+marge = 0.33  # a choice: every speed a third slower, then a third faster, for the ranges shown
+annees_montrees = 5
+
+# Public spending measured in the data, without a whole model: what GDP gains for each euro, added up since the first quarter.
+[multiplicateurs]
+source = "Cléaud, Lemoine et Pionnier, Insee G2013/15, 1980 à 2010"
+url = "https://www.insee.fr/fr/statistiques/1381077"
+lecture = "Valeurs centrales écrites dans le texte ; bornes à 68 % lues à l'œil sur la figure 1, à 0,1 près. L'effet ne se distingue plus de zéro après trois ans. Dépense étudiée : investissement (20 à 25 %), achats et prestations en nature, sans la paie des agents"
+mesures = { investissement = 0.22, fonctionnement = 0.78 }
+trimestres = [1, 20]
+central = [1.1, 0.5]
+bas = [0.9, -0.4]
+haut = [1.3, 1.5]
+
+[vitesses.vitesse_consommation]
 nom = "Part de l'écart de consommation comblée en un trimestre"
 valeur = 0.22
 origine = "étude"
 publie = [[0.11, 0.46, 0.85, 0.98, 1.00]]
 lecture = "Consommation des ménages, revenu réel +1 %"
 
-[vitesse_logement]
+[vitesses.vitesse_logement]
 nom = "Part de l'écart de logement neuf comblée en un trimestre"
 valeur = 0.22
 origine = "étude"
 publie = [[0.08, 0.33, 1.00, 1.06, 1.00]]
 lecture = "Investissement des ménages, revenu réel +1 %"
 
-[vitesse_emploi]
+[vitesses.vitesse_emploi]
 nom = "Part de l'écart d'emploi comblée en un trimestre"
 valeur = 0.23
 origine = "étude"
@@ -32,7 +47,7 @@ publie = [
 ]
 lecture = "Emploi qualifié puis non qualifié : valeur ajoutée +1 %, puis coût du travail +1 % (signe retourné)"
 
-[vitesse_salaires]
+[vitesses.vitesse_salaires]
 nom = "Part de l'écart de salaire comblée en un trimestre"
 valeur = 0.23
 origine = "étude"
@@ -43,14 +58,14 @@ publie = [
 ]
 lecture = "Salaire qualifié puis non qualifié : prix +1 %, productivité +1 %, chômage +1 point (signe retourné)"
 
-[vitesse_prix]
+[vitesses.vitesse_prix]
 nom = "Part de l'écart de prix comblée en un trimestre"
 valeur = 0.14
 origine = "étude"
 publie = [[0.03, 0.07, 0.13, 0.16, 0.20]]
 lecture = "Prix de production marchands, salaires +1 %"
 
-[vitesse_commerce]
+[vitesses.vitesse_commerce]
 nom = "Part de l'effet des prix sur le commerce extérieur visible en un trimestre"
 valeur = 0.12
 origine = "étude"
@@ -58,28 +73,28 @@ publie = [[0.05, 0.27, 0.47, 0.66, 0.73], [0.00, 0.06, 0.20, 0.32, 0.35]]
 lecture = "Exportations, compétitivité-prix +1 % ; importations, prix d'importation +1 % (signe retourné)"
 
 # The three figures of firms' investment are fitted together, on its answer to activity: it overshoots, then comes back.
-[accelerateur]
+[vitesses.accelerateur]
 nom = "Investissement appelé par une activité plus haute de 1 %, étalé sur plusieurs trimestres (%)"
 valeur = 2.4
 origine = "étude"
 publie = [[1.19, 1.79, 2.00, 1.36, 1.00]]
 lecture = "Investissement des entreprises, valeur ajoutée +1 %"
 
-[part_accelerateur]
+[vitesses.part_accelerateur]
 nom = "Part de cet investissement en attente qui est dépensée en un trimestre"
 valeur = 0.45
 origine = "étude"
 publie = [[1.19, 1.79, 2.00, 1.36, 1.00]]
 lecture = "Investissement des entreprises, valeur ajoutée +1 %"
 
-[vitesse_investissement]
+[vitesses.vitesse_investissement]
 nom = "Part de l'écart d'investissement des entreprises comblée en un trimestre"
 valeur = 0.09
 origine = "étude"
 publie = [[1.19, 1.79, 2.00, 1.36, 1.00]]
 lecture = "Investissement des entreprises, valeur ajoutée +1 %"
 
-[vitesse_tva]
+[vitesses.vitesse_tva]
 nom = "Part d'une hausse de TVA passée dans les prix en un trimestre"
 valeur = 0.55
 origine = "choix"

@@ -28,7 +28,7 @@ class Variante:
     cle: str
     titre: str
     url: str
-    mesure: str
+    mesures: dict[str, float]  # points of GDP
     usage: str
     annees: tuple[int, ...]
     publie: dict[str, tuple[float, ...]]
@@ -52,7 +52,13 @@ def lire_variantes() -> tuple[Variante, ...]:
     brut = tomllib.loads((HYPOTHESES / "circuit_variantes.toml").read_text(encoding="utf-8"))
     return tuple(
         Variante(
-            cle, v["titre"], v["url"], v["mesure"], v["usage"], tuple(v["annees"]), {r: tuple(v[r]) for r in RESULTATS if r in v}
+            cle,
+            v["titre"],
+            v["url"],
+            v.get("mesures") or {v["mesure"]: 1.0},
+            v["usage"],
+            tuple(v["annees"]),
+            {r: tuple(v[r]) for r in RESULTATS if r in v},
         )
         for cle, v in brut.items()
     )
@@ -66,8 +72,8 @@ def lire_resultat(eco: Economie, etat: Etat, resultat: str, investissement_publi
 
 
 def rejouer(eco: Economie, c: Comportements, v: Variante) -> dict[str, tuple[float, ...]]:
-    annees = simuler(eco, c, {v.mesure: (1.0,)}, max(v.annees))
-    public = 1.0 if v.mesure == "investissement" else 0.0
+    annees = simuler(eco, c, {m: (x,) for m, x in v.mesures.items()}, max(v.annees))
+    public = v.mesures.get("investissement", 0.0)
     return {r: tuple(lire_resultat(eco, annees[a - 1], r, public) for a in v.annees) for r in v.publie}
 
 

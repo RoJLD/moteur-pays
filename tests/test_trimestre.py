@@ -13,6 +13,7 @@ from modules.circuit.trimestre import (
     comportements,
     controler_trimestres,
     ecarts_publies,
+    lire_multiplicateurs,
     lire_vitesses,
     moyennes,
     multiplicateur,
@@ -81,16 +82,23 @@ def test_faster_reactions_act_sooner():
 def test_what_the_controls_find_is_what_the_page_says():
     """The page names these gaps: change its words if they move."""
     fermeture, mesange, donnees = controler_trimestres("fr")
-    assert fermeture.etat == "ok" and mesange.etat == donnees.etat == "echec"
+    assert fermeture.etat == donnees.etat == "ok" and mesange.etat == "echec"
     e = ecarts_publies("fr")
-    assert (e["pib"][:2], e["solde_public"][:2]) == ((18, 13), (18, 16))
-    assert (multiplicateur("fr", 1), multiplicateur("fr", 20)) == pytest.approx((1.07, 1.46), abs=0.02)
+    assert (e["pib"][:2], e["solde_public"][:2]) == ((23, 21), (23, 22))
+    assert (multiplicateur("fr", 1), multiplicateur("fr", 20)) == pytest.approx((1.02, 1.28), abs=0.02)
 
 
 def test_a_yearly_speed_is_refused():
     with pytest.raises(ValueError, match="yearly speeds"):
         comportements(changes={"vitesse_emploi": 0.5})
     assert comportements(changes={"retour_au_travail": 0.6}).retour_au_travail == 0.6
+    assert comportements(vitesses={"vitesse_emploi": 0.5}).vitesse_emploi == 0.5
+
+
+def test_the_study_of_spending_gives_an_interval_around_its_centre():
+    k = lire_multiplicateurs()
+    assert sum(k.mesures.values()) == pytest.approx(1) and set(k.mesures) <= set(MESURES)
+    assert all(b < c < h for b, c, h in zip(k.bas, k.central, k.haut, strict=True))
 
 
 def test_a_reform_starts_in_the_first_quarter_of_its_year():
@@ -108,4 +116,5 @@ def test_the_command_answers_in_french(capsys):
     assert lancer_circuit(["trimestres", "tva=-0.5", "prestations=0.5"]) == 0
     assert "trimestre 1" in capsys.readouterr().out
     assert lancer_circuit(["trimestres", "controles"]) == 1
-    assert lancer_circuit(["trimestres", "tva", "vitesse_emploi=0.5"]) == 2
+    assert lancer_circuit(["trimestres", "tva", "vitesse_emploi=0.5"]) == 0
+    assert lancer_circuit(["trimestres", "tva", "vitesse_inconnue=0.5"]) == 2
