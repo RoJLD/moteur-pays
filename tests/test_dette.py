@@ -264,3 +264,12 @@ def test_koreas_plan_replaces_the_rest_while_it_lasts():
     sans = base("kr", p=Parametres(sections={"kr": {"placements": {**regles, "plan": False}}}))[1]
     assert sans.placements[len(prevus) :] == t.placements[len(prevus) :]
     assert sans.placements[1] < t.placements[1]
+
+
+def test_ageing_is_shown_beside_the_baseline_and_never_inside():
+    from modules.dette_publique.vieillissement import avec_vieillissement
+
+    reference, vieux = projeter(*base("fr")), avec_vieillissement("fr")
+    assert [a.ratio for a in vieux if a.annee <= 2027] == [a.ratio for a in reference if a.annee <= 2027]
+    assert 0.01 < vieux[-1].ratio - reference[-1].ratio < 0.04
+    assert avec_vieillissement("us") is None

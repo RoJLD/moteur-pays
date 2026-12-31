@@ -1,4 +1,5 @@
-"""python lancer.py etages [scenario file] [controles]"""
+"""python lancer.py etages [scenario file] [controles]
+python lancer.py etages reforme=reformes/cotisations-contre-tva.toml   # what a national reform does to the levels that live on VAT"""
 
 from pathlib import Path
 
@@ -6,6 +7,8 @@ from modules.etages.chaine import Chaine, controler_chaine, est_chaine, lancer_c
 from modules.etages.controles import controler
 from modules.etages.essai import DEFAUT, Essai, fiche, hausses, lancer, lire_essai
 from modules.etages.etage import additionner, effort, lire, marge, marge_de_hausse, perte, relever
+from modules.etages.reforme import SOURCE, appliquer
+from modules.etages.reforme import lire as lire_reforme
 
 SIGNES = {"ok": "passe", "echec": "ÉCHOUE", "absent": "à venir", "partiel": "incomplet"}
 
@@ -150,7 +153,46 @@ def afficher_chaine(chaine: Chaine) -> None:
     print("Les niveaux ne sont pas tous de la même année. Personne ne réagit autrement. Maquette, pas un chiffrage.")
 
 
+def _effet(x: float, decimales: int = 1) -> str:
+    return f"{x:+.{decimales}f}".replace(".", ",")
+
+
+def afficher_reforme(chemin: Path) -> None:
+    """Level by level: what a reform adds to or takes from the share of VAT, and who can still repay its debt."""
+    nom, recettes, etages = lire_reforme(chemin)
+    print(f"{nom}\nPart de TVA reversée aux collectivités, en % de ce qu'elle serait sans la réforme\n")
+    print(f"{'Année':<8}{'Par la mesure':>15}{'Par les achats':>16}{'Ensemble':>10}")
+    for x in recettes:
+        print(f"{x.annee:<8}{_effet(x.mesure):>15}{_effet(x.achats):>16}{_effet(x.total):>10}")
+    fin = recettes[-1]
+    print(f"\nEn {fin.annee}, sur les comptes de {fiche(etages[0])['annee']}")
+    print(f"{'':44}{'millions €':>12}{'% des recettes':>16}{'ne couvrent plus leur capital':>31}")
+    total = 0.0
+    for etage in etages:
+        avant, apres = appliquer(etage, fin)
+        ecart = sum(b.recettes - a.recettes for a, b in zip(avant, apres, strict=True))
+        total += ecart
+        rouges = [sum(not lire(m).capital_couvert for m in x) for x in (avant, apres)]
+        print(
+            f"{fiche(etage)['nom']:44}{_effet(ecart / 1e6, 0):>12}{_effet(100 * ecart / sum(m.recettes for m in avant), 2):>16}"
+            f"{f'{rouges[1]} sur {len(avant)}, contre {rouges[0]}':>31}"
+        )
+    print(f"{'Ensemble':44}{_effet(total / 1e6, 0):>12}")
+    print(f"\n{SOURCE}")
+    print("Quand la TVA monte, l'État peut reprendre une partie du gain, comme en 2027 : ici, les collectivités gardent tout.")
+    print("Les dotations ne bougent pas et personne ne réagit. Maquette, pas un chiffrage.")
+
+
 def lancer_etages(options: list[str]) -> int:
+    if any(o.startswith("reforme=") for o in options):
+        try:
+            if len(options) > 1:
+                raise ValueError("a reform is read alone")
+            afficher_reforme(Path(options[0].partition("=")[2]))
+        except (ValueError, OSError) as e:
+            print(e)
+            return 2
+        return 0
     fichiers = [o for o in options if o != "controles"]
     if len(fichiers) > 1:
         print(__doc__)

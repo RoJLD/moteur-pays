@@ -10,7 +10,7 @@ python lancer.py generations age=1 cotisations=0.5        # several levers at on
 python lancer.py generations population=fecondite_basse productivite=1
 python lancer.py generations comptes                      # what each generation still receives and pays
 python lancer.py generations sensibilites
-python lancer.py generations choix                        # the 13 choices, their ranges and sources
+python lancer.py generations choix                        # the 14 choices, their ranges and sources
 python lancer.py generations controles                    # against published projections
 ```
 
@@ -31,6 +31,11 @@ ten years from 2028.
 - the under 25 receive more here, net, than in the transfer accounts shown to the COR: common services are shared equally by head.
 
 Of the three figures used for setting, the average pension of 2055 is still 1.7 points too low.
+
+Interest rates do not answer to debt. It was tried: with `reaction_taux`, new loans cost more as debt rises above its level of 2025.
+At 0.7 hundredth of a point per point of debt, the lowest study, the deficit of 2050 leaves its tolerance (8.9 % of GDP against 8.2
+published, 8.1 without). At 3, the central one, the debt of 2050 is 221 % against 190, and 710 % in 2070, far beyond any debt those
+studies saw. So the choice stays at 0, and `python lancer.py generations reaction_taux=0.7` shows the other reading.
 
 It is accounting, not behaviour. Taxes and spending never change activity; only a later retirement does, by keeping people at work.
 Use the circuit and the DSGE for what follows. The past is not in the accounts of each generation, and both sexes, all incomes and all

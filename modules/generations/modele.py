@@ -12,6 +12,7 @@ from functools import cache
 from pathlib import Path
 
 from modules.circuit.calage import Reaction
+from modules.dette_publique.dynamique import Depart
 from modules.dette_publique.scenarios import base, charger_pack
 from packs.commun import Dossier
 from packs.structure import structure
@@ -70,6 +71,7 @@ class Choix:
     allocations: float
     prix: float
     ecart_taux: float
+    reaction_taux: float
 
 
 @dataclass(frozen=True)
@@ -230,6 +232,7 @@ def projeter(
     comptes = _Comptes(pays, c, pop, monde, pensions)
     depart, trajectoire = base(pays)
     dette, interets = 100 * depart.dette / depart.pib, 100 * depart.interets / depart.pib
+    prime = _Prime(depart, c.reaction_taux / 1e4, dette)
     taux_connu = depart.interets / depart.dette_precedente
 
     annees: list[Annee] = []
@@ -246,7 +249,7 @@ def projeter(
         if i:
             croissance = monde.pib[i] / monde.pib[i - 1] * (1 + c.prix / 100) - 1
             taux = taux_connu + (croissance + c.ecart_taux / 100 - taux_connu) * _vers(annee, 2035)
-            interets = precedente * taux / (1 + croissance)
+            interets = precedente * taux / (1 + croissance) + prime.annee(precedente, croissance)
             precedente /= 1 + croissance
         if effort:
             manque = effort[i]
@@ -261,6 +264,7 @@ def projeter(
         points["autres"] += manque
         if i:
             dette = precedente + interets - solde - manque
+            prime.emprunter(precedente, dette)
         for k in DEPENSES:
             recu[k].append(par_age[k])
         for k in RECETTES:
@@ -282,6 +286,27 @@ def projeter(
             )
         )
     return Projection(tuple(annees), recu, paye, comptes.gains, monde.prod, _survie(pays, population))
+
+
+class _Prime:
+    """What lenders ask beyond `ecart_taux` when debt is above its level of the start, on what is borrowed for more than a year.
+
+    As in modules/dette_publique/dynamique: a dearer rate only reaches what is refinanced or added, never old loans.
+    """
+
+    def __init__(self, depart: Depart, reaction: float, dette: float):
+        self.depart, self.reaction, self.origine = depart, reaction, dette
+        self.taux = self.coupons = 0.0  # premium of the year; interest it adds each year on what is already borrowed, % of GDP
+
+    def annee(self, precedente: float, croissance: float) -> float:
+        """Interest added this year, in points of GDP. `precedente`: last year's debt over this year's GDP."""
+        self.taux = self.reaction * (precedente * (1 + croissance) - self.origine)
+        self.coupons *= (1 - self.depart.part_refinancee) / (1 + croissance)
+        return self.coupons + self.taux * (1 - self.depart.part_courte) * self.depart.part_refinancee * precedente / 2
+
+    def emprunter(self, precedente: float, dette: float) -> None:
+        emis = self.depart.part_refinancee * precedente + dette - precedente
+        self.coupons += self.taux * (1 - self.depart.part_courte) * emis
 
 
 @dataclass(frozen=True)

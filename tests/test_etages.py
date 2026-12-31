@@ -3,10 +3,14 @@ from pathlib import Path
 
 import pytest
 
-from modules.etages.commande import afficher_essai
+from modules.circuit.modele import Etat
+from modules.dette_publique.scenarios import RACINE
+from modules.etages.commande import afficher_essai, lancer_etages
 from modules.etages.controles import controler
 from modules.etages.essai import DEFAUT, fiche, lancer, lire_essai, membres
 from modules.etages.etage import Membre, additionner, couper, effort, lire, marge, marge_de_hausse, perte, relever, rendre
+from modules.etages.reforme import appliquer, part_de_tva
+from modules.etages.reforme import lire as lire_reforme
 
 A = Membre("a", 100.0, 80.0, 15.0, {"dotations": 20.0, "impot": 40.0})
 B = Membre("b", 50.0, 49.0, 5.0, {"dotations": 30.0, "impot": 0.0})
@@ -490,3 +494,24 @@ def test_a_level_with_thousands_of_members_prints_only_the_hardest_hit(capsys):
     assert fiche("fr/etages/groupements_un_a_un")["montrer"] == 15
     lancer_etages([str(CHAINE.with_name("fr-groupements-communes-un-a-un.toml"))])
     assert len(capsys.readouterr().out.splitlines()) < 120
+
+
+def test_a_share_of_vat_follows_the_tax_a_year_later():
+    etats = [Etat(), Etat(consommation=-1.0, prix_consommation=2.0, prix_tva=2.0), Etat(consommation=-1.0)]
+    lu = part_de_tva((2027, 2028, 2029), (-0.7, -0.7, -0.7), etats, 7.0)
+    assert [(round(x.mesure, 9), x.achats) for x in lu] == [(0.0, 0.0), (10.0, 0.0), (10.0, -1.0)]
+
+
+def test_a_rise_of_vat_adds_to_every_level_what_it_adds_to_its_share():
+    _, recettes, etages = lire_reforme(RACINE / "reformes" / "cotisations-contre-tva.toml")
+    assert len(etages) == 4 and 10 < recettes[-1].total < recettes[-1].mesure
+    avant, apres = appliquer(etages[0], recettes[-1])
+    gagne = sum(b.recettes - a.recettes for a, b in zip(avant, apres, strict=True))
+    assert gagne == pytest.approx(recettes[-1].total / 100 * sum(m.recus["tva"] for m in avant))
+
+
+def test_the_command_reads_a_reform_or_says_why_not(capsys, monkeypatch):
+    monkeypatch.chdir(RACINE)
+    assert lancer_etages(["reforme=reformes/tva-contre-prime.toml"]) == 0
+    assert "Régions" in capsys.readouterr().out
+    assert lancer_etages(["reforme=nulle-part.toml"]) == 2 == lancer_etages(["reforme=x", "controles"])

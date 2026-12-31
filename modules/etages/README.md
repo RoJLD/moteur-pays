@@ -7,6 +7,7 @@ bind the members.
 ```
 python lancer.py etages             # the State cuts its grants to the regions by 10 %
 python lancer.py etages controles   # the four checks
+python lancer.py etages reforme=reformes/cotisations-contre-tva.toml   # what a national reform does to the levels below
 ```
 
 `etage.py` knows no country, no kind of member and no grant. A level is described in a folder of `packs/`, by an
@@ -49,6 +50,17 @@ any cut.
 python lancer.py etages scenarios/etages/tva-moins-10.toml
 python lancer.py etages scenarios/etages/departements-tva-moins-10.toml
 ```
+
+## A national reform, down to local budgets
+
+`reforme.py` reads any file of `reformes/`. Regions, departments, communes and groupings live on a share of VAT that follows what the
+tax brought the year before. A reform moves it by the measure itself, then by what households buy, prices included, from the circuit.
+One point of GDP more of VAT adds 14 % to their share, 11 % by 2035 once households have bought less: 5.6 billion euros.
+
+- They keep the whole gain here. The law for 2027 takes part of it back from all but the regions, by the inflation of the year.
+  Nothing says what the State would do with a change of the rate itself.
+- What households buy stands for the whole base of VAT; what public bodies and exempt firms pay is taken to move with it.
+- Grants stay as they are, and no authority reacts.
 
 ## The same level between the States and the Union
 

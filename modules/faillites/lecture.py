@@ -2,7 +2,7 @@
 
 import tomllib
 from collections.abc import Iterable
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, fields, replace
 from functools import cache
 from statistics import fmean
 
@@ -59,16 +59,15 @@ def _annees(q: list[Trimestre]) -> list[Annee]:
 
 
 @cache
-def _jouer(
-    pays: str, c: Choix, demande: tuple, taux: float, banques: float, chaines: bool, annees: int, graine: int
-) -> list[Annee]:
-    return _annees(simuler(pays, c, Choc(dict(demande), taux, banques, chaines), 4 * annees, graine))
+def _jouer(pays: str, c: Choix, demande: tuple, choc: tuple[tuple[str, object], ...], annees: int, graine: int) -> list[Annee]:
+    return _annees(simuler(pays, c, Choc(dict(demande), **dict(choc)), 4 * annees, graine))
 
 
 def jouer(pays: str, c: Choix, choc: Choc, annees: int = ANNEES, graines: Iterable[int] = GRAINES) -> list[list[Annee]]:
     """One list of years for each population drawn."""
     demande = tuple(sorted(choc.demande.items()))
-    return [_jouer(pays, c, demande, choc.taux, choc.banques, choc.chaines, annees, g) for g in graines]
+    reste = tuple((f.name, getattr(choc, f.name)) for f in fields(choc) if f.name != "demande")
+    return [_jouer(pays, c, demande, reste, annees, g) for g in graines]
 
 
 def moyenne(jeux: list[list[Annee]]) -> list[Annee]:

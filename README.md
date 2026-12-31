@@ -81,6 +81,7 @@ python lancer.py monde                            # countries linked by trade; a
 python lancer.py equilibre carbone=100            # which branches grow or shrink once prices have moved
 python lancer.py territoires carbone=100 rendu    # which French departments win or lose, in money and jobs
 python lancer.py prospective                      # France in 2070 under several climates, populations and productivities
+python lancer.py liens                            # what is not linked yet: engines, pages, institutions, countries; add a family or `tout`
 python lancer.py assistant chercher pension       # search the public data; with an AI, ask it a question or have it draft a text
 python -m pytest                                  # tests (pytest needed, nothing else)
 ```

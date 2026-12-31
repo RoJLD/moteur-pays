@@ -15,6 +15,7 @@ from modules.territoires.modele import (
     Departement,
     annees_emplois,
     emplois,
+    emplois_de_l_activite,
     lire_departements,
     masse,
     par_cinquiemes,
@@ -47,10 +48,15 @@ class Effet:
     revenu: float  # their disposable income, in millions
     emplois: float  # jobs won or lost once work has moved between branches
     emplois_depart: float
+    locaux: float = 0.0  # millions of euros a year won or lost by local authorities in their own budgets
 
     @property
     def par_habitant(self) -> float:
         return 1e6 * self.argent / self.personnes
+
+    @property
+    def locaux_par_habitant(self) -> float:
+        return 1e6 * self.locaux / self.personnes
 
     @property
     def part_du_revenu(self) -> float:
@@ -106,15 +112,19 @@ def _emplois(choc: Choc) -> dict[str, float]:
     return {d: x - reste for d, x in bouge.items()}
 
 
-def effets(montants: list[float], choc: Choc) -> list[Effet]:
-    """One per department, in the order of `lire_departements`."""
+def effets(montants: list[float], choc: Choc, emploi: float = 0.0, locaux: dict[str, float] | None = None) -> list[Effet]:
+    """One per department, in the order of `lire_departements`.
+
+    `choc` moves jobs between branches and keeps their number; `emploi`, in %, is the change of that number, from the circuit.
+    `locaux`: millions by department for local authorities.
+    """
     pop, d = construire("fr"), lire_departements()
     revenus = partager(pop.total(lambda g: g.revenu) * _part_metropole(), [x.revenu for x in d])
-    bouge = _emplois(choc)
+    bouge, total, locaux = _emplois(choc), emplois_de_l_activite(emploi / 100, ANNEE_BRANCHES), locaux or {}
     sortie = []
     for x, m, r in zip(d, montants, revenus, strict=True):
         n = sum(emplois(ANNEE_BRANCHES)[x.code].values())
-        sortie.append(Effet(x.nom, x.personnes, m, r, n * bouge.get(x.code, 0.0), n))
+        sortie.append(Effet(x.nom, x.personnes, m, r, n * (bouge.get(x.code, 0.0) + total[x.code]), n, locaux.get(x.code, 0.0)))
     return sortie
 
 
@@ -123,7 +133,7 @@ def grouper(tous: list[Effet], cle) -> list[Effet]:
     groupes: dict[str, list[Effet]] = {}
     for d, e in zip(lire_departements(), tous, strict=True):
         groupes.setdefault(cle(d), []).append(e)
-    champs = ("personnes", "argent", "revenu", "emplois", "emplois_depart")
+    champs = ("personnes", "argent", "revenu", "emplois", "emplois_depart", "locaux")
     return [Effet(nom, *(sum(getattr(e, c) for e in x) for c in champs)) for nom, x in groupes.items()]
 
 
@@ -145,6 +155,14 @@ def depuis_fichier(chemin: Path) -> tuple[list[Part], Choc, str]:
         raise ValueError(f"{chemin.name}: departments are read for France only")
     choc, nom, _ = depuis_reforme(chemin)
     return r.montants(base("fr")[1].annees[-1]), choc, nom
+
+
+def emploi_du_circuit(chemin: Path) -> tuple[float, int]:
+    """(jobs won or lost in the country once everyone has reacted, in %, the year it is read)."""
+    from modules.reformes.reforme import activite, chiffree, lire_reforme
+
+    annees, etats = activite(chiffree(lire_reforme(chemin))[0])
+    return etats[-1].emploi, annees[-1]
 
 
 @dataclass(frozen=True)
@@ -187,6 +205,26 @@ class Periode:
     departements: int
 
 
+def _comparer(debut: int, fin: int, annonce: dict[str, float]) -> Periode:
+    """`annonce`: change of jobs expected in each department, against what was seen, both beside the country's."""
+    depart, arrivee = emplois(debut), emplois(fin)
+    w = [sum(depart[d].values()) for d in depart]
+    constate = [sum(arrivee[d].values()) / n - 1 for d, n in zip(depart, w, strict=True)]
+    pays = sum(sum(x.values()) for x in arrivee.values()) / sum(w) - 1
+    x, y = [annonce[d] - pays for d in depart], [c - pays for c in constate]
+    xy, xx, yy = (sum(n * p * q for n, p, q in zip(w, u, v, strict=True)) for u, v in ((x, y), (x, x), (y, y)))
+    return Periode(debut, fin, xy / sqrt(xx * yy), sum(p * q > 0 for p, q in zip(x, y, strict=True)), len(w))
+
+
+def sens_de_l_activite() -> list[Periode]:
+    """The same with one figure alone for the whole country, the change in its jobs, as a reform is read through the circuit."""
+    sortie = []
+    for a, b in pairwise(annees_emplois()):
+        avant, apres = (sum(sum(x.values()) for x in emplois(y).values()) for y in (a, b))
+        sortie.append(_comparer(a, b, emplois_de_l_activite(apres / avant - 1, a)))
+    return sortie
+
+
 def periodes() -> list[Periode]:
     annees, sortie = annees_emplois(), []
     for a, b in pairwise(annees):
@@ -196,13 +234,7 @@ def periodes() -> list[Periode]:
             return sum(x[k] for x in e.values())
 
         par_branche = {k: national(arrivee, k) / n - 1 for k in BRANCHES if (n := national(depart, k))}
-        annonce = variation_emplois(par_branche, a)
-        w = [sum(depart[d].values()) for d in depart]
-        constate = [sum(arrivee[d].values()) / n - 1 for d, n in zip(depart, w, strict=True)]
-        pays = sum(sum(x.values()) for x in arrivee.values()) / sum(w) - 1
-        x, y = [annonce[d] - pays for d in depart], [c - pays for c in constate]
-        xy, xx, yy = (sum(n * p * q for n, p, q in zip(w, u, v, strict=True)) for u, v in ((x, y), (x, x), (y, y)))
-        sortie.append(Periode(a, b, xy / sqrt(xx * yy), sum(p * q > 0 for p, q in zip(x, y, strict=True)), len(w)))
+        sortie.append(_comparer(a, b, variation_emplois(par_branche, a)))
     return sortie
 
 

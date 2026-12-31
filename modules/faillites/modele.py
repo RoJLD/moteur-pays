@@ -64,11 +64,19 @@ class Choc:
     demande: dict[str, tuple[float, ...]] = field(default_factory=dict)  # sector -> final demand in %; "tous" for all
     taux: float = 0.0  # points on loans
     banques: float = 0.0  # points of banks' own funds lost at once
+    # What a reform changes for every firm, in %: what an hour of work costs it, the price it sells at, its corporate tax.
+    travail: tuple[float, ...] = (0.0,)
+    prix: tuple[float, ...] = (0.0,)
+    impot: tuple[float, ...] = (0.0,)
     chaines: bool = True  # False: failures cost suppliers nothing, to measure what chains add
 
     def demande_de(self, secteur: str, t: int) -> float:
         serie = self.demande.get(secteur, self.demande.get("tous", (0.0,)))
-        return serie[min(t, len(serie) - 1)] / 100
+        return _a(serie, t)
+
+
+def _a(serie: tuple[float, ...], t: int) -> float:
+    return serie[min(t, len(serie) - 1)] / 100
 
 
 SANS_CHOC = Choc()
@@ -265,6 +273,7 @@ def simuler(pays: str, c: Choix, choc: Choc = SANS_CHOC, trimestres: int = 12, g
         revises = min(1.0, c.taux_revises + c.remboursement * max(0, t) / 4)
         taux = (b["taux"] + en_cours.taux * revises) / 400
         demande = {k: 1 + en_cours.demande_de(k, max(t, 0)) for k in fiche["secteurs"]}
+        travail, prix, impots = (1 + _a(x, max(t, 0)) for x in (en_cours.travail, en_cours.prix, en_cours.impot))
         achats = [x * (1 - e.vide) for x, e in zip(activite, entreprises, strict=True)]
         quelqu_un = choc.chaines and any(tombees)
         suivante, nouvelles = [], []
@@ -278,10 +287,10 @@ def simuler(pays: str, c: Choix, choc: Choc = SANS_CHOC, trimestres: int = 12, g
             suivante.append(a)
             e.effectif += c.ajustement_emploi * (a - e.effectif)
             m = _marge(e)
-            ebe = e.va / 4 * (a - (1 - m) * e.effectif)
+            ebe = e.va / 4 * (a * prix - (1 - m) * e.effectif * travail)
             interets = taux * (e.dette + max(0.0, -e.tresorerie))
             usure = USURE * e.investissement * e.va / 4
-            impot = IMPOT * max(0.0, ebe - interets - usure)
+            impot = IMPOT * impots * max(0.0, ebe - interets - usure)
             saine = e.fonds_propres > 0
             renouvele = volonte * (1.0 if saine else c.renouvellement)
             rendu = e.dette * c.remboursement / 4 * (1 - renouvele)

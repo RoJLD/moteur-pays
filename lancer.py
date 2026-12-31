@@ -48,6 +48,7 @@ python lancer.py regalien        # justice, police, rescue, defence, diplomacy, 
 python lancer.py etat            # what a State needs to run: staff, buildings, IT projects (see modules/etat/commande.py)
 python lancer.py achats          # purchases, contracts and grants, up to the payment (see modules/achats/commande.py)
 python lancer.py modeles                     # the same shocks as the official models
+python lancer.py liens           # what is not linked yet, found in the code and the data (see modules/liens/README.md)
 python lancer.py atlas
 python lancer.py carte           # the map of money flows, tax by tax
 
@@ -64,6 +65,7 @@ from modules.dette_publique.controles import bilan, controler, mention
 from modules.dette_publique.dynamique import Reglages, projeter
 from modules.dette_publique.parametres import ORIGINE, PERIMETRES, Parametres, lire_parametres
 from modules.dette_publique.scenarios import RACINE, au_taux_du_marche, base, charger_pack, lancer, multiplicateurs
+from modules.dette_publique.vieillissement import avec_vieillissement
 
 PAYS = sorted(p.parent.name for p in (RACINE / "packs").glob("*/pack.py"))
 SIGNES = {"ok": "passe", "echec": "ÉCHOUE", "absent": "à venir", "partiel": "incomplet"}
@@ -99,6 +101,13 @@ def afficher_scenario(chemin: Path, pays: str, p: Parametres) -> None:
         print(
             f"\nFil de l'eau au taux du marché de {m.mois[5:]}/{m.mois[:4]}, {_pourcent(m.taux)} au lieu de {_pourcent(suppose)} "
             f"dès {m.des} : {100 * au_marche.ratio:.0f} % en {fin.annee}, soit {_pourcent(au_marche.ratio - fin.ratio, 'pt', signe=True)}"
+        )
+
+    if vieux := avec_vieillissement(pays, p=p):
+        fin = r.reference[-1]
+        print(
+            f"Fil de l'eau avec le vieillissement, si rien n'est fait : {100 * vieux[-1].ratio:.0f} % en {fin.annee}, "
+            f"soit {_pourcent(vieux[-1].ratio - fin.ratio, 'pt', signe=True)}"
         )
 
 
@@ -225,6 +234,10 @@ def main() -> int:
         from modules.monde.commande import lancer_monde
 
         return lancer_monde(options)
+    if demande == "liens":
+        from modules.liens.commande import lancer_liens
+
+        return lancer_liens(options)
     if demande == "etages":
         from modules.etages.commande import lancer_etages
 

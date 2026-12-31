@@ -32,3 +32,6 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - run: python -m pytest -q -ra  # Node.js comes with the runner, so the browser model is tested too
+      - name: List what is not linked yet
+        if: matrix.python == '3.13'
+        run: python lancer.py liens >> "$GITHUB_STEP_SUMMARY"
