@@ -4,6 +4,9 @@ python lancer.py circuit                              # every measure, 1 point o
 python lancer.py circuit prestations                  # one measure year by year, and who pays whom
 python lancer.py circuit tva=-0.5 prestations=0.5     # several at once; a negative amount brings money in
 python lancer.py circuit tva retour_au_travail=0.6    # change a reaction for this run
+python lancer.py circuit energie=petrole-plus-10-euros.toml          # dearer energy or a carbon tax, from scenarios/branches
+python lancer.py circuit energie=taxe-carbone-100-euros.toml prestations=1.6  # and what the tax brings in is handed back
+python lancer.py circuit energie controles            # the same, against Mésange
 python lancer.py circuit reactions                    # the reactions, their ranges and sources
 python lancer.py circuit controles
 python lancer.py circuit trimestres prestations       # one or several measures, quarter by quarter
@@ -13,11 +16,15 @@ python lancer.py circuit trimestres caler             # fit the quarterly speeds
 python lancer.py circuit caler                        # fit the speeds again (about 10 seconds)
 """
 
+from pathlib import Path
+
 from modules.branches.nombres import nombre
+from modules.branches.scenarios import lire_scenario
 from modules.circuit.boucle import Retour, boucler, lien
 from modules.circuit.calage import caler, lire_comportements, lire_reactions
 from modules.circuit.controles import controler
 from modules.circuit.economie import lire_economie, pays_possibles
+from modules.circuit.energie import SCENARIOS, controler_energie, rencherir
 from modules.circuit.lecture import sensibilites
 from modules.circuit.modele import MESURES, SECTEURS, Comportements, nommer, simuler
 from modules.circuit.trimestre import caler as caler_trimestres
@@ -41,7 +48,7 @@ COLONNES = {
     "prix_consommation": "Prix",
     "solde_public": "Solde public",
 }
-VUES = ("reactions", "controles", "caler", "trimestres")
+VUES = ("reactions", "controles", "caler", "trimestres", "energie")
 
 
 def _signe(x: float, decimales: int = 2) -> str:
@@ -61,9 +68,23 @@ def afficher_tout(code: str, c: Comportements) -> None:
     print("\nFace à Mésange : voir « circuit controles »")
 
 
-def afficher_mesures(code: str, c: Comportements, mesures: dict[str, float]) -> None:
-    eco = lire_economie(code)
-    etats = simuler(eco, c, {k: (v,) for k, v in mesures.items()}, max(ANNEES))
+def afficher_mesures(code: str, c: Comportements, mesures: dict[str, float], scenario: str = "") -> None:
+    eco, energie = lire_economie(code), None
+    if scenario:
+        chemin = next((p for p in (Path(scenario), SCENARIOS / scenario) if p.is_file()), None)
+        if chemin is None:
+            raise ValueError(
+                f"Scénario introuvable : {scenario}. Au dépôt : {', '.join(p.name for p in sorted(SCENARIOS.glob('*.toml')))}"
+            )
+        s = lire_scenario(chemin)
+        energie = rencherir(eco, s)
+        payes = {"à l'étranger": energie.facture, "à l'État": energie.taxe + energie.tva}
+        print(
+            f"{s.nom} : "
+            + ", ".join(f"{nombre(x, 2)} point de PIB {ou}" for ou, x in payes.items() if x)
+            + ", avant toute réaction"
+        )
+    etats = simuler(eco, c, {k: (v,) for k, v in mesures.items()}, max(ANNEES), energie=energie)
     for k, v in mesures.items():
         print(f"{nommer(k, v)} : {'coûte' if v >= 0 else 'rapporte'} {nombre(abs(v), 2)} point de PIB avant toute réaction")
     print("\nÉcarts à ce qui se serait passé sans la mesure, en % (solde et dette en points de PIB)\n")
@@ -83,7 +104,10 @@ def afficher_mesures(code: str, c: Comportements, mesures: dict[str, float]) -> 
     print(f"\nCe qui change le plus dans les paiements, année {len(etats)}")
     for de, vers, quoi, x in sorted(dernier.flux, key=lambda f: -abs(f[3]))[:8]:
         print(f"  {_signe(x):>6}  {quoi} ({SECTEURS[de]} vers {SECTEURS[vers]})")
-    if len(mesures) == 1:
+    if energie:
+        print("\nPersonne ne consomme moins d'énergie parce qu'elle est plus chère, et les autres pays ne changent rien")
+        print("Face à Mésange : voir « circuit energie controles »")
+    elif len(mesures) == 1:
         mesure = next(iter(mesures))
         print("\nCe dont le résultat dépend le plus : PIB la cinquième année pour 1 point, aux deux bouts de la plage")
         for nom, bas, haut in sensibilites(code, mesure, 5)[:4]:
@@ -137,13 +161,15 @@ def afficher_trimestres(code: str, changes: dict[str, float], mesures: dict[str,
 
 def lancer_circuit(options: list[str]) -> int:
     pays = [o for o in options if o in pays_possibles()]
-    code, mesures, changes, vues = pays[0] if pays else "fr", {}, {}, []
+    code, mesures, changes, vues, scenario = pays[0] if pays else "fr", {}, {}, [], ""
     for o in options:
         nom, _, valeur = o.partition("=")
         if nom in MESURES:
             mesures[nom] = float(valeur.replace(",", ".")) if valeur else 1.0
         elif nom in {*lire_reactions(), *lire_vitesses()} and valeur:
             changes[nom] = float(valeur.replace(",", "."))
+        elif nom == "energie" and valeur:
+            scenario = valeur
         elif o in VUES:
             vues.append(o)
         elif o not in pays:
@@ -151,6 +177,12 @@ def lancer_circuit(options: list[str]) -> int:
                 f"Inconnu : {o}. Mesures : {', '.join(MESURES)}. Vues : {', '.join(VUES)}. Pays : {', '.join(pays_possibles())}"
             )
             return 2
+    if scenario and vues:
+        print("energie=… se lit année par année, sans autre vue")
+        return 2
+    if vues == ["energie"]:
+        print(f"Scénarios : {', '.join(f'energie={p.name}' for p in sorted(SCENARIOS.glob('*.toml')))}. Ou : energie controles")
+        return 2
     if "trimestres" in vues:
         return _lancer_trimestres(code, changes, mesures, [v for v in vues if v != "trimestres"])
     if vues == ["reactions"]:
@@ -164,11 +196,15 @@ def lancer_circuit(options: list[str]) -> int:
     elif vues:
         from lancer import afficher_controles
 
-        controles = controler(code)
+        controles = controler_energie(code) if "energie" in vues else controler(code)
         afficher_controles(controles)
         return 1 if any(x.etat == "echec" for x in controles) else 0
-    elif mesures:
-        afficher_mesures(code, lire_comportements(changes), mesures)
+    elif mesures or scenario:
+        try:
+            afficher_mesures(code, lire_comportements(changes), mesures, scenario)
+        except ValueError as e:
+            print(e)
+            return 2
     else:
         afficher_tout(code, lire_comportements(changes))
     return 0

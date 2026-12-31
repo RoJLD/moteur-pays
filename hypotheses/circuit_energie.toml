@@ -1,0 +1,33 @@
+# What Mésange 2017, the model of the Trésor and Insee, finds for France when energy costs more. Written down before the circuit
+# was first run on them; nothing in the circuit is fitted on them. % departures from the baseline, points of GDP for the balance.
+# `points`: size of the shock in points of GDP before any reaction, to which our scenario is brought back.
+# `tva`: Mésange counts VAT on dearer energy, whatever the scenario says.
+# A gap is accepted up to 0.3 for a shock of 1 point of GDP, as for every other measure, so 0.06 for this rise in oil.
+
+[petrole_2017]
+titre = "Baril de pétrole à 10 dollars de plus, Mésange 2017"
+url = "https://www.insee.fr/fr/statistiques/2848300"
+scenario = "petrole-plus-10-euros.toml"
+points = 0.2
+tva = 0.2
+annees = [1, 2, 3, 5, 10]
+pib = [-0.10, -0.24, -0.18, -0.21, -0.22]
+consommation = [-0.14, -0.33, -0.35, -0.42, -0.53]
+exportations = [-0.06, -0.12, -0.14, -0.16, -0.08]
+importations = [-0.17, -0.44, -0.31, -0.37, -0.43]
+prix_consommation = [0.33, 0.40, 0.40, 0.37, 0.24]
+solde_public = [-0.05, -0.20, -0.21, -0.18, -0.17]
+
+[taxe_carbone_2017]
+titre = "Taxe carbone de 1 point de PIB, Mésange 2017"
+url = "https://www.insee.fr/fr/statistiques/2848300"
+scenario = "taxe-carbone-100-euros.toml"
+points = 1.0
+tva = 0.2
+annees = [1, 2, 3, 5, 10]
+pib = [-0.51, -0.80, -0.75, -0.87, -0.86]
+consommation = [-0.75, -1.30, -1.34, -1.71, -2.09]
+exportations = [-0.30, -0.53, -0.60, -0.62, -0.30]
+importations = [-0.85, -1.40, -1.18, -1.35, -1.43]
+prix_consommation = [1.64, 1.72, 1.68, 1.49, 1.01]
+solde_public = [0.68, 0.15, 0.14, 0.24, 0.28]
