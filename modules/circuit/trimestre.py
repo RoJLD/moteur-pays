@@ -31,6 +31,7 @@ class Vitesse:
     publie: tuple[tuple[float, ...], ...]
     lecture: str
     equations: tuple[tuple[float, ...], ...] = ()
+    par_rappel: bool = False  # the change enters the equation through its long run only
 
 
 @dataclass(frozen=True)
@@ -148,6 +149,17 @@ def investissement(accelerateur: float, part: float, vitesse: float) -> list[flo
     return _lire_horizons(serie)
 
 
+def rappel_seul(equation: tuple[float, ...], annees: int = max(HORIZONS)) -> list[float]:
+    """A wage equation answering a lasting change that enters only its long run, a quarter late. Then the two past wages carry it."""
+    rappel, *inertie = equation
+    serie = [0.0] * 4
+    for _ in range(PAR_AN * annees - 1):
+        serie.append(
+            serie[-1] + rappel * (1 - serie[-1]) + sum(a * (serie[-i] - serie[-i - 1]) for i, a in enumerate(inertie, 1))
+        )
+    return serie[3:]
+
+
 def _ecart(trouve: list[float], publie: tuple[float, ...]) -> float:
     """Square gap, each row measured against its own long run, the last column."""
     return sum((x - y / publie[-1]) ** 2 for x, y in zip(trouve, publie, strict=False))
@@ -156,7 +168,10 @@ def _ecart(trouve: list[float], publie: tuple[float, ...]) -> float:
 def caler() -> dict[str, float]:
     vitesses, sortie = lire_vitesses(), {}
     for k, v in vitesses.items():
-        if v.equations:
+        if v.equations and v.par_rappel:
+            lignes = [(*_lire_horizons(rappel_seul(e)), 1.0) for e in v.equations]
+            sortie[k] = min((i / 100 for i in range(1, 101)), key=lambda x: sum(_ecart(rattrapage(x), p) for p in lignes))
+        elif v.equations:
             sortie[k] = round(sum(rappel / (1 - sum(inertie)) for rappel, *inertie in v.equations) / len(v.equations), 2)
         if v.publie and k not in ENSEMBLE:
             sortie[k] = min((i / 100 for i in range(1, 101)), key=lambda x: sum(_ecart(rattrapage(x), p) for p in v.publie))

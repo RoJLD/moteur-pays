@@ -44,6 +44,7 @@ class Comportements:
     cout_investissement: float  # investment lost, in %, when capital costs firms 1 % more
     substitution: float  # jobs lost, in %, when labour costs firms 1 % more
     chomage_salaires: float  # real wage lost, in %, per point of unemployment
+    impot_salaires: float  # gross wage given up in the end, in %, when tax on what households earn is 1 point of GDP lower
     prix_exportations: float
     prix_importations: float
     productivite_prix: float  # share of a passing gain in productivity that firms give back in their prices
@@ -55,6 +56,7 @@ class Comportements:
     vitesse_emploi: float
     vitesse_salaires: float
     vitesse_indexation: float  # share of the gap between consumer and producer prices that wages stop following
+    vitesse_impot: float  # wages, towards what a change in the tax on them brings
     vitesse_prix: float
     vitesse_tva: float  # share of a VAT change found in prices the first year; the rest follows costs
     vitesse_commerce: float
@@ -123,6 +125,7 @@ class Etat:
     prix: float = 0.0  # of what is made in the country
     prix_consommation: float = 0.0
     indexation: float = 0.0  # gap between consumer and producer prices that wages still follow
+    salaires_impot: float = 0.0  # part of `salaires` that follows the tax households pay on them
     prix_tva: float = 0.0  # part of a VAT change already in prices
     competitivite: float = 0.0  # export prices, as buyers abroad have come to feel them
     substitution_importations: float = 0.0
@@ -151,6 +154,8 @@ def annee_suivante(eco: Economie, c: Comportements, avant: Etat, m: dict[str, fl
     tva = _vers(avant.prix_tva, -m["tva"] / eco.uses["menages"], c.vitesse_tva)
     cotisations = -m["cotisations_employeurs"] / eco.remunerations  # % of labour cost
     capital = -m["impot_societes"] / eco.profits  # % of what capital earns before tax
+    # Employees bargain over what is left after tax: a cut is slowly shared with employers.
+    impot = _vers(avant.salaires_impot, -c.impot_salaires * m["impot_menages"], c.vitesse_impot)
     e = avant
     for _ in range(ESSAIS):
         chomage = -c.retour_au_travail * e.emploi
@@ -159,7 +164,7 @@ def annee_suivante(eco: Economie, c: Comportements, avant: Etat, m: dict[str, fl
         nouvel_ecart = (e.prix_consommation - e.prix) - (avant.prix_consommation - avant.prix)
         indexation = (1 - c.vitesse_indexation) * (avant.indexation + nouvel_ecart)
         cible = e.prix + indexation + productivite - c.chomage_salaires * chomage
-        salaires = _vers(avant.salaires, cible, c.vitesse_salaires)
+        salaires = _vers(avant.salaires - avant.salaires_impot, cible, c.vitesse_salaires) + impot
         cout = salaires + cotisations
         prix = _vers(avant.prix, cout - c.productivite_prix * productivite, c.vitesse_prix)
         prix_uses = {u: (1 - eco.importe[u]) * prix for u in eco.uses}  # import prices do not move
@@ -190,6 +195,7 @@ def annee_suivante(eco: Economie, c: Comportements, avant: Etat, m: dict[str, fl
             prix=prix,
             prix_consommation=prix_uses["menages"],
             indexation=indexation,
+            salaires_impot=impot,
             prix_tva=tva,
             competitivite=competitivite,
             substitution_importations=substitution,

@@ -18,6 +18,7 @@ from modules.circuit.trimestre import (
     moyennes,
     multiplicateur,
     raconter,
+    rappel_seul,
     reperes,
     simuler_trimestres,
 )
@@ -101,6 +102,15 @@ def test_yearly_consumption_follows_the_published_lag():
         return sum((1 - (1 - x) ** an - p) ** 2 for an, p in zip((1, 2, 5), publie, strict=True))
 
     assert lire_comportements().vitesse_consommation == min((i / 100 for i in range(1, 101)), key=ecart)
+
+
+def test_wages_follow_the_tax_on_them_at_the_pace_of_the_published_equations():
+    chemins = [moyennes(rappel_seul(e)) for e in lire_vitesses()["vitesse_impot"].equations]
+
+    def ecart(x):
+        return sum((1 - (1 - x) ** (an + 1) - p) ** 2 for c in chemins for an, p in enumerate(c))
+
+    assert lire_comportements().vitesse_impot == min((i / 100 for i in range(1, 101)), key=ecart)
 
 
 @pytest.mark.parametrize("cle", ["csg_2017", "depense_publique_2026"])

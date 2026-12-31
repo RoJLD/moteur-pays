@@ -101,12 +101,12 @@ def reformes(dossier: Path = RACINE / "reformes") -> dict[str, Reforme]:
 
 
 def _series(r: Reforme, annees: tuple[int, ...]) -> dict[str, tuple[float, ...]]:
-    """{measure: points of GDP in force each year}."""
+    """{measure of the circuit: points of GDP in force each year}."""
     series: dict[str, tuple[float, ...]] = {}
     for i, a in enumerate(annees):
         for p in r.montants(a):
-            serie = series.setdefault(p.mesure, (0.0,) * len(annees))
-            series[p.mesure] = (*serie[:i], serie[i] + p.montant, *serie[i + 1 :])
+            serie = series.setdefault(p.circuit, (0.0,) * len(annees))
+            series[p.circuit] = (*serie[:i], serie[i] + p.montant, *serie[i + 1 :])
     return series
 
 
@@ -127,7 +127,11 @@ def activite_trimestrielle(r: Reforme, rythme: str = "central") -> tuple[int, li
 def anticipee(r: Reforme) -> list[tuple[float, float]]:
     """(GDP, hours worked) in % each year when everyone looks ahead: modules/dsge. Each step surprises on the day it starts."""
     annees = base(r.plan.pays)[1].annees
-    marches = [(CORRESPONDANCES[m.levier][0], max(0, debut - annees[0]), -x) for m in r.plan.mesures for debut, x in m.marches()]
+    marches = [
+        (Part(CORRESPONDANCES[m.levier][0], -x, cle).circuit, max(0, debut - annees[0]), -x)
+        for m, cle in zip(r.plan.mesures, r.parts, strict=True)
+        for debut, x in m.marches()
+    ]
     return reponse(r.plan.pays, marches, len(annees))
 
 

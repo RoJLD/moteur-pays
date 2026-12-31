@@ -134,6 +134,16 @@ def test_prices_do_not_fall_when_the_state_builds():
     assert abs(prix[-1] - publie[-1]) < abs(avant[-1] - publie[-1])
 
 
+def test_prices_stop_rising_after_a_cut_of_household_tax():
+    """Employees bargain over net pay: without that, prices were 1.6 % up after ten years, against 0.4 in Mésange."""
+    publie = next(v for v in lire_variantes() if v.cle == "csg_2017").publie["prix_consommation"][-1]
+    ici, sans = un_point("impot_menages")[-1], un_point("impot_menages", c=replace(C, impot_salaires=0.0))[-1]
+    assert abs(ici.prix_consommation - publie) < 0.4
+    assert abs(sans.prix_consommation - publie) > 1
+    assert ici.emploi > sans.emploi
+    assert sans.pib == pytest.approx(un_point("prestations")[-1].pib)
+
+
 def test_a_vat_cut_no_longer_pays_for_itself():
     """Wages follow VAT at first only. When they followed it for ever, labour costs stayed down and the cut was free in ten years."""
     publie = next(v for v in lire_variantes() if v.cle == "tva_2026").publie
@@ -156,9 +166,10 @@ def test_total_investment_counts_the_public_part():
 
 
 def test_controls_show_what_does_not_match():
-    fermeture, calage, reste, plages = controler("fr")
+    fermeture, calage, reste, prix, plages = controler("fr")
     assert (fermeture.etat, reste.etat, plages.etat) == ("ok", "ok", "ok")
-    assert calage.etat == "echec"
+    assert calage.etat == prix.etat == "echec"
+    assert [x.etat for x in prix.lignes].count("ok") == 12
 
 
 def test_debt_follows_the_balance_the_circuit_finds():
