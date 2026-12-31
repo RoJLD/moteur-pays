@@ -14,10 +14,11 @@ python lancer.py circuit caler                        # fit the speeds again (ab
 """
 
 from modules.branches.nombres import nombre
+from modules.circuit.boucle import Retour, boucler, lien
 from modules.circuit.calage import caler, lire_comportements, lire_reactions
 from modules.circuit.controles import controler
 from modules.circuit.economie import lire_economie, pays_possibles
-from modules.circuit.lecture import dette, sensibilites
+from modules.circuit.lecture import sensibilites
 from modules.circuit.modele import MESURES, SECTEURS, Comportements, nommer, simuler
 from modules.circuit.trimestre import caler as caler_trimestres
 from modules.circuit.trimestre import (
@@ -66,13 +67,15 @@ def afficher_mesures(code: str, c: Comportements, mesures: dict[str, float]) -> 
     for k, v in mesures.items():
         print(f"{nommer(k, v)} : {'coûte' if v >= 0 else 'rapporte'} {nombre(abs(v), 2)} point de PIB avant toute réaction")
     print("\nÉcarts à ce qui se serait passé sans la mesure, en % (solde et dette en points de PIB)\n")
-    print("Année" + "".join(f"{n:>{max(9, len(n) + 2)}}" for n in COLONNES.values()) + f"{'Dette':>9}")
-    for e, (annee, d) in zip(etats, dette(code, etats), strict=False):
+    print("Année" + "".join(f"{n:>{max(9, len(n) + 2)}}" for n in COLONNES.values()) + f"{'Dette':>9}{'Taux':>9}")
+    retours = boucler(code, etats)
+    for e, r in zip(etats, retours, strict=False):
         print(
-            f"{annee:<5}"
-            + "".join(f"{_signe(getattr(e, x)):>{max(9, len(n) + 2)}}" for x, n in COLONNES.items())
-            + f"{_signe(d):>9}"
+            f"{r.annee:<5}"
+            + "".join(f"{_signe(r.pib if x == 'pib' else getattr(e, x)):>{max(9, len(n) + 2)}}" for x, n in COLONNES.items())
+            + f"{_signe(r.dette):>9}{_signe(r.taux):>9}"
         )
+    print(f"\n{raconter_retour(retours, boucler(code, etats, lien('haut')))}")
     premier, dernier = etats[0], etats[-1]
     print(f"\nQui finance, en points de PIB{'':14}{'Année 1':>10}{f'Année {len(etats)}':>10}")
     for s, nom in SECTEURS.items():
@@ -85,7 +88,23 @@ def afficher_mesures(code: str, c: Comportements, mesures: dict[str, float]) -> 
         print("\nCe dont le résultat dépend le plus : PIB la cinquième année pour 1 point, aux deux bouts de la plage")
         for nom, bas, haut in sensibilites(code, mesure, 5)[:4]:
             print(f"  {_signe(bas):>6} à {_signe(haut):>6}  {nom}")
-    print("\nLes taux d'intérêt ne réagissent pas, et la richesse accumulée ne change pas les achats")
+    print("\nEmploi, prix et solde ne comptent pas ce retour des taux, et la richesse accumulée ne change pas les achats")
+
+
+def raconter_retour(central: list[Retour], haut: list[Retour]) -> str:
+    """What the debt does to rates, then to activity, in the last year, and at the high end of both studies."""
+    r, h = central[-1], haut[-1]
+    if abs(r.dette) < 0.05:
+        return "La dette ne bouge presque pas, donc le taux auquel l'État emprunte non plus."
+    plus = r.dette > 0
+    suite = f"ce qui {'retire' if r.frein < 0 else 'ajoute'} {nombre(abs(r.frein), 2)} % d'activité, déjà compté dans le PIB"
+    if abs(r.frein) < 0.005:
+        suite = "trop peu pour changer l'activité"
+    return (
+        f"En {r.annee}, la dette {'en plus' if plus else 'en moins'} {'renchérit' if plus else 'allège'} l'emprunt de l'État de "
+        f"{nombre(abs(r.taux), 2)} point, {suite}. "
+        f"Au plus fort des études : {nombre(abs(h.taux), 2)} point et {nombre(abs(h.frein), 2)} %."
+    )
 
 
 def afficher_reactions() -> None:
