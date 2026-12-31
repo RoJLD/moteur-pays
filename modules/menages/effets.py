@@ -33,6 +33,7 @@ AUTRES = {
     "patrimoine": lambda g: max(g.montants["D4"], 0.0),
 }
 AU_CHOIX = ("prestations", "impot_menages")  # a VAT cut goes to whoever buys: nobody chooses its share
+HORS_SALAIRES = ("retraites", "patrimoine")  # taxed there, a household does not ask its employer for more
 EN_ARGENT = ("prestations", "impot_menages", "tva")
 
 
@@ -76,6 +77,11 @@ class Part:
             raise ValueError(f"{self.mesure}: its share cannot be chosen, only that of {', '.join(AU_CHOIX)}")
 
     @property
+    def circuit(self) -> str:
+        """The measure of the circuit that acts the same way: a tax that spares wages is money given or taken, like a benefit."""
+        return "prestations" if self.mesure == "impot_menages" and self.cle in HORS_SALAIRES else self.mesure
+
+    @property
     def repartition(self):
         if isinstance(self.cle, tuple):
             q, t = list(QUINTILES), list(TYPES)
@@ -86,7 +92,8 @@ class Part:
 
 
 def total(parts: list[Part], mesure: str) -> float:
-    return sum(p.montant for p in parts if p.mesure == mesure)
+    """`mesure`: one of the circuit's."""
+    return sum(p.montant for p in parts if p.circuit == mesure)
 
 
 def _somme(pop: Population, parts: list[tuple[float, object]]) -> list[float]:

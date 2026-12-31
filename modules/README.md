@@ -65,7 +65,7 @@ python lancer.py circuit                              # seven measures, 1 point 
 python lancer.py circuit cotisations_employeurs       # year by year, debt included, and who pays whom
 python lancer.py circuit tva=-0.5 prestations=0.5     # several at once; a negative amount brings money in
 python lancer.py circuit tva retour_au_travail=0.6    # another reaction for this run
-python lancer.py circuit reactions                    # the 20 reactions, their ranges and sources
+python lancer.py circuit reactions                    # the 22 reactions, their ranges and sources
 python lancer.py circuit controles
 ```
 
@@ -75,11 +75,17 @@ up at the edge of their range. So agreement with these two variants (GDP and pub
 their figures is just missed: public investment in the second year, 1.14 % of GDP against 1.44.
 
 The three variants left out of the fit pass from the first year to the tenth. For a cut of the CSG, a tax on household income, the
-first year is 0.52 % of GDP against 0.41 in Mésange, and for public spending 0.86 against 0.76. Until 2026-12-30 they were twice
+first year is 0.53 % of GDP against 0.41 in Mésange, and for public spending 0.86 against 0.76. Until 2026-12-30 they were twice
 too strong and 1.4 times: the speed of consumption was fitted, 0.81 of the way in a year, and is now read in Mésange's own
 equation, 0.53. Public spending is spread as Mésange spreads it, 46 % of it cash benefits; public services alone act more, and no
 published figure checks them here. A VAT cut gives 0.64 % of GDP in the tenth year against 0.78, and a public loss of 0.38 point
-against 0.44. Prices are not a control: ten years after a CSG cut they are 1.6 % higher here against 0.4 % in Mésange. Nor are jobs.
+against 0.44. Jobs are not compared.
+
+Employees bargain over what is left after tax, as in Mésange: a cut of household tax by 1 point of GDP takes 1.2 % off gross wages in
+the end, `impot_salaires`, read there and not fitted. Without it, set to 0, prices rose for ever after a CSG cut. They are now 0.1 %
+up after ten years against 0.4 in Mésange (1.6 before), and unemployment ends 0.67 point lower in both. In exchange they no longer
+rise in the first five years, 0.0 % against 0.5: of 15 published prices, 12 come within 0.3 point and the three misses are there.
+A tax on wealth or on pensions leaves wages alone, so the circuit reads it as a benefit: `Part.circuit` in `menages/effets.py`.
 
 Wages follow consumer prices at first, then only the prices firms receive, VAT left out, as in the wage equations of Mésange:
 `vitesse_indexation`. At 0, wages followed VAT for ever: a cut held labour costs down and paid for itself in ten years, which Mésange
@@ -108,7 +114,7 @@ find 1.1, then 0.5, with a 68 % interval of about -0.4 to 1.5: how long the effe
 
 It starts a little more slowly than the annual circuit: their yearly averages differ by up to 0.23 point of GDP for 1 point of
 measure. Averaging the quarters instead of keeping an annual circuit was tried: GDP is then no closer, and prices drift further from
-Mésange after five years, 2.5 % against 0.4 ten years after a CSG cut. So the quarters are shown for the first five years only.
+Mésange after five years, 2.8 % against 1.8 ten years after public works. So the quarters are shown for the first five years only.
 The date when an effect changes sign is fragile: for `reformes/tva-contre-prime.toml`, activity falls below its path in 2035 for
 one and at the end of 2032 for the other, by less than 0.01 % at first, and each correction of the circuit moved that date by years.
 Each step is taken on 1 January, and money counts once it is paid: the time to

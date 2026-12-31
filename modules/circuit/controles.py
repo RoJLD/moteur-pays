@@ -7,6 +7,8 @@ from modules.circuit.modele import MESURES, simuler
 from modules.dette_publique.controles import Controle, Ligne
 
 NOMS_USAGES = {"calage": "ayant servi à régler les vitesses", "contrôle": "laissés de côté pendant le réglage"}
+VOLUMES = {"pib": "PIB", "solde_public": "solde public"}
+PRIX = {"prix_consommation": "prix à la consommation"}
 
 
 def fermeture(code: str) -> Controle:
@@ -18,23 +20,23 @@ def fermeture(code: str) -> Controle:
     return Controle("Ce que l'un paie, un autre le reçoit", lignes, origine="calcul")
 
 
-def comparaison(code: str, usage: str) -> Controle:
+def comparaison(code: str, nom: str, usages: tuple[str, ...], resultats: dict[str, str]) -> Controle:
     eco, c, lignes = lire_economie(code), lire_comportements(), []
     for v in lire_variantes():
-        if v.usage != usage:
+        if v.usage not in usages:
             continue
         trouve = rejouer(eco, c, v)
-        for resultat, nom in (("pib", "PIB"), ("solde_public", "solde public")):
+        for resultat in [x for x in resultats if x in v.publie]:
             for annee, x, publie in zip(v.annees, trouve[resultat], v.publie[resultat], strict=True):
                 lignes.append(
                     Ligne(
-                        f"{v.titre}, {nom}, année {annee}",
+                        f"{v.titre}, {resultats[resultat]}, année {annee}",
                         f"{nombre(publie, 2)} à {nombre(TOLERANCE, 1)} près",
                         nombre(x, 2),
                         "ok" if abs(x - publie) <= TOLERANCE else "echec",
                     )
                 )
-    return Controle(f"Résultats publiés {NOMS_USAGES[usage]}", lignes, origine="calcul")
+    return Controle(nom, lignes, origine="calcul")
 
 
 def plages() -> Controle:
@@ -55,4 +57,5 @@ def plages() -> Controle:
 
 
 def controler(code: str) -> list[Controle]:
-    return [fermeture(code), comparaison(code, "calage"), comparaison(code, "contrôle"), plages()]
+    volumes = [comparaison(code, f"Résultats publiés {nom}", (u,), VOLUMES) for u, nom in NOMS_USAGES.items()]
+    return [fermeture(code), *volumes, comparaison(code, "Prix des mêmes publications", tuple(NOMS_USAGES), PRIX), plages()]

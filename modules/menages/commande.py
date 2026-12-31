@@ -105,7 +105,7 @@ def lancer_menages(options: list[str]) -> int:
         afficher_population(pop)
         return 0
     eco = economie(pop)
-    etat = simuler(eco, lire_comportements(), {p.mesure: (total(parts, p.mesure),) for p in parts}, ANNEE)[-1]
+    etat = simuler(eco, lire_comportements(), {p.circuit: (total(parts, p.circuit),) for p in parts}, ANNEE)[-1]
     for p in parts:
         cout = "coûte" if p.montant >= 0 else "rapporte"
         print(f"{nommer(p.mesure, p.montant)} : {cout} {nombre(abs(p.montant), 2)} point de PIB avant toute réaction{decrire(p)}")

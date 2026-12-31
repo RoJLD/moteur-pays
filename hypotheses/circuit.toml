@@ -53,6 +53,13 @@ plage = [1.49, 1.98]
 origine = "étude"
 source = "Mésange 2017, partie 3 : 1,49 pour le travail peu qualifié, 1,98 pour le qualifié, 1,8 en moyenne pondérée"
 
+[impot_salaires]
+nom = "Salaire brut perdu à long terme quand l'impôt sur les revenus des ménages baisse d'un point de PIB (%)"
+valeur = 1.2
+plage = [0.0, 1.5]
+origine = "étude"
+source = "Mésange 2017, encadré 16 : un point de PIB de CSG en moins réduit de 1,2 % l'écart entre ce que paie l'employeur et ce que reçoit le salarié, 1,5 % pour l'impôt sur le revenu ; à long terme les salariés y négocient leur salaire net. 0 : ils négocient leur salaire brut, cas que Mésange teste aussi"
+
 [prix_exportations]
 nom = "Exportations perdues quand leur prix monte de 1 % (%)"
 valeur = 0.73
@@ -117,6 +124,13 @@ valeur = 0.4
 plage = [0.0, 1.0]
 origine = "étude"
 source = "Mésange 2017, partie 3 : les salaires y suivent d'abord les prix à la consommation, puis seulement les prix de valeur ajoutée, sans la TVA. Rythme tiré des deux équations de salaire, voir circuit_trimestre.toml ; 0 : ils suivraient toujours les prix à la consommation"
+
+[vitesse_impot]
+nom = "Part de l'effet de l'impôt des ménages sur les salaires bruts visible en un an"
+valeur = 0.3
+plage = [0.28, 0.32]
+origine = "étude"
+source = "Mésange 2017, partie 3 : rythme tiré des deux équations de salaire, voir circuit_trimestre.toml. Bornes : travail qualifié, puis non qualifié"
 
 [vitesse_prix]
 nom = "Part de l'écart de prix comblée en un an"

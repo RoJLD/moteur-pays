@@ -67,6 +67,15 @@ publie = []
 equations = [[0.05, 0.34, 0.21], [0.08, 0.24, 0.15]]
 lecture = "Équations de salaire, travail qualifié puis non qualifié : rappel vers les prix de valeur ajoutée, divisé par 1 moins l'inertie ; moyenne des deux"
 
+[vitesses.vitesse_impot]
+nom = "Part de l'effet de l'impôt des ménages sur les salaires bruts visible en un trimestre"
+valeur = 0.09
+origine = "étude"
+publie = []
+equations = [[0.05, 0.34, 0.21], [0.08, 0.24, 0.15]]
+par_rappel = true
+lecture = "Équations de salaire, travail qualifié puis non qualifié : le coin fiscalo-social n'y entre que par le rappel, au trimestre suivant ; moyenne des deux"
+
 [vitesses.vitesse_prix]
 nom = "Part de l'écart de prix comblée en un trimestre"
 valeur = 0.14

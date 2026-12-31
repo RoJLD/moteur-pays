@@ -30,7 +30,7 @@ from modules.foyers.cout import pib as pib_des_regles
 from modules.foyers.echantillon import AGE_RSA, hypotheses, lire_echantillon
 from modules.generations.lecture import NAISSANCES, selon_la_naissance
 from modules.generations.modele import DEPART
-from modules.menages.effets import AU_CHOIX, CLES, Part, apres_reactions, au_depart, pib
+from modules.menages.effets import AU_CHOIX, CLES, HORS_SALAIRES, Part, apres_reactions, au_depart, pib
 from modules.menages.population import construire
 from modules.plans.hypotheses import ecoles, leviers
 from modules.plans.plan import assiettes, vieillissement
@@ -222,6 +222,7 @@ def donnees_simulateur(pays: str = "fr") -> dict:
         "leviers": {k: v for k, v in leviers().items() if k in CORRESPONDANCES},
         "assiettes": assiettes(pays),
         "correspondances": CORRESPONDANCES,
+        "hors_salaires": HORS_SALAIRES,
         "parts": CLES,
         "ecoles": [asdict(e) for e in ecoles().values()],
         "noyaux": noyaux(pays),

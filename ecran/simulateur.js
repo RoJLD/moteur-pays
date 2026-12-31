@@ -5,7 +5,8 @@ function marchesDe(D, mesures) {
   const premiere = D.trajectoire.annees[0], sortie = [];
   for (const m of mesures) {
     const [mesure, part] = D.correspondances[m.levier];
-    const poser = (annee, x) => sortie.push({ mesure, part: m.part || part, an: Math.max(0, annee - premiere), montant: -x });
+    const cle = m.part || part, circuit = mesure === "impot_menages" && D.hors_salaires.includes(cle) ? "prestations" : mesure; // Part.circuit
+    const poser = (annee, x) => sortie.push({ mesure, circuit, part: cle, an: Math.max(0, annee - premiere), montant: -x });
     for (let i = 0; i < m.annees; i++) poser(m.debut + i, m.montant / m.annees);
     if (m.fin != null) poser(m.fin + 1, -m.montant);
   }
@@ -17,7 +18,7 @@ function parTrimestre(D, mesures) {
   const marches = marchesDe(D, mesures).filter((m) => m.an < D.trajectoire.annees.length), n = 4 * D.trajectoire.annees.length;
   const champs = Object.keys(Object.values(D.trimestres)[0]), series = Object.fromEntries(champs.map((x) => [x, Array(n).fill(0)]));
   for (const m of marches)
-    for (const x of champs) for (let t = 4 * m.an; t < n; t++) series[x][t] += m.montant * D.trimestres[m.mesure][x][t - 4 * m.an];
+    for (const x of champs) for (let t = 4 * m.an; t < n; t++) series[x][t] += m.montant * D.trimestres[m.circuit][x][t - 4 * m.an];
   return { debut: 4 * Math.min(...marches.map((m) => m.an)), series };
 }
 // The quarters where an effect is largest, reaches half of that, and changes sign: modules/circuit/trimestre.reperes.
@@ -42,7 +43,7 @@ function reformer(D, mesures) {
   const activite = annees.map((annee, t) => {
     const e = { annee, pib: 0, emploi: 0, prix_consommation: 0, solde_public: 0, pib_valeur: 0, pib_dsge: 0, emploi_dsge: 0 };
     for (const m of marches)
-      if (t >= m.an) for (const x in D.noyaux.activite[m.mesure]) e[x] += m.montant * D.noyaux.activite[m.mesure][x][t - m.an];
+      if (t >= m.an) for (const x in D.noyaux.activite[m.circuit]) e[x] += m.montant * D.noyaux.activite[m.circuit][x][t - m.an];
     return e;
   });
   const prix = activite.map((e) => (e.pib_valeur - e.pib) / 100);
@@ -57,7 +58,8 @@ function reformer(D, mesures) {
   let cout = 0;
   for (const m of marches) {
     if (m.an >= T) continue;
-    const jour = D.noyaux.depart[m.mesure], aujourdhui = jour.actuelle, choisie = Array.isArray(m.part) ? partager(D, m.part) : jour[m.part] || aujourdhui, plus_tard = D.noyaux.apres[m.mesure][T - 1 - m.an];
+    const jour = D.noyaux.depart[m.mesure], choisie = Array.isArray(m.part) ? partager(D, m.part) : jour[m.part] || jour.actuelle;
+    const aujourdhui = D.noyaux.depart[m.circuit].actuelle, plus_tard = D.noyaux.apres[m.circuit][T - 1 - m.an];
     cout += m.montant;
     D.groupes.forEach((_, i) => {
       depart[i] += m.montant * choisie[i];

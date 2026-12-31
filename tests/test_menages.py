@@ -68,6 +68,12 @@ def test_the_share_moves_money_without_creating_any(cle):
     assert points(au_depart(POP, [Part("prestations", 0.5, cle)])) == pytest.approx(0.5)
 
 
+def test_a_tax_that_spares_wages_acts_like_a_benefit():
+    assert [Part("impot_menages", 1.0, c).circuit for c in ("actuelle", "aises", "patrimoine", "retraites")] == [
+        "impot_menages", "impot_menages", "prestations", "prestations",
+    ]  # fmt: skip
+
+
 def test_what_goes_to_firms_reaches_no_household_on_day_one():
     assert all(e.argent == 0 for e in au_depart(POP, [Part("cotisations_employeurs", 1.0), Part("impot_societes", 1.0)]))
 
