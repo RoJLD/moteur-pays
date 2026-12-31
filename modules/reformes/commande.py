@@ -8,8 +8,9 @@ python lancer.py reforme plans/effort-recettes.toml           # a recovery plan 
 from pathlib import Path
 
 from modules.branches.nombres import nombre
+from modules.circuit.boucle import boucler, lien
+from modules.circuit.commande import raconter_retour
 from modules.circuit.economie import lire_economie
-from modules.circuit.lecture import dette
 from modules.circuit.modele import nommer
 from modules.circuit.trimestre import PAR_AN, lire_reglages, nommer_trimestre, raconter
 from modules.foyers.cout import afficher_cout
@@ -70,18 +71,20 @@ def afficher_montants(r: Reforme) -> None:
         f"  Ensemble : {'équilibré' if abs(reste) < 0.005 else ('coûte ' if reste > 0 else 'rapporte ') + nombre(abs(reste) * milliards, 1) + ' Md€'}"
     )
     print("\nActivité et finances publiques, écarts en % (solde et dette en points de PIB)\n")
-    print("Année" + "".join(f"{n:>{len(n) + 4}}" for n in COLONNES.values()) + f"{'Dette':>9}")
-    for e, (annee, d) in zip(etats, dette(r.plan.pays, etats), strict=True):
+    print("Année" + "".join(f"{n:>{len(n) + 4}}" for n in COLONNES.values()) + f"{'Dette':>9}{'Taux':>8}")
+    retours = boucler(r.plan.pays, etats)
+    for e, x in zip(etats, retours, strict=True):
         print(
-            f"{annee}"
+            f"{x.annee}"
             + " "
-            + "".join(f"{_signe(getattr(e, x), 2):>{len(n) + 4}}" for x, n in COLONNES.items())
-            + f"{_signe(d, 2):>9}"
+            + "".join(f"{_signe(x.pib if c == 'pib' else getattr(e, c), 2):>{len(n) + 4}}" for c, n in COLONNES.items())
+            + f"{_signe(x.dette, 2):>9}{_signe(x.taux, 2):>8}"
         )
+    print(raconter_retour(retours, boucler(r.plan.pays, etats, lien("haut"))))
     afficher_trimestres(r, annees[0])
     afficher_effets(au_depart(pop, parts), apres_reactions(pop, eco, etats[-1], parts), len(annees))
     print(f"\nLe même plan lu par chaque école, en {annees[-1]} : PIB en %, dette en points")
-    print(f"  {'Circuit ci-dessus':34}{_signe(etats[-1].pib):>7}{_signe(dette(r.plan.pays, etats)[-1][1]):>8}")
+    print(f"  {'Circuit ci-dessus':34}{_signe(retours[-1].pib):>7}{_signe(retours[-1].dette):>8}")
     print(f"  {'DSGE : chacun anticipe':34}{_signe(anticipee(r)[-1][0]):>7}{'':>8}")
     for nom, (activite_, points) in selon_les_ecoles(r).items():
         print(f"  {nom:34}{_signe(activite_):>7}{_signe(points):>8}")
@@ -127,7 +130,8 @@ def comparer() -> None:
         parts = r.montants(annees[-1])
         par_quintile = resumer(au_depart(pop, parts), "quintile")
         perd = perdants(au_depart(pop, parts))[1]
-        valeurs = (etats[-1].pib, dette(r.plan.pays, etats)[-1][1], par_quintile["QG1"][1], par_quintile["QG5"][1])
+        fin = boucler(r.plan.pays, etats)[-1]
+        valeurs = (fin.pib, fin.dette, par_quintile["QG1"][1], par_quintile["QG5"][1])
         print(
             f"{r.plan.nom[:47]:48}"
             + "".join(f"{_signe(v):>{n}}" for v, n in zip(valeurs, (7, 8, 10, 8), strict=True))

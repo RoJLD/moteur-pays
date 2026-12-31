@@ -67,8 +67,7 @@ class PaysReduit:
             (x.taux_long_an[i] if x.taux_long_an else 0.0) + longs.get(a, 0.0) for i, a in enumerate(self.trajectoire.annees)
         ]
         frein = [
-            _frein(courts, self.frein_court, i)
-            + _frein([c + p for c, p in zip(courts, en_plus, strict=True)], self.frein_long, i)
+            perte(courts, self.frein_court, i) + perte([c + p for c, p in zip(courts, en_plus, strict=True)], self.frein_long, i)
             for i in range(len(courts))
         ]
         for i, annee in enumerate(self.trajectoire.annees):
@@ -92,7 +91,7 @@ class PaysReduit:
         return projeter(self.depart, self.trajectoire, avec)
 
 
-def _frein(taux: list[float], profil: tuple[float, ...], fin: int) -> float:
+def perte(taux: list[float], profil: tuple[float, ...], fin: int) -> float:
     """GDP lost in year `fin`, as a fraction, to every rise of the rate up to then, each by its age."""
     if not profil:
         return 0.0

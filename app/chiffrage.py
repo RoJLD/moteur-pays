@@ -13,8 +13,8 @@ from dataclasses import asdict, dataclass, replace
 from functools import cache
 from pathlib import Path
 
+from modules.circuit.boucle import boucler
 from modules.circuit.economie import lire_economie
-from modules.circuit.lecture import dette
 from modules.deliberation.fabrique import BAREMES, Changement, en_toml, lire_changements
 from modules.foyers.cout import pib as pib_courant
 from modules.menages.effets import apres_reactions, au_depart, perdants, resumer
@@ -87,6 +87,7 @@ def chiffrer(texte: str) -> dict:
         r, cout_regles = chiffree(replace(lue, regles=(fichier,) if fichier else ()))
         annees, etats = activite(r)
         pop, eco = construire(r.plan.pays), lire_economie(r.plan.pays)
+        retour = boucler(r.plan.pays, etats)[-1]
         parts = r.montants(annees[-1])
         premier, apres = au_depart(pop, parts), apres_reactions(pop, eco, etats[-1], parts)
         cout = sum(p.montant for p in parts)
@@ -99,9 +100,9 @@ def chiffrer(texte: str) -> dict:
             "cout_points": cout,
             "cout_milliards": cout * pib_courant(r.plan.pays) / 1e5,
             "euros": JOUR.year,
-            "pib": etats[-1].pib,
+            "pib": retour.pib,
             "emploi": etats[-1].emploi,
-            "dette": dette(r.plan.pays, etats)[-1][1],
+            "dette": retour.dette,
             "quintiles": [
                 [nom, resumer(premier, "quintile")[q][1], resumer(apres, "quintile")[q][1]] for q, nom in QUINTILES.items()
             ],

@@ -1,7 +1,7 @@
 // The debt model of modules/dette_publique/dynamique.py, for the browser. tests/test_ecran.py keeps the two identical.
 function projeter(d, t, x = {}) {
   const { debut = 0, taux = 0, croissance = 0, debut_effort = 0, effort = 0, annees = 0, multiplicateur = 0,
-    solde_an = [], activite_an = [], croissance_an = [], prix_an = [], taux_an = [], emprunts_an = [],
+    solde_an = [], activite_an = [], croissance_an = [], prix_an = [], taux_an = [], taux_long_an = [], emprunts_an = [],
     reaction_taux = 0, part_indexee = 0, repercussion_prix = 1 } = x;
   const an = (serie, i) => (serie.length ? serie[i] : 0);
   const ratioDepart = d.dette / d.pib;
@@ -43,7 +43,7 @@ function projeter(d, t, x = {}) {
     reference *= (1 + t.croissance[i] + (touche ? croissance : 0) + an(croissance_an, i)) * (1 + prix);
     pib = reference * (1 - multiplicateur * cumul + an(activite_an, i));
     const primaire = (primaires[i] + cumul + an(solde_an, i)) * reference - d.recettes * (reference - pib);
-    const long = t.taux_long[i] + choc + prime;
+    const long = t.taux_long[i] + choc + prime + an(taux_long_an, i);
     const [base, parEuro] = interets(dette, coupons, long, t.taux_court[i] + choc);
     const fixe = base + (indexation(i) + part_indexee * prix) * dette;
     const hausse = (fixe - primaire + (placement(i) + an(emprunts_an, i)) * reference) / (1 - parEuro);
