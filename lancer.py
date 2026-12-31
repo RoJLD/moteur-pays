@@ -48,6 +48,7 @@ python lancer.py regalien        # justice, police, rescue, defence, diplomacy, 
 python lancer.py etat            # what a State needs to run: staff, buildings, IT projects (see modules/etat/commande.py)
 python lancer.py achats          # purchases, contracts and grants, up to the payment (see modules/achats/commande.py)
 python lancer.py modeles                     # the same shocks as the official models
+python lancer.py liens           # what is not linked yet, found in the code and the data (see modules/liens/README.md)
 python lancer.py atlas
 python lancer.py carte           # the map of money flows, tax by tax
 
@@ -225,6 +226,10 @@ def main() -> int:
         from modules.monde.commande import lancer_monde
 
         return lancer_monde(options)
+    if demande == "liens":
+        from modules.liens.commande import lancer_liens
+
+        return lancer_liens(options)
     if demande == "etages":
         from modules.etages.commande import lancer_etages
 

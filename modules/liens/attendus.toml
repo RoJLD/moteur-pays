@@ -1,0 +1,686 @@
+# What each engine should receive from the others, and whether it does.
+#
+# `outils`: names shared by all, which carry no result: importing them links nothing.
+# `moteurs`: folders of modules/ that calculate a country. The others are trades and services, checked by page only.
+# [[liens]]: `lit` receives `quoi` from `de` (one or several folders that could give it). `poids` and `effort` go from 1 to 3 and are a
+#   judgement: how much the answer would change, how much work it is. `preuve` names where the code does it, as
+#   ["file", "imported module", "name"]; without it, the link is missing. A proof that no longer holds fails the tests.
+# A name imported from an engine that no line explains is reported: write the link here, or add the name to `outils`.
+outils = [
+    "RACINE", "ORIGINE", "HYPOTHESES", "TOLERANCE", "Controle", "Ligne", "Reaction", "charger_pack", "nombre", "pourcent", "nommer",
+    "MESURES", "JOUR", "FOYER", "PACKS", "RESTE", "CLES", "DEPART", "FIN", "ANNEES", "DEPENSES", "PAR_AN", "base", "pib",
+    "lire_comportements", "lire_economie", "lire_choix", "lire_population", "lire_reglages", "lire_scenario", "lire_reforme",
+    "nommer_trimestre", "raconter", "decrire", "afficher_effets", "afficher_reforme", "afficher_cout", "lancer_regles", "expliquer",
+    "montant", "Economie", "Etat", "Annee", "Depart", "Trajectoire", "Reglages", "Mesure", "Plan", "Part", "EN_ARGENT", "Fourchette",
+    "Legislation", "lire_legislation", "Calcul", "lire_situation", "Projection", "Cout", "Effet", "Choc", "Choix", "TaxeCarbone",
+    "ecoles", "multiplicateurs", "verifier", "loi_du_pays", "resumer", "perdants", "comportements",
+]
+moteurs = [
+    "aide_commerce", "attentes", "biens_communs", "branches", "circuit", "dette_publique", "dotations", "dsge", "equilibre", "etages",
+    "etat", "evaluation", "faillites", "foyers", "generations", "menages", "monde", "organisations", "plans", "prospective", "reformes",
+    "regalien", "regles", "services_publics", "territoires", "traites",
+]
+
+# --- Links the code makes today
+
+[[liens]]
+lit = "circuit"
+de = ["branches"]
+quoi = "Le poids et les achats des branches"
+preuve = ["modules/circuit/economie.py", "modules.branches.modele", "Modele"]
+
+[[liens]]
+lit = "dette_publique"
+de = ["circuit"]
+quoi = "L'activité et le solde après une réforme"
+preuve = ["modules/circuit/lecture.py", "modules.dette_publique.dynamique", "projeter"]
+
+[[liens]]
+lit = "dsge"
+de = ["circuit"]
+quoi = "Les réponses du circuit, pour comparer"
+preuve = ["modules/dsge/commande.py", "modules.circuit.modele", "simuler"]
+
+[[liens]]
+lit = "menages"
+de = ["circuit"]
+quoi = "Les prix, les salaires et l'emploi après réaction"
+preuve = ["modules/menages/commande.py", "modules.circuit.modele", "simuler"]
+
+[[liens]]
+lit = "foyers"
+de = ["regles"]
+quoi = "La loi, règle par règle"
+preuve = ["modules/foyers/echantillon.py", "modules.regles.cas_types", "loi_du_pays"]
+
+[[liens]]
+lit = "foyers"
+de = ["dette_publique"]
+quoi = "Le PIB, pour dire un coût en points"
+preuve = ["modules/foyers/cout.py", "modules.dette_publique.dynamique", "projeter"]
+
+[[liens]]
+lit = "equilibre"
+de = ["branches"]
+quoi = "Le tableau des achats entre branches et la taxe carbone"
+preuve = ["modules/equilibre/lecture.py", "modules.branches.prix", "Carbone"]
+
+[[liens]]
+lit = "equilibre"
+de = ["branches"]
+quoi = "Les recettes de production des branches"
+preuve = ["modules/equilibre/lecture.py", "modules.branches.modele", "Modele"]
+
+[[liens]]
+lit = "equilibre"
+de = ["reformes"]
+quoi = "Une réforme chiffrée"
+preuve = ["modules/equilibre/lecture.py", "modules.reformes.reforme", "chiffree"]
+
+[[liens]]
+lit = "territoires"
+de = ["equilibre"]
+quoi = "Les branches qui gagnent ou perdent"
+preuve = ["modules/territoires/lecture.py", "modules.equilibre.lecture", "depuis_reforme"]
+
+[[liens]]
+lit = "territoires"
+de = ["equilibre"]
+quoi = "Les branches après un choc isolé"
+preuve = ["modules/territoires/lecture.py", "modules.equilibre.lecture", "essayer"]
+
+[[liens]]
+lit = "territoires"
+de = ["menages"]
+quoi = "Qui paie et qui reçoit"
+preuve = ["modules/territoires/lecture.py", "modules.menages.effets", "repartir"]
+
+[[liens]]
+lit = "territoires"
+de = ["menages"]
+quoi = "Les quarante groupes de ménages"
+preuve = ["modules/territoires/lecture.py", "modules.menages.population", "construire"]
+
+[[liens]]
+lit = "territoires"
+de = ["reformes"]
+quoi = "Une réforme chiffrée"
+preuve = ["modules/territoires/lecture.py", "modules.reformes.reforme", "chiffree"]
+
+[[liens]]
+lit = "faillites"
+de = ["reformes"]
+quoi = "L'activité qu'une réforme apporte ou retire"
+preuve = ["modules/faillites/commande.py", "modules.reformes.reforme", "activite"]
+
+[[liens]]
+lit = "faillites"
+de = ["reformes"]
+quoi = "Une réforme chiffrée"
+preuve = ["modules/faillites/commande.py", "modules.reformes.reforme", "chiffree"]
+
+[[liens]]
+lit = "faillites"
+de = ["plans"]
+quoi = "Les crises écrites dans hypotheses/mondes"
+preuve = ["modules/faillites/commande.py", "modules.plans.plan", "mondes"]
+
+[[liens]]
+lit = "prospective"
+de = ["generations"]
+quoi = "Retraites, soins, école et dette jusqu'en 2070"
+preuve = ["modules/prospective/modele.py", "modules.generations.modele", "projeter"]
+
+[[liens]]
+lit = "prospective"
+de = ["reformes"]
+quoi = "Une réforme, poste par poste"
+preuve = ["modules/prospective/lecture.py", "modules.reformes.reforme", "par_poste"]
+
+[[liens]]
+lit = "prospective"
+de = ["reformes"]
+quoi = "Une réforme chiffrée"
+preuve = ["modules/prospective/lecture.py", "modules.reformes.reforme", "chiffree"]
+
+[[liens]]
+lit = "monde"
+de = ["dette_publique"]
+quoi = "La projection de dette de chaque pays"
+preuve = ["modules/monde/pays.py", "modules.dette_publique.dynamique", "projeter"]
+
+[[liens]]
+lit = "plans"
+de = ["dette_publique"]
+quoi = "La projection de dette"
+preuve = ["modules/plans/plan.py", "modules.dette_publique.dynamique", "projeter"]
+
+[[liens]]
+lit = "plans"
+de = ["branches"]
+quoi = "Les émissions et la taxe carbone"
+preuve = ["modules/plans/branches.py", "modules.branches.prix", "Carbone"]
+
+[[liens]]
+lit = "plans"
+de = ["branches"]
+quoi = "Les branches que touche un plan"
+preuve = ["modules/plans/branches.py", "modules.branches.modele", "Modele"]
+
+[[liens]]
+lit = "aide_commerce"
+de = ["branches"]
+quoi = "Les ventes perdues, branche par branche"
+preuve = ["modules/aide_commerce/mesures.py", "modules.branches.modele", "Modele"]
+
+[[liens]]
+lit = "aide_commerce"
+de = ["equilibre"]
+quoi = "Les prix et les revenus après un droit de douane"
+preuve = ["modules/aide_commerce/mesures.py", "modules.equilibre.modele", "resoudre"]
+
+[[liens]]
+lit = "aide_commerce"
+de = ["equilibre"]
+quoi = "Le modèle d'équilibre lui-même"
+preuve = ["modules/aide_commerce/mesures.py", "modules.equilibre.modele", "Equilibre"]
+
+[[liens]]
+lit = "attentes"
+de = ["dette_publique"]
+quoi = "La dette attendue avant sa publication"
+preuve = ["modules/attentes/comptes.py", "modules.dette_publique.dynamique", "projeter"]
+
+[[liens]]
+lit = "attentes"
+de = ["dette_publique"]
+quoi = "L'erreur passée, pour dire une marge"
+preuve = ["modules/attentes/comptes.py", "modules.dette_publique.recul", "hors_deficit"]
+
+[[liens]]
+lit = "regalien"
+de = ["plans"]
+quoi = "Ce qu'un objectif de dépense fait à la dette"
+preuve = ["modules/regalien/cible.py", "modules.plans.lecture", "dette"]
+
+[[liens]]
+lit = "regalien"
+de = ["dette_publique"]
+quoi = "Le PIB à venir, pour chiffrer un objectif"
+preuve = ["modules/regalien/cible.py", "modules.dette_publique.dynamique", "projeter"]
+
+[[liens]]
+lit = "evaluation"
+de = ["reformes"]
+quoi = "Ce qu'une réforme promet"
+preuve = ["modules/evaluation/lecture.py", "modules.reformes.reforme", "activite"]
+
+[[liens]]
+lit = "evaluation"
+de = ["reformes"]
+quoi = "Ce qu'elle promet quand chacun anticipe"
+preuve = ["modules/evaluation/lecture.py", "modules.reformes.reforme", "anticipee"]
+
+[[liens]]
+lit = "evaluation"
+de = ["reformes"]
+quoi = "Une réforme chiffrée"
+preuve = ["modules/evaluation/lecture.py", "modules.reformes.reforme", "chiffree"]
+
+[[liens]]
+lit = "evaluation"
+de = ["reformes"]
+quoi = "Ce qu'en disent les écoles"
+preuve = ["modules/evaluation/lecture.py", "modules.reformes.reforme", "selon_les_ecoles"]
+
+[[liens]]
+lit = "evaluation"
+de = ["circuit"]
+quoi = "La dette promise"
+preuve = ["modules/evaluation/lecture.py", "modules.circuit.lecture", "dette"]
+
+[[liens]]
+lit = "reformes"
+de = ["circuit"]
+quoi = "L'activité, année par année"
+preuve = ["modules/reformes/reforme.py", "modules.circuit.modele", "simuler"]
+
+[[liens]]
+lit = "reformes"
+de = ["circuit"]
+quoi = "L'activité, trimestre par trimestre"
+preuve = ["modules/reformes/reforme.py", "modules.circuit.trimestre", "simuler_trimestres"]
+
+[[liens]]
+lit = "reformes"
+de = ["circuit"]
+quoi = "La dette après la réforme"
+preuve = ["modules/reformes/commande.py", "modules.circuit.lecture", "dette"]
+
+[[liens]]
+lit = "reformes"
+de = ["dsge"]
+quoi = "L'activité quand chacun anticipe"
+preuve = ["modules/reformes/reforme.py", "modules.dsge.lecture", "reponse"]
+
+[[liens]]
+lit = "reformes"
+de = ["foyers"]
+quoi = "Ce que coûte une nouvelle règle"
+preuve = ["modules/reformes/reforme.py", "modules.foyers.cout", "chiffrer"]
+
+[[liens]]
+lit = "reformes"
+de = ["generations"]
+quoi = "Qui gagne ou perd selon l'année de naissance"
+preuve = ["modules/reformes/reforme.py", "modules.generations.lecture", "selon_la_naissance"]
+
+[[liens]]
+lit = "reformes"
+de = ["plans"]
+quoi = "Ce qu'en disent les sept écoles"
+preuve = ["modules/reformes/reforme.py", "modules.plans.plan", "simuler"]
+
+[[liens]]
+lit = "reformes"
+de = ["menages"]
+quoi = "Les gagnants et les perdants au premier jour"
+preuve = ["modules/reformes/commande.py", "modules.menages.effets", "au_depart"]
+
+[[liens]]
+lit = "reformes"
+de = ["menages"]
+quoi = "Les gagnants et les perdants après cinq ans"
+preuve = ["modules/reformes/commande.py", "modules.menages.effets", "apres_reactions"]
+
+[[liens]]
+lit = "reformes"
+de = ["menages"]
+quoi = "Les quarante groupes de ménages"
+preuve = ["modules/reformes/commande.py", "modules.menages.population", "construire"]
+
+# --- Links that are missing
+
+[[liens]]
+lit = "circuit"
+de = ["dette_publique", "plans"]
+quoi = "Des taux qui montent avec la dette et pèsent sur l'activité"
+pourquoi = "Une réforme non financée ne renchérit pas l'emprunt. Les plans le font déjà, avec des taux tirés de hypotheses/revue.toml."
+poids = 3
+effort = 2
+
+[[liens]]
+lit = "circuit"
+de = ["monde"]
+quoi = "La demande étrangère et le change"
+pourquoi = "Le circuit voit un monde immobile, et le monde relie des projections de dette, pas des circuits. Un choc américain n'atteint ni l'emploi ni les ménages."
+poids = 3
+effort = 3
+
+[[liens]]
+lit = "circuit"
+de = ["generations"]
+quoi = "La population en âge de travailler"
+pourquoi = "Le circuit raisonne à population constante, y compris à vingt ou trente ans."
+poids = 2
+effort = 2
+
+[[liens]]
+lit = "circuit"
+de = ["menages"]
+quoi = "Une dépense différente selon le revenu"
+pourquoi = "Donner 1 Md€ aux plus modestes ou aux plus aisés a le même effet sur l'activité. Les README le signalent comme un biais connu."
+poids = 3
+effort = 2
+
+[[liens]]
+lit = "circuit"
+de = ["faillites"]
+quoi = "Les faillites et le crédit bancaire"
+pourquoi = "Le moteur des faillites lit l'activité et ne lui rend rien. Attention au double compte : le circuit compte déjà les emplois perdus."
+poids = 2
+effort = 3
+
+[[liens]]
+lit = "circuit"
+de = ["equilibre", "branches"]
+quoi = "Le prix de l'énergie et la taxe carbone"
+pourquoi = "Un pétrole plus cher se calcule branche par branche, sans jamais atteindre les prix ni la croissance du circuit."
+poids = 3
+effort = 2
+
+[[liens]]
+lit = "circuit"
+de = ["dsge"]
+quoi = "L'investissement public qui rend l'économie plus productive"
+pourquoi = "Le DSGE le compte, le circuit non : les deux se contredisent à long terme sur la même mesure."
+poids = 2
+effort = 2
+
+[[liens]]
+lit = "circuit"
+de = ["plans"]
+quoi = "Les crises écrites dans hypotheses/mondes"
+pourquoi = "Récession, choc de taux et crise de dette existent pour les plans et les faillites seulement. Une réforme n'est jamais essayée dans une crise."
+poids = 2
+effort = 2
+
+[[liens]]
+lit = "dette_publique"
+de = ["generations"]
+quoi = "Le coût du vieillissement"
+pourquoi = "La projection de base garde un solde constant après 2027. Le vieillissement n'entre que dans les plans et dans l'horizon 2070."
+poids = 3
+effort = 1
+
+[[liens]]
+lit = "dette_publique"
+de = ["monde"]
+quoi = "Les créanciers qui vendent une dette qui inquiète"
+pourquoi = "On sait quels pays détiennent la dette, mais personne ne vend et aucun taux ne bouge pour cela."
+poids = 2
+effort = 3
+
+[[liens]]
+lit = "dette_publique"
+de = ["etages", "dotations"]
+quoi = "La dette et l'effort des collectivités"
+pourquoi = "Couper une dotation améliore le compte de l'État et dégrade celui des communes : la dette publique ne voit ni l'un ni l'autre."
+poids = 2
+effort = 2
+
+[[liens]]
+lit = "dsge"
+de = ["menages"]
+quoi = "La part des ménages qui dépensent tout"
+pourquoi = "40 % est un choix écrit à la main, alors que quarante groupes de ménages sont décrits."
+poids = 1
+effort = 2
+
+[[liens]]
+lit = "dsge"
+de = ["monde"]
+quoi = "Des partenaires européens qui réagissent"
+pourquoi = "La zone euro du DSGE est immobile, et celle du monde a un taux commun."
+poids = 2
+effort = 3
+
+[[liens]]
+lit = "menages"
+de = ["regles", "foyers"]
+quoi = "Les vraies règles de TVA, de prestations et d'impôt"
+pourquoi = "Deux descriptions des ménages coexistent, 40 groupes et 4 109 foyers inventés, sans contrôle que l'une retrouve l'autre."
+poids = 3
+effort = 2
+
+[[liens]]
+lit = "menages"
+de = ["services_publics"]
+quoi = "Les factures d'eau, de déchets et de transport"
+pourquoi = "Une hausse de tarif local ne touche aucun ménage dans nos calculs."
+poids = 1
+effort = 2
+
+[[liens]]
+lit = "foyers"
+de = ["circuit"]
+quoi = "Les emplois et salaires qui bougent"
+pourquoi = "Personne ne réagit : la pauvreté après une réforme est celle du premier jour."
+poids = 2
+effort = 2
+
+[[liens]]
+lit = "generations"
+de = ["circuit", "dsge"]
+quoi = "L'activité perdue ou gagnée par l'impôt"
+pourquoi = "Relever les cotisations jusqu'en 2070 n'y change rien à l'activité : le retour à la dette de 2025 paraît trop facile."
+poids = 3
+effort = 2
+
+[[liens]]
+lit = "generations"
+de = ["dette_publique", "plans"]
+quoi = "Des taux qui montent avec la dette"
+pourquoi = "À 200 ou 300 % du PIB, le taux ne bouge pas."
+poids = 3
+effort = 1
+
+[[liens]]
+lit = "generations"
+de = ["menages", "foyers"]
+quoi = "Le revenu, en plus de l'âge"
+pourquoi = "Tous les revenus sont confondus : l'âge de départ pèse pareil sur l'ouvrier et le cadre."
+poids = 2
+effort = 3
+
+[[liens]]
+lit = "equilibre"
+de = ["circuit"]
+quoi = "L'emploi total qui bouge"
+pourquoi = "L'emploi y est fixe : un emploi perdu est toujours retrouvé ailleurs."
+poids = 2
+effort = 2
+
+[[liens]]
+lit = "equilibre"
+de = ["monde", "aide_commerce"]
+quoi = "Les prix mondiaux que les partenaires font bouger"
+pourquoi = "Chaque pays est seul : un droit de douane ne déplace aucun prix mondial."
+poids = 2
+effort = 3
+
+[[liens]]
+lit = "territoires"
+de = ["circuit"]
+quoi = "Les emplois perdus quand l'activité recule"
+pourquoi = "Seuls les transferts entre branches comptent, avec un emploi total fixe : une récession ne touche aucun département."
+poids = 3
+effort = 1
+
+[[liens]]
+lit = "territoires"
+de = ["dotations", "etages"]
+quoi = "Les budgets des communes, départements et régions"
+pourquoi = "Une coupe de dotations se lit commune par commune, mais n'entre pas dans le gain ou la perte du département."
+poids = 3
+effort = 1
+
+[[liens]]
+lit = "territoires"
+de = ["regalien", "etat"]
+quoi = "Les agents et bâtiments de l'État"
+pourquoi = "Supprimer 10 000 postes ne dit pas où."
+poids = 2
+effort = 2
+
+[[liens]]
+lit = "territoires"
+de = ["faillites"]
+quoi = "Les faillites par département"
+pourquoi = "Huit secteurs d'un côté, 96 départements avec leurs branches de l'autre."
+poids = 1
+effort = 2
+
+[[liens]]
+lit = "faillites"
+de = ["reformes"]
+quoi = "Les baisses de cotisations et d'impôts dans la trésorerie des entreprises"
+pourquoi = "Une réforme n'y passe que par l'activité : une baisse de cotisations ne sauve directement personne."
+poids = 3
+effort = 1
+
+[[liens]]
+lit = "faillites"
+de = ["dette_publique", "plans"]
+quoi = "Le taux d'emprunt des entreprises"
+pourquoi = "Il se tape à la main, même quand le taux de l'État monte."
+poids = 2
+effort = 1
+
+[[liens]]
+lit = "prospective"
+de = ["biens_communs", "monde"]
+quoi = "Le budget carbone et le réchauffement"
+pourquoi = "Le climat y est écrit à la main, alors que le budget carbone mondial est calculé à côté."
+poids = 2
+effort = 2
+
+[[liens]]
+lit = "prospective"
+de = ["circuit", "dsge"]
+quoi = "Ce que l'effort demandé coûte à l'activité"
+pourquoi = "L'effort va de quelques points à 14 points de PIB, sans aucun effet sur la croissance."
+poids = 3
+effort = 2
+
+[[liens]]
+lit = "biens_communs"
+de = ["branches", "plans"]
+quoi = "Les émissions que réduit une taxe ou un plan"
+pourquoi = "La baisse des émissions est un pourcentage tapé dans le scénario."
+poids = 2
+effort = 1
+
+[[liens]]
+lit = "biens_communs"
+de = ["traites"]
+quoi = "Les engagements de Paris"
+pourquoi = "Les promesses de chaque pays sont décrites, mais aucun scénario ne les applique au budget carbone."
+poids = 2
+effort = 1
+
+[[liens]]
+lit = "monde"
+de = ["circuit"]
+quoi = "Une économie complète par pays"
+pourquoi = "Chaque pays y est une projection de dette avec un multiplicateur. Le circuit n'existe que pour la France."
+poids = 3
+effort = 3
+
+[[liens]]
+lit = "monde"
+de = ["aide_commerce"]
+quoi = "Les droits de douane et les embargos"
+pourquoi = "Une guerre commerciale s'arrête aux branches d'un pays : elle ne revient pas par les partenaires."
+poids = 2
+effort = 2
+
+[[liens]]
+lit = "aide_commerce"
+de = ["etat", "regalien"]
+quoi = "L'aide au développement dans le budget de l'État"
+pourquoi = "Le coût d'une promesse à 0,7 % n'est rattaché à aucun programme."
+poids = 1
+effort = 1
+
+[[liens]]
+lit = "etages"
+de = ["circuit", "reformes"]
+quoi = "Ce qu'une réforme nationale fait aux recettes locales"
+pourquoi = "Les régions vivent d'une part de TVA : une baisse de TVA ne leur retire rien dans nos calculs."
+poids = 3
+effort = 1
+
+[[liens]]
+lit = "dotations"
+de = ["reformes"]
+quoi = "Une réforme qui change une dotation"
+pourquoi = "Le format des réformes n'a pas de mesure « dotations aux collectivités »."
+poids = 2
+effort = 1
+
+[[liens]]
+lit = "reformes"
+de = ["territoires"]
+quoi = "Quels départements gagnent ou perdent"
+pourquoi = "Le calcul existe et lit déjà les réformes, mais la fiche d'une réforme ne le montre pas en ligne de commande."
+poids = 2
+effort = 1
+
+[[liens]]
+lit = "reformes"
+de = ["equilibre"]
+quoi = "Quelles branches grandissent ou reculent"
+pourquoi = "Même cas : le calcul lit les réformes, la fiche l'ignore."
+poids = 2
+effort = 1
+
+[[liens]]
+lit = "reformes"
+de = ["faillites"]
+quoi = "Les entreprises qui tombent"
+pourquoi = "Même cas. Le calcul est lent et sa marge large : à dire en fourchette."
+poids = 1
+effort = 1
+
+[[liens]]
+lit = "reformes"
+de = ["traites", "monde", "organisations"]
+quoi = "Les règles européennes et internationales"
+pourquoi = "Rien ne dit qu'une réforme dépasse 3 % de déficit ou qui pourrait la bloquer, alors que les deux lectures existent."
+poids = 2
+effort = 1
+
+[[liens]]
+lit = "reformes"
+de = ["etat"]
+quoi = "Le temps et le coût de recruter"
+pourquoi = "Une réforme agit au 1er janvier choisi, comme si les agents et les décrets étaient prêts."
+poids = 3
+effort = 2
+
+[[liens]]
+lit = "reformes"
+de = ["biens_communs", "branches"]
+quoi = "Les émissions de CO2 d'une réforme"
+pourquoi = "Calculées pour un plan, absentes de la fiche d'une réforme."
+poids = 2
+effort = 1
+
+[[liens]]
+lit = "plans"
+de = ["evaluation"]
+quoi = "Des hypothèses corrigées par ce qui a été observé"
+pourquoi = "Les verdicts sur les réformes passées ne changent aucune hypothèse et ne sont pas mis à côté des études que lisent les écoles."
+poids = 3
+effort = 2
+
+[[liens]]
+lit = "attentes"
+de = ["circuit"]
+quoi = "Des attentes figées sur l'emploi et les prix"
+pourquoi = "Le budget mensuel, le PIB, la dette et le déficit sont mis à l'épreuve des chiffres à venir. Les effets que le circuit annonce, jamais."
+poids = 3
+effort = 2
+
+[[liens]]
+lit = "traites"
+de = ["dette_publique"]
+quoi = "Les engagements lus sur les années à venir"
+pourquoi = "Les verdicts portent sur le passé publié ; la couche mondiale relit les 3 % de son côté, avec une autre table de règles."
+poids = 1
+effort = 1
+
+[[liens]]
+lit = "regalien"
+de = ["etat"]
+quoi = "Les postes que demande un objectif"
+pourquoi = "Un objectif de dépense en points de PIB ne dit ni combien d'agents ni quand ils arrivent."
+poids = 2
+effort = 1
+
+[[liens]]
+lit = "services_publics"
+de = ["branches", "equilibre"]
+quoi = "Le prix de l'énergie dans le coût d'un service"
+pourquoi = "L'eau et les transports ne coûtent pas plus cher quand l'énergie augmente."
+poids = 1
+effort = 2
+
+[[liens]]
+lit = "organisations"
+de = ["monde"]
+quoi = "Une décision votée qui change l'économie"
+pourquoi = "On sait qui peut bloquer une sanction ou un budget européen, sans lien avec ce qu'il ferait."
+poids = 1
+effort = 2
