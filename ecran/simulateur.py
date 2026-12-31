@@ -8,6 +8,7 @@ import ast
 from dataclasses import asdict
 
 from ecran.analyses import mondes_js, niveaux_js, territoires_js
+from modules.circuit.boucle import lien
 from modules.circuit.calage import TOLERANCE, lire_comportements, lire_variantes
 from modules.circuit.economie import lire_economie
 from modules.circuit.modele import MESURES, simuler
@@ -224,6 +225,8 @@ def donnees_simulateur(pays: str = "fr") -> dict:
         "correspondances": CORRESPONDANCES,
         "parts": CLES,
         "ecoles": [asdict(e) for e in ecoles().values()],
+        "lien": asdict(lien()),
+        "lien_haut": asdict(lien("haut")),
         "noyaux": noyaux(pays),
         "trimestres": noyaux_trimestriels(pays),
         "valeur_trimestres": valeur_trimestres(pays),

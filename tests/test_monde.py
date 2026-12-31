@@ -421,16 +421,16 @@ FREIN = DEFAUT.with_name("taux-americains-plus-1-avec-frein.toml")
 
 
 def test_rates_brake_activity_at_home_and_abroad_by_the_published_profile():
-    from modules.monde.pays import _frein
+    from modules.monde.pays import perte
 
     # One point from the first year: the profile year after year, its last value held.
-    assert [_frein([0.01] * 6, (0.04, 0.10, 0.16, 0.19), i) for i in range(6)] == pytest.approx(
+    assert [perte([0.01] * 6, (0.04, 0.10, 0.16, 0.19), i) for i in range(6)] == pytest.approx(
         [0.0004, 0.0010, 0.0016, 0.0019, 0.0019, 0.0019]
     )
     # A rise that comes later starts its own count; one that is taken back gives the activity back with the same delay.
-    assert _frein([0.0, 0.01, 0.01], (0.04, 0.10), 2) == pytest.approx(0.0010)
-    assert _frein([0.01, 0.0, 0.0], (0.04, 0.10), 2) == pytest.approx(0.0)
-    assert _frein([0.01], (), 0) == 0
+    assert perte([0.0, 0.01, 0.01], (0.04, 0.10), 2) == pytest.approx(0.0010)
+    assert perte([0.01, 0.0, 0.0], (0.04, 0.10), 2) == pytest.approx(0.0)
+    assert perte([0.01], (), 0) == 0
 
     essai = lire_essai(FREIN)
     monde, annees, _ = lancer(essai)

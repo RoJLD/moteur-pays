@@ -9,7 +9,7 @@ import pytest
 
 from ecran.construire import ICI, construire_simulateur
 from ecran.simulateur import donnees_simulateur, reforme_js
-from modules.circuit.lecture import dette
+from modules.circuit.boucle import boucler, lien
 from modules.circuit.trimestre import RYTHMES, reperes
 from modules.menages.effets import apres_reactions, au_depart, economie, perdants, resumer
 from modules.menages.population import construire
@@ -83,10 +83,13 @@ def test_the_page_finds_the_same_activity_debt_and_households(donnees, tmp_path)
     pop = construire("fr")
     for r, js in zip(essais, lus, strict=True):
         annees, etats = activite(r)
-        for e, d, x in zip(etats, dette("fr", etats), js["activite"], strict=True):
-            for champ in ("pib", "emploi", "prix_consommation", "solde_public"):
+        fort = boucler("fr", etats, lien("haut"))[-1]
+        assert (js["haut"]["taux"], js["haut"]["frein"]) == pytest.approx((fort.taux, fort.frein), abs=1e-6)
+        for e, b, x in zip(etats, boucler("fr", etats), js["activite"], strict=True):
+            for champ in ("emploi", "prix_consommation", "solde_public"):
                 assert x[champ] == pytest.approx(getattr(e, champ), abs=1e-6)
-            assert (x["annee"], x["dette"]) == (d[0], pytest.approx(d[1], abs=1e-6))
+            assert x["annee"] == b.annee
+            assert [x[c] for c in ("pib", "dette", "taux", "frein")] == pytest.approx([b.pib, b.dette, b.taux, b.frein], abs=1e-6)
         anticipe = [(x["pib_dsge"], x["emploi_dsge"]) for x in js["activite"]]
         assert [v for x in anticipe for v in x] == pytest.approx([v for x in anticipee(r) for v in x], abs=1e-6)
         parts = r.montants(annees[-1])
@@ -160,7 +163,7 @@ def test_the_page_finds_the_same_cost_of_new_rules(donnees, tmp_path, reforme):
     assert js["postes"] == pytest.approx(cout.postes, abs=1e-3)
     assert (js["gagnants"], js["perdants"]) == pytest.approx((cout.gagnants, cout.perdants), abs=1e-3)
     annees, etats = activite(r)
-    assert [x["pib"] for x in js["r"]["activite"]] == pytest.approx([e.pib for e in etats], abs=1e-6)
+    assert [x["pib"] for x in js["r"]["activite"]] == pytest.approx([b.pib for b in boucler("fr", etats)], abs=1e-6)
     pop, parts = construire("fr"), r.montants(annees[-1])
     assert js["r"]["depart"] == pytest.approx([e.argent for e in au_depart(pop, parts)], abs=0.01)
     apres = apres_reactions(pop, economie(pop), etats[-1], parts)
