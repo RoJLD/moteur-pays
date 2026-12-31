@@ -114,7 +114,22 @@ def test_worlds_and_reforms_are_read_as_shocks():
     assert choc.demande["tous"][::4] == (-5.0, -4.0, -3.0) and "2028" in titre
     assert lire_options("fr", ["monde=choc-de-taux"])[1].taux == pytest.approx(2.0)
     _, choc, _, _ = lire_options("fr", ["reforme=reformes/tva-contre-prime.toml"])
-    assert len(choc.demande["tous"]) == 12
+    assert len(choc.demande["tous"]) == len(choc.travail) == len(choc.prix) == 12
+    assert set(choc.impot) == {0.0}
+    _, choc, _, titre = lire_options("fr", ["reforme=reformes/cotisations-contre-tva.toml"])
+    assert choc.travail[0] < choc.prix[0] < 0 and "Coût du travail" in titre  # firms keep part of the cut at first
+
+
+def test_cheaper_work_saves_firms_and_lower_prices_take_it_back():
+    normale = _an(SANS_CHOC, annee=1).defaillances
+    assert _an(Choc(travail=(-2.0,)), annee=1).defaillances < normale
+    assert _an(Choc(prix=(-2.0,)), annee=1).defaillances > normale
+    assert _an(Choc(travail=(0.0,), prix=(0.0,), impot=(0.0,))) == _an(SANS_CHOC)
+
+
+def test_a_cut_of_corporate_tax_hardly_reaches_firms_that_fail():
+    normale = _an(SANS_CHOC, annee=1).defaillances
+    assert _an(Choc(impot=(-20.0,)), annee=1).defaillances == pytest.approx(normale, rel=0.03)
 
 
 @pytest.mark.parametrize("options", [["choix"], ["controles"]])

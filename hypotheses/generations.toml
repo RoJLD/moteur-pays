@@ -91,3 +91,10 @@ valeur = 0.5
 plage = [-0.5, 1.5]
 origine = "étude"
 source = "Haut-commissariat, octobre 2026 ; plage choisie"
+
+[reaction_taux]
+nom = "Hausse du taux des nouveaux emprunts par point de PIB de dette au-dessus de 2025 (centièmes de point)"
+valeur = 0.0
+plage = [0.0, 3.0]
+origine = "choix"
+source = "0 : la projection du Haut-commissariat, retrouvée ici, garde un écart fixe entre taux et croissance, quelle que soit la dette. 3 : Commission européenne, 2021, voir reaction_taux dans revue.toml. Essayé le 31 décembre 2026 : dès 0,7, le déficit de 2050 sort de la tolérance ; à 3, la dette aussi. Ces études n'ont jamais vu une dette de 200 % du PIB"

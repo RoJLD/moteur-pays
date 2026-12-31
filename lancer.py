@@ -65,6 +65,7 @@ from modules.dette_publique.controles import bilan, controler, mention
 from modules.dette_publique.dynamique import Reglages, projeter
 from modules.dette_publique.parametres import ORIGINE, PERIMETRES, Parametres, lire_parametres
 from modules.dette_publique.scenarios import RACINE, au_taux_du_marche, base, charger_pack, lancer, multiplicateurs
+from modules.dette_publique.vieillissement import avec_vieillissement
 
 PAYS = sorted(p.parent.name for p in (RACINE / "packs").glob("*/pack.py"))
 SIGNES = {"ok": "passe", "echec": "ÉCHOUE", "absent": "à venir", "partiel": "incomplet"}
@@ -100,6 +101,13 @@ def afficher_scenario(chemin: Path, pays: str, p: Parametres) -> None:
         print(
             f"\nFil de l'eau au taux du marché de {m.mois[5:]}/{m.mois[:4]}, {_pourcent(m.taux)} au lieu de {_pourcent(suppose)} "
             f"dès {m.des} : {100 * au_marche.ratio:.0f} % en {fin.annee}, soit {_pourcent(au_marche.ratio - fin.ratio, 'pt', signe=True)}"
+        )
+
+    if vieux := avec_vieillissement(pays, p=p):
+        fin = r.reference[-1]
+        print(
+            f"Fil de l'eau avec le vieillissement, si rien n'est fait : {100 * vieux[-1].ratio:.0f} % en {fin.annee}, "
+            f"soit {_pourcent(vieux[-1].ratio - fin.ratio, 'pt', signe=True)}"
         )
 
 

@@ -3,7 +3,9 @@ from pathlib import Path
 import pytest
 
 from modules.equilibre.modele import Choc
+from modules.etages.essai import membres
 from modules.menages.effets import Part
+from modules.territoires.collectivites import ETAGES, depuis_dotations, depuis_etage, depuis_reforme, lieux
 from modules.territoires.commande import lancer_territoires
 from modules.territoires.lecture import (
     argent,
@@ -15,6 +17,7 @@ from modules.territoires.lecture import (
     grouper,
     periodes,
     region,
+    sens_de_l_activite,
 )
 from modules.territoires.modele import annees_emplois, emplois, lire_departements, masse, par_cinquiemes, partager
 from packs.ocde_branches import MENAGES, annee_des_emissions, emissions
@@ -122,7 +125,17 @@ def test_a_reform_is_read_with_its_measures():
 
 
 @pytest.mark.parametrize(
-    "options", [["bidule=1"], ["rendu"], ["liste"], ["tva=x"], ["tva:aises=1"], ["controles", "tva=1"], ["reforme=x.toml"]]
+    "options",
+    [
+        ["bidule=1"],
+        ["rendu"],
+        ["liste"],
+        ["tva=x"],
+        ["tva:aises=1"],
+        ["controles", "tva=1"],
+        ["reforme=x.toml"],
+        ["emploi=-1", "etage=x"],
+    ],
 )
 def test_a_wrong_option_is_refused(options, capsys):
     assert lancer_territoires(options) == 2
@@ -138,6 +151,9 @@ def test_a_wrong_option_is_refused(options, capsys):
         ["carbone=100", "rendu", "liste"],
         ["fonctionnement=-1"],
         ["cotisations_employeurs=1"],
+        ["emploi=-1"],
+        ["etage=scenarios/etages/tva-moins-10.toml"],
+        ["dotations=scenarios/dotations/fr-500-millions-vers-la-perequation.toml"],
         ["reforme=reformes/investir-par-l-impot-des-aises.toml"],
     ],
 )
@@ -145,3 +161,47 @@ def test_every_view_prints(options, capsys, monkeypatch):
     monkeypatch.chdir(RACINE)
     assert lancer_territoires(options) == 0
     assert len(capsys.readouterr().out) > 60
+
+
+def test_jobs_lost_by_the_country_are_all_lost_somewhere():
+    for x in (-1.0, 0.5):
+        e = effets([0.0] * 96, Choc(), x)
+        assert sum(y.emplois for y in e) == pytest.approx(x / 100 * sum(y.emplois_depart for y in e))
+        assert all(y.emplois * x > 0 for y in e)
+    perte = par_nom(effets([0.0] * 96, Choc(), -1.0))
+    assert perte["Vendée"].part_des_emplois < -1.2 < -0.9 < perte["Paris"].part_des_emplois  # factories against offices
+
+
+def test_the_total_of_the_country_tells_where_jobs_went():
+    recession, reprise, dernier = sens_de_l_activite()
+    assert recession.correlation > 0.5 and reprise.correlation > 0.3 and dernier.correlation > 0.2
+
+
+def test_every_local_authority_of_mainland_france_finds_its_department():
+    metropole = {d.code for d in lire_departements()}
+    for etage in ETAGES:
+        perdus = [m.nom for m in membres(etage) if not lieux(etage, m)]
+        outre_mer = {"Guadeloupe", "Reunion", "Mayotte"}
+        assert all(n in outre_mer or n.split()[-1] in {"101", "102", "103", "104", "106"} for n in perdus), etage
+        trouves = {c for m in membres(etage) for c in lieux(etage, m)}
+        assert metropole - trouves <= {"2A", "2B", "75"}
+
+
+def test_what_one_level_loses_is_what_its_departments_lose():
+    perdu, _ = depuis_etage(RACINE / "scenarios/etages/departements-tva-moins-10.toml")
+    avant = [m for m in membres("fr/etages/departements") if lieux("fr/etages/departements", m)]
+    assert sum(perdu.values()) == pytest.approx(-0.1 * sum(m.recus["tva"] for m in avant) / 1e6)
+
+
+def test_moving_grants_moves_little_money_in_all():
+    soldes, _ = depuis_dotations(RACINE / "scenarios/dotations/fr-500-millions-vers-la-perequation.toml")
+    assert abs(sum(soldes.values())) < 25  # what leaves for overseas
+    assert max(soldes.values()) > 5 > -5 > min(soldes.values())
+
+
+def test_a_reform_of_vat_reaches_local_budgets_and_one_without_it_barely():
+    hausse, sans = (
+        depuis_reforme(RACINE / f"reformes/{x}.toml") for x in ("cotisations-contre-tva", "investir-par-l-impot-des-aises")
+    )
+    assert sum(hausse.values()) > 4000
+    assert abs(sum(sans.values())) < 500

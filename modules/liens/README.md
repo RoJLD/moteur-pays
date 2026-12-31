@@ -34,6 +34,6 @@ judgements from 1 to 3: how much the answer would change, how much work it takes
 ## How far to trust it
 
 - A proof says that the result is imported, not that it is used well, nor that it changes the answer.
-- `effet` and `travail` are opinions. No link was tried before being written there.
+- `effet` and `travail` are opinions. A link that was tried and left out says so in its reason.
 - An institution without money is not always a gap: the Constitutional Council is paid through a budget line that names no one.
 - `aveux` looks for a few English phrases. It misses limits said otherwise, and keeps some sentences that are no gap.

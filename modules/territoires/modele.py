@@ -155,6 +155,37 @@ def partager(montant: float, poids: list[float]) -> list[float]:
     return [montant * p / total for p in poids]
 
 
+RECESSION = (2007, 2009)
+PUBLIQUES = (
+    "AZ",
+    "OZ",
+    "PZ",
+    "QA",
+    "QB",
+)  # farms, and branches where public employers weigh most: activity does not set their jobs
+
+
+@cache
+def profil(hausse: bool) -> dict[str, float]:
+    """How much each branch's jobs move when activity as a whole moves its own way.
+
+    Down: the branches that lost jobs between 2007 and 2009, each by what it lost. Up: every market branch alike. Of the shapes
+    tried, each is the one that told departments apart best over the past periods of that kind: see `sens_de_l_activite`.
+    """
+    if hausse:
+        return {b: float(b not in PUBLIQUES) for b in BRANCHES}
+    avant, apres = ({b: sum(e[b] for e in emplois(a).values()) for b in BRANCHES} for a in RECESSION)
+    return {b: max(0.0, 1 - apres[b] / n) if (n := avant[b]) else 0.0 for b in BRANCHES}
+
+
+def emplois_de_l_activite(variation: float, annee: int) -> dict[str, float]:
+    """{department: share of its jobs won or lost} when the country's jobs change by `variation`, as a share."""
+    lieux = variation_emplois(profil(variation > 0), annee)
+    n = {d: sum(e.values()) for d, e in emplois(annee).items()}
+    moyenne = sum(x * n[d] for d, x in lieux.items()) / sum(n.values())
+    return {d: variation * x / moyenne for d, x in lieux.items()}
+
+
 def variation_emplois(par_branche: dict[str, float], annee: int) -> dict[str, float]:
     """{department: share of its jobs won or lost} when each branch changes by the same share everywhere."""
     return {d: sum(n * par_branche.get(b, 0.0) for b, n in e.items()) / sum(e.values()) for d, e in emplois(annee).items()}

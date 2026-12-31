@@ -14,6 +14,7 @@ outils = [
     "montant", "Economie", "Etat", "Annee", "Depart", "Trajectoire", "Reglages", "Mesure", "Plan", "Part", "EN_ARGENT", "Fourchette",
     "Legislation", "lire_legislation", "Calcul", "lire_situation", "Projection", "Cout", "Effet", "Choc", "Choix", "TaxeCarbone",
     "ecoles", "multiplicateurs", "verifier", "loi_du_pays", "resumer", "perdants", "comportements",
+    "fiche", "lien", "lire", "lire_essai", "Membre", "perte", "raconter_retour",
 ]
 moteurs = [
     "aide_commerce", "attentes", "biens_communs", "branches", "circuit", "dette_publique", "dotations", "dsge", "equilibre", "etages",
@@ -25,6 +26,30 @@ moteurs = [
 
 [[liens]]
 lit = "circuit"
+de = ["monde"]
+quoi = "L'activité qu'un taux long plus haut retire"
+preuve = ["modules/circuit/boucle.py", "modules.monde.essai", "hypotheses"]
+
+[[liens]]
+lit = "territoires"
+de = ["etages"]
+quoi = "Ce que l'État verse aux départements, communes et régions"
+preuve = ["modules/territoires/collectivites.py", "modules.etages.essai", "lancer"]
+
+[[liens]]
+lit = "territoires"
+de = ["etages"]
+quoi = "Une réforme de la TVA dans les budgets locaux"
+preuve = ["modules/territoires/collectivites.py", "modules.etages.reforme", "appliquer"]
+
+[[liens]]
+lit = "etages"
+de = ["reformes"]
+quoi = "Une réforme chiffrée"
+preuve = ["modules/etages/reforme.py", "modules.reformes.reforme", "chiffree"]
+
+[[liens]]
+lit = "circuit"
 de = ["branches"]
 quoi = "Le poids et les achats des branches"
 preuve = ["modules/circuit/economie.py", "modules.branches.modele", "Modele"]
@@ -33,7 +58,7 @@ preuve = ["modules/circuit/economie.py", "modules.branches.modele", "Modele"]
 lit = "dette_publique"
 de = ["circuit"]
 quoi = "L'activité et le solde après une réforme"
-preuve = ["modules/circuit/lecture.py", "modules.dette_publique.dynamique", "projeter"]
+preuve = ["modules/circuit/boucle.py", "modules.dette_publique.dynamique", "projeter"]
 
 [[liens]]
 lit = "dsge"
@@ -237,7 +262,7 @@ preuve = ["modules/evaluation/lecture.py", "modules.reformes.reforme", "selon_le
 lit = "evaluation"
 de = ["circuit"]
 quoi = "La dette promise"
-preuve = ["modules/evaluation/lecture.py", "modules.circuit.lecture", "dette"]
+preuve = ["modules/evaluation/lecture.py", "modules.circuit.boucle", "boucler"]
 
 [[liens]]
 lit = "reformes"
@@ -255,7 +280,7 @@ preuve = ["modules/reformes/reforme.py", "modules.circuit.trimestre", "simuler_t
 lit = "reformes"
 de = ["circuit"]
 quoi = "La dette après la réforme"
-preuve = ["modules/reformes/commande.py", "modules.circuit.lecture", "dette"]
+preuve = ["modules/reformes/commande.py", "modules.circuit.boucle", "boucler"]
 
 [[liens]]
 lit = "reformes"
@@ -305,9 +330,7 @@ preuve = ["modules/reformes/commande.py", "modules.menages.population", "constru
 lit = "circuit"
 de = ["dette_publique", "plans"]
 quoi = "Des taux qui montent avec la dette et pèsent sur l'activité"
-pourquoi = "Une réforme non financée ne renchérit pas l'emprunt. Les plans le font déjà, avec des taux tirés de hypotheses/revue.toml."
-poids = 3
-effort = 2
+preuve = ["modules/circuit/boucle.py", "modules.plans.hypotheses", "revue"]
 
 [[liens]]
 lit = "circuit"
@@ -369,9 +392,7 @@ effort = 2
 lit = "dette_publique"
 de = ["generations"]
 quoi = "Le coût du vieillissement"
-pourquoi = "La projection de base garde un solde constant après 2027. Le vieillissement n'entre que dans les plans et dans l'horizon 2070."
-poids = 3
-effort = 1
+preuve = ["modules/dette_publique/vieillissement.py", "modules.generations.modele", "projeter"]
 
 [[liens]]
 lit = "dette_publique"
@@ -441,9 +462,9 @@ effort = 2
 lit = "generations"
 de = ["dette_publique", "plans"]
 quoi = "Des taux qui montent avec la dette"
-pourquoi = "À 200 ou 300 % du PIB, le taux ne bouge pas."
+pourquoi = "Essayé, laissé débranché : avec les taux des études, le déficit et la dette de 2050 s'écartent des chiffres publiés. L'option reaction_taux= l'essaie."
 poids = 3
-effort = 1
+effort = 3
 
 [[liens]]
 lit = "generations"
@@ -473,17 +494,13 @@ effort = 3
 lit = "territoires"
 de = ["circuit"]
 quoi = "Les emplois perdus quand l'activité recule"
-pourquoi = "Seuls les transferts entre branches comptent, avec un emploi total fixe : une récession ne touche aucun département."
-poids = 3
-effort = 1
+preuve = ["modules/territoires/lecture.py", "modules.reformes.reforme", "activite"]
 
 [[liens]]
 lit = "territoires"
 de = ["dotations", "etages"]
 quoi = "Les budgets des communes, départements et régions"
-pourquoi = "Une coupe de dotations se lit commune par commune, mais n'entre pas dans le gain ou la perte du département."
-poids = 3
-effort = 1
+preuve = ["modules/territoires/collectivites.py", "modules.dotations.repartition", "deplacer"]
 
 [[liens]]
 lit = "territoires"
@@ -505,9 +522,7 @@ effort = 2
 lit = "faillites"
 de = ["reformes"]
 quoi = "Les baisses de cotisations et d'impôts dans la trésorerie des entreprises"
-pourquoi = "Une réforme n'y passe que par l'activité : une baisse de cotisations ne sauve directement personne."
-poids = 3
-effort = 1
+preuve = ["modules/faillites/commande.py", "modules.circuit.economie", "lire_economie"]
 
 [[liens]]
 lit = "faillites"
@@ -577,9 +592,7 @@ effort = 1
 lit = "etages"
 de = ["circuit", "reformes"]
 quoi = "Ce qu'une réforme nationale fait aux recettes locales"
-pourquoi = "Les régions vivent d'une part de TVA : une baisse de TVA ne leur retire rien dans nos calculs."
-poids = 3
-effort = 1
+preuve = ["modules/etages/reforme.py", "modules.reformes.reforme", "activite"]
 
 [[liens]]
 lit = "dotations"

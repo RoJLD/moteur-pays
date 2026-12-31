@@ -5,7 +5,7 @@ python lancer.py faillites demande=-3                         # final demand 3 %
 python lancer.py faillites demande:construction=-10           # in one sector: who else falls
 python lancer.py faillites taux=2 banques=1                   # dearer loans, banks that lose a point of own funds
 python lancer.py faillites monde=recession                    # one of hypotheses/mondes, from the year it hits
-python lancer.py faillites reforme=reformes/tva-contre-prime.toml  # the activity that a reform brings or takes, from the circuit
+python lancer.py faillites reforme=reformes/tva-contre-prime.toml  # activity, wages, prices and levies on firms
 python lancer.py faillites demande=-3 decouvert=30            # another choice for this run
 python lancer.py faillites sensibilites                       # which choices matter most
 python lancer.py faillites choix
@@ -15,6 +15,8 @@ python lancer.py faillites controles
 from pathlib import Path
 
 from modules.branches.nombres import nombre
+from modules.circuit.economie import lire_economie
+from modules.circuit.modele import Economie, Etat
 from modules.faillites.lecture import ANNEES, controles, effets, jouer, moyenne, par_secteur, sensibilites
 from modules.faillites.modele import SANS_CHOC, Choc, Choix, lire_choix, lire_fiche, lire_reactions
 
@@ -25,6 +27,7 @@ EXEMPLES = (
     ("Prêts plus chers de 2 points", Choc(taux=2.0)),
     ("Banques : un point de fonds propres perdu", Choc(banques=1.0)),
 )
+PAR_LES_ENTREPRISES = ("cotisations_employeurs", "impot_societes")
 RECESSION = Choc({"tous": (-3.0,)})
 
 
@@ -98,16 +101,31 @@ def _monde(code: str) -> tuple[Choc, str]:
     return Choc({"tous": _trimestres(demande)}, taux=hausse), f"{m.nom}, à partir de {debut}. {m.description}"
 
 
+def _entreprises(mesures: dict[str, float], e: Etat, eco: Economie) -> tuple[float, float, float]:
+    """(cost of work, selling price, corporate tax) for firms, in %. Wages and prices are the circuit's: they give back part of a cut."""
+    travail = e.salaires - mesures.get("cotisations_employeurs", 0.0) / eco.remunerations
+    return travail, e.prix, -mesures.get("impot_societes", 0.0) / eco.impot_societes
+
+
 def _reforme(chemin: str) -> tuple[Choc, str]:
     from modules.reformes.reforme import activite, chiffree, lire_reforme
 
     r = chiffree(lire_reforme(Path(chemin)))[0]
+    eco = lire_economie(r.plan.pays)
     annees, etats = activite(r)
-    debut = next((i for i, e in enumerate(etats) if abs(e.pib) > 1e-9), 0)
-    serie = [e.pib for e in etats[debut : debut + ANNEES]]
-    lu = ", ".join(f"{_signe(x, 2)} % en {annees[debut + i]}" for i, x in enumerate(serie))
-    titre = f"{r.plan.nom}\nActivité lue par le circuit : {lu}. Coûts, impôts et salaires des entreprises ne changent pas ici"
-    return Choc({"tous": _trimestres(serie)}), titre
+    mesures = [{m: sum(p.montant for p in r.montants(a) if p.mesure == m) for m in PAR_LES_ENTREPRISES} for a in annees]
+    lues = [(e.pib, *_entreprises(m, e, eco)) for m, e in zip(mesures, etats, strict=True)]
+    debut = next((i for i, x in enumerate(lues) if any(abs(y) > 1e-9 for y in x)), 0)
+    pib, travail, prix, impot = (list(x) for x in zip(*lues[debut : debut + ANNEES], strict=True))
+
+    def dire(serie: list[float]) -> str:
+        return ", ".join(f"{_signe(x, 2)} % en {annees[debut + i]}" for i, x in enumerate(serie))
+
+    noms = {"Activité": pib, "Coût du travail": travail, "Prix de vente": prix, "Impôt sur les sociétés": impot}
+    lignes = [f"{nom} : {dire(x)}" for nom, x in noms.items() if any(abs(y) >= 0.005 for y in x)]
+    titre = f"{r.plan.nom}\nLu dans le circuit et appliqué à chaque entreprise\n" + "\n".join(f"  {x}" for x in lignes)
+    series = (_trimestres(x) for x in (travail, prix, impot))
+    return Choc({"tous": _trimestres(pib)}, **dict(zip(("travail", "prix", "impot"), series, strict=True))), titre
 
 
 def lire_options(pays: str, options: list[str]) -> tuple[str, Choc, dict[str, float], str]:

@@ -9,7 +9,7 @@ python lancer.py faillites demande=-3                         # final demand 3 %
 python lancer.py faillites demande:construction=-10           # in one sector: who else falls
 python lancer.py faillites taux=2 banques=1                   # dearer loans, banks that lose a point of own funds
 python lancer.py faillites monde=recession                    # one of hypotheses/mondes
-python lancer.py faillites reforme=reformes/tva-contre-prime.toml  # the activity a reform brings or takes, from the circuit
+python lancer.py faillites reforme=reformes/tva-contre-prime.toml  # activity, wages, prices and levies on firms
 python lancer.py faillites sensibilites                       # two minutes
 python lancer.py faillites choix
 python lancer.py faillites controles
@@ -34,5 +34,8 @@ payments, 8 in 100. Late payment itself, short of failure, is not in the model, 
 
 - Most behaviours are choices, not measures: see `hypotheses/faillites.toml`. The speed at which firms cut staff matters most.
 - Jobs lost do not reduce demand again: the circuit already counts it.
-- A reform is read through activity alone. Lower contributions or taxes on firms do not yet reach their cash here.
+- A reform reaches firms by four ways, all read in the circuit: activity, what work costs, selling prices, corporate tax. Every firm
+  gets the national figure, though a cut of contributions on low wages helps hotels more than offices. Its effect on failures has no
+  published figure to stand against; the controls above are of runs without a reform and did not move.
+- A cut of corporate tax saves almost no one here: a firm about to fail makes no profit to tax.
 - A loss of own funds by banks is brutal: refused firms find no other lender.

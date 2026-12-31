@@ -3,7 +3,8 @@
 Pieces that plug into the base: a macroeconomic model, taxes and benefits, public debt. One folder each.
 
 `dette_publique/` projects the public debt. Short debt follows the short rate at once; longer debt keeps its old coupons
-until it falls due, so a rate rise bites slowly. The primary balance is constant after the last targeted deficit. An effort
+until it falls due, so a rate rise bites slowly. The primary balance is constant after the last targeted deficit; for
+France, the same path with the cost of ageing (`vieillissement.py`, from `generations`) is printed beside it, 2 points of debt higher in 2035. An effort
 costs activity through one multiplier, and that loss is permanent, which is the unfavourable case. `placements` is what a country borrows
 beyond its deficit to hold assets; it is zero unless its calibration says otherwise. France's long rate is the Government's
 assumption, 4.3 % from 2027; the debt at the latest rate seen on the market (`marche_des`, read in the extract at each

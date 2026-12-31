@@ -141,6 +141,14 @@ def test_most_published_projections_are_found_and_the_misses_are_known():
     assert len([x for x in tous if not x.cale]) == 25
 
 
+def test_rates_that_follow_debt_were_tried_and_stay_out():
+    """Unlinked by default: published figures are found without it, and the deficit of 2050 is lost with the lowest study."""
+    sans, avec = P[2050], projeter("fr", lire_choix({"reaction_taux": 0.7}))[2050]
+    assert C.reaction_taux == 0
+    assert abs(-sans.solde - 8.2) < 0.5 < abs(-avec.solde - 8.2)
+    assert sans.solde_primaire == pytest.approx(avec.solde_primaire, abs=0.01) and avec.dette > sans.dette
+
+
 def test_choices_state_their_origin_and_stay_in_their_range():
     for r in lire_reactions().values():
         assert r.origine in {"étude", "calée", "choix", "loi"} and r.source
