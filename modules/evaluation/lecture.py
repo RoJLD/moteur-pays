@@ -47,15 +47,15 @@ def promettre(chemin: Path) -> tuple[str, str, tuple[Promesse, ...]]:
 
     The range covers every reading the engine has: the circuit, the model that looks ahead, and each school of thought.
     """
-    from modules.circuit.lecture import dette
+    from modules.circuit.boucle import boucler
     from modules.reformes.reforme import activite, anticipee, chiffree, lire_reforme, selon_les_ecoles
 
     r = chiffree(lire_reforme(chemin))[0]
     annees, etats = activite(r)
     lues = selon_les_ecoles(r).values()
-    fin, etat = annees[-1], etats[-1]
-    dettes = [dette(r.plan.pays, etats)[-1][1], *(d for _, d in lues)]
-    pibs = [etat.pib, anticipee(r)[-1][0], *(p for p, _ in lues)]
+    fin, etat, retour = annees[-1], etats[-1], boucler(r.plan.pays, etats)[-1]
+    dettes = [retour.dette, *(d for _, d in lues)]
+    pibs = [retour.pib, anticipee(r)[-1][0], *(p for p, _ in lues)]
 
     def promesse(code: str, nom: str, unite: str, valeurs: list[float]) -> Promesse:
         ronds = [round(v, 2) + 0.0 for v in valeurs]

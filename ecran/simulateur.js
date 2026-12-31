@@ -38,6 +38,20 @@ function partager(D, part) {
   return x.map((v) => (v * D.pib_menages) / 100 / total);
 }
 
+// Debt moves the State's long rate, which holds activity back, which adds to debt: modules/circuit/boucle.py.
+function boucler(D, activite, lien) {
+  const prix = activite.map((e) => (e.pib_valeur - e.pib) / 100), sans = projeter(D.depart, D.trajectoire);
+  const taux_long_an = prix.map(() => 0), pertes = prix.map(() => 0);
+  const solde_an = activite.map((e) => (e.solde_public - D.depart.recettes * e.pib) / 100);
+  const prix_an = prix.map((p, i) => (1 + p) / (1 + (i ? prix[i - 1] : 0)) - 1);
+  const endetter = () => projeter(D.depart, D.trajectoire, { solde_an, activite_an: activite.map((e, i) => e.pib / 100 - pertes[i]), prix_an, taux_long_an });
+  for (let i = 1; i < prix.length; i++) {
+    taux_long_an[i] = lien.reaction * (endetter()[i - 1].ratio - sans[i - 1].ratio);
+    for (let j = 1; j <= i; j++) pertes[i] += (taux_long_an[j] - taux_long_an[j - 1]) * lien.frein[Math.min(i - j, lien.frein.length - 1)];
+  }
+  return endetter().map((a, i) => ({ pib: activite[i].pib - 100 * pertes[i], dette: 100 * (a.ratio - sans[i].ratio), ratio: 100 * a.ratio, taux: 100 * taux_long_an[i], frein: -100 * pertes[i] }));
+}
+
 function reformer(D, mesures) {
   const annees = D.trajectoire.annees, T = annees.length, marches = marchesDe(D, mesures);
   const activite = annees.map((annee, t) => {
@@ -46,13 +60,8 @@ function reformer(D, mesures) {
       if (t >= m.an) for (const x in D.noyaux.activite[m.circuit]) e[x] += m.montant * D.noyaux.activite[m.circuit][x][t - m.an];
     return e;
   });
-  const prix = activite.map((e) => (e.pib_valeur - e.pib) / 100);
-  const solde_an = activite.map((e) => (e.solde_public - D.depart.recettes * e.pib) / 100);
-  const avec = projeter(D.depart, D.trajectoire, {
-    solde_an, activite_an: activite.map((e) => e.pib / 100), prix_an: prix.map((p, i) => (1 + p) / (1 + (i ? prix[i - 1] : 0)) - 1),
-  });
-  const sans = projeter(D.depart, D.trajectoire);
-  activite.forEach((e, i) => { e.dette = 100 * (avec[i].ratio - sans[i].ratio); e.ratio = 100 * avec[i].ratio; });
+  const haut = boucler(D, activite, D.lien_haut)[T - 1];
+  boucler(D, activite, D.lien).forEach((r, i) => Object.assign(activite[i], r));
 
   const depart = D.groupes.map(() => 0), apres = [...depart], services = [...depart];
   let cout = 0;
@@ -67,7 +76,7 @@ function reformer(D, mesures) {
       if (m.mesure === "fonctionnement") services[i] += m.montant * D.noyaux.services[i];
     });
   }
-  return { activite, cout, depart, apres, services };
+  return { activite, haut, cout, depart, apres, services };
 }
 
 // {fifth or kind: [euros a year per consumption unit, % of income]}. `champ`: 0 for the fifth, 1 for the kind.

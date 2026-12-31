@@ -124,7 +124,22 @@ Prices follow wages, not the passing gain in output per head that a boom brings,
 by the trend of productivity: `productivite_prix` in `hypotheses/circuit.toml`, 0 today, 1 for the old behaviour. With 1, prices
 fell when demand rose, exports held up, and the effect of public spending faded too late.
 
-Left out: central bank, interest rates that answer to debt, effect of wealth on spending, skills, public jobs apart from private
+### Debt, rates, activity
+
+`circuit/boucle.py` closes a loop around the circuit: a reform that is not paid for adds to debt, lenders ask for more, the higher
+rate holds activity back, and lost activity adds to debt. Both figures were already in the repository, read in studies and not
+fitted here: 0.03 point of rate for each point of GDP of debt, from 0 to 0.06 (`hypotheses/revue.toml`), and up to 0.19 % of GDP
+lost for each point on the long rate, from 0 to 0.5 (`hypotheses/monde.toml`, Banque de France).
+
+It is small over ten years. A corporate tax cut of 1 point of GDP adds 10.5 points of debt, 0.28 point of rate and takes away
+0.04 % of GDP; at the high end of both studies, 0.62 point and 0.26 %, which wipes out what the cut brought. The rate answers
+debt slowly and evenly: a sudden loss of confidence, as in Italy or Greece in 2011, is not in it.
+
+The drag is the answer of a whole model, demand included, so it is added to GDP and never sent back through the circuit. Jobs,
+prices and the balance before interest therefore leave it out, and so do the quarters. The controls above compare the circuit
+alone with Mésange, so this loop neither helps nor harms them: no published figure checks the loop as a whole.
+
+Left out: central bank, effect of wealth on spending, skills, public jobs apart from private
 ones, and what public investment adds to productivity.
 
 ## Who gains, who loses

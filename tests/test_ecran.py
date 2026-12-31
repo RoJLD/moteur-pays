@@ -14,7 +14,7 @@ from modules.dette_publique.scenarios import RACINE, base, charger_pack
 
 @pytest.mark.skipif(not shutil.which("node"), reason="needs Node.js")
 @pytest.mark.parametrize("pays", ["fr", "de", "it", "us", "kr", "jp", "br"])
-@pytest.mark.parametrize("x", [Reglages(), Reglages(2027, 0.02, -0.01, 2028, 0.007, 6, 0.9)])
+@pytest.mark.parametrize("x", [Reglages(), Reglages(2027, 0.02, -0.01, 2028, 0.007, 6, 0.9), Reglages(taux_long_an=(0.01,) * 30)])
 def test_the_browser_model_matches_python(pays, x):
     depart, trajectoire = base(pays)
     code = (ICI / "moteur.js").read_text(encoding="utf-8")
