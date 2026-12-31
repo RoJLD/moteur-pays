@@ -35,6 +35,7 @@ TACHES = {
     "editions_cartes": ("packs.cartes",),
     "exterieur": ("packs.fr.exterieur",),
     "economie": ("packs.fr.economie",),
+    "finance": ("packs.fr.finance",),
     "a_part": ("packs.fr.a_part",),
     "entre_branches": ("packs.fr.entre_branches",),
     "de": ("packs.de.extraire",),

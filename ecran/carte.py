@@ -20,7 +20,8 @@ Its `mots` are the words the page puts around them.
 
 `statut` is one of the codes of `packs/cartes/statuts.toml`. A `source` may name several, as in "a+b". `suivi` is false when a flow in and a flow out
 have no common pot between them: the page then follows none to the other side. `invite` is what the page says before a node is
-chosen, and `entetes` gives each year its title and the text under it. `details` belongs to the level's own panels, `panneaux` to
+chosen, and `entetes` gives each year its title and the text under it. `verbes` replaces the
+words said of a flow, for a level that shows what is held and owed. `details` belongs to the level's own panels, `panneaux` to
 the tables under it: see `ecran/panneaux.py`.
 """
 
@@ -38,6 +39,7 @@ from packs.cartes import par_statut, pour_la_page, statuts
 from packs.fr.argent_public import affectees, niveau_public
 from packs.fr.economie import niveau_economie
 from packs.fr.entre_branches import niveau_branche
+from packs.fr.finance import niveau_finance
 from packs.fr.un_service import niveau_service
 
 ICI = Path(__file__).parent
@@ -47,8 +49,8 @@ CHAMPS_NOEUD = {
 }  # fmt: skip
 # In the order of the zoom.
 LUS = {
-    "monde": niveau_monde, "economie": niveau_economie, "branche": niveau_branche, "public": niveau_public,
-    "service": niveau_service,
+    "monde": niveau_monde, "economie": niveau_economie, "branche": niveau_branche, "finance": niveau_finance,
+    "public": niveau_public, "service": niveau_service,
 }  # fmt: skip
 
 

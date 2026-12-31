@@ -87,3 +87,10 @@ nom = "Subventions de l'État aux associations, versées en 2020"
 source = "Annexe Effort financier de l'État en faveur des associations au projet de loi de finances pour 2022, data.economie.gouv.fr"
 etape = "execute"
 fichier = "budget/associations_2020.csv"
+
+# Copied by hand from the two press documents, once a year. The Banque de France rounds to the tenth of a billion.
+[jeux.finance_2025]
+nom = "Ce que la Banque de France et la Caisse des dépôts versent à l'État au titre de 2025"
+source = "Banque de France, Comprendre les comptes 2025 ; Caisse des dépôts, communiqué de presse des résultats 2025"
+etape = "execute"
+fichier = "finance/versements_2025.csv"

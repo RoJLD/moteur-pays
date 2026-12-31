@@ -4,7 +4,7 @@
 # Many article numbers were first written from memory. Checked since, on public pages that quote or sum them up: social
 # security L. 111-1 and L. 223-5; labour L. 5312-1, L. 5427-1 and L. 6121-2; education L. 213-2 and L. 214-6; transport
 # L. 1231-1; local government L. 2224-13 and L. 5210-1. The other articles of these codes, of the town planning code and of
-# the road code are still to be read. The rest comes from the pages named in `source`.
+# the road code are still to be read, and so are those of the European treaties on the ECB. The rest comes from the pages named in `source`.
 
 [echelons.europeen]
 nom = "Européen"
@@ -62,6 +62,17 @@ nom = "Collectivité territoriale"
 
 [natures.groupement]
 nom = "Groupement de collectivités"
+
+[natures.institution_financiere]
+nom = "Institution financière publique"
+
+[natures.entreprise_publique]
+nom = "Entreprise publique"
+
+[types_relation.detient]
+nom = "détient tout ou partie du capital de"
+inverse = "a pour actionnaire"
+sans_cycle = true
 
 [competences.norme]
 nom = "Loi et contrôle"
@@ -563,6 +574,70 @@ nom = "Maires"
 nature = "organe"
 echelon = "communal"
 source = "Code général des collectivités territoriales, art. L. 2122-1"
+
+[acteurs.bce]
+nom = "Banque centrale européenne"
+nature = "institution_financiere"
+echelon = "europeen"
+debut = 1998-06-01
+source = "Traité sur le fonctionnement de l'Union européenne, art. 282"
+
+[acteurs.banque_de_france]
+nom = "Banque de France"
+nature = "institution_financiere"
+echelon = "national"
+secteur = "S12"
+source = "Code monétaire et financier, art. L. 142-1"
+
+[acteurs.caisse_des_depots]
+nom = "Caisse des dépôts et consignations"
+secteur = "S12"
+nature = "institution_financiere"
+echelon = "national"
+debut = 1816-04-28
+source = "Code monétaire et financier, art. L. 518-2 ; loi du 28 avril 1816"
+
+# No sector: Insee counts its bank with finance and its public establishment with central government.
+[acteurs.bpifrance]
+nom = "Bpifrance"
+nature = "institution_financiere"
+echelon = "national"
+source = "Agence des participations de l'État, rapport de l'État actionnaire 2026"
+
+[acteurs.cades]
+nom = "Caisse d'amortissement de la dette sociale"
+nature = "caisse"
+echelon = "national"
+debut = 1996-01-24
+source = "Ordonnance n° 96-50 du 24 janvier 1996"
+
+[acteurs.agence_france_tresor]
+nom = "Agence France Trésor"
+nature = "organe"
+echelon = "national"
+source = "tresor.economie.gouv.fr, les services de la direction générale du Trésor"
+
+[acteurs.haut_conseil_finances_publiques]
+nom = "Haut Conseil des finances publiques"
+nature = "organe"
+echelon = "national"
+debut = 2012-12-17
+source = "Loi organique n° 2012-1403 du 17 décembre 2012"
+
+[acteurs.sncf]
+nom = "SNCF"
+secteur = "S11"
+nature = "entreprise_publique"
+echelon = "national"
+source = "Ordonnance n° 2019-552 du 3 juin 2019, art. 18"
+
+# Insee counts it with central government: list of the central bodies, 2023.
+[acteurs.sncf_reseau]
+nom = "SNCF Réseau"
+secteur = "S1311"
+nature = "entreprise_publique"
+echelon = "national"
+source = "Ordonnance n° 2019-552 du 3 juin 2019, art. 18"
 
 [[attributions]]
 acteur = "parlement"
@@ -1173,3 +1248,81 @@ type = "tutelle"
 de = "ministere_travail"
 vers = "france_travail"
 source = "Code du travail, art. L. 5312-1"
+
+[[relations]]
+type = "fait_partie_de"
+de = "bce"
+vers = "ue"
+source = "Traité sur l'Union européenne, art. 13"
+
+[[relations]]
+type = "detient"
+de = "banque_de_france"
+vers = "bce"
+source = "Protocole sur les statuts du Système européen de banques centrales, art. 28"
+
+[[relations]]
+type = "detient"
+de = "etat"
+vers = "banque_de_france"
+source = "Code monétaire et financier, art. L. 142-1"
+
+[[relations]]
+type = "controle"
+de = "parlement"
+vers = "caisse_des_depots"
+source = "Code monétaire et financier, art. L. 518-2"
+
+[[relations]]
+type = "detient"
+de = "etat"
+vers = "bpifrance"
+source = "Agence des participations de l'État, rapport de l'État actionnaire 2026"
+
+[[relations]]
+type = "detient"
+de = "caisse_des_depots"
+vers = "bpifrance"
+source = "Agence des participations de l'État, rapport de l'État actionnaire 2026"
+
+[[relations]]
+type = "fait_partie_de"
+de = "cades"
+vers = "securite_sociale"
+source = "Insee, secteur des administrations de sécurité sociale"
+
+[[relations]]
+type = "tutelle"
+de = "ministere_economie"
+vers = "cades"
+source = "vie-publique.fr, la Caisse d'amortissement de la dette sociale"
+
+[[relations]]
+type = "tutelle"
+de = "ministere_sante"
+vers = "cades"
+source = "vie-publique.fr, la Caisse d'amortissement de la dette sociale"
+
+[[relations]]
+type = "fait_partie_de"
+de = "agence_france_tresor"
+vers = "direction_generale_du_tresor"
+source = "tresor.economie.gouv.fr, les services de la direction générale du Trésor"
+
+[[relations]]
+type = "fait_partie_de"
+de = "haut_conseil_finances_publiques"
+vers = "etat"
+source = "Loi organique n° 2012-1403 du 17 décembre 2012"
+
+[[relations]]
+type = "detient"
+de = "etat"
+vers = "sncf"
+source = "Ordonnance n° 2019-552 du 3 juin 2019, art. 18"
+
+[[relations]]
+type = "detient"
+de = "sncf"
+vers = "sncf_reseau"
+source = "Ordonnance n° 2019-552 du 3 juin 2019, art. 18"

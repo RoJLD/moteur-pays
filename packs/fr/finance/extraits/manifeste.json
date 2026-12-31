@@ -1,0 +1,52 @@
+{
+  "avoirs": {
+    "titre": "Ce que la finance et les administrations possèdent et doivent, fin d'année, en M€",
+    "source": "BCE, ECB Data Portal, jeu QSA",
+    "producteur": "Banque de France",
+    "licence": "Réutilisation libre des statistiques du SEBC, source à citer et valeurs non modifiées : https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+    "url": "https://data-api.ecb.europa.eu/service/data/QSA/Q.N.FR.W0.S12+S121+S124+S128+S129+S12K+S12O+S13.S1.N.A+L.LE.F+F1+F2+F3+F4+F5+F51+F511+F512+F519+F6+F7+F8._Z+T._Z.XDC._T.S.V.N._T?startPeriod=2014-Q4&detail=dataonly&format=csvdata",
+    "extrait_le": "2026-12-30",
+    "observations": 2238,
+    "sha256": "4bdab30f0467d981e8a460e3e1d9f57b16b481ddc553f6c9ddb8da3d6e667ac2"
+  },
+  "operations": {
+    "titre": "Achats, emprunts (F) et changements de valeur (K) des administrations, par trimestre, en M€",
+    "source": "BCE, ECB Data Portal, jeu QSA",
+    "producteur": "Banque de France",
+    "licence": "Réutilisation libre des statistiques du SEBC, source à citer et valeurs non modifiées : https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+    "url": "https://data-api.ecb.europa.eu/service/data/QSA/Q.N.FR.W0.S13.S1.N.A+L.F+K.F+F1+F2+F3+F4+F5+F51+F511+F512+F519+F6+F7+F8._Z+T._Z.XDC._T.S.V.N._T?startPeriod=2014-Q4&detail=dataonly&format=csvdata",
+    "extrait_le": "2026-12-30",
+    "observations": 2392,
+    "sha256": "8c82ef85ede4b2b801f534962bf6645430431105f0d4568c6bf33406a8e0ae98"
+  },
+  "qui_a_qui": {
+    "titre": "Obligations et prêts de chaque acteur financier, par emprunteur, fin d'année, en M€",
+    "source": "BCE, ECB Data Portal, jeu QSA",
+    "producteur": "Banque de France",
+    "licence": "Réutilisation libre des statistiques du SEBC, source à citer et valeurs non modifiées : https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+    "url": "https://data-api.ecb.europa.eu/service/data/QSA/Q.N.FR.W2.S12+S121+S124+S128+S129+S12K+S12O+S13.S11+S12+S13+S1M.N.A.LE.F3+F4.T._Z.XDC._T.S.V.N._T?startPeriod=2014-Q4&detail=dataonly&format=csvdata https://data-api.ecb.europa.eu/service/data/QSA/Q.N.FR.W1.S12+S121+S124+S128+S129+S12K+S12O+S13.S1.N.A.LE.F3+F4.T._Z.XDC._T.S.V.N._T?startPeriod=2014-Q4&detail=dataonly&format=csvdata",
+    "extrait_le": "2026-12-30",
+    "observations": 862,
+    "sha256": "d1f3d9ac396fa5678d32fe321fadb00cfe14953c118d1eab700c23613b3ff97c"
+  },
+  "reels": {
+    "titre": "Ce que les administrations possèdent hors placements, fin d'année, en M€",
+    "source": "OCDE, jeu DF_TABLE9B",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC10@DF_TABLE9B,1.1/A.FRA.S13..........?startPeriod=2014&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-30",
+    "observations": 335,
+    "sha256": "e5b746f50b6b1df649170c02a04d6dc7baba7f31d17da024fd5c0ba79c0d6a62"
+  },
+  "etages": {
+    "titre": "Avoirs et dettes financiers de l'État, des collectivités locales et de la Sécurité sociale, fin d'année, en M€",
+    "source": "OCDE, jeu DF_T720GOV_A",
+    "producteur": "OCDE",
+    "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC20@DF_T720GOV_A,1.1/A..FRA..S13+S1311+S1313+S1314...A+L.LE.F._Z.XDC......?startPeriod=2014&dimensionAtObservation=AllDimensions",
+    "extrait_le": "2026-12-30",
+    "observations": 96,
+    "sha256": "1a2a57adb2cad5344d470d7d9506496ec1eb362206e8cfef1959f146947dfc29"
+  }
+}

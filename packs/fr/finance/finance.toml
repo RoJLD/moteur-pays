@@ -1,0 +1,170 @@
+# Finance and the public balance sheet on the map: who is drawn, what each owes and what each owns.
+#
+# The amounts are what stands at the end of the year, not what moved during it. Financial assets and debts are the ECB's
+# quarterly sector accounts (table QSA), what government owns besides is the OECD's balance sheet of non-financial assets.
+# The names, groups and notes are ours.
+#
+# `secteurs`: `plus` and `moins` are the codes added and taken away; with several, the amount is "calcule".
+# `postes`: one place on each side of the drawing. `codes` are instruments of the accounts. `detail` splits one when every
+# code of the sector publishes the split; otherwise the amount goes to `sans_detail`, named as such.
+
+titre = "La finance et ce que l'État possède"
+debut = "2014"  # one year before the first drawn, to say what changed
+invite = "Touchez un nom pour voir ce qu'il contient et son montant chaque année. Ici, rien ne circule : ce sont les avoirs et les dettes au 31 décembre, au prix du jour. Une même somme peut apparaître plusieurs fois, par exemple quand une banque dépose chez une autre."
+entete = "Fin {annee}, les administrations publiques possèdent {possede} milliards d'euros et en doivent {doit}"
+chapeau = "À gauche, ce que chacun doit, et à droite, ce qu'il possède. Les administrations comptent {batis} milliards de bâtiments, de routes et de terrains, qu'elles ne vendront pas pour rembourser, et {placements} milliards de placements, de prêts et d'argent en caisse. Leur dette est ici au prix du marché, impayés courants compris : elle dépasse celle de Maastricht, {maastricht} milliards."
+
+[verbes]
+recoit = "doit ou garde"
+verse = "possède"
+gauche = "Qui le doit ou le garde"
+droite = "Qui le possède"
+recu_par = "Dû ou gardé par"
+paye_par = "Possédé par"
+ouvrir = "Avoirs et dettes"
+contient = "Avoirs et dettes :"
+entre = "Ce qui est dû ou gardé"
+sort = "Ce qui est possédé"
+
+[secteurs]
+S13 = { nom = "Administrations publiques", plus = ["S13"], note = "État, collectivités locales, Sécurité sociale et leurs organismes." }
+S121 = { nom = "Banque de France", plus = ["S121"], note = "Elle doit surtout les dépôts que les banques gardent chez elle et les billets. Elle possède surtout des titres achetés pour la politique monétaire de la zone euro, et de l'or." }
+banques = { nom = "Banques", plus = ["S12K"], moins = ["S121"], note = "Caisse des dépôts et fonds monétaires compris : la source ne les sépare pas. Calculé en retirant la Banque de France de l'ensemble des institutions monétaires." }
+S124 = { nom = "Fonds de placement", plus = ["S124"], note = "Hors fonds monétaires, comptés avec les banques." }
+assurances = { nom = "Assurances et fonds de pension", plus = ["S128", "S129"], note = "Mutuelles comprises. Elles doivent surtout l'épargne des contrats d'assurance-vie." }
+S12O = { nom = "Autres sociétés financières", plus = ["S12O"], note = "Crédit à la consommation, titrisation, courtiers, holdings financières." }
+
+# The side "doit" is on the left, "possede" on the right.
+[groupes]
+actions = { doit = "Ce que valent ses propres actions", possede = "Actions et participations" }
+reels = "Bâtiments, routes, terrains et équipements"
+
+[postes.or]
+nom = "Or et réserves du FMI"
+codes = ["F1"]
+[postes.depots]
+nom = { doit = "Dépôts et billets", possede = "Argent en caisse et dépôts" }
+codes = ["F2"]
+note = "Pour les administrations, ce qu'elles doivent ainsi vient surtout des organismes qui déposent leur argent au Trésor."
+[postes.titres]
+nom = { doit = "Obligations et bons émis", possede = "Obligations et bons achetés" }
+codes = ["F3"]
+[postes.prets]
+nom = { doit = "Crédits à rembourser", possede = "Prêts accordés" }
+codes = ["F4"]
+[postes.actions]
+nom = { doit = "Ses propres actions", possede = "Actions et participations" }
+codes = ["F51"]
+groupe = "actions"
+detail = { F511 = "Actions cotées", F512 = "Actions non cotées", F519 = "Autres participations" }
+notes = { F519 = "Des parts dans des organismes qui n'ont pas d'actions, comme des établissements publics ou des organisations internationales." }
+sans_detail = "Actions, sans détail publié"
+[postes.fonds]
+nom = "Parts de fonds"
+codes = ["F52"]
+[postes.assurance]
+nom = "Assurance-vie, retraites et provisions"
+codes = ["F6"]
+[postes.derives]
+nom = "Produits dérivés"
+codes = ["F7"]
+note = "Des contrats dont la valeur suit un taux, une monnaie ou un prix. Les deux côtés se compensent presque."
+[postes.autres]
+nom = { doit = "Factures et impôts à régler", possede = "Factures et impôts à recevoir" }
+codes = ["F8"]
+note = "Ce qui est dû mais pas encore payé, à la date des comptes."
+
+# What closes the two sides.
+[solde]
+doit = { nom = "Ce qui reste une fois les dettes payées", note = "Ce que l'acteur possède, moins ce qu'il doit. Hors bâtiments pour la finance." }
+possede = { nom = "Dettes sans placement en face", note = "Ce que l'acteur doit dépasse ce qu'il a placé. Ses propres actions sont comptées parmi ses dettes, alors que ses bâtiments ne sont pas comptés à droite." }
+
+# What government owns besides its placements. `NN` is the published total.
+[reels]
+secteur = "S13"
+total = "NN"
+[reels.postes]
+N211N = { nom = "Terrains", note = "Surtout le sol sous les bâtiments et les routes. Une estimation de l'Insee, très sensible au prix de l'immobilier." }
+N1122N = { nom = "Routes, ponts, réseaux et autres ouvrages" }
+N1121N = { nom = "Bâtiments", note = "Écoles, hôpitaux, bureaux. Hors logements." }
+N111N = { nom = "Logements", note = "Ceux des administrations. Les offices HLM sont comptés avec les entreprises." }
+N117N = { nom = "Recherche et logiciels" }
+N11MN = { nom = "Machines, véhicules et armes" }
+N12N = { nom = "Stocks" }
+[reels.reste]
+nom = "Autres richesses naturelles"
+
+[tables]
+reels = { titre = "Ce que les administrations possèdent hors placements, fin d'année, en M€", jeu = "OECD.SDD.NAD,DSD_NASEC10@DF_TABLE9B,1.1", cle = "A.{{pays}}.S13.........." }
+etages = { titre = "Avoirs et dettes financiers de l'État, des collectivités locales et de la Sécurité sociale, fin d'année, en M€", jeu = "OECD.SDD.NAD,DSD_NASEC20@DF_T720GOV_A,1.1", cle = "A..{{pays}}..S13+S1311+S1313+S1314...A+L.LE.F._Z.XDC......" }
+
+[etages]
+S1311 = "État et ses organismes"
+S1313 = "Collectivités locales et leurs organismes"
+S1314 = "Sécurité sociale, hôpitaux et assurance chômage"
+
+# Who holds the public debt, in the Maastricht definition: the ECB's codes of (area, sector).
+[creanciers]
+W1_S1 = "Créanciers installés à l'étranger"
+W2_S12T = "Banques françaises"
+W2_S121 = "Banque de France"
+W2_S12P = "Assurances et fonds français"
+W2_S1U = "Entreprises, ménages et associations"
+
+# To whom each financial actor lends, bonds and credits added up. The Banque de France is not published apart here.
+[preteurs]
+S12K = "Banques et Banque de France"
+S128_S129 = "Assurances et pensions"
+S124 = "Fonds de placement"
+S12O = "Autres"
+[emprunteurs]
+W2_S1M = "Ménages et associations"
+W2_S11 = "Entreprises"
+W2_S13 = "Administrations publiques"
+W2_S12 = "Banques, fonds et assurances"
+W1_S1 = "Étranger"
+
+[panneaux.bilan]
+titre = "Ce qui a changé pour les administrations en {annee}"
+texte = "Un avoir ou une dette bouge pour deux raisons : on achète, prête ou emprunte, ou bien son prix change. Une baisse des taux renchérit la dette sans qu'un euro de plus soit emprunté."
+note = "Pour les bâtiments, les routes et les terrains, la source lue ne sépare pas les deux raisons. "
+colonnes = ["Ce que c'est", "Au début de l'année", "Achats, prêts ou emprunts nets", "Prix et autres changements", "À la fin de l'année"]
+doit = "Dette : {nom}"
+total_possede = "Tout ce qu'elles possèdent"
+total_doit = "Tout ce qu'elles doivent"
+reste = "Ce qui reste une fois les dettes payées"
+source = "avoirs+operations+reels"
+
+[panneaux.hausse]
+titre = "Pourquoi la dette publique monte plus ou moins que le déficit"
+texte = "Dette au sens de Maastricht. L'État emprunte pour couvrir son déficit, mais aussi pour garder de l'argent en caisse, prêter ou prendre des participations. À l'inverse, il peut puiser dans sa caisse au lieu d'emprunter."
+note = "Le déficit est retrouvé en retirant de la hausse l'écart publié par la BCE. Les dépôts, prêts et participations sont ceux de l'année, achats moins ventes. Ils n'expliquent pas tout l'écart : il tient aussi aux primes d'émission et aux factures en attente. "
+colonnes = ["Année", "Dette en fin d'année", "Hausse", "Déficit", "Le reste", "Dépôts en plus", "Prêts en plus", "Actions et fonds en plus"]
+instruments = ["F2", "F4", "F5"]
+source = "dette+ajustement+operations"
+
+[panneaux.creanciers]
+titre = "À qui la dette publique est due, fin {annee}"
+texte = "Dette au sens de Maastricht, à sa valeur de remboursement. La Banque de France en détient une part depuis les achats de la zone euro : l'État lui verse des intérêts, et elle lui verse ses bénéfices quand elle en fait."
+note = "La source dit où le créancier est installé, pas qui possède l'argent au bout de la chaîne. "
+colonnes = ["Créancier", "Montant", "Un an avant", "Part"]
+source = "dette"
+
+[panneaux.etages]
+titre = "Quel étage doit et possède quoi, fin {annee}"
+texte = "Placements et dettes, sans les bâtiments ni les terrains, qui ne sont publiés que pour l'ensemble."
+note = "Ce que les étages se doivent entre eux est compté des deux côtés. "
+colonnes = ["Étage", "Doit", "Possède en placements", "Écart"]
+source = "etages"
+
+[panneaux.prets]
+titre = "À qui la finance prête, fin {annee}"
+texte = "Crédits et obligations ensemble, au prix du marché. C'est par là que l'épargne devient un prêt immobilier, un investissement ou de la dette publique."
+note = "La Banque de France n'est pas publiée à part dans ce tableau. Les actions n'y sont pas : elles ne se remboursent pas. "
+colonne = "Emprunteur"
+source = "qui_a_qui"
+
+[absents]
+"Les banques sans les fonds monétaires" = "La source lue ne publie que l'ensemble des institutions monétaires. Nous en retirons la Banque de France, pas les fonds monétaires."
+"Les bâtiments de l'État et des collectivités, séparément" = "La source ne donne que le total de toutes les administrations."
+"Les engagements" = "Les retraites promises aux fonctionnaires et les garanties données par l'État ne sont pas des dettes dans les comptes nationaux : elles n'apparaissent pas ici."
