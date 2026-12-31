@@ -368,9 +368,10 @@ effort = 3
 lit = "circuit"
 de = ["equilibre", "branches"]
 quoi = "Le prix de l'énergie et la taxe carbone"
-pourquoi = "Un pétrole plus cher se calcule branche par branche, sans jamais atteindre les prix ni la croissance du circuit."
+pourquoi = "Un pétrole plus cher se calcule branche par branche, puis atteint les prix, l'activité et la dette."
 poids = 3
 effort = 2
+preuve = ["modules/circuit/energie.py", "modules.branches.prix", "repercuter"]
 
 [[liens]]
 lit = "circuit"

@@ -110,6 +110,16 @@ class Economie:
 
 
 @dataclass(frozen=True)
+class Rencherissement:
+    """Energy that costs more, in points of GDP before any reaction: see energie.py. Quantities do not answer its price."""
+
+    usages: dict[str, float]  # what each use pays more once sellers have passed it on, VAT included
+    facture: float = 0.0  # paid abroad for the same imports
+    taxe: float = 0.0  # paid to government on emissions
+    tva: float = 0.0
+
+
+@dataclass(frozen=True)
 class Etat:
     """One year, as departures from the baseline."""
 
@@ -127,6 +137,7 @@ class Etat:
     indexation: float = 0.0  # gap between consumer and producer prices that wages still follow
     salaires_impot: float = 0.0  # part of `salaires` that follows the tax households pay on them
     prix_tva: float = 0.0  # part of a VAT change already in prices
+    energie_repercutee: float = 0.0  # share of dearer energy already in prices
     competitivite: float = 0.0  # export prices, as buyers abroad have come to feel them
     substitution_importations: float = 0.0
     commandes: float = 0.0  # investment that past growth called for and that is not spent yet, in %
@@ -149,9 +160,19 @@ def _vers(depuis: float, cible: float, vitesse: float) -> float:
     return depuis + vitesse * (cible - depuis)
 
 
-def annee_suivante(eco: Economie, c: Comportements, avant: Etat, m: dict[str, float], taux: float = 0.0) -> Etat:
+def annee_suivante(
+    eco: Economie,
+    c: Comportements,
+    avant: Etat,
+    m: dict[str, float],
+    taux: float = 0.0,
+    energie: Rencherissement | None = None,
+) -> Etat:
     """`m`: the measures in force, in points of GDP before any reaction. A positive one costs the public purse."""
     tva = _vers(avant.prix_tva, -m["tva"] / eco.uses["menages"], c.vitesse_tva)
+    # Sellers pay dearer energy at once and pass it on at the pace of VAT: until then their profits bear it.
+    repercutee = _vers(avant.energie_repercutee, 1.0, c.vitesse_tva) if energie else 0.0
+    hausse = {u: repercutee * x for u, x in energie.usages.items()} if energie else {}
     cotisations = -m["cotisations_employeurs"] / eco.remunerations  # % of labour cost
     capital = -m["impot_societes"] / eco.profits  # % of what capital earns before tax
     # Employees bargain over what is left after tax: a cut is slowly shared with employers.
@@ -167,12 +188,14 @@ def annee_suivante(eco: Economie, c: Comportements, avant: Etat, m: dict[str, fl
         salaires = _vers(avant.salaires - avant.salaires_impot, cible, c.vitesse_salaires) + impot
         cout = salaires + cotisations
         prix = _vers(avant.prix, cout - c.productivite_prix * productivite, c.vitesse_prix)
-        prix_uses = {u: (1 - eco.importe[u]) * prix for u in eco.uses}  # import prices do not move
+        prix_uses = {u: (1 - eco.importe[u]) * prix for u in eco.uses}  # only the price of imported energy moves
+        for u, x in hausse.items():
+            prix_uses[u] += x / eco.uses[u]
         prix_uses["menages"] += tva
         prix_uses["exportations"] *= 1 - c.prix_etranger
         emploi = _vers(avant.emploi, e.pib - c.substitution * (cout - prix), c.vitesse_emploi)
 
-        flux = _flux(eco, m, e, emploi, chomage, salaires, prix, prix_uses)
+        flux = _flux(eco, m, e, emploi, chomage, salaires, prix, prix_uses, energie, repercutee)
         revenu = sum(x if vers == "S1M" else -x for de, vers, quoi, x in flux if "S1M" in (de, vers) and quoi not in ACHATS)
         reel = revenu / eco.revenu_menages - prix_uses["menages"]
         consommation = _vers(avant.consommation, c.revenu_consommation * reel, c.vitesse_consommation)
@@ -197,6 +220,7 @@ def annee_suivante(eco: Economie, c: Comportements, avant: Etat, m: dict[str, fl
             indexation=indexation,
             salaires_impot=impot,
             prix_tva=tva,
+            energie_repercutee=repercutee,
             competitivite=competitivite,
             substitution_importations=substitution,
             commandes=(1 - c.part_accelerateur) * commandes,
@@ -214,7 +238,7 @@ def annee_suivante(eco: Economie, c: Comportements, avant: Etat, m: dict[str, fl
         raise RuntimeError("the year does not settle: the behaviours amplify each other")
     interets = {s: taux * p for s, p in avant.patrimoine.items()}
     par_banques = tuple(("S12", s, "intérêts", x) for s, x in interets.items() if s != "S12")
-    flux = _flux(eco, m, e, e.emploi, e.chomage, e.salaires, e.prix, prix_uses) + par_banques
+    flux = _flux(eco, m, e, e.emploi, e.chomage, e.salaires, e.prix, prix_uses, energie, repercutee) + par_banques
     soldes = {s: sum(x for _, v, _, x in flux if v == s) - sum(x for d, _, _, x in flux if d == s) for s in avant.soldes}
     return replace(
         e,
@@ -222,7 +246,9 @@ def annee_suivante(eco: Economie, c: Comportements, avant: Etat, m: dict[str, fl
         soldes=soldes,
         interets=interets,
         patrimoine={s: avant.patrimoine[s] + x for s, x in soldes.items()},
-        pib_valeur=sum(_volumes(eco, m, e)[u] + eco.uses[u] * prix_uses[u] for u in eco.uses) - eco.importations * e.importations,
+        pib_valeur=sum(_volumes(eco, m, e)[u] + eco.uses[u] * prix_uses[u] for u in eco.uses)
+        - eco.importations * e.importations
+        - (energie.facture if energie else 0.0),
     )
 
 
@@ -238,7 +264,9 @@ def _volumes(eco: Economie, m: dict[str, float], e: Etat) -> dict[str, float]:
     }
 
 
-def _flux(eco, m, e: Etat, emploi, chomage, salaires, prix, prix_uses) -> tuple[tuple[str, str, str, float], ...]:
+def _flux(
+    eco, m, e: Etat, emploi, chomage, salaires, prix, prix_uses, energie=None, repercutee=0.0
+) -> tuple[tuple[str, str, str, float], ...]:
     """Who pays what to whom. Producers sell everything, public services included, and pay wages, taxes and imports.
 
     What firms invest is bought from other firms, so it leaves no flow of its own. Its imports and wages are in the others.
@@ -246,11 +274,16 @@ def _flux(eco, m, e: Etat, emploi, chomage, salaires, prix, prix_uses) -> tuple[
     volumes = _volumes(eco, m, e)
     valeur = {u: volumes[u] + eco.uses[u] * prix_uses[u] for u in eco.uses}
     importe = sum(eco.importe[u] * v for u, v in volumes.items()) + eco.importations * e.substitution_importations
+    en = energie or Rencherissement({})
+    importe += en.facture
     masse, activite = salaires + emploi, e.pib + prix
     taxes = sum(eco.taxe[u] * v for u, v in valeur.items()) - m["tva"]
+    # A duty is so much a litre: on dearer energy, only VAT rises, and it is counted apart.
+    taxes += repercutee * (en.tva - sum(eco.taxe[u] * x for u, x in en.usages.items()))
     bruts, autres = eco.salaires_bruts * masse, eco.autres_revenus * activite
     cotisations = eco.cotisations_employeurs * masse - m["cotisations_employeurs"]
-    profits = sum(valeur.values()) - importe - taxes - bruts - cotisations - autres
+    profits = sum(valeur.values()) - importe - taxes - en.taxe - bruts - cotisations - autres
+    taxe = (("S11", "S13", "taxe carbone", en.taxe),) if en.taxe else ()
     return (
         ("S1M", "S11", "consommation", valeur["menages"]),
         ("S1M", "S11", "logements neufs", valeur["logement"]),
@@ -265,16 +298,24 @@ def _flux(eco, m, e: Etat, emploi, chomage, salaires, prix, prix_uses) -> tuple[
         ("S11", "S13", "impôt sur les sociétés", eco.impot_societes / eco.profits * profits - m["impot_societes"]),
         ("S13", "S1M", "prestations", eco.prestations * prix_uses["menages"] + eco.indemnisation * chomage + m["prestations"]),
         ("S1M", "S13", "impôts et cotisations des ménages", eco.taux_menages * (bruts + autres) - m["impot_menages"]),
+        *taxe,
     )
 
 
-def simuler(eco: Economie, c: Comportements, mesures: dict[str, tuple[float, ...]], annees: int, taux: float = 0.0) -> list[Etat]:
-    """`mesures`: points of GDP each year, cumulated; the last value holds."""
+def simuler(
+    eco: Economie,
+    c: Comportements,
+    mesures: dict[str, tuple[float, ...]],
+    annees: int,
+    taux: float = 0.0,
+    energie: Rencherissement | None = None,
+) -> list[Etat]:
+    """`mesures`: points of GDP each year, cumulated; the last value holds. `energie` costs more from the first year, for good."""
     if inconnues := set(mesures) - set(MESURES):
         raise ValueError(f"unknown measures: {', '.join(sorted(inconnues))}, choose among {', '.join(MESURES)}")
     etat, sortie = REPOS, []
     for i in range(annees):
-        etat = annee_suivante(eco, c, etat, {k: _an(mesures.get(k, ()), i) for k in MESURES}, taux)
+        etat = annee_suivante(eco, c, etat, {k: _an(mesures.get(k, ()), i) for k in MESURES}, taux, energie)
         sortie.append(etat)
     return sortie
 

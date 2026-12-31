@@ -66,6 +66,8 @@ python lancer.py circuit                              # seven measures, 1 point 
 python lancer.py circuit cotisations_employeurs       # year by year, debt included, and who pays whom
 python lancer.py circuit tva=-0.5 prestations=0.5     # several at once; a negative amount brings money in
 python lancer.py circuit tva retour_au_travail=0.6    # another reaction for this run
+python lancer.py circuit energie=petrole-plus-10-euros.toml   # dearer energy or a carbon tax, from scenarios/branches
+python lancer.py circuit energie controles            # the same, against Mésange
 python lancer.py circuit reactions                    # the 22 reactions, their ranges and sources
 python lancer.py circuit controles
 ```
@@ -95,6 +97,23 @@ does not find. The pull of unemployment on wages was also misread until 2026-12-
 After ten years the effect of a VAT cut fades here, to 0.32 % of GDP after twenty and 0.17 after thirty, while Mésange keeps 0.7. There,
 VAT also weighs on what firms invest, and the cost of capital on prices. Tried here, that channel mends VAT but takes lower employer
 contributions further from Mésange, so it is left out.
+
+### Dearer energy
+
+`circuit/energie.py` takes the first-round bill from `branches/prix.py`: who pays more for dearer oil or a carbon tax, use by use.
+What goes abroad leaves the circuit, a tax reaches government, and sellers pass the cost on at the pace of VAT, `vitesse_tva`,
+their profits bearing it until then. Spending, jobs, wages and trade then answer as they do to any measure. For 10 euros more a
+barrel: prices 0.27 % up in the second year, GDP 0.17 % down in the fifth, debt 1.9 points of GDP up after ten.
+
+These are low figures. No speed or reaction was changed for energy, and Mésange 2017 publishes both shocks
+(`hypotheses/circuit_energie.toml`, written down before the first run). The signs agree everywhere. At the usual margin, 0.3 for 1
+point of GDP, so 0.06 for this rise in oil, 6 of 10 GDP figures pass, 6 of 10 public balances and none of 10 consumer prices.
+GDP falls by half to nine tenths of what Mésange finds, prices rise by about 60 % of it in the first years and much less in the tenth.
+The known part of the gap: the branch table has foreign customers pay over a quarter of the oil bill and households under two thirds, while in
+Mésange households' prices alone take up nearly all of it. Passing it all on in the first year mends little. So read them as a floor.
+
+Nobody burns less because energy costs more, other countries do not react, and the quarters do not see energy. The simulator and
+the reforms do not offer it yet. A carbon tax follows the VAT setting of its own scenario file, none for the one given here.
 
 ### Quarter by quarter
 
