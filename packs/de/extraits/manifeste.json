@@ -95,8 +95,8 @@
     "producteur": "BCE",
     "licence": "Réutilisation libre des statistiques du SEBC, source à citer et valeurs non modifiées : https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
     "url": "https://data-api.ecb.europa.eu/service/data/EST/B.EU000A2X2A25.WT?startPeriod=2025-01-01&detail=dataonly&format=csvdata",
-    "extrait_le": "2026-12-26",
-    "observations": 506,
-    "sha256": "011cdf57325a8fce7a2e314c292977f4e6530772c92ed948af8332501f06c6d7"
+    "extrait_le": "2027-01-01",
+    "observations": 510,
+    "sha256": "ec8e71f440682803a3710f006f7f0f09b2ee41d722cecc00a917d19aafb9e095"
   }
 }

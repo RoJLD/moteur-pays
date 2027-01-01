@@ -13,9 +13,9 @@
     "source": "https://data.economie.gouv.fr/explore/dataset/plf25-donnees-de-l-annexe-jaune-effort-financier-de-l-etat-en-faveur-des-associations/",
     "licence": "Licence Ouverte 2.0",
     "producteur": "Ministère de l'Économie et des Finances",
-    "extrait_le": "2026-12-30",
+    "extrait_le": "2027-01-01",
     "observations": 45007,
-    "sha256": "46d73e7c0ebb3d971a99caa4c4fbad7b09b922e1b51c301ccd7ba62a65b4636e"
+    "sha256": "fafdb6a38d757c51c33528c0769281a16efdab1c9d84698d58b4a31bf7bc60c1"
   },
   "reste_du_monde": {
     "titre": "Échanges de la France avec le reste du monde dans les comptes nationaux, annuel",

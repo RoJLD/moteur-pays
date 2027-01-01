@@ -27,6 +27,40 @@
           "estime": 0.016912
         }
       }
+    },
+    {
+      "le": "2027-01-01",
+      "niveaux": {
+        "monde": {
+          "publie": 0.479516,
+          "calcule": 0.219682,
+          "estime": 0.297464,
+          "inconnu": 0.003338
+        },
+        "economie": {
+          "publie": 0.984528,
+          "calcule": 0.015472
+        },
+        "branche": {
+          "publie": 0.742665,
+          "calcule": 0.257335
+        },
+        "finance": {
+          "publie": 0.305733,
+          "calcule": 0.694267
+        },
+        "public": {
+          "publie": 0.940555,
+          "calcule": 0.059268,
+          "inconnu": 0.000176
+        },
+        "service": {
+          "publie": 0.683691,
+          "prevu": 0.268633,
+          "calcule": 0.035702,
+          "estime": 0.011974
+        }
+      }
     }
   ]
 }
