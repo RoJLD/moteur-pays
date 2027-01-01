@@ -65,8 +65,8 @@
     "producteur": "OCDE",
     "licence": "CC BY 4.0, source à citer : https://www.oecd.org/en/about/terms-conditions.html",
     "url": "https://sdmx.oecd.org/public/rest/data/",
-    "extrait_le": "2026-12-26",
+    "extrait_le": "2027-01-01",
     "observations": 297,
-    "sha256": "ca0e481ca5252845db5c9a0d56a8c3a110806ed6824238222012abe3645213d9"
+    "sha256": "ec2a7b5a2d941a172ae888ae890f2031e2261f60b2ad2ca6f6416a8e5a2e169a"
   }
 }

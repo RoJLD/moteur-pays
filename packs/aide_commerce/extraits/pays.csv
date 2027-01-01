@@ -1,298 +1,298 @@
 CODE,NOM
-1UN004,FIDA
-1UN014,PNUD
-1UN017,FNUAP
-1UN018,HCR
+1UN004,IFAD
+1UN014,UNDP
+1UN017,UNFPA
+1UN018,UNHCR
 1UN019,UNICEF
 1UN022,UNRWA
-1UN024,PAM
-1UN999,ONU Autre
-4EU002,CE
-4EU003,FED
-5AFDB001,Banque Africaine de développement [BAfD]
-5AFDB002,Fonds Africaine de développement [FAfD]
-5ASDB01,Banque Asiatique de développement [BAsD]
-5ASDB02,BAsD fonds spéciaux
-5IDB001,Banque Interaméricaine de développement [BID]
-5IMF01,Fond monétaire international [FMI]
-5RDB003,Banque centraméricaine d'intégration économique [BCIE]
-5RDB004,Banque de développement des Caraïbes [BDC]
-5RDB999,Banques rég. Autre
-5WB001,Banque internationale pour la reconstruction et le développement [BIRD]
-5WB002,Association internationale de développement [IDA]
-5WB003,IDA-IADM
-5WBG002,Société financière international [SFI]
-5WBG003,"Banque mondiale, autre (AMC)"
-9OTH998,Multilatéral Autre
-A,Amérique
-A3,Amérique Centrale
-A3_X,Amérique Centrale non spécifié
-A4,Caraïbes
-A4_X,Caraïbes non spécifié
-A5,Amérique Centrale et Caraïbes
-A5_X,Amérique Centrale et Caraïbes non spécifié
-A7,Amérique du Sud
-A7_X,Amérique du Sud non spécifié
+1UN024,WFP
+1UN999,Other UN
+4EU002,European Commission [EC]
+4EU003,European Development Fund [EDF]
+5AFDB001,African Development Bank [AfDB]
+5AFDB002,African Development Fund [AfDF]
+5ASDB01,Asian Development Bank [AsDB]
+5ASDB02,AsDB Special Funds
+5IDB001,Inter-American Development Bank [IDB]
+5IMF01,International Monetary Fund [IMF]
+5RDB003,Central American Bank for Economic Integration [CABEI]
+5RDB004,Caribbean Development Bank [CarDB]
+5RDB999,Other Regional Banks
+5WB001,International Bank for Reconstruction and Development [IBRD]
+5WB002,International Development Association [IDA]
+5WB003,IDA-MDRI
+5WBG002,International Finance Corporation [IFC]
+5WBG003,Other World Bank (AMCs)
+9OTH998,Other Multilateral
+A,America
+A3,Central America
+A3_X,Central America unspecified
+A4,Caribbean
+A4_X,Caribbean unspecified
+A5,Central America and the Caribbean
+A5_X,Central America and the Caribbean unspecified
+A7,South America
+A7_X,South America unspecified
 ABW,Aruba
 ACP,ACP
 AFG,Afghanistan
 AGO,Angola
-ALB,Albanie
-ALLMR,Tous receveurs multilateraux
-ALLR,Tous receveurs
-AND,Andorre
-ARE,Émirats arabes unis
-ARG,Argentine
-ARM,Arménie
-ATG,Antigua-et-Barbuda
-AUS,Australie
-AUT,Autriche
-AZE,Azerbaïdjan
-A_X,Amérique non spécifié
+ALB,Albania
+ALLMR,All multilateral recipients
+ALLR,All recipients
+AND,Andorra
+ARE,United Arab Emirates
+ARG,Argentina
+ARM,Armenia
+ATG,Antigua and Barbuda
+AUS,Australia
+AUT,Austria
+AZE,Azerbaijan
+A_X,America unspecified
 BDI,Burundi
-BEL,Belgique
-BEN,Bénin
+BEL,Belgium
+BEN,Benin
 BFA,Burkina Faso
 BGD,Bangladesh
-BGR,Bulgarie
-BHR,Bahreïn
+BGR,Bulgaria
+BHR,Bahrain
 BHS,Bahamas
-BIH,Bosnie-Herzégovine
-BLR,Bélarus
+BIH,Bosnia and Herzegovina
+BLR,Belarus
 BLZ,Belize
-BMU,Bermudes
-BOL,Bolivie
-BRA,Brésil
-BRB,Barbade
+BMU,Bermuda
+BOL,Bolivia
+BRA,Brazil
+BRB,Barbados
 BRN,Brunei Darussalam
-BTN,Bhoutan
+BTN,Bhutan
 BWA,Botswana
-CAF,République centrafricaine
+CAF,Central African Republic
 CAN,Canada
-CHE,Suisse
-CHL,Chili
-CHN,Chine (République populaire de)
+CHE,Switzerland
+CHL,Chile
+CHN,China (People’s Republic of)
 CIV,Côte d’Ivoire
-CMR,Cameroun
-COD,République démocratique du Congo
+CMR,Cameroon
+COD,Democratic Republic of the Congo
 COG,Congo
-COK,Îles Cook
-COL,Colombie
-COM,Comores
+COK,Cook Islands
+COL,Colombia
+COM,Comoros
 CPV,Cabo Verde
 CRI,Costa Rica
 CUB,Cuba
-CYP,Chypre
-CZE,Tchéquie
-DEU,Allemagne
+CYP,Cyprus
+CZE,Czechia
+DEU,Germany
 DJI,Djibouti
-DMA,Dominique
-DNK,Danemark
-DOM,République dominicaine
-DPGC,Pays en developpement
-DPGC_X,Pays en developpement non spécifié
-DZA,Algérie
+DMA,Dominica
+DNK,Denmark
+DOM,Dominican Republic
+DPGC,Developing countries
+DPGC_X,Developing countries unspecified
+DZA,Algeria
 E,Europe
-ECU,Équateur
-EGY,Égypte
-ERI,Érythrée
-ESP,Espagne
-EST,Estonie
-ETH,Éthiopie
-E_X,Europe non spécifié
-F,Afrique
-F3,Afrique orientale
-F3_X,Afrique orientale non spécifié
-F4,Afrique septentrionale
-F4_X,Afrique septentrionale non spécifié
-F5,Afrique centrale
-F5_X,Afrique centrale non spécifié
-F6,Afrique sub-saharienne
-F6_X,Afrique sub-saharienne non spécifié
-F7,Afrique australe
-F7_X,Afrique australe non spécifié
-F8,Afrique occidentale
-F8_X,Afrique occidentale non spécifié
-F97,Moyen-Orient
-F97_X,Moyen-Orient non spécifié
-FIN,Finlande
-FJI,Fidji
+ECU,Ecuador
+EGY,Egypt
+ERI,Eritrea
+ESP,Spain
+EST,Estonia
+ETH,Ethiopia
+E_X,Europe unspecified
+F,Africa
+F3,Eastern Africa
+F3_X,Eastern Africa unspecified
+F4,Northern Africa
+F4_X,Northern Africa unspecified
+F5,Middle Africa
+F5_X,Middle Africa unspecified
+F6,Sub-Saharan Africa
+F6_X,Sub-Saharan Africa unspecified
+F7,Southern Africa
+F7_X,Southern Africa unspecified
+F8,Western Africa
+F8_X,Western Africa unspecified
+F97,Middle East
+F97_X,Middle East unspecified
+FIN,Finland
+FJI,Fiji
 FRA,France
-FSCAC,Contextes à fragilité haute et extrême
-FSM,Micronésie
-F_X,Afrique non spécifié
+FSCAC,Contexts in high and extreme fragility
+FSM,Micronesia
+F_X,Africa unspecified
 GAB,Gabon
-GBR,Royaume-Uni
-GEO,Géorgie
+GBR,United Kingdom
+GEO,Georgia
 GHA,Ghana
-GIN,Guinée
-GMB,Gambie
-GNB,Guinée-Bissau
-GNQ,Guinée équatoriale
-GRC,Grèce
-GRD,Grenade
-GRL,Groenland
+GIN,Guinea
+GMB,Gambia
+GNB,Guinea-Bissau
+GNQ,Equatorial Guinea
+GRC,Greece
+GRD,Grenada
+GRL,Greenland
 GTM,Guatemala
 GUY,Guyana
-HICSWB,Pays à haut revenu (World Bank)
-HIPC,Pays pauvres très endettés
-HKG,Hong Kong (Chine)
+HICSWB,High income countries (World Bank)
+HIPC,Heavily-indebted poor countries
+HKG,Hong Kong (China)
 HND,Honduras
-HRV,Croatie
-HTI,Haïti
-HUN,Hongrie
-IDN,Indonésie
-INCWB_X,Pays non specifie par revenue (World Bank)
-INC_X,Pays non specifie par revenue
-IND,Inde
-IRL,Irlande
+HRV,Croatia
+HTI,Haiti
+HUN,Hungary
+IDN,Indonesia
+INCWB_X,Countries not classified by the World Bank
+INC_X,Countries unallocated by income
+IND,India
+IRL,Ireland
 IRN,Iran
 IRQ,Iraq
-ISL,Islande
-ISR,Israël
-ITA,Italie
-JAM,Jamaïque
-JOR,Jordanie
-JPN,Japon
+ISL,Iceland
+ISR,Israel
+ITA,Italy
+JAM,Jamaica
+JOR,Jordan
+JPN,Japan
 KAZ,Kazakhstan
 KEN,Kenya
-KGZ,Kirghizistan
-KHM,Cambodge
+KGZ,Kyrgyzstan
+KHM,Cambodia
 KIR,Kiribati
-KNA,Saint-Kitts-et-Nevis
-KOR,Corée
-KWT,Koweït
-LAO,République démocratique populaire lao
-LBN,Liban
-LBR,Libéria
-LBY,Libye
-LCA,Sainte-Lucie
-LDC,Pays les moins développés
+KNA,Saint Kitts and Nevis
+KOR,Korea
+KWT,Kuwait
+LAO,Lao People’s Democratic Republic
+LBN,Lebanon
+LBR,Liberia
+LBY,Libya
+LCA,Saint Lucia
+LDC,Least developed countries
 LKA,Sri Lanka
-LLDC,Pays sans littoral
-LMIC,Pays à revenu moyen bas
-LMICWB,Pays à revenu moyen bas (World Bank)
+LLDC,Land locked developing countries
+LMIC,Lower-middle income countries
+LMICWB,Lower-middle income countries (World Bank)
 LSO,Lesotho
-LTU,Lituanie
+LTU,Lithuania
 LUX,Luxembourg
-LVA,Lettonie
-MAC,Macao (Chine)
-MADCT,Pays et territoires développés plus avancés
-MAR,Maroc
+LVA,Latvia
+MAC,Macau (China)
+MADCT,More advanced developed countries and territories
+MAR,Morocco
 MDA,Moldova
 MDG,Madagascar
 MDV,Maldives
-MEX,Mexique
-MHL,Îles Marshall
-MKD,Macédoine du Nord
+MEX,Mexico
+MHL,Marshall Islands
+MKD,North Macedonia
 MLI,Mali
-MLT,Malte
+MLT,Malta
 MMR,Myanmar
-MNE,Monténégro
-MNG,Mongolie
+MNE,Montenegro
+MNG,Mongolia
 MOZ,Mozambique
-MRT,Mauritanie
+MRT,Mauritania
 MSR,Montserrat
-MUS,Maurice
+MUS,Mauritius
 MWI,Malawi
-MYS,Malaisie
-NAM,Namibie
-NCL,Nouvelle-Calédonie
+MYS,Malaysia
+NAM,Namibia
+NCL,New Caledonia
 NER,Niger
-NGA,Nigéria
+NGA,Nigeria
 NIC,Nicaragua
 NIU,Niue
-NLD,Pays-Bas
-NOR,Norvège
-NPL,Népal
+NLD,Netherlands
+NOR,Norway
+NPL,Nepal
 NRU,Nauru
-NZL,Nouvelle-Zélande
-O,Océanie
-O7,Mélanésie
-O7_X,Mélanésie non spécifié
-O8,Micronésie
-O8_X,Micronésie non spécifié
-O9,Polynésie
-O9_X,Polynésie non spécifié
-OLIC,Autres pays à faible revenu
-OLICWB,Pays à faible revenu (World Bank)
+NZL,New Zealand
+O,Oceania
+O7,Melanesia
+O7_X,Melanesia unspecified
+O8,Micronesia
+O8_X,Micronesia unspecified
+O9,Polynesia
+O9_X,Polynesia unspecified
+OLIC,Other low income countries
+OLICWB,Low income countries (World Bank)
 OMN,Oman
-O_X,Océanie non specifié
+O_X,Oceania unspecified
 PAK,Pakistan
 PAN,Panama
-PER,Pérou
+PER,Peru
 PHL,Philippines
-PLW,Palaos
-PNG,Papouasie-Nouvelle-Guinée
-POL,Pologne
-PRK,République populaire démocratique de Corée
+PLW,Palau
+PNG,Papua New Guinea
+POL,Poland
+PRK,Democratic People’s Republic of Korea
 PRT,Portugal
 PRY,Paraguay
-PSE,Autorité palestinienne ou Cisjordanie et bande de Gaza
-PYF,Polynésie française
+PSE,Palestinian Authority or West Bank and Gaza Strip
+PYF,French Polynesia
 QAT,Qatar
-ROU,Roumanie
-RUS,Russie
+ROU,Romania
+RUS,Russia
 RWA,Rwanda
-S,Asie
-S4_S7,Asie du sud et centrale
-S4_S7_X,Asie du sud et centrale non spécifié
-S4_X,Asie centrale non spécifié
-S7_X,Asie du sud non spécifié
-S97,Extrême-Orient
-S97_X,Extrême-Orient non spécifié
-SAU,Arabie saoudite
-SDN,Soudan
-SEN,Sénégal
-SFRY_X,Etats ex-Yougoslavie non spécifié
-SGP,Singapour
-SIDS,Petits etats insulaires
-SLB,Îles Salomon
+S,Asia
+S4_S7,Southern and Central Asia
+S4_S7_X,Southern and Central Asia unspecified
+S4_X,Central Asia unspecified
+S7_X,Southern Asia unspecified
+S97,Far East Asia
+S97_X,Far East Asia unspecified
+SAU,Saudi Arabia
+SDN,Sudan
+SEN,Senegal
+SFRY_X,States ex-Yugoslavia unspecified
+SGP,Singapore
+SIDS,Small island developing states
+SLB,Solomon Islands
 SLE,Sierra Leone
 SLV,El Salvador
-SOM,Somalie
-SRB,Serbie
-SSD,Soudan du Sud
-STP,Sao Tomé-et-Principe
+SOM,Somalia
+SRB,Serbia
+SSD,South Sudan
+STP,Sao Tome and Principe
 SUR,Suriname
-SVK,République slovaque
-SVN,Slovénie
-SWE,Suède
+SVK,Slovak Republic
+SVN,Slovenia
+SWE,Sweden
 SWZ,Eswatini
 SYC,Seychelles
-SYR,République arabe syrienne
-S_X,Asie non spécifié
-TCD,Tchad
+SYR,Syrian Arab Republic
+S_X,Asia unspecified
+TCD,Chad
 TGO,Togo
-THA,Thaïlande
-TJK,Tadjikistan
-TKL,Tokélaou
-TKM,Turkménistan
+THA,Thailand
+TJK,Tajikistan
+TKL,Tokelau
+TKM,Turkmenistan
 TLS,Timor-Leste
 TON,Tonga
-TTO,Trinité-et-Tobago
-TUN,Tunisie
+TTO,Trinidad and Tobago
+TUN,Tunisia
 TUR,Türkiye
 TUV,Tuvalu
-TWN,Taipei chinois
-TZA,Tanzanie
-UGA,Ouganda
+TWN,Chinese Taipei
+TZA,Tanzania
+UGA,Uganda
 UKR,Ukraine
-UMIC,Pays à revenu moyen haut
-UMICWB,Pays à revenu moyen haut (World Bank)
+UMIC,Upper-middle income countries
+UMICWB,Upper-middle income countries (World Bank)
 URY,Uruguay
-USA,États-Unis
-UZB,Ouzbékistan
-VCT,Saint-Vincent-et-les-Grenadines
+USA,United States
+UZB,Uzbekistan
+VCT,Saint Vincent and the Grenadines
 VEN,Venezuela
 VNM,Viet Nam
 VUT,Vanuatu
-W,Monde
-WLF,Wallis-et-Futuna
+W,World
+WLF,Wallis and Futuna
 WSM,Samoa
-WXD,Reste du monde
+WXD,Rest of the world
 XKV,Kosovo
-YEM,Yémen
-ZAF,Afrique du Sud
-ZMB,Zambie
+YEM,Yemen
+ZAF,South Africa
+ZMB,Zambia
 ZWE,Zimbabwe
